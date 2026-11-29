@@ -219,28 +219,28 @@ public class RawReportsClient {
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public WhopApiHttpResponse<PlatformTrendsReportsResponse> platformTrends() {
         return platformTrends(PlatformTrendsReportsRequest.builder().build());
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public WhopApiHttpResponse<PlatformTrendsReportsResponse> platformTrends(RequestOptions requestOptions) {
         return platformTrends(PlatformTrendsReportsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public WhopApiHttpResponse<PlatformTrendsReportsResponse> platformTrends(PlatformTrendsReportsRequest request) {
         return platformTrends(request, null);
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public WhopApiHttpResponse<PlatformTrendsReportsResponse> platformTrends(
             PlatformTrendsReportsRequest request, RequestOptions requestOptions) {
@@ -344,13 +344,9 @@ public class RawReportsClient {
                         response);
             }
             try {
-                switch (response.code()) {
-                    case 400:
-                        throw new BadRequestError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 403:
-                        throw new ForbiddenError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                if (response.code() == 400) {
+                    throw new BadRequestError(
+                            ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                 }
             } catch (JsonProcessingException ignored) {
                 // unable to map error response, throwing generic error

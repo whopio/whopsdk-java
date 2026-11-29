@@ -7,20 +7,38 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class PlatformTrendsReportsRequestBreakdownBy {
+    public static final PlatformTrendsReportsRequestBreakdownBy PAYMENTS_PER_CUSTOMER_BAND =
+            new PlatformTrendsReportsRequestBreakdownBy(Value.PAYMENTS_PER_CUSTOMER_BAND, "payments_per_customer_band");
+
     public static final PlatformTrendsReportsRequestBreakdownBy BUSINESS_TYPE =
             new PlatformTrendsReportsRequestBreakdownBy(Value.BUSINESS_TYPE, "business_type");
 
     public static final PlatformTrendsReportsRequestBreakdownBy INDUSTRY_TYPE =
             new PlatformTrendsReportsRequestBreakdownBy(Value.INDUSTRY_TYPE, "industry_type");
 
+    public static final PlatformTrendsReportsRequestBreakdownBy OWNER_AGE_BAND =
+            new PlatformTrendsReportsRequestBreakdownBy(Value.OWNER_AGE_BAND, "owner_age_band");
+
     public static final PlatformTrendsReportsRequestBreakdownBy PRODUCT_CATEGORY =
             new PlatformTrendsReportsRequestBreakdownBy(Value.PRODUCT_CATEGORY, "product_category");
+
+    public static final PlatformTrendsReportsRequestBreakdownBy PRODUCTS_PER_BUSINESS_BAND =
+            new PlatformTrendsReportsRequestBreakdownBy(Value.PRODUCTS_PER_BUSINESS_BAND, "products_per_business_band");
+
+    public static final PlatformTrendsReportsRequestBreakdownBy BUSINESS_AGE_BAND =
+            new PlatformTrendsReportsRequestBreakdownBy(Value.BUSINESS_AGE_BAND, "business_age_band");
 
     public static final PlatformTrendsReportsRequestBreakdownBy ACCOUNT_COUNTRY =
             new PlatformTrendsReportsRequestBreakdownBy(Value.ACCOUNT_COUNTRY, "account_country");
 
+    public static final PlatformTrendsReportsRequestBreakdownBy ORDER_VALUE_BAND =
+            new PlatformTrendsReportsRequestBreakdownBy(Value.ORDER_VALUE_BAND, "order_value_band");
+
     public static final PlatformTrendsReportsRequestBreakdownBy CUSTOMER_COUNTRY =
             new PlatformTrendsReportsRequestBreakdownBy(Value.CUSTOMER_COUNTRY, "customer_country");
+
+    public static final PlatformTrendsReportsRequestBreakdownBy CUSTOMER_AGE_BAND =
+            new PlatformTrendsReportsRequestBreakdownBy(Value.CUSTOMER_AGE_BAND, "customer_age_band");
 
     private final Value value;
 
@@ -55,16 +73,28 @@ public final class PlatformTrendsReportsRequestBreakdownBy {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case PAYMENTS_PER_CUSTOMER_BAND:
+                return visitor.visitPaymentsPerCustomerBand();
             case BUSINESS_TYPE:
                 return visitor.visitBusinessType();
             case INDUSTRY_TYPE:
                 return visitor.visitIndustryType();
+            case OWNER_AGE_BAND:
+                return visitor.visitOwnerAgeBand();
             case PRODUCT_CATEGORY:
                 return visitor.visitProductCategory();
+            case PRODUCTS_PER_BUSINESS_BAND:
+                return visitor.visitProductsPerBusinessBand();
+            case BUSINESS_AGE_BAND:
+                return visitor.visitBusinessAgeBand();
             case ACCOUNT_COUNTRY:
                 return visitor.visitAccountCountry();
+            case ORDER_VALUE_BAND:
+                return visitor.visitOrderValueBand();
             case CUSTOMER_COUNTRY:
                 return visitor.visitCustomerCountry();
+            case CUSTOMER_AGE_BAND:
+                return visitor.visitCustomerAgeBand();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -74,16 +104,28 @@ public final class PlatformTrendsReportsRequestBreakdownBy {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static PlatformTrendsReportsRequestBreakdownBy valueOf(String value) {
         switch (value) {
+            case "payments_per_customer_band":
+                return PAYMENTS_PER_CUSTOMER_BAND;
             case "business_type":
                 return BUSINESS_TYPE;
             case "industry_type":
                 return INDUSTRY_TYPE;
+            case "owner_age_band":
+                return OWNER_AGE_BAND;
             case "product_category":
                 return PRODUCT_CATEGORY;
+            case "products_per_business_band":
+                return PRODUCTS_PER_BUSINESS_BAND;
+            case "business_age_band":
+                return BUSINESS_AGE_BAND;
             case "account_country":
                 return ACCOUNT_COUNTRY;
+            case "order_value_band":
+                return ORDER_VALUE_BAND;
             case "customer_country":
                 return CUSTOMER_COUNTRY;
+            case "customer_age_band":
+                return CUSTOMER_AGE_BAND;
             default:
                 return new PlatformTrendsReportsRequestBreakdownBy(Value.UNKNOWN, value);
         }
@@ -100,6 +142,18 @@ public final class PlatformTrendsReportsRequestBreakdownBy {
 
         CUSTOMER_COUNTRY,
 
+        ORDER_VALUE_BAND,
+
+        CUSTOMER_AGE_BAND,
+
+        OWNER_AGE_BAND,
+
+        BUSINESS_AGE_BAND,
+
+        PRODUCTS_PER_BUSINESS_BAND,
+
+        PAYMENTS_PER_CUSTOMER_BAND,
+
         UNKNOWN
     }
 
@@ -113,6 +167,18 @@ public final class PlatformTrendsReportsRequestBreakdownBy {
         T visitAccountCountry();
 
         T visitCustomerCountry();
+
+        T visitOrderValueBand();
+
+        T visitCustomerAgeBand();
+
+        T visitOwnerAgeBand();
+
+        T visitBusinessAgeBand();
+
+        T visitProductsPerBusinessBand();
+
+        T visitPaymentsPerCustomerBand();
 
         T visitUnknown(String unknownType);
     }

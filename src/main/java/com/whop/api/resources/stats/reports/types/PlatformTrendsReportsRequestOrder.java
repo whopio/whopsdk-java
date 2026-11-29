@@ -7,8 +7,29 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class PlatformTrendsReportsRequestOrder {
+    public static final PlatformTrendsReportsRequestOrder P25GROSS_REVENUE =
+            new PlatformTrendsReportsRequestOrder(Value.P25GROSS_REVENUE, "p25_gross_revenue");
+
+    public static final PlatformTrendsReportsRequestOrder COMPLETED_CHECKOUTS =
+            new PlatformTrendsReportsRequestOrder(Value.COMPLETED_CHECKOUTS, "completed_checkouts");
+
+    public static final PlatformTrendsReportsRequestOrder P90GROSS_REVENUE =
+            new PlatformTrendsReportsRequestOrder(Value.P90GROSS_REVENUE, "p90_gross_revenue");
+
+    public static final PlatformTrendsReportsRequestOrder P75GROSS_REVENUE =
+            new PlatformTrendsReportsRequestOrder(Value.P75GROSS_REVENUE, "p75_gross_revenue");
+
     public static final PlatformTrendsReportsRequestOrder REPEAT_RATE =
             new PlatformTrendsReportsRequestOrder(Value.REPEAT_RATE, "repeat_rate");
+
+    public static final PlatformTrendsReportsRequestOrder WHOP_INDEX =
+            new PlatformTrendsReportsRequestOrder(Value.WHOP_INDEX, "whop_index");
+
+    public static final PlatformTrendsReportsRequestOrder PAYMENT_STARTED =
+            new PlatformTrendsReportsRequestOrder(Value.PAYMENT_STARTED, "payment_started");
+
+    public static final PlatformTrendsReportsRequestOrder P10GROSS_REVENUE =
+            new PlatformTrendsReportsRequestOrder(Value.P10GROSS_REVENUE, "p10_gross_revenue");
 
     public static final PlatformTrendsReportsRequestOrder NEW_CUSTOMERS =
             new PlatformTrendsReportsRequestOrder(Value.NEW_CUSTOMERS, "new_customers");
@@ -21,6 +42,9 @@ public final class PlatformTrendsReportsRequestOrder {
 
     public static final PlatformTrendsReportsRequestOrder CUSTOMERS =
             new PlatformTrendsReportsRequestOrder(Value.CUSTOMERS, "customers");
+
+    public static final PlatformTrendsReportsRequestOrder CHECKOUT_CONVERSION =
+            new PlatformTrendsReportsRequestOrder(Value.CHECKOUT_CONVERSION, "checkout_conversion");
 
     public static final PlatformTrendsReportsRequestOrder AVG_CUSTOMER_AGE =
             new PlatformTrendsReportsRequestOrder(Value.AVG_CUSTOMER_AGE, "avg_customer_age");
@@ -41,6 +65,9 @@ public final class PlatformTrendsReportsRequestOrder {
             new PlatformTrendsReportsRequestOrder(Value.PRODUCTS, "products");
 
     public static final PlatformTrendsReportsRequestOrder AOV = new PlatformTrendsReportsRequestOrder(Value.AOV, "aov");
+
+    public static final PlatformTrendsReportsRequestOrder CHECKOUTS =
+            new PlatformTrendsReportsRequestOrder(Value.CHECKOUTS, "checkouts");
 
     public static final PlatformTrendsReportsRequestOrder AVG_OWNER_AGE =
             new PlatformTrendsReportsRequestOrder(Value.AVG_OWNER_AGE, "avg_owner_age");
@@ -78,8 +105,22 @@ public final class PlatformTrendsReportsRequestOrder {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case P25GROSS_REVENUE:
+                return visitor.visitP25GrossRevenue();
+            case COMPLETED_CHECKOUTS:
+                return visitor.visitCompletedCheckouts();
+            case P90GROSS_REVENUE:
+                return visitor.visitP90GrossRevenue();
+            case P75GROSS_REVENUE:
+                return visitor.visitP75GrossRevenue();
             case REPEAT_RATE:
                 return visitor.visitRepeatRate();
+            case WHOP_INDEX:
+                return visitor.visitWhopIndex();
+            case PAYMENT_STARTED:
+                return visitor.visitPaymentStarted();
+            case P10GROSS_REVENUE:
+                return visitor.visitP10GrossRevenue();
             case NEW_CUSTOMERS:
                 return visitor.visitNewCustomers();
             case BUSINESSES:
@@ -88,6 +129,8 @@ public final class PlatformTrendsReportsRequestOrder {
                 return visitor.visitGrossRevenue();
             case CUSTOMERS:
                 return visitor.visitCustomers();
+            case CHECKOUT_CONVERSION:
+                return visitor.visitCheckoutConversion();
             case AVG_CUSTOMER_AGE:
                 return visitor.visitAvgCustomerAge();
             case PAYMENTS:
@@ -102,6 +145,8 @@ public final class PlatformTrendsReportsRequestOrder {
                 return visitor.visitProducts();
             case AOV:
                 return visitor.visitAov();
+            case CHECKOUTS:
+                return visitor.visitCheckouts();
             case AVG_OWNER_AGE:
                 return visitor.visitAvgOwnerAge();
             case UNKNOWN:
@@ -113,8 +158,22 @@ public final class PlatformTrendsReportsRequestOrder {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static PlatformTrendsReportsRequestOrder valueOf(String value) {
         switch (value) {
+            case "p25_gross_revenue":
+                return P25GROSS_REVENUE;
+            case "completed_checkouts":
+                return COMPLETED_CHECKOUTS;
+            case "p90_gross_revenue":
+                return P90GROSS_REVENUE;
+            case "p75_gross_revenue":
+                return P75GROSS_REVENUE;
             case "repeat_rate":
                 return REPEAT_RATE;
+            case "whop_index":
+                return WHOP_INDEX;
+            case "payment_started":
+                return PAYMENT_STARTED;
+            case "p10_gross_revenue":
+                return P10GROSS_REVENUE;
             case "new_customers":
                 return NEW_CUSTOMERS;
             case "businesses":
@@ -123,6 +182,8 @@ public final class PlatformTrendsReportsRequestOrder {
                 return GROSS_REVENUE;
             case "customers":
                 return CUSTOMERS;
+            case "checkout_conversion":
+                return CHECKOUT_CONVERSION;
             case "avg_customer_age":
                 return AVG_CUSTOMER_AGE;
             case "payments":
@@ -137,6 +198,8 @@ public final class PlatformTrendsReportsRequestOrder {
                 return PRODUCTS;
             case "aov":
                 return AOV;
+            case "checkouts":
+                return CHECKOUTS;
             case "avg_owner_age":
                 return AVG_OWNER_AGE;
             default:
@@ -171,6 +234,24 @@ public final class PlatformTrendsReportsRequestOrder {
 
         AVG_CUSTOMER_AGE,
 
+        P10GROSS_REVENUE,
+
+        P25GROSS_REVENUE,
+
+        P75GROSS_REVENUE,
+
+        P90GROSS_REVENUE,
+
+        WHOP_INDEX,
+
+        CHECKOUTS,
+
+        PAYMENT_STARTED,
+
+        COMPLETED_CHECKOUTS,
+
+        CHECKOUT_CONVERSION,
+
         UNKNOWN
     }
 
@@ -200,6 +281,24 @@ public final class PlatformTrendsReportsRequestOrder {
         T visitAvgOwnerAge();
 
         T visitAvgCustomerAge();
+
+        T visitP10GrossRevenue();
+
+        T visitP25GrossRevenue();
+
+        T visitP75GrossRevenue();
+
+        T visitP90GrossRevenue();
+
+        T visitWhopIndex();
+
+        T visitCheckouts();
+
+        T visitPaymentStarted();
+
+        T visitCompletedCheckouts();
+
+        T visitCheckoutConversion();
 
         T visitUnknown(String unknownType);
     }

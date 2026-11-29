@@ -269,14 +269,14 @@ public class AsyncRawReportsClient {
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public CompletableFuture<WhopApiHttpResponse<PlatformTrendsReportsResponse>> platformTrends() {
         return platformTrends(PlatformTrendsReportsRequest.builder().build());
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public CompletableFuture<WhopApiHttpResponse<PlatformTrendsReportsResponse>> platformTrends(
             RequestOptions requestOptions) {
@@ -284,7 +284,7 @@ public class AsyncRawReportsClient {
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public CompletableFuture<WhopApiHttpResponse<PlatformTrendsReportsResponse>> platformTrends(
             PlatformTrendsReportsRequest request) {
@@ -292,7 +292,7 @@ public class AsyncRawReportsClient {
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public CompletableFuture<WhopApiHttpResponse<PlatformTrendsReportsResponse>> platformTrends(
             PlatformTrendsReportsRequest request, RequestOptions requestOptions) {
@@ -402,17 +402,10 @@ public class AsyncRawReportsClient {
                         return;
                     }
                     try {
-                        switch (response.code()) {
-                            case 400:
-                                future.completeExceptionally(new BadRequestError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 403:
-                                future.completeExceptionally(new ForbiddenError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
+                        if (response.code() == 400) {
+                            future.completeExceptionally(new BadRequestError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response));
+                            return;
                         }
                     } catch (JsonProcessingException ignored) {
                         // unable to map error response, throwing generic error

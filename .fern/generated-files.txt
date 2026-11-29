@@ -2767,10 +2767,17 @@ src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsRe
 src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItem.java
 src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItemRowsItem.java
 src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItemRowsItemAccountCountry.java
+src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand.java
 src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType.java
+src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand.java
 src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry.java
 src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryType.java
+src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup.java
+src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand.java
+src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand.java
+src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand.java
 src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory.java
+src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand.java
 src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItemWindow.java
 src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponseDataReportsItemWindowKind.java
 src/main/java/com/whop/api/resources/stats/reports/types/PlatformTrendsReportsResponsePageInfo.java

@@ -91,7 +91,7 @@ public class AsyncReportsClient {
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public CompletableFuture<PlatformTrendsReportsResponse> platformTrends() {
         CompletableFuture<WhopApiHttpResponse<PlatformTrendsReportsResponse>> rawFuture =
@@ -106,7 +106,7 @@ public class AsyncReportsClient {
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public CompletableFuture<PlatformTrendsReportsResponse> platformTrends(RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<PlatformTrendsReportsResponse>> rawFuture =
@@ -121,7 +121,7 @@ public class AsyncReportsClient {
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public CompletableFuture<PlatformTrendsReportsResponse> platformTrends(PlatformTrendsReportsRequest request) {
         CompletableFuture<WhopApiHttpResponse<PlatformTrendsReportsResponse>> rawFuture =
@@ -136,7 +136,7 @@ public class AsyncReportsClient {
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public CompletableFuture<PlatformTrendsReportsResponse> platformTrends(
             PlatformTrendsReportsRequest request, RequestOptions requestOptions) {

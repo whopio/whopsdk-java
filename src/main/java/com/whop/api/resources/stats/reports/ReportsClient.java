@@ -58,28 +58,28 @@ public class ReportsClient {
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public PlatformTrendsReportsResponse platformTrends() {
         return this.rawClient.platformTrends().body();
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public PlatformTrendsReportsResponse platformTrends(RequestOptions requestOptions) {
         return this.rawClient.platformTrends(requestOptions).body();
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public PlatformTrendsReportsResponse platformTrends(PlatformTrendsReportsRequest request) {
         return this.rawClient.platformTrends(request).body();
     }
 
     /**
-     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+     * Retrieves payments across all of Whop for up to four windows at once. Pass <code>breakdown_by</code> to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no <code>account_id</code>. Public mode requires no authentication.
      */
     public PlatformTrendsReportsResponse platformTrends(
             PlatformTrendsReportsRequest request, RequestOptions requestOptions) {

@@ -34,9 +34,19 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
 
     private final Optional<Double> avgOwnerAge;
 
+    private final Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand> businessAgeBand;
+
     private final Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType> businessType;
 
     private final Optional<Integer> businesses;
+
+    private final Optional<Double> checkoutConversion;
+
+    private final Optional<Integer> checkouts;
+
+    private final Optional<Integer> completedCheckouts;
+
+    private final Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand> customerAgeBand;
 
     private final Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry> customerCountry;
 
@@ -46,19 +56,43 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
 
     private final Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryType> industryType;
 
+    private final Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup> industryTypeGroup;
+
     private final Optional<Money> medianGrossRevenue;
 
     private final Optional<Integer> newBusinesses;
 
     private final Optional<Integer> newCustomers;
 
+    private final Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand> orderValueBand;
+
+    private final Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand> ownerAgeBand;
+
+    private final Optional<Money> p10GrossRevenue;
+
+    private final Optional<Money> p25GrossRevenue;
+
+    private final Optional<Money> p75GrossRevenue;
+
+    private final Optional<Money> p90GrossRevenue;
+
+    private final Optional<Integer> paymentStarted;
+
     private final Optional<Integer> payments;
+
+    private final Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand>
+            paymentsPerCustomerBand;
 
     private final Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory> productCategory;
 
     private final Optional<Integer> products;
 
+    private final Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand>
+            productsPerBusinessBand;
+
     private final Optional<Double> repeatRate;
+
+    private final Optional<Integer> whopIndex;
 
     private final Map<String, Object> additionalProperties;
 
@@ -68,38 +102,72 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
             Optional<Double> avgBusinessAge,
             Optional<Double> avgCustomerAge,
             Optional<Double> avgOwnerAge,
+            Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand> businessAgeBand,
             Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType> businessType,
             Optional<Integer> businesses,
+            Optional<Double> checkoutConversion,
+            Optional<Integer> checkouts,
+            Optional<Integer> completedCheckouts,
+            Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand> customerAgeBand,
             Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry> customerCountry,
             Optional<Integer> customers,
             Optional<Money> grossRevenue,
             Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryType> industryType,
+            Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup> industryTypeGroup,
             Optional<Money> medianGrossRevenue,
             Optional<Integer> newBusinesses,
             Optional<Integer> newCustomers,
+            Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand> orderValueBand,
+            Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand> ownerAgeBand,
+            Optional<Money> p10GrossRevenue,
+            Optional<Money> p25GrossRevenue,
+            Optional<Money> p75GrossRevenue,
+            Optional<Money> p90GrossRevenue,
+            Optional<Integer> paymentStarted,
             Optional<Integer> payments,
+            Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand>
+                    paymentsPerCustomerBand,
             Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory> productCategory,
             Optional<Integer> products,
+            Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand>
+                    productsPerBusinessBand,
             Optional<Double> repeatRate,
+            Optional<Integer> whopIndex,
             Map<String, Object> additionalProperties) {
         this.accountCountry = accountCountry;
         this.aov = aov;
         this.avgBusinessAge = avgBusinessAge;
         this.avgCustomerAge = avgCustomerAge;
         this.avgOwnerAge = avgOwnerAge;
+        this.businessAgeBand = businessAgeBand;
         this.businessType = businessType;
         this.businesses = businesses;
+        this.checkoutConversion = checkoutConversion;
+        this.checkouts = checkouts;
+        this.completedCheckouts = completedCheckouts;
+        this.customerAgeBand = customerAgeBand;
         this.customerCountry = customerCountry;
         this.customers = customers;
         this.grossRevenue = grossRevenue;
         this.industryType = industryType;
+        this.industryTypeGroup = industryTypeGroup;
         this.medianGrossRevenue = medianGrossRevenue;
         this.newBusinesses = newBusinesses;
         this.newCustomers = newCustomers;
+        this.orderValueBand = orderValueBand;
+        this.ownerAgeBand = ownerAgeBand;
+        this.p10GrossRevenue = p10GrossRevenue;
+        this.p25GrossRevenue = p25GrossRevenue;
+        this.p75GrossRevenue = p75GrossRevenue;
+        this.p90GrossRevenue = p90GrossRevenue;
+        this.paymentStarted = paymentStarted;
         this.payments = payments;
+        this.paymentsPerCustomerBand = paymentsPerCustomerBand;
         this.productCategory = productCategory;
         this.products = products;
+        this.productsPerBusinessBand = productsPerBusinessBand;
         this.repeatRate = repeatRate;
+        this.whopIndex = whopIndex;
         this.additionalProperties = additionalProperties;
     }
 
@@ -156,6 +224,14 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
     }
 
     @JsonIgnore
+    public Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand> getBusinessAgeBand() {
+        if (businessAgeBand == null) {
+            return Optional.empty();
+        }
+        return businessAgeBand;
+    }
+
+    @JsonIgnore
     public Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType> getBusinessType() {
         if (businessType == null) {
             return Optional.empty();
@@ -172,6 +248,47 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
             return Optional.empty();
         }
         return businesses;
+    }
+
+    /**
+     * @return Completed checkouts over checkouts, as a fraction.
+     */
+    @JsonIgnore
+    public Optional<Double> getCheckoutConversion() {
+        if (checkoutConversion == null) {
+            return Optional.empty();
+        }
+        return checkoutConversion;
+    }
+
+    /**
+     * @return Checkout sessions opened in the window, by the industry of the business selling.
+     */
+    @JsonIgnore
+    public Optional<Integer> getCheckouts() {
+        if (checkouts == null) {
+            return Optional.empty();
+        }
+        return checkouts;
+    }
+
+    /**
+     * @return Of those checkouts, the ones that completed.
+     */
+    @JsonIgnore
+    public Optional<Integer> getCompletedCheckouts() {
+        if (completedCheckouts == null) {
+            return Optional.empty();
+        }
+        return completedCheckouts;
+    }
+
+    @JsonIgnore
+    public Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand> getCustomerAgeBand() {
+        if (customerAgeBand == null) {
+            return Optional.empty();
+        }
+        return customerAgeBand;
     }
 
     @JsonIgnore
@@ -213,6 +330,17 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
     }
 
     /**
+     * @return Slug linking the row's <code>industry_type</code> with related industry types under other business types, such as trading courses and trading bots. Rides on <code>industry_type</code> rows.
+     */
+    @JsonIgnore
+    public Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup> getIndustryTypeGroup() {
+        if (industryTypeGroup == null) {
+            return Optional.empty();
+        }
+        return industryTypeGroup;
+    }
+
+    /**
      * @return The median paid volume per business that sold.
      */
     @JsonIgnore
@@ -245,6 +373,77 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
         return newCustomers;
     }
 
+    @JsonIgnore
+    public Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand> getOrderValueBand() {
+        if (orderValueBand == null) {
+            return Optional.empty();
+        }
+        return orderValueBand;
+    }
+
+    @JsonIgnore
+    public Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand> getOwnerAgeBand() {
+        if (ownerAgeBand == null) {
+            return Optional.empty();
+        }
+        return ownerAgeBand;
+    }
+
+    /**
+     * @return The 10th percentile of paid volume per business that sold.
+     */
+    @JsonIgnore
+    public Optional<Money> getP10GrossRevenue() {
+        if (p10GrossRevenue == null) {
+            return Optional.empty();
+        }
+        return p10GrossRevenue;
+    }
+
+    /**
+     * @return The 25th percentile of paid volume per business that sold.
+     */
+    @JsonIgnore
+    public Optional<Money> getP25GrossRevenue() {
+        if (p25GrossRevenue == null) {
+            return Optional.empty();
+        }
+        return p25GrossRevenue;
+    }
+
+    /**
+     * @return The 75th percentile of paid volume per business that sold.
+     */
+    @JsonIgnore
+    public Optional<Money> getP75GrossRevenue() {
+        if (p75GrossRevenue == null) {
+            return Optional.empty();
+        }
+        return p75GrossRevenue;
+    }
+
+    /**
+     * @return The 90th percentile of paid volume per business that sold.
+     */
+    @JsonIgnore
+    public Optional<Money> getP90GrossRevenue() {
+        if (p90GrossRevenue == null) {
+            return Optional.empty();
+        }
+        return p90GrossRevenue;
+    }
+
+    /**
+     * @return Of those checkouts, the ones where a payment was submitted.
+     */
+    @JsonIgnore
+    public Optional<Integer> getPaymentStarted() {
+        if (paymentStarted == null) {
+            return Optional.empty();
+        }
+        return paymentStarted;
+    }
+
     /**
      * @return Paid payments.
      */
@@ -254,6 +453,15 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
             return Optional.empty();
         }
         return payments;
+    }
+
+    @JsonIgnore
+    public Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand>
+            getPaymentsPerCustomerBand() {
+        if (paymentsPerCustomerBand == null) {
+            return Optional.empty();
+        }
+        return paymentsPerCustomerBand;
     }
 
     @JsonIgnore
@@ -275,6 +483,15 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
         return products;
     }
 
+    @JsonIgnore
+    public Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand>
+            getProductsPerBusinessBand() {
+        if (productsPerBusinessBand == null) {
+            return Optional.empty();
+        }
+        return productsPerBusinessBand;
+    }
+
     /**
      * @return Share of customers who paid more than once, as a fraction.
      */
@@ -284,6 +501,17 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
             return Optional.empty();
         }
         return repeatRate;
+    }
+
+    /**
+     * @return Market opportunity score from 0 to 100. It weighs business earnings, businesses above $1,000 per month, customer growth, competition, and newcomers.
+     */
+    @JsonIgnore
+    public Optional<Integer> getWhopIndex() {
+        if (whopIndex == null) {
+            return Optional.empty();
+        }
+        return whopIndex;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -317,6 +545,12 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("business_age_band")
+    private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand> _getBusinessAgeBand() {
+        return businessAgeBand;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("business_type")
     private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType> _getBusinessType() {
         return businessType;
@@ -326,6 +560,30 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
     @JsonProperty("businesses")
     private Optional<Integer> _getBusinesses() {
         return businesses;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("checkout_conversion")
+    private Optional<Double> _getCheckoutConversion() {
+        return checkoutConversion;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("checkouts")
+    private Optional<Integer> _getCheckouts() {
+        return checkouts;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("completed_checkouts")
+    private Optional<Integer> _getCompletedCheckouts() {
+        return completedCheckouts;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("customer_age_band")
+    private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand> _getCustomerAgeBand() {
+        return customerAgeBand;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -353,6 +611,12 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("industry_type_group")
+    private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup> _getIndustryTypeGroup() {
+        return industryTypeGroup;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("median_gross_revenue")
     private Optional<Money> _getMedianGrossRevenue() {
         return medianGrossRevenue;
@@ -371,9 +635,58 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("order_value_band")
+    private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand> _getOrderValueBand() {
+        return orderValueBand;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("owner_age_band")
+    private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand> _getOwnerAgeBand() {
+        return ownerAgeBand;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("p10_gross_revenue")
+    private Optional<Money> _getP10GrossRevenue() {
+        return p10GrossRevenue;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("p25_gross_revenue")
+    private Optional<Money> _getP25GrossRevenue() {
+        return p25GrossRevenue;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("p75_gross_revenue")
+    private Optional<Money> _getP75GrossRevenue() {
+        return p75GrossRevenue;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("p90_gross_revenue")
+    private Optional<Money> _getP90GrossRevenue() {
+        return p90GrossRevenue;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("payment_started")
+    private Optional<Integer> _getPaymentStarted() {
+        return paymentStarted;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("payments")
     private Optional<Integer> _getPayments() {
         return payments;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("payments_per_customer_band")
+    private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand>
+            _getPaymentsPerCustomerBand() {
+        return paymentsPerCustomerBand;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -389,9 +702,22 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("products_per_business_band")
+    private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand>
+            _getProductsPerBusinessBand() {
+        return productsPerBusinessBand;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("repeat_rate")
     private Optional<Double> _getRepeatRate() {
         return repeatRate;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("whop_index")
+    private Optional<Integer> _getWhopIndex() {
+        return whopIndex;
     }
 
     @java.lang.Override
@@ -412,19 +738,35 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
                 && avgBusinessAge.equals(other.avgBusinessAge)
                 && avgCustomerAge.equals(other.avgCustomerAge)
                 && avgOwnerAge.equals(other.avgOwnerAge)
+                && businessAgeBand.equals(other.businessAgeBand)
                 && businessType.equals(other.businessType)
                 && businesses.equals(other.businesses)
+                && checkoutConversion.equals(other.checkoutConversion)
+                && checkouts.equals(other.checkouts)
+                && completedCheckouts.equals(other.completedCheckouts)
+                && customerAgeBand.equals(other.customerAgeBand)
                 && customerCountry.equals(other.customerCountry)
                 && customers.equals(other.customers)
                 && grossRevenue.equals(other.grossRevenue)
                 && industryType.equals(other.industryType)
+                && industryTypeGroup.equals(other.industryTypeGroup)
                 && medianGrossRevenue.equals(other.medianGrossRevenue)
                 && newBusinesses.equals(other.newBusinesses)
                 && newCustomers.equals(other.newCustomers)
+                && orderValueBand.equals(other.orderValueBand)
+                && ownerAgeBand.equals(other.ownerAgeBand)
+                && p10GrossRevenue.equals(other.p10GrossRevenue)
+                && p25GrossRevenue.equals(other.p25GrossRevenue)
+                && p75GrossRevenue.equals(other.p75GrossRevenue)
+                && p90GrossRevenue.equals(other.p90GrossRevenue)
+                && paymentStarted.equals(other.paymentStarted)
                 && payments.equals(other.payments)
+                && paymentsPerCustomerBand.equals(other.paymentsPerCustomerBand)
                 && productCategory.equals(other.productCategory)
                 && products.equals(other.products)
-                && repeatRate.equals(other.repeatRate);
+                && productsPerBusinessBand.equals(other.productsPerBusinessBand)
+                && repeatRate.equals(other.repeatRate)
+                && whopIndex.equals(other.whopIndex);
     }
 
     @java.lang.Override
@@ -435,19 +777,35 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
                 this.avgBusinessAge,
                 this.avgCustomerAge,
                 this.avgOwnerAge,
+                this.businessAgeBand,
                 this.businessType,
                 this.businesses,
+                this.checkoutConversion,
+                this.checkouts,
+                this.completedCheckouts,
+                this.customerAgeBand,
                 this.customerCountry,
                 this.customers,
                 this.grossRevenue,
                 this.industryType,
+                this.industryTypeGroup,
                 this.medianGrossRevenue,
                 this.newBusinesses,
                 this.newCustomers,
+                this.orderValueBand,
+                this.ownerAgeBand,
+                this.p10GrossRevenue,
+                this.p25GrossRevenue,
+                this.p75GrossRevenue,
+                this.p90GrossRevenue,
+                this.paymentStarted,
                 this.payments,
+                this.paymentsPerCustomerBand,
                 this.productCategory,
                 this.products,
-                this.repeatRate);
+                this.productsPerBusinessBand,
+                this.repeatRate,
+                this.whopIndex);
     }
 
     @java.lang.Override
@@ -472,10 +830,22 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
 
         private Optional<Double> avgOwnerAge = Optional.empty();
 
+        private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand> businessAgeBand =
+                Optional.empty();
+
         private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType> businessType =
                 Optional.empty();
 
         private Optional<Integer> businesses = Optional.empty();
+
+        private Optional<Double> checkoutConversion = Optional.empty();
+
+        private Optional<Integer> checkouts = Optional.empty();
+
+        private Optional<Integer> completedCheckouts = Optional.empty();
+
+        private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand> customerAgeBand =
+                Optional.empty();
 
         private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry> customerCountry =
                 Optional.empty();
@@ -487,20 +857,47 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
         private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryType> industryType =
                 Optional.empty();
 
+        private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup> industryTypeGroup =
+                Optional.empty();
+
         private Optional<Money> medianGrossRevenue = Optional.empty();
 
         private Optional<Integer> newBusinesses = Optional.empty();
 
         private Optional<Integer> newCustomers = Optional.empty();
 
+        private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand> orderValueBand =
+                Optional.empty();
+
+        private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand> ownerAgeBand =
+                Optional.empty();
+
+        private Optional<Money> p10GrossRevenue = Optional.empty();
+
+        private Optional<Money> p25GrossRevenue = Optional.empty();
+
+        private Optional<Money> p75GrossRevenue = Optional.empty();
+
+        private Optional<Money> p90GrossRevenue = Optional.empty();
+
+        private Optional<Integer> paymentStarted = Optional.empty();
+
         private Optional<Integer> payments = Optional.empty();
+
+        private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand>
+                paymentsPerCustomerBand = Optional.empty();
 
         private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory> productCategory =
                 Optional.empty();
 
         private Optional<Integer> products = Optional.empty();
 
+        private Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand>
+                productsPerBusinessBand = Optional.empty();
+
         private Optional<Double> repeatRate = Optional.empty();
+
+        private Optional<Integer> whopIndex = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -512,19 +909,35 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
             avgBusinessAge(other.getAvgBusinessAge());
             avgCustomerAge(other.getAvgCustomerAge());
             avgOwnerAge(other.getAvgOwnerAge());
+            businessAgeBand(other.getBusinessAgeBand());
             businessType(other.getBusinessType());
             businesses(other.getBusinesses());
+            checkoutConversion(other.getCheckoutConversion());
+            checkouts(other.getCheckouts());
+            completedCheckouts(other.getCompletedCheckouts());
+            customerAgeBand(other.getCustomerAgeBand());
             customerCountry(other.getCustomerCountry());
             customers(other.getCustomers());
             grossRevenue(other.getGrossRevenue());
             industryType(other.getIndustryType());
+            industryTypeGroup(other.getIndustryTypeGroup());
             medianGrossRevenue(other.getMedianGrossRevenue());
             newBusinesses(other.getNewBusinesses());
             newCustomers(other.getNewCustomers());
+            orderValueBand(other.getOrderValueBand());
+            ownerAgeBand(other.getOwnerAgeBand());
+            p10GrossRevenue(other.getP10GrossRevenue());
+            p25GrossRevenue(other.getP25GrossRevenue());
+            p75GrossRevenue(other.getP75GrossRevenue());
+            p90GrossRevenue(other.getP90GrossRevenue());
+            paymentStarted(other.getPaymentStarted());
             payments(other.getPayments());
+            paymentsPerCustomerBand(other.getPaymentsPerCustomerBand());
             productCategory(other.getProductCategory());
             products(other.getProducts());
+            productsPerBusinessBand(other.getProductsPerBusinessBand());
             repeatRate(other.getRepeatRate());
+            whopIndex(other.getWhopIndex());
             return this;
         }
 
@@ -653,6 +1066,31 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
             return this;
         }
 
+        @JsonSetter(value = "business_age_band", nulls = Nulls.SKIP)
+        public Builder businessAgeBand(
+                Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand> businessAgeBand) {
+            this.businessAgeBand = businessAgeBand;
+            return this;
+        }
+
+        public Builder businessAgeBand(
+                PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand businessAgeBand) {
+            this.businessAgeBand = Optional.ofNullable(businessAgeBand);
+            return this;
+        }
+
+        public Builder businessAgeBand(
+                Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand> businessAgeBand) {
+            if (businessAgeBand.isNull()) {
+                this.businessAgeBand = null;
+            } else if (businessAgeBand.isEmpty()) {
+                this.businessAgeBand = Optional.empty();
+            } else {
+                this.businessAgeBand = Optional.of(businessAgeBand.get());
+            }
+            return this;
+        }
+
         @JsonSetter(value = "business_type", nulls = Nulls.SKIP)
         public Builder businessType(
                 Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType> businessType) {
@@ -698,6 +1136,106 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
                 this.businesses = Optional.empty();
             } else {
                 this.businesses = Optional.of(businesses.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Completed checkouts over checkouts, as a fraction.</p>
+         */
+        @JsonSetter(value = "checkout_conversion", nulls = Nulls.SKIP)
+        public Builder checkoutConversion(Optional<Double> checkoutConversion) {
+            this.checkoutConversion = checkoutConversion;
+            return this;
+        }
+
+        public Builder checkoutConversion(Double checkoutConversion) {
+            this.checkoutConversion = Optional.ofNullable(checkoutConversion);
+            return this;
+        }
+
+        public Builder checkoutConversion(Nullable<Double> checkoutConversion) {
+            if (checkoutConversion.isNull()) {
+                this.checkoutConversion = null;
+            } else if (checkoutConversion.isEmpty()) {
+                this.checkoutConversion = Optional.empty();
+            } else {
+                this.checkoutConversion = Optional.of(checkoutConversion.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Checkout sessions opened in the window, by the industry of the business selling.</p>
+         */
+        @JsonSetter(value = "checkouts", nulls = Nulls.SKIP)
+        public Builder checkouts(Optional<Integer> checkouts) {
+            this.checkouts = checkouts;
+            return this;
+        }
+
+        public Builder checkouts(Integer checkouts) {
+            this.checkouts = Optional.ofNullable(checkouts);
+            return this;
+        }
+
+        public Builder checkouts(Nullable<Integer> checkouts) {
+            if (checkouts.isNull()) {
+                this.checkouts = null;
+            } else if (checkouts.isEmpty()) {
+                this.checkouts = Optional.empty();
+            } else {
+                this.checkouts = Optional.of(checkouts.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Of those checkouts, the ones that completed.</p>
+         */
+        @JsonSetter(value = "completed_checkouts", nulls = Nulls.SKIP)
+        public Builder completedCheckouts(Optional<Integer> completedCheckouts) {
+            this.completedCheckouts = completedCheckouts;
+            return this;
+        }
+
+        public Builder completedCheckouts(Integer completedCheckouts) {
+            this.completedCheckouts = Optional.ofNullable(completedCheckouts);
+            return this;
+        }
+
+        public Builder completedCheckouts(Nullable<Integer> completedCheckouts) {
+            if (completedCheckouts.isNull()) {
+                this.completedCheckouts = null;
+            } else if (completedCheckouts.isEmpty()) {
+                this.completedCheckouts = Optional.empty();
+            } else {
+                this.completedCheckouts = Optional.of(completedCheckouts.get());
+            }
+            return this;
+        }
+
+        @JsonSetter(value = "customer_age_band", nulls = Nulls.SKIP)
+        public Builder customerAgeBand(
+                Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand> customerAgeBand) {
+            this.customerAgeBand = customerAgeBand;
+            return this;
+        }
+
+        public Builder customerAgeBand(
+                PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand customerAgeBand) {
+            this.customerAgeBand = Optional.ofNullable(customerAgeBand);
+            return this;
+        }
+
+        public Builder customerAgeBand(
+                Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand> customerAgeBand) {
+            if (customerAgeBand.isNull()) {
+                this.customerAgeBand = null;
+            } else if (customerAgeBand.isEmpty()) {
+                this.customerAgeBand = Optional.empty();
+            } else {
+                this.customerAgeBand = Optional.of(customerAgeBand.get());
             }
             return this;
         }
@@ -802,6 +1340,34 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
         }
 
         /**
+         * <p>Slug linking the row's <code>industry_type</code> with related industry types under other business types, such as trading courses and trading bots. Rides on <code>industry_type</code> rows.</p>
+         */
+        @JsonSetter(value = "industry_type_group", nulls = Nulls.SKIP)
+        public Builder industryTypeGroup(
+                Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup> industryTypeGroup) {
+            this.industryTypeGroup = industryTypeGroup;
+            return this;
+        }
+
+        public Builder industryTypeGroup(
+                PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup industryTypeGroup) {
+            this.industryTypeGroup = Optional.ofNullable(industryTypeGroup);
+            return this;
+        }
+
+        public Builder industryTypeGroup(
+                Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup> industryTypeGroup) {
+            if (industryTypeGroup.isNull()) {
+                this.industryTypeGroup = null;
+            } else if (industryTypeGroup.isEmpty()) {
+                this.industryTypeGroup = Optional.empty();
+            } else {
+                this.industryTypeGroup = Optional.of(industryTypeGroup.get());
+            }
+            return this;
+        }
+
+        /**
          * <p>The median paid volume per business that sold.</p>
          */
         @JsonSetter(value = "median_gross_revenue", nulls = Nulls.SKIP)
@@ -876,6 +1442,180 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
             return this;
         }
 
+        @JsonSetter(value = "order_value_band", nulls = Nulls.SKIP)
+        public Builder orderValueBand(
+                Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand> orderValueBand) {
+            this.orderValueBand = orderValueBand;
+            return this;
+        }
+
+        public Builder orderValueBand(
+                PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand orderValueBand) {
+            this.orderValueBand = Optional.ofNullable(orderValueBand);
+            return this;
+        }
+
+        public Builder orderValueBand(
+                Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand> orderValueBand) {
+            if (orderValueBand.isNull()) {
+                this.orderValueBand = null;
+            } else if (orderValueBand.isEmpty()) {
+                this.orderValueBand = Optional.empty();
+            } else {
+                this.orderValueBand = Optional.of(orderValueBand.get());
+            }
+            return this;
+        }
+
+        @JsonSetter(value = "owner_age_band", nulls = Nulls.SKIP)
+        public Builder ownerAgeBand(
+                Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand> ownerAgeBand) {
+            this.ownerAgeBand = ownerAgeBand;
+            return this;
+        }
+
+        public Builder ownerAgeBand(PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand ownerAgeBand) {
+            this.ownerAgeBand = Optional.ofNullable(ownerAgeBand);
+            return this;
+        }
+
+        public Builder ownerAgeBand(
+                Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand> ownerAgeBand) {
+            if (ownerAgeBand.isNull()) {
+                this.ownerAgeBand = null;
+            } else if (ownerAgeBand.isEmpty()) {
+                this.ownerAgeBand = Optional.empty();
+            } else {
+                this.ownerAgeBand = Optional.of(ownerAgeBand.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The 10th percentile of paid volume per business that sold.</p>
+         */
+        @JsonSetter(value = "p10_gross_revenue", nulls = Nulls.SKIP)
+        public Builder p10GrossRevenue(Optional<Money> p10GrossRevenue) {
+            this.p10GrossRevenue = p10GrossRevenue;
+            return this;
+        }
+
+        public Builder p10GrossRevenue(Money p10GrossRevenue) {
+            this.p10GrossRevenue = Optional.ofNullable(p10GrossRevenue);
+            return this;
+        }
+
+        public Builder p10GrossRevenue(Nullable<Money> p10GrossRevenue) {
+            if (p10GrossRevenue.isNull()) {
+                this.p10GrossRevenue = null;
+            } else if (p10GrossRevenue.isEmpty()) {
+                this.p10GrossRevenue = Optional.empty();
+            } else {
+                this.p10GrossRevenue = Optional.of(p10GrossRevenue.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The 25th percentile of paid volume per business that sold.</p>
+         */
+        @JsonSetter(value = "p25_gross_revenue", nulls = Nulls.SKIP)
+        public Builder p25GrossRevenue(Optional<Money> p25GrossRevenue) {
+            this.p25GrossRevenue = p25GrossRevenue;
+            return this;
+        }
+
+        public Builder p25GrossRevenue(Money p25GrossRevenue) {
+            this.p25GrossRevenue = Optional.ofNullable(p25GrossRevenue);
+            return this;
+        }
+
+        public Builder p25GrossRevenue(Nullable<Money> p25GrossRevenue) {
+            if (p25GrossRevenue.isNull()) {
+                this.p25GrossRevenue = null;
+            } else if (p25GrossRevenue.isEmpty()) {
+                this.p25GrossRevenue = Optional.empty();
+            } else {
+                this.p25GrossRevenue = Optional.of(p25GrossRevenue.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The 75th percentile of paid volume per business that sold.</p>
+         */
+        @JsonSetter(value = "p75_gross_revenue", nulls = Nulls.SKIP)
+        public Builder p75GrossRevenue(Optional<Money> p75GrossRevenue) {
+            this.p75GrossRevenue = p75GrossRevenue;
+            return this;
+        }
+
+        public Builder p75GrossRevenue(Money p75GrossRevenue) {
+            this.p75GrossRevenue = Optional.ofNullable(p75GrossRevenue);
+            return this;
+        }
+
+        public Builder p75GrossRevenue(Nullable<Money> p75GrossRevenue) {
+            if (p75GrossRevenue.isNull()) {
+                this.p75GrossRevenue = null;
+            } else if (p75GrossRevenue.isEmpty()) {
+                this.p75GrossRevenue = Optional.empty();
+            } else {
+                this.p75GrossRevenue = Optional.of(p75GrossRevenue.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The 90th percentile of paid volume per business that sold.</p>
+         */
+        @JsonSetter(value = "p90_gross_revenue", nulls = Nulls.SKIP)
+        public Builder p90GrossRevenue(Optional<Money> p90GrossRevenue) {
+            this.p90GrossRevenue = p90GrossRevenue;
+            return this;
+        }
+
+        public Builder p90GrossRevenue(Money p90GrossRevenue) {
+            this.p90GrossRevenue = Optional.ofNullable(p90GrossRevenue);
+            return this;
+        }
+
+        public Builder p90GrossRevenue(Nullable<Money> p90GrossRevenue) {
+            if (p90GrossRevenue.isNull()) {
+                this.p90GrossRevenue = null;
+            } else if (p90GrossRevenue.isEmpty()) {
+                this.p90GrossRevenue = Optional.empty();
+            } else {
+                this.p90GrossRevenue = Optional.of(p90GrossRevenue.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Of those checkouts, the ones where a payment was submitted.</p>
+         */
+        @JsonSetter(value = "payment_started", nulls = Nulls.SKIP)
+        public Builder paymentStarted(Optional<Integer> paymentStarted) {
+            this.paymentStarted = paymentStarted;
+            return this;
+        }
+
+        public Builder paymentStarted(Integer paymentStarted) {
+            this.paymentStarted = Optional.ofNullable(paymentStarted);
+            return this;
+        }
+
+        public Builder paymentStarted(Nullable<Integer> paymentStarted) {
+            if (paymentStarted.isNull()) {
+                this.paymentStarted = null;
+            } else if (paymentStarted.isEmpty()) {
+                this.paymentStarted = Optional.empty();
+            } else {
+                this.paymentStarted = Optional.of(paymentStarted.get());
+            }
+            return this;
+        }
+
         /**
          * <p>Paid payments.</p>
          */
@@ -897,6 +1637,33 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
                 this.payments = Optional.empty();
             } else {
                 this.payments = Optional.of(payments.get());
+            }
+            return this;
+        }
+
+        @JsonSetter(value = "payments_per_customer_band", nulls = Nulls.SKIP)
+        public Builder paymentsPerCustomerBand(
+                Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand>
+                        paymentsPerCustomerBand) {
+            this.paymentsPerCustomerBand = paymentsPerCustomerBand;
+            return this;
+        }
+
+        public Builder paymentsPerCustomerBand(
+                PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand paymentsPerCustomerBand) {
+            this.paymentsPerCustomerBand = Optional.ofNullable(paymentsPerCustomerBand);
+            return this;
+        }
+
+        public Builder paymentsPerCustomerBand(
+                Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand>
+                        paymentsPerCustomerBand) {
+            if (paymentsPerCustomerBand.isNull()) {
+                this.paymentsPerCustomerBand = null;
+            } else if (paymentsPerCustomerBand.isEmpty()) {
+                this.paymentsPerCustomerBand = Optional.empty();
+            } else {
+                this.paymentsPerCustomerBand = Optional.of(paymentsPerCustomerBand.get());
             }
             return this;
         }
@@ -951,6 +1718,33 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
             return this;
         }
 
+        @JsonSetter(value = "products_per_business_band", nulls = Nulls.SKIP)
+        public Builder productsPerBusinessBand(
+                Optional<PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand>
+                        productsPerBusinessBand) {
+            this.productsPerBusinessBand = productsPerBusinessBand;
+            return this;
+        }
+
+        public Builder productsPerBusinessBand(
+                PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand productsPerBusinessBand) {
+            this.productsPerBusinessBand = Optional.ofNullable(productsPerBusinessBand);
+            return this;
+        }
+
+        public Builder productsPerBusinessBand(
+                Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand>
+                        productsPerBusinessBand) {
+            if (productsPerBusinessBand.isNull()) {
+                this.productsPerBusinessBand = null;
+            } else if (productsPerBusinessBand.isEmpty()) {
+                this.productsPerBusinessBand = Optional.empty();
+            } else {
+                this.productsPerBusinessBand = Optional.of(productsPerBusinessBand.get());
+            }
+            return this;
+        }
+
         /**
          * <p>Share of customers who paid more than once, as a fraction.</p>
          */
@@ -976,6 +1770,31 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
             return this;
         }
 
+        /**
+         * <p>Market opportunity score from 0 to 100. It weighs business earnings, businesses above $1,000 per month, customer growth, competition, and newcomers.</p>
+         */
+        @JsonSetter(value = "whop_index", nulls = Nulls.SKIP)
+        public Builder whopIndex(Optional<Integer> whopIndex) {
+            this.whopIndex = whopIndex;
+            return this;
+        }
+
+        public Builder whopIndex(Integer whopIndex) {
+            this.whopIndex = Optional.ofNullable(whopIndex);
+            return this;
+        }
+
+        public Builder whopIndex(Nullable<Integer> whopIndex) {
+            if (whopIndex.isNull()) {
+                this.whopIndex = null;
+            } else if (whopIndex.isEmpty()) {
+                this.whopIndex = Optional.empty();
+            } else {
+                this.whopIndex = Optional.of(whopIndex.get());
+            }
+            return this;
+        }
+
         public PlatformTrendsReportsResponseDataReportsItemRowsItem build() {
             return new PlatformTrendsReportsResponseDataReportsItemRowsItem(
                     accountCountry,
@@ -983,19 +1802,35 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
                     avgBusinessAge,
                     avgCustomerAge,
                     avgOwnerAge,
+                    businessAgeBand,
                     businessType,
                     businesses,
+                    checkoutConversion,
+                    checkouts,
+                    completedCheckouts,
+                    customerAgeBand,
                     customerCountry,
                     customers,
                     grossRevenue,
                     industryType,
+                    industryTypeGroup,
                     medianGrossRevenue,
                     newBusinesses,
                     newCustomers,
+                    orderValueBand,
+                    ownerAgeBand,
+                    p10GrossRevenue,
+                    p25GrossRevenue,
+                    p75GrossRevenue,
+                    p90GrossRevenue,
+                    paymentStarted,
                     payments,
+                    paymentsPerCustomerBand,
                     productCategory,
                     products,
+                    productsPerBusinessBand,
                     repeatRate,
+                    whopIndex,
                     additionalProperties);
         }
 
@@ -1006,19 +1841,35 @@ public final class PlatformTrendsReportsResponseDataReportsItemRowsItem {
                     || key.equalsIgnoreCase("avg_business_age")
                     || key.equalsIgnoreCase("avg_customer_age")
                     || key.equalsIgnoreCase("avg_owner_age")
+                    || key.equalsIgnoreCase("business_age_band")
                     || key.equalsIgnoreCase("business_type")
                     || key.equalsIgnoreCase("businesses")
+                    || key.equalsIgnoreCase("checkout_conversion")
+                    || key.equalsIgnoreCase("checkouts")
+                    || key.equalsIgnoreCase("completed_checkouts")
+                    || key.equalsIgnoreCase("customer_age_band")
                     || key.equalsIgnoreCase("customer_country")
                     || key.equalsIgnoreCase("customers")
                     || key.equalsIgnoreCase("gross_revenue")
                     || key.equalsIgnoreCase("industry_type")
+                    || key.equalsIgnoreCase("industry_type_group")
                     || key.equalsIgnoreCase("median_gross_revenue")
                     || key.equalsIgnoreCase("new_businesses")
                     || key.equalsIgnoreCase("new_customers")
+                    || key.equalsIgnoreCase("order_value_band")
+                    || key.equalsIgnoreCase("owner_age_band")
+                    || key.equalsIgnoreCase("p10_gross_revenue")
+                    || key.equalsIgnoreCase("p25_gross_revenue")
+                    || key.equalsIgnoreCase("p75_gross_revenue")
+                    || key.equalsIgnoreCase("p90_gross_revenue")
+                    || key.equalsIgnoreCase("payment_started")
                     || key.equalsIgnoreCase("payments")
+                    || key.equalsIgnoreCase("payments_per_customer_band")
                     || key.equalsIgnoreCase("product_category")
                     || key.equalsIgnoreCase("products")
-                    || key.equalsIgnoreCase("repeat_rate")) {
+                    || key.equalsIgnoreCase("products_per_business_band")
+                    || key.equalsIgnoreCase("repeat_rate")
+                    || key.equalsIgnoreCase("whop_index")) {
                 return;
             }
             this.additionalProperties.put(key, value);
