@@ -1,6 +1,6 @@
 # Moving to the regenerated Java client
 
-The client follows the public API contract dated `2026-11-13-1`. Review generated request and response types when updating an existing integration.
+The client follows the public API contract it was generated against, and its builders send that contract's date as `Api-Version-Date`. Review generated request and response types when updating an existing integration.
 
 ## Choosing an environment
 

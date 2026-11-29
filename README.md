@@ -43,7 +43,7 @@ public class ReadProducts {
                 .build()) {
             int count = client.products()
                     .list(ListProductsRequest.builder().first(1).build())
-                    .getData().size();
+                    .getItems().size();
             System.out.println(count);
         }
     }
@@ -58,6 +58,7 @@ Keep business API keys on your server.
 
 `WebhookVerifier.unwrap` checks the signature Whop sends with every webhook delivery and returns the parsed body.
 
+<!-- snippet context: byte[] rawBody, java.util.Map<String, java.util.List<String>> headers, String webhookSecret -->
 ```java
 import com.fasterxml.jackson.databind.JsonNode;
 import com.whop.api.helpers.WebhookVerifier;
@@ -71,6 +72,7 @@ Pass the raw request body, its headers and the endpoint's `ws_` signing secret e
 
 A live read answers now and again each time its answer changes. `Whop` is a `WhopApiClient` whose resource clients carry `watch` and `waitFor` beside each live read; both take exactly the read's parameters.
 
+<!-- snippet context: String apiKey -->
 ```java
 import com.whop.api.Whop;
 import com.whop.api.WhopApiClient;
