@@ -219,7 +219,7 @@ public final class PostTransferFailedPayloadData {
     }
 
     /**
-     * @return Current transfer status. A transfer can be created <code>processing</code> and settle a few seconds later; poll Retrieve Transfer or listen for the <code>transfer.completed</code> and <code>transfer.failed</code> webhooks instead of treating the create response as final. <code>succeeded</code> and <code>failed</code> are final.
+     * @return Current transfer status. A transfer can be created <code>processing</code>. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the <code>transfer.completed</code> and <code>transfer.failed</code> webhooks instead of treating the create response as final. <code>succeeded</code> and <code>failed</code> are final.
      */
     @JsonProperty("status")
     public PostTransferFailedPayloadDataStatus getStatus() {
@@ -401,7 +401,7 @@ public final class PostTransferFailedPayloadData {
 
     public interface StatusStage {
         /**
-         * <p>Current transfer status. A transfer can be created <code>processing</code> and settle a few seconds later; poll Retrieve Transfer or listen for the <code>transfer.completed</code> and <code>transfer.failed</code> webhooks instead of treating the create response as final. <code>succeeded</code> and <code>failed</code> are final.</p>
+         * <p>Current transfer status. A transfer can be created <code>processing</code>. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the <code>transfer.completed</code> and <code>transfer.failed</code> webhooks instead of treating the create response as final. <code>succeeded</code> and <code>failed</code> are final.</p>
          */
         TrackingUrlStage status(@NotNull PostTransferFailedPayloadDataStatus status);
     }
@@ -614,7 +614,7 @@ public final class PostTransferFailedPayloadData {
         }
 
         /**
-         * <p>Current transfer status. A transfer can be created <code>processing</code> and settle a few seconds later; poll Retrieve Transfer or listen for the <code>transfer.completed</code> and <code>transfer.failed</code> webhooks instead of treating the create response as final. <code>succeeded</code> and <code>failed</code> are final.</p>
+         * <p>Current transfer status. A transfer can be created <code>processing</code>. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the <code>transfer.completed</code> and <code>transfer.failed</code> webhooks instead of treating the create response as final. <code>succeeded</code> and <code>failed</code> are final.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
