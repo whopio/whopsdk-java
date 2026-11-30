@@ -34,6 +34,8 @@ public final class ExperimentArmResults {
 
     private final Optional<Map<String, Optional<String>>> params;
 
+    private final Optional<Integer> sampleSize;
+
     private final Optional<Boolean> statisticallySignificant;
 
     private final Optional<Double> value;
@@ -46,6 +48,7 @@ public final class ExperimentArmResults {
             Optional<Double> liftPercentage,
             Optional<Double> liftUnit,
             Optional<Map<String, Optional<String>>> params,
+            Optional<Integer> sampleSize,
             Optional<Boolean> statisticallySignificant,
             Optional<Double> value,
             Map<String, Object> additionalProperties) {
@@ -54,6 +57,7 @@ public final class ExperimentArmResults {
         this.liftPercentage = liftPercentage;
         this.liftUnit = liftUnit;
         this.params = params;
+        this.sampleSize = sampleSize;
         this.statisticallySignificant = statisticallySignificant;
         this.value = value;
         this.additionalProperties = additionalProperties;
@@ -115,6 +119,17 @@ public final class ExperimentArmResults {
     }
 
     /**
+     * @return How many entered the measure on this arm, such as the visitors shown this version for a funnel. <code>null</code> when the measure has no such count.
+     */
+    @JsonIgnore
+    public Optional<Integer> getSampleSize() {
+        if (sampleSize == null) {
+            return Optional.empty();
+        }
+        return sampleSize;
+    }
+
+    /**
      * @return Whether <code>lift_confidence_interval</code> excludes zero, so the lift is unlikely to be noise. <code>false</code> while the interval is unknown. <code>null</code> on the control.
      */
     @JsonIgnore
@@ -167,6 +182,12 @@ public final class ExperimentArmResults {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("sample_size")
+    private Optional<Integer> _getSampleSize() {
+        return sampleSize;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("statistically_significant")
     private Optional<Boolean> _getStatisticallySignificant() {
         return statisticallySignificant;
@@ -195,6 +216,7 @@ public final class ExperimentArmResults {
                 && liftPercentage.equals(other.liftPercentage)
                 && liftUnit.equals(other.liftUnit)
                 && params.equals(other.params)
+                && sampleSize.equals(other.sampleSize)
                 && statisticallySignificant.equals(other.statisticallySignificant)
                 && value.equals(other.value);
     }
@@ -207,6 +229,7 @@ public final class ExperimentArmResults {
                 this.liftPercentage,
                 this.liftUnit,
                 this.params,
+                this.sampleSize,
                 this.statisticallySignificant,
                 this.value);
     }
@@ -232,6 +255,8 @@ public final class ExperimentArmResults {
 
         private Optional<Map<String, Optional<String>>> params = Optional.empty();
 
+        private Optional<Integer> sampleSize = Optional.empty();
+
         private Optional<Boolean> statisticallySignificant = Optional.empty();
 
         private Optional<Double> value = Optional.empty();
@@ -246,6 +271,7 @@ public final class ExperimentArmResults {
             liftPercentage(other.getLiftPercentage());
             liftUnit(other.getLiftUnit());
             params(other.getParams());
+            sampleSize(other.getSampleSize());
             statisticallySignificant(other.getStatisticallySignificant());
             value(other.getValue());
             return this;
@@ -377,6 +403,31 @@ public final class ExperimentArmResults {
         }
 
         /**
+         * <p>How many entered the measure on this arm, such as the visitors shown this version for a funnel. <code>null</code> when the measure has no such count.</p>
+         */
+        @JsonSetter(value = "sample_size", nulls = Nulls.SKIP)
+        public Builder sampleSize(Optional<Integer> sampleSize) {
+            this.sampleSize = sampleSize;
+            return this;
+        }
+
+        public Builder sampleSize(Integer sampleSize) {
+            this.sampleSize = Optional.ofNullable(sampleSize);
+            return this;
+        }
+
+        public Builder sampleSize(Nullable<Integer> sampleSize) {
+            if (sampleSize.isNull()) {
+                this.sampleSize = null;
+            } else if (sampleSize.isEmpty()) {
+                this.sampleSize = Optional.empty();
+            } else {
+                this.sampleSize = Optional.of(sampleSize.get());
+            }
+            return this;
+        }
+
+        /**
          * <p>Whether <code>lift_confidence_interval</code> excludes zero, so the lift is unlikely to be noise. <code>false</code> while the interval is unknown. <code>null</code> on the control.</p>
          */
         @JsonSetter(value = "statistically_significant", nulls = Nulls.SKIP)
@@ -433,6 +484,7 @@ public final class ExperimentArmResults {
                     liftPercentage,
                     liftUnit,
                     params,
+                    sampleSize,
                     statisticallySignificant,
                     value,
                     additionalProperties);
@@ -445,6 +497,7 @@ public final class ExperimentArmResults {
                     || key.equalsIgnoreCase("lift_percentage")
                     || key.equalsIgnoreCase("lift_unit")
                     || key.equalsIgnoreCase("params")
+                    || key.equalsIgnoreCase("sample_size")
                     || key.equalsIgnoreCase("statistically_significant")
                     || key.equalsIgnoreCase("value")) {
                 return;
