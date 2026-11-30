@@ -7,6 +7,8 @@ import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.resources.accesstokens.requests.CreateAccessTokensRequest;
+import com.whop.api.resources.accesstokens.requests.IdentityAccessTokensRequest;
+import com.whop.api.resources.accesstokens.types.IdentityAccessTokensResponse;
 import com.whop.api.types.AccessToken;
 import java.util.concurrent.CompletableFuture;
 
@@ -75,6 +77,37 @@ public class AsyncAccessTokensClient {
     public CompletableFuture<AccessToken> create(CreateAccessTokensRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<AccessToken>> rawFuture = this.rawClient.create(request, requestOptions);
         CompletableFuture<AccessToken> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Creates a short-lived OIDC identity token for the app, account, or user that owns your API key. Send it to a service outside Whop to prove who is calling, with no shared secret. The <code>runtime</code> claim says where your code runs. It is <code>whop</code> when your app's server on Whop hosting created the token, and <code>external</code> for an API key used anywhere else. A <code>whop</code> token also has <code>env</code>, which is <code>production</code> for the live build and <code>preview</code> for any other build, and <code>app_build_id</code>, the build that runs. The <code>sub</code> claim joins these as <code>key:value</code> segments, from the runtime to the environment. An app on Whop hosting gets <code>runtime:whop:account:biz_xxxxxxxxxxxxx:app:app_xxxxxxxxxxxxx:env:production</code>. The same app's API key used anywhere else gets <code>runtime:external:account:biz_xxxxxxxxxxxxx:app:app_xxxxxxxxxxxxx</code>. An account API key gets <code>runtime:external:account:biz_xxxxxxxxxxxxx</code>, and a user API key gets <code>runtime:external:user:user_xxxxxxxxxxxxx</code>. A service that matches a subject by prefix must end the prefix on a full segment and its <code>:</code>. The <code>account_id</code>, <code>app_id</code> and <code>user_id</code> claims carry the same IDs one by one. The <code>typ</code> claim is always <code>identity</code>, which no other Whop token carries. The <code>api_key_id</code> claim is the API key that created the token. The <code>iss</code> claim is <code>https://api.whop.com</code>, and the service finds the signing keys through <code>https://api.whop.com/.well-known/openid-configuration</code>. Your app's server on Whop hosting can call this endpoint with no key of its own. A session, an OAuth token, or a token created from an API key cannot create an identity token.
+     */
+    public CompletableFuture<IdentityAccessTokensResponse> identity(IdentityAccessTokensRequest request) {
+        CompletableFuture<WhopApiHttpResponse<IdentityAccessTokensResponse>> rawFuture =
+                this.rawClient.identity(request);
+        CompletableFuture<IdentityAccessTokensResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Creates a short-lived OIDC identity token for the app, account, or user that owns your API key. Send it to a service outside Whop to prove who is calling, with no shared secret. The <code>runtime</code> claim says where your code runs. It is <code>whop</code> when your app's server on Whop hosting created the token, and <code>external</code> for an API key used anywhere else. A <code>whop</code> token also has <code>env</code>, which is <code>production</code> for the live build and <code>preview</code> for any other build, and <code>app_build_id</code>, the build that runs. The <code>sub</code> claim joins these as <code>key:value</code> segments, from the runtime to the environment. An app on Whop hosting gets <code>runtime:whop:account:biz_xxxxxxxxxxxxx:app:app_xxxxxxxxxxxxx:env:production</code>. The same app's API key used anywhere else gets <code>runtime:external:account:biz_xxxxxxxxxxxxx:app:app_xxxxxxxxxxxxx</code>. An account API key gets <code>runtime:external:account:biz_xxxxxxxxxxxxx</code>, and a user API key gets <code>runtime:external:user:user_xxxxxxxxxxxxx</code>. A service that matches a subject by prefix must end the prefix on a full segment and its <code>:</code>. The <code>account_id</code>, <code>app_id</code> and <code>user_id</code> claims carry the same IDs one by one. The <code>typ</code> claim is always <code>identity</code>, which no other Whop token carries. The <code>api_key_id</code> claim is the API key that created the token. The <code>iss</code> claim is <code>https://api.whop.com</code>, and the service finds the signing keys through <code>https://api.whop.com/.well-known/openid-configuration</code>. Your app's server on Whop hosting can call this endpoint with no key of its own. A session, an OAuth token, or a token created from an API key cannot create an identity token.
+     */
+    public CompletableFuture<IdentityAccessTokensResponse> identity(
+            IdentityAccessTokensRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<IdentityAccessTokensResponse>> rawFuture =
+                this.rawClient.identity(request, requestOptions);
+        CompletableFuture<IdentityAccessTokensResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

@@ -55,6 +55,8 @@ src/main/java/com/whop/api/resources/accesstokens/AsyncAccessTokensClient.java
 src/main/java/com/whop/api/resources/accesstokens/AsyncRawAccessTokensClient.java
 src/main/java/com/whop/api/resources/accesstokens/RawAccessTokensClient.java
 src/main/java/com/whop/api/resources/accesstokens/requests/CreateAccessTokensRequest.java
+src/main/java/com/whop/api/resources/accesstokens/requests/IdentityAccessTokensRequest.java
+src/main/java/com/whop/api/resources/accesstokens/types/IdentityAccessTokensResponse.java
 src/main/java/com/whop/api/resources/accountlinks/AccountLinksClient.java
 src/main/java/com/whop/api/resources/accountlinks/AsyncAccountLinksClient.java
 src/main/java/com/whop/api/resources/accountlinks/AsyncRawAccountLinksClient.java

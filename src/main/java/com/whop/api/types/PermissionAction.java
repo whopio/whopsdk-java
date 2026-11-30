@@ -497,6 +497,9 @@ public final class PermissionAction {
 
     public static final PermissionAction PAYMENT_CHARGE = new PermissionAction(Value.PAYMENT_CHARGE, "payment:charge");
 
+    public static final PermissionAction IDENTITY_TOKEN_CREATE =
+            new PermissionAction(Value.IDENTITY_TOKEN_CREATE, "identity_token:create");
+
     public static final PermissionAction DEVELOPER_MANAGE_BUILDS =
             new PermissionAction(Value.DEVELOPER_MANAGE_BUILDS, "developer:manage_builds");
 
@@ -1240,6 +1243,8 @@ public final class PermissionAction {
                 return visitor.visitContentRewardsBasicRead();
             case PAYMENT_CHARGE:
                 return visitor.visitPaymentCharge();
+            case IDENTITY_TOKEN_CREATE:
+                return visitor.visitIdentityTokenCreate();
             case DEVELOPER_MANAGE_BUILDS:
                 return visitor.visitDeveloperManageBuilds();
             case CRYPTO_WALLET_SWAP:
@@ -1847,6 +1852,8 @@ public final class PermissionAction {
                 return CONTENT_REWARDS_BASIC_READ;
             case "payment:charge":
                 return PAYMENT_CHARGE;
+            case "identity_token:create":
+                return IDENTITY_TOKEN_CREATE;
             case "developer:manage_builds":
                 return DEVELOPER_MANAGE_BUILDS;
             case "crypto_wallet:swap":
@@ -2372,6 +2379,8 @@ public final class PermissionAction {
         IDENTITY_READ,
 
         IDENTITY_WRITE,
+
+        IDENTITY_TOKEN_CREATE,
 
         INCORPORATION_READ,
 
@@ -2974,6 +2983,8 @@ public final class PermissionAction {
         T visitIdentityRead();
 
         T visitIdentityWrite();
+
+        T visitIdentityTokenCreate();
 
         T visitIncorporationRead();
 
