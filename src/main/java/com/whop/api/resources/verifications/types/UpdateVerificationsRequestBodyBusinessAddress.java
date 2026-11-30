@@ -47,6 +47,8 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
 
     private final Optional<String> placeOfIncorporation;
 
+    private final Optional<Boolean> quote;
+
     private final Optional<String> registrationNumber;
 
     private final Optional<List<UpdateVerificationsRequestBodyBusinessAddressRequestedInformationItem>>
@@ -70,6 +72,7 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
             Optional<List<UpdateVerificationsRequestBodyBusinessAddressOwnersItem>> owners,
             Optional<String> phone,
             Optional<String> placeOfIncorporation,
+            Optional<Boolean> quote,
             Optional<String> registrationNumber,
             Optional<List<UpdateVerificationsRequestBodyBusinessAddressRequestedInformationItem>> requestedInformation,
             Optional<String> taxIdentificationNumber,
@@ -87,6 +90,7 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
         this.owners = owners;
         this.phone = phone;
         this.placeOfIncorporation = placeOfIncorporation;
+        this.quote = quote;
         this.registrationNumber = registrationNumber;
         this.requestedInformation = requestedInformation;
         this.taxIdentificationNumber = taxIdentificationNumber;
@@ -198,6 +202,14 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
     }
 
     /**
+     * @return When <code>true</code>, checks the <code>requested_information</code> answers and does not submit them. Each answered item in the response gets a <code>quote</code>. Other fields in the request are ignored.
+     */
+    @JsonProperty("quote")
+    public Optional<Boolean> getQuote() {
+        return quote;
+    }
+
+    /**
      * @return Number the business was registered under in its place of incorporation, such as a state file number in the US or a Company Number in the UK. Sent to the verification provider and returned in the response; <code>requested_information</code> asks for it while it is still missing.
      */
     @JsonProperty("registration_number")
@@ -248,6 +260,7 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
                 && owners.equals(other.owners)
                 && phone.equals(other.phone)
                 && placeOfIncorporation.equals(other.placeOfIncorporation)
+                && quote.equals(other.quote)
                 && registrationNumber.equals(other.registrationNumber)
                 && requestedInformation.equals(other.requestedInformation)
                 && taxIdentificationNumber.equals(other.taxIdentificationNumber);
@@ -269,6 +282,7 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
                 this.owners,
                 this.phone,
                 this.placeOfIncorporation,
+                this.quote,
                 this.registrationNumber,
                 this.requestedInformation,
                 this.taxIdentificationNumber);
@@ -312,6 +326,8 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
 
         private Optional<String> placeOfIncorporation = Optional.empty();
 
+        private Optional<Boolean> quote = Optional.empty();
+
         private Optional<String> registrationNumber = Optional.empty();
 
         private Optional<List<UpdateVerificationsRequestBodyBusinessAddressRequestedInformationItem>>
@@ -337,6 +353,7 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
             owners(other.getOwners());
             phone(other.getPhone());
             placeOfIncorporation(other.getPlaceOfIncorporation());
+            quote(other.getQuote());
             registrationNumber(other.getRegistrationNumber());
             requestedInformation(other.getRequestedInformation());
             taxIdentificationNumber(other.getTaxIdentificationNumber());
@@ -527,6 +544,20 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
         }
 
         /**
+         * <p>When <code>true</code>, checks the <code>requested_information</code> answers and does not submit them. Each answered item in the response gets a <code>quote</code>. Other fields in the request are ignored.</p>
+         */
+        @JsonSetter(value = "quote", nulls = Nulls.SKIP)
+        public Builder quote(Optional<Boolean> quote) {
+            this.quote = quote;
+            return this;
+        }
+
+        public Builder quote(Boolean quote) {
+            this.quote = Optional.ofNullable(quote);
+            return this;
+        }
+
+        /**
          * <p>Number the business was registered under in its place of incorporation, such as a state file number in the US or a Company Number in the UK. Sent to the verification provider and returned in the response; <code>requested_information</code> asks for it while it is still missing.</p>
          */
         @JsonSetter(value = "registration_number", nulls = Nulls.SKIP)
@@ -586,6 +617,7 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
                     owners,
                     phone,
                     placeOfIncorporation,
+                    quote,
                     registrationNumber,
                     requestedInformation,
                     taxIdentificationNumber,
@@ -607,6 +639,7 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
                     || key.equalsIgnoreCase("owners")
                     || key.equalsIgnoreCase("phone")
                     || key.equalsIgnoreCase("place_of_incorporation")
+                    || key.equalsIgnoreCase("quote")
                     || key.equalsIgnoreCase("registration_number")
                     || key.equalsIgnoreCase("requested_information")
                     || key.equalsIgnoreCase("tax_identification_number")) {

@@ -43,6 +43,8 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
 
     private final Optional<List<String>> options;
 
+    private final Optional<ListVerificationsResponseDataItemRequestedInformationItemQuote> quote;
+
     private final String requirement;
 
     private final Optional<ListVerificationsResponseDataItemRequestedInformationItemResponseType> responseType;
@@ -72,6 +74,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
             String label,
             Optional<Boolean> optional,
             Optional<List<String>> options,
+            Optional<ListVerificationsResponseDataItemRequestedInformationItemQuote> quote,
             String requirement,
             Optional<ListVerificationsResponseDataItemRequestedInformationItemResponseType> responseType,
             Optional<ListVerificationsResponseDataItemRequestedInformationItemSelectionMode> selectionMode,
@@ -91,6 +94,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
         this.label = label;
         this.optional = optional;
         this.options = options;
+        this.quote = quote;
         this.requirement = requirement;
         this.responseType = responseType;
         this.selectionMode = selectionMode;
@@ -183,6 +187,14 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
     }
 
     /**
+     * @return How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>quote</code> set to <code>true</code>.
+     */
+    @JsonProperty("quote")
+    public Optional<ListVerificationsResponseDataItemRequestedInformationItemQuote> getQuote() {
+        return quote;
+    }
+
+    /**
      * @return What is needed: a document name such as <code>bank_statement</code>, or a field key such as <code>ssn</code> or <code>identity_document</code>. Handle unrecognized values by <code>type</code>.
      */
     @JsonProperty("requirement")
@@ -269,6 +281,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
                 && label.equals(other.label)
                 && optional.equals(other.optional)
                 && options.equals(other.options)
+                && quote.equals(other.quote)
                 && requirement.equals(other.requirement)
                 && responseType.equals(other.responseType)
                 && selectionMode.equals(other.selectionMode)
@@ -292,6 +305,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
                 this.label,
                 this.optional,
                 this.options,
+                this.quote,
                 this.requirement,
                 this.responseType,
                 this.selectionMode,
@@ -405,6 +419,13 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
         _FinalStage options(List<String> options);
 
         /**
+         * <p>How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>quote</code> set to <code>true</code>.</p>
+         */
+        _FinalStage quote(Optional<ListVerificationsResponseDataItemRequestedInformationItemQuote> quote);
+
+        _FinalStage quote(ListVerificationsResponseDataItemRequestedInformationItemQuote quote);
+
+        /**
          * <p>Optional native input format for a text response.</p>
          */
         _FinalStage responseType(
@@ -473,6 +494,8 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
         private Optional<ListVerificationsResponseDataItemRequestedInformationItemResponseType> responseType =
                 Optional.empty();
 
+        private Optional<ListVerificationsResponseDataItemRequestedInformationItemQuote> quote = Optional.empty();
+
         private Optional<List<String>> options = Optional.empty();
 
         private Optional<Boolean> optional = Optional.empty();
@@ -506,6 +529,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
             label(other.getLabel());
             optional(other.getOptional());
             options(other.getOptions());
+            quote(other.getQuote());
             requirement(other.getRequirement());
             responseType(other.getResponseType());
             selectionMode(other.getSelectionMode());
@@ -686,6 +710,26 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
         }
 
         /**
+         * <p>How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>quote</code> set to <code>true</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage quote(ListVerificationsResponseDataItemRequestedInformationItemQuote quote) {
+            this.quote = Optional.ofNullable(quote);
+            return this;
+        }
+
+        /**
+         * <p>How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>quote</code> set to <code>true</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "quote", nulls = Nulls.SKIP)
+        public _FinalStage quote(Optional<ListVerificationsResponseDataItemRequestedInformationItemQuote> quote) {
+            this.quote = quote;
+            return this;
+        }
+
+        /**
          * <p>The values <code>value</code> may take on a <code>select</code> item. On an <code>id_document</code> item these are the ID types accepted, and the chosen one decides which <code>documents</code> slots to send. Absent when the item has no choice to make.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -859,6 +903,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
                     label,
                     optional,
                     options,
+                    quote,
                     requirement,
                     responseType,
                     selectionMode,
@@ -882,6 +927,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
                     || key.equalsIgnoreCase("label")
                     || key.equalsIgnoreCase("optional")
                     || key.equalsIgnoreCase("options")
+                    || key.equalsIgnoreCase("quote")
                     || key.equalsIgnoreCase("requirement")
                     || key.equalsIgnoreCase("response_type")
                     || key.equalsIgnoreCase("selection_mode")

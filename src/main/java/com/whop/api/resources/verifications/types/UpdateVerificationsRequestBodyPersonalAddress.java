@@ -39,6 +39,8 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
 
     private final Optional<String> phone;
 
+    private final Optional<Boolean> quote;
+
     private final Optional<List<UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem>>
             requestedInformation;
 
@@ -56,6 +58,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
             Optional<String> lastName,
             Optional<UpdateVerificationsRequestBodyPersonalAddressPersonalAddress> personalAddress,
             Optional<String> phone,
+            Optional<Boolean> quote,
             Optional<List<UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem>> requestedInformation,
             Optional<String> taxIdentificationNumber,
             Map<String, Object> additionalProperties) {
@@ -68,6 +71,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
         this.lastName = lastName;
         this.personalAddress = personalAddress;
         this.phone = phone;
+        this.quote = quote;
         this.requestedInformation = requestedInformation;
         this.taxIdentificationNumber = taxIdentificationNumber;
         this.additionalProperties = additionalProperties;
@@ -140,6 +144,14 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
     }
 
     /**
+     * @return When <code>true</code>, checks the <code>requested_information</code> answers and does not submit them. Each answered item in the response gets a <code>quote</code>. Other fields in the request are ignored.
+     */
+    @JsonProperty("quote")
+    public Optional<Boolean> getQuote() {
+        return quote;
+    }
+
+    /**
      * @return Answers to items in <code>requested_information</code>. Each entry pairs the item <code>id</code> with one answer payload matching its <code>type</code>.
      */
     @JsonProperty("requested_information")
@@ -178,6 +190,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
                 && lastName.equals(other.lastName)
                 && personalAddress.equals(other.personalAddress)
                 && phone.equals(other.phone)
+                && quote.equals(other.quote)
                 && requestedInformation.equals(other.requestedInformation)
                 && taxIdentificationNumber.equals(other.taxIdentificationNumber);
     }
@@ -194,6 +207,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
                 this.lastName,
                 this.personalAddress,
                 this.phone,
+                this.quote,
                 this.requestedInformation,
                 this.taxIdentificationNumber);
     }
@@ -228,6 +242,8 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
 
         private Optional<String> phone = Optional.empty();
 
+        private Optional<Boolean> quote = Optional.empty();
+
         private Optional<List<UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem>>
                 requestedInformation = Optional.empty();
 
@@ -247,6 +263,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
             lastName(other.getLastName());
             personalAddress(other.getPersonalAddress());
             phone(other.getPhone());
+            quote(other.getQuote());
             requestedInformation(other.getRequestedInformation());
             taxIdentificationNumber(other.getTaxIdentificationNumber());
             return this;
@@ -374,6 +391,20 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
         }
 
         /**
+         * <p>When <code>true</code>, checks the <code>requested_information</code> answers and does not submit them. Each answered item in the response gets a <code>quote</code>. Other fields in the request are ignored.</p>
+         */
+        @JsonSetter(value = "quote", nulls = Nulls.SKIP)
+        public Builder quote(Optional<Boolean> quote) {
+            this.quote = quote;
+            return this;
+        }
+
+        public Builder quote(Boolean quote) {
+            this.quote = Optional.ofNullable(quote);
+            return this;
+        }
+
+        /**
          * <p>Answers to items in <code>requested_information</code>. Each entry pairs the item <code>id</code> with one answer payload matching its <code>type</code>.</p>
          */
         @JsonSetter(value = "requested_information", nulls = Nulls.SKIP)
@@ -415,6 +446,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
                     lastName,
                     personalAddress,
                     phone,
+                    quote,
                     requestedInformation,
                     taxIdentificationNumber,
                     additionalProperties);
@@ -431,6 +463,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
                     || key.equalsIgnoreCase("last_name")
                     || key.equalsIgnoreCase("personal_address")
                     || key.equalsIgnoreCase("phone")
+                    || key.equalsIgnoreCase("quote")
                     || key.equalsIgnoreCase("requested_information")
                     || key.equalsIgnoreCase("tax_identification_number")) {
                 return;
