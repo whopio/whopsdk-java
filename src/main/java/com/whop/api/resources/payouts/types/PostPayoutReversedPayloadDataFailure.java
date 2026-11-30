@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.types.PayoutFailureLimit;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
@@ -28,6 +29,8 @@ public final class PostPayoutReversedPayloadDataFailure {
 
     private final Optional<OffsetDateTime> fundsReturnedAt;
 
+    private final Optional<PayoutFailureLimit> limit;
+
     private final Optional<String> message;
 
     private final Optional<PostPayoutReversedPayloadDataFailureNextStep> nextStep;
@@ -37,11 +40,13 @@ public final class PostPayoutReversedPayloadDataFailure {
     private PostPayoutReversedPayloadDataFailure(
             Optional<String> code,
             Optional<OffsetDateTime> fundsReturnedAt,
+            Optional<PayoutFailureLimit> limit,
             Optional<String> message,
             Optional<PostPayoutReversedPayloadDataFailureNextStep> nextStep,
             Map<String, Object> additionalProperties) {
         this.code = code;
         this.fundsReturnedAt = fundsReturnedAt;
+        this.limit = limit;
         this.message = message;
         this.nextStep = nextStep;
         this.additionalProperties = additionalProperties;
@@ -67,6 +72,17 @@ public final class PostPayoutReversedPayloadDataFailure {
             return Optional.empty();
         }
         return fundsReturnedAt;
+    }
+
+    /**
+     * @return The provider limit reached by the payout when <code>code</code> is <code>provider_daily_limit_reached</code>. <code>null</code> when the failure does not carry a limit.
+     */
+    @JsonIgnore
+    public Optional<PayoutFailureLimit> getLimit() {
+        if (limit == null) {
+            return Optional.empty();
+        }
+        return limit;
     }
 
     /**
@@ -104,6 +120,12 @@ public final class PostPayoutReversedPayloadDataFailure {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("limit")
+    private Optional<PayoutFailureLimit> _getLimit() {
+        return limit;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("message")
     private Optional<String> _getMessage() {
         return message;
@@ -130,13 +152,14 @@ public final class PostPayoutReversedPayloadDataFailure {
     private boolean equalTo(PostPayoutReversedPayloadDataFailure other) {
         return code.equals(other.code)
                 && fundsReturnedAt.equals(other.fundsReturnedAt)
+                && limit.equals(other.limit)
                 && message.equals(other.message)
                 && nextStep.equals(other.nextStep);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.code, this.fundsReturnedAt, this.message, this.nextStep);
+        return Objects.hash(this.code, this.fundsReturnedAt, this.limit, this.message, this.nextStep);
     }
 
     @java.lang.Override
@@ -154,6 +177,8 @@ public final class PostPayoutReversedPayloadDataFailure {
 
         private Optional<OffsetDateTime> fundsReturnedAt = Optional.empty();
 
+        private Optional<PayoutFailureLimit> limit = Optional.empty();
+
         private Optional<String> message = Optional.empty();
 
         private Optional<PostPayoutReversedPayloadDataFailureNextStep> nextStep = Optional.empty();
@@ -165,6 +190,7 @@ public final class PostPayoutReversedPayloadDataFailure {
         public Builder from(PostPayoutReversedPayloadDataFailure other) {
             code(other.getCode());
             fundsReturnedAt(other.getFundsReturnedAt());
+            limit(other.getLimit());
             message(other.getMessage());
             nextStep(other.getNextStep());
             return this;
@@ -221,6 +247,31 @@ public final class PostPayoutReversedPayloadDataFailure {
         }
 
         /**
+         * <p>The provider limit reached by the payout when <code>code</code> is <code>provider_daily_limit_reached</code>. <code>null</code> when the failure does not carry a limit.</p>
+         */
+        @JsonSetter(value = "limit", nulls = Nulls.SKIP)
+        public Builder limit(Optional<PayoutFailureLimit> limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        public Builder limit(PayoutFailureLimit limit) {
+            this.limit = Optional.ofNullable(limit);
+            return this;
+        }
+
+        public Builder limit(Nullable<PayoutFailureLimit> limit) {
+            if (limit.isNull()) {
+                this.limit = null;
+            } else if (limit.isEmpty()) {
+                this.limit = Optional.empty();
+            } else {
+                this.limit = Optional.of(limit.get());
+            }
+            return this;
+        }
+
+        /**
          * <p>Human-readable explanation of the failure. Callers holding <code>payout:destination:read</code> may receive text personalized to the destination. Other callers get the generic catalog message.</p>
          */
         @JsonSetter(value = "message", nulls = Nulls.SKIP)
@@ -272,13 +323,14 @@ public final class PostPayoutReversedPayloadDataFailure {
 
         public PostPayoutReversedPayloadDataFailure build() {
             return new PostPayoutReversedPayloadDataFailure(
-                    code, fundsReturnedAt, message, nextStep, additionalProperties);
+                    code, fundsReturnedAt, limit, message, nextStep, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("code")
                     || key.equalsIgnoreCase("funds_returned_at")
+                    || key.equalsIgnoreCase("limit")
                     || key.equalsIgnoreCase("message")
                     || key.equalsIgnoreCase("next_step")) {
                 return;

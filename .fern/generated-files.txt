@@ -4453,6 +4453,9 @@ src/main/java/com/whop/api/types/PayoutAccountBusinessRepresentative.java
 src/main/java/com/whop/api/types/PayoutAccountCalculatedStatuses.java
 src/main/java/com/whop/api/types/PayoutAccountLatestVerification.java
 src/main/java/com/whop/api/types/PayoutDestinationCategory.java
+src/main/java/com/whop/api/types/PayoutFailureLimit.java
+src/main/java/com/whop/api/types/PayoutFailureLimitAmount.java
+src/main/java/com/whop/api/types/PayoutFailureLimitCount.java
 src/main/java/com/whop/api/types/PayoutMethod.java
 src/main/java/com/whop/api/types/PayoutMethodCompany.java
 src/main/java/com/whop/api/types/PayoutMethodDestination.java
