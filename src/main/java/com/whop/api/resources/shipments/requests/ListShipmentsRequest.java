@@ -31,6 +31,8 @@ public final class ListShipmentsRequest {
 
     private final Optional<ListShipmentsRequestStatus> status;
 
+    private final Optional<String> userId;
+
     private final Optional<String> createdBefore;
 
     private final Optional<String> createdAfter;
@@ -53,6 +55,7 @@ public final class ListShipmentsRequest {
             Optional<List<String>> paymentId,
             Optional<String> accountId,
             Optional<ListShipmentsRequestStatus> status,
+            Optional<String> userId,
             Optional<String> createdBefore,
             Optional<String> createdAfter,
             Optional<ListShipmentsRequestOrder> order,
@@ -65,6 +68,7 @@ public final class ListShipmentsRequest {
         this.paymentId = paymentId;
         this.accountId = accountId;
         this.status = status;
+        this.userId = userId;
         this.createdBefore = createdBefore;
         this.createdAfter = createdAfter;
         this.order = order;
@@ -85,7 +89,7 @@ public final class ListShipmentsRequest {
     }
 
     /**
-     * @return The account to list shipments for. Defaults to the acting account.
+     * @return The account to list shipments for. Defaults to the acting account. With <code>user_id</code>, only the user's shipments from this account.
      */
     @JsonProperty("account_id")
     public Optional<String> getAccountId() {
@@ -98,6 +102,14 @@ public final class ListShipmentsRequest {
     @JsonProperty("status")
     public Optional<ListShipmentsRequestStatus> getStatus() {
         return status;
+    }
+
+    /**
+     * @return <code>me</code> lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed <code>user_</code>, narrows the account's shipments to that buyer's payments.
+     */
+    @JsonProperty("user_id")
+    public Optional<String> getUserId() {
+        return userId;
     }
 
     /**
@@ -179,6 +191,7 @@ public final class ListShipmentsRequest {
         return paymentId.equals(other.paymentId)
                 && accountId.equals(other.accountId)
                 && status.equals(other.status)
+                && userId.equals(other.userId)
                 && createdBefore.equals(other.createdBefore)
                 && createdAfter.equals(other.createdAfter)
                 && order.equals(other.order)
@@ -195,6 +208,7 @@ public final class ListShipmentsRequest {
                 this.paymentId,
                 this.accountId,
                 this.status,
+                this.userId,
                 this.createdBefore,
                 this.createdAfter,
                 this.order,
@@ -222,6 +236,8 @@ public final class ListShipmentsRequest {
 
         private Optional<ListShipmentsRequestStatus> status = Optional.empty();
 
+        private Optional<String> userId = Optional.empty();
+
         private Optional<String> createdBefore = Optional.empty();
 
         private Optional<String> createdAfter = Optional.empty();
@@ -246,6 +262,7 @@ public final class ListShipmentsRequest {
             paymentId(other.getPaymentId());
             accountId(other.getAccountId());
             status(other.getStatus());
+            userId(other.getUserId());
             createdBefore(other.getCreatedBefore());
             createdAfter(other.getCreatedAfter());
             order(other.getOrder());
@@ -277,7 +294,7 @@ public final class ListShipmentsRequest {
         }
 
         /**
-         * <p>The account to list shipments for. Defaults to the acting account.</p>
+         * <p>The account to list shipments for. Defaults to the acting account. With <code>user_id</code>, only the user's shipments from this account.</p>
          */
         @JsonSetter(value = "account_id", nulls = Nulls.SKIP)
         public Builder accountId(Optional<String> accountId) {
@@ -301,6 +318,20 @@ public final class ListShipmentsRequest {
 
         public Builder status(ListShipmentsRequestStatus status) {
             this.status = Optional.ofNullable(status);
+            return this;
+        }
+
+        /**
+         * <p><code>me</code> lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed <code>user_</code>, narrows the account's shipments to that buyer's payments.</p>
+         */
+        @JsonSetter(value = "user_id", nulls = Nulls.SKIP)
+        public Builder userId(Optional<String> userId) {
+            this.userId = userId;
+            return this;
+        }
+
+        public Builder userId(String userId) {
+            this.userId = Optional.ofNullable(userId);
             return this;
         }
 
@@ -421,6 +452,7 @@ public final class ListShipmentsRequest {
                     paymentId,
                     accountId,
                     status,
+                    userId,
                     createdBefore,
                     createdAfter,
                     order,
@@ -437,6 +469,7 @@ public final class ListShipmentsRequest {
             if (key.equalsIgnoreCase("payment_id")
                     || key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("status")
+                    || key.equalsIgnoreCase("user_id")
                     || key.equalsIgnoreCase("created_before")
                     || key.equalsIgnoreCase("created_after")
                     || key.equalsIgnoreCase("order")

@@ -53,28 +53,28 @@ public class AsyncRawShipmentsClient {
     }
 
     /**
-     * Lists an account's shipments.
+     * Lists an account's shipments. With <code>user_id</code> set to <code>me</code>, lists the shipments of the payments the authenticated user made instead.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Shipment>>> list() {
         return list(ListShipmentsRequest.builder().build());
     }
 
     /**
-     * Lists an account's shipments.
+     * Lists an account's shipments. With <code>user_id</code> set to <code>me</code>, lists the shipments of the payments the authenticated user made instead.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Shipment>>> list(RequestOptions requestOptions) {
         return list(ListShipmentsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Lists an account's shipments.
+     * Lists an account's shipments. With <code>user_id</code> set to <code>me</code>, lists the shipments of the payments the authenticated user made instead.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Shipment>>> list(ListShipmentsRequest request) {
         return list(request, null);
     }
 
     /**
-     * Lists an account's shipments.
+     * Lists an account's shipments. With <code>user_id</code> set to <code>me</code>, lists the shipments of the payments the authenticated user made instead.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Shipment>>> list(
             ListShipmentsRequest request, RequestOptions requestOptions) {
@@ -88,6 +88,10 @@ public class AsyncRawShipmentsClient {
         if (request.getStatus().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "status", request.getStatus().get(), false);
+        }
+        if (request.getUserId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "user_id", request.getUserId().get(), false);
         }
         if (request.getCreatedBefore().isPresent()) {
             QueryStringMapper.addQueryParameter(

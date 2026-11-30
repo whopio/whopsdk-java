@@ -34,7 +34,7 @@ public class AsyncShipmentsClient {
     }
 
     /**
-     * Lists an account's shipments.
+     * Lists an account's shipments. With <code>user_id</code> set to <code>me</code>, lists the shipments of the payments the authenticated user made instead.
      */
     public CompletableFuture<SyncPagingIterable<Shipment>> list() {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Shipment>>> rawFuture = this.rawClient.list();
@@ -48,7 +48,7 @@ public class AsyncShipmentsClient {
     }
 
     /**
-     * Lists an account's shipments.
+     * Lists an account's shipments. With <code>user_id</code> set to <code>me</code>, lists the shipments of the payments the authenticated user made instead.
      */
     public CompletableFuture<SyncPagingIterable<Shipment>> list(RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Shipment>>> rawFuture =
@@ -63,7 +63,7 @@ public class AsyncShipmentsClient {
     }
 
     /**
-     * Lists an account's shipments.
+     * Lists an account's shipments. With <code>user_id</code> set to <code>me</code>, lists the shipments of the payments the authenticated user made instead.
      */
     public CompletableFuture<SyncPagingIterable<Shipment>> list(ListShipmentsRequest request) {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Shipment>>> rawFuture = this.rawClient.list(request);
@@ -77,7 +77,7 @@ public class AsyncShipmentsClient {
     }
 
     /**
-     * Lists an account's shipments.
+     * Lists an account's shipments. With <code>user_id</code> set to <code>me</code>, lists the shipments of the payments the authenticated user made instead.
      */
     public CompletableFuture<SyncPagingIterable<Shipment>> list(
             ListShipmentsRequest request, RequestOptions requestOptions) {

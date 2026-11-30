@@ -39377,7 +39377,7 @@ client.setupIntents().retrieveStatus(
 <dl>
 <dd>
 
-Lists an account's shipments.
+Lists an account's shipments. With `user_id` set to `me`, lists the shipments of the payments the authenticated user made instead.
 </dd>
 </dl>
 </dd>
@@ -39398,6 +39398,7 @@ client.shipments().list(
         .paymentId(
             Arrays.asList("pay_xxxxxxxxxxxxxx")
         )
+        .userId("me")
         .build()
 );
 ```
@@ -39414,7 +39415,7 @@ client.shipments().list(
 <dl>
 <dd>
 
-**accountId:** `Optional<String>` — The account to list shipments for. Defaults to the acting account.
+**accountId:** `Optional<String>` — The account to list shipments for. Defaults to the acting account. With `user_id`, only the user's shipments from this account.
     
 </dd>
 </dl>
@@ -39431,6 +39432,14 @@ client.shipments().list(
 <dd>
 
 **paymentId:** `Optional<String>` — Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userId:** `Optional<String>` — `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
     
 </dd>
 </dl>

@@ -38,6 +38,8 @@ public final class Shipment {
 
     private final String paymentId;
 
+    private final Optional<ShipmentProduct> product;
+
     private final ShipmentStatus status;
 
     private final String trackingNumber;
@@ -55,6 +57,7 @@ public final class Shipment {
             String createdAt,
             String id,
             String paymentId,
+            Optional<ShipmentProduct> product,
             ShipmentStatus status,
             String trackingNumber,
             String trackingUrl,
@@ -66,6 +69,7 @@ public final class Shipment {
         this.createdAt = createdAt;
         this.id = id;
         this.paymentId = paymentId;
+        this.product = product;
         this.status = status;
         this.trackingNumber = trackingNumber;
         this.trackingUrl = trackingUrl;
@@ -122,6 +126,17 @@ public final class Shipment {
     }
 
     /**
+     * @return The product bought with the payment this shipment fulfills. <code>null</code> when the payment has no product.
+     */
+    @JsonIgnore
+    public Optional<ShipmentProduct> getProduct() {
+        if (product == null) {
+            return Optional.empty();
+        }
+        return product;
+    }
+
+    /**
      * @return The current delivery status of this shipment.
      */
     @JsonProperty("status")
@@ -159,6 +174,12 @@ public final class Shipment {
         return carrier;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("product")
+    private Optional<ShipmentProduct> _getProduct() {
+        return product;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -177,6 +198,7 @@ public final class Shipment {
                 && createdAt.equals(other.createdAt)
                 && id.equals(other.id)
                 && paymentId.equals(other.paymentId)
+                && product.equals(other.product)
                 && status.equals(other.status)
                 && trackingNumber.equals(other.trackingNumber)
                 && trackingUrl.equals(other.trackingUrl)
@@ -192,6 +214,7 @@ public final class Shipment {
                 this.createdAt,
                 this.id,
                 this.paymentId,
+                this.product,
                 this.status,
                 this.trackingNumber,
                 this.trackingUrl,
@@ -286,6 +309,15 @@ public final class Shipment {
         _FinalStage addCheckpoints(ShipmentCheckpoint checkpoints);
 
         _FinalStage addAllCheckpoints(List<ShipmentCheckpoint> checkpoints);
+
+        /**
+         * <p>The product bought with the payment this shipment fulfills. <code>null</code> when the payment has no product.</p>
+         */
+        _FinalStage product(Optional<ShipmentProduct> product);
+
+        _FinalStage product(ShipmentProduct product);
+
+        _FinalStage product(Nullable<ShipmentProduct> product);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -315,6 +347,8 @@ public final class Shipment {
 
         private String updatedAt;
 
+        private Optional<ShipmentProduct> product = Optional.empty();
+
         private List<ShipmentCheckpoint> checkpoints = new ArrayList<>();
 
         private Optional<String> carrier = Optional.empty();
@@ -331,6 +365,7 @@ public final class Shipment {
             createdAt(other.getCreatedAt());
             id(other.getId());
             paymentId(other.getPaymentId());
+            product(other.getProduct());
             status(other.getStatus());
             trackingNumber(other.getTrackingNumber());
             trackingUrl(other.getTrackingUrl());
@@ -426,6 +461,42 @@ public final class Shipment {
             return this;
         }
 
+        /**
+         * <p>The product bought with the payment this shipment fulfills. <code>null</code> when the payment has no product.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage product(Nullable<ShipmentProduct> product) {
+            if (product.isNull()) {
+                this.product = null;
+            } else if (product.isEmpty()) {
+                this.product = Optional.empty();
+            } else {
+                this.product = Optional.of(product.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The product bought with the payment this shipment fulfills. <code>null</code> when the payment has no product.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage product(ShipmentProduct product) {
+            this.product = Optional.ofNullable(product);
+            return this;
+        }
+
+        /**
+         * <p>The product bought with the payment this shipment fulfills. <code>null</code> when the payment has no product.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "product", nulls = Nulls.SKIP)
+        public _FinalStage product(Optional<ShipmentProduct> product) {
+            this.product = product;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage addAllCheckpoints(List<ShipmentCheckpoint> checkpoints) {
             if (checkpoints != null) {
@@ -495,6 +566,7 @@ public final class Shipment {
                     createdAt,
                     id,
                     paymentId,
+                    product,
                     status,
                     trackingNumber,
                     trackingUrl,
@@ -510,6 +582,7 @@ public final class Shipment {
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("payment_id")
+                    || key.equalsIgnoreCase("product")
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("tracking_number")
                     || key.equalsIgnoreCase("tracking_url")

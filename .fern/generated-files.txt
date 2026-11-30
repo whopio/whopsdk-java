@@ -4649,6 +4649,7 @@ src/main/java/com/whop/api/types/ShipmentLegacyPayment.java
 src/main/java/com/whop/api/types/ShipmentListItem.java
 src/main/java/com/whop/api/types/ShipmentListItemPayment.java
 src/main/java/com/whop/api/types/ShipmentLookup.java
+src/main/java/com/whop/api/types/ShipmentProduct.java
 src/main/java/com/whop/api/types/ShipmentStatus.java
 src/main/java/com/whop/api/types/ShipmentStatuses.java
 src/main/java/com/whop/api/types/ShipmentSubstatuses.java

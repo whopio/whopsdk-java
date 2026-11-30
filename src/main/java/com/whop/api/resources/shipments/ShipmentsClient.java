@@ -32,28 +32,28 @@ public class ShipmentsClient {
     }
 
     /**
-     * Lists an account's shipments.
+     * Lists an account's shipments. With <code>user_id</code> set to <code>me</code>, lists the shipments of the payments the authenticated user made instead.
      */
     public SyncPagingIterable<Shipment> list() {
         return this.rawClient.list().body();
     }
 
     /**
-     * Lists an account's shipments.
+     * Lists an account's shipments. With <code>user_id</code> set to <code>me</code>, lists the shipments of the payments the authenticated user made instead.
      */
     public SyncPagingIterable<Shipment> list(RequestOptions requestOptions) {
         return this.rawClient.list(requestOptions).body();
     }
 
     /**
-     * Lists an account's shipments.
+     * Lists an account's shipments. With <code>user_id</code> set to <code>me</code>, lists the shipments of the payments the authenticated user made instead.
      */
     public SyncPagingIterable<Shipment> list(ListShipmentsRequest request) {
         return this.rawClient.list(request).body();
     }
 
     /**
-     * Lists an account's shipments.
+     * Lists an account's shipments. With <code>user_id</code> set to <code>me</code>, lists the shipments of the payments the authenticated user made instead.
      */
     public SyncPagingIterable<Shipment> list(ListShipmentsRequest request, RequestOptions requestOptions) {
         return this.rawClient.list(request, requestOptions).body();
