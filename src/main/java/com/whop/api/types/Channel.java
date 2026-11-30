@@ -24,6 +24,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = Channel.Builder.class)
 public final class Channel {
+    private final Optional<ChannelAccount> account;
+
     private final Optional<String> accountId;
 
     private final String createdAt;
@@ -57,6 +59,7 @@ public final class Channel {
     private final Map<String, Object> additionalProperties;
 
     private Channel(
+            Optional<ChannelAccount> account,
             Optional<String> accountId,
             String createdAt,
             Optional<String> deletedAt,
@@ -73,6 +76,7 @@ public final class Channel {
             Optional<ChannelSupportState> support,
             String updatedAt,
             Map<String, Object> additionalProperties) {
+        this.account = account;
         this.accountId = accountId;
         this.createdAt = createdAt;
         this.deletedAt = deletedAt;
@@ -89,6 +93,17 @@ public final class Channel {
         this.support = support;
         this.updatedAt = updatedAt;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Account that owns the channel. <code>null</code> when the channel has no account or was removed from your channel list.
+     */
+    @JsonIgnore
+    public Optional<ChannelAccount> getAccount() {
+        if (account == null) {
+            return Optional.empty();
+        }
+        return account;
     }
 
     @JsonIgnore
@@ -218,6 +233,12 @@ public final class Channel {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("account")
+    private Optional<ChannelAccount> _getAccount() {
+        return account;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("account_id")
     private Optional<String> _getAccountId() {
         return accountId;
@@ -289,7 +310,8 @@ public final class Channel {
     }
 
     private boolean equalTo(Channel other) {
-        return accountId.equals(other.accountId)
+        return account.equals(other.account)
+                && accountId.equals(other.accountId)
                 && createdAt.equals(other.createdAt)
                 && deletedAt.equals(other.deletedAt)
                 && experienceId.equals(other.experienceId)
@@ -309,6 +331,7 @@ public final class Channel {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.account,
                 this.accountId,
                 this.createdAt,
                 this.deletedAt,
@@ -375,6 +398,15 @@ public final class Channel {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>Account that owns the channel. <code>null</code> when the channel has no account or was removed from your channel list.</p>
+         */
+        _FinalStage account(Optional<ChannelAccount> account);
+
+        _FinalStage account(ChannelAccount account);
+
+        _FinalStage account(Nullable<ChannelAccount> account);
 
         _FinalStage accountId(Optional<String> accountId);
 
@@ -479,12 +511,15 @@ public final class Channel {
 
         private Optional<String> accountId = Optional.empty();
 
+        private Optional<ChannelAccount> account = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(Channel other) {
+            account(other.getAccount());
             accountId(other.getAccountId());
             createdAt(other.getCreatedAt());
             deletedAt(other.getDeletedAt());
@@ -837,9 +872,46 @@ public final class Channel {
             return this;
         }
 
+        /**
+         * <p>Account that owns the channel. <code>null</code> when the channel has no account or was removed from your channel list.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage account(Nullable<ChannelAccount> account) {
+            if (account.isNull()) {
+                this.account = null;
+            } else if (account.isEmpty()) {
+                this.account = Optional.empty();
+            } else {
+                this.account = Optional.of(account.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Account that owns the channel. <code>null</code> when the channel has no account or was removed from your channel list.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage account(ChannelAccount account) {
+            this.account = Optional.ofNullable(account);
+            return this;
+        }
+
+        /**
+         * <p>Account that owns the channel. <code>null</code> when the channel has no account or was removed from your channel list.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "account", nulls = Nulls.SKIP)
+        public _FinalStage account(Optional<ChannelAccount> account) {
+            this.account = account;
+            return this;
+        }
+
         @java.lang.Override
         public Channel build() {
             return new Channel(
+                    account,
                     accountId,
                     createdAt,
                     deletedAt,
@@ -860,7 +932,8 @@ public final class Channel {
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("account_id")
+            if (key.equalsIgnoreCase("account")
+                    || key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("deleted_at")
                     || key.equalsIgnoreCase("experience_id")

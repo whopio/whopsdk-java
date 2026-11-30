@@ -3622,6 +3622,7 @@ src/main/java/com/whop/api/types/CashbackPayout.java
 src/main/java/com/whop/api/types/CashbackPayoutStatus.java
 src/main/java/com/whop/api/types/CashbackRule.java
 src/main/java/com/whop/api/types/Channel.java
+src/main/java/com/whop/api/types/ChannelAccount.java
 src/main/java/com/whop/api/types/ChannelKind.java
 src/main/java/com/whop/api/types/ChannelListItem.java
 src/main/java/com/whop/api/types/ChannelListItemKind.java
