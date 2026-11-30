@@ -238,6 +238,9 @@ public final class UpdateApiKeysRequestApiVersionDate {
     public static final UpdateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX0722 =
             new UpdateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX0722, "2026-07-22");
 
+    public static final UpdateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX1130 =
+            new UpdateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX1130, "2026-11-30");
+
     public static final UpdateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX1103 =
             new UpdateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX1103, "2026-11-03");
 
@@ -557,6 +560,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
                 return visitor.visitTwoThousandTwentyFive0101();
             case TWO_THOUSAND_TWENTY_SIX0722:
                 return visitor.visitTwoThousandTwentySix0722();
+            case TWO_THOUSAND_TWENTY_SIX1130:
+                return visitor.visitTwoThousandTwentySix1130();
             case TWO_THOUSAND_TWENTY_SIX1103:
                 return visitor.visitTwoThousandTwentySix1103();
             case TWO_THOUSAND_TWENTY_SIX0923:
@@ -808,6 +813,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
                 return TWO_THOUSAND_TWENTY_FIVE0101;
             case "2026-07-22":
                 return TWO_THOUSAND_TWENTY_SIX0722;
+            case "2026-11-30":
+                return TWO_THOUSAND_TWENTY_SIX1130;
             case "2026-11-03":
                 return TWO_THOUSAND_TWENTY_SIX1103;
             case "2026-09-23":
@@ -1144,6 +1151,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
 
         TWO_THOUSAND_TWENTY_SIX1125,
 
+        TWO_THOUSAND_TWENTY_SIX1130,
+
         UNKNOWN
     }
 
@@ -1389,6 +1398,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
         T visitTwoThousandTwentySix11233();
 
         T visitTwoThousandTwentySix1125();
+
+        T visitTwoThousandTwentySix1130();
 
         T visitUnknown(String unknownType);
     }

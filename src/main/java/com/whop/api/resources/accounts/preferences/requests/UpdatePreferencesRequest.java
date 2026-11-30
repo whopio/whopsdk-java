@@ -223,7 +223,7 @@ public final class UpdatePreferencesRequest {
     }
 
     /**
-     * @return Whether this account covers its subaccounts' negative balances. When a subaccount's balance drops below zero (from refunds, disputes, or fees), this account's available balance in the same currency pays it back, up to what is available. Only accounts with subaccounts can set it. Requires the <code>payout:account:update</code> scope on your API key.
+     * @return Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Once it is on, only Whop can turn it off. Only accounts with subaccounts can set it. Requires the <code>payout:account:update</code> scope on your API key.
      */
     @JsonProperty("covers_subaccount_negative_balances")
     public Optional<Boolean> getCoversSubaccountNegativeBalances() {
@@ -670,7 +670,7 @@ public final class UpdatePreferencesRequest {
         }
 
         /**
-         * <p>Whether this account covers its subaccounts' negative balances. When a subaccount's balance drops below zero (from refunds, disputes, or fees), this account's available balance in the same currency pays it back, up to what is available. Only accounts with subaccounts can set it. Requires the <code>payout:account:update</code> scope on your API key.</p>
+         * <p>Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Once it is on, only Whop can turn it off. Only accounts with subaccounts can set it. Requires the <code>payout:account:update</code> scope on your API key.</p>
          */
         @JsonSetter(value = "covers_subaccount_negative_balances", nulls = Nulls.SKIP)
         public Builder coversSubaccountNegativeBalances(Optional<Boolean> coversSubaccountNegativeBalances) {
