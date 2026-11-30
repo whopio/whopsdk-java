@@ -331,7 +331,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
     }
 
     /**
-     * @return A payment method named on this call rather than described by a confirmation token. <code>type</code> names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the <code>next_action</code> the status endpoint serves. <code>card_present</code> (Tap to Pay): the reader collects against the payment with the client secret in <code>next_action</code>. <code>paypal</code>: the buyer approves on PayPal's page, reached through a <code>redirect</code> <code>next_action</code>, then returns to <code>return_url</code>; <code>member_id</code> or <code>email</code> names the buyer. Mutually exclusive with <code>confirmation_token</code> and <code>payment_method_id</code>, and with <code>member_id</code> except for <code>paypal</code>.
+     * @return A payment method named on this call rather than described by a confirmation token. <code>type</code> names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the <code>next_action</code> the status endpoint serves. <code>card_present</code> (Tap to Pay): the reader collects the payment with the <code>client_secret</code> from the <code>collect_card_present</code> <code>next_action</code>. <code>paypal</code>: the buyer approves on PayPal's page, reached through a <code>redirect</code> <code>next_action</code>, then returns to <code>return_url</code>. <code>member_id</code> or <code>email</code> names the buyer. Mutually exclusive with <code>confirmation_token</code> and <code>payment_method_id</code>, and with <code>member_id</code> except for <code>paypal</code>.
      */
     @JsonIgnore
     public Optional<CreatePaymentsRequestPaymentMethod> getPaymentMethod() {
@@ -375,7 +375,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
     }
 
     /**
-     * @return Attests that the buyer was told the payment method will be saved for later charges. A <code>paypal</code> method is saved once the buyer approves on PayPal's page, and can then be charged with <code>member_id</code> and <code>payment_method_id</code>. A <code>card_present</code> method saves the tapped card when the reader collects it. The payment's <code>payment_method_id</code> then names the saved card. The point of sale must also pass the buyer's consent to the Terminal SDK as <code>allow_redisplay</code>. Omit it for a one-time payment that saves nothing. Other payment methods ignore it.
+     * @return Attests that the buyer was told the payment method will be saved for later charges. A <code>paypal</code> method is saved once the buyer approves on PayPal's page, and can then be charged with <code>member_id</code> and <code>payment_method_id</code>. A <code>card_present</code> method saves the tapped card when the reader collects it. The payment's <code>payment_method_id</code> then names the saved card. The reader must also record the buyer's consent to save the card. Omit it for a one-time payment that saves nothing. Other payment methods ignore it.
      */
     @JsonIgnore
     public Optional<CreatePaymentsRequestSetupFutureUsage> getSetupFutureUsage() {
@@ -775,7 +775,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         _FinalStage offSession(Nullable<Boolean> offSession);
 
         /**
-         * <p>A payment method named on this call rather than described by a confirmation token. <code>type</code> names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the <code>next_action</code> the status endpoint serves. <code>card_present</code> (Tap to Pay): the reader collects against the payment with the client secret in <code>next_action</code>. <code>paypal</code>: the buyer approves on PayPal's page, reached through a <code>redirect</code> <code>next_action</code>, then returns to <code>return_url</code>; <code>member_id</code> or <code>email</code> names the buyer. Mutually exclusive with <code>confirmation_token</code> and <code>payment_method_id</code>, and with <code>member_id</code> except for <code>paypal</code>.</p>
+         * <p>A payment method named on this call rather than described by a confirmation token. <code>type</code> names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the <code>next_action</code> the status endpoint serves. <code>card_present</code> (Tap to Pay): the reader collects the payment with the <code>client_secret</code> from the <code>collect_card_present</code> <code>next_action</code>. <code>paypal</code>: the buyer approves on PayPal's page, reached through a <code>redirect</code> <code>next_action</code>, then returns to <code>return_url</code>. <code>member_id</code> or <code>email</code> names the buyer. Mutually exclusive with <code>confirmation_token</code> and <code>payment_method_id</code>, and with <code>member_id</code> except for <code>paypal</code>.</p>
          */
         _FinalStage paymentMethod(Optional<CreatePaymentsRequestPaymentMethod> paymentMethod);
 
@@ -811,7 +811,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         _FinalStage returnUrl(Nullable<String> returnUrl);
 
         /**
-         * <p>Attests that the buyer was told the payment method will be saved for later charges. A <code>paypal</code> method is saved once the buyer approves on PayPal's page, and can then be charged with <code>member_id</code> and <code>payment_method_id</code>. A <code>card_present</code> method saves the tapped card when the reader collects it. The payment's <code>payment_method_id</code> then names the saved card. The point of sale must also pass the buyer's consent to the Terminal SDK as <code>allow_redisplay</code>. Omit it for a one-time payment that saves nothing. Other payment methods ignore it.</p>
+         * <p>Attests that the buyer was told the payment method will be saved for later charges. A <code>paypal</code> method is saved once the buyer approves on PayPal's page, and can then be charged with <code>member_id</code> and <code>payment_method_id</code>. A <code>card_present</code> method saves the tapped card when the reader collects it. The payment's <code>payment_method_id</code> then names the saved card. The reader must also record the buyer's consent to save the card. Omit it for a one-time payment that saves nothing. Other payment methods ignore it.</p>
          */
         _FinalStage setupFutureUsage(Optional<CreatePaymentsRequestSetupFutureUsage> setupFutureUsage);
 
@@ -1008,7 +1008,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         }
 
         /**
-         * <p>Attests that the buyer was told the payment method will be saved for later charges. A <code>paypal</code> method is saved once the buyer approves on PayPal's page, and can then be charged with <code>member_id</code> and <code>payment_method_id</code>. A <code>card_present</code> method saves the tapped card when the reader collects it. The payment's <code>payment_method_id</code> then names the saved card. The point of sale must also pass the buyer's consent to the Terminal SDK as <code>allow_redisplay</code>. Omit it for a one-time payment that saves nothing. Other payment methods ignore it.</p>
+         * <p>Attests that the buyer was told the payment method will be saved for later charges. A <code>paypal</code> method is saved once the buyer approves on PayPal's page, and can then be charged with <code>member_id</code> and <code>payment_method_id</code>. A <code>card_present</code> method saves the tapped card when the reader collects it. The payment's <code>payment_method_id</code> then names the saved card. The reader must also record the buyer's consent to save the card. Omit it for a one-time payment that saves nothing. Other payment methods ignore it.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1024,7 +1024,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         }
 
         /**
-         * <p>Attests that the buyer was told the payment method will be saved for later charges. A <code>paypal</code> method is saved once the buyer approves on PayPal's page, and can then be charged with <code>member_id</code> and <code>payment_method_id</code>. A <code>card_present</code> method saves the tapped card when the reader collects it. The payment's <code>payment_method_id</code> then names the saved card. The point of sale must also pass the buyer's consent to the Terminal SDK as <code>allow_redisplay</code>. Omit it for a one-time payment that saves nothing. Other payment methods ignore it.</p>
+         * <p>Attests that the buyer was told the payment method will be saved for later charges. A <code>paypal</code> method is saved once the buyer approves on PayPal's page, and can then be charged with <code>member_id</code> and <code>payment_method_id</code>. A <code>card_present</code> method saves the tapped card when the reader collects it. The payment's <code>payment_method_id</code> then names the saved card. The reader must also record the buyer's consent to save the card. Omit it for a one-time payment that saves nothing. Other payment methods ignore it.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1034,7 +1034,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         }
 
         /**
-         * <p>Attests that the buyer was told the payment method will be saved for later charges. A <code>paypal</code> method is saved once the buyer approves on PayPal's page, and can then be charged with <code>member_id</code> and <code>payment_method_id</code>. A <code>card_present</code> method saves the tapped card when the reader collects it. The payment's <code>payment_method_id</code> then names the saved card. The point of sale must also pass the buyer's consent to the Terminal SDK as <code>allow_redisplay</code>. Omit it for a one-time payment that saves nothing. Other payment methods ignore it.</p>
+         * <p>Attests that the buyer was told the payment method will be saved for later charges. A <code>paypal</code> method is saved once the buyer approves on PayPal's page, and can then be charged with <code>member_id</code> and <code>payment_method_id</code>. A <code>card_present</code> method saves the tapped card when the reader collects it. The payment's <code>payment_method_id</code> then names the saved card. The reader must also record the buyer's consent to save the card. Omit it for a one-time payment that saves nothing. Other payment methods ignore it.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "setup_future_usage", nulls = Nulls.SKIP)
@@ -1152,7 +1152,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         }
 
         /**
-         * <p>A payment method named on this call rather than described by a confirmation token. <code>type</code> names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the <code>next_action</code> the status endpoint serves. <code>card_present</code> (Tap to Pay): the reader collects against the payment with the client secret in <code>next_action</code>. <code>paypal</code>: the buyer approves on PayPal's page, reached through a <code>redirect</code> <code>next_action</code>, then returns to <code>return_url</code>; <code>member_id</code> or <code>email</code> names the buyer. Mutually exclusive with <code>confirmation_token</code> and <code>payment_method_id</code>, and with <code>member_id</code> except for <code>paypal</code>.</p>
+         * <p>A payment method named on this call rather than described by a confirmation token. <code>type</code> names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the <code>next_action</code> the status endpoint serves. <code>card_present</code> (Tap to Pay): the reader collects the payment with the <code>client_secret</code> from the <code>collect_card_present</code> <code>next_action</code>. <code>paypal</code>: the buyer approves on PayPal's page, reached through a <code>redirect</code> <code>next_action</code>, then returns to <code>return_url</code>. <code>member_id</code> or <code>email</code> names the buyer. Mutually exclusive with <code>confirmation_token</code> and <code>payment_method_id</code>, and with <code>member_id</code> except for <code>paypal</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1168,7 +1168,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         }
 
         /**
-         * <p>A payment method named on this call rather than described by a confirmation token. <code>type</code> names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the <code>next_action</code> the status endpoint serves. <code>card_present</code> (Tap to Pay): the reader collects against the payment with the client secret in <code>next_action</code>. <code>paypal</code>: the buyer approves on PayPal's page, reached through a <code>redirect</code> <code>next_action</code>, then returns to <code>return_url</code>; <code>member_id</code> or <code>email</code> names the buyer. Mutually exclusive with <code>confirmation_token</code> and <code>payment_method_id</code>, and with <code>member_id</code> except for <code>paypal</code>.</p>
+         * <p>A payment method named on this call rather than described by a confirmation token. <code>type</code> names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the <code>next_action</code> the status endpoint serves. <code>card_present</code> (Tap to Pay): the reader collects the payment with the <code>client_secret</code> from the <code>collect_card_present</code> <code>next_action</code>. <code>paypal</code>: the buyer approves on PayPal's page, reached through a <code>redirect</code> <code>next_action</code>, then returns to <code>return_url</code>. <code>member_id</code> or <code>email</code> names the buyer. Mutually exclusive with <code>confirmation_token</code> and <code>payment_method_id</code>, and with <code>member_id</code> except for <code>paypal</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1178,7 +1178,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         }
 
         /**
-         * <p>A payment method named on this call rather than described by a confirmation token. <code>type</code> names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the <code>next_action</code> the status endpoint serves. <code>card_present</code> (Tap to Pay): the reader collects against the payment with the client secret in <code>next_action</code>. <code>paypal</code>: the buyer approves on PayPal's page, reached through a <code>redirect</code> <code>next_action</code>, then returns to <code>return_url</code>; <code>member_id</code> or <code>email</code> names the buyer. Mutually exclusive with <code>confirmation_token</code> and <code>payment_method_id</code>, and with <code>member_id</code> except for <code>paypal</code>.</p>
+         * <p>A payment method named on this call rather than described by a confirmation token. <code>type</code> names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the <code>next_action</code> the status endpoint serves. <code>card_present</code> (Tap to Pay): the reader collects the payment with the <code>client_secret</code> from the <code>collect_card_present</code> <code>next_action</code>. <code>paypal</code>: the buyer approves on PayPal's page, reached through a <code>redirect</code> <code>next_action</code>, then returns to <code>return_url</code>. <code>member_id</code> or <code>email</code> names the buyer. Mutually exclusive with <code>confirmation_token</code> and <code>payment_method_id</code>, and with <code>member_id</code> except for <code>paypal</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "payment_method", nulls = Nulls.SKIP)

@@ -151,7 +151,7 @@ public final class CaptureSpecVideo {
     }
 
     /**
-     * @return Required frame height in pixels — recorded footage must match exactly.
+     * @return Required frame height in pixels. Recorded footage must match exactly.
      */
     @JsonProperty("height")
     public int getHeight() {
@@ -199,7 +199,7 @@ public final class CaptureSpecVideo {
     }
 
     /**
-     * @return Required frame width in pixels — recorded footage must match exactly.
+     * @return Required frame width in pixels. Recorded footage must match exactly.
      */
     @JsonProperty("width")
     public int getWidth() {
@@ -317,7 +317,7 @@ public final class CaptureSpecVideo {
 
     public interface HeightStage {
         /**
-         * <p>Required frame height in pixels — recorded footage must match exactly.</p>
+         * <p>Required frame height in pixels. Recorded footage must match exactly.</p>
          */
         MinFovDegreesStage height(int height);
     }
@@ -359,7 +359,7 @@ public final class CaptureSpecVideo {
 
     public interface WidthStage {
         /**
-         * <p>Required frame width in pixels — recorded footage must match exactly.</p>
+         * <p>Required frame width in pixels. Recorded footage must match exactly.</p>
          */
         _FinalStage width(int width);
     }
@@ -527,7 +527,7 @@ public final class CaptureSpecVideo {
         }
 
         /**
-         * <p>Required frame height in pixels — recorded footage must match exactly.</p>
+         * <p>Required frame height in pixels. Recorded footage must match exactly.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -594,7 +594,7 @@ public final class CaptureSpecVideo {
         }
 
         /**
-         * <p>Required frame width in pixels — recorded footage must match exactly.</p>
+         * <p>Required frame width in pixels. Recorded footage must match exactly.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

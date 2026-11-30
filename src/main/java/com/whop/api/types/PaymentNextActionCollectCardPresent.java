@@ -30,7 +30,7 @@ public final class PaymentNextActionCollectCardPresent {
     }
 
     /**
-     * @return What the Terminal SDK needs to collect this payment.
+     * @return What the reader needs to collect this payment.
      */
     @JsonProperty("data")
     public PaymentNextActionCollectCardPresentData getData() {
@@ -69,7 +69,7 @@ public final class PaymentNextActionCollectCardPresent {
 
     public interface DataStage {
         /**
-         * <p>What the Terminal SDK needs to collect this payment.</p>
+         * <p>What the reader needs to collect this payment.</p>
          */
         _FinalStage data(@NotNull PaymentNextActionCollectCardPresentData data);
 
@@ -99,7 +99,7 @@ public final class PaymentNextActionCollectCardPresent {
         }
 
         /**
-         * <p>What the Terminal SDK needs to collect this payment.</p>
+         * <p>What the reader needs to collect this payment.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

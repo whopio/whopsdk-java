@@ -29,7 +29,7 @@ public final class PaymentNextActionCollectCardPresentData {
     }
 
     /**
-     * @return The Stripe PaymentIntent client secret the Terminal SDK retrieves, collects and confirms this payment with. Treat it as a credential: together with a card-present connection token it is what a device needs to take the payment.
+     * @return The client secret the reader collects and confirms this payment with. Treat it as a secret.
      */
     @JsonProperty("client_secret")
     public String getClientSecret() {
@@ -68,7 +68,7 @@ public final class PaymentNextActionCollectCardPresentData {
 
     public interface ClientSecretStage {
         /**
-         * <p>The Stripe PaymentIntent client secret the Terminal SDK retrieves, collects and confirms this payment with. Treat it as a credential: together with a card-present connection token it is what a device needs to take the payment.</p>
+         * <p>The client secret the reader collects and confirms this payment with. Treat it as a secret.</p>
          */
         _FinalStage clientSecret(@NotNull String clientSecret);
 
@@ -98,7 +98,7 @@ public final class PaymentNextActionCollectCardPresentData {
         }
 
         /**
-         * <p>The Stripe PaymentIntent client secret the Terminal SDK retrieves, collects and confirms this payment with. Treat it as a credential: together with a card-present connection token it is what a device needs to take the payment.</p>
+         * <p>The client secret the reader collects and confirms this payment with. Treat it as a secret.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

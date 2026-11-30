@@ -316,7 +316,7 @@ public class AsyncPaymentsClient {
     }
 
     /**
-     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where Stripe allows it for the merchant's category, and otherwise raises the authorization first, which the card can decline. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
+     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where the payment processor allows it for the merchant's category. Otherwise Whop raises the authorization first, and the card can decline that. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
      */
     public CompletableFuture<PaymentStatus> capture(String id) {
         CompletableFuture<WhopApiHttpResponse<PaymentStatus>> rawFuture = this.rawClient.capture(id);
@@ -330,7 +330,7 @@ public class AsyncPaymentsClient {
     }
 
     /**
-     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where Stripe allows it for the merchant's category, and otherwise raises the authorization first, which the card can decline. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
+     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where the payment processor allows it for the merchant's category. Otherwise Whop raises the authorization first, and the card can decline that. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
      */
     public CompletableFuture<PaymentStatus> capture(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<PaymentStatus>> rawFuture = this.rawClient.capture(id, requestOptions);
@@ -344,7 +344,7 @@ public class AsyncPaymentsClient {
     }
 
     /**
-     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where Stripe allows it for the merchant's category, and otherwise raises the authorization first, which the card can decline. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
+     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where the payment processor allows it for the merchant's category. Otherwise Whop raises the authorization first, and the card can decline that. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
      */
     public CompletableFuture<PaymentStatus> capture(String id, CapturePaymentsRequest request) {
         CompletableFuture<WhopApiHttpResponse<PaymentStatus>> rawFuture = this.rawClient.capture(id, request);
@@ -358,7 +358,7 @@ public class AsyncPaymentsClient {
     }
 
     /**
-     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where Stripe allows it for the merchant's category, and otherwise raises the authorization first, which the card can decline. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
+     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where the payment processor allows it for the merchant's category. Otherwise Whop raises the authorization first, and the card can decline that. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
      */
     public CompletableFuture<PaymentStatus> capture(
             String id, CapturePaymentsRequest request, RequestOptions requestOptions) {
@@ -604,7 +604,7 @@ public class AsyncPaymentsClient {
     }
 
     /**
-     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released.
+     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released. An in-person payment that the reader has not collected needs only <code>payment:charge</code>.
      */
     public CompletableFuture<Payment> void_(String id) {
         CompletableFuture<WhopApiHttpResponse<Payment>> rawFuture = this.rawClient.void_(id);
@@ -618,7 +618,7 @@ public class AsyncPaymentsClient {
     }
 
     /**
-     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released.
+     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released. An in-person payment that the reader has not collected needs only <code>payment:charge</code>.
      */
     public CompletableFuture<Payment> void_(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Payment>> rawFuture = this.rawClient.void_(id, requestOptions);
@@ -632,7 +632,7 @@ public class AsyncPaymentsClient {
     }
 
     /**
-     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released.
+     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released. An in-person payment that the reader has not collected needs only <code>payment:charge</code>.
      */
     public CompletableFuture<Payment> void_(String id, VoidPaymentsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Payment>> rawFuture = this.rawClient.void_(id, request);
@@ -646,7 +646,7 @@ public class AsyncPaymentsClient {
     }
 
     /**
-     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released.
+     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released. An in-person payment that the reader has not collected needs only <code>payment:charge</code>.
      */
     public CompletableFuture<Payment> void_(String id, VoidPaymentsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Payment>> rawFuture = this.rawClient.void_(id, request, requestOptions);

@@ -774,28 +774,28 @@ public class RawPaymentsClient {
     }
 
     /**
-     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where Stripe allows it for the merchant's category, and otherwise raises the authorization first, which the card can decline. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
+     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where the payment processor allows it for the merchant's category. Otherwise Whop raises the authorization first, and the card can decline that. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
      */
     public WhopApiHttpResponse<PaymentStatus> capture(String id) {
         return capture(id, CapturePaymentsRequest.builder().build());
     }
 
     /**
-     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where Stripe allows it for the merchant's category, and otherwise raises the authorization first, which the card can decline. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
+     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where the payment processor allows it for the merchant's category. Otherwise Whop raises the authorization first, and the card can decline that. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
      */
     public WhopApiHttpResponse<PaymentStatus> capture(String id, RequestOptions requestOptions) {
         return capture(id, CapturePaymentsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where Stripe allows it for the merchant's category, and otherwise raises the authorization first, which the card can decline. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
+     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where the payment processor allows it for the merchant's category. Otherwise Whop raises the authorization first, and the card can decline that. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
      */
     public WhopApiHttpResponse<PaymentStatus> capture(String id, CapturePaymentsRequest request) {
         return capture(id, request, null);
     }
 
     /**
-     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where Stripe allows it for the merchant's category, and otherwise raises the authorization first, which the card can decline. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
+     * Captures a card payment created with <code>capture: false</code> for its <code>total</code>. The payment must still be in <code>requires_capture</code> before <code>capture_expires_at</code>. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where the payment processor allows it for the merchant's category. Otherwise Whop raises the authorization first, and the card can decline that. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
      */
     public WhopApiHttpResponse<PaymentStatus> capture(
             String id, CapturePaymentsRequest request, RequestOptions requestOptions) {
@@ -1246,28 +1246,28 @@ public class RawPaymentsClient {
     }
 
     /**
-     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released.
+     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released. An in-person payment that the reader has not collected needs only <code>payment:charge</code>.
      */
     public WhopApiHttpResponse<Payment> void_(String id) {
         return void_(id, VoidPaymentsRequest.builder().build());
     }
 
     /**
-     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released.
+     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released. An in-person payment that the reader has not collected needs only <code>payment:charge</code>.
      */
     public WhopApiHttpResponse<Payment> void_(String id, RequestOptions requestOptions) {
         return void_(id, VoidPaymentsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released.
+     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released. An in-person payment that the reader has not collected needs only <code>payment:charge</code>.
      */
     public WhopApiHttpResponse<Payment> void_(String id, VoidPaymentsRequest request) {
         return void_(id, request, null);
     }
 
     /**
-     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released.
+     * Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still <code>authorized</code>, and a <code>payment.canceled</code> webhook follows once the hold is released. An in-person payment that the reader has not collected needs only <code>payment:charge</code>.
      */
     public WhopApiHttpResponse<Payment> void_(String id, VoidPaymentsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())

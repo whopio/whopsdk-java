@@ -30,7 +30,7 @@ public final class CreatePaymentsRequestPaymentMethodCardPresent {
     }
 
     /**
-     * @return Which Tap to Pay SDK collects the payment. Stripe offers Tap to Pay in different countries per platform, so eligibility is checked for the named one, as it is for the connection-token session.
+     * @return The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one, as the card_present session does.
      */
     @JsonProperty("platform")
     public CreatePaymentsRequestPaymentMethodCardPresentPlatform getPlatform() {
@@ -69,7 +69,7 @@ public final class CreatePaymentsRequestPaymentMethodCardPresent {
 
     public interface PlatformStage {
         /**
-         * <p>Which Tap to Pay SDK collects the payment. Stripe offers Tap to Pay in different countries per platform, so eligibility is checked for the named one, as it is for the connection-token session.</p>
+         * <p>The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one, as the card_present session does.</p>
          */
         _FinalStage platform(@NotNull CreatePaymentsRequestPaymentMethodCardPresentPlatform platform);
 
@@ -99,7 +99,7 @@ public final class CreatePaymentsRequestPaymentMethodCardPresent {
         }
 
         /**
-         * <p>Which Tap to Pay SDK collects the payment. Stripe offers Tap to Pay in different countries per platform, so eligibility is checked for the named one, as it is for the connection-token session.</p>
+         * <p>The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one, as the card_present session does.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
