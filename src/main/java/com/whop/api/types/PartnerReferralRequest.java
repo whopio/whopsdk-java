@@ -26,7 +26,7 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = PartnerReferralRequest.Builder.class)
 public final class PartnerReferralRequest {
-    private final Optional<AccountSummary> account;
+    private final Optional<StorefrontAccount> account;
 
     private final Optional<String> authorizedUserId;
 
@@ -63,7 +63,7 @@ public final class PartnerReferralRequest {
     private final Map<String, Object> additionalProperties;
 
     private PartnerReferralRequest(
-            Optional<AccountSummary> account,
+            Optional<StorefrontAccount> account,
             Optional<String> authorizedUserId,
             Optional<String> code,
             String createdAt,
@@ -105,7 +105,7 @@ public final class PartnerReferralRequest {
      * @return Business receiving the request, when one is assigned.
      */
     @JsonIgnore
-    public Optional<AccountSummary> getAccount() {
+    public Optional<StorefrontAccount> getAccount() {
         if (account == null) {
             return Optional.empty();
         }
@@ -270,7 +270,7 @@ public final class PartnerReferralRequest {
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("account")
-    private Optional<AccountSummary> _getAccount() {
+    private Optional<StorefrontAccount> _getAccount() {
         return account;
     }
 
@@ -443,11 +443,11 @@ public final class PartnerReferralRequest {
         /**
          * <p>Business receiving the request, when one is assigned.</p>
          */
-        _FinalStage account(Optional<AccountSummary> account);
+        _FinalStage account(Optional<StorefrontAccount> account);
 
-        _FinalStage account(AccountSummary account);
+        _FinalStage account(StorefrontAccount account);
 
-        _FinalStage account(Nullable<AccountSummary> account);
+        _FinalStage account(Nullable<StorefrontAccount> account);
 
         /**
          * <p>The partner's team membership this referral was created for, prefixed <code>ausr_</code>. <code>null</code> when the referral is personal.</p>
@@ -582,7 +582,7 @@ public final class PartnerReferralRequest {
 
         private Optional<String> authorizedUserId = Optional.empty();
 
-        private Optional<AccountSummary> account = Optional.empty();
+        private Optional<StorefrontAccount> account = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -1057,7 +1057,7 @@ public final class PartnerReferralRequest {
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage account(Nullable<AccountSummary> account) {
+        public _FinalStage account(Nullable<StorefrontAccount> account) {
             if (account.isNull()) {
                 this.account = null;
             } else if (account.isEmpty()) {
@@ -1073,7 +1073,7 @@ public final class PartnerReferralRequest {
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage account(AccountSummary account) {
+        public _FinalStage account(StorefrontAccount account) {
             this.account = Optional.ofNullable(account);
             return this;
         }
@@ -1083,7 +1083,7 @@ public final class PartnerReferralRequest {
          */
         @java.lang.Override
         @JsonSetter(value = "account", nulls = Nulls.SKIP)
-        public _FinalStage account(Optional<AccountSummary> account) {
+        public _FinalStage account(Optional<StorefrontAccount> account) {
             this.account = account;
             return this;
         }
