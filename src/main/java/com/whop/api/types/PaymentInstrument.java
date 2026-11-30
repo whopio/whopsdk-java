@@ -67,7 +67,7 @@ public final class PaymentInstrument {
     }
 
     /**
-     * @return Crypto payments only: the on-chain transaction that the buyer sent.
+     * @return Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only <code>transaction_hash</code>.
      */
     @JsonIgnore
     public Optional<PaymentInstrumentCrypto> getCrypto() {
@@ -205,7 +205,7 @@ public final class PaymentInstrument {
         _FinalStage card(Nullable<PaymentInstrumentCard> card);
 
         /**
-         * <p>Crypto payments only: the on-chain transaction that the buyer sent.</p>
+         * <p>Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only <code>transaction_hash</code>.</p>
          */
         _FinalStage crypto(Optional<PaymentInstrumentCrypto> crypto);
 
@@ -322,7 +322,7 @@ public final class PaymentInstrument {
         }
 
         /**
-         * <p>Crypto payments only: the on-chain transaction that the buyer sent.</p>
+         * <p>Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only <code>transaction_hash</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -338,7 +338,7 @@ public final class PaymentInstrument {
         }
 
         /**
-         * <p>Crypto payments only: the on-chain transaction that the buyer sent.</p>
+         * <p>Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only <code>transaction_hash</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -348,7 +348,7 @@ public final class PaymentInstrument {
         }
 
         /**
-         * <p>Crypto payments only: the on-chain transaction that the buyer sent.</p>
+         * <p>Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only <code>transaction_hash</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "crypto", nulls = Nulls.SKIP)

@@ -23,13 +23,90 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = PaymentInstrumentCrypto.Builder.class)
 public final class PaymentInstrumentCrypto {
+    private final Optional<String> depositAddress;
+
+    private final Optional<String> network;
+
+    private final Optional<String> senderAddress;
+
+    private final Optional<String> token;
+
+    private final Optional<String> tokenAmount;
+
     private final Optional<String> transactionHash;
 
     private final Map<String, Object> additionalProperties;
 
-    private PaymentInstrumentCrypto(Optional<String> transactionHash, Map<String, Object> additionalProperties) {
+    private PaymentInstrumentCrypto(
+            Optional<String> depositAddress,
+            Optional<String> network,
+            Optional<String> senderAddress,
+            Optional<String> token,
+            Optional<String> tokenAmount,
+            Optional<String> transactionHash,
+            Map<String, Object> additionalProperties) {
+        this.depositAddress = depositAddress;
+        this.network = network;
+        this.senderAddress = senderAddress;
+        this.token = token;
+        this.tokenAmount = tokenAmount;
         this.transactionHash = transactionHash;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Address that the buyer was asked to send <code>token</code> to on <code>network</code>. Null when the payment provider has not reported it.
+     */
+    @JsonIgnore
+    public Optional<String> getDepositAddress() {
+        if (depositAddress == null) {
+            return Optional.empty();
+        }
+        return depositAddress;
+    }
+
+    /**
+     * @return Name of the blockchain network that the buyer paid on, for example <code>Base</code> or <code>Solana</code>. Null when the payment provider has not reported it.
+     */
+    @JsonIgnore
+    public Optional<String> getNetwork() {
+        if (network == null) {
+            return Optional.empty();
+        }
+        return network;
+    }
+
+    /**
+     * @return Address of the wallet that sent the payment. A payment from an exchange can come from a shared wallet that is not the buyer's own. Null when the payment provider has not reported it.
+     */
+    @JsonIgnore
+    public Optional<String> getSenderAddress() {
+        if (senderAddress == null) {
+            return Optional.empty();
+        }
+        return senderAddress;
+    }
+
+    /**
+     * @return Symbol of the token that the buyer paid with, for example <code>USDC</code>. Null when the payment provider has not reported it.
+     */
+    @JsonIgnore
+    public Optional<String> getToken() {
+        if (token == null) {
+            return Optional.empty();
+        }
+        return token;
+    }
+
+    /**
+     * @return Amount of <code>token</code> that the payment asked the buyer to send, as a decimal string in whole token units, for example <code>25.5</code>. Null when the payment provider has not reported it.
+     */
+    @JsonIgnore
+    public Optional<String> getTokenAmount() {
+        if (tokenAmount == null) {
+            return Optional.empty();
+        }
+        return tokenAmount;
     }
 
     /**
@@ -41,6 +118,36 @@ public final class PaymentInstrumentCrypto {
             return Optional.empty();
         }
         return transactionHash;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("deposit_address")
+    private Optional<String> _getDepositAddress() {
+        return depositAddress;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("network")
+    private Optional<String> _getNetwork() {
+        return network;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("sender_address")
+    private Optional<String> _getSenderAddress() {
+        return senderAddress;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("token")
+    private Optional<String> _getToken() {
+        return token;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("token_amount")
+    private Optional<String> _getTokenAmount() {
+        return tokenAmount;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -61,12 +168,23 @@ public final class PaymentInstrumentCrypto {
     }
 
     private boolean equalTo(PaymentInstrumentCrypto other) {
-        return transactionHash.equals(other.transactionHash);
+        return depositAddress.equals(other.depositAddress)
+                && network.equals(other.network)
+                && senderAddress.equals(other.senderAddress)
+                && token.equals(other.token)
+                && tokenAmount.equals(other.tokenAmount)
+                && transactionHash.equals(other.transactionHash);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.transactionHash);
+        return Objects.hash(
+                this.depositAddress,
+                this.network,
+                this.senderAddress,
+                this.token,
+                this.tokenAmount,
+                this.transactionHash);
     }
 
     @java.lang.Override
@@ -80,6 +198,16 @@ public final class PaymentInstrumentCrypto {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<String> depositAddress = Optional.empty();
+
+        private Optional<String> network = Optional.empty();
+
+        private Optional<String> senderAddress = Optional.empty();
+
+        private Optional<String> token = Optional.empty();
+
+        private Optional<String> tokenAmount = Optional.empty();
+
         private Optional<String> transactionHash = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -87,7 +215,137 @@ public final class PaymentInstrumentCrypto {
         private Builder() {}
 
         public Builder from(PaymentInstrumentCrypto other) {
+            depositAddress(other.getDepositAddress());
+            network(other.getNetwork());
+            senderAddress(other.getSenderAddress());
+            token(other.getToken());
+            tokenAmount(other.getTokenAmount());
             transactionHash(other.getTransactionHash());
+            return this;
+        }
+
+        /**
+         * <p>Address that the buyer was asked to send <code>token</code> to on <code>network</code>. Null when the payment provider has not reported it.</p>
+         */
+        @JsonSetter(value = "deposit_address", nulls = Nulls.SKIP)
+        public Builder depositAddress(Optional<String> depositAddress) {
+            this.depositAddress = depositAddress;
+            return this;
+        }
+
+        public Builder depositAddress(String depositAddress) {
+            this.depositAddress = Optional.ofNullable(depositAddress);
+            return this;
+        }
+
+        public Builder depositAddress(Nullable<String> depositAddress) {
+            if (depositAddress.isNull()) {
+                this.depositAddress = null;
+            } else if (depositAddress.isEmpty()) {
+                this.depositAddress = Optional.empty();
+            } else {
+                this.depositAddress = Optional.of(depositAddress.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Name of the blockchain network that the buyer paid on, for example <code>Base</code> or <code>Solana</code>. Null when the payment provider has not reported it.</p>
+         */
+        @JsonSetter(value = "network", nulls = Nulls.SKIP)
+        public Builder network(Optional<String> network) {
+            this.network = network;
+            return this;
+        }
+
+        public Builder network(String network) {
+            this.network = Optional.ofNullable(network);
+            return this;
+        }
+
+        public Builder network(Nullable<String> network) {
+            if (network.isNull()) {
+                this.network = null;
+            } else if (network.isEmpty()) {
+                this.network = Optional.empty();
+            } else {
+                this.network = Optional.of(network.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Address of the wallet that sent the payment. A payment from an exchange can come from a shared wallet that is not the buyer's own. Null when the payment provider has not reported it.</p>
+         */
+        @JsonSetter(value = "sender_address", nulls = Nulls.SKIP)
+        public Builder senderAddress(Optional<String> senderAddress) {
+            this.senderAddress = senderAddress;
+            return this;
+        }
+
+        public Builder senderAddress(String senderAddress) {
+            this.senderAddress = Optional.ofNullable(senderAddress);
+            return this;
+        }
+
+        public Builder senderAddress(Nullable<String> senderAddress) {
+            if (senderAddress.isNull()) {
+                this.senderAddress = null;
+            } else if (senderAddress.isEmpty()) {
+                this.senderAddress = Optional.empty();
+            } else {
+                this.senderAddress = Optional.of(senderAddress.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Symbol of the token that the buyer paid with, for example <code>USDC</code>. Null when the payment provider has not reported it.</p>
+         */
+        @JsonSetter(value = "token", nulls = Nulls.SKIP)
+        public Builder token(Optional<String> token) {
+            this.token = token;
+            return this;
+        }
+
+        public Builder token(String token) {
+            this.token = Optional.ofNullable(token);
+            return this;
+        }
+
+        public Builder token(Nullable<String> token) {
+            if (token.isNull()) {
+                this.token = null;
+            } else if (token.isEmpty()) {
+                this.token = Optional.empty();
+            } else {
+                this.token = Optional.of(token.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Amount of <code>token</code> that the payment asked the buyer to send, as a decimal string in whole token units, for example <code>25.5</code>. Null when the payment provider has not reported it.</p>
+         */
+        @JsonSetter(value = "token_amount", nulls = Nulls.SKIP)
+        public Builder tokenAmount(Optional<String> tokenAmount) {
+            this.tokenAmount = tokenAmount;
+            return this;
+        }
+
+        public Builder tokenAmount(String tokenAmount) {
+            this.tokenAmount = Optional.ofNullable(tokenAmount);
+            return this;
+        }
+
+        public Builder tokenAmount(Nullable<String> tokenAmount) {
+            if (tokenAmount.isNull()) {
+                this.tokenAmount = null;
+            } else if (tokenAmount.isEmpty()) {
+                this.tokenAmount = Optional.empty();
+            } else {
+                this.tokenAmount = Optional.of(tokenAmount.get());
+            }
             return this;
         }
 
@@ -117,12 +375,18 @@ public final class PaymentInstrumentCrypto {
         }
 
         public PaymentInstrumentCrypto build() {
-            return new PaymentInstrumentCrypto(transactionHash, additionalProperties);
+            return new PaymentInstrumentCrypto(
+                    depositAddress, network, senderAddress, token, tokenAmount, transactionHash, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("transaction_hash")) {
+            if (key.equalsIgnoreCase("deposit_address")
+                    || key.equalsIgnoreCase("network")
+                    || key.equalsIgnoreCase("sender_address")
+                    || key.equalsIgnoreCase("token")
+                    || key.equalsIgnoreCase("token_amount")
+                    || key.equalsIgnoreCase("transaction_hash")) {
                 return;
             }
             this.additionalProperties.put(key, value);
