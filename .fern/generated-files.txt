@@ -3581,6 +3581,7 @@ src/main/java/com/whop/api/types/AutomationStepMessageConfig.java
 src/main/java/com/whop/api/types/AutomationStepPreview.java
 src/main/java/com/whop/api/types/AutomationStepPreviewActionType.java
 src/main/java/com/whop/api/types/AutomationStepPreviewOutcome.java
+src/main/java/com/whop/api/types/AutomationStepPurpose.java
 src/main/java/com/whop/api/types/AutomationStepSender.java
 src/main/java/com/whop/api/types/AutomationStepUserSender.java
 src/main/java/com/whop/api/types/AutomationStepWaitConfig.java

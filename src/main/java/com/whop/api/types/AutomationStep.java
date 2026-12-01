@@ -42,6 +42,8 @@ public final class AutomationStep {
 
     private final Optional<String> previousStepId;
 
+    private final Optional<AutomationStepPurpose> purpose;
+
     private final Optional<AutomationStepSender> sender;
 
     private final Optional<String> sourceCode;
@@ -63,6 +65,7 @@ public final class AutomationStep {
             List<String> issues,
             int key,
             Optional<String> previousStepId,
+            Optional<AutomationStepPurpose> purpose,
             Optional<AutomationStepSender> sender,
             Optional<String> sourceCode,
             String updatedAt,
@@ -77,6 +80,7 @@ public final class AutomationStep {
         this.issues = issues;
         this.key = key;
         this.previousStepId = previousStepId;
+        this.purpose = purpose;
         this.sender = sender;
         this.sourceCode = sourceCode;
         this.updatedAt = updatedAt;
@@ -150,6 +154,17 @@ public final class AutomationStep {
     }
 
     /**
+     * @return Whether this step's message is <code>transactional</code> or <code>marketing</code>. <code>null</code> when its code is being classified.
+     */
+    @JsonIgnore
+    public Optional<AutomationStepPurpose> getPurpose() {
+        if (purpose == null) {
+            return Optional.empty();
+        }
+        return purpose;
+    }
+
+    /**
      * @return The sender <code>config.sender_id</code> names. <code>null</code> on a <code>wait</code>, and when the step sends from the default sender.
      */
     @JsonIgnore
@@ -202,6 +217,12 @@ public final class AutomationStep {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("purpose")
+    private Optional<AutomationStepPurpose> _getPurpose() {
+        return purpose;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("sender")
     private Optional<AutomationStepSender> _getSender() {
         return sender;
@@ -233,6 +254,7 @@ public final class AutomationStep {
                 && issues.equals(other.issues)
                 && key == other.key
                 && previousStepId.equals(other.previousStepId)
+                && purpose.equals(other.purpose)
                 && sender.equals(other.sender)
                 && sourceCode.equals(other.sourceCode)
                 && updatedAt.equals(other.updatedAt)
@@ -251,6 +273,7 @@ public final class AutomationStep {
                 this.issues,
                 this.key,
                 this.previousStepId,
+                this.purpose,
                 this.sender,
                 this.sourceCode,
                 this.updatedAt,
@@ -355,6 +378,15 @@ public final class AutomationStep {
         _FinalStage previousStepId(Nullable<String> previousStepId);
 
         /**
+         * <p>Whether this step's message is <code>transactional</code> or <code>marketing</code>. <code>null</code> when its code is being classified.</p>
+         */
+        _FinalStage purpose(Optional<AutomationStepPurpose> purpose);
+
+        _FinalStage purpose(AutomationStepPurpose purpose);
+
+        _FinalStage purpose(Nullable<AutomationStepPurpose> purpose);
+
+        /**
          * <p>The sender <code>config.sender_id</code> names. <code>null</code> on a <code>wait</code>, and when the step sends from the default sender.</p>
          */
         _FinalStage sender(Optional<AutomationStepSender> sender);
@@ -407,6 +439,8 @@ public final class AutomationStep {
 
         private Optional<AutomationStepSender> sender = Optional.empty();
 
+        private Optional<AutomationStepPurpose> purpose = Optional.empty();
+
         private Optional<String> previousStepId = Optional.empty();
 
         private List<String> issues = new ArrayList<>();
@@ -425,6 +459,7 @@ public final class AutomationStep {
             issues(other.getIssues());
             key(other.getKey());
             previousStepId(other.getPreviousStepId());
+            purpose(other.getPurpose());
             sender(other.getSender());
             sourceCode(other.getSourceCode());
             updatedAt(other.getUpdatedAt());
@@ -605,6 +640,42 @@ public final class AutomationStep {
         }
 
         /**
+         * <p>Whether this step's message is <code>transactional</code> or <code>marketing</code>. <code>null</code> when its code is being classified.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage purpose(Nullable<AutomationStepPurpose> purpose) {
+            if (purpose.isNull()) {
+                this.purpose = null;
+            } else if (purpose.isEmpty()) {
+                this.purpose = Optional.empty();
+            } else {
+                this.purpose = Optional.of(purpose.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Whether this step's message is <code>transactional</code> or <code>marketing</code>. <code>null</code> when its code is being classified.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage purpose(AutomationStepPurpose purpose) {
+            this.purpose = Optional.ofNullable(purpose);
+            return this;
+        }
+
+        /**
+         * <p>Whether this step's message is <code>transactional</code> or <code>marketing</code>. <code>null</code> when its code is being classified.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "purpose", nulls = Nulls.SKIP)
+        public _FinalStage purpose(Optional<AutomationStepPurpose> purpose) {
+            this.purpose = purpose;
+            return this;
+        }
+
+        /**
          * <p>ID of the step this one runs after, prefixed <code>atos_</code>. <code>null</code> when it runs first, directly after the member enrolls.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -675,6 +746,7 @@ public final class AutomationStep {
                     issues,
                     key,
                     previousStepId,
+                    purpose,
                     sender,
                     sourceCode,
                     updatedAt,
@@ -693,6 +765,7 @@ public final class AutomationStep {
                     || key.equalsIgnoreCase("issues")
                     || key.equalsIgnoreCase("key")
                     || key.equalsIgnoreCase("previous_step_id")
+                    || key.equalsIgnoreCase("purpose")
                     || key.equalsIgnoreCase("sender")
                     || key.equalsIgnoreCase("source_code")
                     || key.equalsIgnoreCase("updated_at")
