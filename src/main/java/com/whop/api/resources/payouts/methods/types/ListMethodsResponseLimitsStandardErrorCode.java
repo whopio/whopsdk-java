@@ -15,6 +15,10 @@ public final class ListMethodsResponseLimitsStandardErrorCode {
             new ListMethodsResponseLimitsStandardErrorCode(
                     Value.CARD_USAGE_REVIEW_PAYOUT_STATUS_HOLD, "card_usage_review_payout_status_hold");
 
+    public static final ListMethodsResponseLimitsStandardErrorCode PAYOUT_PROVIDERS_VERIFIED =
+            new ListMethodsResponseLimitsStandardErrorCode(
+                    Value.PAYOUT_PROVIDERS_VERIFIED, "payout_providers_verified");
+
     public static final ListMethodsResponseLimitsStandardErrorCode NO_AVAILABLE_BALANCE =
             new ListMethodsResponseLimitsStandardErrorCode(Value.NO_AVAILABLE_BALANCE, "no_available_balance");
 
@@ -80,6 +84,8 @@ public final class ListMethodsResponseLimitsStandardErrorCode {
                 return visitor.visitBlockMoveMoneyOutBecauseClawback();
             case CARD_USAGE_REVIEW_PAYOUT_STATUS_HOLD:
                 return visitor.visitCardUsageReviewPayoutStatusHold();
+            case PAYOUT_PROVIDERS_VERIFIED:
+                return visitor.visitPayoutProvidersVerified();
             case NO_AVAILABLE_BALANCE:
                 return visitor.visitNoAvailableBalance();
             case KYC_COMPLETED:
@@ -111,6 +117,8 @@ public final class ListMethodsResponseLimitsStandardErrorCode {
                 return BLOCK_MOVE_MONEY_OUT_BECAUSE_CLAWBACK;
             case "card_usage_review_payout_status_hold":
                 return CARD_USAGE_REVIEW_PAYOUT_STATUS_HOLD;
+            case "payout_providers_verified":
+                return PAYOUT_PROVIDERS_VERIFIED;
             case "no_available_balance":
                 return NO_AVAILABLE_BALANCE;
             case "kyc_completed":
@@ -151,6 +159,8 @@ public final class ListMethodsResponseLimitsStandardErrorCode {
 
         GUARDIAN_ID_CLEAR,
 
+        PAYOUT_PROVIDERS_VERIFIED,
+
         BLOCK_MOVE_MONEY_OUT,
 
         BLOCK_MOVE_MONEY_OUT_SET_BY_PARENT,
@@ -176,6 +186,8 @@ public final class ListMethodsResponseLimitsStandardErrorCode {
         T visitIdentityRfiClear();
 
         T visitGuardianIdClear();
+
+        T visitPayoutProvidersVerified();
 
         T visitBlockMoveMoneyOut();
 
