@@ -112,6 +112,8 @@ public final class ListPeopleRequest {
 
     private final Optional<String> before;
 
+    private final Optional<Boolean> includeTotalCount;
+
     private final Optional<ListPeopleRequestOrder> order;
 
     private final Optional<ListPeopleRequestDirection> direction;
@@ -162,6 +164,7 @@ public final class ListPeopleRequest {
             Optional<Integer> first,
             Optional<String> after,
             Optional<String> before,
+            Optional<Boolean> includeTotalCount,
             Optional<ListPeopleRequestOrder> order,
             Optional<ListPeopleRequestDirection> direction,
             Map<String, Object> additionalProperties) {
@@ -208,6 +211,7 @@ public final class ListPeopleRequest {
         this.first = first;
         this.after = after;
         this.before = before;
+        this.includeTotalCount = includeTotalCount;
         this.order = order;
         this.direction = direction;
         this.additionalProperties = additionalProperties;
@@ -558,6 +562,14 @@ public final class ListPeopleRequest {
     }
 
     /**
+     * @return Set to <code>true</code> to return the number of matching results in <code>page_info.total_count</code>. Send <code>first=0</code> as well to return the count without any results.
+     */
+    @JsonProperty("include_total_count")
+    public Optional<Boolean> getIncludeTotalCount() {
+        return includeTotalCount;
+    }
+
+    /**
      * @return Column to sort by. Defaults to last_seen_at.
      */
     @JsonProperty("order")
@@ -628,6 +640,7 @@ public final class ListPeopleRequest {
                 && first.equals(other.first)
                 && after.equals(other.after)
                 && before.equals(other.before)
+                && includeTotalCount.equals(other.includeTotalCount)
                 && order.equals(other.order)
                 && direction.equals(other.direction);
     }
@@ -678,6 +691,7 @@ public final class ListPeopleRequest {
                 this.first,
                 this.after,
                 this.before,
+                this.includeTotalCount,
                 this.order,
                 this.direction);
     }
@@ -779,6 +793,8 @@ public final class ListPeopleRequest {
 
         private Optional<String> before = Optional.empty();
 
+        private Optional<Boolean> includeTotalCount = Optional.empty();
+
         private Optional<ListPeopleRequestOrder> order = Optional.empty();
 
         private Optional<ListPeopleRequestDirection> direction = Optional.empty();
@@ -831,6 +847,7 @@ public final class ListPeopleRequest {
             first(other.getFirst());
             after(other.getAfter());
             before(other.getBefore());
+            includeTotalCount(other.getIncludeTotalCount());
             order(other.getOrder());
             direction(other.getDirection());
             return this;
@@ -1449,6 +1466,20 @@ public final class ListPeopleRequest {
         }
 
         /**
+         * <p>Set to <code>true</code> to return the number of matching results in <code>page_info.total_count</code>. Send <code>first=0</code> as well to return the count without any results.</p>
+         */
+        @JsonSetter(value = "include_total_count", nulls = Nulls.SKIP)
+        public Builder includeTotalCount(Optional<Boolean> includeTotalCount) {
+            this.includeTotalCount = includeTotalCount;
+            return this;
+        }
+
+        public Builder includeTotalCount(Boolean includeTotalCount) {
+            this.includeTotalCount = Optional.ofNullable(includeTotalCount);
+            return this;
+        }
+
+        /**
          * <p>Column to sort by. Defaults to last_seen_at.</p>
          */
         @JsonSetter(value = "order", nulls = Nulls.SKIP)
@@ -1521,6 +1552,7 @@ public final class ListPeopleRequest {
                     first,
                     after,
                     before,
+                    includeTotalCount,
                     order,
                     direction,
                     additionalProperties);
@@ -1571,6 +1603,7 @@ public final class ListPeopleRequest {
                     || key.equalsIgnoreCase("first")
                     || key.equalsIgnoreCase("after")
                     || key.equalsIgnoreCase("before")
+                    || key.equalsIgnoreCase("include_total_count")
                     || key.equalsIgnoreCase("order")
                     || key.equalsIgnoreCase("direction")) {
                 return;
