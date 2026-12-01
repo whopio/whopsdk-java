@@ -123,6 +123,8 @@ public final class AdGroup {
 
     private final double linkClicks;
 
+    private final Optional<AdGroupMedium> medium;
+
     private final double purchaseValue;
 
     private final double purchases;
@@ -218,6 +220,7 @@ public final class AdGroup {
             double leads,
             Optional<AdGroupLearningProgress> learningProgress,
             double linkClicks,
+            Optional<AdGroupMedium> medium,
             double purchaseValue,
             double purchases,
             double reach,
@@ -289,6 +292,7 @@ public final class AdGroup {
         this.leads = leads;
         this.learningProgress = learningProgress;
         this.linkClicks = linkClicks;
+        this.medium = medium;
         this.purchaseValue = purchaseValue;
         this.purchases = purchases;
         this.reach = reach;
@@ -747,6 +751,17 @@ public final class AdGroup {
     }
 
     /**
+     * @return The object that shows the ad group's ads. <code>null</code> outside a <code>physical</code> campaign.
+     */
+    @JsonIgnore
+    public Optional<AdGroupMedium> getMedium() {
+        if (medium == null) {
+            return Optional.empty();
+        }
+        return medium;
+    }
+
+    /**
      * @return USD value of pixel-attributed purchases.
      */
     @JsonProperty("purchase_value")
@@ -1064,6 +1079,12 @@ public final class AdGroup {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("medium")
+    private Optional<AdGroupMedium> _getMedium() {
+        return medium;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("result_event")
     private Optional<AdGroupResultEvent> _getResultEvent() {
         return resultEvent;
@@ -1165,6 +1186,7 @@ public final class AdGroup {
                 && leads == other.leads
                 && learningProgress.equals(other.learningProgress)
                 && linkClicks == other.linkClicks
+                && medium.equals(other.medium)
                 && purchaseValue == other.purchaseValue
                 && purchases == other.purchases
                 && reach == other.reach
@@ -1240,6 +1262,7 @@ public final class AdGroup {
                 this.leads,
                 this.learningProgress,
                 this.linkClicks,
+                this.medium,
                 this.purchaseValue,
                 this.purchases,
                 this.reach,
@@ -1760,6 +1783,15 @@ public final class AdGroup {
         _FinalStage learningProgress(Nullable<AdGroupLearningProgress> learningProgress);
 
         /**
+         * <p>The object that shows the ad group's ads. <code>null</code> outside a <code>physical</code> campaign.</p>
+         */
+        _FinalStage medium(Optional<AdGroupMedium> medium);
+
+        _FinalStage medium(AdGroupMedium medium);
+
+        _FinalStage medium(Nullable<AdGroupMedium> medium);
+
+        /**
          * <p>The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. <code>impressions</code> counts reported impressions. <code>null</code> when the goal isn't a Whop-attributed event.</p>
          */
         _FinalStage resultEvent(Optional<AdGroupResultEvent> resultEvent);
@@ -1954,6 +1986,8 @@ public final class AdGroup {
 
         private Optional<AdGroupResultEvent> resultEvent = Optional.empty();
 
+        private Optional<AdGroupMedium> medium = Optional.empty();
+
         private Optional<AdGroupLearningProgress> learningProgress = Optional.empty();
 
         private List<String> languages = new ArrayList<>();
@@ -2058,6 +2092,7 @@ public final class AdGroup {
             leads(other.getLeads());
             learningProgress(other.getLearningProgress());
             linkClicks(other.getLinkClicks());
+            medium(other.getMedium());
             purchaseValue(other.getPurchaseValue());
             purchases(other.getPurchases());
             reach(other.getReach());
@@ -2750,6 +2785,42 @@ public final class AdGroup {
         @JsonSetter(value = "result_event", nulls = Nulls.SKIP)
         public _FinalStage resultEvent(Optional<AdGroupResultEvent> resultEvent) {
             this.resultEvent = resultEvent;
+            return this;
+        }
+
+        /**
+         * <p>The object that shows the ad group's ads. <code>null</code> outside a <code>physical</code> campaign.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage medium(Nullable<AdGroupMedium> medium) {
+            if (medium.isNull()) {
+                this.medium = null;
+            } else if (medium.isEmpty()) {
+                this.medium = Optional.empty();
+            } else {
+                this.medium = Optional.of(medium.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The object that shows the ad group's ads. <code>null</code> outside a <code>physical</code> campaign.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage medium(AdGroupMedium medium) {
+            this.medium = Optional.ofNullable(medium);
+            return this;
+        }
+
+        /**
+         * <p>The object that shows the ad group's ads. <code>null</code> outside a <code>physical</code> campaign.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "medium", nulls = Nulls.SKIP)
+        public _FinalStage medium(Optional<AdGroupMedium> medium) {
+            this.medium = medium;
             return this;
         }
 
@@ -3644,6 +3715,7 @@ public final class AdGroup {
                     leads,
                     learningProgress,
                     linkClicks,
+                    medium,
                     purchaseValue,
                     purchases,
                     reach,
@@ -3719,6 +3791,7 @@ public final class AdGroup {
                     || key.equalsIgnoreCase("leads")
                     || key.equalsIgnoreCase("learning_progress")
                     || key.equalsIgnoreCase("link_clicks")
+                    || key.equalsIgnoreCase("medium")
                     || key.equalsIgnoreCase("purchase_value")
                     || key.equalsIgnoreCase("purchases")
                     || key.equalsIgnoreCase("reach")

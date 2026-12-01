@@ -234,7 +234,7 @@ public final class PostAdUpdatedPayloadData {
     }
 
     /**
-     * @return The URL the ad links to, without its query string. Parameters belong in <code>url_parameters</code>; any you send on <code>url</code> are moved there.
+     * @return The URL the ad links to, without its query string. Parameters belong in <code>url_parameters</code>. Any you send on <code>url</code> are moved there.
      */
     @JsonIgnore
     public Optional<String> getUrl() {
@@ -463,7 +463,7 @@ public final class PostAdUpdatedPayloadData {
         _FinalStage title(Nullable<String> title);
 
         /**
-         * <p>The URL the ad links to, without its query string. Parameters belong in <code>url_parameters</code>; any you send on <code>url</code> are moved there.</p>
+         * <p>The URL the ad links to, without its query string. Parameters belong in <code>url_parameters</code>. Any you send on <code>url</code> are moved there.</p>
          */
         _FinalStage url(Optional<String> url);
 
@@ -679,7 +679,7 @@ public final class PostAdUpdatedPayloadData {
         }
 
         /**
-         * <p>The URL the ad links to, without its query string. Parameters belong in <code>url_parameters</code>; any you send on <code>url</code> are moved there.</p>
+         * <p>The URL the ad links to, without its query string. Parameters belong in <code>url_parameters</code>. Any you send on <code>url</code> are moved there.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -695,7 +695,7 @@ public final class PostAdUpdatedPayloadData {
         }
 
         /**
-         * <p>The URL the ad links to, without its query string. Parameters belong in <code>url_parameters</code>; any you send on <code>url</code> are moved there.</p>
+         * <p>The URL the ad links to, without its query string. Parameters belong in <code>url_parameters</code>. Any you send on <code>url</code> are moved there.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -705,7 +705,7 @@ public final class PostAdUpdatedPayloadData {
         }
 
         /**
-         * <p>The URL the ad links to, without its query string. Parameters belong in <code>url_parameters</code>; any you send on <code>url</code> are moved there.</p>
+         * <p>The URL the ad links to, without its query string. Parameters belong in <code>url_parameters</code>. Any you send on <code>url</code> are moved there.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "url", nulls = Nulls.SKIP)

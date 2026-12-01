@@ -19,6 +19,7 @@ import com.whop.api.resources.adgroups.types.UpdateAdGroupsRequestBidType;
 import com.whop.api.resources.adgroups.types.UpdateAdGroupsRequestBudgetType;
 import com.whop.api.resources.adgroups.types.UpdateAdGroupsRequestDeliverySchedule;
 import com.whop.api.resources.adgroups.types.UpdateAdGroupsRequestKeywordsItem;
+import com.whop.api.resources.adgroups.types.UpdateAdGroupsRequestMedium;
 import com.whop.api.resources.adgroups.types.UpdateAdGroupsRequestStatus;
 import com.whop.api.types.AdGroupAudiencesBody;
 import com.whop.api.types.AdGroupDemographicsBody;
@@ -60,6 +61,8 @@ public final class UpdateAdGroupsRequest {
 
     private final Optional<List<String>> languages;
 
+    private final Optional<UpdateAdGroupsRequestMedium> medium;
+
     private final Optional<AdGroupRegionsBody> regions;
 
     private final Optional<String> startsAt;
@@ -84,6 +87,7 @@ public final class UpdateAdGroupsRequest {
             Optional<String> endsAt,
             Optional<List<UpdateAdGroupsRequestKeywordsItem>> keywords,
             Optional<List<String>> languages,
+            Optional<UpdateAdGroupsRequestMedium> medium,
             Optional<AdGroupRegionsBody> regions,
             Optional<String> startsAt,
             Optional<UpdateAdGroupsRequestStatus> status,
@@ -102,6 +106,7 @@ public final class UpdateAdGroupsRequest {
         this.endsAt = endsAt;
         this.keywords = keywords;
         this.languages = languages;
+        this.medium = medium;
         this.regions = regions;
         this.startsAt = startsAt;
         this.status = status;
@@ -220,6 +225,14 @@ public final class UpdateAdGroupsRequest {
     }
 
     /**
+     * @return The object that shows the ad group's ads. Required in a <code>physical</code> campaign.
+     */
+    @JsonProperty("medium")
+    public Optional<UpdateAdGroupsRequestMedium> getMedium() {
+        return medium;
+    }
+
+    /**
      * @return Locations to target and exclude.
      */
     @JsonProperty("regions")
@@ -294,6 +307,7 @@ public final class UpdateAdGroupsRequest {
                 && endsAt.equals(other.endsAt)
                 && keywords.equals(other.keywords)
                 && languages.equals(other.languages)
+                && medium.equals(other.medium)
                 && regions.equals(other.regions)
                 && startsAt.equals(other.startsAt)
                 && status.equals(other.status)
@@ -316,6 +330,7 @@ public final class UpdateAdGroupsRequest {
                 this.endsAt,
                 this.keywords,
                 this.languages,
+                this.medium,
                 this.regions,
                 this.startsAt,
                 this.status,
@@ -359,6 +374,8 @@ public final class UpdateAdGroupsRequest {
 
         private Optional<List<String>> languages = Optional.empty();
 
+        private Optional<UpdateAdGroupsRequestMedium> medium = Optional.empty();
+
         private Optional<AdGroupRegionsBody> regions = Optional.empty();
 
         private Optional<String> startsAt = Optional.empty();
@@ -385,6 +402,7 @@ public final class UpdateAdGroupsRequest {
             endsAt(other.getEndsAt());
             keywords(other.getKeywords());
             languages(other.getLanguages());
+            medium(other.getMedium());
             regions(other.getRegions());
             startsAt(other.getStartsAt());
             status(other.getStatus());
@@ -605,6 +623,20 @@ public final class UpdateAdGroupsRequest {
         }
 
         /**
+         * <p>The object that shows the ad group's ads. Required in a <code>physical</code> campaign.</p>
+         */
+        @JsonSetter(value = "medium", nulls = Nulls.SKIP)
+        public Builder medium(Optional<UpdateAdGroupsRequestMedium> medium) {
+            this.medium = medium;
+            return this;
+        }
+
+        public Builder medium(UpdateAdGroupsRequestMedium medium) {
+            this.medium = Optional.ofNullable(medium);
+            return this;
+        }
+
+        /**
          * <p>Locations to target and exclude.</p>
          */
         @JsonSetter(value = "regions", nulls = Nulls.SKIP)
@@ -675,6 +707,7 @@ public final class UpdateAdGroupsRequest {
                     endsAt,
                     keywords,
                     languages,
+                    medium,
                     regions,
                     startsAt,
                     status,
@@ -697,6 +730,7 @@ public final class UpdateAdGroupsRequest {
                     || key.equalsIgnoreCase("ends_at")
                     || key.equalsIgnoreCase("keywords")
                     || key.equalsIgnoreCase("languages")
+                    || key.equalsIgnoreCase("medium")
                     || key.equalsIgnoreCase("regions")
                     || key.equalsIgnoreCase("starts_at")
                     || key.equalsIgnoreCase("status")

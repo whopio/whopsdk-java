@@ -380,6 +380,7 @@ src/main/java/com/whop/api/resources/adgroups/types/CreateAdGroupsRequestDeliver
 src/main/java/com/whop/api/resources/adgroups/types/CreateAdGroupsRequestDeliveryScheduleWednesdayItem.java
 src/main/java/com/whop/api/resources/adgroups/types/CreateAdGroupsRequestKeywordsItem.java
 src/main/java/com/whop/api/resources/adgroups/types/CreateAdGroupsRequestKeywordsItemMatchType.java
+src/main/java/com/whop/api/resources/adgroups/types/CreateAdGroupsRequestMedium.java
 src/main/java/com/whop/api/resources/adgroups/types/CreateAdGroupsRequestStatus.java
 src/main/java/com/whop/api/resources/adgroups/types/DeleteAdGroupsResponse.java
 src/main/java/com/whop/api/resources/adgroups/types/DuplicateAdGroupsResponse.java
@@ -395,6 +396,7 @@ src/main/java/com/whop/api/resources/adgroups/types/PostAdGroupUpdatedPayloadDat
 src/main/java/com/whop/api/resources/adgroups/types/PostAdGroupUpdatedPayloadDataBidType.java
 src/main/java/com/whop/api/resources/adgroups/types/PostAdGroupUpdatedPayloadDataBudgetType.java
 src/main/java/com/whop/api/resources/adgroups/types/PostAdGroupUpdatedPayloadDataDeliveryStatus.java
+src/main/java/com/whop/api/resources/adgroups/types/PostAdGroupUpdatedPayloadDataMedium.java
 src/main/java/com/whop/api/resources/adgroups/types/PostAdGroupUpdatedPayloadDataStatus.java
 src/main/java/com/whop/api/resources/adgroups/types/PostAdGroupUpdatedPayloadType.java
 src/main/java/com/whop/api/resources/adgroups/types/RetrieveAdGroupsRequestAttributionModel.java
@@ -410,6 +412,7 @@ src/main/java/com/whop/api/resources/adgroups/types/UpdateAdGroupsRequestDeliver
 src/main/java/com/whop/api/resources/adgroups/types/UpdateAdGroupsRequestDeliveryScheduleWednesdayItem.java
 src/main/java/com/whop/api/resources/adgroups/types/UpdateAdGroupsRequestKeywordsItem.java
 src/main/java/com/whop/api/resources/adgroups/types/UpdateAdGroupsRequestKeywordsItemMatchType.java
+src/main/java/com/whop/api/resources/adgroups/types/UpdateAdGroupsRequestMedium.java
 src/main/java/com/whop/api/resources/adgroups/types/UpdateAdGroupsRequestStatus.java
 src/main/java/com/whop/api/resources/adpixels/AdPixelsClient.java
 src/main/java/com/whop/api/resources/adpixels/AsyncAdPixelsClient.java
@@ -3468,6 +3471,7 @@ src/main/java/com/whop/api/types/AdGroupGeoLocationsBodyZipsItemKey.java
 src/main/java/com/whop/api/types/AdGroupKeyword.java
 src/main/java/com/whop/api/types/AdGroupKeywordMatchType.java
 src/main/java/com/whop/api/types/AdGroupLearningProgress.java
+src/main/java/com/whop/api/types/AdGroupMedium.java
 src/main/java/com/whop/api/types/AdGroupOperatingSystem.java
 src/main/java/com/whop/api/types/AdGroupOperatingSystemOs.java
 src/main/java/com/whop/api/types/AdGroupRegions.java

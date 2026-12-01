@@ -183,7 +183,7 @@ public final class PostAdCampaignUpdatedPayloadData {
     }
 
     /**
-     * @return The kind of campaign, fixed at creation. <code>standard</code> runs image and video ads; <code>search</code> shows text ads on search results for the ad groups' keywords.
+     * @return The type of campaign. It can't change after the campaign is created.
      */
     @JsonProperty("campaign_type")
     public PostAdCampaignUpdatedPayloadDataCampaignType getCampaignType() {
@@ -461,7 +461,7 @@ public final class PostAdCampaignUpdatedPayloadData {
 
     public interface CampaignTypeStage {
         /**
-         * <p>The kind of campaign, fixed at creation. <code>standard</code> runs image and video ads; <code>search</code> shows text ads on search results for the ad groups' keywords.</p>
+         * <p>The type of campaign. It can't change after the campaign is created.</p>
          */
         CreatedAtStage campaignType(@NotNull PostAdCampaignUpdatedPayloadDataCampaignType campaignType);
     }
@@ -724,7 +724,7 @@ public final class PostAdCampaignUpdatedPayloadData {
         }
 
         /**
-         * <p>The kind of campaign, fixed at creation. <code>standard</code> runs image and video ads; <code>search</code> shows text ads on search results for the ad groups' keywords.</p>
+         * <p>The type of campaign. It can't change after the campaign is created.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

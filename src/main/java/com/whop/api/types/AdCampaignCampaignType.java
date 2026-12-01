@@ -11,6 +11,8 @@ public final class AdCampaignCampaignType {
 
     public static final AdCampaignCampaignType STANDARD = new AdCampaignCampaignType(Value.STANDARD, "standard");
 
+    public static final AdCampaignCampaignType PHYSICAL = new AdCampaignCampaignType(Value.PHYSICAL, "physical");
+
     private final Value value;
 
     private final String string;
@@ -48,6 +50,8 @@ public final class AdCampaignCampaignType {
                 return visitor.visitSearch();
             case STANDARD:
                 return visitor.visitStandard();
+            case PHYSICAL:
+                return visitor.visitPhysical();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -61,6 +65,8 @@ public final class AdCampaignCampaignType {
                 return SEARCH;
             case "standard":
                 return STANDARD;
+            case "physical":
+                return PHYSICAL;
             default:
                 return new AdCampaignCampaignType(Value.UNKNOWN, value);
         }
@@ -71,6 +77,8 @@ public final class AdCampaignCampaignType {
 
         SEARCH,
 
+        PHYSICAL,
+
         UNKNOWN
     }
 
@@ -78,6 +86,8 @@ public final class AdCampaignCampaignType {
         T visitStandard();
 
         T visitSearch();
+
+        T visitPhysical();
 
         T visitUnknown(String unknownType);
     }

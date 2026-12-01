@@ -126,7 +126,7 @@ public final class CreateAdCampaignsRequest {
     }
 
     /**
-     * @return The kind of campaign to create. <code>standard</code> runs image and video ads; <code>search</code> shows text ads on search results for the ad groups' keywords. Defaults to <code>standard</code>. Can't be changed after creation.
+     * @return The type of campaign. Defaults to <code>standard</code>. It can't change after the campaign is created.
      */
     @JsonProperty("campaign_type")
     public Optional<CreateAdCampaignsRequestCampaignType> getCampaignType() {
@@ -301,7 +301,7 @@ public final class CreateAdCampaignsRequest {
         _FinalStage budgetType(CreateAdCampaignsRequestBudgetType budgetType);
 
         /**
-         * <p>The kind of campaign to create. <code>standard</code> runs image and video ads; <code>search</code> shows text ads on search results for the ad groups' keywords. Defaults to <code>standard</code>. Can't be changed after creation.</p>
+         * <p>The type of campaign. Defaults to <code>standard</code>. It can't change after the campaign is created.</p>
          */
         _FinalStage campaignType(Optional<CreateAdCampaignsRequestCampaignType> campaignType);
 
@@ -507,7 +507,7 @@ public final class CreateAdCampaignsRequest {
         }
 
         /**
-         * <p>The kind of campaign to create. <code>standard</code> runs image and video ads; <code>search</code> shows text ads on search results for the ad groups' keywords. Defaults to <code>standard</code>. Can't be changed after creation.</p>
+         * <p>The type of campaign. Defaults to <code>standard</code>. It can't change after the campaign is created.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -517,7 +517,7 @@ public final class CreateAdCampaignsRequest {
         }
 
         /**
-         * <p>The kind of campaign to create. <code>standard</code> runs image and video ads; <code>search</code> shows text ads on search results for the ad groups' keywords. Defaults to <code>standard</code>. Can't be changed after creation.</p>
+         * <p>The type of campaign. Defaults to <code>standard</code>. It can't change after the campaign is created.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "campaign_type", nulls = Nulls.SKIP)

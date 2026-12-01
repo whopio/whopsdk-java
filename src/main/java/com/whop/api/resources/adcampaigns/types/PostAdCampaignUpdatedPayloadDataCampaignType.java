@@ -13,6 +13,9 @@ public final class PostAdCampaignUpdatedPayloadDataCampaignType {
     public static final PostAdCampaignUpdatedPayloadDataCampaignType STANDARD =
             new PostAdCampaignUpdatedPayloadDataCampaignType(Value.STANDARD, "standard");
 
+    public static final PostAdCampaignUpdatedPayloadDataCampaignType PHYSICAL =
+            new PostAdCampaignUpdatedPayloadDataCampaignType(Value.PHYSICAL, "physical");
+
     private final Value value;
 
     private final String string;
@@ -50,6 +53,8 @@ public final class PostAdCampaignUpdatedPayloadDataCampaignType {
                 return visitor.visitSearch();
             case STANDARD:
                 return visitor.visitStandard();
+            case PHYSICAL:
+                return visitor.visitPhysical();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -63,6 +68,8 @@ public final class PostAdCampaignUpdatedPayloadDataCampaignType {
                 return SEARCH;
             case "standard":
                 return STANDARD;
+            case "physical":
+                return PHYSICAL;
             default:
                 return new PostAdCampaignUpdatedPayloadDataCampaignType(Value.UNKNOWN, value);
         }
@@ -73,6 +80,8 @@ public final class PostAdCampaignUpdatedPayloadDataCampaignType {
 
         SEARCH,
 
+        PHYSICAL,
+
         UNKNOWN
     }
 
@@ -80,6 +89,8 @@ public final class PostAdCampaignUpdatedPayloadDataCampaignType {
         T visitStandard();
 
         T visitSearch();
+
+        T visitPhysical();
 
         T visitUnknown(String unknownType);
     }

@@ -19,6 +19,7 @@ import com.whop.api.resources.adgroups.types.CreateAdGroupsRequestBidType;
 import com.whop.api.resources.adgroups.types.CreateAdGroupsRequestBudgetType;
 import com.whop.api.resources.adgroups.types.CreateAdGroupsRequestDeliverySchedule;
 import com.whop.api.resources.adgroups.types.CreateAdGroupsRequestKeywordsItem;
+import com.whop.api.resources.adgroups.types.CreateAdGroupsRequestMedium;
 import com.whop.api.resources.adgroups.types.CreateAdGroupsRequestStatus;
 import com.whop.api.types.AdGroupAudiencesBody;
 import com.whop.api.types.AdGroupDemographicsBody;
@@ -63,6 +64,8 @@ public final class CreateAdGroupsRequest {
 
     private final Optional<List<String>> languages;
 
+    private final Optional<CreateAdGroupsRequestMedium> medium;
+
     private final Optional<AdGroupRegionsBody> regions;
 
     private final Optional<String> startsAt;
@@ -88,6 +91,7 @@ public final class CreateAdGroupsRequest {
             Optional<String> endsAt,
             Optional<List<CreateAdGroupsRequestKeywordsItem>> keywords,
             Optional<List<String>> languages,
+            Optional<CreateAdGroupsRequestMedium> medium,
             Optional<AdGroupRegionsBody> regions,
             Optional<String> startsAt,
             Optional<CreateAdGroupsRequestStatus> status,
@@ -107,6 +111,7 @@ public final class CreateAdGroupsRequest {
         this.endsAt = endsAt;
         this.keywords = keywords;
         this.languages = languages;
+        this.medium = medium;
         this.regions = regions;
         this.startsAt = startsAt;
         this.status = status;
@@ -233,6 +238,14 @@ public final class CreateAdGroupsRequest {
     }
 
     /**
+     * @return The object that shows the ad group's ads. Required in a <code>physical</code> campaign.
+     */
+    @JsonProperty("medium")
+    public Optional<CreateAdGroupsRequestMedium> getMedium() {
+        return medium;
+    }
+
+    /**
      * @return Locations to target and exclude.
      */
     @JsonProperty("regions")
@@ -308,6 +321,7 @@ public final class CreateAdGroupsRequest {
                 && endsAt.equals(other.endsAt)
                 && keywords.equals(other.keywords)
                 && languages.equals(other.languages)
+                && medium.equals(other.medium)
                 && regions.equals(other.regions)
                 && startsAt.equals(other.startsAt)
                 && status.equals(other.status)
@@ -331,6 +345,7 @@ public final class CreateAdGroupsRequest {
                 this.endsAt,
                 this.keywords,
                 this.languages,
+                this.medium,
                 this.regions,
                 this.startsAt,
                 this.status,
@@ -457,6 +472,13 @@ public final class CreateAdGroupsRequest {
         _FinalStage languages(List<String> languages);
 
         /**
+         * <p>The object that shows the ad group's ads. Required in a <code>physical</code> campaign.</p>
+         */
+        _FinalStage medium(Optional<CreateAdGroupsRequestMedium> medium);
+
+        _FinalStage medium(CreateAdGroupsRequestMedium medium);
+
+        /**
          * <p>Locations to target and exclude.</p>
          */
         _FinalStage regions(Optional<AdGroupRegionsBody> regions);
@@ -496,6 +518,8 @@ public final class CreateAdGroupsRequest {
         private Optional<String> startsAt = Optional.empty();
 
         private Optional<AdGroupRegionsBody> regions = Optional.empty();
+
+        private Optional<CreateAdGroupsRequestMedium> medium = Optional.empty();
 
         private Optional<List<String>> languages = Optional.empty();
 
@@ -543,6 +567,7 @@ public final class CreateAdGroupsRequest {
             endsAt(other.getEndsAt());
             keywords(other.getKeywords());
             languages(other.getLanguages());
+            medium(other.getMedium());
             regions(other.getRegions());
             startsAt(other.getStartsAt());
             status(other.getStatus());
@@ -638,6 +663,26 @@ public final class CreateAdGroupsRequest {
         @JsonSetter(value = "regions", nulls = Nulls.SKIP)
         public _FinalStage regions(Optional<AdGroupRegionsBody> regions) {
             this.regions = regions;
+            return this;
+        }
+
+        /**
+         * <p>The object that shows the ad group's ads. Required in a <code>physical</code> campaign.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage medium(CreateAdGroupsRequestMedium medium) {
+            this.medium = Optional.ofNullable(medium);
+            return this;
+        }
+
+        /**
+         * <p>The object that shows the ad group's ads. Required in a <code>physical</code> campaign.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "medium", nulls = Nulls.SKIP)
+        public _FinalStage medium(Optional<CreateAdGroupsRequestMedium> medium) {
+            this.medium = medium;
             return this;
         }
 
@@ -955,6 +1000,7 @@ public final class CreateAdGroupsRequest {
                     endsAt,
                     keywords,
                     languages,
+                    medium,
                     regions,
                     startsAt,
                     status,
@@ -978,6 +1024,7 @@ public final class CreateAdGroupsRequest {
                     || key.equalsIgnoreCase("ends_at")
                     || key.equalsIgnoreCase("keywords")
                     || key.equalsIgnoreCase("languages")
+                    || key.equalsIgnoreCase("medium")
                     || key.equalsIgnoreCase("regions")
                     || key.equalsIgnoreCase("starts_at")
                     || key.equalsIgnoreCase("status")

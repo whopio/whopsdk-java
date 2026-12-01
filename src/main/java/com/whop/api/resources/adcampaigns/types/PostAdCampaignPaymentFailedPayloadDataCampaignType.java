@@ -13,6 +13,9 @@ public final class PostAdCampaignPaymentFailedPayloadDataCampaignType {
     public static final PostAdCampaignPaymentFailedPayloadDataCampaignType STANDARD =
             new PostAdCampaignPaymentFailedPayloadDataCampaignType(Value.STANDARD, "standard");
 
+    public static final PostAdCampaignPaymentFailedPayloadDataCampaignType PHYSICAL =
+            new PostAdCampaignPaymentFailedPayloadDataCampaignType(Value.PHYSICAL, "physical");
+
     private final Value value;
 
     private final String string;
@@ -50,6 +53,8 @@ public final class PostAdCampaignPaymentFailedPayloadDataCampaignType {
                 return visitor.visitSearch();
             case STANDARD:
                 return visitor.visitStandard();
+            case PHYSICAL:
+                return visitor.visitPhysical();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -63,6 +68,8 @@ public final class PostAdCampaignPaymentFailedPayloadDataCampaignType {
                 return SEARCH;
             case "standard":
                 return STANDARD;
+            case "physical":
+                return PHYSICAL;
             default:
                 return new PostAdCampaignPaymentFailedPayloadDataCampaignType(Value.UNKNOWN, value);
         }
@@ -73,6 +80,8 @@ public final class PostAdCampaignPaymentFailedPayloadDataCampaignType {
 
         SEARCH,
 
+        PHYSICAL,
+
         UNKNOWN
     }
 
@@ -80,6 +89,8 @@ public final class PostAdCampaignPaymentFailedPayloadDataCampaignType {
         T visitStandard();
 
         T visitSearch();
+
+        T visitPhysical();
 
         T visitUnknown(String unknownType);
     }

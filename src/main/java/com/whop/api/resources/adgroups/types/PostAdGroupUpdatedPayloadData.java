@@ -76,6 +76,8 @@ public final class PostAdGroupUpdatedPayloadData {
 
     private final Optional<AdGroupLearningProgress> learningProgress;
 
+    private final Optional<PostAdGroupUpdatedPayloadDataMedium> medium;
+
     private final AdGroupRegions regions;
 
     private final Optional<String> startsAt;
@@ -109,6 +111,7 @@ public final class PostAdGroupUpdatedPayloadData {
             Optional<List<AdGroupKeyword>> keywords,
             List<String> languages,
             Optional<AdGroupLearningProgress> learningProgress,
+            Optional<PostAdGroupUpdatedPayloadDataMedium> medium,
             AdGroupRegions regions,
             Optional<String> startsAt,
             PostAdGroupUpdatedPayloadDataStatus status,
@@ -135,6 +138,7 @@ public final class PostAdGroupUpdatedPayloadData {
         this.keywords = keywords;
         this.languages = languages;
         this.learningProgress = learningProgress;
+        this.medium = medium;
         this.regions = regions;
         this.startsAt = startsAt;
         this.status = status;
@@ -319,6 +323,17 @@ public final class PostAdGroupUpdatedPayloadData {
     }
 
     /**
+     * @return The object that shows the ad group's ads. <code>null</code> outside a <code>physical</code> campaign.
+     */
+    @JsonIgnore
+    public Optional<PostAdGroupUpdatedPayloadDataMedium> getMedium() {
+        if (medium == null) {
+            return Optional.empty();
+        }
+        return medium;
+    }
+
+    /**
      * @return Locations targeted and excluded.
      */
     @JsonProperty("regions")
@@ -419,6 +434,12 @@ public final class PostAdGroupUpdatedPayloadData {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("medium")
+    private Optional<PostAdGroupUpdatedPayloadDataMedium> _getMedium() {
+        return medium;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("starts_at")
     private Optional<String> _getStartsAt() {
         return startsAt;
@@ -462,6 +483,7 @@ public final class PostAdGroupUpdatedPayloadData {
                 && keywords.equals(other.keywords)
                 && languages.equals(other.languages)
                 && learningProgress.equals(other.learningProgress)
+                && medium.equals(other.medium)
                 && regions.equals(other.regions)
                 && startsAt.equals(other.startsAt)
                 && status.equals(other.status)
@@ -492,6 +514,7 @@ public final class PostAdGroupUpdatedPayloadData {
                 this.keywords,
                 this.languages,
                 this.learningProgress,
+                this.medium,
                 this.regions,
                 this.startsAt,
                 this.status,
@@ -689,6 +712,15 @@ public final class PostAdGroupUpdatedPayloadData {
         _FinalStage learningProgress(Nullable<AdGroupLearningProgress> learningProgress);
 
         /**
+         * <p>The object that shows the ad group's ads. <code>null</code> outside a <code>physical</code> campaign.</p>
+         */
+        _FinalStage medium(Optional<PostAdGroupUpdatedPayloadDataMedium> medium);
+
+        _FinalStage medium(PostAdGroupUpdatedPayloadDataMedium medium);
+
+        _FinalStage medium(Nullable<PostAdGroupUpdatedPayloadDataMedium> medium);
+
+        /**
          * <p>When the ad group starts delivering, as an ISO 8601 timestamp. <code>null</code> when it starts as soon as it's active.</p>
          */
         _FinalStage startsAt(Optional<String> startsAt);
@@ -747,6 +779,8 @@ public final class PostAdGroupUpdatedPayloadData {
 
         private Optional<String> startsAt = Optional.empty();
 
+        private Optional<PostAdGroupUpdatedPayloadDataMedium> medium = Optional.empty();
+
         private Optional<AdGroupLearningProgress> learningProgress = Optional.empty();
 
         private List<String> languages = new ArrayList<>();
@@ -797,6 +831,7 @@ public final class PostAdGroupUpdatedPayloadData {
             keywords(other.getKeywords());
             languages(other.getLanguages());
             learningProgress(other.getLearningProgress());
+            medium(other.getMedium());
             regions(other.getRegions());
             startsAt(other.getStartsAt());
             status(other.getStatus());
@@ -995,6 +1030,42 @@ public final class PostAdGroupUpdatedPayloadData {
         @JsonSetter(value = "starts_at", nulls = Nulls.SKIP)
         public _FinalStage startsAt(Optional<String> startsAt) {
             this.startsAt = startsAt;
+            return this;
+        }
+
+        /**
+         * <p>The object that shows the ad group's ads. <code>null</code> outside a <code>physical</code> campaign.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage medium(Nullable<PostAdGroupUpdatedPayloadDataMedium> medium) {
+            if (medium.isNull()) {
+                this.medium = null;
+            } else if (medium.isEmpty()) {
+                this.medium = Optional.empty();
+            } else {
+                this.medium = Optional.of(medium.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The object that shows the ad group's ads. <code>null</code> outside a <code>physical</code> campaign.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage medium(PostAdGroupUpdatedPayloadDataMedium medium) {
+            this.medium = Optional.ofNullable(medium);
+            return this;
+        }
+
+        /**
+         * <p>The object that shows the ad group's ads. <code>null</code> outside a <code>physical</code> campaign.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "medium", nulls = Nulls.SKIP)
+        public _FinalStage medium(Optional<PostAdGroupUpdatedPayloadDataMedium> medium) {
+            this.medium = medium;
             return this;
         }
 
@@ -1395,6 +1466,7 @@ public final class PostAdGroupUpdatedPayloadData {
                     keywords,
                     languages,
                     learningProgress,
+                    medium,
                     regions,
                     startsAt,
                     status,
@@ -1425,6 +1497,7 @@ public final class PostAdGroupUpdatedPayloadData {
                     || key.equalsIgnoreCase("keywords")
                     || key.equalsIgnoreCase("languages")
                     || key.equalsIgnoreCase("learning_progress")
+                    || key.equalsIgnoreCase("medium")
                     || key.equalsIgnoreCase("regions")
                     || key.equalsIgnoreCase("starts_at")
                     || key.equalsIgnoreCase("status")
