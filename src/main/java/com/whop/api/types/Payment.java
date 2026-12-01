@@ -68,6 +68,8 @@ public final class Payment {
 
     private final Optional<Double> financingInstallmentsCount;
 
+    private final Optional<Money> financingMaxQualifiedAmount;
+
     private final List<PaymentHold> holds;
 
     private final String id;
@@ -198,6 +200,7 @@ public final class Payment {
             Optional<String> disputeCreatedAt,
             Optional<String> failureMessage,
             Optional<Double> financingInstallmentsCount,
+            Optional<Money> financingMaxQualifiedAmount,
             List<PaymentHold> holds,
             String id,
             Optional<String> ipAddress,
@@ -273,6 +276,7 @@ public final class Payment {
         this.disputeCreatedAt = disputeCreatedAt;
         this.failureMessage = failureMessage;
         this.financingInstallmentsCount = financingInstallmentsCount;
+        this.financingMaxQualifiedAmount = financingMaxQualifiedAmount;
         this.holds = holds;
         this.id = id;
         this.ipAddress = ipAddress;
@@ -546,6 +550,17 @@ public final class Payment {
             return Optional.empty();
         }
         return financingInstallmentsCount;
+    }
+
+    /**
+     * @return For financing methods, the most the buyer qualified to borrow from the lender. It is the latest amount the lender reported, so it can change. It can be more or less than <code>total</code>. Null when the lender reported no amount, or when you read the payment as its buyer.
+     */
+    @JsonIgnore
+    public Optional<Money> getFinancingMaxQualifiedAmount() {
+        if (financingMaxQualifiedAmount == null) {
+            return Optional.empty();
+        }
+        return financingMaxQualifiedAmount;
     }
 
     @JsonProperty("holds")
@@ -1187,6 +1202,12 @@ public final class Payment {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("financing_max_qualified_amount")
+    private Optional<Money> _getFinancingMaxQualifiedAmount() {
+        return financingMaxQualifiedAmount;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("ip_address")
     private Optional<String> _getIpAddress() {
         return ipAddress;
@@ -1459,6 +1480,7 @@ public final class Payment {
                 && disputeCreatedAt.equals(other.disputeCreatedAt)
                 && failureMessage.equals(other.failureMessage)
                 && financingInstallmentsCount.equals(other.financingInstallmentsCount)
+                && financingMaxQualifiedAmount.equals(other.financingMaxQualifiedAmount)
                 && holds.equals(other.holds)
                 && id.equals(other.id)
                 && ipAddress.equals(other.ipAddress)
@@ -1538,6 +1560,7 @@ public final class Payment {
                 this.disputeCreatedAt,
                 this.failureMessage,
                 this.financingInstallmentsCount,
+                this.financingMaxQualifiedAmount,
                 this.holds,
                 this.id,
                 this.ipAddress,
@@ -1861,6 +1884,15 @@ public final class Payment {
         _FinalStage financingInstallmentsCount(Double financingInstallmentsCount);
 
         _FinalStage financingInstallmentsCount(Nullable<Double> financingInstallmentsCount);
+
+        /**
+         * <p>For financing methods, the most the buyer qualified to borrow from the lender. It is the latest amount the lender reported, so it can change. It can be more or less than <code>total</code>. Null when the lender reported no amount, or when you read the payment as its buyer.</p>
+         */
+        _FinalStage financingMaxQualifiedAmount(Optional<Money> financingMaxQualifiedAmount);
+
+        _FinalStage financingMaxQualifiedAmount(Money financingMaxQualifiedAmount);
+
+        _FinalStage financingMaxQualifiedAmount(Nullable<Money> financingMaxQualifiedAmount);
 
         _FinalStage holds(List<PaymentHold> holds);
 
@@ -2376,6 +2408,8 @@ public final class Payment {
 
         private List<PaymentHold> holds = new ArrayList<>();
 
+        private Optional<Money> financingMaxQualifiedAmount = Optional.empty();
+
         private Optional<Double> financingInstallmentsCount = Optional.empty();
 
         private Optional<String> failureMessage = Optional.empty();
@@ -2437,6 +2471,7 @@ public final class Payment {
             disputeCreatedAt(other.getDisputeCreatedAt());
             failureMessage(other.getFailureMessage());
             financingInstallmentsCount(other.getFinancingInstallmentsCount());
+            financingMaxQualifiedAmount(other.getFinancingMaxQualifiedAmount());
             holds(other.getHolds());
             id(other.getId());
             ipAddress(other.getIpAddress());
@@ -4166,6 +4201,42 @@ public final class Payment {
         }
 
         /**
+         * <p>For financing methods, the most the buyer qualified to borrow from the lender. It is the latest amount the lender reported, so it can change. It can be more or less than <code>total</code>. Null when the lender reported no amount, or when you read the payment as its buyer.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage financingMaxQualifiedAmount(Nullable<Money> financingMaxQualifiedAmount) {
+            if (financingMaxQualifiedAmount.isNull()) {
+                this.financingMaxQualifiedAmount = null;
+            } else if (financingMaxQualifiedAmount.isEmpty()) {
+                this.financingMaxQualifiedAmount = Optional.empty();
+            } else {
+                this.financingMaxQualifiedAmount = Optional.of(financingMaxQualifiedAmount.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>For financing methods, the most the buyer qualified to borrow from the lender. It is the latest amount the lender reported, so it can change. It can be more or less than <code>total</code>. Null when the lender reported no amount, or when you read the payment as its buyer.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage financingMaxQualifiedAmount(Money financingMaxQualifiedAmount) {
+            this.financingMaxQualifiedAmount = Optional.ofNullable(financingMaxQualifiedAmount);
+            return this;
+        }
+
+        /**
+         * <p>For financing methods, the most the buyer qualified to borrow from the lender. It is the latest amount the lender reported, so it can change. It can be more or less than <code>total</code>. Null when the lender reported no amount, or when you read the payment as its buyer.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "financing_max_qualified_amount", nulls = Nulls.SKIP)
+        public _FinalStage financingMaxQualifiedAmount(Optional<Money> financingMaxQualifiedAmount) {
+            this.financingMaxQualifiedAmount = financingMaxQualifiedAmount;
+            return this;
+        }
+
+        /**
          * <p>For installment methods, how many payments the charge splits into.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -4801,6 +4872,7 @@ public final class Payment {
                     disputeCreatedAt,
                     failureMessage,
                     financingInstallmentsCount,
+                    financingMaxQualifiedAmount,
                     holds,
                     id,
                     ipAddress,
@@ -4880,6 +4952,7 @@ public final class Payment {
                     || key.equalsIgnoreCase("dispute_created_at")
                     || key.equalsIgnoreCase("failure_message")
                     || key.equalsIgnoreCase("financing_installments_count")
+                    || key.equalsIgnoreCase("financing_max_qualified_amount")
                     || key.equalsIgnoreCase("holds")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("ip_address")
