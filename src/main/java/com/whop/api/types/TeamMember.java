@@ -51,6 +51,8 @@ public final class TeamMember {
 
     private final TeamMemberStatus status;
 
+    private final Optional<String> teamName;
+
     private final String updatedAt;
 
     private final Optional<UserSummary> user;
@@ -71,6 +73,7 @@ public final class TeamMember {
             Optional<String> reportsToId,
             TeamMemberRole role,
             TeamMemberStatus status,
+            Optional<String> teamName,
             String updatedAt,
             Optional<UserSummary> user,
             Map<String, Object> additionalProperties) {
@@ -87,6 +90,7 @@ public final class TeamMember {
         this.reportsToId = reportsToId;
         this.role = role;
         this.status = status;
+        this.teamName = teamName;
         this.updatedAt = updatedAt;
         this.user = user;
         this.additionalProperties = additionalProperties;
@@ -212,6 +216,17 @@ public final class TeamMember {
     }
 
     /**
+     * @return The name of the team this member leads, up to 64 characters. <code>null</code> when the team has no name, and for invites.
+     */
+    @JsonIgnore
+    public Optional<String> getTeamName() {
+        if (teamName == null) {
+            return Optional.empty();
+        }
+        return teamName;
+    }
+
+    /**
      * @return When the membership was last updated, as an ISO 8601 timestamp.
      */
     @JsonProperty("updated_at")
@@ -267,6 +282,12 @@ public final class TeamMember {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("team_name")
+    private Optional<String> _getTeamName() {
+        return teamName;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("user")
     private Optional<UserSummary> _getUser() {
         return user;
@@ -297,6 +318,7 @@ public final class TeamMember {
                 && reportsToId.equals(other.reportsToId)
                 && role.equals(other.role)
                 && status.equals(other.status)
+                && teamName.equals(other.teamName)
                 && updatedAt.equals(other.updatedAt)
                 && user.equals(other.user);
     }
@@ -317,6 +339,7 @@ public final class TeamMember {
                 this.reportsToId,
                 this.role,
                 this.status,
+                this.teamName,
                 this.updatedAt,
                 this.user);
     }
@@ -447,6 +470,15 @@ public final class TeamMember {
         _FinalStage reportsToId(Nullable<String> reportsToId);
 
         /**
+         * <p>The name of the team this member leads, up to 64 characters. <code>null</code> when the team has no name, and for invites.</p>
+         */
+        _FinalStage teamName(Optional<String> teamName);
+
+        _FinalStage teamName(String teamName);
+
+        _FinalStage teamName(Nullable<String> teamName);
+
+        /**
          * <p>The user behind this team membership. <code>null</code> for an invite sent to an email with no Whop account yet.</p>
          */
         _FinalStage user(Optional<UserSummary> user);
@@ -485,6 +517,8 @@ public final class TeamMember {
 
         private Optional<UserSummary> user = Optional.empty();
 
+        private Optional<String> teamName = Optional.empty();
+
         private Optional<String> reportsToId = Optional.empty();
 
         private Optional<List<TeamMemberManager>> reportsToChain = Optional.empty();
@@ -516,6 +550,7 @@ public final class TeamMember {
             reportsToId(other.getReportsToId());
             role(other.getRole());
             status(other.getStatus());
+            teamName(other.getTeamName());
             updatedAt(other.getUpdatedAt());
             user(other.getUser());
             return this;
@@ -642,6 +677,42 @@ public final class TeamMember {
         @JsonSetter(value = "user", nulls = Nulls.SKIP)
         public _FinalStage user(Optional<UserSummary> user) {
             this.user = user;
+            return this;
+        }
+
+        /**
+         * <p>The name of the team this member leads, up to 64 characters. <code>null</code> when the team has no name, and for invites.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage teamName(Nullable<String> teamName) {
+            if (teamName.isNull()) {
+                this.teamName = null;
+            } else if (teamName.isEmpty()) {
+                this.teamName = Optional.empty();
+            } else {
+                this.teamName = Optional.of(teamName.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The name of the team this member leads, up to 64 characters. <code>null</code> when the team has no name, and for invites.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage teamName(String teamName) {
+            this.teamName = Optional.ofNullable(teamName);
+            return this;
+        }
+
+        /**
+         * <p>The name of the team this member leads, up to 64 characters. <code>null</code> when the team has no name, and for invites.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "team_name", nulls = Nulls.SKIP)
+        public _FinalStage teamName(Optional<String> teamName) {
+            this.teamName = teamName;
             return this;
         }
 
@@ -866,6 +937,7 @@ public final class TeamMember {
                     reportsToId,
                     role,
                     status,
+                    teamName,
                     updatedAt,
                     user,
                     additionalProperties);
@@ -886,6 +958,7 @@ public final class TeamMember {
                     || key.equalsIgnoreCase("reports_to_id")
                     || key.equalsIgnoreCase("role")
                     || key.equalsIgnoreCase("status")
+                    || key.equalsIgnoreCase("team_name")
                     || key.equalsIgnoreCase("updated_at")
                     || key.equalsIgnoreCase("user")) {
                 return;

@@ -28,14 +28,21 @@ public final class TeamMemberManager {
 
     private final Optional<String> legalName;
 
+    private final Optional<String> teamName;
+
     private final UserSummary user;
 
     private final Map<String, Object> additionalProperties;
 
     private TeamMemberManager(
-            String id, Optional<String> legalName, UserSummary user, Map<String, Object> additionalProperties) {
+            String id,
+            Optional<String> legalName,
+            Optional<String> teamName,
+            UserSummary user,
+            Map<String, Object> additionalProperties) {
         this.id = id;
         this.legalName = legalName;
+        this.teamName = teamName;
         this.user = user;
         this.additionalProperties = additionalProperties;
     }
@@ -60,6 +67,17 @@ public final class TeamMemberManager {
     }
 
     /**
+     * @return The name of the team this manager leads, up to 64 characters. <code>null</code> when the team has no name.
+     */
+    @JsonIgnore
+    public Optional<String> getTeamName() {
+        if (teamName == null) {
+            return Optional.empty();
+        }
+        return teamName;
+    }
+
+    /**
      * @return The user behind the manager's team membership.
      */
     @JsonProperty("user")
@@ -71,6 +89,12 @@ public final class TeamMemberManager {
     @JsonProperty("legal_name")
     private Optional<String> _getLegalName() {
         return legalName;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("team_name")
+    private Optional<String> _getTeamName() {
+        return teamName;
     }
 
     @java.lang.Override
@@ -85,12 +109,15 @@ public final class TeamMemberManager {
     }
 
     private boolean equalTo(TeamMemberManager other) {
-        return id.equals(other.id) && legalName.equals(other.legalName) && user.equals(other.user);
+        return id.equals(other.id)
+                && legalName.equals(other.legalName)
+                && teamName.equals(other.teamName)
+                && user.equals(other.user);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.id, this.legalName, this.user);
+        return Objects.hash(this.id, this.legalName, this.teamName, this.user);
     }
 
     @java.lang.Override
@@ -133,6 +160,15 @@ public final class TeamMemberManager {
         _FinalStage legalName(String legalName);
 
         _FinalStage legalName(Nullable<String> legalName);
+
+        /**
+         * <p>The name of the team this manager leads, up to 64 characters. <code>null</code> when the team has no name.</p>
+         */
+        _FinalStage teamName(Optional<String> teamName);
+
+        _FinalStage teamName(String teamName);
+
+        _FinalStage teamName(Nullable<String> teamName);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -140,6 +176,8 @@ public final class TeamMemberManager {
         private String id;
 
         private UserSummary user;
+
+        private Optional<String> teamName = Optional.empty();
 
         private Optional<String> legalName = Optional.empty();
 
@@ -151,6 +189,7 @@ public final class TeamMemberManager {
         public Builder from(TeamMemberManager other) {
             id(other.getId());
             legalName(other.getLegalName());
+            teamName(other.getTeamName());
             user(other.getUser());
             return this;
         }
@@ -174,6 +213,42 @@ public final class TeamMemberManager {
         @JsonSetter("user")
         public _FinalStage user(@NotNull UserSummary user) {
             this.user = Objects.requireNonNull(user, "user must not be null");
+            return this;
+        }
+
+        /**
+         * <p>The name of the team this manager leads, up to 64 characters. <code>null</code> when the team has no name.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage teamName(Nullable<String> teamName) {
+            if (teamName.isNull()) {
+                this.teamName = null;
+            } else if (teamName.isEmpty()) {
+                this.teamName = Optional.empty();
+            } else {
+                this.teamName = Optional.of(teamName.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The name of the team this manager leads, up to 64 characters. <code>null</code> when the team has no name.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage teamName(String teamName) {
+            this.teamName = Optional.ofNullable(teamName);
+            return this;
+        }
+
+        /**
+         * <p>The name of the team this manager leads, up to 64 characters. <code>null</code> when the team has no name.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "team_name", nulls = Nulls.SKIP)
+        public _FinalStage teamName(Optional<String> teamName) {
+            this.teamName = teamName;
             return this;
         }
 
@@ -215,12 +290,15 @@ public final class TeamMemberManager {
 
         @java.lang.Override
         public TeamMemberManager build() {
-            return new TeamMemberManager(id, legalName, user, additionalProperties);
+            return new TeamMemberManager(id, legalName, teamName, user, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("id") || key.equalsIgnoreCase("legal_name") || key.equalsIgnoreCase("user")) {
+            if (key.equalsIgnoreCase("id")
+                    || key.equalsIgnoreCase("legal_name")
+                    || key.equalsIgnoreCase("team_name")
+                    || key.equalsIgnoreCase("user")) {
                 return;
             }
             this.additionalProperties.put(key, value);
