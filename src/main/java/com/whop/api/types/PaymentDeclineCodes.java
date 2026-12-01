@@ -100,6 +100,9 @@ public final class PaymentDeclineCodes {
     public static final PaymentDeclineCodes INVALID_EXPIRY =
             new PaymentDeclineCodes(Value.INVALID_EXPIRY, "invalid_expiry");
 
+    public static final PaymentDeclineCodes CARD_NOT_ACTIVATED =
+            new PaymentDeclineCodes(Value.CARD_NOT_ACTIVATED, "card_not_activated");
+
     public static final PaymentDeclineCodes BANK_AMOUNT_ERROR =
             new PaymentDeclineCodes(Value.BANK_AMOUNT_ERROR, "bank_amount_error");
 
@@ -359,6 +362,8 @@ public final class PaymentDeclineCodes {
                 return visitor.visitInvalidZip();
             case INVALID_EXPIRY:
                 return visitor.visitInvalidExpiry();
+            case CARD_NOT_ACTIVATED:
+                return visitor.visitCardNotActivated();
             case BANK_AMOUNT_ERROR:
                 return visitor.visitBankAmountError();
             case WITHDRAWAL_COUNT_LIMIT_EXCEEDED:
@@ -544,6 +549,8 @@ public final class PaymentDeclineCodes {
                 return INVALID_ZIP;
             case "invalid_expiry":
                 return INVALID_EXPIRY;
+            case "card_not_activated":
+                return CARD_NOT_ACTIVATED;
             case "bank_amount_error":
                 return BANK_AMOUNT_ERROR;
             case "withdrawal_count_limit_exceeded":
@@ -790,6 +797,8 @@ public final class PaymentDeclineCodes {
 
         TRY_AGAIN_LATER,
 
+        CARD_NOT_ACTIVATED,
+
         TRANSACTION_NOT_ALLOWED,
 
         BANK_INSUFFICIENT_FUNDS,
@@ -969,6 +978,8 @@ public final class PaymentDeclineCodes {
         T visitTestModeTestCard();
 
         T visitTryAgainLater();
+
+        T visitCardNotActivated();
 
         T visitTransactionNotAllowed();
 
