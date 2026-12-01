@@ -241,7 +241,7 @@ public final class UpdateAdGroupsRequest {
     }
 
     /**
-     * @return When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active.
+     * @return When the ad group starts delivering, as an ISO 8601 timestamp. Once the ad group and its campaign have started, it can only move earlier.
      */
     @JsonProperty("starts_at")
     public Optional<String> getStartsAt() {
@@ -651,7 +651,7 @@ public final class UpdateAdGroupsRequest {
         }
 
         /**
-         * <p>When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active.</p>
+         * <p>When the ad group starts delivering, as an ISO 8601 timestamp. Once the ad group and its campaign have started, it can only move earlier.</p>
          */
         @JsonSetter(value = "starts_at", nulls = Nulls.SKIP)
         public Builder startsAt(Optional<String> startsAt) {

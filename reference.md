@@ -2313,7 +2313,7 @@ client.adCampaigns().update(
 <dl>
 <dd>
 
-**startsAt:** `Optional<String>` — When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
+**startsAt:** `Optional<String>` — When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. Once the campaign has started, it can only move earlier.
     
 </dd>
 </dl>
@@ -3303,7 +3303,7 @@ client.adGroups().update(
 <dl>
 <dd>
 
-**startsAt:** `Optional<String>` — When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active.
+**startsAt:** `Optional<String>` — When the ad group starts delivering, as an ISO 8601 timestamp. Once the ad group and its campaign have started, it can only move earlier.
     
 </dd>
 </dl>

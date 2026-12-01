@@ -148,7 +148,7 @@ public final class UpdateAdCampaignsRequest {
     }
 
     /**
-     * @return When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
+     * @return When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. Once the campaign has started, it can only move earlier.
      */
     @JsonProperty("starts_at")
     public Optional<String> getStartsAt() {
@@ -395,7 +395,7 @@ public final class UpdateAdCampaignsRequest {
         }
 
         /**
-         * <p>When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.</p>
+         * <p>When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. Once the campaign has started, it can only move earlier.</p>
          */
         @JsonSetter(value = "starts_at", nulls = Nulls.SKIP)
         public Builder startsAt(Optional<String> startsAt) {
