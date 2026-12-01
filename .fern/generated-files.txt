@@ -1488,6 +1488,7 @@ src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialRep
 src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialReportsResponseRowsItemGrouping.java
 src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialReportsResponseRowsItemLineCategory.java
 src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialReportsResponseRowsItemProfitAndLossSection.java
+src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialReportsResponseSavings.java
 src/main/java/com/whop/api/resources/financingapplications/AsyncFinancingApplicationsClient.java
 src/main/java/com/whop/api/resources/financingapplications/AsyncRawFinancingApplicationsClient.java
 src/main/java/com/whop/api/resources/financingapplications/FinancingApplicationsClient.java

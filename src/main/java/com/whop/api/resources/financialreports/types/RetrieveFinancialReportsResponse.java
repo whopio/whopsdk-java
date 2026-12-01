@@ -40,6 +40,8 @@ public final class RetrieveFinancialReportsResponse {
 
     private final List<RetrieveFinancialReportsResponseRowsItem> rows;
 
+    private final Optional<RetrieveFinancialReportsResponseSavings> savings;
+
     private final double total;
 
     private final Map<String, Object> additionalProperties;
@@ -52,6 +54,7 @@ public final class RetrieveFinancialReportsResponse {
             Optional<List<RetrieveFinancialReportsResponsePaymentFeeBreakdownItem>> paymentFeeBreakdown,
             RetrieveFinancialReportsResponseReportType reportType,
             List<RetrieveFinancialReportsResponseRowsItem> rows,
+            Optional<RetrieveFinancialReportsResponseSavings> savings,
             double total,
             Map<String, Object> additionalProperties) {
         this.beginningBalance = beginningBalance;
@@ -61,6 +64,7 @@ public final class RetrieveFinancialReportsResponse {
         this.paymentFeeBreakdown = paymentFeeBreakdown;
         this.reportType = reportType;
         this.rows = rows;
+        this.savings = savings;
         this.total = total;
         this.additionalProperties = additionalProperties;
     }
@@ -115,6 +119,14 @@ public final class RetrieveFinancialReportsResponse {
         return rows;
     }
 
+    /**
+     * @return Savings shares and share prices behind the <code>savings_revaluation</code> rows. Present on USD <code>balance_activity</code> reports for one account when the account held or swapped savings shares in the period. Absent when the request filters by <code>line_types</code> or <code>direction</code>. To rebuild the <code>savings_revaluation</code> total, start with the closing shares times the closing price. Subtract the opening shares times the opening price and the <code>value_swapped_in</code> amount, then add the <code>value_swapped_out</code> amount.
+     */
+    @JsonProperty("savings")
+    public Optional<RetrieveFinancialReportsResponseSavings> getSavings() {
+        return savings;
+    }
+
     @JsonProperty("total")
     public double getTotal() {
         return total;
@@ -151,6 +163,7 @@ public final class RetrieveFinancialReportsResponse {
                 && paymentFeeBreakdown.equals(other.paymentFeeBreakdown)
                 && reportType.equals(other.reportType)
                 && rows.equals(other.rows)
+                && savings.equals(other.savings)
                 && total == other.total;
     }
 
@@ -164,6 +177,7 @@ public final class RetrieveFinancialReportsResponse {
                 this.paymentFeeBreakdown,
                 this.reportType,
                 this.rows,
+                this.savings,
                 this.total);
     }
 
@@ -233,6 +247,13 @@ public final class RetrieveFinancialReportsResponse {
         _FinalStage addRows(RetrieveFinancialReportsResponseRowsItem rows);
 
         _FinalStage addAllRows(List<RetrieveFinancialReportsResponseRowsItem> rows);
+
+        /**
+         * <p>Savings shares and share prices behind the <code>savings_revaluation</code> rows. Present on USD <code>balance_activity</code> reports for one account when the account held or swapped savings shares in the period. Absent when the request filters by <code>line_types</code> or <code>direction</code>. To rebuild the <code>savings_revaluation</code> total, start with the closing shares times the closing price. Subtract the opening shares times the opening price and the <code>value_swapped_in</code> amount, then add the <code>value_swapped_out</code> amount.</p>
+         */
+        _FinalStage savings(Optional<RetrieveFinancialReportsResponseSavings> savings);
+
+        _FinalStage savings(RetrieveFinancialReportsResponseSavings savings);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -240,6 +261,8 @@ public final class RetrieveFinancialReportsResponse {
         private RetrieveFinancialReportsResponseReportType reportType;
 
         private double total;
+
+        private Optional<RetrieveFinancialReportsResponseSavings> savings = Optional.empty();
 
         private List<RetrieveFinancialReportsResponseRowsItem> rows = new ArrayList<>();
 
@@ -267,6 +290,7 @@ public final class RetrieveFinancialReportsResponse {
             paymentFeeBreakdown(other.getPaymentFeeBreakdown());
             reportType(other.getReportType());
             rows(other.getRows());
+            savings(other.getSavings());
             total(other.getTotal());
             return this;
         }
@@ -286,6 +310,26 @@ public final class RetrieveFinancialReportsResponse {
         @JsonSetter("total")
         public _FinalStage total(double total) {
             this.total = total;
+            return this;
+        }
+
+        /**
+         * <p>Savings shares and share prices behind the <code>savings_revaluation</code> rows. Present on USD <code>balance_activity</code> reports for one account when the account held or swapped savings shares in the period. Absent when the request filters by <code>line_types</code> or <code>direction</code>. To rebuild the <code>savings_revaluation</code> total, start with the closing shares times the closing price. Subtract the opening shares times the opening price and the <code>value_swapped_in</code> amount, then add the <code>value_swapped_out</code> amount.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage savings(RetrieveFinancialReportsResponseSavings savings) {
+            this.savings = Optional.ofNullable(savings);
+            return this;
+        }
+
+        /**
+         * <p>Savings shares and share prices behind the <code>savings_revaluation</code> rows. Present on USD <code>balance_activity</code> reports for one account when the account held or swapped savings shares in the period. Absent when the request filters by <code>line_types</code> or <code>direction</code>. To rebuild the <code>savings_revaluation</code> total, start with the closing shares times the closing price. Subtract the opening shares times the opening price and the <code>value_swapped_in</code> amount, then add the <code>value_swapped_out</code> amount.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "savings", nulls = Nulls.SKIP)
+        public _FinalStage savings(Optional<RetrieveFinancialReportsResponseSavings> savings) {
+            this.savings = savings;
             return this;
         }
 
@@ -428,6 +472,7 @@ public final class RetrieveFinancialReportsResponse {
                     paymentFeeBreakdown,
                     reportType,
                     rows,
+                    savings,
                     total,
                     additionalProperties);
         }
@@ -441,6 +486,7 @@ public final class RetrieveFinancialReportsResponse {
                     || key.equalsIgnoreCase("payment_fee_breakdown")
                     || key.equalsIgnoreCase("report_type")
                     || key.equalsIgnoreCase("rows")
+                    || key.equalsIgnoreCase("savings")
                     || key.equalsIgnoreCase("total")) {
                 return;
             }
