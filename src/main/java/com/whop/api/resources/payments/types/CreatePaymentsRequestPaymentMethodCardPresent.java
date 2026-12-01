@@ -9,11 +9,13 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
@@ -21,11 +23,16 @@ import org.jetbrains.annotations.NotNull;
 public final class CreatePaymentsRequestPaymentMethodCardPresent {
     private final CreatePaymentsRequestPaymentMethodCardPresentPlatform platform;
 
+    private final Optional<CreatePaymentsRequestPaymentMethodCardPresentReader> reader;
+
     private final Map<String, Object> additionalProperties;
 
     private CreatePaymentsRequestPaymentMethodCardPresent(
-            CreatePaymentsRequestPaymentMethodCardPresentPlatform platform, Map<String, Object> additionalProperties) {
+            CreatePaymentsRequestPaymentMethodCardPresentPlatform platform,
+            Optional<CreatePaymentsRequestPaymentMethodCardPresentReader> reader,
+            Map<String, Object> additionalProperties) {
         this.platform = platform;
+        this.reader = reader;
         this.additionalProperties = additionalProperties;
     }
 
@@ -35,6 +42,14 @@ public final class CreatePaymentsRequestPaymentMethodCardPresent {
     @JsonProperty("platform")
     public CreatePaymentsRequestPaymentMethodCardPresentPlatform getPlatform() {
         return platform;
+    }
+
+    /**
+     * @return The reader that collects the payment. Use <code>tap_to_pay</code> for the phone or tablet itself. Use <code>bluetooth_reader</code> for a card reader paired over Bluetooth. Use <code>smart_reader</code> for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know.
+     */
+    @JsonProperty("reader")
+    public Optional<CreatePaymentsRequestPaymentMethodCardPresentReader> getReader() {
+        return reader;
     }
 
     @java.lang.Override
@@ -50,12 +65,12 @@ public final class CreatePaymentsRequestPaymentMethodCardPresent {
     }
 
     private boolean equalTo(CreatePaymentsRequestPaymentMethodCardPresent other) {
-        return platform.equals(other.platform);
+        return platform.equals(other.platform) && reader.equals(other.reader);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.platform);
+        return Objects.hash(this.platform, this.reader);
     }
 
     @java.lang.Override
@@ -82,11 +97,20 @@ public final class CreatePaymentsRequestPaymentMethodCardPresent {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>The reader that collects the payment. Use <code>tap_to_pay</code> for the phone or tablet itself. Use <code>bluetooth_reader</code> for a card reader paired over Bluetooth. Use <code>smart_reader</code> for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know.</p>
+         */
+        _FinalStage reader(Optional<CreatePaymentsRequestPaymentMethodCardPresentReader> reader);
+
+        _FinalStage reader(CreatePaymentsRequestPaymentMethodCardPresentReader reader);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements PlatformStage, _FinalStage {
         private CreatePaymentsRequestPaymentMethodCardPresentPlatform platform;
+
+        private Optional<CreatePaymentsRequestPaymentMethodCardPresentReader> reader = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -95,6 +119,7 @@ public final class CreatePaymentsRequestPaymentMethodCardPresent {
         @java.lang.Override
         public Builder from(CreatePaymentsRequestPaymentMethodCardPresent other) {
             platform(other.getPlatform());
+            reader(other.getReader());
             return this;
         }
 
@@ -109,14 +134,34 @@ public final class CreatePaymentsRequestPaymentMethodCardPresent {
             return this;
         }
 
+        /**
+         * <p>The reader that collects the payment. Use <code>tap_to_pay</code> for the phone or tablet itself. Use <code>bluetooth_reader</code> for a card reader paired over Bluetooth. Use <code>smart_reader</code> for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage reader(CreatePaymentsRequestPaymentMethodCardPresentReader reader) {
+            this.reader = Optional.ofNullable(reader);
+            return this;
+        }
+
+        /**
+         * <p>The reader that collects the payment. Use <code>tap_to_pay</code> for the phone or tablet itself. Use <code>bluetooth_reader</code> for a card reader paired over Bluetooth. Use <code>smart_reader</code> for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "reader", nulls = Nulls.SKIP)
+        public _FinalStage reader(Optional<CreatePaymentsRequestPaymentMethodCardPresentReader> reader) {
+            this.reader = reader;
+            return this;
+        }
+
         @java.lang.Override
         public CreatePaymentsRequestPaymentMethodCardPresent build() {
-            return new CreatePaymentsRequestPaymentMethodCardPresent(platform, additionalProperties);
+            return new CreatePaymentsRequestPaymentMethodCardPresent(platform, reader, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("platform")) {
+            if (key.equalsIgnoreCase("platform") || key.equalsIgnoreCase("reader")) {
                 return;
             }
             this.additionalProperties.put(key, value);

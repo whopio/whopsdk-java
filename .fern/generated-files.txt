@@ -2070,6 +2070,7 @@ src/main/java/com/whop/api/resources/payments/types/CreatePaymentsRequestLineIte
 src/main/java/com/whop/api/resources/payments/types/CreatePaymentsRequestPaymentMethod.java
 src/main/java/com/whop/api/resources/payments/types/CreatePaymentsRequestPaymentMethodCardPresent.java
 src/main/java/com/whop/api/resources/payments/types/CreatePaymentsRequestPaymentMethodCardPresentPlatform.java
+src/main/java/com/whop/api/resources/payments/types/CreatePaymentsRequestPaymentMethodCardPresentReader.java
 src/main/java/com/whop/api/resources/payments/types/CreatePaymentsRequestPaymentMethodPaypal.java
 src/main/java/com/whop/api/resources/payments/types/CreatePaymentsRequestPaymentMethodType.java
 src/main/java/com/whop/api/resources/payments/types/CreatePaymentsRequestSetupFutureUsage.java
