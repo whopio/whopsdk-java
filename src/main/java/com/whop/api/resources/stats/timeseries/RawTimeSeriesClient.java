@@ -406,6 +406,22 @@ public class RawTimeSeriesClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "activity", request.getActivity().get(), false);
         }
+        if (request.getEarningPartnerId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "earning_partner_id", request.getEarningPartnerId().get(), false);
+        }
+        if (request.getFirstSaleAfter().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "first_sale_after", request.getFirstSaleAfter().get(), false);
+        }
+        if (request.getFirstSaleBefore().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "first_sale_before", request.getFirstSaleBefore().get(), false);
+        }
+        if (request.getIncomeSource().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "income_source", request.getIncomeSource().get(), false);
+        }
         if (request.getBreakdownLimit().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "breakdown_limit", request.getBreakdownLimit().get(), false);

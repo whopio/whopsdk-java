@@ -184,6 +184,14 @@ public final class RetrieveTimeSeriesRequest {
 
     private final Optional<RetrieveTimeSeriesRequestActivity> activity;
 
+    private final Optional<String> earningPartnerId;
+
+    private final Optional<String> firstSaleAfter;
+
+    private final Optional<String> firstSaleBefore;
+
+    private final Optional<String> incomeSource;
+
     private final Optional<Integer> breakdownLimit;
 
     private final Optional<RetrieveTimeSeriesRequestMode> mode;
@@ -268,6 +276,10 @@ public final class RetrieveTimeSeriesRequest {
             Optional<String> referringAccountId,
             Optional<String> teamLeadId,
             Optional<RetrieveTimeSeriesRequestActivity> activity,
+            Optional<String> earningPartnerId,
+            Optional<String> firstSaleAfter,
+            Optional<String> firstSaleBefore,
+            Optional<String> incomeSource,
             Optional<Integer> breakdownLimit,
             Optional<RetrieveTimeSeriesRequestMode> mode,
             Map<String, Object> additionalProperties) {
@@ -348,6 +360,10 @@ public final class RetrieveTimeSeriesRequest {
         this.referringAccountId = referringAccountId;
         this.teamLeadId = teamLeadId;
         this.activity = activity;
+        this.earningPartnerId = earningPartnerId;
+        this.firstSaleAfter = firstSaleAfter;
+        this.firstSaleBefore = firstSaleBefore;
+        this.incomeSource = incomeSource;
         this.breakdownLimit = breakdownLimit;
         this.mode = mode;
         this.additionalProperties = additionalProperties;
@@ -970,6 +986,38 @@ public final class RetrieveTimeSeriesRequest {
     }
 
     /**
+     * @return User ID of one partner, prefixed <code>user_</code>. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with <code>referring_account_id</code> on metrics that list both. Available on metrics that list <code>earning_partner_id</code>.
+     */
+    @JsonProperty("earning_partner_id")
+    public Optional<String> getEarningPartnerId() {
+        return earningPartnerId;
+    }
+
+    /**
+     * @return Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example <code>2026-01-01T00:00:00Z</code>. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list <code>first_sale_after</code>.
+     */
+    @JsonProperty("first_sale_after")
+    public Optional<String> getFirstSaleAfter() {
+        return firstSaleAfter;
+    }
+
+    /**
+     * @return End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example <code>2026-02-01T00:00:00Z</code>. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list <code>first_sale_before</code>.
+     */
+    @JsonProperty("first_sale_before")
+    public Optional<String> getFirstSaleBefore() {
+        return firstSaleBefore;
+    }
+
+    /**
+     * @return Comma-separated list of income sources to keep, for example <code>sales,ad_spend</code>. The metric counts only payouts from the listed sources. Available on metrics that list <code>income_source</code>.
+     */
+    @JsonProperty("income_source")
+    public Optional<String> getIncomeSource() {
+        return incomeSource;
+    }
+
+    /**
      * @return With a single breakdown_by, keep this many groups with the highest whole-range values. Every other group folds into one entry named other. A rate or an average ranks its groups by the deals it divides by. The other entry is measured from the underlying rows, so a distinct count or a rate stays exact rather than being added up from groups.
      */
     @JsonProperty("breakdown_limit")
@@ -1074,6 +1122,10 @@ public final class RetrieveTimeSeriesRequest {
                 && referringAccountId.equals(other.referringAccountId)
                 && teamLeadId.equals(other.teamLeadId)
                 && activity.equals(other.activity)
+                && earningPartnerId.equals(other.earningPartnerId)
+                && firstSaleAfter.equals(other.firstSaleAfter)
+                && firstSaleBefore.equals(other.firstSaleBefore)
+                && incomeSource.equals(other.incomeSource)
                 && breakdownLimit.equals(other.breakdownLimit)
                 && mode.equals(other.mode);
     }
@@ -1158,6 +1210,10 @@ public final class RetrieveTimeSeriesRequest {
                 this.referringAccountId,
                 this.teamLeadId,
                 this.activity,
+                this.earningPartnerId,
+                this.firstSaleAfter,
+                this.firstSaleBefore,
+                this.incomeSource,
                 this.breakdownLimit,
                 this.mode);
     }
@@ -1730,6 +1786,34 @@ public final class RetrieveTimeSeriesRequest {
         _FinalStage activity(RetrieveTimeSeriesRequestActivity activity);
 
         /**
+         * <p>User ID of one partner, prefixed <code>user_</code>. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with <code>referring_account_id</code> on metrics that list both. Available on metrics that list <code>earning_partner_id</code>.</p>
+         */
+        _FinalStage earningPartnerId(Optional<String> earningPartnerId);
+
+        _FinalStage earningPartnerId(String earningPartnerId);
+
+        /**
+         * <p>Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example <code>2026-01-01T00:00:00Z</code>. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list <code>first_sale_after</code>.</p>
+         */
+        _FinalStage firstSaleAfter(Optional<String> firstSaleAfter);
+
+        _FinalStage firstSaleAfter(String firstSaleAfter);
+
+        /**
+         * <p>End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example <code>2026-02-01T00:00:00Z</code>. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list <code>first_sale_before</code>.</p>
+         */
+        _FinalStage firstSaleBefore(Optional<String> firstSaleBefore);
+
+        _FinalStage firstSaleBefore(String firstSaleBefore);
+
+        /**
+         * <p>Comma-separated list of income sources to keep, for example <code>sales,ad_spend</code>. The metric counts only payouts from the listed sources. Available on metrics that list <code>income_source</code>.</p>
+         */
+        _FinalStage incomeSource(Optional<String> incomeSource);
+
+        _FinalStage incomeSource(String incomeSource);
+
+        /**
          * <p>With a single breakdown_by, keep this many groups with the highest whole-range values. Every other group folds into one entry named other. A rate or an average ranks its groups by the deals it divides by. The other entry is measured from the underlying rows, so a distinct count or a rate stays exact rather than being added up from groups.</p>
          */
         _FinalStage breakdownLimit(Optional<Integer> breakdownLimit);
@@ -1753,6 +1837,14 @@ public final class RetrieveTimeSeriesRequest {
         private Optional<RetrieveTimeSeriesRequestMode> mode = Optional.empty();
 
         private Optional<Integer> breakdownLimit = Optional.empty();
+
+        private Optional<String> incomeSource = Optional.empty();
+
+        private Optional<String> firstSaleBefore = Optional.empty();
+
+        private Optional<String> firstSaleAfter = Optional.empty();
+
+        private Optional<String> earningPartnerId = Optional.empty();
 
         private Optional<RetrieveTimeSeriesRequestActivity> activity = Optional.empty();
 
@@ -1987,6 +2079,10 @@ public final class RetrieveTimeSeriesRequest {
             referringAccountId(other.getReferringAccountId());
             teamLeadId(other.getTeamLeadId());
             activity(other.getActivity());
+            earningPartnerId(other.getEarningPartnerId());
+            firstSaleAfter(other.getFirstSaleAfter());
+            firstSaleBefore(other.getFirstSaleBefore());
+            incomeSource(other.getIncomeSource());
             breakdownLimit(other.getBreakdownLimit());
             mode(other.getMode());
             return this;
@@ -2051,6 +2147,86 @@ public final class RetrieveTimeSeriesRequest {
         @JsonSetter(value = "breakdown_limit", nulls = Nulls.SKIP)
         public _FinalStage breakdownLimit(Optional<Integer> breakdownLimit) {
             this.breakdownLimit = breakdownLimit;
+            return this;
+        }
+
+        /**
+         * <p>Comma-separated list of income sources to keep, for example <code>sales,ad_spend</code>. The metric counts only payouts from the listed sources. Available on metrics that list <code>income_source</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage incomeSource(String incomeSource) {
+            this.incomeSource = Optional.ofNullable(incomeSource);
+            return this;
+        }
+
+        /**
+         * <p>Comma-separated list of income sources to keep, for example <code>sales,ad_spend</code>. The metric counts only payouts from the listed sources. Available on metrics that list <code>income_source</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "income_source", nulls = Nulls.SKIP)
+        public _FinalStage incomeSource(Optional<String> incomeSource) {
+            this.incomeSource = incomeSource;
+            return this;
+        }
+
+        /**
+         * <p>End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example <code>2026-02-01T00:00:00Z</code>. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list <code>first_sale_before</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage firstSaleBefore(String firstSaleBefore) {
+            this.firstSaleBefore = Optional.ofNullable(firstSaleBefore);
+            return this;
+        }
+
+        /**
+         * <p>End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example <code>2026-02-01T00:00:00Z</code>. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list <code>first_sale_before</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "first_sale_before", nulls = Nulls.SKIP)
+        public _FinalStage firstSaleBefore(Optional<String> firstSaleBefore) {
+            this.firstSaleBefore = firstSaleBefore;
+            return this;
+        }
+
+        /**
+         * <p>Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example <code>2026-01-01T00:00:00Z</code>. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list <code>first_sale_after</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage firstSaleAfter(String firstSaleAfter) {
+            this.firstSaleAfter = Optional.ofNullable(firstSaleAfter);
+            return this;
+        }
+
+        /**
+         * <p>Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example <code>2026-01-01T00:00:00Z</code>. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list <code>first_sale_after</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "first_sale_after", nulls = Nulls.SKIP)
+        public _FinalStage firstSaleAfter(Optional<String> firstSaleAfter) {
+            this.firstSaleAfter = firstSaleAfter;
+            return this;
+        }
+
+        /**
+         * <p>User ID of one partner, prefixed <code>user_</code>. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with <code>referring_account_id</code> on metrics that list both. Available on metrics that list <code>earning_partner_id</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage earningPartnerId(String earningPartnerId) {
+            this.earningPartnerId = Optional.ofNullable(earningPartnerId);
+            return this;
+        }
+
+        /**
+         * <p>User ID of one partner, prefixed <code>user_</code>. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with <code>referring_account_id</code> on metrics that list both. Available on metrics that list <code>earning_partner_id</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "earning_partner_id", nulls = Nulls.SKIP)
+        public _FinalStage earningPartnerId(Optional<String> earningPartnerId) {
+            this.earningPartnerId = earningPartnerId;
             return this;
         }
 
@@ -3664,6 +3840,10 @@ public final class RetrieveTimeSeriesRequest {
                     referringAccountId,
                     teamLeadId,
                     activity,
+                    earningPartnerId,
+                    firstSaleAfter,
+                    firstSaleBefore,
+                    incomeSource,
                     breakdownLimit,
                     mode,
                     additionalProperties);
@@ -3748,6 +3928,10 @@ public final class RetrieveTimeSeriesRequest {
                     || key.equalsIgnoreCase("referring_account_id")
                     || key.equalsIgnoreCase("team_lead_id")
                     || key.equalsIgnoreCase("activity")
+                    || key.equalsIgnoreCase("earning_partner_id")
+                    || key.equalsIgnoreCase("first_sale_after")
+                    || key.equalsIgnoreCase("first_sale_before")
+                    || key.equalsIgnoreCase("income_source")
                     || key.equalsIgnoreCase("breakdown_limit")
                     || key.equalsIgnoreCase("mode")) {
                 return;
