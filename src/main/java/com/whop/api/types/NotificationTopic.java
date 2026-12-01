@@ -28,6 +28,8 @@ public final class NotificationTopic {
 
     private final Optional<String> description;
 
+    private final boolean emailDefaultValue;
+
     private final NotificationTopicEmailDelivery emailDelivery;
 
     private final boolean everyChannelCoversEmail;
@@ -49,6 +51,7 @@ public final class NotificationTopic {
     private NotificationTopic(
             boolean defaultPreferenceValue,
             Optional<String> description,
+            boolean emailDefaultValue,
             NotificationTopicEmailDelivery emailDelivery,
             boolean everyChannelCoversEmail,
             String id,
@@ -60,6 +63,7 @@ public final class NotificationTopic {
             Map<String, Object> additionalProperties) {
         this.defaultPreferenceValue = defaultPreferenceValue;
         this.description = description;
+        this.emailDefaultValue = emailDefaultValue;
         this.emailDelivery = emailDelivery;
         this.everyChannelCoversEmail = everyChannelCoversEmail;
         this.id = id;
@@ -88,6 +92,14 @@ public final class NotificationTopic {
             return Optional.empty();
         }
         return description;
+    }
+
+    /**
+     * @return Whether this topic's email is on by default when the user has not set an <code>email</code> preference. Usually equals <code>default_preference_value</code>; topics that would send an email per payment default off.
+     */
+    @JsonProperty("email_default_value")
+    public boolean getEmailDefaultValue() {
+        return emailDefaultValue;
     }
 
     /**
@@ -174,6 +186,7 @@ public final class NotificationTopic {
     private boolean equalTo(NotificationTopic other) {
         return defaultPreferenceValue == other.defaultPreferenceValue
                 && description.equals(other.description)
+                && emailDefaultValue == other.emailDefaultValue
                 && emailDelivery.equals(other.emailDelivery)
                 && everyChannelCoversEmail == other.everyChannelCoversEmail
                 && id.equals(other.id)
@@ -189,6 +202,7 @@ public final class NotificationTopic {
         return Objects.hash(
                 this.defaultPreferenceValue,
                 this.description,
+                this.emailDefaultValue,
                 this.emailDelivery,
                 this.everyChannelCoversEmail,
                 this.id,
@@ -212,9 +226,16 @@ public final class NotificationTopic {
         /**
          * <p>Whether notifications for this topic are enabled by default when the user has not set a preference.</p>
          */
-        EmailDeliveryStage defaultPreferenceValue(boolean defaultPreferenceValue);
+        EmailDefaultValueStage defaultPreferenceValue(boolean defaultPreferenceValue);
 
         Builder from(NotificationTopic other);
+    }
+
+    public interface EmailDefaultValueStage {
+        /**
+         * <p>Whether this topic's email is on by default when the user has not set an <code>email</code> preference. Usually equals <code>default_preference_value</code>; topics that would send an email per payment default off.</p>
+         */
+        EmailDeliveryStage emailDefaultValue(boolean emailDefaultValue);
     }
 
     public interface EmailDeliveryStage {
@@ -293,6 +314,7 @@ public final class NotificationTopic {
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
             implements DefaultPreferenceValueStage,
+                    EmailDefaultValueStage,
                     EmailDeliveryStage,
                     EveryChannelCoversEmailStage,
                     IdStage,
@@ -303,6 +325,8 @@ public final class NotificationTopic {
                     TopicTypeStage,
                     _FinalStage {
         private boolean defaultPreferenceValue;
+
+        private boolean emailDefaultValue;
 
         private NotificationTopicEmailDelivery emailDelivery;
 
@@ -330,6 +354,7 @@ public final class NotificationTopic {
         public Builder from(NotificationTopic other) {
             defaultPreferenceValue(other.getDefaultPreferenceValue());
             description(other.getDescription());
+            emailDefaultValue(other.getEmailDefaultValue());
             emailDelivery(other.getEmailDelivery());
             everyChannelCoversEmail(other.getEveryChannelCoversEmail());
             id(other.getId());
@@ -347,8 +372,19 @@ public final class NotificationTopic {
          */
         @java.lang.Override
         @JsonSetter("default_preference_value")
-        public EmailDeliveryStage defaultPreferenceValue(boolean defaultPreferenceValue) {
+        public EmailDefaultValueStage defaultPreferenceValue(boolean defaultPreferenceValue) {
             this.defaultPreferenceValue = defaultPreferenceValue;
+            return this;
+        }
+
+        /**
+         * <p>Whether this topic's email is on by default when the user has not set an <code>email</code> preference. Usually equals <code>default_preference_value</code>; topics that would send an email per payment default off.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("email_default_value")
+        public EmailDeliveryStage emailDefaultValue(boolean emailDefaultValue) {
+            this.emailDefaultValue = emailDefaultValue;
             return this;
         }
 
@@ -481,6 +517,7 @@ public final class NotificationTopic {
             return new NotificationTopic(
                     defaultPreferenceValue,
                     description,
+                    emailDefaultValue,
                     emailDelivery,
                     everyChannelCoversEmail,
                     id,
@@ -496,6 +533,7 @@ public final class NotificationTopic {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("default_preference_value")
                     || key.equalsIgnoreCase("description")
+                    || key.equalsIgnoreCase("email_default_value")
                     || key.equalsIgnoreCase("email_delivery")
                     || key.equalsIgnoreCase("every_channel_covers_email")
                     || key.equalsIgnoreCase("id")

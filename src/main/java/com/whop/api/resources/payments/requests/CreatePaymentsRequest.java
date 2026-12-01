@@ -45,6 +45,8 @@ public final class CreatePaymentsRequest implements IPaymentInput {
 
     private final Optional<String> affiliateCode;
 
+    private final Optional<Boolean> allowMultipleFreeMemberships;
+
     private final Optional<Boolean> applySurcharge;
 
     private final Optional<Integer> autoCaptureAfterMinutes;
@@ -92,6 +94,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
             Optional<PaymentInputVariant> variant,
             Optional<String> variantId,
             Optional<String> affiliateCode,
+            Optional<Boolean> allowMultipleFreeMemberships,
             Optional<Boolean> applySurcharge,
             Optional<Integer> autoCaptureAfterMinutes,
             Optional<CreatePaymentsRequestBillingAddress> billingAddress,
@@ -118,6 +121,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         this.variant = variant;
         this.variantId = variantId;
         this.affiliateCode = affiliateCode;
+        this.allowMultipleFreeMemberships = allowMultipleFreeMemberships;
         this.applySurcharge = applySurcharge;
         this.autoCaptureAfterMinutes = autoCaptureAfterMinutes;
         this.billingAddress = billingAddress;
@@ -199,6 +203,17 @@ public final class CreatePaymentsRequest implements IPaymentInput {
             return Optional.empty();
         }
         return affiliateCode;
+    }
+
+    /**
+     * @return Lets you charge a free plan to a member who already owns it. Free plans allow one membership per user per product by default. Applies only to REST charges of <code>member_id</code> and <code>payment_method_id</code>. Defaults to false.
+     */
+    @JsonIgnore
+    public Optional<Boolean> getAllowMultipleFreeMemberships() {
+        if (allowMultipleFreeMemberships == null) {
+            return Optional.empty();
+        }
+        return allowMultipleFreeMemberships;
     }
 
     /**
@@ -426,6 +441,12 @@ public final class CreatePaymentsRequest implements IPaymentInput {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("allow_multiple_free_memberships")
+    private Optional<Boolean> _getAllowMultipleFreeMemberships() {
+        return allowMultipleFreeMemberships;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("apply_surcharge")
     private Optional<Boolean> _getApplySurcharge() {
         return applySurcharge;
@@ -551,6 +572,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
                 && variant.equals(other.variant)
                 && variantId.equals(other.variantId)
                 && affiliateCode.equals(other.affiliateCode)
+                && allowMultipleFreeMemberships.equals(other.allowMultipleFreeMemberships)
                 && applySurcharge.equals(other.applySurcharge)
                 && autoCaptureAfterMinutes.equals(other.autoCaptureAfterMinutes)
                 && billingAddress.equals(other.billingAddress)
@@ -581,6 +603,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
                 this.variant,
                 this.variantId,
                 this.affiliateCode,
+                this.allowMultipleFreeMemberships,
                 this.applySurcharge,
                 this.autoCaptureAfterMinutes,
                 this.billingAddress,
@@ -667,6 +690,15 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         _FinalStage affiliateCode(String affiliateCode);
 
         _FinalStage affiliateCode(Nullable<String> affiliateCode);
+
+        /**
+         * <p>Lets you charge a free plan to a member who already owns it. Free plans allow one membership per user per product by default. Applies only to REST charges of <code>member_id</code> and <code>payment_method_id</code>. Defaults to false.</p>
+         */
+        _FinalStage allowMultipleFreeMemberships(Optional<Boolean> allowMultipleFreeMemberships);
+
+        _FinalStage allowMultipleFreeMemberships(Boolean allowMultipleFreeMemberships);
+
+        _FinalStage allowMultipleFreeMemberships(Nullable<Boolean> allowMultipleFreeMemberships);
 
         /**
          * <p>Adds the account's card surcharge, set in <code>card_surcharge</code> on the account's preferences, when the card is a credit card. Send it only after you have shown the buyer the surcharge. Whop calculates the amount. You cannot send an amount. With a <code>confirmation_token</code>, the surcharge is a line of its own, calculated on the purchase after discounts and before tax. With a <code>card_present</code> <code>payment_method</code>, the surcharge is added after the reader reads the card, with <code>POST /payments/{id}/apply_surcharge</code>. A debit or prepaid card, or an account that cannot surcharge, pays no surcharge. The payment still goes ahead. Only for a one-time purchase, and not with <code>quote_id</code>. Defaults to false.</p>
@@ -880,6 +912,8 @@ public final class CreatePaymentsRequest implements IPaymentInput {
 
         private Optional<Boolean> applySurcharge = Optional.empty();
 
+        private Optional<Boolean> allowMultipleFreeMemberships = Optional.empty();
+
         private Optional<String> affiliateCode = Optional.empty();
 
         private Optional<String> variantId = Optional.empty();
@@ -902,6 +936,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
             variant(other.getVariant());
             variantId(other.getVariantId());
             affiliateCode(other.getAffiliateCode());
+            allowMultipleFreeMemberships(other.getAllowMultipleFreeMemberships());
             applySurcharge(other.getApplySurcharge());
             autoCaptureAfterMinutes(other.getAutoCaptureAfterMinutes());
             billingAddress(other.getBillingAddress());
@@ -1604,6 +1639,42 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         }
 
         /**
+         * <p>Lets you charge a free plan to a member who already owns it. Free plans allow one membership per user per product by default. Applies only to REST charges of <code>member_id</code> and <code>payment_method_id</code>. Defaults to false.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage allowMultipleFreeMemberships(Nullable<Boolean> allowMultipleFreeMemberships) {
+            if (allowMultipleFreeMemberships.isNull()) {
+                this.allowMultipleFreeMemberships = null;
+            } else if (allowMultipleFreeMemberships.isEmpty()) {
+                this.allowMultipleFreeMemberships = Optional.empty();
+            } else {
+                this.allowMultipleFreeMemberships = Optional.of(allowMultipleFreeMemberships.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Lets you charge a free plan to a member who already owns it. Free plans allow one membership per user per product by default. Applies only to REST charges of <code>member_id</code> and <code>payment_method_id</code>. Defaults to false.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage allowMultipleFreeMemberships(Boolean allowMultipleFreeMemberships) {
+            this.allowMultipleFreeMemberships = Optional.ofNullable(allowMultipleFreeMemberships);
+            return this;
+        }
+
+        /**
+         * <p>Lets you charge a free plan to a member who already owns it. Free plans allow one membership per user per product by default. Applies only to REST charges of <code>member_id</code> and <code>payment_method_id</code>. Defaults to false.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "allow_multiple_free_memberships", nulls = Nulls.SKIP)
+        public _FinalStage allowMultipleFreeMemberships(Optional<Boolean> allowMultipleFreeMemberships) {
+            this.allowMultipleFreeMemberships = allowMultipleFreeMemberships;
+            return this;
+        }
+
+        /**
          * <p>The code an affiliate link carries, which is the affiliate's username. The affiliate is credited for this payment as on a checkout session. A code naming no one eligible to earn on the product is ignored, and the payment goes ahead. A promo code with its own affiliate takes precedence. No affiliate is credited on a variant without a product or on a purchase of several variants. At most 255 characters. Not supported with a <code>card_present</code> <code>payment_method</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -1760,6 +1831,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
                     variant,
                     variantId,
                     affiliateCode,
+                    allowMultipleFreeMemberships,
                     applySurcharge,
                     autoCaptureAfterMinutes,
                     billingAddress,
@@ -1790,6 +1862,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
                     || key.equalsIgnoreCase("variant")
                     || key.equalsIgnoreCase("variant_id")
                     || key.equalsIgnoreCase("affiliate_code")
+                    || key.equalsIgnoreCase("allow_multiple_free_memberships")
                     || key.equalsIgnoreCase("apply_surcharge")
                     || key.equalsIgnoreCase("auto_capture_after_minutes")
                     || key.equalsIgnoreCase("billing_address")
