@@ -105,7 +105,7 @@ public final class RetrieveFinancialReportsResponseRowsItem {
     }
 
     /**
-     * @return The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A <code>savings_revaluation</code> row is the change in the value of savings shares above one dollar each.
+     * @return The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A <code>savings_revaluation</code> row is the change in the value of savings shares above one dollar each. A <code>currency_conversion</code> row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.
      */
     @JsonProperty("line_category")
     public RetrieveFinancialReportsResponseRowsItemLineCategory getLineCategory() {
@@ -231,7 +231,7 @@ public final class RetrieveFinancialReportsResponseRowsItem {
 
     public interface LineCategoryStage {
         /**
-         * <p>The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A <code>savings_revaluation</code> row is the change in the value of savings shares above one dollar each.</p>
+         * <p>The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A <code>savings_revaluation</code> row is the change in the value of savings shares above one dollar each. A <code>currency_conversion</code> row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.</p>
          */
         PeriodStage lineCategory(@NotNull RetrieveFinancialReportsResponseRowsItemLineCategory lineCategory);
     }
@@ -346,7 +346,7 @@ public final class RetrieveFinancialReportsResponseRowsItem {
         }
 
         /**
-         * <p>The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A <code>savings_revaluation</code> row is the change in the value of savings shares above one dollar each.</p>
+         * <p>The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A <code>savings_revaluation</code> row is the change in the value of savings shares above one dollar each. A <code>currency_conversion</code> row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

@@ -330,6 +330,9 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
                     Value.ONCHAIN_PLATFORM_TRANSFER_INCOMING, "onchain_platform_transfer_incoming");
 
+    public static final RetrieveFinancialReportsResponseRowsItemLineCategory CURRENCY_CONVERSION =
+            new RetrieveFinancialReportsResponseRowsItemLineCategory(Value.CURRENCY_CONVERSION, "currency_conversion");
+
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory CLAWBACK_RECEIVABLE_SETTLEMENT =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
                     Value.CLAWBACK_RECEIVABLE_SETTLEMENT, "clawback_receivable_settlement");
@@ -1476,6 +1479,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return visitor.visitPartnerGrantReward();
             case ONCHAIN_PLATFORM_TRANSFER_INCOMING:
                 return visitor.visitOnchainPlatformTransferIncoming();
+            case CURRENCY_CONVERSION:
+                return visitor.visitCurrencyConversion();
             case CLAWBACK_RECEIVABLE_SETTLEMENT:
                 return visitor.visitClawbackReceivableSettlement();
             case PSP_EXTERNAL_ACCOUNT_CONNECTION_FEE:
@@ -2185,6 +2190,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return PARTNER_GRANT_REWARD;
             case "onchain_platform_transfer_incoming":
                 return ONCHAIN_PLATFORM_TRANSFER_INCOMING;
+            case "currency_conversion":
+                return CURRENCY_CONVERSION;
             case "clawback_receivable_settlement":
                 return CLAWBACK_RECEIVABLE_SETTLEMENT;
             case "psp_external_account_connection_fee":
@@ -2860,6 +2867,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
         CROSS_BORDER_PERCENTAGE_FEE,
 
         CRYPTO,
+
+        CURRENCY_CONVERSION,
 
         CURRENCY_CONVERSION_INCOMING,
 
@@ -3564,6 +3573,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
         T visitCrossBorderPercentageFee();
 
         T visitCrypto();
+
+        T visitCurrencyConversion();
 
         T visitCurrencyConversionIncoming();
 

@@ -274,6 +274,9 @@ public final class LedgerActivityLineType {
     public static final LedgerActivityLineType ONCHAIN_PLATFORM_TRANSFER_INCOMING =
             new LedgerActivityLineType(Value.ONCHAIN_PLATFORM_TRANSFER_INCOMING, "onchain_platform_transfer_incoming");
 
+    public static final LedgerActivityLineType CURRENCY_CONVERSION =
+            new LedgerActivityLineType(Value.CURRENCY_CONVERSION, "currency_conversion");
+
     public static final LedgerActivityLineType PSP_EXTERNAL_ACCOUNT_CONNECTION_FEE = new LedgerActivityLineType(
             Value.PSP_EXTERNAL_ACCOUNT_CONNECTION_FEE, "psp_external_account_connection_fee");
 
@@ -1260,6 +1263,8 @@ public final class LedgerActivityLineType {
                 return visitor.visitPartnerGrantReward();
             case ONCHAIN_PLATFORM_TRANSFER_INCOMING:
                 return visitor.visitOnchainPlatformTransferIncoming();
+            case CURRENCY_CONVERSION:
+                return visitor.visitCurrencyConversion();
             case PSP_EXTERNAL_ACCOUNT_CONNECTION_FEE:
                 return visitor.visitPspExternalAccountConnectionFee();
             case CLAWBACK_RECEIVABLE_SETTLEMENT:
@@ -1969,6 +1974,8 @@ public final class LedgerActivityLineType {
                 return PARTNER_GRANT_REWARD;
             case "onchain_platform_transfer_incoming":
                 return ONCHAIN_PLATFORM_TRANSFER_INCOMING;
+            case "currency_conversion":
+                return CURRENCY_CONVERSION;
             case "psp_external_account_connection_fee":
                 return PSP_EXTERNAL_ACCOUNT_CONNECTION_FEE;
             case "clawback_receivable_settlement":
@@ -2795,6 +2802,8 @@ public final class LedgerActivityLineType {
 
         CURRENCY_CONVERSION_INCOMING,
 
+        CURRENCY_CONVERSION,
+
         BALANCE_RESERVATION,
 
         BALANCE_RESERVATION_HOLD,
@@ -3498,6 +3507,8 @@ public final class LedgerActivityLineType {
         T visitCurrencyConversionOutgoing();
 
         T visitCurrencyConversionIncoming();
+
+        T visitCurrencyConversion();
 
         T visitBalanceReservation();
 
