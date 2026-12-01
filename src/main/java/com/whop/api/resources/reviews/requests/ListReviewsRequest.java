@@ -39,6 +39,8 @@ public final class ListReviewsRequest {
 
     private final Optional<ListReviewsRequestDirection> direction;
 
+    private final Optional<Boolean> writtenFirst;
+
     private final Optional<Integer> first;
 
     private final Optional<String> after;
@@ -60,6 +62,7 @@ public final class ListReviewsRequest {
             Optional<OffsetDateTime> createdAfter,
             Optional<ListReviewsRequestOrder> order,
             Optional<ListReviewsRequestDirection> direction,
+            Optional<Boolean> writtenFirst,
             Optional<Integer> first,
             Optional<String> after,
             Optional<Integer> last,
@@ -74,6 +77,7 @@ public final class ListReviewsRequest {
         this.createdAfter = createdAfter;
         this.order = order;
         this.direction = direction;
+        this.writtenFirst = writtenFirst;
         this.first = first;
         this.after = after;
         this.last = last;
@@ -147,6 +151,14 @@ public final class ListReviewsRequest {
     }
 
     /**
+     * @return Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order.
+     */
+    @JsonProperty("written_first")
+    public Optional<Boolean> getWrittenFirst() {
+        return writtenFirst;
+    }
+
+    /**
      * @return Number of results to return from the start of the range.
      */
     @JsonProperty("first")
@@ -206,6 +218,7 @@ public final class ListReviewsRequest {
                 && createdAfter.equals(other.createdAfter)
                 && order.equals(other.order)
                 && direction.equals(other.direction)
+                && writtenFirst.equals(other.writtenFirst)
                 && first.equals(other.first)
                 && after.equals(other.after)
                 && last.equals(other.last)
@@ -224,6 +237,7 @@ public final class ListReviewsRequest {
                 this.createdAfter,
                 this.order,
                 this.direction,
+                this.writtenFirst,
                 this.first,
                 this.after,
                 this.last,
@@ -258,6 +272,8 @@ public final class ListReviewsRequest {
 
         private Optional<ListReviewsRequestDirection> direction = Optional.empty();
 
+        private Optional<Boolean> writtenFirst = Optional.empty();
+
         private Optional<Integer> first = Optional.empty();
 
         private Optional<String> after = Optional.empty();
@@ -281,6 +297,7 @@ public final class ListReviewsRequest {
             createdAfter(other.getCreatedAfter());
             order(other.getOrder());
             direction(other.getDirection());
+            writtenFirst(other.getWrittenFirst());
             first(other.getFirst());
             after(other.getAfter());
             last(other.getLast());
@@ -402,6 +419,20 @@ public final class ListReviewsRequest {
         }
 
         /**
+         * <p>Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order.</p>
+         */
+        @JsonSetter(value = "written_first", nulls = Nulls.SKIP)
+        public Builder writtenFirst(Optional<Boolean> writtenFirst) {
+            this.writtenFirst = writtenFirst;
+            return this;
+        }
+
+        public Builder writtenFirst(Boolean writtenFirst) {
+            this.writtenFirst = Optional.ofNullable(writtenFirst);
+            return this;
+        }
+
+        /**
          * <p>Number of results to return from the start of the range.</p>
          */
         @JsonSetter(value = "first", nulls = Nulls.SKIP)
@@ -481,6 +512,7 @@ public final class ListReviewsRequest {
                     createdAfter,
                     order,
                     direction,
+                    writtenFirst,
                     first,
                     after,
                     last,
@@ -499,6 +531,7 @@ public final class ListReviewsRequest {
                     || key.equalsIgnoreCase("created_after")
                     || key.equalsIgnoreCase("order")
                     || key.equalsIgnoreCase("direction")
+                    || key.equalsIgnoreCase("written_first")
                     || key.equalsIgnoreCase("first")
                     || key.equalsIgnoreCase("after")
                     || key.equalsIgnoreCase("last")

@@ -110,6 +110,10 @@ public class AsyncRawReviewsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "direction", request.getDirection().get(), false);
         }
+        if (request.getWrittenFirst().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "written_first", request.getWrittenFirst().get(), false);
+        }
         if (request.getFirst().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "first", request.getFirst().get(), false);

@@ -28,13 +28,21 @@ public final class ReviewUser {
 
     private final Optional<String> name;
 
+    private final UserProfilePicture profilePicture;
+
     private final String username;
 
     private final Map<String, Object> additionalProperties;
 
-    private ReviewUser(String id, Optional<String> name, String username, Map<String, Object> additionalProperties) {
+    private ReviewUser(
+            String id,
+            Optional<String> name,
+            UserProfilePicture profilePicture,
+            String username,
+            Map<String, Object> additionalProperties) {
         this.id = id;
         this.name = name;
+        this.profilePicture = profilePicture;
         this.username = username;
         this.additionalProperties = additionalProperties;
     }
@@ -56,6 +64,14 @@ public final class ReviewUser {
             return Optional.empty();
         }
         return name;
+    }
+
+    /**
+     * @return The user's avatar. Its <code>url</code> is always present. It is a generated placeholder when the user set no picture.
+     */
+    @JsonProperty("profile_picture")
+    public UserProfilePicture getProfilePicture() {
+        return profilePicture;
     }
 
     /**
@@ -84,12 +100,15 @@ public final class ReviewUser {
     }
 
     private boolean equalTo(ReviewUser other) {
-        return id.equals(other.id) && name.equals(other.name) && username.equals(other.username);
+        return id.equals(other.id)
+                && name.equals(other.name)
+                && profilePicture.equals(other.profilePicture)
+                && username.equals(other.username);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.id, this.name, this.username);
+        return Objects.hash(this.id, this.name, this.profilePicture, this.username);
     }
 
     @java.lang.Override
@@ -105,9 +124,16 @@ public final class ReviewUser {
         /**
          * <p>The unique identifier for the user.</p>
          */
-        UsernameStage id(@NotNull String id);
+        ProfilePictureStage id(@NotNull String id);
 
         Builder from(ReviewUser other);
+    }
+
+    public interface ProfilePictureStage {
+        /**
+         * <p>The user's avatar. Its <code>url</code> is always present. It is a generated placeholder when the user set no picture.</p>
+         */
+        UsernameStage profilePicture(@NotNull UserProfilePicture profilePicture);
     }
 
     public interface UsernameStage {
@@ -135,8 +161,10 @@ public final class ReviewUser {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements IdStage, UsernameStage, _FinalStage {
+    public static final class Builder implements IdStage, ProfilePictureStage, UsernameStage, _FinalStage {
         private String id;
+
+        private UserProfilePicture profilePicture;
 
         private String username;
 
@@ -150,6 +178,7 @@ public final class ReviewUser {
         public Builder from(ReviewUser other) {
             id(other.getId());
             name(other.getName());
+            profilePicture(other.getProfilePicture());
             username(other.getUsername());
             return this;
         }
@@ -160,8 +189,19 @@ public final class ReviewUser {
          */
         @java.lang.Override
         @JsonSetter("id")
-        public UsernameStage id(@NotNull String id) {
+        public ProfilePictureStage id(@NotNull String id) {
             this.id = Objects.requireNonNull(id, "id must not be null");
+            return this;
+        }
+
+        /**
+         * <p>The user's avatar. Its <code>url</code> is always present. It is a generated placeholder when the user set no picture.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("profile_picture")
+        public UsernameStage profilePicture(@NotNull UserProfilePicture profilePicture) {
+            this.profilePicture = Objects.requireNonNull(profilePicture, "profilePicture must not be null");
             return this;
         }
 
@@ -214,12 +254,15 @@ public final class ReviewUser {
 
         @java.lang.Override
         public ReviewUser build() {
-            return new ReviewUser(id, name, username, additionalProperties);
+            return new ReviewUser(id, name, profilePicture, username, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("id") || key.equalsIgnoreCase("name") || key.equalsIgnoreCase("username")) {
+            if (key.equalsIgnoreCase("id")
+                    || key.equalsIgnoreCase("name")
+                    || key.equalsIgnoreCase("profile_picture")
+                    || key.equalsIgnoreCase("username")) {
                 return;
             }
             this.additionalProperties.put(key, value);
