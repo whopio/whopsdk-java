@@ -165,7 +165,7 @@ public final class PartnerReferralRequestLead {
     }
 
     /**
-     * @return The business's website. <code>null</code> when the business has none.
+     * @return The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as <code>acme.com</code>. <code>null</code> when it has neither.
      */
     @JsonIgnore
     public Optional<String> getWebsite() {
@@ -358,7 +358,7 @@ public final class PartnerReferralRequestLead {
         _FinalStage revenueBand(Nullable<String> revenueBand);
 
         /**
-         * <p>The business's website. <code>null</code> when the business has none.</p>
+         * <p>The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as <code>acme.com</code>. <code>null</code> when it has neither.</p>
          */
         _FinalStage website(Optional<String> website);
 
@@ -431,7 +431,7 @@ public final class PartnerReferralRequestLead {
         }
 
         /**
-         * <p>The business's website. <code>null</code> when the business has none.</p>
+         * <p>The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as <code>acme.com</code>. <code>null</code> when it has neither.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -447,7 +447,7 @@ public final class PartnerReferralRequestLead {
         }
 
         /**
-         * <p>The business's website. <code>null</code> when the business has none.</p>
+         * <p>The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as <code>acme.com</code>. <code>null</code> when it has neither.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -457,7 +457,7 @@ public final class PartnerReferralRequestLead {
         }
 
         /**
-         * <p>The business's website. <code>null</code> when the business has none.</p>
+         * <p>The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as <code>acme.com</code>. <code>null</code> when it has neither.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "website", nulls = Nulls.SKIP)
