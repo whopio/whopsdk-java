@@ -48976,6 +48976,65 @@ client.partners().businesses().retrieve(
 </dl>
 </details>
 
+<details><summary><code>client.partners.businesses.delete(id) -> DeleteBusinessesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Ends the authenticated partner's attribution on a referred business. The partner business stays readable with `status` `removed`. The partner earns no commission on activity after the removal. Whop cancels commissions that have not settled. When the partner is first tier, the call also removes the second-tier partner business for the same account. The call also removes the fees the partner set for the account. When the partner business came from a lead offer, the call also deletes that offer. The call fails while the partner business has an active commission advance. The call also fails while those fees apply to sales that have not settled.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.partners().businesses().delete(
+    "id",
+    DeleteBusinessesRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The partner business ID (a coma_ identifier).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.partners.businesses.update(id, request) -> UpdateBusinessesResponse</code></summary>
 <dl>
 <dd>

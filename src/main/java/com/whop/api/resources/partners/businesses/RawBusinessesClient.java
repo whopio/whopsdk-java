@@ -22,11 +22,13 @@ import com.whop.api.errors.ForbiddenError;
 import com.whop.api.errors.NotFoundError;
 import com.whop.api.errors.UnauthorizedError;
 import com.whop.api.resources.partners.businesses.requests.AcceptCommissionAdvanceBusinessesRequest;
+import com.whop.api.resources.partners.businesses.requests.DeleteBusinessesRequest;
 import com.whop.api.resources.partners.businesses.requests.ListBusinessesRequest;
 import com.whop.api.resources.partners.businesses.requests.ResendInviteBusinessesRequest;
 import com.whop.api.resources.partners.businesses.requests.RetrieveBusinessesRequest;
 import com.whop.api.resources.partners.businesses.requests.UpdateBusinessesRequest;
 import com.whop.api.resources.partners.businesses.types.AcceptCommissionAdvanceBusinessesResponse;
+import com.whop.api.resources.partners.businesses.types.DeleteBusinessesResponse;
 import com.whop.api.resources.partners.businesses.types.ListBusinessesResponse;
 import com.whop.api.resources.partners.businesses.types.ListBusinessesResponseDataItem;
 import com.whop.api.resources.partners.businesses.types.ResendInviteBusinessesResponse;
@@ -311,6 +313,99 @@ public class RawBusinessesClient {
                 if (response.code() == 404) {
                     throw new NotFoundError(
                             ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new WhopApiApiException(
+                    "Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new WhopApiException("Network error executing HTTP request", e);
+        }
+    }
+
+    /**
+     * Ends the authenticated partner's attribution on a referred business. The partner business stays readable with <code>status</code> <code>removed</code>. The partner earns no commission on activity after the removal. Whop cancels commissions that have not settled. When the partner is first tier, the call also removes the second-tier partner business for the same account. The call also removes the fees the partner set for the account. When the partner business came from a lead offer, the call also deletes that offer. The call fails while the partner business has an active commission advance. The call also fails while those fees apply to sales that have not settled.
+     */
+    public WhopApiHttpResponse<DeleteBusinessesResponse> delete(String id) {
+        return delete(id, DeleteBusinessesRequest.builder().build());
+    }
+
+    /**
+     * Ends the authenticated partner's attribution on a referred business. The partner business stays readable with <code>status</code> <code>removed</code>. The partner earns no commission on activity after the removal. Whop cancels commissions that have not settled. When the partner is first tier, the call also removes the second-tier partner business for the same account. The call also removes the fees the partner set for the account. When the partner business came from a lead offer, the call also deletes that offer. The call fails while the partner business has an active commission advance. The call also fails while those fees apply to sales that have not settled.
+     */
+    public WhopApiHttpResponse<DeleteBusinessesResponse> delete(String id, RequestOptions requestOptions) {
+        return delete(id, DeleteBusinessesRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Ends the authenticated partner's attribution on a referred business. The partner business stays readable with <code>status</code> <code>removed</code>. The partner earns no commission on activity after the removal. Whop cancels commissions that have not settled. When the partner is first tier, the call also removes the second-tier partner business for the same account. The call also removes the fees the partner set for the account. When the partner business came from a lead offer, the call also deletes that offer. The call fails while the partner business has an active commission advance. The call also fails while those fees apply to sales that have not settled.
+     */
+    public WhopApiHttpResponse<DeleteBusinessesResponse> delete(String id, DeleteBusinessesRequest request) {
+        return delete(id, request, null);
+    }
+
+    /**
+     * Ends the authenticated partner's attribution on a referred business. The partner business stays readable with <code>status</code> <code>removed</code>. The partner earns no commission on activity after the removal. Whop cancels commissions that have not settled. When the partner is first tier, the call also removes the second-tier partner business for the same account. The call also removes the fees the partner set for the account. When the partner business came from a lead offer, the call also deletes that offer. The call fails while the partner business has an active commission advance. The call also fails while those fees apply to sales that have not settled.
+     */
+    public WhopApiHttpResponse<DeleteBusinessesResponse> delete(
+            String id, DeleteBusinessesRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("partners/businesses")
+                .addPathSegment(PathSegments.validate(id));
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method(
+                        "DELETE",
+                        BodyProperties.toRequestBody(
+                                requestOptions != null ? requestOptions.getBodyProperties() : null, null))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new WhopApiHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, DeleteBusinessesResponse.class),
+                        response);
+            }
+            try {
+                switch (response.code()) {
+                    case 401:
+                        throw new UnauthorizedError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 403:
+                        throw new ForbiddenError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 404:
+                        throw new NotFoundError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 409:
+                        throw new ConflictError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                 }
             } catch (JsonProcessingException ignored) {
                 // unable to map error response, throwing generic error

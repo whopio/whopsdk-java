@@ -10,11 +10,13 @@ import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.partners.businesses.earnings.AsyncEarningsClient;
 import com.whop.api.resources.partners.businesses.requests.AcceptCommissionAdvanceBusinessesRequest;
+import com.whop.api.resources.partners.businesses.requests.DeleteBusinessesRequest;
 import com.whop.api.resources.partners.businesses.requests.ListBusinessesRequest;
 import com.whop.api.resources.partners.businesses.requests.ResendInviteBusinessesRequest;
 import com.whop.api.resources.partners.businesses.requests.RetrieveBusinessesRequest;
 import com.whop.api.resources.partners.businesses.requests.UpdateBusinessesRequest;
 import com.whop.api.resources.partners.businesses.types.AcceptCommissionAdvanceBusinessesResponse;
+import com.whop.api.resources.partners.businesses.types.DeleteBusinessesResponse;
 import com.whop.api.resources.partners.businesses.types.ListBusinessesResponseDataItem;
 import com.whop.api.resources.partners.businesses.types.ResendInviteBusinessesResponse;
 import com.whop.api.resources.partners.businesses.types.RetrieveBusinessesResponse;
@@ -159,6 +161,65 @@ public class AsyncBusinessesClient {
         CompletableFuture<WhopApiHttpResponse<RetrieveBusinessesResponse>> rawFuture =
                 this.rawClient.retrieve(id, request, requestOptions);
         CompletableFuture<RetrieveBusinessesResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Ends the authenticated partner's attribution on a referred business. The partner business stays readable with <code>status</code> <code>removed</code>. The partner earns no commission on activity after the removal. Whop cancels commissions that have not settled. When the partner is first tier, the call also removes the second-tier partner business for the same account. The call also removes the fees the partner set for the account. When the partner business came from a lead offer, the call also deletes that offer. The call fails while the partner business has an active commission advance. The call also fails while those fees apply to sales that have not settled.
+     */
+    public CompletableFuture<DeleteBusinessesResponse> delete(String id) {
+        CompletableFuture<WhopApiHttpResponse<DeleteBusinessesResponse>> rawFuture = this.rawClient.delete(id);
+        CompletableFuture<DeleteBusinessesResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Ends the authenticated partner's attribution on a referred business. The partner business stays readable with <code>status</code> <code>removed</code>. The partner earns no commission on activity after the removal. Whop cancels commissions that have not settled. When the partner is first tier, the call also removes the second-tier partner business for the same account. The call also removes the fees the partner set for the account. When the partner business came from a lead offer, the call also deletes that offer. The call fails while the partner business has an active commission advance. The call also fails while those fees apply to sales that have not settled.
+     */
+    public CompletableFuture<DeleteBusinessesResponse> delete(String id, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<DeleteBusinessesResponse>> rawFuture =
+                this.rawClient.delete(id, requestOptions);
+        CompletableFuture<DeleteBusinessesResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Ends the authenticated partner's attribution on a referred business. The partner business stays readable with <code>status</code> <code>removed</code>. The partner earns no commission on activity after the removal. Whop cancels commissions that have not settled. When the partner is first tier, the call also removes the second-tier partner business for the same account. The call also removes the fees the partner set for the account. When the partner business came from a lead offer, the call also deletes that offer. The call fails while the partner business has an active commission advance. The call also fails while those fees apply to sales that have not settled.
+     */
+    public CompletableFuture<DeleteBusinessesResponse> delete(String id, DeleteBusinessesRequest request) {
+        CompletableFuture<WhopApiHttpResponse<DeleteBusinessesResponse>> rawFuture = this.rawClient.delete(id, request);
+        CompletableFuture<DeleteBusinessesResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Ends the authenticated partner's attribution on a referred business. The partner business stays readable with <code>status</code> <code>removed</code>. The partner earns no commission on activity after the removal. Whop cancels commissions that have not settled. When the partner is first tier, the call also removes the second-tier partner business for the same account. The call also removes the fees the partner set for the account. When the partner business came from a lead offer, the call also deletes that offer. The call fails while the partner business has an active commission advance. The call also fails while those fees apply to sales that have not settled.
+     */
+    public CompletableFuture<DeleteBusinessesResponse> delete(
+            String id, DeleteBusinessesRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<DeleteBusinessesResponse>> rawFuture =
+                this.rawClient.delete(id, request, requestOptions);
+        CompletableFuture<DeleteBusinessesResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

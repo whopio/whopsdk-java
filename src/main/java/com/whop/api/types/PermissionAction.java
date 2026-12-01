@@ -88,6 +88,9 @@ public final class PermissionAction {
     public static final PermissionAction DMS_CHANNEL_MANAGE =
             new PermissionAction(Value.DMS_CHANNEL_MANAGE, "dms:channel:manage");
 
+    public static final PermissionAction PARTNER_BUSINESS_DELETE =
+            new PermissionAction(Value.PARTNER_BUSINESS_DELETE, "partner:business:delete");
+
     public static final PermissionAction CHECKOUT_REQUEST_CREATE =
             new PermissionAction(Value.CHECKOUT_REQUEST_CREATE, "checkout_request:create");
 
@@ -955,6 +958,8 @@ public final class PermissionAction {
                 return visitor.visitDeveloperManageOauth();
             case DMS_CHANNEL_MANAGE:
                 return visitor.visitDmsChannelManage();
+            case PARTNER_BUSINESS_DELETE:
+                return visitor.visitPartnerBusinessDelete();
             case CHECKOUT_REQUEST_CREATE:
                 return visitor.visitCheckoutRequestCreate();
             case WAITLIST_ENTRY_READ:
@@ -1564,6 +1569,8 @@ public final class PermissionAction {
                 return DEVELOPER_MANAGE_OAUTH;
             case "dms:channel:manage":
                 return DMS_CHANNEL_MANAGE;
+            case "partner:business:delete":
+                return PARTNER_BUSINESS_DELETE;
             case "checkout_request:create":
                 return CHECKOUT_REQUEST_CREATE;
             case "waitlist_entry:read":
@@ -2460,6 +2467,8 @@ public final class PermissionAction {
 
         PARTNER_BASIC_READ,
 
+        PARTNER_BUSINESS_DELETE,
+
         PARTNER_COMMISSION_ADVANCE_ACCEPT,
 
         PARTNER_COMMISSION_ADVANCE_UPDATE,
@@ -3063,6 +3072,8 @@ public final class PermissionAction {
         T visitOpenid();
 
         T visitPartnerBasicRead();
+
+        T visitPartnerBusinessDelete();
 
         T visitPartnerCommissionAdvanceAccept();
 

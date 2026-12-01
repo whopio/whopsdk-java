@@ -9,11 +9,13 @@ import com.whop.api.core.Suppliers;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.partners.businesses.earnings.EarningsClient;
 import com.whop.api.resources.partners.businesses.requests.AcceptCommissionAdvanceBusinessesRequest;
+import com.whop.api.resources.partners.businesses.requests.DeleteBusinessesRequest;
 import com.whop.api.resources.partners.businesses.requests.ListBusinessesRequest;
 import com.whop.api.resources.partners.businesses.requests.ResendInviteBusinessesRequest;
 import com.whop.api.resources.partners.businesses.requests.RetrieveBusinessesRequest;
 import com.whop.api.resources.partners.businesses.requests.UpdateBusinessesRequest;
 import com.whop.api.resources.partners.businesses.types.AcceptCommissionAdvanceBusinessesResponse;
+import com.whop.api.resources.partners.businesses.types.DeleteBusinessesResponse;
 import com.whop.api.resources.partners.businesses.types.ListBusinessesResponseDataItem;
 import com.whop.api.resources.partners.businesses.types.ResendInviteBusinessesResponse;
 import com.whop.api.resources.partners.businesses.types.RetrieveBusinessesResponse;
@@ -96,6 +98,34 @@ public class BusinessesClient {
     public RetrieveBusinessesResponse retrieve(
             String id, RetrieveBusinessesRequest request, RequestOptions requestOptions) {
         return this.rawClient.retrieve(id, request, requestOptions).body();
+    }
+
+    /**
+     * Ends the authenticated partner's attribution on a referred business. The partner business stays readable with <code>status</code> <code>removed</code>. The partner earns no commission on activity after the removal. Whop cancels commissions that have not settled. When the partner is first tier, the call also removes the second-tier partner business for the same account. The call also removes the fees the partner set for the account. When the partner business came from a lead offer, the call also deletes that offer. The call fails while the partner business has an active commission advance. The call also fails while those fees apply to sales that have not settled.
+     */
+    public DeleteBusinessesResponse delete(String id) {
+        return this.rawClient.delete(id).body();
+    }
+
+    /**
+     * Ends the authenticated partner's attribution on a referred business. The partner business stays readable with <code>status</code> <code>removed</code>. The partner earns no commission on activity after the removal. Whop cancels commissions that have not settled. When the partner is first tier, the call also removes the second-tier partner business for the same account. The call also removes the fees the partner set for the account. When the partner business came from a lead offer, the call also deletes that offer. The call fails while the partner business has an active commission advance. The call also fails while those fees apply to sales that have not settled.
+     */
+    public DeleteBusinessesResponse delete(String id, RequestOptions requestOptions) {
+        return this.rawClient.delete(id, requestOptions).body();
+    }
+
+    /**
+     * Ends the authenticated partner's attribution on a referred business. The partner business stays readable with <code>status</code> <code>removed</code>. The partner earns no commission on activity after the removal. Whop cancels commissions that have not settled. When the partner is first tier, the call also removes the second-tier partner business for the same account. The call also removes the fees the partner set for the account. When the partner business came from a lead offer, the call also deletes that offer. The call fails while the partner business has an active commission advance. The call also fails while those fees apply to sales that have not settled.
+     */
+    public DeleteBusinessesResponse delete(String id, DeleteBusinessesRequest request) {
+        return this.rawClient.delete(id, request).body();
+    }
+
+    /**
+     * Ends the authenticated partner's attribution on a referred business. The partner business stays readable with <code>status</code> <code>removed</code>. The partner earns no commission on activity after the removal. Whop cancels commissions that have not settled. When the partner is first tier, the call also removes the second-tier partner business for the same account. The call also removes the fees the partner set for the account. When the partner business came from a lead offer, the call also deletes that offer. The call fails while the partner business has an active commission advance. The call also fails while those fees apply to sales that have not settled.
+     */
+    public DeleteBusinessesResponse delete(String id, DeleteBusinessesRequest request, RequestOptions requestOptions) {
+        return this.rawClient.delete(id, request, requestOptions).body();
     }
 
     /**

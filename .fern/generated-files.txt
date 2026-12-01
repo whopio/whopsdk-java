@@ -1857,12 +1857,14 @@ src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarn
 src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemStatus.java
 src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponsePageInfo.java
 src/main/java/com/whop/api/resources/partners/businesses/requests/AcceptCommissionAdvanceBusinessesRequest.java
+src/main/java/com/whop/api/resources/partners/businesses/requests/DeleteBusinessesRequest.java
 src/main/java/com/whop/api/resources/partners/businesses/requests/ListBusinessesRequest.java
 src/main/java/com/whop/api/resources/partners/businesses/requests/ResendInviteBusinessesRequest.java
 src/main/java/com/whop/api/resources/partners/businesses/requests/RetrieveBusinessesRequest.java
 src/main/java/com/whop/api/resources/partners/businesses/requests/UpdateBusinessesRequest.java
 src/main/java/com/whop/api/resources/partners/businesses/types/AcceptCommissionAdvanceBusinessesRequestAcknowledgmentsItem.java
 src/main/java/com/whop/api/resources/partners/businesses/types/AcceptCommissionAdvanceBusinessesResponse.java
+src/main/java/com/whop/api/resources/partners/businesses/types/DeleteBusinessesResponse.java
 src/main/java/com/whop/api/resources/partners/businesses/types/ListBusinessesRequestAdvanceStatus.java
 src/main/java/com/whop/api/resources/partners/businesses/types/ListBusinessesRequestDirection.java
 src/main/java/com/whop/api/resources/partners/businesses/types/ListBusinessesRequestOrder.java
