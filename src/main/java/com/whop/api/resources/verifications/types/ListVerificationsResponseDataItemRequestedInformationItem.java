@@ -43,7 +43,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
 
     private final Optional<List<String>> options;
 
-    private final Optional<ListVerificationsResponseDataItemRequestedInformationItemQuote> quote;
+    private final Optional<ListVerificationsResponseDataItemRequestedInformationItemPrescreen> prescreen;
 
     private final String requirement;
 
@@ -74,7 +74,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
             String label,
             Optional<Boolean> optional,
             Optional<List<String>> options,
-            Optional<ListVerificationsResponseDataItemRequestedInformationItemQuote> quote,
+            Optional<ListVerificationsResponseDataItemRequestedInformationItemPrescreen> prescreen,
             String requirement,
             Optional<ListVerificationsResponseDataItemRequestedInformationItemResponseType> responseType,
             Optional<ListVerificationsResponseDataItemRequestedInformationItemSelectionMode> selectionMode,
@@ -94,7 +94,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
         this.label = label;
         this.optional = optional;
         this.options = options;
-        this.quote = quote;
+        this.prescreen = prescreen;
         this.requirement = requirement;
         this.responseType = responseType;
         this.selectionMode = selectionMode;
@@ -187,11 +187,11 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
     }
 
     /**
-     * @return How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>quote</code> set to <code>true</code>.
+     * @return How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>prescreen</code> set to <code>true</code>.
      */
-    @JsonProperty("quote")
-    public Optional<ListVerificationsResponseDataItemRequestedInformationItemQuote> getQuote() {
-        return quote;
+    @JsonProperty("prescreen")
+    public Optional<ListVerificationsResponseDataItemRequestedInformationItemPrescreen> getPrescreen() {
+        return prescreen;
     }
 
     /**
@@ -281,7 +281,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
                 && label.equals(other.label)
                 && optional.equals(other.optional)
                 && options.equals(other.options)
-                && quote.equals(other.quote)
+                && prescreen.equals(other.prescreen)
                 && requirement.equals(other.requirement)
                 && responseType.equals(other.responseType)
                 && selectionMode.equals(other.selectionMode)
@@ -305,7 +305,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
                 this.label,
                 this.optional,
                 this.options,
-                this.quote,
+                this.prescreen,
                 this.requirement,
                 this.responseType,
                 this.selectionMode,
@@ -419,11 +419,11 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
         _FinalStage options(List<String> options);
 
         /**
-         * <p>How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>quote</code> set to <code>true</code>.</p>
+         * <p>How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>prescreen</code> set to <code>true</code>.</p>
          */
-        _FinalStage quote(Optional<ListVerificationsResponseDataItemRequestedInformationItemQuote> quote);
+        _FinalStage prescreen(Optional<ListVerificationsResponseDataItemRequestedInformationItemPrescreen> prescreen);
 
-        _FinalStage quote(ListVerificationsResponseDataItemRequestedInformationItemQuote quote);
+        _FinalStage prescreen(ListVerificationsResponseDataItemRequestedInformationItemPrescreen prescreen);
 
         /**
          * <p>Optional native input format for a text response.</p>
@@ -494,7 +494,8 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
         private Optional<ListVerificationsResponseDataItemRequestedInformationItemResponseType> responseType =
                 Optional.empty();
 
-        private Optional<ListVerificationsResponseDataItemRequestedInformationItemQuote> quote = Optional.empty();
+        private Optional<ListVerificationsResponseDataItemRequestedInformationItemPrescreen> prescreen =
+                Optional.empty();
 
         private Optional<List<String>> options = Optional.empty();
 
@@ -529,7 +530,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
             label(other.getLabel());
             optional(other.getOptional());
             options(other.getOptions());
-            quote(other.getQuote());
+            prescreen(other.getPrescreen());
             requirement(other.getRequirement());
             responseType(other.getResponseType());
             selectionMode(other.getSelectionMode());
@@ -710,22 +711,23 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
         }
 
         /**
-         * <p>How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>quote</code> set to <code>true</code>.</p>
+         * <p>How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>prescreen</code> set to <code>true</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage quote(ListVerificationsResponseDataItemRequestedInformationItemQuote quote) {
-            this.quote = Optional.ofNullable(quote);
+        public _FinalStage prescreen(ListVerificationsResponseDataItemRequestedInformationItemPrescreen prescreen) {
+            this.prescreen = Optional.ofNullable(prescreen);
             return this;
         }
 
         /**
-         * <p>How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>quote</code> set to <code>true</code>.</p>
+         * <p>How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>prescreen</code> set to <code>true</code>.</p>
          */
         @java.lang.Override
-        @JsonSetter(value = "quote", nulls = Nulls.SKIP)
-        public _FinalStage quote(Optional<ListVerificationsResponseDataItemRequestedInformationItemQuote> quote) {
-            this.quote = quote;
+        @JsonSetter(value = "prescreen", nulls = Nulls.SKIP)
+        public _FinalStage prescreen(
+                Optional<ListVerificationsResponseDataItemRequestedInformationItemPrescreen> prescreen) {
+            this.prescreen = prescreen;
             return this;
         }
 
@@ -903,7 +905,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
                     label,
                     optional,
                     options,
-                    quote,
+                    prescreen,
                     requirement,
                     responseType,
                     selectionMode,
@@ -927,7 +929,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItem {
                     || key.equalsIgnoreCase("label")
                     || key.equalsIgnoreCase("optional")
                     || key.equalsIgnoreCase("options")
-                    || key.equalsIgnoreCase("quote")
+                    || key.equalsIgnoreCase("prescreen")
                     || key.equalsIgnoreCase("requirement")
                     || key.equalsIgnoreCase("response_type")
                     || key.equalsIgnoreCase("selection_mode")

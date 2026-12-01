@@ -3149,8 +3149,8 @@ src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResp
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseOwnersItemStatus.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseRequestedInformationItem.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseRequestedInformationItemErrorsItem.java
-src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseRequestedInformationItemQuote.java
-src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.java
+src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseRequestedInformationItemPrescreen.java
+src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseRequestedInformationItemResponseType.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseRequestedInformationItemSelectionMode.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseRequiredDocumentsItem.java
@@ -3179,8 +3179,8 @@ src/main/java/com/whop/api/resources/verifications/types/ListVerificationsRespon
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemOwnersItemStatus.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemRequestedInformationItem.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemRequestedInformationItemErrorsItem.java
-src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemRequestedInformationItemQuote.java
-src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood.java
+src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemRequestedInformationItemPrescreen.java
+src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemRequestedInformationItemResponseType.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemRequestedInformationItemSelectionMode.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemRequiredDocumentsItem.java
@@ -3211,8 +3211,8 @@ src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsRe
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseOwnersItemStatus.java
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseRequestedInformationItem.java
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseRequestedInformationItemErrorsItem.java
-src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseRequestedInformationItemQuote.java
-src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.java
+src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseRequestedInformationItemPrescreen.java
+src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood.java
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseRequestedInformationItemResponseType.java
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseRequestedInformationItemSelectionMode.java
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseRequiredDocumentsItem.java
@@ -3254,8 +3254,8 @@ src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResp
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseOwnersItemStatus.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseRequestedInformationItem.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseRequestedInformationItemErrorsItem.java
-src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseRequestedInformationItemQuote.java
-src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.java
+src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseRequestedInformationItemPrescreen.java
+src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseRequestedInformationItemResponseType.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseRequestedInformationItemSelectionMode.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseRequiredDocumentsItem.java

@@ -17,16 +17,16 @@ import java.util.Objects;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
-@JsonDeserialize(builder = RetrieveVerificationsResponseRequestedInformationItemQuote.Builder.class)
-public final class RetrieveVerificationsResponseRequestedInformationItemQuote {
-    private final RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood approvalLikelihood;
+@JsonDeserialize(builder = CreateVerificationsResponseRequestedInformationItemPrescreen.Builder.class)
+public final class CreateVerificationsResponseRequestedInformationItemPrescreen {
+    private final CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood approvalLikelihood;
 
     private final String description;
 
     private final Map<String, Object> additionalProperties;
 
-    private RetrieveVerificationsResponseRequestedInformationItemQuote(
-            RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood approvalLikelihood,
+    private CreateVerificationsResponseRequestedInformationItemPrescreen(
+            CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood approvalLikelihood,
             String description,
             Map<String, Object> additionalProperties) {
         this.approvalLikelihood = approvalLikelihood;
@@ -38,7 +38,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItemQuote {
      * @return How likely review is to accept the answer. <code>low</code> means review will probably refuse it.
      */
     @JsonProperty("approval_likelihood")
-    public RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood getApprovalLikelihood() {
+    public CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood getApprovalLikelihood() {
         return approvalLikelihood;
     }
 
@@ -53,8 +53,8 @@ public final class RetrieveVerificationsResponseRequestedInformationItemQuote {
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
-        return other instanceof RetrieveVerificationsResponseRequestedInformationItemQuote
-                && equalTo((RetrieveVerificationsResponseRequestedInformationItemQuote) other);
+        return other instanceof CreateVerificationsResponseRequestedInformationItemPrescreen
+                && equalTo((CreateVerificationsResponseRequestedInformationItemPrescreen) other);
     }
 
     @JsonAnyGetter
@@ -62,7 +62,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItemQuote {
         return this.additionalProperties;
     }
 
-    private boolean equalTo(RetrieveVerificationsResponseRequestedInformationItemQuote other) {
+    private boolean equalTo(CreateVerificationsResponseRequestedInformationItemPrescreen other) {
         return approvalLikelihood.equals(other.approvalLikelihood) && description.equals(other.description);
     }
 
@@ -86,10 +86,10 @@ public final class RetrieveVerificationsResponseRequestedInformationItemQuote {
          */
         DescriptionStage approvalLikelihood(
                 @NotNull
-                        RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+                        CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
                                 approvalLikelihood);
 
-        Builder from(RetrieveVerificationsResponseRequestedInformationItemQuote other);
+        Builder from(CreateVerificationsResponseRequestedInformationItemPrescreen other);
     }
 
     public interface DescriptionStage {
@@ -100,7 +100,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItemQuote {
     }
 
     public interface _FinalStage {
-        RetrieveVerificationsResponseRequestedInformationItemQuote build();
+        CreateVerificationsResponseRequestedInformationItemPrescreen build();
 
         _FinalStage additionalProperty(String key, Object value);
 
@@ -109,7 +109,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItemQuote {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements ApprovalLikelihoodStage, DescriptionStage, _FinalStage {
-        private RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood approvalLikelihood;
+        private CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood approvalLikelihood;
 
         private String description;
 
@@ -118,7 +118,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItemQuote {
         private Builder() {}
 
         @java.lang.Override
-        public Builder from(RetrieveVerificationsResponseRequestedInformationItemQuote other) {
+        public Builder from(CreateVerificationsResponseRequestedInformationItemPrescreen other) {
             approvalLikelihood(other.getApprovalLikelihood());
             description(other.getDescription());
             return this;
@@ -132,7 +132,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItemQuote {
         @JsonSetter("approval_likelihood")
         public DescriptionStage approvalLikelihood(
                 @NotNull
-                        RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+                        CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
                                 approvalLikelihood) {
             this.approvalLikelihood = Objects.requireNonNull(approvalLikelihood, "approvalLikelihood must not be null");
             return this;
@@ -150,8 +150,8 @@ public final class RetrieveVerificationsResponseRequestedInformationItemQuote {
         }
 
         @java.lang.Override
-        public RetrieveVerificationsResponseRequestedInformationItemQuote build() {
-            return new RetrieveVerificationsResponseRequestedInformationItemQuote(
+        public CreateVerificationsResponseRequestedInformationItemPrescreen build() {
+            return new CreateVerificationsResponseRequestedInformationItemPrescreen(
                     approvalLikelihood, description, additionalProperties);
         }
 

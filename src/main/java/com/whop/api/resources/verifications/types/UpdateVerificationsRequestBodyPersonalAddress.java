@@ -39,7 +39,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
 
     private final Optional<String> phone;
 
-    private final Optional<Boolean> quote;
+    private final Optional<Boolean> prescreen;
 
     private final Optional<List<UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem>>
             requestedInformation;
@@ -58,7 +58,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
             Optional<String> lastName,
             Optional<UpdateVerificationsRequestBodyPersonalAddressPersonalAddress> personalAddress,
             Optional<String> phone,
-            Optional<Boolean> quote,
+            Optional<Boolean> prescreen,
             Optional<List<UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem>> requestedInformation,
             Optional<String> taxIdentificationNumber,
             Map<String, Object> additionalProperties) {
@@ -71,7 +71,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
         this.lastName = lastName;
         this.personalAddress = personalAddress;
         this.phone = phone;
-        this.quote = quote;
+        this.prescreen = prescreen;
         this.requestedInformation = requestedInformation;
         this.taxIdentificationNumber = taxIdentificationNumber;
         this.additionalProperties = additionalProperties;
@@ -144,11 +144,11 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
     }
 
     /**
-     * @return When <code>true</code>, checks the <code>requested_information</code> answers and does not submit them. Each answered item in the response gets a <code>quote</code>. Other fields in the request are ignored.
+     * @return When <code>true</code>, checks the <code>requested_information</code> answers and does not submit them. Each answered item in the response gets a <code>prescreen</code>. Other fields in the request are ignored.
      */
-    @JsonProperty("quote")
-    public Optional<Boolean> getQuote() {
-        return quote;
+    @JsonProperty("prescreen")
+    public Optional<Boolean> getPrescreen() {
+        return prescreen;
     }
 
     /**
@@ -190,7 +190,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
                 && lastName.equals(other.lastName)
                 && personalAddress.equals(other.personalAddress)
                 && phone.equals(other.phone)
-                && quote.equals(other.quote)
+                && prescreen.equals(other.prescreen)
                 && requestedInformation.equals(other.requestedInformation)
                 && taxIdentificationNumber.equals(other.taxIdentificationNumber);
     }
@@ -207,7 +207,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
                 this.lastName,
                 this.personalAddress,
                 this.phone,
-                this.quote,
+                this.prescreen,
                 this.requestedInformation,
                 this.taxIdentificationNumber);
     }
@@ -242,7 +242,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
 
         private Optional<String> phone = Optional.empty();
 
-        private Optional<Boolean> quote = Optional.empty();
+        private Optional<Boolean> prescreen = Optional.empty();
 
         private Optional<List<UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem>>
                 requestedInformation = Optional.empty();
@@ -263,7 +263,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
             lastName(other.getLastName());
             personalAddress(other.getPersonalAddress());
             phone(other.getPhone());
-            quote(other.getQuote());
+            prescreen(other.getPrescreen());
             requestedInformation(other.getRequestedInformation());
             taxIdentificationNumber(other.getTaxIdentificationNumber());
             return this;
@@ -391,16 +391,16 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
         }
 
         /**
-         * <p>When <code>true</code>, checks the <code>requested_information</code> answers and does not submit them. Each answered item in the response gets a <code>quote</code>. Other fields in the request are ignored.</p>
+         * <p>When <code>true</code>, checks the <code>requested_information</code> answers and does not submit them. Each answered item in the response gets a <code>prescreen</code>. Other fields in the request are ignored.</p>
          */
-        @JsonSetter(value = "quote", nulls = Nulls.SKIP)
-        public Builder quote(Optional<Boolean> quote) {
-            this.quote = quote;
+        @JsonSetter(value = "prescreen", nulls = Nulls.SKIP)
+        public Builder prescreen(Optional<Boolean> prescreen) {
+            this.prescreen = prescreen;
             return this;
         }
 
-        public Builder quote(Boolean quote) {
-            this.quote = Optional.ofNullable(quote);
+        public Builder prescreen(Boolean prescreen) {
+            this.prescreen = Optional.ofNullable(prescreen);
             return this;
         }
 
@@ -446,7 +446,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
                     lastName,
                     personalAddress,
                     phone,
-                    quote,
+                    prescreen,
                     requestedInformation,
                     taxIdentificationNumber,
                     additionalProperties);
@@ -463,7 +463,7 @@ public final class UpdateVerificationsRequestBodyPersonalAddress {
                     || key.equalsIgnoreCase("last_name")
                     || key.equalsIgnoreCase("personal_address")
                     || key.equalsIgnoreCase("phone")
-                    || key.equalsIgnoreCase("quote")
+                    || key.equalsIgnoreCase("prescreen")
                     || key.equalsIgnoreCase("requested_information")
                     || key.equalsIgnoreCase("tax_identification_number")) {
                 return;

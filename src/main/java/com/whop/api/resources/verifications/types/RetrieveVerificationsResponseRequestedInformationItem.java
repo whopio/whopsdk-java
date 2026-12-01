@@ -43,7 +43,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
 
     private final Optional<List<String>> options;
 
-    private final Optional<RetrieveVerificationsResponseRequestedInformationItemQuote> quote;
+    private final Optional<RetrieveVerificationsResponseRequestedInformationItemPrescreen> prescreen;
 
     private final String requirement;
 
@@ -74,7 +74,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
             String label,
             Optional<Boolean> optional,
             Optional<List<String>> options,
-            Optional<RetrieveVerificationsResponseRequestedInformationItemQuote> quote,
+            Optional<RetrieveVerificationsResponseRequestedInformationItemPrescreen> prescreen,
             String requirement,
             Optional<RetrieveVerificationsResponseRequestedInformationItemResponseType> responseType,
             Optional<RetrieveVerificationsResponseRequestedInformationItemSelectionMode> selectionMode,
@@ -94,7 +94,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
         this.label = label;
         this.optional = optional;
         this.options = options;
-        this.quote = quote;
+        this.prescreen = prescreen;
         this.requirement = requirement;
         this.responseType = responseType;
         this.selectionMode = selectionMode;
@@ -187,11 +187,11 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
     }
 
     /**
-     * @return How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>quote</code> set to <code>true</code>.
+     * @return How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>prescreen</code> set to <code>true</code>.
      */
-    @JsonProperty("quote")
-    public Optional<RetrieveVerificationsResponseRequestedInformationItemQuote> getQuote() {
-        return quote;
+    @JsonProperty("prescreen")
+    public Optional<RetrieveVerificationsResponseRequestedInformationItemPrescreen> getPrescreen() {
+        return prescreen;
     }
 
     /**
@@ -281,7 +281,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
                 && label.equals(other.label)
                 && optional.equals(other.optional)
                 && options.equals(other.options)
-                && quote.equals(other.quote)
+                && prescreen.equals(other.prescreen)
                 && requirement.equals(other.requirement)
                 && responseType.equals(other.responseType)
                 && selectionMode.equals(other.selectionMode)
@@ -305,7 +305,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
                 this.label,
                 this.optional,
                 this.options,
-                this.quote,
+                this.prescreen,
                 this.requirement,
                 this.responseType,
                 this.selectionMode,
@@ -419,11 +419,11 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
         _FinalStage options(List<String> options);
 
         /**
-         * <p>How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>quote</code> set to <code>true</code>.</p>
+         * <p>How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>prescreen</code> set to <code>true</code>.</p>
          */
-        _FinalStage quote(Optional<RetrieveVerificationsResponseRequestedInformationItemQuote> quote);
+        _FinalStage prescreen(Optional<RetrieveVerificationsResponseRequestedInformationItemPrescreen> prescreen);
 
-        _FinalStage quote(RetrieveVerificationsResponseRequestedInformationItemQuote quote);
+        _FinalStage prescreen(RetrieveVerificationsResponseRequestedInformationItemPrescreen prescreen);
 
         /**
          * <p>Optional native input format for a text response.</p>
@@ -494,7 +494,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
         private Optional<RetrieveVerificationsResponseRequestedInformationItemResponseType> responseType =
                 Optional.empty();
 
-        private Optional<RetrieveVerificationsResponseRequestedInformationItemQuote> quote = Optional.empty();
+        private Optional<RetrieveVerificationsResponseRequestedInformationItemPrescreen> prescreen = Optional.empty();
 
         private Optional<List<String>> options = Optional.empty();
 
@@ -529,7 +529,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
             label(other.getLabel());
             optional(other.getOptional());
             options(other.getOptions());
-            quote(other.getQuote());
+            prescreen(other.getPrescreen());
             requirement(other.getRequirement());
             responseType(other.getResponseType());
             selectionMode(other.getSelectionMode());
@@ -710,22 +710,23 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
         }
 
         /**
-         * <p>How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>quote</code> set to <code>true</code>.</p>
+         * <p>How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>prescreen</code> set to <code>true</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage quote(RetrieveVerificationsResponseRequestedInformationItemQuote quote) {
-            this.quote = Optional.ofNullable(quote);
+        public _FinalStage prescreen(RetrieveVerificationsResponseRequestedInformationItemPrescreen prescreen) {
+            this.prescreen = Optional.ofNullable(prescreen);
             return this;
         }
 
         /**
-         * <p>How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>quote</code> set to <code>true</code>.</p>
+         * <p>How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with <code>prescreen</code> set to <code>true</code>.</p>
          */
         @java.lang.Override
-        @JsonSetter(value = "quote", nulls = Nulls.SKIP)
-        public _FinalStage quote(Optional<RetrieveVerificationsResponseRequestedInformationItemQuote> quote) {
-            this.quote = quote;
+        @JsonSetter(value = "prescreen", nulls = Nulls.SKIP)
+        public _FinalStage prescreen(
+                Optional<RetrieveVerificationsResponseRequestedInformationItemPrescreen> prescreen) {
+            this.prescreen = prescreen;
             return this;
         }
 
@@ -903,7 +904,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
                     label,
                     optional,
                     options,
-                    quote,
+                    prescreen,
                     requirement,
                     responseType,
                     selectionMode,
@@ -927,7 +928,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
                     || key.equalsIgnoreCase("label")
                     || key.equalsIgnoreCase("optional")
                     || key.equalsIgnoreCase("options")
-                    || key.equalsIgnoreCase("quote")
+                    || key.equalsIgnoreCase("prescreen")
                     || key.equalsIgnoreCase("requirement")
                     || key.equalsIgnoreCase("response_type")
                     || key.equalsIgnoreCase("selection_mode")

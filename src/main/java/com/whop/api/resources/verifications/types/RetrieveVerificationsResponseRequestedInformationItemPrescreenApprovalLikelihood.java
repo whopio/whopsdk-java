@@ -6,22 +6,22 @@ package com.whop.api.resources.verifications.types;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
-public final class ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood {
-    public static final ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood MEDIUM =
-            new ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood(
+public final class RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood {
+    public static final RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood MEDIUM =
+            new RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood(
                     Value.MEDIUM, "medium");
 
-    public static final ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood LOW =
-            new ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood(Value.LOW, "low");
+    public static final RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood LOW =
+            new RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood(Value.LOW, "low");
 
-    public static final ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood HIGH =
-            new ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood(Value.HIGH, "high");
+    public static final RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood HIGH =
+            new RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood(Value.HIGH, "high");
 
     private final Value value;
 
     private final String string;
 
-    ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood(Value value, String string) {
+    RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood(Value value, String string) {
         this.value = value;
         this.string = string;
     }
@@ -39,9 +39,9 @@ public final class ListVerificationsResponseDataItemRequestedInformationItemQuot
     @java.lang.Override
     public boolean equals(Object other) {
         return (this == other)
-                || (other instanceof ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood
+                || (other instanceof RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
                         && this.string.equals(
-                                ((ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood)
+                                ((RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood)
                                                 other)
                                         .string));
     }
@@ -66,7 +66,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItemQuot
     }
 
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-    public static ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood valueOf(
+    public static RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood valueOf(
             String value) {
         switch (value) {
             case "medium":
@@ -76,7 +76,7 @@ public final class ListVerificationsResponseDataItemRequestedInformationItemQuot
             case "high":
                 return HIGH;
             default:
-                return new ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood(
+                return new RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood(
                         Value.UNKNOWN, value);
         }
     }
