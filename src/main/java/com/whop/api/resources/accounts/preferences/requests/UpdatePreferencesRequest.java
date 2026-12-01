@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestAdsCertificationsValue;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestAdsPaymentMethods;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestAdsTripleWhaleIntegration;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestAffiliateProgram;
@@ -35,6 +36,8 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = UpdatePreferencesRequest.Builder.class)
 public final class UpdatePreferencesRequest {
+    private final Optional<Map<String, UpdatePreferencesRequestAdsCertificationsValue>> adsCertifications;
+
     private final Optional<UpdatePreferencesRequestAdsPaymentMethods> adsPaymentMethods;
 
     private final Optional<String> adsReportingCurrency;
@@ -88,6 +91,7 @@ public final class UpdatePreferencesRequest {
     private final Map<String, Object> additionalProperties;
 
     private UpdatePreferencesRequest(
+            Optional<Map<String, UpdatePreferencesRequestAdsCertificationsValue>> adsCertifications,
             Optional<UpdatePreferencesRequestAdsPaymentMethods> adsPaymentMethods,
             Optional<String> adsReportingCurrency,
             Optional<String> adsSchedulingTimezone,
@@ -114,6 +118,7 @@ public final class UpdatePreferencesRequest {
             Optional<Boolean> subaccountTeamViewOnly,
             Optional<UpdatePreferencesRequestSubscriptionFailureBehavior> subscriptionFailureBehavior,
             Map<String, Object> additionalProperties) {
+        this.adsCertifications = adsCertifications;
         this.adsPaymentMethods = adsPaymentMethods;
         this.adsReportingCurrency = adsReportingCurrency;
         this.adsSchedulingTimezone = adsSchedulingTimezone;
@@ -140,6 +145,14 @@ public final class UpdatePreferencesRequest {
         this.subaccountTeamViewOnly = subaccountTeamViewOnly;
         this.subscriptionFailureBehavior = subscriptionFailureBehavior;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Opens an advertising certification application, keyed by certification type (<code>prescription_drug_ads</code>). Set the entry's <code>status</code> to <code>pending_information</code> to start, then answer the requested fields with <code>PATCH /verifications/{id}</code>. The application is approved when every field is answered. Only one application per type can be open at a time. Requires the <code>ad_campaign:create</code> scope on your API key.
+     */
+    @JsonProperty("ads_certifications")
+    public Optional<Map<String, UpdatePreferencesRequestAdsCertificationsValue>> getAdsCertifications() {
+        return adsCertifications;
     }
 
     /**
@@ -372,7 +385,8 @@ public final class UpdatePreferencesRequest {
     }
 
     private boolean equalTo(UpdatePreferencesRequest other) {
-        return adsPaymentMethods.equals(other.adsPaymentMethods)
+        return adsCertifications.equals(other.adsCertifications)
+                && adsPaymentMethods.equals(other.adsPaymentMethods)
                 && adsReportingCurrency.equals(other.adsReportingCurrency)
                 && adsSchedulingTimezone.equals(other.adsSchedulingTimezone)
                 && adsTripleWhaleIntegration.equals(other.adsTripleWhaleIntegration)
@@ -402,6 +416,7 @@ public final class UpdatePreferencesRequest {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.adsCertifications,
                 this.adsPaymentMethods,
                 this.adsReportingCurrency,
                 this.adsSchedulingTimezone,
@@ -440,6 +455,9 @@ public final class UpdatePreferencesRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<Map<String, UpdatePreferencesRequestAdsCertificationsValue>> adsCertifications =
+                Optional.empty();
+
         private Optional<UpdatePreferencesRequestAdsPaymentMethods> adsPaymentMethods = Optional.empty();
 
         private Optional<String> adsReportingCurrency = Optional.empty();
@@ -499,6 +517,7 @@ public final class UpdatePreferencesRequest {
         private Builder() {}
 
         public Builder from(UpdatePreferencesRequest other) {
+            adsCertifications(other.getAdsCertifications());
             adsPaymentMethods(other.getAdsPaymentMethods());
             adsReportingCurrency(other.getAdsReportingCurrency());
             adsSchedulingTimezone(other.getAdsSchedulingTimezone());
@@ -524,6 +543,22 @@ public final class UpdatePreferencesRequest {
             subaccountNotifications(other.getSubaccountNotifications());
             subaccountTeamViewOnly(other.getSubaccountTeamViewOnly());
             subscriptionFailureBehavior(other.getSubscriptionFailureBehavior());
+            return this;
+        }
+
+        /**
+         * <p>Opens an advertising certification application, keyed by certification type (<code>prescription_drug_ads</code>). Set the entry's <code>status</code> to <code>pending_information</code> to start, then answer the requested fields with <code>PATCH /verifications/{id}</code>. The application is approved when every field is answered. Only one application per type can be open at a time. Requires the <code>ad_campaign:create</code> scope on your API key.</p>
+         */
+        @JsonSetter(value = "ads_certifications", nulls = Nulls.SKIP)
+        public Builder adsCertifications(
+                Optional<Map<String, UpdatePreferencesRequestAdsCertificationsValue>> adsCertifications) {
+            this.adsCertifications = adsCertifications;
+            return this;
+        }
+
+        public Builder adsCertifications(
+                Map<String, UpdatePreferencesRequestAdsCertificationsValue> adsCertifications) {
+            this.adsCertifications = Optional.ofNullable(adsCertifications);
             return this;
         }
 
@@ -910,6 +945,7 @@ public final class UpdatePreferencesRequest {
 
         public UpdatePreferencesRequest build() {
             return new UpdatePreferencesRequest(
+                    adsCertifications,
                     adsPaymentMethods,
                     adsReportingCurrency,
                     adsSchedulingTimezone,
@@ -940,7 +976,8 @@ public final class UpdatePreferencesRequest {
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("ads_payment_methods")
+            if (key.equalsIgnoreCase("ads_certifications")
+                    || key.equalsIgnoreCase("ads_payment_methods")
                     || key.equalsIgnoreCase("ads_reporting_currency")
                     || key.equalsIgnoreCase("ads_scheduling_timezone")
                     || key.equalsIgnoreCase("ads_triple_whale_integration")

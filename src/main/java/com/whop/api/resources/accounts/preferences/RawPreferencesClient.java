@@ -15,6 +15,7 @@ import com.whop.api.core.WhopApiApiException;
 import com.whop.api.core.WhopApiException;
 import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.errors.BadRequestError;
+import com.whop.api.errors.ConflictError;
 import com.whop.api.errors.ForbiddenError;
 import com.whop.api.errors.NotFoundError;
 import com.whop.api.errors.UnauthorizedError;
@@ -128,7 +129,7 @@ public class RawPreferencesClient {
      * Updates the account's preferences. Keys left out keep their current values. In <code>affiliate_program</code> and <code>ads_triple_whale_integration</code>, only the fields you send change. <code>customer_tracking</code>, <code>card_surcharge</code> and <code>ads_payment_methods</code> replace their stored value as a whole.
      * <p>The required scope depends on which preferences you update.</p>
      * <ul>
-     * <li><code>ad_campaign:create</code>: <code>ads_payment_methods</code>, <code>ads_reporting_currency</code>, <code>ads_scheduling_timezone</code>, <code>ads_triple_whale_integration</code>.</li>
+     * <li><code>ad_campaign:create</code>: <code>ads_payment_methods</code>, <code>ads_reporting_currency</code>, <code>ads_scheduling_timezone</code>, <code>ads_triple_whale_integration</code>, <code>ads_certifications</code>.</li>
      * <li><code>payout:account:update</code>: <code>cards_auto_top_up</code>, <code>cards_notifications</code>, <code>covers_subaccount_negative_balances</code>, <code>merchant_of_record</code>.</li>
      * <li><code>payment:manage</code>: <code>off_session_payment_rules</code>.</li>
      * <li><code>payment:dispute</code>: <code>dispute_fighter_enabled</code>.</li>
@@ -146,7 +147,7 @@ public class RawPreferencesClient {
      * Updates the account's preferences. Keys left out keep their current values. In <code>affiliate_program</code> and <code>ads_triple_whale_integration</code>, only the fields you send change. <code>customer_tracking</code>, <code>card_surcharge</code> and <code>ads_payment_methods</code> replace their stored value as a whole.
      * <p>The required scope depends on which preferences you update.</p>
      * <ul>
-     * <li><code>ad_campaign:create</code>: <code>ads_payment_methods</code>, <code>ads_reporting_currency</code>, <code>ads_scheduling_timezone</code>, <code>ads_triple_whale_integration</code>.</li>
+     * <li><code>ad_campaign:create</code>: <code>ads_payment_methods</code>, <code>ads_reporting_currency</code>, <code>ads_scheduling_timezone</code>, <code>ads_triple_whale_integration</code>, <code>ads_certifications</code>.</li>
      * <li><code>payout:account:update</code>: <code>cards_auto_top_up</code>, <code>cards_notifications</code>, <code>covers_subaccount_negative_balances</code>, <code>merchant_of_record</code>.</li>
      * <li><code>payment:manage</code>: <code>off_session_payment_rules</code>.</li>
      * <li><code>payment:dispute</code>: <code>dispute_fighter_enabled</code>.</li>
@@ -164,7 +165,7 @@ public class RawPreferencesClient {
      * Updates the account's preferences. Keys left out keep their current values. In <code>affiliate_program</code> and <code>ads_triple_whale_integration</code>, only the fields you send change. <code>customer_tracking</code>, <code>card_surcharge</code> and <code>ads_payment_methods</code> replace their stored value as a whole.
      * <p>The required scope depends on which preferences you update.</p>
      * <ul>
-     * <li><code>ad_campaign:create</code>: <code>ads_payment_methods</code>, <code>ads_reporting_currency</code>, <code>ads_scheduling_timezone</code>, <code>ads_triple_whale_integration</code>.</li>
+     * <li><code>ad_campaign:create</code>: <code>ads_payment_methods</code>, <code>ads_reporting_currency</code>, <code>ads_scheduling_timezone</code>, <code>ads_triple_whale_integration</code>, <code>ads_certifications</code>.</li>
      * <li><code>payout:account:update</code>: <code>cards_auto_top_up</code>, <code>cards_notifications</code>, <code>covers_subaccount_negative_balances</code>, <code>merchant_of_record</code>.</li>
      * <li><code>payment:manage</code>: <code>off_session_payment_rules</code>.</li>
      * <li><code>payment:dispute</code>: <code>dispute_fighter_enabled</code>.</li>
@@ -182,7 +183,7 @@ public class RawPreferencesClient {
      * Updates the account's preferences. Keys left out keep their current values. In <code>affiliate_program</code> and <code>ads_triple_whale_integration</code>, only the fields you send change. <code>customer_tracking</code>, <code>card_surcharge</code> and <code>ads_payment_methods</code> replace their stored value as a whole.
      * <p>The required scope depends on which preferences you update.</p>
      * <ul>
-     * <li><code>ad_campaign:create</code>: <code>ads_payment_methods</code>, <code>ads_reporting_currency</code>, <code>ads_scheduling_timezone</code>, <code>ads_triple_whale_integration</code>.</li>
+     * <li><code>ad_campaign:create</code>: <code>ads_payment_methods</code>, <code>ads_reporting_currency</code>, <code>ads_scheduling_timezone</code>, <code>ads_triple_whale_integration</code>, <code>ads_certifications</code>.</li>
      * <li><code>payout:account:update</code>: <code>cards_auto_top_up</code>, <code>cards_notifications</code>, <code>covers_subaccount_negative_balances</code>, <code>merchant_of_record</code>.</li>
      * <li><code>payment:manage</code>: <code>off_session_payment_rules</code>.</li>
      * <li><code>payment:dispute</code>: <code>dispute_fighter_enabled</code>.</li>
@@ -254,6 +255,9 @@ public class RawPreferencesClient {
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                     case 404:
                         throw new NotFoundError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 409:
+                        throw new ConflictError(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                 }
             } catch (JsonProcessingException ignored) {

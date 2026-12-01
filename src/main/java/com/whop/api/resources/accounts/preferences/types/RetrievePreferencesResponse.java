@@ -31,6 +31,8 @@ import org.jetbrains.annotations.NotNull;
 public final class RetrievePreferencesResponse {
     private final RetrievePreferencesResponseAdsAgreement adsAgreement;
 
+    private final List<RetrievePreferencesResponseAdsCertificationsItem> adsCertifications;
+
     private final Optional<RetrievePreferencesResponseAdsPaymentMethods> adsPaymentMethods;
 
     private final String adsReportingCurrency;
@@ -98,6 +100,7 @@ public final class RetrievePreferencesResponse {
 
     private RetrievePreferencesResponse(
             RetrievePreferencesResponseAdsAgreement adsAgreement,
+            List<RetrievePreferencesResponseAdsCertificationsItem> adsCertifications,
             Optional<RetrievePreferencesResponseAdsPaymentMethods> adsPaymentMethods,
             String adsReportingCurrency,
             String adsSchedulingTimezone,
@@ -131,6 +134,7 @@ public final class RetrievePreferencesResponse {
             RetrievePreferencesResponseSubscriptionFailureBehavior subscriptionFailureBehavior,
             Map<String, Object> additionalProperties) {
         this.adsAgreement = adsAgreement;
+        this.adsCertifications = adsCertifications;
         this.adsPaymentMethods = adsPaymentMethods;
         this.adsReportingCurrency = adsReportingCurrency;
         this.adsSchedulingTimezone = adsSchedulingTimezone;
@@ -171,6 +175,14 @@ public final class RetrievePreferencesResponse {
     @JsonProperty("ads_agreement")
     public RetrievePreferencesResponseAdsAgreement getAdsAgreement() {
         return adsAgreement;
+    }
+
+    /**
+     * @return The account's advertising certifications, one entry per certification type Whop offers. Start an application by setting a type's <code>status</code> to <code>pending_information</code> via <code>PATCH</code>, then answer the fields it requests via <code>GET</code>/<code>PATCH /verifications/{id}</code>. The application is approved when every field is answered.
+     */
+    @JsonProperty("ads_certifications")
+    public List<RetrievePreferencesResponseAdsCertificationsItem> getAdsCertifications() {
+        return adsCertifications;
     }
 
     /**
@@ -544,6 +556,7 @@ public final class RetrievePreferencesResponse {
 
     private boolean equalTo(RetrievePreferencesResponse other) {
         return adsAgreement.equals(other.adsAgreement)
+                && adsCertifications.equals(other.adsCertifications)
                 && adsPaymentMethods.equals(other.adsPaymentMethods)
                 && adsReportingCurrency.equals(other.adsReportingCurrency)
                 && adsSchedulingTimezone.equals(other.adsSchedulingTimezone)
@@ -581,6 +594,7 @@ public final class RetrievePreferencesResponse {
     public int hashCode() {
         return Objects.hash(
                 this.adsAgreement,
+                this.adsCertifications,
                 this.adsPaymentMethods,
                 this.adsReportingCurrency,
                 this.adsSchedulingTimezone,
@@ -759,6 +773,15 @@ public final class RetrievePreferencesResponse {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>The account's advertising certifications, one entry per certification type Whop offers. Start an application by setting a type's <code>status</code> to <code>pending_information</code> via <code>PATCH</code>, then answer the fields it requests via <code>GET</code>/<code>PATCH /verifications/{id}</code>. The application is approved when every field is answered.</p>
+         */
+        _FinalStage adsCertifications(List<RetrievePreferencesResponseAdsCertificationsItem> adsCertifications);
+
+        _FinalStage addAdsCertifications(RetrievePreferencesResponseAdsCertificationsItem adsCertifications);
+
+        _FinalStage addAllAdsCertifications(List<RetrievePreferencesResponseAdsCertificationsItem> adsCertifications);
 
         /**
          * <p>How the account pays for Whop Ads spend. <code>primary</code> is charged first; <code>backup</code> covers the charge when the primary fails. <code>null</code> until ads billing has been configured.</p>
@@ -986,6 +1009,8 @@ public final class RetrievePreferencesResponse {
 
         private Optional<RetrievePreferencesResponseAdsPaymentMethods> adsPaymentMethods = Optional.empty();
 
+        private List<RetrievePreferencesResponseAdsCertificationsItem> adsCertifications = new ArrayList<>();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -993,6 +1018,7 @@ public final class RetrievePreferencesResponse {
         @java.lang.Override
         public Builder from(RetrievePreferencesResponse other) {
             adsAgreement(other.getAdsAgreement());
+            adsCertifications(other.getAdsCertifications());
             adsPaymentMethods(other.getAdsPaymentMethods());
             adsReportingCurrency(other.getAdsReportingCurrency());
             adsSchedulingTimezone(other.getAdsSchedulingTimezone());
@@ -1748,10 +1774,47 @@ public final class RetrievePreferencesResponse {
             return this;
         }
 
+        /**
+         * <p>The account's advertising certifications, one entry per certification type Whop offers. Start an application by setting a type's <code>status</code> to <code>pending_information</code> via <code>PATCH</code>, then answer the fields it requests via <code>GET</code>/<code>PATCH /verifications/{id}</code>. The application is approved when every field is answered.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllAdsCertifications(
+                List<RetrievePreferencesResponseAdsCertificationsItem> adsCertifications) {
+            if (adsCertifications != null) {
+                this.adsCertifications.addAll(adsCertifications);
+            }
+            return this;
+        }
+
+        /**
+         * <p>The account's advertising certifications, one entry per certification type Whop offers. Start an application by setting a type's <code>status</code> to <code>pending_information</code> via <code>PATCH</code>, then answer the fields it requests via <code>GET</code>/<code>PATCH /verifications/{id}</code>. The application is approved when every field is answered.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAdsCertifications(RetrievePreferencesResponseAdsCertificationsItem adsCertifications) {
+            this.adsCertifications.add(adsCertifications);
+            return this;
+        }
+
+        /**
+         * <p>The account's advertising certifications, one entry per certification type Whop offers. Start an application by setting a type's <code>status</code> to <code>pending_information</code> via <code>PATCH</code>, then answer the fields it requests via <code>GET</code>/<code>PATCH /verifications/{id}</code>. The application is approved when every field is answered.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "ads_certifications", nulls = Nulls.SKIP)
+        public _FinalStage adsCertifications(List<RetrievePreferencesResponseAdsCertificationsItem> adsCertifications) {
+            this.adsCertifications.clear();
+            if (adsCertifications != null) {
+                this.adsCertifications.addAll(adsCertifications);
+            }
+            return this;
+        }
+
         @java.lang.Override
         public RetrievePreferencesResponse build() {
             return new RetrievePreferencesResponse(
                     adsAgreement,
+                    adsCertifications,
                     adsPaymentMethods,
                     adsReportingCurrency,
                     adsSchedulingTimezone,
@@ -1789,6 +1852,7 @@ public final class RetrievePreferencesResponse {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("ads_agreement")
+                    || key.equalsIgnoreCase("ads_certifications")
                     || key.equalsIgnoreCase("ads_payment_methods")
                     || key.equalsIgnoreCase("ads_reporting_currency")
                     || key.equalsIgnoreCase("ads_scheduling_timezone")

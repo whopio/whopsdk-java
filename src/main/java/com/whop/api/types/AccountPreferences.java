@@ -29,6 +29,8 @@ import org.jetbrains.annotations.NotNull;
 public final class AccountPreferences {
     private final Map<String, Object> adsAgreement;
 
+    private final List<Map<String, Object>> adsCertifications;
+
     private final Optional<Map<String, Object>> adsPaymentMethods;
 
     private final String adsReportingCurrency;
@@ -95,6 +97,7 @@ public final class AccountPreferences {
 
     private AccountPreferences(
             Map<String, Object> adsAgreement,
+            List<Map<String, Object>> adsCertifications,
             Optional<Map<String, Object>> adsPaymentMethods,
             String adsReportingCurrency,
             String adsSchedulingTimezone,
@@ -128,6 +131,7 @@ public final class AccountPreferences {
             AccountPreferencesSubscriptionFailureBehavior subscriptionFailureBehavior,
             Map<String, Object> additionalProperties) {
         this.adsAgreement = adsAgreement;
+        this.adsCertifications = adsCertifications;
         this.adsPaymentMethods = adsPaymentMethods;
         this.adsReportingCurrency = adsReportingCurrency;
         this.adsSchedulingTimezone = adsSchedulingTimezone;
@@ -168,6 +172,11 @@ public final class AccountPreferences {
     @JsonProperty("ads_agreement")
     public Map<String, Object> getAdsAgreement() {
         return adsAgreement;
+    }
+
+    @JsonProperty("ads_certifications")
+    public List<Map<String, Object>> getAdsCertifications() {
+        return adsCertifications;
     }
 
     /**
@@ -533,6 +542,7 @@ public final class AccountPreferences {
 
     private boolean equalTo(AccountPreferences other) {
         return adsAgreement.equals(other.adsAgreement)
+                && adsCertifications.equals(other.adsCertifications)
                 && adsPaymentMethods.equals(other.adsPaymentMethods)
                 && adsReportingCurrency.equals(other.adsReportingCurrency)
                 && adsSchedulingTimezone.equals(other.adsSchedulingTimezone)
@@ -570,6 +580,7 @@ public final class AccountPreferences {
     public int hashCode() {
         return Objects.hash(
                 this.adsAgreement,
+                this.adsCertifications,
                 this.adsPaymentMethods,
                 this.adsReportingCurrency,
                 this.adsSchedulingTimezone,
@@ -742,6 +753,12 @@ public final class AccountPreferences {
         _FinalStage putAllAdsAgreement(Map<String, Object> adsAgreement);
 
         _FinalStage adsAgreement(String key, Object value);
+
+        _FinalStage adsCertifications(List<Map<String, Object>> adsCertifications);
+
+        _FinalStage addAdsCertifications(Map<String, Object> adsCertifications);
+
+        _FinalStage addAllAdsCertifications(List<Map<String, Object>> adsCertifications);
 
         /**
          * <p>How the account pays for Whop Ads spend. <code>primary</code> is charged first; <code>backup</code> covers the charge when it fails. Each entry has a <code>type</code> of <code>platform_balance</code> (id <code>ldgr_</code>) or <code>card</code> (id <code>payt_</code>), plus display fields so the configured source renders even for a viewer who doesn't own it. <code>backup</code> is <code>null</code> when only one method is configured. <code>null</code> until ads billing has been configured.</p>
@@ -961,6 +978,8 @@ public final class AccountPreferences {
 
         private Optional<Map<String, Object>> adsPaymentMethods = Optional.empty();
 
+        private List<Map<String, Object>> adsCertifications = new ArrayList<>();
+
         private Map<String, Object> adsAgreement = new LinkedHashMap<>();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -970,6 +989,7 @@ public final class AccountPreferences {
         @java.lang.Override
         public Builder from(AccountPreferences other) {
             adsAgreement(other.getAdsAgreement());
+            adsCertifications(other.getAdsCertifications());
             adsPaymentMethods(other.getAdsPaymentMethods());
             adsReportingCurrency(other.getAdsReportingCurrency());
             adsSchedulingTimezone(other.getAdsSchedulingTimezone());
@@ -1710,6 +1730,30 @@ public final class AccountPreferences {
             return this;
         }
 
+        @java.lang.Override
+        public _FinalStage addAllAdsCertifications(List<Map<String, Object>> adsCertifications) {
+            if (adsCertifications != null) {
+                this.adsCertifications.addAll(adsCertifications);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addAdsCertifications(Map<String, Object> adsCertifications) {
+            this.adsCertifications.add(adsCertifications);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "ads_certifications", nulls = Nulls.SKIP)
+        public _FinalStage adsCertifications(List<Map<String, Object>> adsCertifications) {
+            this.adsCertifications.clear();
+            if (adsCertifications != null) {
+                this.adsCertifications.addAll(adsCertifications);
+            }
+            return this;
+        }
+
         /**
          * <p>The account's Whop Ads services and payment authorization agreement. <code>status</code> is <code>not_required</code>, <code>pending_signature</code> (a signature has been requested and campaign launch is blocked until it is provided), or <code>signed</code>. While pending, read the fields to answer from <code>GET /verifications/{id}</code> and sign by submitting them via <code>PATCH /verifications/{id}</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
@@ -1749,6 +1793,7 @@ public final class AccountPreferences {
         public AccountPreferences build() {
             return new AccountPreferences(
                     adsAgreement,
+                    adsCertifications,
                     adsPaymentMethods,
                     adsReportingCurrency,
                     adsSchedulingTimezone,
@@ -1786,6 +1831,7 @@ public final class AccountPreferences {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("ads_agreement")
+                    || key.equalsIgnoreCase("ads_certifications")
                     || key.equalsIgnoreCase("ads_payment_methods")
                     || key.equalsIgnoreCase("ads_reporting_currency")
                     || key.equalsIgnoreCase("ads_scheduling_timezone")

@@ -180,6 +180,10 @@ src/main/java/com/whop/api/resources/accounts/preferences/requests/UpdatePrefere
 src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponse.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseAdsAgreement.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseAdsAgreementStatus.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseAdsCertificationsItem.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseAdsCertificationsItemBusinessType.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseAdsCertificationsItemCertificationType.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseAdsCertificationsItemStatus.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseAdsPaymentMethods.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseAdsPaymentMethodsBackup.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseAdsPaymentMethodsBackupType.java
@@ -197,6 +201,8 @@ src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferen
 src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseMerchantOfRecord.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponsePreferredSettlementCurrency.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseSubscriptionFailureBehavior.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestAdsCertificationsValue.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestAdsCertificationsValueStatus.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestAdsPaymentMethods.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestAdsPaymentMethodsBackup.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestAdsPaymentMethodsBackupType.java
@@ -218,6 +224,10 @@ src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreference
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponse.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseAdsAgreement.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseAdsAgreementStatus.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseAdsCertificationsItem.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseAdsCertificationsItemBusinessType.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseAdsCertificationsItemCertificationType.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseAdsCertificationsItemStatus.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseAdsPaymentMethods.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseAdsPaymentMethodsBackup.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseAdsPaymentMethodsBackupType.java
