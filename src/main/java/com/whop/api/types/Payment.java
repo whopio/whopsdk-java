@@ -74,6 +74,8 @@ public final class Payment {
 
     private final String id;
 
+    private final Optional<Boolean> insured;
+
     private final Optional<String> ipAddress;
 
     private final Optional<String> lastPaymentAttemptAt;
@@ -203,6 +205,7 @@ public final class Payment {
             Optional<Money> financingMaxQualifiedAmount,
             List<PaymentHold> holds,
             String id,
+            Optional<Boolean> insured,
             Optional<String> ipAddress,
             Optional<String> lastPaymentAttemptAt,
             List<ReceiptLineItem> lineItems,
@@ -279,6 +282,7 @@ public final class Payment {
         this.financingMaxQualifiedAmount = financingMaxQualifiedAmount;
         this.holds = holds;
         this.id = id;
+        this.insured = insured;
         this.ipAddress = ipAddress;
         this.lastPaymentAttemptAt = lastPaymentAttemptAt;
         this.lineItems = lineItems;
@@ -574,6 +578,17 @@ public final class Payment {
     @JsonProperty("id")
     public String getId() {
         return id;
+    }
+
+    /**
+     * @return True when the Whop Dispute Insurance Program covers fraud disputes on this payment. False when the account is in the program but this payment is not covered. Null when the account is not in the program, and when you read the payment as its buyer.
+     */
+    @JsonIgnore
+    public Optional<Boolean> getInsured() {
+        if (insured == null) {
+            return Optional.empty();
+        }
+        return insured;
     }
 
     /**
@@ -1208,6 +1223,12 @@ public final class Payment {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("insured")
+    private Optional<Boolean> _getInsured() {
+        return insured;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("ip_address")
     private Optional<String> _getIpAddress() {
         return ipAddress;
@@ -1483,6 +1504,7 @@ public final class Payment {
                 && financingMaxQualifiedAmount.equals(other.financingMaxQualifiedAmount)
                 && holds.equals(other.holds)
                 && id.equals(other.id)
+                && insured.equals(other.insured)
                 && ipAddress.equals(other.ipAddress)
                 && lastPaymentAttemptAt.equals(other.lastPaymentAttemptAt)
                 && lineItems.equals(other.lineItems)
@@ -1563,6 +1585,7 @@ public final class Payment {
                 this.financingMaxQualifiedAmount,
                 this.holds,
                 this.id,
+                this.insured,
                 this.ipAddress,
                 this.lastPaymentAttemptAt,
                 this.lineItems,
@@ -1899,6 +1922,15 @@ public final class Payment {
         _FinalStage addHolds(PaymentHold holds);
 
         _FinalStage addAllHolds(List<PaymentHold> holds);
+
+        /**
+         * <p>True when the Whop Dispute Insurance Program covers fraud disputes on this payment. False when the account is in the program but this payment is not covered. Null when the account is not in the program, and when you read the payment as its buyer.</p>
+         */
+        _FinalStage insured(Optional<Boolean> insured);
+
+        _FinalStage insured(Boolean insured);
+
+        _FinalStage insured(Nullable<Boolean> insured);
 
         /**
          * <p>IP address that Whop captured from the buyer's browser at checkout. Null when the buyer was not present at checkout, for example a subscription renewal or a charge made without the buyer. Also null when you read the payment as its buyer.</p>
@@ -2406,6 +2438,8 @@ public final class Payment {
 
         private Optional<String> ipAddress = Optional.empty();
 
+        private Optional<Boolean> insured = Optional.empty();
+
         private List<PaymentHold> holds = new ArrayList<>();
 
         private Optional<Money> financingMaxQualifiedAmount = Optional.empty();
@@ -2474,6 +2508,7 @@ public final class Payment {
             financingMaxQualifiedAmount(other.getFinancingMaxQualifiedAmount());
             holds(other.getHolds());
             id(other.getId());
+            insured(other.getInsured());
             ipAddress(other.getIpAddress());
             lastPaymentAttemptAt(other.getLastPaymentAttemptAt());
             lineItems(other.getLineItems());
@@ -4176,6 +4211,42 @@ public final class Payment {
             return this;
         }
 
+        /**
+         * <p>True when the Whop Dispute Insurance Program covers fraud disputes on this payment. False when the account is in the program but this payment is not covered. Null when the account is not in the program, and when you read the payment as its buyer.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage insured(Nullable<Boolean> insured) {
+            if (insured.isNull()) {
+                this.insured = null;
+            } else if (insured.isEmpty()) {
+                this.insured = Optional.empty();
+            } else {
+                this.insured = Optional.of(insured.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>True when the Whop Dispute Insurance Program covers fraud disputes on this payment. False when the account is in the program but this payment is not covered. Null when the account is not in the program, and when you read the payment as its buyer.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage insured(Boolean insured) {
+            this.insured = Optional.ofNullable(insured);
+            return this;
+        }
+
+        /**
+         * <p>True when the Whop Dispute Insurance Program covers fraud disputes on this payment. False when the account is in the program but this payment is not covered. Null when the account is not in the program, and when you read the payment as its buyer.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "insured", nulls = Nulls.SKIP)
+        public _FinalStage insured(Optional<Boolean> insured) {
+            this.insured = insured;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage addAllHolds(List<PaymentHold> holds) {
             if (holds != null) {
@@ -4875,6 +4946,7 @@ public final class Payment {
                     financingMaxQualifiedAmount,
                     holds,
                     id,
+                    insured,
                     ipAddress,
                     lastPaymentAttemptAt,
                     lineItems,
@@ -4955,6 +5027,7 @@ public final class Payment {
                     || key.equalsIgnoreCase("financing_max_qualified_amount")
                     || key.equalsIgnoreCase("holds")
                     || key.equalsIgnoreCase("id")
+                    || key.equalsIgnoreCase("insured")
                     || key.equalsIgnoreCase("ip_address")
                     || key.equalsIgnoreCase("last_payment_attempt_at")
                     || key.equalsIgnoreCase("line_items")
