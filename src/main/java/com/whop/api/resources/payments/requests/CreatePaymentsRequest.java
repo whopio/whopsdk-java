@@ -67,6 +67,8 @@ public final class CreatePaymentsRequest implements IPaymentInput {
 
     private final Optional<String> memberId;
 
+    private final Optional<String> membershipId;
+
     private final Optional<Map<String, Optional<String>>> metadata;
 
     private final Optional<Boolean> offSession;
@@ -105,6 +107,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
             Optional<String> ipAddress,
             Optional<List<CreatePaymentsRequestLineItemsItem>> lineItems,
             Optional<String> memberId,
+            Optional<String> membershipId,
             Optional<Map<String, Optional<String>>> metadata,
             Optional<Boolean> offSession,
             Optional<CreatePaymentsRequestPaymentMethod> paymentMethod,
@@ -132,6 +135,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         this.ipAddress = ipAddress;
         this.lineItems = lineItems;
         this.memberId = memberId;
+        this.membershipId = membershipId;
         this.metadata = metadata;
         this.offSession = offSession;
         this.paymentMethod = paymentMethod;
@@ -324,6 +328,17 @@ public final class CreatePaymentsRequest implements IPaymentInput {
     }
 
     /**
+     * @return The order to add this payment to as a one-time add-on, prefixed <code>mem_</code>. Only with <code>member_id</code> and <code>payment_method_id</code>. The membership must belong to the member and be <code>active</code>, <code>trialing</code> or <code>completed</code>. A membership that renews, expires or has no items is not supported yet. Every variant must be one-time, in stock, not free, without <code>expiration_days</code>, and priced in the membership's currency. The membership's first paid payment must be less than 24 hours old. Once the payment is paid, each item becomes a line on the membership. An item whose variant the membership already has adds to that line's quantity. The membership's status, renewal dates and payment method do not change. When <code>shipping_address</code> is left out, the payment ships to the address of the membership's last paid payment. Cannot be combined with <code>promo_code</code>, <code>promo_code_id</code>, <code>affiliate_code</code> or <code>quote_id</code>.
+     */
+    @JsonIgnore
+    public Optional<String> getMembershipId() {
+        if (membershipId == null) {
+            return Optional.empty();
+        }
+        return membershipId;
+    }
+
+    /**
      * @return Custom metadata to attach to the payment.
      */
     @JsonIgnore
@@ -501,6 +516,12 @@ public final class CreatePaymentsRequest implements IPaymentInput {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("membership_id")
+    private Optional<String> _getMembershipId() {
+        return membershipId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("metadata")
     private Optional<Map<String, Optional<String>>> _getMetadata() {
         return metadata;
@@ -583,6 +604,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
                 && ipAddress.equals(other.ipAddress)
                 && lineItems.equals(other.lineItems)
                 && memberId.equals(other.memberId)
+                && membershipId.equals(other.membershipId)
                 && metadata.equals(other.metadata)
                 && offSession.equals(other.offSession)
                 && paymentMethod.equals(other.paymentMethod)
@@ -614,6 +636,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
                 this.ipAddress,
                 this.lineItems,
                 this.memberId,
+                this.membershipId,
                 this.metadata,
                 this.offSession,
                 this.paymentMethod,
@@ -789,6 +812,15 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         _FinalStage memberId(Nullable<String> memberId);
 
         /**
+         * <p>The order to add this payment to as a one-time add-on, prefixed <code>mem_</code>. Only with <code>member_id</code> and <code>payment_method_id</code>. The membership must belong to the member and be <code>active</code>, <code>trialing</code> or <code>completed</code>. A membership that renews, expires or has no items is not supported yet. Every variant must be one-time, in stock, not free, without <code>expiration_days</code>, and priced in the membership's currency. The membership's first paid payment must be less than 24 hours old. Once the payment is paid, each item becomes a line on the membership. An item whose variant the membership already has adds to that line's quantity. The membership's status, renewal dates and payment method do not change. When <code>shipping_address</code> is left out, the payment ships to the address of the membership's last paid payment. Cannot be combined with <code>promo_code</code>, <code>promo_code_id</code>, <code>affiliate_code</code> or <code>quote_id</code>.</p>
+         */
+        _FinalStage membershipId(Optional<String> membershipId);
+
+        _FinalStage membershipId(String membershipId);
+
+        _FinalStage membershipId(Nullable<String> membershipId);
+
+        /**
          * <p>Custom metadata to attach to the payment.</p>
          */
         _FinalStage metadata(Optional<Map<String, Optional<String>>> metadata);
@@ -892,6 +924,8 @@ public final class CreatePaymentsRequest implements IPaymentInput {
 
         private Optional<Map<String, Optional<String>>> metadata = Optional.empty();
 
+        private Optional<String> membershipId = Optional.empty();
+
         private Optional<String> memberId = Optional.empty();
 
         private Optional<List<CreatePaymentsRequestLineItemsItem>> lineItems = Optional.empty();
@@ -947,6 +981,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
             ipAddress(other.getIpAddress());
             lineItems(other.getLineItems());
             memberId(other.getMemberId());
+            membershipId(other.getMembershipId());
             metadata(other.getMetadata());
             offSession(other.getOffSession());
             paymentMethod(other.getPaymentMethod());
@@ -1291,6 +1326,42 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         @JsonSetter(value = "metadata", nulls = Nulls.SKIP)
         public _FinalStage metadata(Optional<Map<String, Optional<String>>> metadata) {
             this.metadata = metadata;
+            return this;
+        }
+
+        /**
+         * <p>The order to add this payment to as a one-time add-on, prefixed <code>mem_</code>. Only with <code>member_id</code> and <code>payment_method_id</code>. The membership must belong to the member and be <code>active</code>, <code>trialing</code> or <code>completed</code>. A membership that renews, expires or has no items is not supported yet. Every variant must be one-time, in stock, not free, without <code>expiration_days</code>, and priced in the membership's currency. The membership's first paid payment must be less than 24 hours old. Once the payment is paid, each item becomes a line on the membership. An item whose variant the membership already has adds to that line's quantity. The membership's status, renewal dates and payment method do not change. When <code>shipping_address</code> is left out, the payment ships to the address of the membership's last paid payment. Cannot be combined with <code>promo_code</code>, <code>promo_code_id</code>, <code>affiliate_code</code> or <code>quote_id</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage membershipId(Nullable<String> membershipId) {
+            if (membershipId.isNull()) {
+                this.membershipId = null;
+            } else if (membershipId.isEmpty()) {
+                this.membershipId = Optional.empty();
+            } else {
+                this.membershipId = Optional.of(membershipId.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The order to add this payment to as a one-time add-on, prefixed <code>mem_</code>. Only with <code>member_id</code> and <code>payment_method_id</code>. The membership must belong to the member and be <code>active</code>, <code>trialing</code> or <code>completed</code>. A membership that renews, expires or has no items is not supported yet. Every variant must be one-time, in stock, not free, without <code>expiration_days</code>, and priced in the membership's currency. The membership's first paid payment must be less than 24 hours old. Once the payment is paid, each item becomes a line on the membership. An item whose variant the membership already has adds to that line's quantity. The membership's status, renewal dates and payment method do not change. When <code>shipping_address</code> is left out, the payment ships to the address of the membership's last paid payment. Cannot be combined with <code>promo_code</code>, <code>promo_code_id</code>, <code>affiliate_code</code> or <code>quote_id</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage membershipId(String membershipId) {
+            this.membershipId = Optional.ofNullable(membershipId);
+            return this;
+        }
+
+        /**
+         * <p>The order to add this payment to as a one-time add-on, prefixed <code>mem_</code>. Only with <code>member_id</code> and <code>payment_method_id</code>. The membership must belong to the member and be <code>active</code>, <code>trialing</code> or <code>completed</code>. A membership that renews, expires or has no items is not supported yet. Every variant must be one-time, in stock, not free, without <code>expiration_days</code>, and priced in the membership's currency. The membership's first paid payment must be less than 24 hours old. Once the payment is paid, each item becomes a line on the membership. An item whose variant the membership already has adds to that line's quantity. The membership's status, renewal dates and payment method do not change. When <code>shipping_address</code> is left out, the payment ships to the address of the membership's last paid payment. Cannot be combined with <code>promo_code</code>, <code>promo_code_id</code>, <code>affiliate_code</code> or <code>quote_id</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "membership_id", nulls = Nulls.SKIP)
+        public _FinalStage membershipId(Optional<String> membershipId) {
+            this.membershipId = membershipId;
             return this;
         }
 
@@ -1842,6 +1913,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
                     ipAddress,
                     lineItems,
                     memberId,
+                    membershipId,
                     metadata,
                     offSession,
                     paymentMethod,
@@ -1873,6 +1945,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
                     || key.equalsIgnoreCase("ip_address")
                     || key.equalsIgnoreCase("line_items")
                     || key.equalsIgnoreCase("member_id")
+                    || key.equalsIgnoreCase("membership_id")
                     || key.equalsIgnoreCase("metadata")
                     || key.equalsIgnoreCase("off_session")
                     || key.equalsIgnoreCase("payment_method")

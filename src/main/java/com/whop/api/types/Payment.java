@@ -398,7 +398,7 @@ public final class Payment {
     }
 
     /**
-     * @return Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge.
+     * @return Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. <code>add_on</code> is a one-time charge that added items to an existing membership.
      */
     @JsonIgnore
     public Optional<BillingReasons> getBillingReason() {
@@ -1792,7 +1792,7 @@ public final class Payment {
         _FinalStage billingAddress(Nullable<PaymentAddress> billingAddress);
 
         /**
-         * <p>Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge.</p>
+         * <p>Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. <code>add_on</code> is a one-time charge that added items to an existing membership.</p>
          */
         _FinalStage billingReason(Optional<BillingReasons> billingReason);
 
@@ -4740,7 +4740,7 @@ public final class Payment {
         }
 
         /**
-         * <p>Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge.</p>
+         * <p>Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. <code>add_on</code> is a one-time charge that added items to an existing membership.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -4756,7 +4756,7 @@ public final class Payment {
         }
 
         /**
-         * <p>Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge.</p>
+         * <p>Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. <code>add_on</code> is a one-time charge that added items to an existing membership.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -4766,7 +4766,7 @@ public final class Payment {
         }
 
         /**
-         * <p>Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge.</p>
+         * <p>Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. <code>add_on</code> is a one-time charge that added items to an existing membership.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "billing_reason", nulls = Nulls.SKIP)
