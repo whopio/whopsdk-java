@@ -3567,6 +3567,8 @@ src/main/java/com/whop/api/types/AppListItem.java
 src/main/java/com/whop/api/types/AppListItemAppType.java
 src/main/java/com/whop/api/types/AppListItemStatus.java
 src/main/java/com/whop/api/types/AppMarketplaceStatus.java
+src/main/java/com/whop/api/types/AppMigratedFromWebsite.java
+src/main/java/com/whop/api/types/AppMigratedFromWebsiteStatus.java
 src/main/java/com/whop/api/types/AppOauthClientType.java
 src/main/java/com/whop/api/types/AppOauthClientTypes.java
 src/main/java/com/whop/api/types/AppOrder.java

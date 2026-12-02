@@ -82,6 +82,8 @@ public final class App {
 
     private final Optional<AppMarketplaceStatus> marketplaceStatus;
 
+    private final Optional<AppMigratedFromWebsite> migratedFromWebsite;
+
     private final String name;
 
     private final AppOauthClientType oauthClientType;
@@ -155,6 +157,7 @@ public final class App {
             boolean isAppStoreListed,
             boolean isWhopApp,
             Optional<AppMarketplaceStatus> marketplaceStatus,
+            Optional<AppMigratedFromWebsite> migratedFromWebsite,
             String name,
             AppOauthClientType oauthClientType,
             Optional<String> openapiPath,
@@ -205,6 +208,7 @@ public final class App {
         this.isAppStoreListed = isAppStoreListed;
         this.isWhopApp = isWhopApp;
         this.marketplaceStatus = marketplaceStatus;
+        this.migratedFromWebsite = migratedFromWebsite;
         this.name = name;
         this.oauthClientType = oauthClientType;
         this.openapiPath = openapiPath;
@@ -485,6 +489,17 @@ public final class App {
             return Optional.empty();
         }
         return marketplaceStatus;
+    }
+
+    /**
+     * @return The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. <code>null</code> when there is none, once the website has a published build, or when the caller lacks the <code>developer:manage_builds</code> permission on the app's account.
+     */
+    @JsonIgnore
+    public Optional<AppMigratedFromWebsite> getMigratedFromWebsite() {
+        if (migratedFromWebsite == null) {
+            return Optional.empty();
+        }
+        return migratedFromWebsite;
     }
 
     /**
@@ -771,6 +786,12 @@ public final class App {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("migrated_from_website")
+    private Optional<AppMigratedFromWebsite> _getMigratedFromWebsite() {
+        return migratedFromWebsite;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("openapi_path")
     private Optional<String> _getOpenapiPath() {
         return openapiPath;
@@ -888,6 +909,7 @@ public final class App {
                 && isAppStoreListed == other.isAppStoreListed
                 && isWhopApp == other.isWhopApp
                 && marketplaceStatus.equals(other.marketplaceStatus)
+                && migratedFromWebsite.equals(other.migratedFromWebsite)
                 && name.equals(other.name)
                 && oauthClientType.equals(other.oauthClientType)
                 && openapiPath.equals(other.openapiPath)
@@ -942,6 +964,7 @@ public final class App {
                 this.isAppStoreListed,
                 this.isWhopApp,
                 this.marketplaceStatus,
+                this.migratedFromWebsite,
                 this.name,
                 this.oauthClientType,
                 this.openapiPath,
@@ -1241,6 +1264,15 @@ public final class App {
         _FinalStage marketplaceStatus(Nullable<AppMarketplaceStatus> marketplaceStatus);
 
         /**
+         * <p>The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. <code>null</code> when there is none, once the website has a published build, or when the caller lacks the <code>developer:manage_builds</code> permission on the app's account.</p>
+         */
+        _FinalStage migratedFromWebsite(Optional<AppMigratedFromWebsite> migratedFromWebsite);
+
+        _FinalStage migratedFromWebsite(AppMigratedFromWebsite migratedFromWebsite);
+
+        _FinalStage migratedFromWebsite(Nullable<AppMigratedFromWebsite> migratedFromWebsite);
+
+        /**
          * <p>URL path to the app's OpenAPI spec file, or <code>null</code> when not configured.</p>
          */
         _FinalStage openapiPath(Optional<String> openapiPath);
@@ -1460,6 +1492,8 @@ public final class App {
 
         private Optional<String> openapiPath = Optional.empty();
 
+        private Optional<AppMigratedFromWebsite> migratedFromWebsite = Optional.empty();
+
         private Optional<AppMarketplaceStatus> marketplaceStatus = Optional.empty();
 
         private Optional<String> importedFromUrl = Optional.empty();
@@ -1528,6 +1562,7 @@ public final class App {
             isAppStoreListed(other.getIsAppStoreListed());
             isWhopApp(other.getIsWhopApp());
             marketplaceStatus(other.getMarketplaceStatus());
+            migratedFromWebsite(other.getMigratedFromWebsite());
             name(other.getName());
             oauthClientType(other.getOauthClientType());
             openapiPath(other.getOpenapiPath());
@@ -2272,6 +2307,42 @@ public final class App {
         }
 
         /**
+         * <p>The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. <code>null</code> when there is none, once the website has a published build, or when the caller lacks the <code>developer:manage_builds</code> permission on the app's account.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage migratedFromWebsite(Nullable<AppMigratedFromWebsite> migratedFromWebsite) {
+            if (migratedFromWebsite.isNull()) {
+                this.migratedFromWebsite = null;
+            } else if (migratedFromWebsite.isEmpty()) {
+                this.migratedFromWebsite = Optional.empty();
+            } else {
+                this.migratedFromWebsite = Optional.of(migratedFromWebsite.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. <code>null</code> when there is none, once the website has a published build, or when the caller lacks the <code>developer:manage_builds</code> permission on the app's account.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage migratedFromWebsite(AppMigratedFromWebsite migratedFromWebsite) {
+            this.migratedFromWebsite = Optional.ofNullable(migratedFromWebsite);
+            return this;
+        }
+
+        /**
+         * <p>The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. <code>null</code> when there is none, once the website has a published build, or when the caller lacks the <code>developer:manage_builds</code> permission on the app's account.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "migrated_from_website", nulls = Nulls.SKIP)
+        public _FinalStage migratedFromWebsite(Optional<AppMigratedFromWebsite> migratedFromWebsite) {
+            this.migratedFromWebsite = migratedFromWebsite;
+            return this;
+        }
+
+        /**
          * <p>Approval status of the app's product listing on the Whop app store, or <code>null</code> when the app has no associated product.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -2881,6 +2952,7 @@ public final class App {
                     isAppStoreListed,
                     isWhopApp,
                     marketplaceStatus,
+                    migratedFromWebsite,
                     name,
                     oauthClientType,
                     openapiPath,
@@ -2935,6 +3007,7 @@ public final class App {
                     || key.equalsIgnoreCase("is_app_store_listed")
                     || key.equalsIgnoreCase("is_whop_app")
                     || key.equalsIgnoreCase("marketplace_status")
+                    || key.equalsIgnoreCase("migrated_from_website")
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("oauth_client_type")
                     || key.equalsIgnoreCase("openapi_path")

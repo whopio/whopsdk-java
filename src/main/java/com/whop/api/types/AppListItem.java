@@ -66,6 +66,8 @@ public final class AppListItem {
 
     private final boolean isWhopApp;
 
+    private final Optional<AppMigratedFromWebsite> migratedFromWebsite;
+
     private final String name;
 
     private final Optional<String> openapiPath;
@@ -107,6 +109,7 @@ public final class AppListItem {
             AppIcon icon,
             String id,
             boolean isWhopApp,
+            Optional<AppMigratedFromWebsite> migratedFromWebsite,
             String name,
             Optional<String> openapiPath,
             Optional<String> origin,
@@ -137,6 +140,7 @@ public final class AppListItem {
         this.icon = icon;
         this.id = id;
         this.isWhopApp = isWhopApp;
+        this.migratedFromWebsite = migratedFromWebsite;
         this.name = name;
         this.openapiPath = openapiPath;
         this.origin = origin;
@@ -329,6 +333,17 @@ public final class AppListItem {
     }
 
     /**
+     * @return The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. <code>null</code> when there is none, once the website has a published build, or when the caller lacks the <code>developer:manage_builds</code> permission on the app's account.
+     */
+    @JsonIgnore
+    public Optional<AppMigratedFromWebsite> getMigratedFromWebsite() {
+        if (migratedFromWebsite == null) {
+            return Optional.empty();
+        }
+        return migratedFromWebsite;
+    }
+
+    /**
      * @return Display name shown on the app store and in experience navigation.
      */
     @JsonProperty("name")
@@ -465,6 +480,12 @@ public final class AppListItem {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("migrated_from_website")
+    private Optional<AppMigratedFromWebsite> _getMigratedFromWebsite() {
+        return migratedFromWebsite;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("openapi_path")
     private Optional<String> _getOpenapiPath() {
         return openapiPath;
@@ -526,6 +547,7 @@ public final class AppListItem {
                 && icon.equals(other.icon)
                 && id.equals(other.id)
                 && isWhopApp == other.isWhopApp
+                && migratedFromWebsite.equals(other.migratedFromWebsite)
                 && name.equals(other.name)
                 && openapiPath.equals(other.openapiPath)
                 && origin.equals(other.origin)
@@ -560,6 +582,7 @@ public final class AppListItem {
                 this.icon,
                 this.id,
                 this.isWhopApp,
+                this.migratedFromWebsite,
                 this.name,
                 this.openapiPath,
                 this.origin,
@@ -773,6 +796,15 @@ public final class AppListItem {
         _FinalStage hostedUrl(Nullable<String> hostedUrl);
 
         /**
+         * <p>The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. <code>null</code> when there is none, once the website has a published build, or when the caller lacks the <code>developer:manage_builds</code> permission on the app's account.</p>
+         */
+        _FinalStage migratedFromWebsite(Optional<AppMigratedFromWebsite> migratedFromWebsite);
+
+        _FinalStage migratedFromWebsite(AppMigratedFromWebsite migratedFromWebsite);
+
+        _FinalStage migratedFromWebsite(Nullable<AppMigratedFromWebsite> migratedFromWebsite);
+
+        /**
          * <p>URL path to the app's OpenAPI spec file, or <code>null</code> when not configured.</p>
          */
         _FinalStage openapiPath(Optional<String> openapiPath);
@@ -874,6 +906,8 @@ public final class AppListItem {
 
         private Optional<String> openapiPath = Optional.empty();
 
+        private Optional<AppMigratedFromWebsite> migratedFromWebsite = Optional.empty();
+
         private Optional<String> hostedUrl = Optional.empty();
 
         private Optional<String> experiencePath = Optional.empty();
@@ -920,6 +954,7 @@ public final class AppListItem {
             icon(other.getIcon());
             id(other.getId());
             isWhopApp(other.getIsWhopApp());
+            migratedFromWebsite(other.getMigratedFromWebsite());
             name(other.getName());
             openapiPath(other.getOpenapiPath());
             origin(other.getOrigin());
@@ -1266,6 +1301,42 @@ public final class AppListItem {
         @JsonSetter(value = "openapi_path", nulls = Nulls.SKIP)
         public _FinalStage openapiPath(Optional<String> openapiPath) {
             this.openapiPath = openapiPath;
+            return this;
+        }
+
+        /**
+         * <p>The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. <code>null</code> when there is none, once the website has a published build, or when the caller lacks the <code>developer:manage_builds</code> permission on the app's account.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage migratedFromWebsite(Nullable<AppMigratedFromWebsite> migratedFromWebsite) {
+            if (migratedFromWebsite.isNull()) {
+                this.migratedFromWebsite = null;
+            } else if (migratedFromWebsite.isEmpty()) {
+                this.migratedFromWebsite = Optional.empty();
+            } else {
+                this.migratedFromWebsite = Optional.of(migratedFromWebsite.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. <code>null</code> when there is none, once the website has a published build, or when the caller lacks the <code>developer:manage_builds</code> permission on the app's account.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage migratedFromWebsite(AppMigratedFromWebsite migratedFromWebsite) {
+            this.migratedFromWebsite = Optional.ofNullable(migratedFromWebsite);
+            return this;
+        }
+
+        /**
+         * <p>The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. <code>null</code> when there is none, once the website has a published build, or when the caller lacks the <code>developer:manage_builds</code> permission on the app's account.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "migrated_from_website", nulls = Nulls.SKIP)
+        public _FinalStage migratedFromWebsite(Optional<AppMigratedFromWebsite> migratedFromWebsite) {
+            this.migratedFromWebsite = migratedFromWebsite;
             return this;
         }
 
@@ -1631,6 +1702,7 @@ public final class AppListItem {
                     icon,
                     id,
                     isWhopApp,
+                    migratedFromWebsite,
                     name,
                     openapiPath,
                     origin,
@@ -1665,6 +1737,7 @@ public final class AppListItem {
                     || key.equalsIgnoreCase("icon")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("is_whop_app")
+                    || key.equalsIgnoreCase("migrated_from_website")
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("openapi_path")
                     || key.equalsIgnoreCase("origin")
