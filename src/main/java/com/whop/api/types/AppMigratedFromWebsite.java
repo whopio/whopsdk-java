@@ -59,7 +59,7 @@ public final class AppMigratedFromWebsite {
     }
 
     /**
-     * @return Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of three timings. <code>null</code> while <code>building</code> or when it could not be timed.
+     * @return Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of five timings taken after two warm-up loads. <code>null</code> while <code>building</code> or when it could not be timed.
      */
     @JsonIgnore
     public Optional<Integer> getSourceLoadMs() {
@@ -162,7 +162,7 @@ public final class AppMigratedFromWebsite {
         _FinalStage loadMs(Nullable<Integer> loadMs);
 
         /**
-         * <p>Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of three timings. <code>null</code> while <code>building</code> or when it could not be timed.</p>
+         * <p>Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of five timings taken after two warm-up loads. <code>null</code> while <code>building</code> or when it could not be timed.</p>
          */
         _FinalStage sourceLoadMs(Optional<Integer> sourceLoadMs);
 
@@ -217,7 +217,7 @@ public final class AppMigratedFromWebsite {
         }
 
         /**
-         * <p>Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of three timings. <code>null</code> while <code>building</code> or when it could not be timed.</p>
+         * <p>Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of five timings taken after two warm-up loads. <code>null</code> while <code>building</code> or when it could not be timed.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -233,7 +233,7 @@ public final class AppMigratedFromWebsite {
         }
 
         /**
-         * <p>Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of three timings. <code>null</code> while <code>building</code> or when it could not be timed.</p>
+         * <p>Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of five timings taken after two warm-up loads. <code>null</code> while <code>building</code> or when it could not be timed.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -243,7 +243,7 @@ public final class AppMigratedFromWebsite {
         }
 
         /**
-         * <p>Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of three timings. <code>null</code> while <code>building</code> or when it could not be timed.</p>
+         * <p>Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of five timings taken after two warm-up loads. <code>null</code> while <code>building</code> or when it could not be timed.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "source_load_ms", nulls = Nulls.SKIP)
