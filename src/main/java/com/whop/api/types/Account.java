@@ -57,6 +57,8 @@ public final class Account {
 
     private final Optional<Integer> customersL30D;
 
+    private final Optional<String> deletedAt;
+
     private final Optional<String> description;
 
     private final Optional<Integer> directReportsCount;
@@ -205,6 +207,7 @@ public final class Account {
             Optional<String> country,
             String createdAt,
             Optional<Integer> customersL30D,
+            Optional<String> deletedAt,
             Optional<String> description,
             Optional<Integer> directReportsCount,
             boolean disputeFighterEnabled,
@@ -286,6 +289,7 @@ public final class Account {
         this.country = country;
         this.createdAt = createdAt;
         this.customersL30D = customersL30D;
+        this.deletedAt = deletedAt;
         this.description = description;
         this.directReportsCount = directReportsCount;
         this.disputeFighterEnabled = disputeFighterEnabled;
@@ -499,6 +503,17 @@ public final class Account {
             return Optional.empty();
         }
         return customersL30D;
+    }
+
+    /**
+     * @return When the account was deleted, as an ISO 8601 timestamp. <code>null</code> when the account is not deleted.
+     */
+    @JsonIgnore
+    public Optional<String> getDeletedAt() {
+        if (deletedAt == null) {
+            return Optional.empty();
+        }
+        return deletedAt;
     }
 
     /**
@@ -1187,6 +1202,12 @@ public final class Account {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("deleted_at")
+    private Optional<String> _getDeletedAt() {
+        return deletedAt;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("description")
     private Optional<String> _getDescription() {
         return description;
@@ -1465,6 +1486,7 @@ public final class Account {
                 && country.equals(other.country)
                 && createdAt.equals(other.createdAt)
                 && customersL30D.equals(other.customersL30D)
+                && deletedAt.equals(other.deletedAt)
                 && description.equals(other.description)
                 && directReportsCount.equals(other.directReportsCount)
                 && disputeFighterEnabled == other.disputeFighterEnabled
@@ -1550,6 +1572,7 @@ public final class Account {
                 this.country,
                 this.createdAt,
                 this.customersL30D,
+                this.deletedAt,
                 this.description,
                 this.directReportsCount,
                 this.disputeFighterEnabled,
@@ -1856,6 +1879,15 @@ public final class Account {
         _FinalStage customersL30D(Integer customersL30D);
 
         _FinalStage customersL30D(Nullable<Integer> customersL30D);
+
+        /**
+         * <p>When the account was deleted, as an ISO 8601 timestamp. <code>null</code> when the account is not deleted.</p>
+         */
+        _FinalStage deletedAt(Optional<String> deletedAt);
+
+        _FinalStage deletedAt(String deletedAt);
+
+        _FinalStage deletedAt(Nullable<String> deletedAt);
 
         /**
          * <p>Account promotional description.</p>
@@ -2453,6 +2485,8 @@ public final class Account {
 
         private Optional<String> description = Optional.empty();
 
+        private Optional<String> deletedAt = Optional.empty();
+
         private Optional<Integer> customersL30D = Optional.empty();
 
         private Optional<String> country = Optional.empty();
@@ -2496,6 +2530,7 @@ public final class Account {
             country(other.getCountry());
             createdAt(other.getCreatedAt());
             customersL30D(other.getCustomersL30D());
+            deletedAt(other.getDeletedAt());
             description(other.getDescription());
             directReportsCount(other.getDirectReportsCount());
             disputeFighterEnabled(other.getDisputeFighterEnabled());
@@ -4490,6 +4525,42 @@ public final class Account {
         }
 
         /**
+         * <p>When the account was deleted, as an ISO 8601 timestamp. <code>null</code> when the account is not deleted.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage deletedAt(Nullable<String> deletedAt) {
+            if (deletedAt.isNull()) {
+                this.deletedAt = null;
+            } else if (deletedAt.isEmpty()) {
+                this.deletedAt = Optional.empty();
+            } else {
+                this.deletedAt = Optional.of(deletedAt.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>When the account was deleted, as an ISO 8601 timestamp. <code>null</code> when the account is not deleted.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage deletedAt(String deletedAt) {
+            this.deletedAt = Optional.ofNullable(deletedAt);
+            return this;
+        }
+
+        /**
+         * <p>When the account was deleted, as an ISO 8601 timestamp. <code>null</code> when the account is not deleted.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "deleted_at", nulls = Nulls.SKIP)
+        public _FinalStage deletedAt(Optional<String> deletedAt) {
+            this.deletedAt = deletedAt;
+            return this;
+        }
+
+        /**
          * <p>Distinct customers with a paid receipt at the account in the last 30 days, refreshed every few hours. Computed only on <code>retrieve</code> for callers with <code>stats:read</code> on the account; <code>null</code> otherwise, and when the count is unavailable.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -4891,6 +4962,7 @@ public final class Account {
                     country,
                     createdAt,
                     customersL30D,
+                    deletedAt,
                     description,
                     directReportsCount,
                     disputeFighterEnabled,
@@ -4976,6 +5048,7 @@ public final class Account {
                     || key.equalsIgnoreCase("country")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("customers_l30d")
+                    || key.equalsIgnoreCase("deleted_at")
                     || key.equalsIgnoreCase("description")
                     || key.equalsIgnoreCase("direct_reports_count")
                     || key.equalsIgnoreCase("dispute_fighter_enabled")
