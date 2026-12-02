@@ -31,7 +31,7 @@ public final class CreatePromoCodesRequest {
 
     private final double amountOff;
 
-    private final CreatePromoCodesRequestBaseCurrency baseCurrency;
+    private final Optional<CreatePromoCodesRequestBaseCurrency> baseCurrency;
 
     private final Optional<Boolean> churnedUsersOnly;
 
@@ -41,13 +41,13 @@ public final class CreatePromoCodesRequest {
 
     private final Optional<String> expiresAt;
 
-    private final boolean newUsersOnly;
+    private final Optional<Boolean> newUsersOnly;
 
     private final Optional<Boolean> onePerCustomer;
 
     private final Optional<String> productId;
 
-    private final int promoDurationMonths;
+    private final Optional<Integer> promoDurationMonths;
 
     private final CreatePromoCodesRequestPromoType promoType;
 
@@ -62,15 +62,15 @@ public final class CreatePromoCodesRequest {
     private CreatePromoCodesRequest(
             String accountId,
             double amountOff,
-            CreatePromoCodesRequestBaseCurrency baseCurrency,
+            Optional<CreatePromoCodesRequestBaseCurrency> baseCurrency,
             Optional<Boolean> churnedUsersOnly,
             String code,
             Optional<Boolean> existingMembershipsOnly,
             Optional<String> expiresAt,
-            boolean newUsersOnly,
+            Optional<Boolean> newUsersOnly,
             Optional<Boolean> onePerCustomer,
             Optional<String> productId,
-            int promoDurationMonths,
+            Optional<Integer> promoDurationMonths,
             CreatePromoCodesRequestPromoType promoType,
             Optional<Integer> stock,
             Optional<Boolean> unlimitedStock,
@@ -100,15 +100,18 @@ public final class CreatePromoCodesRequest {
     }
 
     /**
-     * @return The discount. For <code>percentage</code>, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For <code>flat_amount</code>, an amount in <code>base_currency</code> units, such as dollars (5 means $5.00).
+     * @return The discount. For <code>percentage</code>, a whole percent from 1 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For <code>flat_amount</code>, an amount in <code>base_currency</code> units, such as dollars (5 means $5.00).
      */
     @JsonProperty("amount_off")
     public double getAmountOff() {
         return amountOff;
     }
 
+    /**
+     * @return Defaults to the currency of the account's country, or <code>usd</code>.
+     */
     @JsonProperty("base_currency")
-    public CreatePromoCodesRequestBaseCurrency getBaseCurrency() {
+    public Optional<CreatePromoCodesRequestBaseCurrency> getBaseCurrency() {
         return baseCurrency;
     }
 
@@ -138,8 +141,11 @@ public final class CreatePromoCodesRequest {
         return expiresAt;
     }
 
+    /**
+     * @return Defaults to false.
+     */
     @JsonProperty("new_users_only")
-    public boolean getNewUsersOnly() {
+    public Optional<Boolean> getNewUsersOnly() {
         return newUsersOnly;
     }
 
@@ -157,10 +163,10 @@ public final class CreatePromoCodesRequest {
     }
 
     /**
-     * @return How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments.
+     * @return How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0.
      */
     @JsonProperty("promo_duration_months")
-    public int getPromoDurationMonths() {
+    public Optional<Integer> getPromoDurationMonths() {
         return promoDurationMonths;
     }
 
@@ -230,10 +236,10 @@ public final class CreatePromoCodesRequest {
                 && code.equals(other.code)
                 && existingMembershipsOnly.equals(other.existingMembershipsOnly)
                 && expiresAt.equals(other.expiresAt)
-                && newUsersOnly == other.newUsersOnly
+                && newUsersOnly.equals(other.newUsersOnly)
                 && onePerCustomer.equals(other.onePerCustomer)
                 && productId.equals(other.productId)
-                && promoDurationMonths == other.promoDurationMonths
+                && promoDurationMonths.equals(other.promoDurationMonths)
                 && promoType.equals(other.promoType)
                 && stock.equals(other.stock)
                 && unlimitedStock.equals(other.unlimitedStock)
@@ -277,31 +283,16 @@ public final class CreatePromoCodesRequest {
 
     public interface AmountOffStage {
         /**
-         * <p>The discount. For <code>percentage</code>, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For <code>flat_amount</code>, an amount in <code>base_currency</code> units, such as dollars (5 means $5.00).</p>
+         * <p>The discount. For <code>percentage</code>, a whole percent from 1 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For <code>flat_amount</code>, an amount in <code>base_currency</code> units, such as dollars (5 means $5.00).</p>
          */
-        BaseCurrencyStage amountOff(double amountOff);
-    }
-
-    public interface BaseCurrencyStage {
-        CodeStage baseCurrency(@NotNull CreatePromoCodesRequestBaseCurrency baseCurrency);
+        CodeStage amountOff(double amountOff);
     }
 
     public interface CodeStage {
         /**
          * <p>The code customers enter at checkout. Stored lowercase.</p>
          */
-        NewUsersOnlyStage code(@NotNull String code);
-    }
-
-    public interface NewUsersOnlyStage {
-        PromoDurationMonthsStage newUsersOnly(boolean newUsersOnly);
-    }
-
-    public interface PromoDurationMonthsStage {
-        /**
-         * <p>How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments.</p>
-         */
-        PromoTypeStage promoDurationMonths(int promoDurationMonths);
+        PromoTypeStage code(@NotNull String code);
     }
 
     public interface PromoTypeStage {
@@ -314,6 +305,13 @@ public final class CreatePromoCodesRequest {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>Defaults to the currency of the account's country, or <code>usd</code>.</p>
+         */
+        _FinalStage baseCurrency(Optional<CreatePromoCodesRequestBaseCurrency> baseCurrency);
+
+        _FinalStage baseCurrency(CreatePromoCodesRequestBaseCurrency baseCurrency);
 
         _FinalStage churnedUsersOnly(Optional<Boolean> churnedUsersOnly);
 
@@ -329,6 +327,13 @@ public final class CreatePromoCodesRequest {
 
         _FinalStage expiresAt(Nullable<String> expiresAt);
 
+        /**
+         * <p>Defaults to false.</p>
+         */
+        _FinalStage newUsersOnly(Optional<Boolean> newUsersOnly);
+
+        _FinalStage newUsersOnly(Boolean newUsersOnly);
+
         _FinalStage onePerCustomer(Optional<Boolean> onePerCustomer);
 
         _FinalStage onePerCustomer(Boolean onePerCustomer);
@@ -338,6 +343,13 @@ public final class CreatePromoCodesRequest {
         _FinalStage productId(String productId);
 
         _FinalStage productId(Nullable<String> productId);
+
+        /**
+         * <p>How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0.</p>
+         */
+        _FinalStage promoDurationMonths(Optional<Integer> promoDurationMonths);
+
+        _FinalStage promoDurationMonths(Integer promoDurationMonths);
 
         /**
          * <p>How many times the code can be used. Required unless <code>unlimited_stock</code> is true.</p>
@@ -362,25 +374,12 @@ public final class CreatePromoCodesRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
-            implements AccountIdStage,
-                    AmountOffStage,
-                    BaseCurrencyStage,
-                    CodeStage,
-                    NewUsersOnlyStage,
-                    PromoDurationMonthsStage,
-                    PromoTypeStage,
-                    _FinalStage {
+            implements AccountIdStage, AmountOffStage, CodeStage, PromoTypeStage, _FinalStage {
         private String accountId;
 
         private double amountOff;
 
-        private CreatePromoCodesRequestBaseCurrency baseCurrency;
-
         private String code;
-
-        private boolean newUsersOnly;
-
-        private int promoDurationMonths;
 
         private CreatePromoCodesRequestPromoType promoType;
 
@@ -390,15 +389,21 @@ public final class CreatePromoCodesRequest {
 
         private Optional<Integer> stock = Optional.empty();
 
+        private Optional<Integer> promoDurationMonths = Optional.empty();
+
         private Optional<String> productId = Optional.empty();
 
         private Optional<Boolean> onePerCustomer = Optional.empty();
+
+        private Optional<Boolean> newUsersOnly = Optional.empty();
 
         private Optional<String> expiresAt = Optional.empty();
 
         private Optional<Boolean> existingMembershipsOnly = Optional.empty();
 
         private Optional<Boolean> churnedUsersOnly = Optional.empty();
+
+        private Optional<CreatePromoCodesRequestBaseCurrency> baseCurrency = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -432,20 +437,13 @@ public final class CreatePromoCodesRequest {
         }
 
         /**
-         * <p>The discount. For <code>percentage</code>, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For <code>flat_amount</code>, an amount in <code>base_currency</code> units, such as dollars (5 means $5.00).</p>
+         * <p>The discount. For <code>percentage</code>, a whole percent from 1 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For <code>flat_amount</code>, an amount in <code>base_currency</code> units, such as dollars (5 means $5.00).</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
         @JsonSetter("amount_off")
-        public BaseCurrencyStage amountOff(double amountOff) {
+        public CodeStage amountOff(double amountOff) {
             this.amountOff = amountOff;
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter("base_currency")
-        public CodeStage baseCurrency(@NotNull CreatePromoCodesRequestBaseCurrency baseCurrency) {
-            this.baseCurrency = Objects.requireNonNull(baseCurrency, "baseCurrency must not be null");
             return this;
         }
 
@@ -455,26 +453,8 @@ public final class CreatePromoCodesRequest {
          */
         @java.lang.Override
         @JsonSetter("code")
-        public NewUsersOnlyStage code(@NotNull String code) {
+        public PromoTypeStage code(@NotNull String code) {
             this.code = Objects.requireNonNull(code, "code must not be null");
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter("new_users_only")
-        public PromoDurationMonthsStage newUsersOnly(boolean newUsersOnly) {
-            this.newUsersOnly = newUsersOnly;
-            return this;
-        }
-
-        /**
-         * <p>How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("promo_duration_months")
-        public PromoTypeStage promoDurationMonths(int promoDurationMonths) {
-            this.promoDurationMonths = promoDurationMonths;
             return this;
         }
 
@@ -554,6 +534,26 @@ public final class CreatePromoCodesRequest {
             return this;
         }
 
+        /**
+         * <p>How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage promoDurationMonths(Integer promoDurationMonths) {
+            this.promoDurationMonths = Optional.ofNullable(promoDurationMonths);
+            return this;
+        }
+
+        /**
+         * <p>How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "promo_duration_months", nulls = Nulls.SKIP)
+        public _FinalStage promoDurationMonths(Optional<Integer> promoDurationMonths) {
+            this.promoDurationMonths = promoDurationMonths;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage productId(Nullable<String> productId) {
             if (productId.isNull()) {
@@ -589,6 +589,26 @@ public final class CreatePromoCodesRequest {
         @JsonSetter(value = "one_per_customer", nulls = Nulls.SKIP)
         public _FinalStage onePerCustomer(Optional<Boolean> onePerCustomer) {
             this.onePerCustomer = onePerCustomer;
+            return this;
+        }
+
+        /**
+         * <p>Defaults to false.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage newUsersOnly(Boolean newUsersOnly) {
+            this.newUsersOnly = Optional.ofNullable(newUsersOnly);
+            return this;
+        }
+
+        /**
+         * <p>Defaults to false.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "new_users_only", nulls = Nulls.SKIP)
+        public _FinalStage newUsersOnly(Optional<Boolean> newUsersOnly) {
+            this.newUsersOnly = newUsersOnly;
             return this;
         }
 
@@ -640,6 +660,26 @@ public final class CreatePromoCodesRequest {
         @JsonSetter(value = "churned_users_only", nulls = Nulls.SKIP)
         public _FinalStage churnedUsersOnly(Optional<Boolean> churnedUsersOnly) {
             this.churnedUsersOnly = churnedUsersOnly;
+            return this;
+        }
+
+        /**
+         * <p>Defaults to the currency of the account's country, or <code>usd</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage baseCurrency(CreatePromoCodesRequestBaseCurrency baseCurrency) {
+            this.baseCurrency = Optional.ofNullable(baseCurrency);
+            return this;
+        }
+
+        /**
+         * <p>Defaults to the currency of the account's country, or <code>usd</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "base_currency", nulls = Nulls.SKIP)
+        public _FinalStage baseCurrency(Optional<CreatePromoCodesRequestBaseCurrency> baseCurrency) {
+            this.baseCurrency = baseCurrency;
             return this;
         }
 

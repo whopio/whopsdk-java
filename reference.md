@@ -36162,10 +36162,7 @@ client.promoCodes().create(
         .builder()
         .accountId("biz_xxxxxxxxxxxxxx")
         .amountOff(25.0)
-        .baseCurrency(CreatePromoCodesRequestBaseCurrency.USD)
         .code("AFFILIATE25")
-        .newUsersOnly(true)
-        .promoDurationMonths(3)
         .promoType(CreatePromoCodesRequestPromoType.PERCENTAGE)
         .build()
 );
@@ -36191,7 +36188,7 @@ client.promoCodes().create(
 <dl>
 <dd>
 
-**amountOff:** `Double` — The discount. For `percentage`, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
+**amountOff:** `Double` — The discount. For `percentage`, a whole percent from 1 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
     
 </dd>
 </dl>
@@ -36199,7 +36196,7 @@ client.promoCodes().create(
 <dl>
 <dd>
 
-**baseCurrency:** `CreatePromoCodesRequestBaseCurrency` 
+**baseCurrency:** `Optional<CreatePromoCodesRequestBaseCurrency>` — Defaults to the currency of the account's country, or `usd`.
     
 </dd>
 </dl>
@@ -36239,7 +36236,7 @@ client.promoCodes().create(
 <dl>
 <dd>
 
-**newUsersOnly:** `Boolean` 
+**newUsersOnly:** `Optional<Boolean>` — Defaults to false.
     
 </dd>
 </dl>
@@ -36263,7 +36260,7 @@ client.promoCodes().create(
 <dl>
 <dd>
 
-**promoDurationMonths:** `Integer` — How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments.
+**promoDurationMonths:** `Optional<Integer>` — How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0.
     
 </dd>
 </dl>
