@@ -7,10 +7,16 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class UpdateAdGroupsRequestMedium {
-    public static final UpdateAdGroupsRequestMedium BLIMP = new UpdateAdGroupsRequestMedium(Value.BLIMP, "blimp");
+    public static final UpdateAdGroupsRequestMedium BUS = new UpdateAdGroupsRequestMedium(Value.BUS, "bus");
 
     public static final UpdateAdGroupsRequestMedium BILLBOARD =
             new UpdateAdGroupsRequestMedium(Value.BILLBOARD, "billboard");
+
+    public static final UpdateAdGroupsRequestMedium SCREEN = new UpdateAdGroupsRequestMedium(Value.SCREEN, "screen");
+
+    public static final UpdateAdGroupsRequestMedium TRUCK = new UpdateAdGroupsRequestMedium(Value.TRUCK, "truck");
+
+    public static final UpdateAdGroupsRequestMedium POSTER = new UpdateAdGroupsRequestMedium(Value.POSTER, "poster");
 
     private final Value value;
 
@@ -45,10 +51,16 @@ public final class UpdateAdGroupsRequestMedium {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case BLIMP:
-                return visitor.visitBlimp();
+            case BUS:
+                return visitor.visitBus();
             case BILLBOARD:
                 return visitor.visitBillboard();
+            case SCREEN:
+                return visitor.visitScreen();
+            case TRUCK:
+                return visitor.visitTruck();
+            case POSTER:
+                return visitor.visitPoster();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -58,27 +70,45 @@ public final class UpdateAdGroupsRequestMedium {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static UpdateAdGroupsRequestMedium valueOf(String value) {
         switch (value) {
-            case "blimp":
-                return BLIMP;
+            case "bus":
+                return BUS;
             case "billboard":
                 return BILLBOARD;
+            case "screen":
+                return SCREEN;
+            case "truck":
+                return TRUCK;
+            case "poster":
+                return POSTER;
             default:
                 return new UpdateAdGroupsRequestMedium(Value.UNKNOWN, value);
         }
     }
 
     public enum Value {
-        BLIMP,
-
         BILLBOARD,
+
+        SCREEN,
+
+        POSTER,
+
+        BUS,
+
+        TRUCK,
 
         UNKNOWN
     }
 
     public interface Visitor<T> {
-        T visitBlimp();
-
         T visitBillboard();
+
+        T visitScreen();
+
+        T visitPoster();
+
+        T visitBus();
+
+        T visitTruck();
 
         T visitUnknown(String unknownType);
     }

@@ -10,8 +10,20 @@ public final class PostAdGroupUpdatedPayloadDataMedium {
     public static final PostAdGroupUpdatedPayloadDataMedium BLIMP =
             new PostAdGroupUpdatedPayloadDataMedium(Value.BLIMP, "blimp");
 
+    public static final PostAdGroupUpdatedPayloadDataMedium BUS =
+            new PostAdGroupUpdatedPayloadDataMedium(Value.BUS, "bus");
+
     public static final PostAdGroupUpdatedPayloadDataMedium BILLBOARD =
             new PostAdGroupUpdatedPayloadDataMedium(Value.BILLBOARD, "billboard");
+
+    public static final PostAdGroupUpdatedPayloadDataMedium SCREEN =
+            new PostAdGroupUpdatedPayloadDataMedium(Value.SCREEN, "screen");
+
+    public static final PostAdGroupUpdatedPayloadDataMedium TRUCK =
+            new PostAdGroupUpdatedPayloadDataMedium(Value.TRUCK, "truck");
+
+    public static final PostAdGroupUpdatedPayloadDataMedium POSTER =
+            new PostAdGroupUpdatedPayloadDataMedium(Value.POSTER, "poster");
 
     private final Value value;
 
@@ -48,8 +60,16 @@ public final class PostAdGroupUpdatedPayloadDataMedium {
         switch (value) {
             case BLIMP:
                 return visitor.visitBlimp();
+            case BUS:
+                return visitor.visitBus();
             case BILLBOARD:
                 return visitor.visitBillboard();
+            case SCREEN:
+                return visitor.visitScreen();
+            case TRUCK:
+                return visitor.visitTruck();
+            case POSTER:
+                return visitor.visitPoster();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -61,25 +81,49 @@ public final class PostAdGroupUpdatedPayloadDataMedium {
         switch (value) {
             case "blimp":
                 return BLIMP;
+            case "bus":
+                return BUS;
             case "billboard":
                 return BILLBOARD;
+            case "screen":
+                return SCREEN;
+            case "truck":
+                return TRUCK;
+            case "poster":
+                return POSTER;
             default:
                 return new PostAdGroupUpdatedPayloadDataMedium(Value.UNKNOWN, value);
         }
     }
 
     public enum Value {
-        BLIMP,
-
         BILLBOARD,
+
+        SCREEN,
+
+        POSTER,
+
+        BUS,
+
+        TRUCK,
+
+        BLIMP,
 
         UNKNOWN
     }
 
     public interface Visitor<T> {
-        T visitBlimp();
-
         T visitBillboard();
+
+        T visitScreen();
+
+        T visitPoster();
+
+        T visitBus();
+
+        T visitTruck();
+
+        T visitBlimp();
 
         T visitUnknown(String unknownType);
     }
