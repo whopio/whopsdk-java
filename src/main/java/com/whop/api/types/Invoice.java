@@ -83,27 +83,7 @@ public final class Invoice {
 
     private final Optional<String> paymentMethodId;
 
-    private final Optional<String> quoteAcceptedAt;
-
-    private final Optional<Money> quoteAmountPaid;
-
-    private final Optional<Money> quoteAmountRemaining;
-
-    private final Optional<Money> quoteDepositAmount;
-
-    private final Optional<Double> quoteDepositPercentage;
-
-    private final List<String> quoteInvoiceIds;
-
-    private final Optional<String> quotePaymentUrl;
-
-    private final Optional<String> quoteSentAt;
-
-    private final Optional<String> quoteSignatureUrl;
-
-    private final Optional<String> quoteSignerEmail;
-
-    private final Optional<String> quoteSignerName;
+    private final Optional<InvoiceQuote> quote;
 
     private final List<String> recipientEmails;
 
@@ -162,17 +142,7 @@ public final class Invoice {
             Optional<String> paidAt,
             Optional<CheckoutSessionPaymentMethodConfiguration> paymentMethodConfiguration,
             Optional<String> paymentMethodId,
-            Optional<String> quoteAcceptedAt,
-            Optional<Money> quoteAmountPaid,
-            Optional<Money> quoteAmountRemaining,
-            Optional<Money> quoteDepositAmount,
-            Optional<Double> quoteDepositPercentage,
-            List<String> quoteInvoiceIds,
-            Optional<String> quotePaymentUrl,
-            Optional<String> quoteSentAt,
-            Optional<String> quoteSignatureUrl,
-            Optional<String> quoteSignerEmail,
-            Optional<String> quoteSignerName,
+            Optional<InvoiceQuote> quote,
             List<String> recipientEmails,
             Optional<String> scheduledChargeAt,
             Optional<InvoiceScheduledCollectionMethod> scheduledCollectionMethod,
@@ -215,17 +185,7 @@ public final class Invoice {
         this.paidAt = paidAt;
         this.paymentMethodConfiguration = paymentMethodConfiguration;
         this.paymentMethodId = paymentMethodId;
-        this.quoteAcceptedAt = quoteAcceptedAt;
-        this.quoteAmountPaid = quoteAmountPaid;
-        this.quoteAmountRemaining = quoteAmountRemaining;
-        this.quoteDepositAmount = quoteDepositAmount;
-        this.quoteDepositPercentage = quoteDepositPercentage;
-        this.quoteInvoiceIds = quoteInvoiceIds;
-        this.quotePaymentUrl = quotePaymentUrl;
-        this.quoteSentAt = quoteSentAt;
-        this.quoteSignatureUrl = quoteSignatureUrl;
-        this.quoteSignerEmail = quoteSignerEmail;
-        this.quoteSignerName = quoteSignerName;
+        this.quote = quote;
         this.recipientEmails = recipientEmails;
         this.scheduledChargeAt = scheduledChargeAt;
         this.scheduledCollectionMethod = scheduledCollectionMethod;
@@ -452,118 +412,14 @@ public final class Invoice {
     }
 
     /**
-     * @return When the customer accepted and signed the quote, as an ISO 8601 timestamp. An edit to the draft clears it, unless the edit changes only <code>recipient_emails</code>. <code>null</code> when the quote was not accepted.
+     * @return The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. <code>null</code> until the draft is first sent with <code>send_as</code> set to <code>quote</code>. That send also sets the deposit, so an invoice without a quote has no deposit.
      */
     @JsonIgnore
-    public Optional<String> getQuoteAcceptedAt() {
-        if (quoteAcceptedAt == null) {
+    public Optional<InvoiceQuote> getQuote() {
+        if (quote == null) {
             return Optional.empty();
         }
-        return quoteAcceptedAt;
-    }
-
-    /**
-     * @return How much of the quote its paid invoices in <code>quote_invoice_ids</code> cover, before tax. <code>null</code> when the invoice was never sent as a quote.
-     */
-    @JsonIgnore
-    public Optional<Money> getQuoteAmountPaid() {
-        if (quoteAmountPaid == null) {
-            return Optional.empty();
-        }
-        return quoteAmountPaid;
-    }
-
-    /**
-     * @return How much of the quote is not yet billed: its line items before tax, minus every invoice in <code>quote_invoice_ids</code>. <code>null</code> when the invoice was never sent as a quote.
-     */
-    @JsonIgnore
-    public Optional<Money> getQuoteAmountRemaining() {
-        if (quoteAmountRemaining == null) {
-            return Optional.empty();
-        }
-        return quoteAmountRemaining;
-    }
-
-    /**
-     * @return How much is billed as a deposit when the customer signs, before tax. <code>null</code> when the quote has no deposit.
-     */
-    @JsonIgnore
-    public Optional<Money> getQuoteDepositAmount() {
-        if (quoteDepositAmount == null) {
-            return Optional.empty();
-        }
-        return quoteDepositAmount;
-    }
-
-    /**
-     * @return The share of the quote billed as a deposit when the customer signs, such as <code>30</code> for 30%. <code>null</code> when the deposit is a fixed amount or there is none.
-     */
-    @JsonIgnore
-    public Optional<Double> getQuoteDepositPercentage() {
-        if (quoteDepositPercentage == null) {
-            return Optional.empty();
-        }
-        return quoteDepositPercentage;
-    }
-
-    @JsonProperty("quote_invoice_ids")
-    public List<String> getQuoteInvoiceIds() {
-        return quoteInvoiceIds;
-    }
-
-    /**
-     * @return Where the customer pays the next unpaid invoice in <code>quote_invoice_ids</code>. Only returned when the quote is read with its customer <code>token</code>. <code>null</code> otherwise, and when nothing is waiting to be paid.
-     */
-    @JsonIgnore
-    public Optional<String> getQuotePaymentUrl() {
-        if (quotePaymentUrl == null) {
-            return Optional.empty();
-        }
-        return quotePaymentUrl;
-    }
-
-    /**
-     * @return When the draft was last emailed to its recipients as a quote, as an ISO 8601 timestamp. A quote stays a draft and cannot be paid. It is not issued on its <code>due_at</code>. <code>null</code> when the invoice was never sent as a quote.
-     */
-    @JsonIgnore
-    public Optional<String> getQuoteSentAt() {
-        if (quoteSentAt == null) {
-            return Optional.empty();
-        }
-        return quoteSentAt;
-    }
-
-    /**
-     * @return A link to the signature the customer drew, as a PNG image with a transparent background. The link expires after a short time. <code>null</code> when the quote was not accepted, and for a credential without the member:basic:read permission.
-     */
-    @JsonIgnore
-    public Optional<String> getQuoteSignatureUrl() {
-        if (quoteSignatureUrl == null) {
-            return Optional.empty();
-        }
-        return quoteSignatureUrl;
-    }
-
-    /**
-     * @return The email address of the Whop user who signed the quote. <code>null</code> when the quote was not accepted, when the signer was not signed in to Whop, and without the member:email:read permission.
-     */
-    @JsonIgnore
-    public Optional<String> getQuoteSignerEmail() {
-        if (quoteSignerEmail == null) {
-            return Optional.empty();
-        }
-        return quoteSignerEmail;
-    }
-
-    /**
-     * @return The full name the customer typed to sign the quote. <code>null</code> when the quote was not accepted, and for a credential without the member:basic:read permission.
-     */
-    @JsonIgnore
-    public Optional<String> getQuoteSignerName() {
-        if (quoteSignerName == null) {
-            return Optional.empty();
-        }
-        return quoteSignerName;
+        return quote;
     }
 
     @JsonProperty("recipient_emails")
@@ -752,63 +608,9 @@ public final class Invoice {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("quote_accepted_at")
-    private Optional<String> _getQuoteAcceptedAt() {
-        return quoteAcceptedAt;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("quote_amount_paid")
-    private Optional<Money> _getQuoteAmountPaid() {
-        return quoteAmountPaid;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("quote_amount_remaining")
-    private Optional<Money> _getQuoteAmountRemaining() {
-        return quoteAmountRemaining;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("quote_deposit_amount")
-    private Optional<Money> _getQuoteDepositAmount() {
-        return quoteDepositAmount;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("quote_deposit_percentage")
-    private Optional<Double> _getQuoteDepositPercentage() {
-        return quoteDepositPercentage;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("quote_payment_url")
-    private Optional<String> _getQuotePaymentUrl() {
-        return quotePaymentUrl;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("quote_sent_at")
-    private Optional<String> _getQuoteSentAt() {
-        return quoteSentAt;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("quote_signature_url")
-    private Optional<String> _getQuoteSignatureUrl() {
-        return quoteSignatureUrl;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("quote_signer_email")
-    private Optional<String> _getQuoteSignerEmail() {
-        return quoteSignerEmail;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("quote_signer_name")
-    private Optional<String> _getQuoteSignerName() {
-        return quoteSignerName;
+    @JsonProperty("quote")
+    private Optional<InvoiceQuote> _getQuote() {
+        return quote;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -881,17 +683,7 @@ public final class Invoice {
                 && paidAt.equals(other.paidAt)
                 && paymentMethodConfiguration.equals(other.paymentMethodConfiguration)
                 && paymentMethodId.equals(other.paymentMethodId)
-                && quoteAcceptedAt.equals(other.quoteAcceptedAt)
-                && quoteAmountPaid.equals(other.quoteAmountPaid)
-                && quoteAmountRemaining.equals(other.quoteAmountRemaining)
-                && quoteDepositAmount.equals(other.quoteDepositAmount)
-                && quoteDepositPercentage.equals(other.quoteDepositPercentage)
-                && quoteInvoiceIds.equals(other.quoteInvoiceIds)
-                && quotePaymentUrl.equals(other.quotePaymentUrl)
-                && quoteSentAt.equals(other.quoteSentAt)
-                && quoteSignatureUrl.equals(other.quoteSignatureUrl)
-                && quoteSignerEmail.equals(other.quoteSignerEmail)
-                && quoteSignerName.equals(other.quoteSignerName)
+                && quote.equals(other.quote)
                 && recipientEmails.equals(other.recipientEmails)
                 && scheduledChargeAt.equals(other.scheduledChargeAt)
                 && scheduledCollectionMethod.equals(other.scheduledCollectionMethod)
@@ -938,17 +730,7 @@ public final class Invoice {
                 this.paidAt,
                 this.paymentMethodConfiguration,
                 this.paymentMethodId,
-                this.quoteAcceptedAt,
-                this.quoteAmountPaid,
-                this.quoteAmountRemaining,
-                this.quoteDepositAmount,
-                this.quoteDepositPercentage,
-                this.quoteInvoiceIds,
-                this.quotePaymentUrl,
-                this.quoteSentAt,
-                this.quoteSignatureUrl,
-                this.quoteSignerEmail,
-                this.quoteSignerName,
+                this.quote,
                 this.recipientEmails,
                 this.scheduledChargeAt,
                 this.scheduledCollectionMethod,
@@ -1193,100 +975,13 @@ public final class Invoice {
         _FinalStage paymentMethodId(Nullable<String> paymentMethodId);
 
         /**
-         * <p>When the customer accepted and signed the quote, as an ISO 8601 timestamp. An edit to the draft clears it, unless the edit changes only <code>recipient_emails</code>. <code>null</code> when the quote was not accepted.</p>
+         * <p>The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. <code>null</code> until the draft is first sent with <code>send_as</code> set to <code>quote</code>. That send also sets the deposit, so an invoice without a quote has no deposit.</p>
          */
-        _FinalStage quoteAcceptedAt(Optional<String> quoteAcceptedAt);
+        _FinalStage quote(Optional<InvoiceQuote> quote);
 
-        _FinalStage quoteAcceptedAt(String quoteAcceptedAt);
+        _FinalStage quote(InvoiceQuote quote);
 
-        _FinalStage quoteAcceptedAt(Nullable<String> quoteAcceptedAt);
-
-        /**
-         * <p>How much of the quote its paid invoices in <code>quote_invoice_ids</code> cover, before tax. <code>null</code> when the invoice was never sent as a quote.</p>
-         */
-        _FinalStage quoteAmountPaid(Optional<Money> quoteAmountPaid);
-
-        _FinalStage quoteAmountPaid(Money quoteAmountPaid);
-
-        _FinalStage quoteAmountPaid(Nullable<Money> quoteAmountPaid);
-
-        /**
-         * <p>How much of the quote is not yet billed: its line items before tax, minus every invoice in <code>quote_invoice_ids</code>. <code>null</code> when the invoice was never sent as a quote.</p>
-         */
-        _FinalStage quoteAmountRemaining(Optional<Money> quoteAmountRemaining);
-
-        _FinalStage quoteAmountRemaining(Money quoteAmountRemaining);
-
-        _FinalStage quoteAmountRemaining(Nullable<Money> quoteAmountRemaining);
-
-        /**
-         * <p>How much is billed as a deposit when the customer signs, before tax. <code>null</code> when the quote has no deposit.</p>
-         */
-        _FinalStage quoteDepositAmount(Optional<Money> quoteDepositAmount);
-
-        _FinalStage quoteDepositAmount(Money quoteDepositAmount);
-
-        _FinalStage quoteDepositAmount(Nullable<Money> quoteDepositAmount);
-
-        /**
-         * <p>The share of the quote billed as a deposit when the customer signs, such as <code>30</code> for 30%. <code>null</code> when the deposit is a fixed amount or there is none.</p>
-         */
-        _FinalStage quoteDepositPercentage(Optional<Double> quoteDepositPercentage);
-
-        _FinalStage quoteDepositPercentage(Double quoteDepositPercentage);
-
-        _FinalStage quoteDepositPercentage(Nullable<Double> quoteDepositPercentage);
-
-        _FinalStage quoteInvoiceIds(List<String> quoteInvoiceIds);
-
-        _FinalStage addQuoteInvoiceIds(String quoteInvoiceIds);
-
-        _FinalStage addAllQuoteInvoiceIds(List<String> quoteInvoiceIds);
-
-        /**
-         * <p>Where the customer pays the next unpaid invoice in <code>quote_invoice_ids</code>. Only returned when the quote is read with its customer <code>token</code>. <code>null</code> otherwise, and when nothing is waiting to be paid.</p>
-         */
-        _FinalStage quotePaymentUrl(Optional<String> quotePaymentUrl);
-
-        _FinalStage quotePaymentUrl(String quotePaymentUrl);
-
-        _FinalStage quotePaymentUrl(Nullable<String> quotePaymentUrl);
-
-        /**
-         * <p>When the draft was last emailed to its recipients as a quote, as an ISO 8601 timestamp. A quote stays a draft and cannot be paid. It is not issued on its <code>due_at</code>. <code>null</code> when the invoice was never sent as a quote.</p>
-         */
-        _FinalStage quoteSentAt(Optional<String> quoteSentAt);
-
-        _FinalStage quoteSentAt(String quoteSentAt);
-
-        _FinalStage quoteSentAt(Nullable<String> quoteSentAt);
-
-        /**
-         * <p>A link to the signature the customer drew, as a PNG image with a transparent background. The link expires after a short time. <code>null</code> when the quote was not accepted, and for a credential without the member:basic:read permission.</p>
-         */
-        _FinalStage quoteSignatureUrl(Optional<String> quoteSignatureUrl);
-
-        _FinalStage quoteSignatureUrl(String quoteSignatureUrl);
-
-        _FinalStage quoteSignatureUrl(Nullable<String> quoteSignatureUrl);
-
-        /**
-         * <p>The email address of the Whop user who signed the quote. <code>null</code> when the quote was not accepted, when the signer was not signed in to Whop, and without the member:email:read permission.</p>
-         */
-        _FinalStage quoteSignerEmail(Optional<String> quoteSignerEmail);
-
-        _FinalStage quoteSignerEmail(String quoteSignerEmail);
-
-        _FinalStage quoteSignerEmail(Nullable<String> quoteSignerEmail);
-
-        /**
-         * <p>The full name the customer typed to sign the quote. <code>null</code> when the quote was not accepted, and for a credential without the member:basic:read permission.</p>
-         */
-        _FinalStage quoteSignerName(Optional<String> quoteSignerName);
-
-        _FinalStage quoteSignerName(String quoteSignerName);
-
-        _FinalStage quoteSignerName(Nullable<String> quoteSignerName);
+        _FinalStage quote(Nullable<InvoiceQuote> quote);
 
         _FinalStage recipientEmails(List<String> recipientEmails);
 
@@ -1409,27 +1104,7 @@ public final class Invoice {
 
         private List<String> recipientEmails = new ArrayList<>();
 
-        private Optional<String> quoteSignerName = Optional.empty();
-
-        private Optional<String> quoteSignerEmail = Optional.empty();
-
-        private Optional<String> quoteSignatureUrl = Optional.empty();
-
-        private Optional<String> quoteSentAt = Optional.empty();
-
-        private Optional<String> quotePaymentUrl = Optional.empty();
-
-        private List<String> quoteInvoiceIds = new ArrayList<>();
-
-        private Optional<Double> quoteDepositPercentage = Optional.empty();
-
-        private Optional<Money> quoteDepositAmount = Optional.empty();
-
-        private Optional<Money> quoteAmountRemaining = Optional.empty();
-
-        private Optional<Money> quoteAmountPaid = Optional.empty();
-
-        private Optional<String> quoteAcceptedAt = Optional.empty();
+        private Optional<InvoiceQuote> quote = Optional.empty();
 
         private Optional<String> paymentMethodId = Optional.empty();
 
@@ -1497,17 +1172,7 @@ public final class Invoice {
             paidAt(other.getPaidAt());
             paymentMethodConfiguration(other.getPaymentMethodConfiguration());
             paymentMethodId(other.getPaymentMethodId());
-            quoteAcceptedAt(other.getQuoteAcceptedAt());
-            quoteAmountPaid(other.getQuoteAmountPaid());
-            quoteAmountRemaining(other.getQuoteAmountRemaining());
-            quoteDepositAmount(other.getQuoteDepositAmount());
-            quoteDepositPercentage(other.getQuoteDepositPercentage());
-            quoteInvoiceIds(other.getQuoteInvoiceIds());
-            quotePaymentUrl(other.getQuotePaymentUrl());
-            quoteSentAt(other.getQuoteSentAt());
-            quoteSignatureUrl(other.getQuoteSignatureUrl());
-            quoteSignerEmail(other.getQuoteSignerEmail());
-            quoteSignerName(other.getQuoteSignerName());
+            quote(other.getQuote());
             recipientEmails(other.getRecipientEmails());
             scheduledChargeAt(other.getScheduledChargeAt());
             scheduledCollectionMethod(other.getScheduledCollectionMethod());
@@ -1877,386 +1542,38 @@ public final class Invoice {
         }
 
         /**
-         * <p>The full name the customer typed to sign the quote. <code>null</code> when the quote was not accepted, and for a credential without the member:basic:read permission.</p>
+         * <p>The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. <code>null</code> until the draft is first sent with <code>send_as</code> set to <code>quote</code>. That send also sets the deposit, so an invoice without a quote has no deposit.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage quoteSignerName(Nullable<String> quoteSignerName) {
-            if (quoteSignerName.isNull()) {
-                this.quoteSignerName = null;
-            } else if (quoteSignerName.isEmpty()) {
-                this.quoteSignerName = Optional.empty();
+        public _FinalStage quote(Nullable<InvoiceQuote> quote) {
+            if (quote.isNull()) {
+                this.quote = null;
+            } else if (quote.isEmpty()) {
+                this.quote = Optional.empty();
             } else {
-                this.quoteSignerName = Optional.of(quoteSignerName.get());
+                this.quote = Optional.of(quote.get());
             }
             return this;
         }
 
         /**
-         * <p>The full name the customer typed to sign the quote. <code>null</code> when the quote was not accepted, and for a credential without the member:basic:read permission.</p>
+         * <p>The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. <code>null</code> until the draft is first sent with <code>send_as</code> set to <code>quote</code>. That send also sets the deposit, so an invoice without a quote has no deposit.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage quoteSignerName(String quoteSignerName) {
-            this.quoteSignerName = Optional.ofNullable(quoteSignerName);
+        public _FinalStage quote(InvoiceQuote quote) {
+            this.quote = Optional.ofNullable(quote);
             return this;
         }
 
         /**
-         * <p>The full name the customer typed to sign the quote. <code>null</code> when the quote was not accepted, and for a credential without the member:basic:read permission.</p>
+         * <p>The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. <code>null</code> until the draft is first sent with <code>send_as</code> set to <code>quote</code>. That send also sets the deposit, so an invoice without a quote has no deposit.</p>
          */
         @java.lang.Override
-        @JsonSetter(value = "quote_signer_name", nulls = Nulls.SKIP)
-        public _FinalStage quoteSignerName(Optional<String> quoteSignerName) {
-            this.quoteSignerName = quoteSignerName;
-            return this;
-        }
-
-        /**
-         * <p>The email address of the Whop user who signed the quote. <code>null</code> when the quote was not accepted, when the signer was not signed in to Whop, and without the member:email:read permission.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteSignerEmail(Nullable<String> quoteSignerEmail) {
-            if (quoteSignerEmail.isNull()) {
-                this.quoteSignerEmail = null;
-            } else if (quoteSignerEmail.isEmpty()) {
-                this.quoteSignerEmail = Optional.empty();
-            } else {
-                this.quoteSignerEmail = Optional.of(quoteSignerEmail.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>The email address of the Whop user who signed the quote. <code>null</code> when the quote was not accepted, when the signer was not signed in to Whop, and without the member:email:read permission.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteSignerEmail(String quoteSignerEmail) {
-            this.quoteSignerEmail = Optional.ofNullable(quoteSignerEmail);
-            return this;
-        }
-
-        /**
-         * <p>The email address of the Whop user who signed the quote. <code>null</code> when the quote was not accepted, when the signer was not signed in to Whop, and without the member:email:read permission.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "quote_signer_email", nulls = Nulls.SKIP)
-        public _FinalStage quoteSignerEmail(Optional<String> quoteSignerEmail) {
-            this.quoteSignerEmail = quoteSignerEmail;
-            return this;
-        }
-
-        /**
-         * <p>A link to the signature the customer drew, as a PNG image with a transparent background. The link expires after a short time. <code>null</code> when the quote was not accepted, and for a credential without the member:basic:read permission.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteSignatureUrl(Nullable<String> quoteSignatureUrl) {
-            if (quoteSignatureUrl.isNull()) {
-                this.quoteSignatureUrl = null;
-            } else if (quoteSignatureUrl.isEmpty()) {
-                this.quoteSignatureUrl = Optional.empty();
-            } else {
-                this.quoteSignatureUrl = Optional.of(quoteSignatureUrl.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>A link to the signature the customer drew, as a PNG image with a transparent background. The link expires after a short time. <code>null</code> when the quote was not accepted, and for a credential without the member:basic:read permission.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteSignatureUrl(String quoteSignatureUrl) {
-            this.quoteSignatureUrl = Optional.ofNullable(quoteSignatureUrl);
-            return this;
-        }
-
-        /**
-         * <p>A link to the signature the customer drew, as a PNG image with a transparent background. The link expires after a short time. <code>null</code> when the quote was not accepted, and for a credential without the member:basic:read permission.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "quote_signature_url", nulls = Nulls.SKIP)
-        public _FinalStage quoteSignatureUrl(Optional<String> quoteSignatureUrl) {
-            this.quoteSignatureUrl = quoteSignatureUrl;
-            return this;
-        }
-
-        /**
-         * <p>When the draft was last emailed to its recipients as a quote, as an ISO 8601 timestamp. A quote stays a draft and cannot be paid. It is not issued on its <code>due_at</code>. <code>null</code> when the invoice was never sent as a quote.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteSentAt(Nullable<String> quoteSentAt) {
-            if (quoteSentAt.isNull()) {
-                this.quoteSentAt = null;
-            } else if (quoteSentAt.isEmpty()) {
-                this.quoteSentAt = Optional.empty();
-            } else {
-                this.quoteSentAt = Optional.of(quoteSentAt.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>When the draft was last emailed to its recipients as a quote, as an ISO 8601 timestamp. A quote stays a draft and cannot be paid. It is not issued on its <code>due_at</code>. <code>null</code> when the invoice was never sent as a quote.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteSentAt(String quoteSentAt) {
-            this.quoteSentAt = Optional.ofNullable(quoteSentAt);
-            return this;
-        }
-
-        /**
-         * <p>When the draft was last emailed to its recipients as a quote, as an ISO 8601 timestamp. A quote stays a draft and cannot be paid. It is not issued on its <code>due_at</code>. <code>null</code> when the invoice was never sent as a quote.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "quote_sent_at", nulls = Nulls.SKIP)
-        public _FinalStage quoteSentAt(Optional<String> quoteSentAt) {
-            this.quoteSentAt = quoteSentAt;
-            return this;
-        }
-
-        /**
-         * <p>Where the customer pays the next unpaid invoice in <code>quote_invoice_ids</code>. Only returned when the quote is read with its customer <code>token</code>. <code>null</code> otherwise, and when nothing is waiting to be paid.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quotePaymentUrl(Nullable<String> quotePaymentUrl) {
-            if (quotePaymentUrl.isNull()) {
-                this.quotePaymentUrl = null;
-            } else if (quotePaymentUrl.isEmpty()) {
-                this.quotePaymentUrl = Optional.empty();
-            } else {
-                this.quotePaymentUrl = Optional.of(quotePaymentUrl.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>Where the customer pays the next unpaid invoice in <code>quote_invoice_ids</code>. Only returned when the quote is read with its customer <code>token</code>. <code>null</code> otherwise, and when nothing is waiting to be paid.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quotePaymentUrl(String quotePaymentUrl) {
-            this.quotePaymentUrl = Optional.ofNullable(quotePaymentUrl);
-            return this;
-        }
-
-        /**
-         * <p>Where the customer pays the next unpaid invoice in <code>quote_invoice_ids</code>. Only returned when the quote is read with its customer <code>token</code>. <code>null</code> otherwise, and when nothing is waiting to be paid.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "quote_payment_url", nulls = Nulls.SKIP)
-        public _FinalStage quotePaymentUrl(Optional<String> quotePaymentUrl) {
-            this.quotePaymentUrl = quotePaymentUrl;
-            return this;
-        }
-
-        @java.lang.Override
-        public _FinalStage addAllQuoteInvoiceIds(List<String> quoteInvoiceIds) {
-            if (quoteInvoiceIds != null) {
-                this.quoteInvoiceIds.addAll(quoteInvoiceIds);
-            }
-            return this;
-        }
-
-        @java.lang.Override
-        public _FinalStage addQuoteInvoiceIds(String quoteInvoiceIds) {
-            this.quoteInvoiceIds.add(quoteInvoiceIds);
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter(value = "quote_invoice_ids", nulls = Nulls.SKIP)
-        public _FinalStage quoteInvoiceIds(List<String> quoteInvoiceIds) {
-            this.quoteInvoiceIds.clear();
-            if (quoteInvoiceIds != null) {
-                this.quoteInvoiceIds.addAll(quoteInvoiceIds);
-            }
-            return this;
-        }
-
-        /**
-         * <p>The share of the quote billed as a deposit when the customer signs, such as <code>30</code> for 30%. <code>null</code> when the deposit is a fixed amount or there is none.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteDepositPercentage(Nullable<Double> quoteDepositPercentage) {
-            if (quoteDepositPercentage.isNull()) {
-                this.quoteDepositPercentage = null;
-            } else if (quoteDepositPercentage.isEmpty()) {
-                this.quoteDepositPercentage = Optional.empty();
-            } else {
-                this.quoteDepositPercentage = Optional.of(quoteDepositPercentage.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>The share of the quote billed as a deposit when the customer signs, such as <code>30</code> for 30%. <code>null</code> when the deposit is a fixed amount or there is none.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteDepositPercentage(Double quoteDepositPercentage) {
-            this.quoteDepositPercentage = Optional.ofNullable(quoteDepositPercentage);
-            return this;
-        }
-
-        /**
-         * <p>The share of the quote billed as a deposit when the customer signs, such as <code>30</code> for 30%. <code>null</code> when the deposit is a fixed amount or there is none.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "quote_deposit_percentage", nulls = Nulls.SKIP)
-        public _FinalStage quoteDepositPercentage(Optional<Double> quoteDepositPercentage) {
-            this.quoteDepositPercentage = quoteDepositPercentage;
-            return this;
-        }
-
-        /**
-         * <p>How much is billed as a deposit when the customer signs, before tax. <code>null</code> when the quote has no deposit.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteDepositAmount(Nullable<Money> quoteDepositAmount) {
-            if (quoteDepositAmount.isNull()) {
-                this.quoteDepositAmount = null;
-            } else if (quoteDepositAmount.isEmpty()) {
-                this.quoteDepositAmount = Optional.empty();
-            } else {
-                this.quoteDepositAmount = Optional.of(quoteDepositAmount.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>How much is billed as a deposit when the customer signs, before tax. <code>null</code> when the quote has no deposit.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteDepositAmount(Money quoteDepositAmount) {
-            this.quoteDepositAmount = Optional.ofNullable(quoteDepositAmount);
-            return this;
-        }
-
-        /**
-         * <p>How much is billed as a deposit when the customer signs, before tax. <code>null</code> when the quote has no deposit.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "quote_deposit_amount", nulls = Nulls.SKIP)
-        public _FinalStage quoteDepositAmount(Optional<Money> quoteDepositAmount) {
-            this.quoteDepositAmount = quoteDepositAmount;
-            return this;
-        }
-
-        /**
-         * <p>How much of the quote is not yet billed: its line items before tax, minus every invoice in <code>quote_invoice_ids</code>. <code>null</code> when the invoice was never sent as a quote.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteAmountRemaining(Nullable<Money> quoteAmountRemaining) {
-            if (quoteAmountRemaining.isNull()) {
-                this.quoteAmountRemaining = null;
-            } else if (quoteAmountRemaining.isEmpty()) {
-                this.quoteAmountRemaining = Optional.empty();
-            } else {
-                this.quoteAmountRemaining = Optional.of(quoteAmountRemaining.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>How much of the quote is not yet billed: its line items before tax, minus every invoice in <code>quote_invoice_ids</code>. <code>null</code> when the invoice was never sent as a quote.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteAmountRemaining(Money quoteAmountRemaining) {
-            this.quoteAmountRemaining = Optional.ofNullable(quoteAmountRemaining);
-            return this;
-        }
-
-        /**
-         * <p>How much of the quote is not yet billed: its line items before tax, minus every invoice in <code>quote_invoice_ids</code>. <code>null</code> when the invoice was never sent as a quote.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "quote_amount_remaining", nulls = Nulls.SKIP)
-        public _FinalStage quoteAmountRemaining(Optional<Money> quoteAmountRemaining) {
-            this.quoteAmountRemaining = quoteAmountRemaining;
-            return this;
-        }
-
-        /**
-         * <p>How much of the quote its paid invoices in <code>quote_invoice_ids</code> cover, before tax. <code>null</code> when the invoice was never sent as a quote.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteAmountPaid(Nullable<Money> quoteAmountPaid) {
-            if (quoteAmountPaid.isNull()) {
-                this.quoteAmountPaid = null;
-            } else if (quoteAmountPaid.isEmpty()) {
-                this.quoteAmountPaid = Optional.empty();
-            } else {
-                this.quoteAmountPaid = Optional.of(quoteAmountPaid.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>How much of the quote its paid invoices in <code>quote_invoice_ids</code> cover, before tax. <code>null</code> when the invoice was never sent as a quote.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteAmountPaid(Money quoteAmountPaid) {
-            this.quoteAmountPaid = Optional.ofNullable(quoteAmountPaid);
-            return this;
-        }
-
-        /**
-         * <p>How much of the quote its paid invoices in <code>quote_invoice_ids</code> cover, before tax. <code>null</code> when the invoice was never sent as a quote.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "quote_amount_paid", nulls = Nulls.SKIP)
-        public _FinalStage quoteAmountPaid(Optional<Money> quoteAmountPaid) {
-            this.quoteAmountPaid = quoteAmountPaid;
-            return this;
-        }
-
-        /**
-         * <p>When the customer accepted and signed the quote, as an ISO 8601 timestamp. An edit to the draft clears it, unless the edit changes only <code>recipient_emails</code>. <code>null</code> when the quote was not accepted.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteAcceptedAt(Nullable<String> quoteAcceptedAt) {
-            if (quoteAcceptedAt.isNull()) {
-                this.quoteAcceptedAt = null;
-            } else if (quoteAcceptedAt.isEmpty()) {
-                this.quoteAcceptedAt = Optional.empty();
-            } else {
-                this.quoteAcceptedAt = Optional.of(quoteAcceptedAt.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>When the customer accepted and signed the quote, as an ISO 8601 timestamp. An edit to the draft clears it, unless the edit changes only <code>recipient_emails</code>. <code>null</code> when the quote was not accepted.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage quoteAcceptedAt(String quoteAcceptedAt) {
-            this.quoteAcceptedAt = Optional.ofNullable(quoteAcceptedAt);
-            return this;
-        }
-
-        /**
-         * <p>When the customer accepted and signed the quote, as an ISO 8601 timestamp. An edit to the draft clears it, unless the edit changes only <code>recipient_emails</code>. <code>null</code> when the quote was not accepted.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "quote_accepted_at", nulls = Nulls.SKIP)
-        public _FinalStage quoteAcceptedAt(Optional<String> quoteAcceptedAt) {
-            this.quoteAcceptedAt = quoteAcceptedAt;
+        @JsonSetter(value = "quote", nulls = Nulls.SKIP)
+        public _FinalStage quote(Optional<InvoiceQuote> quote) {
+            this.quote = quote;
             return this;
         }
 
@@ -2758,17 +2075,7 @@ public final class Invoice {
                     paidAt,
                     paymentMethodConfiguration,
                     paymentMethodId,
-                    quoteAcceptedAt,
-                    quoteAmountPaid,
-                    quoteAmountRemaining,
-                    quoteDepositAmount,
-                    quoteDepositPercentage,
-                    quoteInvoiceIds,
-                    quotePaymentUrl,
-                    quoteSentAt,
-                    quoteSignatureUrl,
-                    quoteSignerEmail,
-                    quoteSignerName,
+                    quote,
                     recipientEmails,
                     scheduledChargeAt,
                     scheduledCollectionMethod,
@@ -2815,17 +2122,7 @@ public final class Invoice {
                     || key.equalsIgnoreCase("paid_at")
                     || key.equalsIgnoreCase("payment_method_configuration")
                     || key.equalsIgnoreCase("payment_method_id")
-                    || key.equalsIgnoreCase("quote_accepted_at")
-                    || key.equalsIgnoreCase("quote_amount_paid")
-                    || key.equalsIgnoreCase("quote_amount_remaining")
-                    || key.equalsIgnoreCase("quote_deposit_amount")
-                    || key.equalsIgnoreCase("quote_deposit_percentage")
-                    || key.equalsIgnoreCase("quote_invoice_ids")
-                    || key.equalsIgnoreCase("quote_payment_url")
-                    || key.equalsIgnoreCase("quote_sent_at")
-                    || key.equalsIgnoreCase("quote_signature_url")
-                    || key.equalsIgnoreCase("quote_signer_email")
-                    || key.equalsIgnoreCase("quote_signer_name")
+                    || key.equalsIgnoreCase("quote")
                     || key.equalsIgnoreCase("recipient_emails")
                     || key.equalsIgnoreCase("scheduled_charge_at")
                     || key.equalsIgnoreCase("scheduled_collection_method")

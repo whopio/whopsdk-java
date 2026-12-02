@@ -1624,6 +1624,7 @@ src/main/java/com/whop/api/resources/invoices/types/PostInvoiceVoidedPayload.jav
 src/main/java/com/whop/api/resources/invoices/types/PostInvoiceVoidedPayloadApiVersion.java
 src/main/java/com/whop/api/resources/invoices/types/PostInvoiceVoidedPayloadType.java
 src/main/java/com/whop/api/resources/invoices/types/SendInvoicesRequestCollectionMethod.java
+src/main/java/com/whop/api/resources/invoices/types/SendInvoicesRequestQuote.java
 src/main/java/com/whop/api/resources/invoices/types/SendInvoicesRequestSendAs.java
 src/main/java/com/whop/api/resources/invoices/types/UpdateInvoicesRequestBillingAddress.java
 src/main/java/com/whop/api/resources/invoices/types/UpdateInvoicesRequestItemsItem.java
@@ -4002,6 +4003,7 @@ src/main/java/com/whop/api/types/InvoiceLegacyUser.java
 src/main/java/com/whop/api/types/InvoiceLineItem.java
 src/main/java/com/whop/api/types/InvoiceObject.java
 src/main/java/com/whop/api/types/InvoicePdf.java
+src/main/java/com/whop/api/types/InvoiceQuote.java
 src/main/java/com/whop/api/types/InvoiceScheduledCollectionMethod.java
 src/main/java/com/whop/api/types/InvoiceSend.java
 src/main/java/com/whop/api/types/InvoiceSendKind.java

@@ -16,6 +16,7 @@ import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.invoices.types.SendInvoicesRequestCollectionMethod;
+import com.whop.api.resources.invoices.types.SendInvoicesRequestQuote;
 import com.whop.api.resources.invoices.types.SendInvoicesRequestSendAs;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -32,9 +33,7 @@ public final class SendInvoicesRequest {
 
     private final Optional<String> message;
 
-    private final Optional<Double> quoteDepositAmount;
-
-    private final Optional<Double> quoteDepositPercentage;
+    private final Optional<SendInvoicesRequestQuote> quote;
 
     private final Optional<SendInvoicesRequestSendAs> sendAs;
 
@@ -46,16 +45,14 @@ public final class SendInvoicesRequest {
             Optional<OffsetDateTime> chargeAt,
             Optional<SendInvoicesRequestCollectionMethod> collectionMethod,
             Optional<String> message,
-            Optional<Double> quoteDepositAmount,
-            Optional<Double> quoteDepositPercentage,
+            Optional<SendInvoicesRequestQuote> quote,
             Optional<SendInvoicesRequestSendAs> sendAs,
             Optional<OffsetDateTime> sendAt,
             Map<String, Object> additionalProperties) {
         this.chargeAt = chargeAt;
         this.collectionMethod = collectionMethod;
         this.message = message;
-        this.quoteDepositAmount = quoteDepositAmount;
-        this.quoteDepositPercentage = quoteDepositPercentage;
+        this.quote = quote;
         this.sendAs = sendAs;
         this.sendAt = sendAt;
         this.additionalProperties = additionalProperties;
@@ -95,25 +92,14 @@ public final class SendInvoicesRequest {
     }
 
     /**
-     * @return A fixed amount in the invoice's currency to bill as a deposit when the customer signs, such as <code>200</code> for $200.00. It must be less than the quote total. Mutually exclusive with <code>quote_deposit_percentage</code>. Only with <code>send_as</code> set to <code>quote</code>.
+     * @return The quote's deposit. Only with <code>send_as</code> set to <code>quote</code>. Left out or <code>null</code>, a quote sent again keeps its deposit.
      */
     @JsonIgnore
-    public Optional<Double> getQuoteDepositAmount() {
-        if (quoteDepositAmount == null) {
+    public Optional<SendInvoicesRequestQuote> getQuote() {
+        if (quote == null) {
             return Optional.empty();
         }
-        return quoteDepositAmount;
-    }
-
-    /**
-     * @return The share of the quote to bill as a deposit when the customer signs, such as <code>30</code> for 30%. The customer is then taken to pay it. Only with <code>send_as</code> set to <code>quote</code>.
-     */
-    @JsonIgnore
-    public Optional<Double> getQuoteDepositPercentage() {
-        if (quoteDepositPercentage == null) {
-            return Optional.empty();
-        }
-        return quoteDepositPercentage;
+        return quote;
     }
 
     /**
@@ -154,15 +140,9 @@ public final class SendInvoicesRequest {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("quote_deposit_amount")
-    private Optional<Double> _getQuoteDepositAmount() {
-        return quoteDepositAmount;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("quote_deposit_percentage")
-    private Optional<Double> _getQuoteDepositPercentage() {
-        return quoteDepositPercentage;
+    @JsonProperty("quote")
+    private Optional<SendInvoicesRequestQuote> _getQuote() {
+        return quote;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -186,22 +166,14 @@ public final class SendInvoicesRequest {
         return chargeAt.equals(other.chargeAt)
                 && collectionMethod.equals(other.collectionMethod)
                 && message.equals(other.message)
-                && quoteDepositAmount.equals(other.quoteDepositAmount)
-                && quoteDepositPercentage.equals(other.quoteDepositPercentage)
+                && quote.equals(other.quote)
                 && sendAs.equals(other.sendAs)
                 && sendAt.equals(other.sendAt);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(
-                this.chargeAt,
-                this.collectionMethod,
-                this.message,
-                this.quoteDepositAmount,
-                this.quoteDepositPercentage,
-                this.sendAs,
-                this.sendAt);
+        return Objects.hash(this.chargeAt, this.collectionMethod, this.message, this.quote, this.sendAs, this.sendAt);
     }
 
     @java.lang.Override
@@ -221,9 +193,7 @@ public final class SendInvoicesRequest {
 
         private Optional<String> message = Optional.empty();
 
-        private Optional<Double> quoteDepositAmount = Optional.empty();
-
-        private Optional<Double> quoteDepositPercentage = Optional.empty();
+        private Optional<SendInvoicesRequestQuote> quote = Optional.empty();
 
         private Optional<SendInvoicesRequestSendAs> sendAs = Optional.empty();
 
@@ -237,8 +207,7 @@ public final class SendInvoicesRequest {
             chargeAt(other.getChargeAt());
             collectionMethod(other.getCollectionMethod());
             message(other.getMessage());
-            quoteDepositAmount(other.getQuoteDepositAmount());
-            quoteDepositPercentage(other.getQuoteDepositPercentage());
+            quote(other.getQuote());
             sendAs(other.getSendAs());
             sendAt(other.getSendAt());
             return this;
@@ -320,51 +289,26 @@ public final class SendInvoicesRequest {
         }
 
         /**
-         * <p>A fixed amount in the invoice's currency to bill as a deposit when the customer signs, such as <code>200</code> for $200.00. It must be less than the quote total. Mutually exclusive with <code>quote_deposit_percentage</code>. Only with <code>send_as</code> set to <code>quote</code>.</p>
+         * <p>The quote's deposit. Only with <code>send_as</code> set to <code>quote</code>. Left out or <code>null</code>, a quote sent again keeps its deposit.</p>
          */
-        @JsonSetter(value = "quote_deposit_amount", nulls = Nulls.SKIP)
-        public Builder quoteDepositAmount(Optional<Double> quoteDepositAmount) {
-            this.quoteDepositAmount = quoteDepositAmount;
+        @JsonSetter(value = "quote", nulls = Nulls.SKIP)
+        public Builder quote(Optional<SendInvoicesRequestQuote> quote) {
+            this.quote = quote;
             return this;
         }
 
-        public Builder quoteDepositAmount(Double quoteDepositAmount) {
-            this.quoteDepositAmount = Optional.ofNullable(quoteDepositAmount);
+        public Builder quote(SendInvoicesRequestQuote quote) {
+            this.quote = Optional.ofNullable(quote);
             return this;
         }
 
-        public Builder quoteDepositAmount(Nullable<Double> quoteDepositAmount) {
-            if (quoteDepositAmount.isNull()) {
-                this.quoteDepositAmount = null;
-            } else if (quoteDepositAmount.isEmpty()) {
-                this.quoteDepositAmount = Optional.empty();
+        public Builder quote(Nullable<SendInvoicesRequestQuote> quote) {
+            if (quote.isNull()) {
+                this.quote = null;
+            } else if (quote.isEmpty()) {
+                this.quote = Optional.empty();
             } else {
-                this.quoteDepositAmount = Optional.of(quoteDepositAmount.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>The share of the quote to bill as a deposit when the customer signs, such as <code>30</code> for 30%. The customer is then taken to pay it. Only with <code>send_as</code> set to <code>quote</code>.</p>
-         */
-        @JsonSetter(value = "quote_deposit_percentage", nulls = Nulls.SKIP)
-        public Builder quoteDepositPercentage(Optional<Double> quoteDepositPercentage) {
-            this.quoteDepositPercentage = quoteDepositPercentage;
-            return this;
-        }
-
-        public Builder quoteDepositPercentage(Double quoteDepositPercentage) {
-            this.quoteDepositPercentage = Optional.ofNullable(quoteDepositPercentage);
-            return this;
-        }
-
-        public Builder quoteDepositPercentage(Nullable<Double> quoteDepositPercentage) {
-            if (quoteDepositPercentage.isNull()) {
-                this.quoteDepositPercentage = null;
-            } else if (quoteDepositPercentage.isEmpty()) {
-                this.quoteDepositPercentage = Optional.empty();
-            } else {
-                this.quoteDepositPercentage = Optional.of(quoteDepositPercentage.get());
+                this.quote = Optional.of(quote.get());
             }
             return this;
         }
@@ -410,14 +354,7 @@ public final class SendInvoicesRequest {
 
         public SendInvoicesRequest build() {
             return new SendInvoicesRequest(
-                    chargeAt,
-                    collectionMethod,
-                    message,
-                    quoteDepositAmount,
-                    quoteDepositPercentage,
-                    sendAs,
-                    sendAt,
-                    additionalProperties);
+                    chargeAt, collectionMethod, message, quote, sendAs, sendAt, additionalProperties);
         }
 
         @JsonAnySetter
@@ -425,8 +362,7 @@ public final class SendInvoicesRequest {
             if (key.equalsIgnoreCase("charge_at")
                     || key.equalsIgnoreCase("collection_method")
                     || key.equalsIgnoreCase("message")
-                    || key.equalsIgnoreCase("quote_deposit_amount")
-                    || key.equalsIgnoreCase("quote_deposit_percentage")
+                    || key.equalsIgnoreCase("quote")
                     || key.equalsIgnoreCase("send_as")
                     || key.equalsIgnoreCase("send_at")) {
                 return;

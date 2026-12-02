@@ -24983,15 +24983,7 @@ client.invoices().send(
 <dl>
 <dd>
 
-**quoteDepositAmount:** `Optional<Double>` — A fixed amount in the invoice's currency to bill as a deposit when the customer signs, such as `200` for $200.00. It must be less than the quote total. Mutually exclusive with `quote_deposit_percentage`. Only with `send_as` set to `quote`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**quoteDepositPercentage:** `Optional<Double>` — The share of the quote to bill as a deposit when the customer signs, such as `30` for 30%. The customer is then taken to pay it. Only with `send_as` set to `quote`.
+**quote:** `Optional<SendInvoicesRequestQuote>` — The quote's deposit. Only with `send_as` set to `quote`. Left out or `null`, a quote sent again keeps its deposit.
     
 </dd>
 </dl>

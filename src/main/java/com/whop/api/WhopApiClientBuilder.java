@@ -37,7 +37,7 @@ public class WhopApiClientBuilder {
 
     private String token = null;
 
-    private String apiVersionDate = "2026-11-30";
+    private String apiVersionDate = "2026-12-01";
 
     private String idempotencyKey = null;
 
