@@ -177,6 +177,13 @@ public class RawBusinessesClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "earning_partner_id", request.getEarningPartnerId().get(), false);
         }
+        if (request.getEarningPartnerIds().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl,
+                    "earning_partner_ids",
+                    request.getEarningPartnerIds().get(),
+                    true);
+        }
         if (requestOptions != null) {
             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                 httpUrl.addQueryParameter(_key, _value);

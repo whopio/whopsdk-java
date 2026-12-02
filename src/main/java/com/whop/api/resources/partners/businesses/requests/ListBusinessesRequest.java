@@ -17,7 +17,9 @@ import com.whop.api.resources.partners.businesses.types.ListBusinessesRequestDir
 import com.whop.api.resources.partners.businesses.types.ListBusinessesRequestOrder;
 import com.whop.api.resources.partners.businesses.types.ListBusinessesRequestStatus;
 import com.whop.api.resources.partners.businesses.types.ListBusinessesRequestTier;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -25,6 +27,8 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ListBusinessesRequest.Builder.class)
 public final class ListBusinessesRequest {
+    private final Optional<List<String>> earningPartnerIds;
+
     private final Optional<String> referringAccountId;
 
     private final Optional<ListBusinessesRequestAdvanceStatus> advanceStatus;
@@ -70,6 +74,7 @@ public final class ListBusinessesRequest {
     private final Map<String, Object> additionalProperties;
 
     private ListBusinessesRequest(
+            Optional<List<String>> earningPartnerIds,
             Optional<String> referringAccountId,
             Optional<ListBusinessesRequestAdvanceStatus> advanceStatus,
             Optional<ListBusinessesRequestStatus> status,
@@ -92,6 +97,7 @@ public final class ListBusinessesRequest {
             Optional<String> businessPrefixQuery,
             Optional<String> earningPartnerId,
             Map<String, Object> additionalProperties) {
+        this.earningPartnerIds = earningPartnerIds;
         this.referringAccountId = referringAccountId;
         this.advanceStatus = advanceStatus;
         this.status = status;
@@ -114,6 +120,14 @@ public final class ListBusinessesRequest {
         this.businessPrefixQuery = businessPrefixQuery;
         this.earningPartnerId = earningPartnerId;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Only the referrals these team members made, plus the ones they were added to as deal participants. User IDs, prefixed <code>user_</code>. Repeat the parameter for each one. Combines with <code>earning_partner_id</code>, up to 20 in all. With more than one, each referral's earnings read at the caller's own share, not a team member's cut. Requires <code>referring_account_id</code>.
+     */
+    @JsonProperty("earning_partner_ids")
+    public Optional<List<String>> getEarningPartnerIds() {
+        return earningPartnerIds;
     }
 
     /**
@@ -296,7 +310,8 @@ public final class ListBusinessesRequest {
     }
 
     private boolean equalTo(ListBusinessesRequest other) {
-        return referringAccountId.equals(other.referringAccountId)
+        return earningPartnerIds.equals(other.earningPartnerIds)
+                && referringAccountId.equals(other.referringAccountId)
                 && advanceStatus.equals(other.advanceStatus)
                 && status.equals(other.status)
                 && hasEarnings.equals(other.hasEarnings)
@@ -322,6 +337,7 @@ public final class ListBusinessesRequest {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.earningPartnerIds,
                 this.referringAccountId,
                 this.advanceStatus,
                 this.status,
@@ -356,6 +372,8 @@ public final class ListBusinessesRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<List<String>> earningPartnerIds = Optional.empty();
+
         private Optional<String> referringAccountId = Optional.empty();
 
         private Optional<ListBusinessesRequestAdvanceStatus> advanceStatus = Optional.empty();
@@ -403,6 +421,7 @@ public final class ListBusinessesRequest {
         private Builder() {}
 
         public Builder from(ListBusinessesRequest other) {
+            earningPartnerIds(other.getEarningPartnerIds());
             referringAccountId(other.getReferringAccountId());
             advanceStatus(other.getAdvanceStatus());
             status(other.getStatus());
@@ -424,6 +443,25 @@ public final class ListBusinessesRequest {
             tier(other.getTier());
             businessPrefixQuery(other.getBusinessPrefixQuery());
             earningPartnerId(other.getEarningPartnerId());
+            return this;
+        }
+
+        /**
+         * <p>Only the referrals these team members made, plus the ones they were added to as deal participants. User IDs, prefixed <code>user_</code>. Repeat the parameter for each one. Combines with <code>earning_partner_id</code>, up to 20 in all. With more than one, each referral's earnings read at the caller's own share, not a team member's cut. Requires <code>referring_account_id</code>.</p>
+         */
+        @JsonSetter(value = "earning_partner_ids", nulls = Nulls.SKIP)
+        public Builder earningPartnerIds(Optional<List<String>> earningPartnerIds) {
+            this.earningPartnerIds = earningPartnerIds;
+            return this;
+        }
+
+        public Builder earningPartnerIds(List<String> earningPartnerIds) {
+            this.earningPartnerIds = Optional.ofNullable(earningPartnerIds);
+            return this;
+        }
+
+        public Builder earningPartnerIds(String earningPartnerIds) {
+            this.earningPartnerIds = Optional.of(Collections.singletonList(earningPartnerIds));
             return this;
         }
 
@@ -723,6 +761,7 @@ public final class ListBusinessesRequest {
 
         public ListBusinessesRequest build() {
             return new ListBusinessesRequest(
+                    earningPartnerIds,
                     referringAccountId,
                     advanceStatus,
                     status,
@@ -749,7 +788,8 @@ public final class ListBusinessesRequest {
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("referring_account_id")
+            if (key.equalsIgnoreCase("earning_partner_ids")
+                    || key.equalsIgnoreCase("referring_account_id")
                     || key.equalsIgnoreCase("advance_status")
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("has_earnings")
