@@ -219,6 +219,13 @@ src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreference
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestFeedbackOptionsItem.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestFeedbackOptionsItemCategory.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestMerchantOfRecord.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestPosReceipt.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestPosReceiptLogo.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestPosReceiptLogoSize.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestPosReceiptLogoStyle.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestPosReceiptPaperWidth.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestPosReceiptQrCodesItem.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestPosReceiptQrCodesItemType.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestPreferredSettlementCurrency.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestSubscriptionFailureBehavior.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponse.java
@@ -4515,6 +4522,13 @@ src/main/java/com/whop/api/types/PlanThreeDsLevel.java
 src/main/java/com/whop/api/types/PlanThreeDsLevels.java
 src/main/java/com/whop/api/types/PlanTypes.java
 src/main/java/com/whop/api/types/PlanVisibility.java
+src/main/java/com/whop/api/types/PosReceiptLogo.java
+src/main/java/com/whop/api/types/PosReceiptLogoSize.java
+src/main/java/com/whop/api/types/PosReceiptLogoStyle.java
+src/main/java/com/whop/api/types/PosReceiptPreferences.java
+src/main/java/com/whop/api/types/PosReceiptPreferencesPaperWidth.java
+src/main/java/com/whop/api/types/PosReceiptQrCode.java
+src/main/java/com/whop/api/types/PosReceiptQrCodeType.java
 src/main/java/com/whop/api/types/Product.java
 src/main/java/com/whop/api/types/ProductAffiliate.java
 src/main/java/com/whop/api/types/ProductAffiliateStatus.java

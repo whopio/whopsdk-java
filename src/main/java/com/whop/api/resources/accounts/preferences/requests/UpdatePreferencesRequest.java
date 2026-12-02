@@ -25,6 +25,7 @@ import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesReques
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestEconomicIntelligenceDurationKey;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestFeedbackOptionsItem;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestMerchantOfRecord;
+import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestPosReceipt;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestPreferredSettlementCurrency;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestSubscriptionFailureBehavior;
 import java.util.HashMap;
@@ -76,6 +77,8 @@ public final class UpdatePreferencesRequest {
 
     private final Optional<Boolean> offSessionPaymentRules;
 
+    private final Optional<UpdatePreferencesRequestPosReceipt> posReceipt;
+
     private final Optional<UpdatePreferencesRequestPreferredSettlementCurrency> preferredSettlementCurrency;
 
     private final Optional<Boolean> renewalReminderEmails;
@@ -111,6 +114,7 @@ public final class UpdatePreferencesRequest {
             Optional<List<UpdatePreferencesRequestFeedbackOptionsItem>> feedbackOptions,
             Optional<UpdatePreferencesRequestMerchantOfRecord> merchantOfRecord,
             Optional<Boolean> offSessionPaymentRules,
+            Optional<UpdatePreferencesRequestPosReceipt> posReceipt,
             Optional<UpdatePreferencesRequestPreferredSettlementCurrency> preferredSettlementCurrency,
             Optional<Boolean> renewalReminderEmails,
             Optional<Boolean> reviewRequestEmails,
@@ -138,6 +142,7 @@ public final class UpdatePreferencesRequest {
         this.feedbackOptions = feedbackOptions;
         this.merchantOfRecord = merchantOfRecord;
         this.offSessionPaymentRules = offSessionPaymentRules;
+        this.posReceipt = posReceipt;
         this.preferredSettlementCurrency = preferredSettlementCurrency;
         this.renewalReminderEmails = renewalReminderEmails;
         this.reviewRequestEmails = reviewRequestEmails;
@@ -311,6 +316,14 @@ public final class UpdatePreferencesRequest {
     }
 
     /**
+     * @return Receipt that every register of the account's point of sale prints. Requires the <code>company:manage_checkout</code> scope on your API key.
+     */
+    @JsonProperty("pos_receipt")
+    public Optional<UpdatePreferencesRequestPosReceipt> getPosReceipt() {
+        return posReceipt;
+    }
+
+    /**
      * @return Settle every new sale into this currency, regardless of the plan's currency or what the buyer paid in; sales converted this way carry an additional 0.5% FX fee. Pass <code>null</code> to go back to settling each sale in its plan's currency. Changing it never converts money already in your balances, and it can change at most once a day (see <code>preferred_settlement_currency_changeable_at</code>). Requires the <code>payout:account:update</code> scope on your API key.
      */
     @JsonIgnore
@@ -405,6 +418,7 @@ public final class UpdatePreferencesRequest {
                 && feedbackOptions.equals(other.feedbackOptions)
                 && merchantOfRecord.equals(other.merchantOfRecord)
                 && offSessionPaymentRules.equals(other.offSessionPaymentRules)
+                && posReceipt.equals(other.posReceipt)
                 && preferredSettlementCurrency.equals(other.preferredSettlementCurrency)
                 && renewalReminderEmails.equals(other.renewalReminderEmails)
                 && reviewRequestEmails.equals(other.reviewRequestEmails)
@@ -436,6 +450,7 @@ public final class UpdatePreferencesRequest {
                 this.feedbackOptions,
                 this.merchantOfRecord,
                 this.offSessionPaymentRules,
+                this.posReceipt,
                 this.preferredSettlementCurrency,
                 this.renewalReminderEmails,
                 this.reviewRequestEmails,
@@ -498,6 +513,8 @@ public final class UpdatePreferencesRequest {
 
         private Optional<Boolean> offSessionPaymentRules = Optional.empty();
 
+        private Optional<UpdatePreferencesRequestPosReceipt> posReceipt = Optional.empty();
+
         private Optional<UpdatePreferencesRequestPreferredSettlementCurrency> preferredSettlementCurrency =
                 Optional.empty();
 
@@ -537,6 +554,7 @@ public final class UpdatePreferencesRequest {
             feedbackOptions(other.getFeedbackOptions());
             merchantOfRecord(other.getMerchantOfRecord());
             offSessionPaymentRules(other.getOffSessionPaymentRules());
+            posReceipt(other.getPosReceipt());
             preferredSettlementCurrency(other.getPreferredSettlementCurrency());
             renewalReminderEmails(other.getRenewalReminderEmails());
             reviewRequestEmails(other.getReviewRequestEmails());
@@ -844,6 +862,20 @@ public final class UpdatePreferencesRequest {
         }
 
         /**
+         * <p>Receipt that every register of the account's point of sale prints. Requires the <code>company:manage_checkout</code> scope on your API key.</p>
+         */
+        @JsonSetter(value = "pos_receipt", nulls = Nulls.SKIP)
+        public Builder posReceipt(Optional<UpdatePreferencesRequestPosReceipt> posReceipt) {
+            this.posReceipt = posReceipt;
+            return this;
+        }
+
+        public Builder posReceipt(UpdatePreferencesRequestPosReceipt posReceipt) {
+            this.posReceipt = Optional.ofNullable(posReceipt);
+            return this;
+        }
+
+        /**
          * <p>Settle every new sale into this currency, regardless of the plan's currency or what the buyer paid in; sales converted this way carry an additional 0.5% FX fee. Pass <code>null</code> to go back to settling each sale in its plan's currency. Changing it never converts money already in your balances, and it can change at most once a day (see <code>preferred_settlement_currency_changeable_at</code>). Requires the <code>payout:account:update</code> scope on your API key.</p>
          */
         @JsonSetter(value = "preferred_settlement_currency", nulls = Nulls.SKIP)
@@ -965,6 +997,7 @@ public final class UpdatePreferencesRequest {
                     feedbackOptions,
                     merchantOfRecord,
                     offSessionPaymentRules,
+                    posReceipt,
                     preferredSettlementCurrency,
                     renewalReminderEmails,
                     reviewRequestEmails,
@@ -996,6 +1029,7 @@ public final class UpdatePreferencesRequest {
                     || key.equalsIgnoreCase("feedback_options")
                     || key.equalsIgnoreCase("merchant_of_record")
                     || key.equalsIgnoreCase("off_session_payment_rules")
+                    || key.equalsIgnoreCase("pos_receipt")
                     || key.equalsIgnoreCase("preferred_settlement_currency")
                     || key.equalsIgnoreCase("renewal_reminder_emails")
                     || key.equalsIgnoreCase("review_request_emails")

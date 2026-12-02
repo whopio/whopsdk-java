@@ -18,6 +18,7 @@ import com.whop.api.core.ObjectMappers;
 import com.whop.api.types.AccountAffiliateProgram;
 import com.whop.api.types.CardSurchargePreferences;
 import com.whop.api.types.CustomerTrackingPreferences;
+import com.whop.api.types.PosReceiptPreferences;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -82,6 +83,8 @@ public final class UpdatePreferencesResponse {
 
     private final boolean offSessionPaymentRules;
 
+    private final PosReceiptPreferences posReceipt;
+
     private final Optional<UpdatePreferencesResponsePreferredSettlementCurrency> preferredSettlementCurrency;
 
     private final Optional<String> preferredSettlementCurrencyChangeableAt;
@@ -125,6 +128,7 @@ public final class UpdatePreferencesResponse {
             List<UpdatePreferencesResponseFeedbackOptionsItem> feedbackOptions,
             Optional<UpdatePreferencesResponseMerchantOfRecord> merchantOfRecord,
             boolean offSessionPaymentRules,
+            PosReceiptPreferences posReceipt,
             Optional<UpdatePreferencesResponsePreferredSettlementCurrency> preferredSettlementCurrency,
             Optional<String> preferredSettlementCurrencyChangeableAt,
             boolean renewalReminderEmails,
@@ -159,6 +163,7 @@ public final class UpdatePreferencesResponse {
         this.feedbackOptions = feedbackOptions;
         this.merchantOfRecord = merchantOfRecord;
         this.offSessionPaymentRules = offSessionPaymentRules;
+        this.posReceipt = posReceipt;
         this.preferredSettlementCurrency = preferredSettlementCurrency;
         this.preferredSettlementCurrencyChangeableAt = preferredSettlementCurrencyChangeableAt;
         this.renewalReminderEmails = renewalReminderEmails;
@@ -403,6 +408,14 @@ public final class UpdatePreferencesResponse {
     }
 
     /**
+     * @return The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set.
+     */
+    @JsonProperty("pos_receipt")
+    public PosReceiptPreferences getPosReceipt() {
+        return posReceipt;
+    }
+
+    /**
      * @return Lowercase ISO currency code every new sale settles into, regardless of the plan's currency or what the buyer paid in. Sales converted this way carry an additional 0.5% FX fee. <code>null</code> when the account settles each sale in its plan's currency.
      */
     @JsonIgnore
@@ -581,6 +594,7 @@ public final class UpdatePreferencesResponse {
                 && feedbackOptions.equals(other.feedbackOptions)
                 && merchantOfRecord.equals(other.merchantOfRecord)
                 && offSessionPaymentRules == other.offSessionPaymentRules
+                && posReceipt.equals(other.posReceipt)
                 && preferredSettlementCurrency.equals(other.preferredSettlementCurrency)
                 && preferredSettlementCurrencyChangeableAt.equals(other.preferredSettlementCurrencyChangeableAt)
                 && renewalReminderEmails == other.renewalReminderEmails
@@ -619,6 +633,7 @@ public final class UpdatePreferencesResponse {
                 this.feedbackOptions,
                 this.merchantOfRecord,
                 this.offSessionPaymentRules,
+                this.posReceipt,
                 this.preferredSettlementCurrency,
                 this.preferredSettlementCurrencyChangeableAt,
                 this.renewalReminderEmails,
@@ -742,7 +757,14 @@ public final class UpdatePreferencesResponse {
         /**
          * <p>Whether all active account payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope to change.</p>
          */
-        RenewalReminderEmailsStage offSessionPaymentRules(boolean offSessionPaymentRules);
+        PosReceiptStage offSessionPaymentRules(boolean offSessionPaymentRules);
+    }
+
+    public interface PosReceiptStage {
+        /**
+         * <p>The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set.</p>
+         */
+        RenewalReminderEmailsStage posReceipt(@NotNull PosReceiptPreferences posReceipt);
     }
 
     public interface RenewalReminderEmailsStage {
@@ -938,6 +960,7 @@ public final class UpdatePreferencesResponse {
                     EconomicIntelligenceAutoRenewStage,
                     FailedPaymentEmailsStage,
                     OffSessionPaymentRulesStage,
+                    PosReceiptStage,
                     RenewalReminderEmailsStage,
                     ReviewRequestEmailsStage,
                     SubscriptionFailureBehaviorStage,
@@ -971,6 +994,8 @@ public final class UpdatePreferencesResponse {
         private boolean failedPaymentEmails;
 
         private boolean offSessionPaymentRules;
+
+        private PosReceiptPreferences posReceipt;
 
         private boolean renewalReminderEmails;
 
@@ -1043,6 +1068,7 @@ public final class UpdatePreferencesResponse {
             feedbackOptions(other.getFeedbackOptions());
             merchantOfRecord(other.getMerchantOfRecord());
             offSessionPaymentRules(other.getOffSessionPaymentRules());
+            posReceipt(other.getPosReceipt());
             preferredSettlementCurrency(other.getPreferredSettlementCurrency());
             preferredSettlementCurrencyChangeableAt(other.getPreferredSettlementCurrencyChangeableAt());
             renewalReminderEmails(other.getRenewalReminderEmails());
@@ -1218,8 +1244,19 @@ public final class UpdatePreferencesResponse {
          */
         @java.lang.Override
         @JsonSetter("off_session_payment_rules")
-        public RenewalReminderEmailsStage offSessionPaymentRules(boolean offSessionPaymentRules) {
+        public PosReceiptStage offSessionPaymentRules(boolean offSessionPaymentRules) {
             this.offSessionPaymentRules = offSessionPaymentRules;
+            return this;
+        }
+
+        /**
+         * <p>The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("pos_receipt")
+        public RenewalReminderEmailsStage posReceipt(@NotNull PosReceiptPreferences posReceipt) {
+            this.posReceipt = Objects.requireNonNull(posReceipt, "posReceipt must not be null");
             return this;
         }
 
@@ -1839,6 +1876,7 @@ public final class UpdatePreferencesResponse {
                     feedbackOptions,
                     merchantOfRecord,
                     offSessionPaymentRules,
+                    posReceipt,
                     preferredSettlementCurrency,
                     preferredSettlementCurrencyChangeableAt,
                     renewalReminderEmails,
@@ -1877,6 +1915,7 @@ public final class UpdatePreferencesResponse {
                     || key.equalsIgnoreCase("feedback_options")
                     || key.equalsIgnoreCase("merchant_of_record")
                     || key.equalsIgnoreCase("off_session_payment_rules")
+                    || key.equalsIgnoreCase("pos_receipt")
                     || key.equalsIgnoreCase("preferred_settlement_currency")
                     || key.equalsIgnoreCase("preferred_settlement_currency_changeable_at")
                     || key.equalsIgnoreCase("renewal_reminder_emails")
