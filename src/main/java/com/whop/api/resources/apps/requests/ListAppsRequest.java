@@ -168,7 +168,7 @@ public final class ListAppsRequest {
     }
 
     /**
-     * @return Only return apps whose <code>product_category</code> sits under this business type in Whop's business taxonomy, such as <code>services</code>. An unknown business type is rejected.
+     * @return Only return apps whose <code>product_category</code> sits under this business type in Whop's business taxonomy, such as <code>services</code>. A blueprint whose <code>product_category</code> sits under several is returned under its account's <code>business_type</code> when that is one of them. An unknown business type is rejected.
      */
     @JsonProperty("business_type")
     public Optional<String> getBusinessType() {
@@ -488,7 +488,7 @@ public final class ListAppsRequest {
         }
 
         /**
-         * <p>Only return apps whose <code>product_category</code> sits under this business type in Whop's business taxonomy, such as <code>services</code>. An unknown business type is rejected.</p>
+         * <p>Only return apps whose <code>product_category</code> sits under this business type in Whop's business taxonomy, such as <code>services</code>. A blueprint whose <code>product_category</code> sits under several is returned under its account's <code>business_type</code> when that is one of them. An unknown business type is rejected.</p>
          */
         @JsonSetter(value = "business_type", nulls = Nulls.SKIP)
         public Builder businessType(Optional<String> businessType) {
