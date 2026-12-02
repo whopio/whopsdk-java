@@ -29,6 +29,8 @@ import org.jetbrains.annotations.NotNull;
 public final class AdCampaign {
     private final Optional<StorefrontAccount> account;
 
+    private final List<AdsCertification> accountAdsCertifications;
+
     private final double addedToCartValue;
 
     private final double addedToCarts;
@@ -163,6 +165,7 @@ public final class AdCampaign {
 
     private AdCampaign(
             Optional<StorefrontAccount> account,
+            List<AdsCertification> accountAdsCertifications,
             double addedToCartValue,
             double addedToCarts,
             Optional<Double> budgetAmount,
@@ -230,6 +233,7 @@ public final class AdCampaign {
             double viewedContents,
             Map<String, Object> additionalProperties) {
         this.account = account;
+        this.accountAdsCertifications = accountAdsCertifications;
         this.addedToCartValue = addedToCartValue;
         this.addedToCarts = addedToCarts;
         this.budgetAmount = budgetAmount;
@@ -307,6 +311,11 @@ public final class AdCampaign {
             return Optional.empty();
         }
         return account;
+    }
+
+    @JsonProperty("account_ads_certifications")
+    public List<AdsCertification> getAccountAdsCertifications() {
+        return accountAdsCertifications;
     }
 
     /**
@@ -1076,6 +1085,7 @@ public final class AdCampaign {
 
     private boolean equalTo(AdCampaign other) {
         return account.equals(other.account)
+                && accountAdsCertifications.equals(other.accountAdsCertifications)
                 && addedToCartValue == other.addedToCartValue
                 && addedToCarts == other.addedToCarts
                 && budgetAmount.equals(other.budgetAmount)
@@ -1147,6 +1157,7 @@ public final class AdCampaign {
     public int hashCode() {
         return Objects.hash(
                 this.account,
+                this.accountAdsCertifications,
                 this.addedToCartValue,
                 this.addedToCarts,
                 this.budgetAmount,
@@ -1485,6 +1496,12 @@ public final class AdCampaign {
         _FinalStage account(StorefrontAccount account);
 
         _FinalStage account(Nullable<StorefrontAccount> account);
+
+        _FinalStage accountAdsCertifications(List<AdsCertification> accountAdsCertifications);
+
+        _FinalStage addAccountAdsCertifications(AdsCertification accountAdsCertifications);
+
+        _FinalStage addAllAccountAdsCertifications(List<AdsCertification> accountAdsCertifications);
 
         /**
          * <p>The campaign's budget in USD, which is what it is stored and billed in. <code>null</code> when each ad group sets its own budget instead.</p>
@@ -1919,6 +1936,8 @@ public final class AdCampaign {
 
         private Optional<Double> budgetAmount = Optional.empty();
 
+        private List<AdsCertification> accountAdsCertifications = new ArrayList<>();
+
         private Optional<StorefrontAccount> account = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -1928,6 +1947,7 @@ public final class AdCampaign {
         @java.lang.Override
         public Builder from(AdCampaign other) {
             account(other.getAccount());
+            accountAdsCertifications(other.getAccountAdsCertifications());
             addedToCartValue(other.getAddedToCartValue());
             addedToCarts(other.getAddedToCarts());
             budgetAmount(other.getBudgetAmount());
@@ -3435,6 +3455,30 @@ public final class AdCampaign {
             return this;
         }
 
+        @java.lang.Override
+        public _FinalStage addAllAccountAdsCertifications(List<AdsCertification> accountAdsCertifications) {
+            if (accountAdsCertifications != null) {
+                this.accountAdsCertifications.addAll(accountAdsCertifications);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addAccountAdsCertifications(AdsCertification accountAdsCertifications) {
+            this.accountAdsCertifications.add(accountAdsCertifications);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "account_ads_certifications", nulls = Nulls.SKIP)
+        public _FinalStage accountAdsCertifications(List<AdsCertification> accountAdsCertifications) {
+            this.accountAdsCertifications.clear();
+            if (accountAdsCertifications != null) {
+                this.accountAdsCertifications.addAll(accountAdsCertifications);
+            }
+            return this;
+        }
+
         /**
          * <p>The business running this campaign, with the name and logo its ads show.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
@@ -3475,6 +3519,7 @@ public final class AdCampaign {
         public AdCampaign build() {
             return new AdCampaign(
                     account,
+                    accountAdsCertifications,
                     addedToCartValue,
                     addedToCarts,
                     budgetAmount,
@@ -3546,6 +3591,7 @@ public final class AdCampaign {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account")
+                    || key.equalsIgnoreCase("account_ads_certifications")
                     || key.equalsIgnoreCase("added_to_cart_value")
                     || key.equalsIgnoreCase("added_to_carts")
                     || key.equalsIgnoreCase("budget_amount")

@@ -16,6 +16,7 @@ import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.types.AdPlatformIssue;
+import com.whop.api.types.AdsCertification;
 import com.whop.api.types.StorefrontAccount;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -29,6 +30,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonDeserialize(builder = PostAdCampaignPaymentFailedPayloadData.Builder.class)
 public final class PostAdCampaignPaymentFailedPayloadData {
     private final Optional<StorefrontAccount> account;
+
+    private final List<AdsCertification> accountAdsCertifications;
 
     private final Optional<Double> budgetAmount;
 
@@ -74,6 +77,7 @@ public final class PostAdCampaignPaymentFailedPayloadData {
 
     private PostAdCampaignPaymentFailedPayloadData(
             Optional<StorefrontAccount> account,
+            List<AdsCertification> accountAdsCertifications,
             Optional<Double> budgetAmount,
             Optional<Double> budgetAmountLocal,
             String budgetCurrency,
@@ -96,6 +100,7 @@ public final class PostAdCampaignPaymentFailedPayloadData {
             String updatedAt,
             Map<String, Object> additionalProperties) {
         this.account = account;
+        this.accountAdsCertifications = accountAdsCertifications;
         this.budgetAmount = budgetAmount;
         this.budgetAmountLocal = budgetAmountLocal;
         this.budgetCurrency = budgetCurrency;
@@ -128,6 +133,11 @@ public final class PostAdCampaignPaymentFailedPayloadData {
             return Optional.empty();
         }
         return account;
+    }
+
+    @JsonProperty("account_ads_certifications")
+    public List<AdsCertification> getAccountAdsCertifications() {
+        return accountAdsCertifications;
     }
 
     /**
@@ -394,6 +404,7 @@ public final class PostAdCampaignPaymentFailedPayloadData {
 
     private boolean equalTo(PostAdCampaignPaymentFailedPayloadData other) {
         return account.equals(other.account)
+                && accountAdsCertifications.equals(other.accountAdsCertifications)
                 && budgetAmount.equals(other.budgetAmount)
                 && budgetAmountLocal.equals(other.budgetAmountLocal)
                 && budgetCurrency.equals(other.budgetCurrency)
@@ -420,6 +431,7 @@ public final class PostAdCampaignPaymentFailedPayloadData {
     public int hashCode() {
         return Objects.hash(
                 this.account,
+                this.accountAdsCertifications,
                 this.budgetAmount,
                 this.budgetAmountLocal,
                 this.budgetCurrency,
@@ -524,6 +536,12 @@ public final class PostAdCampaignPaymentFailedPayloadData {
         _FinalStage account(StorefrontAccount account);
 
         _FinalStage account(Nullable<StorefrontAccount> account);
+
+        _FinalStage accountAdsCertifications(List<AdsCertification> accountAdsCertifications);
+
+        _FinalStage addAccountAdsCertifications(AdsCertification accountAdsCertifications);
+
+        _FinalStage addAllAccountAdsCertifications(List<AdsCertification> accountAdsCertifications);
 
         /**
          * <p>The campaign's budget in USD, which is what it is stored and billed in. <code>null</code> when each ad group sets its own budget instead.</p>
@@ -686,6 +704,8 @@ public final class PostAdCampaignPaymentFailedPayloadData {
 
         private Optional<Double> budgetAmount = Optional.empty();
 
+        private List<AdsCertification> accountAdsCertifications = new ArrayList<>();
+
         private Optional<StorefrontAccount> account = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -695,6 +715,7 @@ public final class PostAdCampaignPaymentFailedPayloadData {
         @java.lang.Override
         public Builder from(PostAdCampaignPaymentFailedPayloadData other) {
             account(other.getAccount());
+            accountAdsCertifications(other.getAccountAdsCertifications());
             budgetAmount(other.getBudgetAmount());
             budgetAmountLocal(other.getBudgetAmountLocal());
             budgetCurrency(other.getBudgetCurrency());
@@ -1220,6 +1241,30 @@ public final class PostAdCampaignPaymentFailedPayloadData {
             return this;
         }
 
+        @java.lang.Override
+        public _FinalStage addAllAccountAdsCertifications(List<AdsCertification> accountAdsCertifications) {
+            if (accountAdsCertifications != null) {
+                this.accountAdsCertifications.addAll(accountAdsCertifications);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addAccountAdsCertifications(AdsCertification accountAdsCertifications) {
+            this.accountAdsCertifications.add(accountAdsCertifications);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "account_ads_certifications", nulls = Nulls.SKIP)
+        public _FinalStage accountAdsCertifications(List<AdsCertification> accountAdsCertifications) {
+            this.accountAdsCertifications.clear();
+            if (accountAdsCertifications != null) {
+                this.accountAdsCertifications.addAll(accountAdsCertifications);
+            }
+            return this;
+        }
+
         /**
          * <p>The business running this campaign, with the name and logo its ads show.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
@@ -1260,6 +1305,7 @@ public final class PostAdCampaignPaymentFailedPayloadData {
         public PostAdCampaignPaymentFailedPayloadData build() {
             return new PostAdCampaignPaymentFailedPayloadData(
                     account,
+                    accountAdsCertifications,
                     budgetAmount,
                     budgetAmountLocal,
                     budgetCurrency,
@@ -1286,6 +1332,7 @@ public final class PostAdCampaignPaymentFailedPayloadData {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account")
+                    || key.equalsIgnoreCase("account_ads_certifications")
                     || key.equalsIgnoreCase("budget_amount")
                     || key.equalsIgnoreCase("budget_amount_local")
                     || key.equalsIgnoreCase("budget_currency")

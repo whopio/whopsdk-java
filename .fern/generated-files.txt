@@ -3506,6 +3506,9 @@ src/main/java/com/whop/api/types/AdResultEvent.java
 src/main/java/com/whop/api/types/AdStat.java
 src/main/java/com/whop/api/types/AdStatus.java
 src/main/java/com/whop/api/types/AdText.java
+src/main/java/com/whop/api/types/AdsCertification.java
+src/main/java/com/whop/api/types/AdsCertificationBusinessType.java
+src/main/java/com/whop/api/types/AdsCertificationCertificationType.java
 src/main/java/com/whop/api/types/Affiliate.java
 src/main/java/com/whop/api/types/AffiliateAppliesToPayments.java
 src/main/java/com/whop/api/types/AffiliateAppliesToProducts.java
