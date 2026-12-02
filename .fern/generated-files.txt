@@ -991,6 +991,8 @@ src/main/java/com/whop/api/resources/checkoutconfigurations/requests/CreateCheck
 src/main/java/com/whop/api/resources/checkoutconfigurations/requests/DeleteCheckoutConfigurationsRequest.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/requests/ListCheckoutConfigurationsRequest.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/requests/RetrieveCheckoutConfigurationsRequest.java
+src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsRequestCheckoutStyling.java
+src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsRequestMode.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsRequestPaymentMethodConfiguration.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsRequestThreeDsLevel.java
@@ -1992,6 +1994,17 @@ src/main/java/com/whop/api/resources/paymentmethods/requests/DeletePaymentMethod
 src/main/java/com/whop/api/resources/paymentmethods/requests/ListPaymentMethodsRequest.java
 src/main/java/com/whop/api/resources/paymentmethods/requests/RetrievePaymentMethodsRequest.java
 src/main/java/com/whop/api/resources/paymentmethods/types/ListPaymentMethodsResponse.java
+src/main/java/com/whop/api/resources/paymentmethodtypes/AsyncPaymentMethodTypesClient.java
+src/main/java/com/whop/api/resources/paymentmethodtypes/AsyncRawPaymentMethodTypesClient.java
+src/main/java/com/whop/api/resources/paymentmethodtypes/PaymentMethodTypesClient.java
+src/main/java/com/whop/api/resources/paymentmethodtypes/RawPaymentMethodTypesClient.java
+src/main/java/com/whop/api/resources/paymentmethodtypes/requests/CreateCardPresentSessionPaymentMethodTypesRequest.java
+src/main/java/com/whop/api/resources/paymentmethodtypes/requests/RetrieveCardPresentOnboardingPaymentMethodTypesRequest.java
+src/main/java/com/whop/api/resources/paymentmethodtypes/types/CreateCardPresentSessionPaymentMethodTypesRequestPlatform.java
+src/main/java/com/whop/api/resources/paymentmethodtypes/types/CreateCardPresentSessionPaymentMethodTypesResponse.java
+src/main/java/com/whop/api/resources/paymentmethodtypes/types/CreateCardPresentSessionPaymentMethodTypesResponseObject.java
+src/main/java/com/whop/api/resources/paymentmethodtypes/types/CreateCardPresentSessionPaymentMethodTypesResponseType.java
+src/main/java/com/whop/api/resources/paymentmethodtypes/types/RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform.java
 src/main/java/com/whop/api/resources/paymentquotes/AsyncPaymentQuotesClient.java
 src/main/java/com/whop/api/resources/paymentquotes/AsyncRawPaymentQuotesClient.java
 src/main/java/com/whop/api/resources/paymentquotes/PaymentQuotesClient.java
@@ -2064,6 +2077,7 @@ src/main/java/com/whop/api/resources/payments/levelsrebate/AsyncRawLevelsRebateC
 src/main/java/com/whop/api/resources/payments/levelsrebate/LevelsRebateClient.java
 src/main/java/com/whop/api/resources/payments/levelsrebate/RawLevelsRebateClient.java
 src/main/java/com/whop/api/resources/payments/levelsrebate/requests/RetrieveLevelsRebateRequest.java
+src/main/java/com/whop/api/resources/payments/requests/AttachBuyerPaymentsRequest.java
 src/main/java/com/whop/api/resources/payments/requests/CapturePaymentsRequest.java
 src/main/java/com/whop/api/resources/payments/requests/CreatePaymentsRequest.java
 src/main/java/com/whop/api/resources/payments/requests/GeneratePdfPaymentsRequest.java
@@ -3654,6 +3668,13 @@ src/main/java/com/whop/api/types/CaptureSpecVideoStabilizationMode.java
 src/main/java/com/whop/api/types/CardBrands.java
 src/main/java/com/whop/api/types/CardFundingTypes.java
 src/main/java/com/whop/api/types/CardIssuingTransactionStatus.java
+src/main/java/com/whop/api/types/CardPresentOnboarding.java
+src/main/java/com/whop/api/types/CardPresentOnboardingAndroid.java
+src/main/java/com/whop/api/types/CardPresentOnboardingAndroidObject.java
+src/main/java/com/whop/api/types/CardPresentOnboardingAndroidStatus.java
+src/main/java/com/whop/api/types/CardPresentOnboardingIos.java
+src/main/java/com/whop/api/types/CardPresentOnboardingIosObject.java
+src/main/java/com/whop/api/types/CardPresentOnboardingIosStatus.java
 src/main/java/com/whop/api/types/CardSurchargePreferences.java
 src/main/java/com/whop/api/types/CardTransaction.java
 src/main/java/com/whop/api/types/CardTransactionLegacy.java
@@ -3696,6 +3717,9 @@ src/main/java/com/whop/api/types/CheckoutConfigurationVariantThreeDsLevel.java
 src/main/java/com/whop/api/types/CheckoutConfigurationVariantVisibility.java
 src/main/java/com/whop/api/types/CheckoutFonts.java
 src/main/java/com/whop/api/types/CheckoutModes.java
+src/main/java/com/whop/api/types/CheckoutSessionBranding.java
+src/main/java/com/whop/api/types/CheckoutSessionBrandingBorderStyle.java
+src/main/java/com/whop/api/types/CheckoutSessionBrandingFontFamily.java
 src/main/java/com/whop/api/types/CheckoutSessionPaymentMethodConfiguration.java
 src/main/java/com/whop/api/types/CheckoutShapes.java
 src/main/java/com/whop/api/types/CompanyTokenTransaction.java
@@ -4425,6 +4449,8 @@ src/main/java/com/whop/api/types/PaymentMethodSepaDebitPaymentMethodIconsSquare.
 src/main/java/com/whop/api/types/PaymentMethodSepaDebitPaymentMethodIconsSquareDark.java
 src/main/java/com/whop/api/types/PaymentMethodSepaDebitPaymentMethodIconsSquareLight.java
 src/main/java/com/whop/api/types/PaymentMethodSepaDebitPaymentMethodSepaDebit.java
+src/main/java/com/whop/api/types/PaymentMethodTypeSessionCardPresentReader.java
+src/main/java/com/whop/api/types/PaymentMethodTypeSessionCardPresentReaderPlatform.java
 src/main/java/com/whop/api/types/PaymentMethodTypes.java
 src/main/java/com/whop/api/types/PaymentMethodUsBankAccountPaymentMethod.java
 src/main/java/com/whop/api/types/PaymentMethodUsBankAccountPaymentMethodIcons.java
@@ -4583,6 +4609,8 @@ src/main/java/com/whop/api/types/ReceiptV2Order.java
 src/main/java/com/whop/api/types/RecommendedAction.java
 src/main/java/com/whop/api/types/RecommendedActionChangedResource.java
 src/main/java/com/whop/api/types/RecommendedActionChangedResourceResourceType.java
+src/main/java/com/whop/api/types/RecommendedActionCheckoutChangePreview.java
+src/main/java/com/whop/api/types/RecommendedActionCheckoutPreviewSide.java
 src/main/java/com/whop/api/types/RecommendedActionPreview.java
 src/main/java/com/whop/api/types/RecommendedActionStat.java
 src/main/java/com/whop/api/types/RecommendedActionStatDirection.java

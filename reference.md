@@ -13802,6 +13802,14 @@ client.checkoutConfigurations().create(
 <dl>
 <dd>
 
+**checkoutStyling:** `Optional<CreateCheckoutConfigurationsRequestCheckoutStyling>` — Checkout appearance over the variant's and account's: hex colors, a font key and a corner shape.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **currency:** `Optional<String>` — Currency used for setup-mode payment method availability.
     
 </dd>
@@ -29925,6 +29933,142 @@ client.paymentMethodDomains().verify(
 </dl>
 </details>
 
+## Payment Method Types
+<details><summary><code>client.paymentMethodTypes.retrieveCardPresentOnboarding() -> CardPresentOnboarding</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns whether the account can collect in-person payments with Tap to Pay on the named platform. `status` is `active` when the account can collect, and `needs_onboarding` when it is eligible but not enabled yet. It is `pending` while Whop enables card payments on the account, and `unsupported` otherwise. Tap to Pay is offered in different countries on each platform.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.paymentMethodTypes().retrieveCardPresentOnboarding(
+    RetrieveCardPresentOnboardingPaymentMethodTypesRequest
+        .builder()
+        .platform(RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform.IOS)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `Optional<String>` — The account (`biz_`) to answer for. Defaults to the caller's own account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**platform:** `RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform` — The Tap to Pay platform to answer for.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.paymentMethodTypes.createCardPresentSession(request) -> CreateCardPresentSessionPaymentMethodTypesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates the short-lived credentials a device needs to collect in-person payments for the account. The credentials let a device collect payments for the account, so the caller must hold `payment:charge` on it. Create a new session for each reader connection.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.paymentMethodTypes().createCardPresentSession(
+    CreateCardPresentSessionPaymentMethodTypesRequest
+        .builder()
+        .accountId("biz_xxxxxxxxxxxxxx")
+        .platform(CreateCardPresentSessionPaymentMethodTypesRequestPlatform.IOS)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `String` — The account (`biz_`) the device collects for. The caller must hold `payment:charge` on it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**platform:** `CreateCardPresentSessionPaymentMethodTypesRequestPlatform` — The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## PaymentMethods
 <details><summary><code>client.paymentMethods.list() -> SyncPagingIterable&amp;lt;PaymentMethodListItem&amp;gt;</code></summary>
 <dl>
@@ -32095,6 +32239,73 @@ client.payments().update(
 <dd>
 
 **shippingAddress:** `Optional<UpdatePaymentsRequestShippingAddress>` — The complete new shipping address. It replaces the current address as a whole and is never merged with it, so send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.payments.attachBuyer(id, request) -> PaymentStatus</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is `paid`, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its `membership.activated` webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same `Idempotency-Key` returns the first response. A retry with a new key sends the email again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.payments().attachBuyer(
+    "id",
+    AttachBuyerPaymentsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The unique identifier of the payment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**email:** `Optional<String>` — The buyer's email address, as the buyer gave it at the point of sale.
     
 </dd>
 </dl>

@@ -26,12 +26,20 @@ public final class RecommendedActionPreview {
         return value.visit(visitor);
     }
 
+    public static RecommendedActionPreview checkoutChange(RecommendedActionCheckoutChangePreview value) {
+        return new RecommendedActionPreview(new CheckoutChangeValue(value));
+    }
+
     public static RecommendedActionPreview websiteAbTest(RecommendedActionWebsiteAbTestPreview value) {
         return new RecommendedActionPreview(new WebsiteAbTestValue(value));
     }
 
     public static RecommendedActionPreview websiteChange(RecommendedActionWebsiteChangePreview value) {
         return new RecommendedActionPreview(new WebsiteChangeValue(value));
+    }
+
+    public boolean isCheckoutChange() {
+        return value instanceof CheckoutChangeValue;
     }
 
     public boolean isWebsiteAbTest() {
@@ -44,6 +52,13 @@ public final class RecommendedActionPreview {
 
     public boolean _isUnknown() {
         return value instanceof _UnknownValue;
+    }
+
+    public Optional<RecommendedActionCheckoutChangePreview> getCheckoutChange() {
+        if (isCheckoutChange()) {
+            return Optional.of(((CheckoutChangeValue) value).value);
+        }
+        return Optional.empty();
     }
 
     public Optional<RecommendedActionWebsiteAbTestPreview> getWebsiteAbTest() {
@@ -89,6 +104,8 @@ public final class RecommendedActionPreview {
     }
 
     public interface Visitor<T> {
+        T visitCheckoutChange(RecommendedActionCheckoutChangePreview checkoutChange);
+
         T visitWebsiteAbTest(RecommendedActionWebsiteAbTestPreview websiteAbTest);
 
         T visitWebsiteChange(RecommendedActionWebsiteChangePreview websiteChange);
@@ -97,10 +114,54 @@ public final class RecommendedActionPreview {
     }
 
     @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true, defaultImpl = _UnknownValue.class)
-    @JsonSubTypes({@JsonSubTypes.Type(WebsiteAbTestValue.class), @JsonSubTypes.Type(WebsiteChangeValue.class)})
+    @JsonSubTypes({
+        @JsonSubTypes.Type(CheckoutChangeValue.class),
+        @JsonSubTypes.Type(WebsiteAbTestValue.class),
+        @JsonSubTypes.Type(WebsiteChangeValue.class)
+    })
     @JsonIgnoreProperties(ignoreUnknown = true)
     private interface Value {
         <T> T visit(Visitor<T> visitor);
+    }
+
+    @JsonTypeName("checkout_change")
+    @JsonIgnoreProperties("type")
+    private static final class CheckoutChangeValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private RecommendedActionCheckoutChangePreview value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private CheckoutChangeValue() {}
+
+        private CheckoutChangeValue(RecommendedActionCheckoutChangePreview value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitCheckoutChange(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof CheckoutChangeValue && equalTo((CheckoutChangeValue) other);
+        }
+
+        private boolean equalTo(CheckoutChangeValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "RecommendedActionPreview{" + "value: " + value + "}";
+        }
     }
 
     @JsonTypeName("website_ab_test")

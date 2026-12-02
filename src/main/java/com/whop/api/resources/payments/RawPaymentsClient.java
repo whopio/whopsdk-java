@@ -21,6 +21,7 @@ import com.whop.api.errors.ConflictError;
 import com.whop.api.errors.ForbiddenError;
 import com.whop.api.errors.NotFoundError;
 import com.whop.api.errors.UnauthorizedError;
+import com.whop.api.resources.payments.requests.AttachBuyerPaymentsRequest;
 import com.whop.api.resources.payments.requests.CapturePaymentsRequest;
 import com.whop.api.resources.payments.requests.CreatePaymentsRequest;
 import com.whop.api.resources.payments.requests.GeneratePdfPaymentsRequest;
@@ -758,6 +759,106 @@ public class RawPaymentsClient {
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                     case 404:
                         throw new NotFoundError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new WhopApiApiException(
+                    "Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new WhopApiException("Network error executing HTTP request", e);
+        }
+    }
+
+    /**
+     * Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is <code>paid</code>, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its <code>membership.activated</code> webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same <code>Idempotency-Key</code> returns the first response. A retry with a new key sends the email again.
+     */
+    public WhopApiHttpResponse<PaymentStatus> attachBuyer(String id) {
+        return attachBuyer(id, AttachBuyerPaymentsRequest.builder().build());
+    }
+
+    /**
+     * Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is <code>paid</code>, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its <code>membership.activated</code> webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same <code>Idempotency-Key</code> returns the first response. A retry with a new key sends the email again.
+     */
+    public WhopApiHttpResponse<PaymentStatus> attachBuyer(String id, RequestOptions requestOptions) {
+        return attachBuyer(id, AttachBuyerPaymentsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is <code>paid</code>, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its <code>membership.activated</code> webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same <code>Idempotency-Key</code> returns the first response. A retry with a new key sends the email again.
+     */
+    public WhopApiHttpResponse<PaymentStatus> attachBuyer(String id, AttachBuyerPaymentsRequest request) {
+        return attachBuyer(id, request, null);
+    }
+
+    /**
+     * Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is <code>paid</code>, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its <code>membership.activated</code> webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same <code>Idempotency-Key</code> returns the first response. A retry with a new key sends the email again.
+     */
+    public WhopApiHttpResponse<PaymentStatus> attachBuyer(
+            String id, AttachBuyerPaymentsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("payments")
+                .addPathSegment(PathSegments.validate(id))
+                .addPathSegments("attach_buyer");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(BodyProperties.merge(
+                            request, requestOptions != null ? requestOptions.getBodyProperties() : null)),
+                    MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new WhopApiHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PaymentStatus.class), response);
+            }
+            try {
+                switch (response.code()) {
+                    case 400:
+                        throw new BadRequestError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 401:
+                        throw new UnauthorizedError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 404:
+                        throw new NotFoundError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 409:
+                        throw new ConflictError(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                 }
             } catch (JsonProcessingException ignored) {

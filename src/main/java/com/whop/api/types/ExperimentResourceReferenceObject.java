@@ -9,8 +9,14 @@ import com.fasterxml.jackson.annotation.JsonValue;
 public final class ExperimentResourceReferenceObject {
     public static final ExperimentResourceReferenceObject APP = new ExperimentResourceReferenceObject(Value.APP, "app");
 
+    public static final ExperimentResourceReferenceObject ACCOUNT =
+            new ExperimentResourceReferenceObject(Value.ACCOUNT, "account");
+
     public static final ExperimentResourceReferenceObject PLAN =
             new ExperimentResourceReferenceObject(Value.PLAN, "plan");
+
+    public static final ExperimentResourceReferenceObject CHECKOUT_CONFIGURATION =
+            new ExperimentResourceReferenceObject(Value.CHECKOUT_CONFIGURATION, "checkout_configuration");
 
     public static final ExperimentResourceReferenceObject APP_BUILD =
             new ExperimentResourceReferenceObject(Value.APP_BUILD, "app_build");
@@ -53,8 +59,12 @@ public final class ExperimentResourceReferenceObject {
         switch (value) {
             case APP:
                 return visitor.visitApp();
+            case ACCOUNT:
+                return visitor.visitAccount();
             case PLAN:
                 return visitor.visitPlan();
+            case CHECKOUT_CONFIGURATION:
+                return visitor.visitCheckoutConfiguration();
             case APP_BUILD:
                 return visitor.visitAppBuild();
             case PRODUCT:
@@ -70,8 +80,12 @@ public final class ExperimentResourceReferenceObject {
         switch (value) {
             case "app":
                 return APP;
+            case "account":
+                return ACCOUNT;
             case "plan":
                 return PLAN;
+            case "checkout_configuration":
+                return CHECKOUT_CONFIGURATION;
             case "app_build":
                 return APP_BUILD;
             case "product":
@@ -90,6 +104,10 @@ public final class ExperimentResourceReferenceObject {
 
         PLAN,
 
+        ACCOUNT,
+
+        CHECKOUT_CONFIGURATION,
+
         UNKNOWN
     }
 
@@ -101,6 +119,10 @@ public final class ExperimentResourceReferenceObject {
         T visitProduct();
 
         T visitPlan();
+
+        T visitAccount();
+
+        T visitCheckoutConfiguration();
 
         T visitUnknown(String unknownType);
     }

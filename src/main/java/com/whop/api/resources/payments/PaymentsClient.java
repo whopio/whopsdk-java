@@ -9,6 +9,7 @@ import com.whop.api.core.Suppliers;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.payments.direct.DirectClient;
 import com.whop.api.resources.payments.levelsrebate.LevelsRebateClient;
+import com.whop.api.resources.payments.requests.AttachBuyerPaymentsRequest;
 import com.whop.api.resources.payments.requests.CapturePaymentsRequest;
 import com.whop.api.resources.payments.requests.CreatePaymentsRequest;
 import com.whop.api.resources.payments.requests.GeneratePdfPaymentsRequest;
@@ -177,6 +178,34 @@ public class PaymentsClient {
      */
     public Payment update(String id, UpdatePaymentsRequest request, RequestOptions requestOptions) {
         return this.rawClient.update(id, request, requestOptions).body();
+    }
+
+    /**
+     * Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is <code>paid</code>, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its <code>membership.activated</code> webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same <code>Idempotency-Key</code> returns the first response. A retry with a new key sends the email again.
+     */
+    public PaymentStatus attachBuyer(String id) {
+        return this.rawClient.attachBuyer(id).body();
+    }
+
+    /**
+     * Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is <code>paid</code>, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its <code>membership.activated</code> webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same <code>Idempotency-Key</code> returns the first response. A retry with a new key sends the email again.
+     */
+    public PaymentStatus attachBuyer(String id, RequestOptions requestOptions) {
+        return this.rawClient.attachBuyer(id, requestOptions).body();
+    }
+
+    /**
+     * Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is <code>paid</code>, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its <code>membership.activated</code> webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same <code>Idempotency-Key</code> returns the first response. A retry with a new key sends the email again.
+     */
+    public PaymentStatus attachBuyer(String id, AttachBuyerPaymentsRequest request) {
+        return this.rawClient.attachBuyer(id, request).body();
+    }
+
+    /**
+     * Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is <code>paid</code>, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its <code>membership.activated</code> webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same <code>Idempotency-Key</code> returns the first response. A retry with a new key sends the email again.
+     */
+    public PaymentStatus attachBuyer(String id, AttachBuyerPaymentsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.attachBuyer(id, request, requestOptions).body();
     }
 
     /**

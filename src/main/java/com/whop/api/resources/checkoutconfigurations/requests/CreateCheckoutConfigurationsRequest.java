@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.resources.checkoutconfigurations.types.CreateCheckoutConfigurationsRequestCheckoutStyling;
 import com.whop.api.resources.checkoutconfigurations.types.CreateCheckoutConfigurationsRequestMode;
 import com.whop.api.resources.checkoutconfigurations.types.CreateCheckoutConfigurationsRequestPaymentMethodConfiguration;
 import com.whop.api.resources.checkoutconfigurations.types.CreateCheckoutConfigurationsRequestThreeDsLevel;
@@ -30,6 +31,8 @@ public final class CreateCheckoutConfigurationsRequest {
     private final Optional<String> accountId;
 
     private final Optional<String> affiliateCode;
+
+    private final Optional<CreateCheckoutConfigurationsRequestCheckoutStyling> checkoutStyling;
 
     private final Optional<String> currency;
 
@@ -52,6 +55,7 @@ public final class CreateCheckoutConfigurationsRequest {
     private CreateCheckoutConfigurationsRequest(
             Optional<String> accountId,
             Optional<String> affiliateCode,
+            Optional<CreateCheckoutConfigurationsRequestCheckoutStyling> checkoutStyling,
             Optional<String> currency,
             Optional<Map<String, Object>> metadata,
             Optional<CreateCheckoutConfigurationsRequestMode> mode,
@@ -63,6 +67,7 @@ public final class CreateCheckoutConfigurationsRequest {
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
         this.affiliateCode = affiliateCode;
+        this.checkoutStyling = checkoutStyling;
         this.currency = currency;
         this.metadata = metadata;
         this.mode = mode;
@@ -91,6 +96,17 @@ public final class CreateCheckoutConfigurationsRequest {
             return Optional.empty();
         }
         return affiliateCode;
+    }
+
+    /**
+     * @return Checkout appearance over the variant's and account's: hex colors, a font key and a corner shape.
+     */
+    @JsonIgnore
+    public Optional<CreateCheckoutConfigurationsRequestCheckoutStyling> getCheckoutStyling() {
+        if (checkoutStyling == null) {
+            return Optional.empty();
+        }
+        return checkoutStyling;
     }
 
     /**
@@ -185,6 +201,12 @@ public final class CreateCheckoutConfigurationsRequest {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("checkout_styling")
+    private Optional<CreateCheckoutConfigurationsRequestCheckoutStyling> _getCheckoutStyling() {
+        return checkoutStyling;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("currency")
     private Optional<String> _getCurrency() {
         return currency;
@@ -241,6 +263,7 @@ public final class CreateCheckoutConfigurationsRequest {
     private boolean equalTo(CreateCheckoutConfigurationsRequest other) {
         return accountId.equals(other.accountId)
                 && affiliateCode.equals(other.affiliateCode)
+                && checkoutStyling.equals(other.checkoutStyling)
                 && currency.equals(other.currency)
                 && metadata.equals(other.metadata)
                 && mode.equals(other.mode)
@@ -256,6 +279,7 @@ public final class CreateCheckoutConfigurationsRequest {
         return Objects.hash(
                 this.accountId,
                 this.affiliateCode,
+                this.checkoutStyling,
                 this.currency,
                 this.metadata,
                 this.mode,
@@ -281,6 +305,8 @@ public final class CreateCheckoutConfigurationsRequest {
 
         private Optional<String> affiliateCode = Optional.empty();
 
+        private Optional<CreateCheckoutConfigurationsRequestCheckoutStyling> checkoutStyling = Optional.empty();
+
         private Optional<String> currency = Optional.empty();
 
         private Optional<Map<String, Object>> metadata = Optional.empty();
@@ -305,6 +331,7 @@ public final class CreateCheckoutConfigurationsRequest {
         public Builder from(CreateCheckoutConfigurationsRequest other) {
             accountId(other.getAccountId());
             affiliateCode(other.getAffiliateCode());
+            checkoutStyling(other.getCheckoutStyling());
             currency(other.getCurrency());
             metadata(other.getMetadata());
             mode(other.getMode());
@@ -351,6 +378,31 @@ public final class CreateCheckoutConfigurationsRequest {
                 this.affiliateCode = Optional.empty();
             } else {
                 this.affiliateCode = Optional.of(affiliateCode.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Checkout appearance over the variant's and account's: hex colors, a font key and a corner shape.</p>
+         */
+        @JsonSetter(value = "checkout_styling", nulls = Nulls.SKIP)
+        public Builder checkoutStyling(Optional<CreateCheckoutConfigurationsRequestCheckoutStyling> checkoutStyling) {
+            this.checkoutStyling = checkoutStyling;
+            return this;
+        }
+
+        public Builder checkoutStyling(CreateCheckoutConfigurationsRequestCheckoutStyling checkoutStyling) {
+            this.checkoutStyling = Optional.ofNullable(checkoutStyling);
+            return this;
+        }
+
+        public Builder checkoutStyling(Nullable<CreateCheckoutConfigurationsRequestCheckoutStyling> checkoutStyling) {
+            if (checkoutStyling.isNull()) {
+                this.checkoutStyling = null;
+            } else if (checkoutStyling.isEmpty()) {
+                this.checkoutStyling = Optional.empty();
+            } else {
+                this.checkoutStyling = Optional.of(checkoutStyling.get());
             }
             return this;
         }
@@ -551,6 +603,7 @@ public final class CreateCheckoutConfigurationsRequest {
             return new CreateCheckoutConfigurationsRequest(
                     accountId,
                     affiliateCode,
+                    checkoutStyling,
                     currency,
                     metadata,
                     mode,
@@ -566,6 +619,7 @@ public final class CreateCheckoutConfigurationsRequest {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("affiliate_code")
+                    || key.equalsIgnoreCase("checkout_styling")
                     || key.equalsIgnoreCase("currency")
                     || key.equalsIgnoreCase("metadata")
                     || key.equalsIgnoreCase("mode")

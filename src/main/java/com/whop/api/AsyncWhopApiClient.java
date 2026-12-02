@@ -72,6 +72,7 @@ import com.whop.api.resources.partnerreferralrequests.AsyncPartnerReferralReques
 import com.whop.api.resources.partners.AsyncPartnersClient;
 import com.whop.api.resources.paymentmethoddomains.AsyncPaymentMethodDomainsClient;
 import com.whop.api.resources.paymentmethods.AsyncPaymentMethodsClient;
+import com.whop.api.resources.paymentmethodtypes.AsyncPaymentMethodTypesClient;
 import com.whop.api.resources.paymentquotes.AsyncPaymentQuotesClient;
 import com.whop.api.resources.paymentrules.AsyncPaymentRulesClient;
 import com.whop.api.resources.payments.AsyncPaymentsClient;
@@ -242,6 +243,8 @@ public class AsyncWhopApiClient implements AutoCloseable {
 
     protected final Supplier<AsyncPaymentMethodDomainsClient> paymentMethodDomainsClient;
 
+    protected final Supplier<AsyncPaymentMethodTypesClient> paymentMethodTypesClient;
+
     protected final Supplier<AsyncPaymentMethodsClient> paymentMethodsClient;
 
     protected final Supplier<AsyncPaymentQuotesClient> paymentQuotesClient;
@@ -382,6 +385,7 @@ public class AsyncWhopApiClient implements AutoCloseable {
                 Suppliers.memoize(() -> new AsyncPartnerReferralRequestsClient(clientOptions));
         this.partnersClient = Suppliers.memoize(() -> new AsyncPartnersClient(clientOptions));
         this.paymentMethodDomainsClient = Suppliers.memoize(() -> new AsyncPaymentMethodDomainsClient(clientOptions));
+        this.paymentMethodTypesClient = Suppliers.memoize(() -> new AsyncPaymentMethodTypesClient(clientOptions));
         this.paymentMethodsClient = Suppliers.memoize(() -> new AsyncPaymentMethodsClient(clientOptions));
         this.paymentQuotesClient = Suppliers.memoize(() -> new AsyncPaymentQuotesClient(clientOptions));
         this.paymentRulesClient = Suppliers.memoize(() -> new AsyncPaymentRulesClient(clientOptions));
@@ -680,6 +684,10 @@ public class AsyncWhopApiClient implements AutoCloseable {
 
     public AsyncPaymentMethodDomainsClient paymentMethodDomains() {
         return this.paymentMethodDomainsClient.get();
+    }
+
+    public AsyncPaymentMethodTypesClient paymentMethodTypes() {
+        return this.paymentMethodTypesClient.get();
     }
 
     public AsyncPaymentMethodsClient paymentMethods() {

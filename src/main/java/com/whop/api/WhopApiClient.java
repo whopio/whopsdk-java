@@ -72,6 +72,7 @@ import com.whop.api.resources.partnerreferralrequests.PartnerReferralRequestsCli
 import com.whop.api.resources.partners.PartnersClient;
 import com.whop.api.resources.paymentmethoddomains.PaymentMethodDomainsClient;
 import com.whop.api.resources.paymentmethods.PaymentMethodsClient;
+import com.whop.api.resources.paymentmethodtypes.PaymentMethodTypesClient;
 import com.whop.api.resources.paymentquotes.PaymentQuotesClient;
 import com.whop.api.resources.paymentrules.PaymentRulesClient;
 import com.whop.api.resources.payments.PaymentsClient;
@@ -242,6 +243,8 @@ public class WhopApiClient implements AutoCloseable {
 
     protected final Supplier<PaymentMethodDomainsClient> paymentMethodDomainsClient;
 
+    protected final Supplier<PaymentMethodTypesClient> paymentMethodTypesClient;
+
     protected final Supplier<PaymentMethodsClient> paymentMethodsClient;
 
     protected final Supplier<PaymentQuotesClient> paymentQuotesClient;
@@ -380,6 +383,7 @@ public class WhopApiClient implements AutoCloseable {
         this.partnerReferralRequestsClient = Suppliers.memoize(() -> new PartnerReferralRequestsClient(clientOptions));
         this.partnersClient = Suppliers.memoize(() -> new PartnersClient(clientOptions));
         this.paymentMethodDomainsClient = Suppliers.memoize(() -> new PaymentMethodDomainsClient(clientOptions));
+        this.paymentMethodTypesClient = Suppliers.memoize(() -> new PaymentMethodTypesClient(clientOptions));
         this.paymentMethodsClient = Suppliers.memoize(() -> new PaymentMethodsClient(clientOptions));
         this.paymentQuotesClient = Suppliers.memoize(() -> new PaymentQuotesClient(clientOptions));
         this.paymentRulesClient = Suppliers.memoize(() -> new PaymentRulesClient(clientOptions));
@@ -678,6 +682,10 @@ public class WhopApiClient implements AutoCloseable {
 
     public PaymentMethodDomainsClient paymentMethodDomains() {
         return this.paymentMethodDomainsClient.get();
+    }
+
+    public PaymentMethodTypesClient paymentMethodTypes() {
+        return this.paymentMethodTypesClient.get();
     }
 
     public PaymentMethodsClient paymentMethods() {

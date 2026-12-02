@@ -10,6 +10,9 @@ public final class RecommendedActionType {
     public static final RecommendedActionType ADD_CANCEL_OFFER =
             new RecommendedActionType(Value.ADD_CANCEL_OFFER, "add_cancel_offer");
 
+    public static final RecommendedActionType OPTIMIZE_CHECKOUT =
+            new RecommendedActionType(Value.OPTIMIZE_CHECKOUT, "optimize_checkout");
+
     public static final RecommendedActionType CLONE_AND_AB_TEST_SITE =
             new RecommendedActionType(Value.CLONE_AND_AB_TEST_SITE, "clone_and_ab_test_site");
 
@@ -57,6 +60,8 @@ public final class RecommendedActionType {
         switch (value) {
             case ADD_CANCEL_OFFER:
                 return visitor.visitAddCancelOffer();
+            case OPTIMIZE_CHECKOUT:
+                return visitor.visitOptimizeCheckout();
             case CLONE_AND_AB_TEST_SITE:
                 return visitor.visitCloneAndAbTestSite();
             case IMPROVE_LANDING_PAGE:
@@ -76,6 +81,8 @@ public final class RecommendedActionType {
         switch (value) {
             case "add_cancel_offer":
                 return ADD_CANCEL_OFFER;
+            case "optimize_checkout":
+                return OPTIMIZE_CHECKOUT;
             case "clone_and_ab_test_site":
                 return CLONE_AND_AB_TEST_SITE;
             case "improve_landing_page":
@@ -100,6 +107,8 @@ public final class RecommendedActionType {
 
         CLONE_AND_AB_TEST_SITE,
 
+        OPTIMIZE_CHECKOUT,
+
         UNKNOWN
     }
 
@@ -113,6 +122,8 @@ public final class RecommendedActionType {
         T visitFixBrokenWebsite();
 
         T visitCloneAndAbTestSite();
+
+        T visitOptimizeCheckout();
 
         T visitUnknown(String unknownType);
     }

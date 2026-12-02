@@ -129,7 +129,7 @@ public final class RecommendedAction {
     }
 
     /**
-     * @return The website change the action makes when it runs. <code>type</code> picks the shape. New types can be added, so skip a preview whose <code>type</code> you do not know. <code>null</code> while the action is <code>preparing</code>, or when the action does not change a website.
+     * @return The change the action makes when it runs, to show before running it. <code>type</code> picks the shape. New types can be added, so skip a preview whose <code>type</code> you do not know. <code>null</code> while the action is <code>preparing</code>, or when the action has nothing to show.
      */
     @JsonIgnore
     public Optional<RecommendedActionPreview> getPreview() {
@@ -397,7 +397,7 @@ public final class RecommendedAction {
         _FinalStage experimentId(Nullable<String> experimentId);
 
         /**
-         * <p>The website change the action makes when it runs. <code>type</code> picks the shape. New types can be added, so skip a preview whose <code>type</code> you do not know. <code>null</code> while the action is <code>preparing</code>, or when the action does not change a website.</p>
+         * <p>The change the action makes when it runs, to show before running it. <code>type</code> picks the shape. New types can be added, so skip a preview whose <code>type</code> you do not know. <code>null</code> while the action is <code>preparing</code>, or when the action has nothing to show.</p>
          */
         _FinalStage preview(Optional<RecommendedActionPreview> preview);
 
@@ -770,7 +770,7 @@ public final class RecommendedAction {
         }
 
         /**
-         * <p>The website change the action makes when it runs. <code>type</code> picks the shape. New types can be added, so skip a preview whose <code>type</code> you do not know. <code>null</code> while the action is <code>preparing</code>, or when the action does not change a website.</p>
+         * <p>The change the action makes when it runs, to show before running it. <code>type</code> picks the shape. New types can be added, so skip a preview whose <code>type</code> you do not know. <code>null</code> while the action is <code>preparing</code>, or when the action has nothing to show.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -786,7 +786,7 @@ public final class RecommendedAction {
         }
 
         /**
-         * <p>The website change the action makes when it runs. <code>type</code> picks the shape. New types can be added, so skip a preview whose <code>type</code> you do not know. <code>null</code> while the action is <code>preparing</code>, or when the action does not change a website.</p>
+         * <p>The change the action makes when it runs, to show before running it. <code>type</code> picks the shape. New types can be added, so skip a preview whose <code>type</code> you do not know. <code>null</code> while the action is <code>preparing</code>, or when the action has nothing to show.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -796,7 +796,7 @@ public final class RecommendedAction {
         }
 
         /**
-         * <p>The website change the action makes when it runs. <code>type</code> picks the shape. New types can be added, so skip a preview whose <code>type</code> you do not know. <code>null</code> while the action is <code>preparing</code>, or when the action does not change a website.</p>
+         * <p>The change the action makes when it runs, to show before running it. <code>type</code> picks the shape. New types can be added, so skip a preview whose <code>type</code> you do not know. <code>null</code> while the action is <code>preparing</code>, or when the action has nothing to show.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "preview", nulls = Nulls.SKIP)

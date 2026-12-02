@@ -10,6 +10,7 @@ import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.payments.direct.AsyncDirectClient;
 import com.whop.api.resources.payments.levelsrebate.AsyncLevelsRebateClient;
+import com.whop.api.resources.payments.requests.AttachBuyerPaymentsRequest;
 import com.whop.api.resources.payments.requests.CapturePaymentsRequest;
 import com.whop.api.resources.payments.requests.CreatePaymentsRequest;
 import com.whop.api.resources.payments.requests.GeneratePdfPaymentsRequest;
@@ -307,6 +308,65 @@ public class AsyncPaymentsClient {
     public CompletableFuture<Payment> update(String id, UpdatePaymentsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Payment>> rawFuture = this.rawClient.update(id, request, requestOptions);
         CompletableFuture<Payment> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is <code>paid</code>, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its <code>membership.activated</code> webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same <code>Idempotency-Key</code> returns the first response. A retry with a new key sends the email again.
+     */
+    public CompletableFuture<PaymentStatus> attachBuyer(String id) {
+        CompletableFuture<WhopApiHttpResponse<PaymentStatus>> rawFuture = this.rawClient.attachBuyer(id);
+        CompletableFuture<PaymentStatus> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is <code>paid</code>, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its <code>membership.activated</code> webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same <code>Idempotency-Key</code> returns the first response. A retry with a new key sends the email again.
+     */
+    public CompletableFuture<PaymentStatus> attachBuyer(String id, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<PaymentStatus>> rawFuture =
+                this.rawClient.attachBuyer(id, requestOptions);
+        CompletableFuture<PaymentStatus> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is <code>paid</code>, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its <code>membership.activated</code> webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same <code>Idempotency-Key</code> returns the first response. A retry with a new key sends the email again.
+     */
+    public CompletableFuture<PaymentStatus> attachBuyer(String id, AttachBuyerPaymentsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<PaymentStatus>> rawFuture = this.rawClient.attachBuyer(id, request);
+        CompletableFuture<PaymentStatus> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is <code>paid</code>, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its <code>membership.activated</code> webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same <code>Idempotency-Key</code> returns the first response. A retry with a new key sends the email again.
+     */
+    public CompletableFuture<PaymentStatus> attachBuyer(
+            String id, AttachBuyerPaymentsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<PaymentStatus>> rawFuture =
+                this.rawClient.attachBuyer(id, request, requestOptions);
+        CompletableFuture<PaymentStatus> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);
