@@ -124,7 +124,7 @@ public final class ListAccountsRequest {
     }
 
     /**
-     * @return The field to sort accounts by. <code>volume</code> requires <code>stats:read</code> on the parent account.
+     * @return The field to sort accounts by. <code>volume</code> and <code>dispute_rate</code> require <code>stats:read</code> on the parent account, and <code>dispute_rate</code> requires <code>parent_account_id</code>.
      */
     @JsonProperty("order")
     public Optional<ListAccountsRequestOrder> getOrder() {
@@ -381,7 +381,7 @@ public final class ListAccountsRequest {
         }
 
         /**
-         * <p>The field to sort accounts by. <code>volume</code> requires <code>stats:read</code> on the parent account.</p>
+         * <p>The field to sort accounts by. <code>volume</code> and <code>dispute_rate</code> require <code>stats:read</code> on the parent account, and <code>dispute_rate</code> requires <code>parent_account_id</code>.</p>
          */
         @JsonSetter(value = "order", nulls = Nulls.SKIP)
         public Builder order(Optional<ListAccountsRequestOrder> order) {

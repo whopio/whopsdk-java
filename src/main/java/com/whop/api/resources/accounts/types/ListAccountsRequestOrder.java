@@ -12,6 +12,9 @@ public final class ListAccountsRequestOrder {
 
     public static final ListAccountsRequestOrder VOLUME = new ListAccountsRequestOrder(Value.VOLUME, "volume");
 
+    public static final ListAccountsRequestOrder DISPUTE_RATE =
+            new ListAccountsRequestOrder(Value.DISPUTE_RATE, "dispute_rate");
+
     private final Value value;
 
     private final String string;
@@ -49,6 +52,8 @@ public final class ListAccountsRequestOrder {
                 return visitor.visitCreatedAt();
             case VOLUME:
                 return visitor.visitVolume();
+            case DISPUTE_RATE:
+                return visitor.visitDisputeRate();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -62,6 +67,8 @@ public final class ListAccountsRequestOrder {
                 return CREATED_AT;
             case "volume":
                 return VOLUME;
+            case "dispute_rate":
+                return DISPUTE_RATE;
             default:
                 return new ListAccountsRequestOrder(Value.UNKNOWN, value);
         }
@@ -72,6 +79,8 @@ public final class ListAccountsRequestOrder {
 
         VOLUME,
 
+        DISPUTE_RATE,
+
         UNKNOWN
     }
 
@@ -79,6 +88,8 @@ public final class ListAccountsRequestOrder {
         T visitCreatedAt();
 
         T visitVolume();
+
+        T visitDisputeRate();
 
         T visitUnknown(String unknownType);
     }

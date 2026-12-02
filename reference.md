@@ -307,7 +307,7 @@ client.accounts().list(
 <dl>
 <dd>
 
-**order:** `Optional<ListAccountsRequestOrder>` — The field to sort accounts by. `volume` requires `stats:read` on the parent account.
+**order:** `Optional<ListAccountsRequestOrder>` — The field to sort accounts by. `volume` and `dispute_rate` require `stats:read` on the parent account, and `dispute_rate` requires `parent_account_id`.
     
 </dd>
 </dl>

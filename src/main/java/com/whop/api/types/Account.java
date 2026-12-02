@@ -65,6 +65,8 @@ public final class Account {
 
     private final boolean disputeFighterEnabled;
 
+    private final Optional<Double> disputeRate;
+
     private final boolean economicIntelligence;
 
     private final Optional<String> email;
@@ -211,6 +213,7 @@ public final class Account {
             Optional<String> description,
             Optional<Integer> directReportsCount,
             boolean disputeFighterEnabled,
+            Optional<Double> disputeRate,
             boolean economicIntelligence,
             Optional<String> email,
             Optional<File> eula,
@@ -293,6 +296,7 @@ public final class Account {
         this.description = description;
         this.directReportsCount = directReportsCount;
         this.disputeFighterEnabled = disputeFighterEnabled;
+        this.disputeRate = disputeRate;
         this.economicIntelligence = economicIntelligence;
         this.email = email;
         this.eula = eula;
@@ -541,6 +545,17 @@ public final class Account {
     @JsonProperty("dispute_fighter_enabled")
     public boolean getDisputeFighterEnabled() {
         return disputeFighterEnabled;
+    }
+
+    /**
+     * @return Share of the account's paid receipts that were disputed, as a percentage (<code>1.0</code> is 1%). Computed only on <code>list</code> for callers with <code>stats:read</code> on the account, and <code>null</code> otherwise.
+     */
+    @JsonIgnore
+    public Optional<Double> getDisputeRate() {
+        if (disputeRate == null) {
+            return Optional.empty();
+        }
+        return disputeRate;
     }
 
     /**
@@ -1214,6 +1229,12 @@ public final class Account {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("dispute_rate")
+    private Optional<Double> _getDisputeRate() {
+        return disputeRate;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("email")
     private Optional<String> _getEmail() {
         return email;
@@ -1490,6 +1511,7 @@ public final class Account {
                 && description.equals(other.description)
                 && directReportsCount.equals(other.directReportsCount)
                 && disputeFighterEnabled == other.disputeFighterEnabled
+                && disputeRate.equals(other.disputeRate)
                 && economicIntelligence == other.economicIntelligence
                 && email.equals(other.email)
                 && eula.equals(other.eula)
@@ -1576,6 +1598,7 @@ public final class Account {
                 this.description,
                 this.directReportsCount,
                 this.disputeFighterEnabled,
+                this.disputeRate,
                 this.economicIntelligence,
                 this.email,
                 this.eula,
@@ -1904,6 +1927,15 @@ public final class Account {
         _FinalStage directReportsCount(Optional<Integer> directReportsCount);
 
         _FinalStage directReportsCount(Integer directReportsCount);
+
+        /**
+         * <p>Share of the account's paid receipts that were disputed, as a percentage (<code>1.0</code> is 1%). Computed only on <code>list</code> for callers with <code>stats:read</code> on the account, and <code>null</code> otherwise.</p>
+         */
+        _FinalStage disputeRate(Optional<Double> disputeRate);
+
+        _FinalStage disputeRate(Double disputeRate);
+
+        _FinalStage disputeRate(Nullable<Double> disputeRate);
 
         /**
          * <p>Account owner email address.</p>
@@ -2481,6 +2513,8 @@ public final class Account {
 
         private Optional<String> email = Optional.empty();
 
+        private Optional<Double> disputeRate = Optional.empty();
+
         private Optional<Integer> directReportsCount = Optional.empty();
 
         private Optional<String> description = Optional.empty();
@@ -2534,6 +2568,7 @@ public final class Account {
             description(other.getDescription());
             directReportsCount(other.getDirectReportsCount());
             disputeFighterEnabled(other.getDisputeFighterEnabled());
+            disputeRate(other.getDisputeRate());
             economicIntelligence(other.getEconomicIntelligence());
             email(other.getEmail());
             eula(other.getEula());
@@ -4469,6 +4504,42 @@ public final class Account {
         }
 
         /**
+         * <p>Share of the account's paid receipts that were disputed, as a percentage (<code>1.0</code> is 1%). Computed only on <code>list</code> for callers with <code>stats:read</code> on the account, and <code>null</code> otherwise.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage disputeRate(Nullable<Double> disputeRate) {
+            if (disputeRate.isNull()) {
+                this.disputeRate = null;
+            } else if (disputeRate.isEmpty()) {
+                this.disputeRate = Optional.empty();
+            } else {
+                this.disputeRate = Optional.of(disputeRate.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Share of the account's paid receipts that were disputed, as a percentage (<code>1.0</code> is 1%). Computed only on <code>list</code> for callers with <code>stats:read</code> on the account, and <code>null</code> otherwise.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage disputeRate(Double disputeRate) {
+            this.disputeRate = Optional.ofNullable(disputeRate);
+            return this;
+        }
+
+        /**
+         * <p>Share of the account's paid receipts that were disputed, as a percentage (<code>1.0</code> is 1%). Computed only on <code>list</code> for callers with <code>stats:read</code> on the account, and <code>null</code> otherwise.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "dispute_rate", nulls = Nulls.SKIP)
+        public _FinalStage disputeRate(Optional<Double> disputeRate) {
+            this.disputeRate = disputeRate;
+            return this;
+        }
+
+        /**
          * <p>How many team members report to the business directly, with no manager above them. Present on single-account reads.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -4966,6 +5037,7 @@ public final class Account {
                     description,
                     directReportsCount,
                     disputeFighterEnabled,
+                    disputeRate,
                     economicIntelligence,
                     email,
                     eula,
@@ -5052,6 +5124,7 @@ public final class Account {
                     || key.equalsIgnoreCase("description")
                     || key.equalsIgnoreCase("direct_reports_count")
                     || key.equalsIgnoreCase("dispute_fighter_enabled")
+                    || key.equalsIgnoreCase("dispute_rate")
                     || key.equalsIgnoreCase("economic_intelligence")
                     || key.equalsIgnoreCase("email")
                     || key.equalsIgnoreCase("eula")
