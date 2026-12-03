@@ -61,8 +61,6 @@ public final class Account {
 
     private final Optional<String> description;
 
-    private final Optional<Integer> directReportsCount;
-
     private final boolean disputeFighterEnabled;
 
     private final Optional<Double> disputeRate;
@@ -124,6 +122,8 @@ public final class Account {
     private final Optional<Map<String, Object>> productTaxCode;
 
     private final Optional<List<AccountRecommendedAction>> recommendedActions;
+
+    private final Optional<TeamReports> reports;
 
     private final boolean require2Fa;
 
@@ -211,7 +211,6 @@ public final class Account {
             Optional<Integer> customersL30D,
             Optional<String> deletedAt,
             Optional<String> description,
-            Optional<Integer> directReportsCount,
             boolean disputeFighterEnabled,
             Optional<Double> disputeRate,
             boolean economicIntelligence,
@@ -243,6 +242,7 @@ public final class Account {
             Optional<File> privacyPolicy,
             Optional<Map<String, Object>> productTaxCode,
             Optional<List<AccountRecommendedAction>> recommendedActions,
+            Optional<TeamReports> reports,
             boolean require2Fa,
             Optional<List<AccountRequiredAction>> requiredActions,
             Optional<File> returnPolicy,
@@ -294,7 +294,6 @@ public final class Account {
         this.customersL30D = customersL30D;
         this.deletedAt = deletedAt;
         this.description = description;
-        this.directReportsCount = directReportsCount;
         this.disputeFighterEnabled = disputeFighterEnabled;
         this.disputeRate = disputeRate;
         this.economicIntelligence = economicIntelligence;
@@ -326,6 +325,7 @@ public final class Account {
         this.privacyPolicy = privacyPolicy;
         this.productTaxCode = productTaxCode;
         this.recommendedActions = recommendedActions;
+        this.reports = reports;
         this.require2Fa = require2Fa;
         this.requiredActions = requiredActions;
         this.returnPolicy = returnPolicy;
@@ -529,14 +529,6 @@ public final class Account {
             return Optional.empty();
         }
         return description;
-    }
-
-    /**
-     * @return How many team members report to the business directly, with no manager above them. Present on single-account reads.
-     */
-    @JsonProperty("direct_reports_count")
-    public Optional<Integer> getDirectReportsCount() {
-        return directReportsCount;
     }
 
     /**
@@ -848,6 +840,14 @@ public final class Account {
             return Optional.empty();
         }
         return recommendedActions;
+    }
+
+    /**
+     * @return How many team members report to the business, directly and at every level. Present on single-account reads.
+     */
+    @JsonProperty("reports")
+    public Optional<TeamReports> getReports() {
+        return reports;
     }
 
     /**
@@ -1509,7 +1509,6 @@ public final class Account {
                 && customersL30D.equals(other.customersL30D)
                 && deletedAt.equals(other.deletedAt)
                 && description.equals(other.description)
-                && directReportsCount.equals(other.directReportsCount)
                 && disputeFighterEnabled == other.disputeFighterEnabled
                 && disputeRate.equals(other.disputeRate)
                 && economicIntelligence == other.economicIntelligence
@@ -1541,6 +1540,7 @@ public final class Account {
                 && privacyPolicy.equals(other.privacyPolicy)
                 && productTaxCode.equals(other.productTaxCode)
                 && recommendedActions.equals(other.recommendedActions)
+                && reports.equals(other.reports)
                 && require2Fa == other.require2Fa
                 && requiredActions.equals(other.requiredActions)
                 && returnPolicy.equals(other.returnPolicy)
@@ -1596,7 +1596,6 @@ public final class Account {
                 this.customersL30D,
                 this.deletedAt,
                 this.description,
-                this.directReportsCount,
                 this.disputeFighterEnabled,
                 this.disputeRate,
                 this.economicIntelligence,
@@ -1628,6 +1627,7 @@ public final class Account {
                 this.privacyPolicy,
                 this.productTaxCode,
                 this.recommendedActions,
+                this.reports,
                 this.require2Fa,
                 this.requiredActions,
                 this.returnPolicy,
@@ -1922,13 +1922,6 @@ public final class Account {
         _FinalStage description(Nullable<String> description);
 
         /**
-         * <p>How many team members report to the business directly, with no manager above them. Present on single-account reads.</p>
-         */
-        _FinalStage directReportsCount(Optional<Integer> directReportsCount);
-
-        _FinalStage directReportsCount(Integer directReportsCount);
-
-        /**
          * <p>Share of the account's paid receipts that were disputed, as a percentage (<code>1.0</code> is 1%). Computed only on <code>list</code> for callers with <code>stats:read</code> on the account, and <code>null</code> otherwise.</p>
          */
         _FinalStage disputeRate(Optional<Double> disputeRate);
@@ -2157,6 +2150,13 @@ public final class Account {
         _FinalStage recommendedActions(List<AccountRecommendedAction> recommendedActions);
 
         _FinalStage recommendedActions(Nullable<List<AccountRecommendedAction>> recommendedActions);
+
+        /**
+         * <p>How many team members report to the business, directly and at every level. Present on single-account reads.</p>
+         */
+        _FinalStage reports(Optional<TeamReports> reports);
+
+        _FinalStage reports(TeamReports reports);
 
         _FinalStage requiredActions(Optional<List<AccountRequiredAction>> requiredActions);
 
@@ -2463,6 +2463,8 @@ public final class Account {
 
         private Optional<List<AccountRequiredAction>> requiredActions = Optional.empty();
 
+        private Optional<TeamReports> reports = Optional.empty();
+
         private Optional<List<AccountRecommendedAction>> recommendedActions = Optional.empty();
 
         private Optional<Map<String, Object>> productTaxCode = Optional.empty();
@@ -2515,8 +2517,6 @@ public final class Account {
 
         private Optional<Double> disputeRate = Optional.empty();
 
-        private Optional<Integer> directReportsCount = Optional.empty();
-
         private Optional<String> description = Optional.empty();
 
         private Optional<String> deletedAt = Optional.empty();
@@ -2566,7 +2566,6 @@ public final class Account {
             customersL30D(other.getCustomersL30D());
             deletedAt(other.getDeletedAt());
             description(other.getDescription());
-            directReportsCount(other.getDirectReportsCount());
             disputeFighterEnabled(other.getDisputeFighterEnabled());
             disputeRate(other.getDisputeRate());
             economicIntelligence(other.getEconomicIntelligence());
@@ -2598,6 +2597,7 @@ public final class Account {
             privacyPolicy(other.getPrivacyPolicy());
             productTaxCode(other.getProductTaxCode());
             recommendedActions(other.getRecommendedActions());
+            reports(other.getReports());
             require2Fa(other.getRequire2Fa());
             requiredActions(other.getRequiredActions());
             returnPolicy(other.getReturnPolicy());
@@ -3626,6 +3626,26 @@ public final class Account {
         }
 
         /**
+         * <p>How many team members report to the business, directly and at every level. Present on single-account reads.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage reports(TeamReports reports) {
+            this.reports = Optional.ofNullable(reports);
+            return this;
+        }
+
+        /**
+         * <p>How many team members report to the business, directly and at every level. Present on single-account reads.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "reports", nulls = Nulls.SKIP)
+        public _FinalStage reports(Optional<TeamReports> reports) {
+            this.reports = reports;
+            return this;
+        }
+
+        /**
          * <p>DEPRECATED: Use the <code>GET /economic_intelligence?account_id={account_id}</code> endpoint instead.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -4540,26 +4560,6 @@ public final class Account {
         }
 
         /**
-         * <p>How many team members report to the business directly, with no manager above them. Present on single-account reads.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage directReportsCount(Integer directReportsCount) {
-            this.directReportsCount = Optional.ofNullable(directReportsCount);
-            return this;
-        }
-
-        /**
-         * <p>How many team members report to the business directly, with no manager above them. Present on single-account reads.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "direct_reports_count", nulls = Nulls.SKIP)
-        public _FinalStage directReportsCount(Optional<Integer> directReportsCount) {
-            this.directReportsCount = directReportsCount;
-            return this;
-        }
-
-        /**
          * <p>Account promotional description.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -5035,7 +5035,6 @@ public final class Account {
                     customersL30D,
                     deletedAt,
                     description,
-                    directReportsCount,
                     disputeFighterEnabled,
                     disputeRate,
                     economicIntelligence,
@@ -5067,6 +5066,7 @@ public final class Account {
                     privacyPolicy,
                     productTaxCode,
                     recommendedActions,
+                    reports,
                     require2Fa,
                     requiredActions,
                     returnPolicy,
@@ -5122,7 +5122,6 @@ public final class Account {
                     || key.equalsIgnoreCase("customers_l30d")
                     || key.equalsIgnoreCase("deleted_at")
                     || key.equalsIgnoreCase("description")
-                    || key.equalsIgnoreCase("direct_reports_count")
                     || key.equalsIgnoreCase("dispute_fighter_enabled")
                     || key.equalsIgnoreCase("dispute_rate")
                     || key.equalsIgnoreCase("economic_intelligence")
@@ -5154,6 +5153,7 @@ public final class Account {
                     || key.equalsIgnoreCase("privacy_policy")
                     || key.equalsIgnoreCase("product_tax_code")
                     || key.equalsIgnoreCase("recommended_actions")
+                    || key.equalsIgnoreCase("reports")
                     || key.equalsIgnoreCase("require_2fa")
                     || key.equalsIgnoreCase("required_actions")
                     || key.equalsIgnoreCase("return_policy")

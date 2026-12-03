@@ -4794,6 +4794,7 @@ src/main/java/com/whop/api/types/TeamMemberAuthorizedRole.java
 src/main/java/com/whop/api/types/TeamMemberManager.java
 src/main/java/com/whop/api/types/TeamMemberRole.java
 src/main/java/com/whop/api/types/TeamMemberStatus.java
+src/main/java/com/whop/api/types/TeamReports.java
 src/main/java/com/whop/api/types/TooManyRequestsErrorBody.java
 src/main/java/com/whop/api/types/TooManyRequestsErrorBodyError.java
 src/main/java/com/whop/api/types/Trade.java

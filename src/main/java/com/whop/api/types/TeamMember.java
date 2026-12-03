@@ -31,8 +31,6 @@ public final class TeamMember {
 
     private final String createdAt;
 
-    private final Optional<Integer> directReportsCount;
-
     private final Optional<String> email;
 
     private final String id;
@@ -42,6 +40,8 @@ public final class TeamMember {
     private final boolean isPartner;
 
     private final Optional<String> legalName;
+
+    private final Optional<TeamReports> reports;
 
     private final Optional<List<TeamMemberManager>> reportsToChain;
 
@@ -63,12 +63,12 @@ public final class TeamMember {
             AccountParent account,
             Optional<TeamMemberAuthorizedRole> authorizedRole,
             String createdAt,
-            Optional<Integer> directReportsCount,
             Optional<String> email,
             String id,
             boolean isAgent,
             boolean isPartner,
             Optional<String> legalName,
+            Optional<TeamReports> reports,
             Optional<List<TeamMemberManager>> reportsToChain,
             Optional<String> reportsToId,
             TeamMemberRole role,
@@ -80,12 +80,12 @@ public final class TeamMember {
         this.account = account;
         this.authorizedRole = authorizedRole;
         this.createdAt = createdAt;
-        this.directReportsCount = directReportsCount;
         this.email = email;
         this.id = id;
         this.isAgent = isAgent;
         this.isPartner = isPartner;
         this.legalName = legalName;
+        this.reports = reports;
         this.reportsToChain = reportsToChain;
         this.reportsToId = reportsToId;
         this.role = role;
@@ -121,17 +121,6 @@ public final class TeamMember {
     @JsonProperty("created_at")
     public String getCreatedAt() {
         return createdAt;
-    }
-
-    /**
-     * @return How many team members report directly to this member. <code>null</code> for invites.
-     */
-    @JsonIgnore
-    public Optional<Integer> getDirectReportsCount() {
-        if (directReportsCount == null) {
-            return Optional.empty();
-        }
-        return directReportsCount;
     }
 
     /**
@@ -178,6 +167,17 @@ public final class TeamMember {
             return Optional.empty();
         }
         return legalName;
+    }
+
+    /**
+     * @return How many team members report to this member, directly and at every level. <code>null</code> for invites.
+     */
+    @JsonIgnore
+    public Optional<TeamReports> getReports() {
+        if (reports == null) {
+            return Optional.empty();
+        }
+        return reports;
     }
 
     @JsonIgnore
@@ -252,12 +252,6 @@ public final class TeamMember {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("direct_reports_count")
-    private Optional<Integer> _getDirectReportsCount() {
-        return directReportsCount;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("email")
     private Optional<String> _getEmail() {
         return email;
@@ -267,6 +261,12 @@ public final class TeamMember {
     @JsonProperty("legal_name")
     private Optional<String> _getLegalName() {
         return legalName;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("reports")
+    private Optional<TeamReports> _getReports() {
+        return reports;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -308,12 +308,12 @@ public final class TeamMember {
         return account.equals(other.account)
                 && authorizedRole.equals(other.authorizedRole)
                 && createdAt.equals(other.createdAt)
-                && directReportsCount.equals(other.directReportsCount)
                 && email.equals(other.email)
                 && id.equals(other.id)
                 && isAgent == other.isAgent
                 && isPartner == other.isPartner
                 && legalName.equals(other.legalName)
+                && reports.equals(other.reports)
                 && reportsToChain.equals(other.reportsToChain)
                 && reportsToId.equals(other.reportsToId)
                 && role.equals(other.role)
@@ -329,12 +329,12 @@ public final class TeamMember {
                 this.account,
                 this.authorizedRole,
                 this.createdAt,
-                this.directReportsCount,
                 this.email,
                 this.id,
                 this.isAgent,
                 this.isPartner,
                 this.legalName,
+                this.reports,
                 this.reportsToChain,
                 this.reportsToId,
                 this.role,
@@ -428,15 +428,6 @@ public final class TeamMember {
         _FinalStage authorizedRole(Nullable<TeamMemberAuthorizedRole> authorizedRole);
 
         /**
-         * <p>How many team members report directly to this member. <code>null</code> for invites.</p>
-         */
-        _FinalStage directReportsCount(Optional<Integer> directReportsCount);
-
-        _FinalStage directReportsCount(Integer directReportsCount);
-
-        _FinalStage directReportsCount(Nullable<Integer> directReportsCount);
-
-        /**
          * <p>The member's email address. For an invite to an email with no Whop account yet, this is the invited address. Otherwise it is <code>null</code> unless the caller holds the <code>company:authorized_user:email:read</code> scope.</p>
          */
         _FinalStage email(Optional<String> email);
@@ -453,6 +444,15 @@ public final class TeamMember {
         _FinalStage legalName(String legalName);
 
         _FinalStage legalName(Nullable<String> legalName);
+
+        /**
+         * <p>How many team members report to this member, directly and at every level. <code>null</code> for invites.</p>
+         */
+        _FinalStage reports(Optional<TeamReports> reports);
+
+        _FinalStage reports(TeamReports reports);
+
+        _FinalStage reports(Nullable<TeamReports> reports);
 
         _FinalStage reportsToChain(Optional<List<TeamMemberManager>> reportsToChain);
 
@@ -523,11 +523,11 @@ public final class TeamMember {
 
         private Optional<List<TeamMemberManager>> reportsToChain = Optional.empty();
 
+        private Optional<TeamReports> reports = Optional.empty();
+
         private Optional<String> legalName = Optional.empty();
 
         private Optional<String> email = Optional.empty();
-
-        private Optional<Integer> directReportsCount = Optional.empty();
 
         private Optional<TeamMemberAuthorizedRole> authorizedRole = Optional.empty();
 
@@ -540,12 +540,12 @@ public final class TeamMember {
             account(other.getAccount());
             authorizedRole(other.getAuthorizedRole());
             createdAt(other.getCreatedAt());
-            directReportsCount(other.getDirectReportsCount());
             email(other.getEmail());
             id(other.getId());
             isAgent(other.getIsAgent());
             isPartner(other.getIsPartner());
             legalName(other.getLegalName());
+            reports(other.getReports());
             reportsToChain(other.getReportsToChain());
             reportsToId(other.getReportsToId());
             role(other.getRole());
@@ -778,6 +778,42 @@ public final class TeamMember {
         }
 
         /**
+         * <p>How many team members report to this member, directly and at every level. <code>null</code> for invites.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage reports(Nullable<TeamReports> reports) {
+            if (reports.isNull()) {
+                this.reports = null;
+            } else if (reports.isEmpty()) {
+                this.reports = Optional.empty();
+            } else {
+                this.reports = Optional.of(reports.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>How many team members report to this member, directly and at every level. <code>null</code> for invites.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage reports(TeamReports reports) {
+            this.reports = Optional.ofNullable(reports);
+            return this;
+        }
+
+        /**
+         * <p>How many team members report to this member, directly and at every level. <code>null</code> for invites.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "reports", nulls = Nulls.SKIP)
+        public _FinalStage reports(Optional<TeamReports> reports) {
+            this.reports = reports;
+            return this;
+        }
+
+        /**
          * <p>The first and last name on the member's approved identity verification, set only when the member has no profile name. Returned to the account's own API key when listing or retrieving a partner account's team members. <code>null</code> when the member has a profile name or no approved verification, for invites, on write responses, and for other callers.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -850,42 +886,6 @@ public final class TeamMember {
         }
 
         /**
-         * <p>How many team members report directly to this member. <code>null</code> for invites.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage directReportsCount(Nullable<Integer> directReportsCount) {
-            if (directReportsCount.isNull()) {
-                this.directReportsCount = null;
-            } else if (directReportsCount.isEmpty()) {
-                this.directReportsCount = Optional.empty();
-            } else {
-                this.directReportsCount = Optional.of(directReportsCount.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>How many team members report directly to this member. <code>null</code> for invites.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage directReportsCount(Integer directReportsCount) {
-            this.directReportsCount = Optional.ofNullable(directReportsCount);
-            return this;
-        }
-
-        /**
-         * <p>How many team members report directly to this member. <code>null</code> for invites.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "direct_reports_count", nulls = Nulls.SKIP)
-        public _FinalStage directReportsCount(Optional<Integer> directReportsCount) {
-            this.directReportsCount = directReportsCount;
-            return this;
-        }
-
-        /**
          * <p>Custom role assigned to this member, or <code>null</code> when the member has a system role.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -927,12 +927,12 @@ public final class TeamMember {
                     account,
                     authorizedRole,
                     createdAt,
-                    directReportsCount,
                     email,
                     id,
                     isAgent,
                     isPartner,
                     legalName,
+                    reports,
                     reportsToChain,
                     reportsToId,
                     role,
@@ -948,12 +948,12 @@ public final class TeamMember {
             if (key.equalsIgnoreCase("account")
                     || key.equalsIgnoreCase("authorized_role")
                     || key.equalsIgnoreCase("created_at")
-                    || key.equalsIgnoreCase("direct_reports_count")
                     || key.equalsIgnoreCase("email")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("is_agent")
                     || key.equalsIgnoreCase("is_partner")
                     || key.equalsIgnoreCase("legal_name")
+                    || key.equalsIgnoreCase("reports")
                     || key.equalsIgnoreCase("reports_to_chain")
                     || key.equalsIgnoreCase("reports_to_id")
                     || key.equalsIgnoreCase("role")
