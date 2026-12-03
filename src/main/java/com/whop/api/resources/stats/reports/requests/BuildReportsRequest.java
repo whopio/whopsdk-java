@@ -104,7 +104,10 @@ public final class BuildReportsRequest {
      * @return Comma-separated keys of 1 to 10 metrics. List the metrics with <code>GET /stats</code>.
      * <p>| Metric | Description |
      * | --- | --- |
+     * | <code>ad_spend_usd</code> | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
      * | <code>gmv_usd</code> | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+     * | <code>gross_profit_usd</code> | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
+     * | <code>income_usd</code> | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
      * | <code>network_volume_usd</code> | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |</p>
      */
     @JsonProperty("metrics")
@@ -182,7 +185,9 @@ public final class BuildReportsRequest {
      * | --- | --- |
      * | <code>account_country</code> | Country of the account. |
      * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
+     * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
      * | <code>customer_country</code> | Country of the customer who paid. |
+     * | <code>daily_budget_band</code> | Band of the daily budget of the ad campaign that spent, in US dollars, such as <code>100_250</code> or <code>no_daily_budget</code>. |
      * | <code>industry_type</code> | Industry type of the account. Each industry type is in one business type. |
      * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
      * | <code>product_category</code> | Category of the product that was sold. |
@@ -316,7 +321,10 @@ public final class BuildReportsRequest {
          * <p>Comma-separated keys of 1 to 10 metrics. List the metrics with <code>GET /stats</code>.</p>
          * <p>| Metric | Description |
          * | --- | --- |
+         * | <code>ad_spend_usd</code> | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
          * | <code>gmv_usd</code> | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+         * | <code>gross_profit_usd</code> | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
+         * | <code>income_usd</code> | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
          * | <code>network_volume_usd</code> | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |</p>
          */
         _FinalStage metrics(@NotNull String metrics);
@@ -393,7 +401,9 @@ public final class BuildReportsRequest {
          * | --- | --- |
          * | <code>account_country</code> | Country of the account. |
          * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
+         * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
          * | <code>customer_country</code> | Country of the customer who paid. |
+         * | <code>daily_budget_band</code> | Band of the daily budget of the ad campaign that spent, in US dollars, such as <code>100_250</code> or <code>no_daily_budget</code>. |
          * | <code>industry_type</code> | Industry type of the account. Each industry type is in one business type. |
          * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
          * | <code>product_category</code> | Category of the product that was sold. |
@@ -519,7 +529,10 @@ public final class BuildReportsRequest {
          * <p>Comma-separated keys of 1 to 10 metrics. List the metrics with <code>GET /stats</code>.</p>
          * <p>| Metric | Description |
          * | --- | --- |
+         * | <code>ad_spend_usd</code> | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
          * | <code>gmv_usd</code> | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+         * | <code>gross_profit_usd</code> | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
+         * | <code>income_usd</code> | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
          * | <code>network_volume_usd</code> | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -676,7 +689,9 @@ public final class BuildReportsRequest {
          * | --- | --- |
          * | <code>account_country</code> | Country of the account. |
          * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
+         * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
          * | <code>customer_country</code> | Country of the customer who paid. |
+         * | <code>daily_budget_band</code> | Band of the daily budget of the ad campaign that spent, in US dollars, such as <code>100_250</code> or <code>no_daily_budget</code>. |
          * | <code>industry_type</code> | Industry type of the account. Each industry type is in one business type. |
          * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
          * | <code>product_category</code> | Category of the product that was sold. |
@@ -695,7 +710,9 @@ public final class BuildReportsRequest {
          * | --- | --- |
          * | <code>account_country</code> | Country of the account. |
          * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
+         * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
          * | <code>customer_country</code> | Country of the customer who paid. |
+         * | <code>daily_budget_band</code> | Band of the daily budget of the ad campaign that spent, in US dollars, such as <code>100_250</code> or <code>no_daily_budget</code>. |
          * | <code>industry_type</code> | Industry type of the account. Each industry type is in one business type. |
          * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
          * | <code>product_category</code> | Category of the product that was sold. |
