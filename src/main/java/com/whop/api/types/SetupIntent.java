@@ -182,7 +182,7 @@ public final class SetupIntent {
     }
 
     /**
-     * @return The method behind this setup shaped for display: a buyer-facing name, the standard icon set, and the card's brand, last four, issuer identification number, expiry, and network transaction id when it was a card. Null until a method was collected.
+     * @return The method behind this setup, shaped for display with a buyer-facing name and the standard icon set. A card also carries its brand, last four, issuer identification number, issuing country, expiry, and network transaction id. Null until a method was collected.
      */
     @JsonIgnore
     public Optional<PaymentInstrument> getPaymentInstrument() {
@@ -504,7 +504,7 @@ public final class SetupIntent {
         _FinalStage metadata(Nullable<Map<String, Object>> metadata);
 
         /**
-         * <p>The method behind this setup shaped for display: a buyer-facing name, the standard icon set, and the card's brand, last four, issuer identification number, expiry, and network transaction id when it was a card. Null until a method was collected.</p>
+         * <p>The method behind this setup, shaped for display with a buyer-facing name and the standard icon set. A card also carries its brand, last four, issuer identification number, issuing country, expiry, and network transaction id. Null until a method was collected.</p>
          */
         _FinalStage paymentInstrument(Optional<PaymentInstrument> paymentInstrument);
 
@@ -857,7 +857,7 @@ public final class SetupIntent {
         }
 
         /**
-         * <p>The method behind this setup shaped for display: a buyer-facing name, the standard icon set, and the card's brand, last four, issuer identification number, expiry, and network transaction id when it was a card. Null until a method was collected.</p>
+         * <p>The method behind this setup, shaped for display with a buyer-facing name and the standard icon set. A card also carries its brand, last four, issuer identification number, issuing country, expiry, and network transaction id. Null until a method was collected.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -873,7 +873,7 @@ public final class SetupIntent {
         }
 
         /**
-         * <p>The method behind this setup shaped for display: a buyer-facing name, the standard icon set, and the card's brand, last four, issuer identification number, expiry, and network transaction id when it was a card. Null until a method was collected.</p>
+         * <p>The method behind this setup, shaped for display with a buyer-facing name and the standard icon set. A card also carries its brand, last four, issuer identification number, issuing country, expiry, and network transaction id. Null until a method was collected.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -883,7 +883,7 @@ public final class SetupIntent {
         }
 
         /**
-         * <p>The method behind this setup shaped for display: a buyer-facing name, the standard icon set, and the card's brand, last four, issuer identification number, expiry, and network transaction id when it was a card. Null until a method was collected.</p>
+         * <p>The method behind this setup, shaped for display with a buyer-facing name and the standard icon set. A card also carries its brand, last four, issuer identification number, issuing country, expiry, and network transaction id. Null until a method was collected.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "payment_instrument", nulls = Nulls.SKIP)

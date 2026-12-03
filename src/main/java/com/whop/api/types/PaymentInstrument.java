@@ -56,7 +56,7 @@ public final class PaymentInstrument {
     }
 
     /**
-     * @return Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id.
+     * @return Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, issuing country, expiry, and network transaction id.
      */
     @JsonIgnore
     public Optional<PaymentInstrumentCard> getCard() {
@@ -196,7 +196,7 @@ public final class PaymentInstrument {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id.</p>
+         * <p>Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, issuing country, expiry, and network transaction id.</p>
          */
         _FinalStage card(Optional<PaymentInstrumentCard> card);
 
@@ -358,7 +358,7 @@ public final class PaymentInstrument {
         }
 
         /**
-         * <p>Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id.</p>
+         * <p>Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, issuing country, expiry, and network transaction id.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -374,7 +374,7 @@ public final class PaymentInstrument {
         }
 
         /**
-         * <p>Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id.</p>
+         * <p>Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, issuing country, expiry, and network transaction id.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -384,7 +384,7 @@ public final class PaymentInstrument {
         }
 
         /**
-         * <p>Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id.</p>
+         * <p>Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, issuing country, expiry, and network transaction id.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "card", nulls = Nulls.SKIP)

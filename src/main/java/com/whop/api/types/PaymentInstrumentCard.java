@@ -31,6 +31,8 @@ public final class PaymentInstrumentCard {
 
     private final Optional<String> issuerIdentificationNumber;
 
+    private final Optional<String> issuingCountry;
+
     private final Optional<String> last4;
 
     private final Optional<String> networkTransactionId;
@@ -42,6 +44,7 @@ public final class PaymentInstrumentCard {
             Optional<Double> expMonth,
             Optional<Double> expYear,
             Optional<String> issuerIdentificationNumber,
+            Optional<String> issuingCountry,
             Optional<String> last4,
             Optional<String> networkTransactionId,
             Map<String, Object> additionalProperties) {
@@ -49,6 +52,7 @@ public final class PaymentInstrumentCard {
         this.expMonth = expMonth;
         this.expYear = expYear;
         this.issuerIdentificationNumber = issuerIdentificationNumber;
+        this.issuingCountry = issuingCountry;
         this.last4 = last4;
         this.networkTransactionId = networkTransactionId;
         this.additionalProperties = additionalProperties;
@@ -99,6 +103,17 @@ public final class PaymentInstrumentCard {
     }
 
     /**
+     * @return The country of the bank that issued the card, as an ISO 3166-1 alpha-2 code, such as <code>US</code>. Null for Apple Pay and Google Pay, for a removed payment method, and when the issuing country is not known.
+     */
+    @JsonIgnore
+    public Optional<String> getIssuingCountry() {
+        if (issuingCountry == null) {
+            return Optional.empty();
+        }
+        return issuingCountry;
+    }
+
+    /**
      * @return The card's last four digits, when captured.
      */
     @JsonIgnore
@@ -145,6 +160,12 @@ public final class PaymentInstrumentCard {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("issuing_country")
+    private Optional<String> _getIssuingCountry() {
+        return issuingCountry;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("last4")
     private Optional<String> _getLast4() {
         return last4;
@@ -172,6 +193,7 @@ public final class PaymentInstrumentCard {
                 && expMonth.equals(other.expMonth)
                 && expYear.equals(other.expYear)
                 && issuerIdentificationNumber.equals(other.issuerIdentificationNumber)
+                && issuingCountry.equals(other.issuingCountry)
                 && last4.equals(other.last4)
                 && networkTransactionId.equals(other.networkTransactionId);
     }
@@ -183,6 +205,7 @@ public final class PaymentInstrumentCard {
                 this.expMonth,
                 this.expYear,
                 this.issuerIdentificationNumber,
+                this.issuingCountry,
                 this.last4,
                 this.networkTransactionId);
     }
@@ -206,6 +229,8 @@ public final class PaymentInstrumentCard {
 
         private Optional<String> issuerIdentificationNumber = Optional.empty();
 
+        private Optional<String> issuingCountry = Optional.empty();
+
         private Optional<String> last4 = Optional.empty();
 
         private Optional<String> networkTransactionId = Optional.empty();
@@ -219,6 +244,7 @@ public final class PaymentInstrumentCard {
             expMonth(other.getExpMonth());
             expYear(other.getExpYear());
             issuerIdentificationNumber(other.getIssuerIdentificationNumber());
+            issuingCountry(other.getIssuingCountry());
             last4(other.getLast4());
             networkTransactionId(other.getNetworkTransactionId());
             return this;
@@ -325,6 +351,31 @@ public final class PaymentInstrumentCard {
         }
 
         /**
+         * <p>The country of the bank that issued the card, as an ISO 3166-1 alpha-2 code, such as <code>US</code>. Null for Apple Pay and Google Pay, for a removed payment method, and when the issuing country is not known.</p>
+         */
+        @JsonSetter(value = "issuing_country", nulls = Nulls.SKIP)
+        public Builder issuingCountry(Optional<String> issuingCountry) {
+            this.issuingCountry = issuingCountry;
+            return this;
+        }
+
+        public Builder issuingCountry(String issuingCountry) {
+            this.issuingCountry = Optional.ofNullable(issuingCountry);
+            return this;
+        }
+
+        public Builder issuingCountry(Nullable<String> issuingCountry) {
+            if (issuingCountry.isNull()) {
+                this.issuingCountry = null;
+            } else if (issuingCountry.isEmpty()) {
+                this.issuingCountry = Optional.empty();
+            } else {
+                this.issuingCountry = Optional.of(issuingCountry.get());
+            }
+            return this;
+        }
+
+        /**
          * <p>The card's last four digits, when captured.</p>
          */
         @JsonSetter(value = "last4", nulls = Nulls.SKIP)
@@ -380,6 +431,7 @@ public final class PaymentInstrumentCard {
                     expMonth,
                     expYear,
                     issuerIdentificationNumber,
+                    issuingCountry,
                     last4,
                     networkTransactionId,
                     additionalProperties);
@@ -391,6 +443,7 @@ public final class PaymentInstrumentCard {
                     || key.equalsIgnoreCase("exp_month")
                     || key.equalsIgnoreCase("exp_year")
                     || key.equalsIgnoreCase("issuer_identification_number")
+                    || key.equalsIgnoreCase("issuing_country")
                     || key.equalsIgnoreCase("last4")
                     || key.equalsIgnoreCase("network_transaction_id")) {
                 return;
