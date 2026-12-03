@@ -18,6 +18,7 @@ import com.whop.api.errors.BadRequestError;
 import com.whop.api.errors.ConflictError;
 import com.whop.api.errors.UnauthorizedError;
 import com.whop.api.resources.paymentmethodtypes.requests.CreateCardPresentSessionPaymentMethodTypesRequest;
+import com.whop.api.resources.paymentmethodtypes.requests.RequestCardPresentOnboardingPaymentMethodTypesRequest;
 import com.whop.api.resources.paymentmethodtypes.requests.RetrieveCardPresentOnboardingPaymentMethodTypesRequest;
 import com.whop.api.resources.paymentmethodtypes.types.CreateCardPresentSessionPaymentMethodTypesResponse;
 import com.whop.api.types.CardPresentOnboarding;
@@ -102,6 +103,103 @@ public class AsyncRawPaymentMethodTypesClient {
                     try {
                         if (response.code() == 401) {
                             future.completeExceptionally(new UnauthorizedError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response));
+                            return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new WhopApiApiException(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new WhopApiException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+            }
+        });
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                okhttpCall.cancel();
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past <code>needs_onboarding</code>. A repeated request returns the current state. Requires the <code>payout:account:update</code> scope, because the request changes how the account takes money. A retry with the same <code>Idempotency-Key</code> returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.
+     */
+    public CompletableFuture<WhopApiHttpResponse<CardPresentOnboarding>> requestCardPresentOnboarding(
+            RequestCardPresentOnboardingPaymentMethodTypesRequest request) {
+        return requestCardPresentOnboarding(request, null);
+    }
+
+    /**
+     * Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past <code>needs_onboarding</code>. A repeated request returns the current state. Requires the <code>payout:account:update</code> scope, because the request changes how the account takes money. A retry with the same <code>Idempotency-Key</code> returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.
+     */
+    public CompletableFuture<WhopApiHttpResponse<CardPresentOnboarding>> requestCardPresentOnboarding(
+            RequestCardPresentOnboardingPaymentMethodTypesRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("payment_method_types/card_present/onboarding");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(BodyProperties.merge(
+                            request, requestOptions != null ? requestOptions.getBodyProperties() : null)),
+                    MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<WhopApiHttpResponse<CardPresentOnboarding>> future = new CompletableFuture<>();
+        RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
+        okhttpCall.enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new WhopApiHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CardPresentOnboarding.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        if (response.code() == 409) {
+                            future.completeExceptionally(new ConflictError(
                                     ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response));
                             return;
                         }

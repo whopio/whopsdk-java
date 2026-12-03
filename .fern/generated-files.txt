@@ -1999,11 +1999,13 @@ src/main/java/com/whop/api/resources/paymentmethodtypes/AsyncRawPaymentMethodTyp
 src/main/java/com/whop/api/resources/paymentmethodtypes/PaymentMethodTypesClient.java
 src/main/java/com/whop/api/resources/paymentmethodtypes/RawPaymentMethodTypesClient.java
 src/main/java/com/whop/api/resources/paymentmethodtypes/requests/CreateCardPresentSessionPaymentMethodTypesRequest.java
+src/main/java/com/whop/api/resources/paymentmethodtypes/requests/RequestCardPresentOnboardingPaymentMethodTypesRequest.java
 src/main/java/com/whop/api/resources/paymentmethodtypes/requests/RetrieveCardPresentOnboardingPaymentMethodTypesRequest.java
 src/main/java/com/whop/api/resources/paymentmethodtypes/types/CreateCardPresentSessionPaymentMethodTypesRequestPlatform.java
 src/main/java/com/whop/api/resources/paymentmethodtypes/types/CreateCardPresentSessionPaymentMethodTypesResponse.java
 src/main/java/com/whop/api/resources/paymentmethodtypes/types/CreateCardPresentSessionPaymentMethodTypesResponseObject.java
 src/main/java/com/whop/api/resources/paymentmethodtypes/types/CreateCardPresentSessionPaymentMethodTypesResponseType.java
+src/main/java/com/whop/api/resources/paymentmethodtypes/types/RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform.java
 src/main/java/com/whop/api/resources/paymentmethodtypes/types/RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform.java
 src/main/java/com/whop/api/resources/paymentquotes/AsyncPaymentQuotesClient.java
 src/main/java/com/whop/api/resources/paymentquotes/AsyncRawPaymentQuotesClient.java

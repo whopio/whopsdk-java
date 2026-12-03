@@ -30001,6 +30001,73 @@ client.paymentMethodTypes().retrieveCardPresentOnboarding(
 </dl>
 </details>
 
+<details><summary><code>client.paymentMethodTypes.requestCardPresentOnboarding(request) -> CardPresentOnboarding</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past `needs_onboarding`. A repeated request returns the current state. Requires the `payout:account:update` scope, because the request changes how the account takes money. A retry with the same `Idempotency-Key` returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.paymentMethodTypes().requestCardPresentOnboarding(
+    RequestCardPresentOnboardingPaymentMethodTypesRequest
+        .builder()
+        .platform(RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform.IOS)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `Optional<String>` — The account (`biz_`) to onboard. Defaults to the caller's own account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**platform:** `RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform` — The Tap to Pay platform to answer for.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.paymentMethodTypes.createCardPresentSession(request) -> CreateCardPresentSessionPaymentMethodTypesResponse</code></summary>
 <dl>
 <dd>
