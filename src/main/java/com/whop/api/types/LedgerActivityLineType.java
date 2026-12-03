@@ -130,6 +130,9 @@ public final class LedgerActivityLineType {
     public static final LedgerActivityLineType REFUND_PAYABLE_CLEARING =
             new LedgerActivityLineType(Value.REFUND_PAYABLE_CLEARING, "refund_payable_clearing");
 
+    public static final LedgerActivityLineType CAPITAL_LOAN_RECEIVABLE =
+            new LedgerActivityLineType(Value.CAPITAL_LOAN_RECEIVABLE, "capital_loan_receivable");
+
     public static final LedgerActivityLineType PLATFORM_MARKUP_FEE_PAYOUT =
             new LedgerActivityLineType(Value.PLATFORM_MARKUP_FEE_PAYOUT, "platform_markup_fee_payout");
 
@@ -339,6 +342,9 @@ public final class LedgerActivityLineType {
     public static final LedgerActivityLineType CARD_SPEND_AUTHORIZATION_HOLD =
             new LedgerActivityLineType(Value.CARD_SPEND_AUTHORIZATION_HOLD, "card_spend_authorization_hold");
 
+    public static final LedgerActivityLineType CAPITAL_FUNDING =
+            new LedgerActivityLineType(Value.CAPITAL_FUNDING, "capital_funding");
+
     public static final LedgerActivityLineType ACCELERATED_SETTLEMENT_FEE =
             new LedgerActivityLineType(Value.ACCELERATED_SETTLEMENT_FEE, "accelerated_settlement_fee");
 
@@ -410,6 +416,9 @@ public final class LedgerActivityLineType {
 
     public static final LedgerActivityLineType PSP_PAYOUT_FEE =
             new LedgerActivityLineType(Value.PSP_PAYOUT_FEE, "psp_payout_fee");
+
+    public static final LedgerActivityLineType CAPITAL_FUNDING_REVERSAL =
+            new LedgerActivityLineType(Value.CAPITAL_FUNDING_REVERSAL, "capital_funding_reversal");
 
     public static final LedgerActivityLineType INTERNAL_WITHDRAWAL_MARKUP_FEE =
             new LedgerActivityLineType(Value.INTERNAL_WITHDRAWAL_MARKUP_FEE, "internal_withdrawal_markup_fee");
@@ -901,6 +910,9 @@ public final class LedgerActivityLineType {
     public static final LedgerActivityLineType PSP_COLLECTION_SETTLEMENT =
             new LedgerActivityLineType(Value.PSP_COLLECTION_SETTLEMENT, "psp_collection_settlement");
 
+    public static final LedgerActivityLineType CAPITAL_LOAN_RECEIVABLE_REVERSAL =
+            new LedgerActivityLineType(Value.CAPITAL_LOAN_RECEIVABLE_REVERSAL, "capital_loan_receivable_reversal");
+
     public static final LedgerActivityLineType INTERNAL_BALANCE_TRANSFER_INCOMING =
             new LedgerActivityLineType(Value.INTERNAL_BALANCE_TRANSFER_INCOMING, "internal_balance_transfer_incoming");
 
@@ -1167,6 +1179,8 @@ public final class LedgerActivityLineType {
                 return visitor.visitOnchainWithdrawalOffset();
             case REFUND_PAYABLE_CLEARING:
                 return visitor.visitRefundPayableClearing();
+            case CAPITAL_LOAN_RECEIVABLE:
+                return visitor.visitCapitalLoanReceivable();
             case PLATFORM_MARKUP_FEE_PAYOUT:
                 return visitor.visitPlatformMarkupFeePayout();
             case AD_SPEND_MARGIN:
@@ -1305,6 +1319,8 @@ public final class LedgerActivityLineType {
                 return visitor.visitPlatformEarningSettlement();
             case CARD_SPEND_AUTHORIZATION_HOLD:
                 return visitor.visitCardSpendAuthorizationHold();
+            case CAPITAL_FUNDING:
+                return visitor.visitCapitalFunding();
             case ACCELERATED_SETTLEMENT_FEE:
                 return visitor.visitAcceleratedSettlementFee();
             case PAYMENT_UNRECONCILED_CLEARING:
@@ -1355,6 +1371,8 @@ public final class LedgerActivityLineType {
                 return visitor.visitHighRiskMerchantFee();
             case PSP_PAYOUT_FEE:
                 return visitor.visitPspPayoutFee();
+            case CAPITAL_FUNDING_REVERSAL:
+                return visitor.visitCapitalFundingReversal();
             case INTERNAL_WITHDRAWAL_MARKUP_FEE:
                 return visitor.visitInternalWithdrawalMarkupFee();
             case TRADING_ACCOUNT_WITHDRAWAL_OFFSET:
@@ -1685,6 +1703,8 @@ public final class LedgerActivityLineType {
                 return visitor.visitPlatformBalanceTransferFeeReversal();
             case PSP_COLLECTION_SETTLEMENT:
                 return visitor.visitPspCollectionSettlement();
+            case CAPITAL_LOAN_RECEIVABLE_REVERSAL:
+                return visitor.visitCapitalLoanReceivableReversal();
             case INTERNAL_BALANCE_TRANSFER_INCOMING:
                 return visitor.visitInternalBalanceTransferIncoming();
             case IDENTITY_VERIFICATION_FEE:
@@ -1878,6 +1898,8 @@ public final class LedgerActivityLineType {
                 return ONCHAIN_WITHDRAWAL_OFFSET;
             case "refund_payable_clearing":
                 return REFUND_PAYABLE_CLEARING;
+            case "capital_loan_receivable":
+                return CAPITAL_LOAN_RECEIVABLE;
             case "platform_markup_fee_payout":
                 return PLATFORM_MARKUP_FEE_PAYOUT;
             case "ad_spend_margin":
@@ -2016,6 +2038,8 @@ public final class LedgerActivityLineType {
                 return PLATFORM_EARNING_SETTLEMENT;
             case "card_spend_authorization_hold":
                 return CARD_SPEND_AUTHORIZATION_HOLD;
+            case "capital_funding":
+                return CAPITAL_FUNDING;
             case "accelerated_settlement_fee":
                 return ACCELERATED_SETTLEMENT_FEE;
             case "payment_unreconciled_clearing":
@@ -2066,6 +2090,8 @@ public final class LedgerActivityLineType {
                 return HIGH_RISK_MERCHANT_FEE;
             case "psp_payout_fee":
                 return PSP_PAYOUT_FEE;
+            case "capital_funding_reversal":
+                return CAPITAL_FUNDING_REVERSAL;
             case "internal_withdrawal_markup_fee":
                 return INTERNAL_WITHDRAWAL_MARKUP_FEE;
             case "trading_account_withdrawal_offset":
@@ -2396,6 +2422,8 @@ public final class LedgerActivityLineType {
                 return PLATFORM_BALANCE_TRANSFER_FEE_REVERSAL;
             case "psp_collection_settlement":
                 return PSP_COLLECTION_SETTLEMENT;
+            case "capital_loan_receivable_reversal":
+                return CAPITAL_LOAN_RECEIVABLE_REVERSAL;
             case "internal_balance_transfer_incoming":
                 return INTERNAL_BALANCE_TRANSFER_INCOMING;
             case "identity_verification_fee":
@@ -2655,6 +2683,14 @@ public final class LedgerActivityLineType {
         CAPITAL_REMITTANCE,
 
         CAPITAL_REMITTANCE_REVERSAL,
+
+        CAPITAL_FUNDING,
+
+        CAPITAL_FUNDING_REVERSAL,
+
+        CAPITAL_LOAN_RECEIVABLE,
+
+        CAPITAL_LOAN_RECEIVABLE_REVERSAL,
 
         TREASURY_PAYIN,
 
@@ -3361,6 +3397,14 @@ public final class LedgerActivityLineType {
         T visitCapitalRemittance();
 
         T visitCapitalRemittanceReversal();
+
+        T visitCapitalFunding();
+
+        T visitCapitalFundingReversal();
+
+        T visitCapitalLoanReceivable();
+
+        T visitCapitalLoanReceivableReversal();
 
         T visitTreasuryPayin();
 

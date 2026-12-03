@@ -153,6 +153,10 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
                     Value.REFUND_PAYABLE_CLEARING, "refund_payable_clearing");
 
+    public static final RetrieveFinancialReportsResponseRowsItemLineCategory CAPITAL_LOAN_RECEIVABLE =
+            new RetrieveFinancialReportsResponseRowsItemLineCategory(
+                    Value.CAPITAL_LOAN_RECEIVABLE, "capital_loan_receivable");
+
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory AD_SPEND_MARGIN =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(Value.AD_SPEND_MARGIN, "ad_spend_margin");
 
@@ -397,6 +401,9 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
                     Value.CARD_SPEND_AUTHORIZATION_HOLD, "card_spend_authorization_hold");
 
+    public static final RetrieveFinancialReportsResponseRowsItemLineCategory CAPITAL_FUNDING =
+            new RetrieveFinancialReportsResponseRowsItemLineCategory(Value.CAPITAL_FUNDING, "capital_funding");
+
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory ACCELERATED_SETTLEMENT_FEE =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
                     Value.ACCELERATED_SETTLEMENT_FEE, "accelerated_settlement_fee");
@@ -487,6 +494,10 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
 
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory PSP_PAYOUT_FEE =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(Value.PSP_PAYOUT_FEE, "psp_payout_fee");
+
+    public static final RetrieveFinancialReportsResponseRowsItemLineCategory CAPITAL_FUNDING_REVERSAL =
+            new RetrieveFinancialReportsResponseRowsItemLineCategory(
+                    Value.CAPITAL_FUNDING_REVERSAL, "capital_funding_reversal");
 
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory INTERNAL_WITHDRAWAL_MARKUP_FEE =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
@@ -1084,6 +1095,10 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
                     Value.PSP_COLLECTION_SETTLEMENT, "psp_collection_settlement");
 
+    public static final RetrieveFinancialReportsResponseRowsItemLineCategory CAPITAL_LOAN_RECEIVABLE_REVERSAL =
+            new RetrieveFinancialReportsResponseRowsItemLineCategory(
+                    Value.CAPITAL_LOAN_RECEIVABLE_REVERSAL, "capital_loan_receivable_reversal");
+
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory IDENTITY_VERIFICATION_FEE =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
                     Value.IDENTITY_VERIFICATION_FEE, "identity_verification_fee");
@@ -1381,6 +1396,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return visitor.visitPassthroughGmvOffset();
             case REFUND_PAYABLE_CLEARING:
                 return visitor.visitRefundPayableClearing();
+            case CAPITAL_LOAN_RECEIVABLE:
+                return visitor.visitCapitalLoanReceivable();
             case AD_SPEND_MARGIN:
                 return visitor.visitAdSpendMargin();
             case PAYOUT_UNRECONCILED_CLEARING:
@@ -1517,6 +1534,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return visitor.visitPlatformEarningSettlement();
             case CARD_SPEND_AUTHORIZATION_HOLD:
                 return visitor.visitCardSpendAuthorizationHold();
+            case CAPITAL_FUNDING:
+                return visitor.visitCapitalFunding();
             case ACCELERATED_SETTLEMENT_FEE:
                 return visitor.visitAcceleratedSettlementFee();
             case PAYMENT_UNRECONCILED_CLEARING:
@@ -1567,6 +1586,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return visitor.visitHighRiskMerchantFee();
             case PSP_PAYOUT_FEE:
                 return visitor.visitPspPayoutFee();
+            case CAPITAL_FUNDING_REVERSAL:
+                return visitor.visitCapitalFundingReversal();
             case INTERNAL_WITHDRAWAL_MARKUP_FEE:
                 return visitor.visitInternalWithdrawalMarkupFee();
             case AD_INCOME_EXPENSE:
@@ -1901,6 +1922,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return visitor.visitPlatformBalanceTransferFeeReversal();
             case PSP_COLLECTION_SETTLEMENT:
                 return visitor.visitPspCollectionSettlement();
+            case CAPITAL_LOAN_RECEIVABLE_REVERSAL:
+                return visitor.visitCapitalLoanReceivableReversal();
             case IDENTITY_VERIFICATION_FEE:
                 return visitor.visitIdentityVerificationFee();
             case INTERNAL_BALANCE_TRANSFER_INCOMING:
@@ -2092,6 +2115,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return PASSTHROUGH_GMV_OFFSET;
             case "refund_payable_clearing":
                 return REFUND_PAYABLE_CLEARING;
+            case "capital_loan_receivable":
+                return CAPITAL_LOAN_RECEIVABLE;
             case "ad_spend_margin":
                 return AD_SPEND_MARGIN;
             case "payout_unreconciled_clearing":
@@ -2228,6 +2253,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return PLATFORM_EARNING_SETTLEMENT;
             case "card_spend_authorization_hold":
                 return CARD_SPEND_AUTHORIZATION_HOLD;
+            case "capital_funding":
+                return CAPITAL_FUNDING;
             case "accelerated_settlement_fee":
                 return ACCELERATED_SETTLEMENT_FEE;
             case "payment_unreconciled_clearing":
@@ -2278,6 +2305,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return HIGH_RISK_MERCHANT_FEE;
             case "psp_payout_fee":
                 return PSP_PAYOUT_FEE;
+            case "capital_funding_reversal":
+                return CAPITAL_FUNDING_REVERSAL;
             case "internal_withdrawal_markup_fee":
                 return INTERNAL_WITHDRAWAL_MARKUP_FEE;
             case "ad_income_expense":
@@ -2612,6 +2641,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return PLATFORM_BALANCE_TRANSFER_FEE_REVERSAL;
             case "psp_collection_settlement":
                 return PSP_COLLECTION_SETTLEMENT;
+            case "capital_loan_receivable_reversal":
+                return CAPITAL_LOAN_RECEIVABLE_REVERSAL;
             case "identity_verification_fee":
                 return IDENTITY_VERIFICATION_FEE;
             case "internal_balance_transfer_incoming":
@@ -2802,9 +2833,17 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
 
         BUYER_FEE,
 
+        CAPITAL_FUNDING,
+
+        CAPITAL_FUNDING_REVERSAL,
+
         CAPITAL_HOLD,
 
         CAPITAL_HOLD_RELEASE,
+
+        CAPITAL_LOAN_RECEIVABLE,
+
+        CAPITAL_LOAN_RECEIVABLE_REVERSAL,
 
         CAPITAL_REMITTANCE,
 
@@ -3508,9 +3547,17 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
 
         T visitBuyerFee();
 
+        T visitCapitalFunding();
+
+        T visitCapitalFundingReversal();
+
         T visitCapitalHold();
 
         T visitCapitalHoldRelease();
+
+        T visitCapitalLoanReceivable();
+
+        T visitCapitalLoanReceivableReversal();
 
         T visitCapitalRemittance();
 

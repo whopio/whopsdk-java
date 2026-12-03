@@ -339,6 +339,9 @@ public final class ListFinancialActivityRequestLineTypesItem {
     public static final ListFinancialActivityRequestLineTypesItem WITHDRAWAL =
             new ListFinancialActivityRequestLineTypesItem(Value.WITHDRAWAL, "withdrawal");
 
+    public static final ListFinancialActivityRequestLineTypesItem CAPITAL_FUNDING =
+            new ListFinancialActivityRequestLineTypesItem(Value.CAPITAL_FUNDING, "capital_funding");
+
     public static final ListFinancialActivityRequestLineTypesItem PLATFORM_BALANCE_TRANSFER_INCOMING_REVERSAL =
             new ListFinancialActivityRequestLineTypesItem(
                     Value.PLATFORM_BALANCE_TRANSFER_INCOMING_REVERSAL, "platform_balance_transfer_incoming_reversal");
@@ -402,6 +405,9 @@ public final class ListFinancialActivityRequestLineTypesItem {
 
     public static final ListFinancialActivityRequestLineTypesItem HIGH_RISK_MERCHANT_FEE =
             new ListFinancialActivityRequestLineTypesItem(Value.HIGH_RISK_MERCHANT_FEE, "high_risk_merchant_fee");
+
+    public static final ListFinancialActivityRequestLineTypesItem CAPITAL_FUNDING_REVERSAL =
+            new ListFinancialActivityRequestLineTypesItem(Value.CAPITAL_FUNDING_REVERSAL, "capital_funding_reversal");
 
     public static final ListFinancialActivityRequestLineTypesItem INTERNAL_BALANCE_TRANSFER_INCOMING =
             new ListFinancialActivityRequestLineTypesItem(
@@ -776,6 +782,8 @@ public final class ListFinancialActivityRequestLineTypesItem {
                 return visitor.visitApplicationFee();
             case WITHDRAWAL:
                 return visitor.visitWithdrawal();
+            case CAPITAL_FUNDING:
+                return visitor.visitCapitalFunding();
             case PLATFORM_BALANCE_TRANSFER_INCOMING_REVERSAL:
                 return visitor.visitPlatformBalanceTransferIncomingReversal();
             case BALANCE_RESERVATION:
@@ -814,6 +822,8 @@ public final class ListFinancialActivityRequestLineTypesItem {
                 return visitor.visitTopup();
             case HIGH_RISK_MERCHANT_FEE:
                 return visitor.visitHighRiskMerchantFee();
+            case CAPITAL_FUNDING_REVERSAL:
+                return visitor.visitCapitalFundingReversal();
             case INTERNAL_BALANCE_TRANSFER_INCOMING:
                 return visitor.visitInternalBalanceTransferIncoming();
             case INTERNAL_WITHDRAWAL_MARKUP_FEE:
@@ -1103,6 +1113,8 @@ public final class ListFinancialActivityRequestLineTypesItem {
                 return APPLICATION_FEE;
             case "withdrawal":
                 return WITHDRAWAL;
+            case "capital_funding":
+                return CAPITAL_FUNDING;
             case "platform_balance_transfer_incoming_reversal":
                 return PLATFORM_BALANCE_TRANSFER_INCOMING_REVERSAL;
             case "balance_reservation":
@@ -1141,6 +1153,8 @@ public final class ListFinancialActivityRequestLineTypesItem {
                 return TOPUP;
             case "high_risk_merchant_fee":
                 return HIGH_RISK_MERCHANT_FEE;
+            case "capital_funding_reversal":
+                return CAPITAL_FUNDING_REVERSAL;
             case "internal_balance_transfer_incoming":
                 return INTERNAL_BALANCE_TRANSFER_INCOMING;
             case "internal_withdrawal_markup_fee":
@@ -1272,6 +1286,10 @@ public final class ListFinancialActivityRequestLineTypesItem {
         BILLING_PERCENTAGE_FEE,
 
         BUYER_FEE,
+
+        CAPITAL_FUNDING,
+
+        CAPITAL_FUNDING_REVERSAL,
 
         CAPITAL_WITHHOLDING,
 
@@ -1594,6 +1612,10 @@ public final class ListFinancialActivityRequestLineTypesItem {
         T visitBillingPercentageFee();
 
         T visitBuyerFee();
+
+        T visitCapitalFunding();
+
+        T visitCapitalFundingReversal();
 
         T visitCapitalWithholding();
 
