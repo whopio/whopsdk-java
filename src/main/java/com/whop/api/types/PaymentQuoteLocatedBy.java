@@ -7,6 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class PaymentQuoteLocatedBy {
+    public static final PaymentQuoteLocatedBy SELLER_ADDRESS =
+            new PaymentQuoteLocatedBy(Value.SELLER_ADDRESS, "seller_address");
+
     public static final PaymentQuoteLocatedBy IP_ADDRESS = new PaymentQuoteLocatedBy(Value.IP_ADDRESS, "ip_address");
 
     public static final PaymentQuoteLocatedBy PRESENTMENT_COUNTRY =
@@ -50,6 +53,8 @@ public final class PaymentQuoteLocatedBy {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case SELLER_ADDRESS:
+                return visitor.visitSellerAddress();
             case IP_ADDRESS:
                 return visitor.visitIpAddress();
             case PRESENTMENT_COUNTRY:
@@ -67,6 +72,8 @@ public final class PaymentQuoteLocatedBy {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static PaymentQuoteLocatedBy valueOf(String value) {
         switch (value) {
+            case "seller_address":
+                return SELLER_ADDRESS;
             case "ip_address":
                 return IP_ADDRESS;
             case "presentment_country":
@@ -89,6 +96,8 @@ public final class PaymentQuoteLocatedBy {
 
         IP_ADDRESS,
 
+        SELLER_ADDRESS,
+
         UNKNOWN
     }
 
@@ -100,6 +109,8 @@ public final class PaymentQuoteLocatedBy {
         T visitPresentmentCountry();
 
         T visitIpAddress();
+
+        T visitSellerAddress();
 
         T visitUnknown(String unknownType);
     }

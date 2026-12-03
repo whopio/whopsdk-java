@@ -17,10 +17,12 @@ import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.paymentquotes.types.CreatePaymentQuotesRequestAddress;
 import com.whop.api.resources.paymentquotes.types.CreatePaymentQuotesRequestLineItemsItem;
+import com.whop.api.resources.paymentquotes.types.CreatePaymentQuotesRequestPaymentMethod;
 import com.whop.api.resources.paymentquotes.types.CreatePaymentQuotesRequestShippingAddress;
 import com.whop.api.resources.paymentquotes.types.CreatePaymentQuotesRequestTaxIdsItem;
 import com.whop.api.types.IPaymentInput;
 import com.whop.api.types.PaymentInputVariant;
+import com.whop.api.types.PaymentRegisterDiscount;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -43,9 +45,13 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
 
     private final Optional<CreatePaymentQuotesRequestAddress> address;
 
+    private final Optional<PaymentRegisterDiscount> discount;
+
     private final Optional<String> ipAddress;
 
     private final Optional<List<CreatePaymentQuotesRequestLineItemsItem>> lineItems;
+
+    private final Optional<CreatePaymentQuotesRequestPaymentMethod> paymentMethod;
 
     private final Optional<String> presentmentCountry;
 
@@ -64,8 +70,10 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
             Optional<PaymentInputVariant> variant,
             Optional<String> variantId,
             Optional<CreatePaymentQuotesRequestAddress> address,
+            Optional<PaymentRegisterDiscount> discount,
             Optional<String> ipAddress,
             Optional<List<CreatePaymentQuotesRequestLineItemsItem>> lineItems,
+            Optional<CreatePaymentQuotesRequestPaymentMethod> paymentMethod,
             Optional<String> presentmentCountry,
             Optional<String> presentmentCurrency,
             Optional<CreatePaymentQuotesRequestShippingAddress> shippingAddress,
@@ -77,8 +85,10 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
         this.variant = variant;
         this.variantId = variantId;
         this.address = address;
+        this.discount = discount;
         this.ipAddress = ipAddress;
         this.lineItems = lineItems;
+        this.paymentMethod = paymentMethod;
         this.presentmentCountry = presentmentCountry;
         this.presentmentCurrency = presentmentCurrency;
         this.shippingAddress = shippingAddress;
@@ -148,6 +158,17 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
     }
 
     /**
+     * @return A discount typed at the register for the whole payment. It comes off what the payment costs after line discounts and the promo code, and can't be more than that amount. Discounts can't bring the payment to zero. Only with a <code>card_present</code> <code>payment_method</code>, and requires <code>payment:manage</code> on the account. Whop takes each line's discount off the line, then the promo code, then the payment's <code>discount</code>. Tax is calculated on the discounted amounts.
+     */
+    @JsonIgnore
+    public Optional<PaymentRegisterDiscount> getDiscount() {
+        if (discount == null) {
+            return Optional.empty();
+        }
+        return discount;
+    }
+
+    /**
      * @return The buyer's IP address, when your server makes the call on their behalf. Locates the buyer when neither address carries a country and no <code>presentment_country</code> is sent. A quote located this way (<code>located_by</code> is <code>ip_address</code>) is a preview: a payment refuses it with <code>quote_preview_only</code>, so quote again with the buyer's address before paying. Also where <code>presentment_currency</code> <code>auto</code> and <code>recommended_currencies</code> find the buyer's local currency, and where a payment method must be able to collect it.
      */
     @JsonIgnore
@@ -164,6 +185,17 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
     @JsonProperty("line_items")
     public Optional<List<CreatePaymentQuotesRequestLineItemsItem>> getLineItems() {
         return lineItems;
+    }
+
+    /**
+     * @return Prices the purchase as an in-person sale. Send <code>{ &quot;type&quot;: &quot;card_present&quot; }</code> to quote what a <code>card_present</code> payment charges: tax is calculated at the account's business address, and <code>discount</code> and <code>line_items[].discount</code> are taken off before tax. A <code>card_present</code> payment then charges the quote with <code>quote_id</code>. An in-person quote takes no <code>address</code>, <code>shipping_address</code>, <code>tax_ids</code>, <code>ip_address</code>, <code>presentment_currency</code> or <code>presentment_country</code>.
+     */
+    @JsonIgnore
+    public Optional<CreatePaymentQuotesRequestPaymentMethod> getPaymentMethod() {
+        if (paymentMethod == null) {
+            return Optional.empty();
+        }
+        return paymentMethod;
     }
 
     /**
@@ -229,9 +261,21 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("discount")
+    private Optional<PaymentRegisterDiscount> _getDiscount() {
+        return discount;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("ip_address")
     private Optional<String> _getIpAddress() {
         return ipAddress;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("payment_method")
+    private Optional<CreatePaymentQuotesRequestPaymentMethod> _getPaymentMethod() {
+        return paymentMethod;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -276,8 +320,10 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
                 && variant.equals(other.variant)
                 && variantId.equals(other.variantId)
                 && address.equals(other.address)
+                && discount.equals(other.discount)
                 && ipAddress.equals(other.ipAddress)
                 && lineItems.equals(other.lineItems)
+                && paymentMethod.equals(other.paymentMethod)
                 && presentmentCountry.equals(other.presentmentCountry)
                 && presentmentCurrency.equals(other.presentmentCurrency)
                 && shippingAddress.equals(other.shippingAddress)
@@ -293,8 +339,10 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
                 this.variant,
                 this.variantId,
                 this.address,
+                this.discount,
                 this.ipAddress,
                 this.lineItems,
+                this.paymentMethod,
                 this.presentmentCountry,
                 this.presentmentCurrency,
                 this.shippingAddress,
@@ -368,6 +416,15 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
         _FinalStage address(Nullable<CreatePaymentQuotesRequestAddress> address);
 
         /**
+         * <p>A discount typed at the register for the whole payment. It comes off what the payment costs after line discounts and the promo code, and can't be more than that amount. Discounts can't bring the payment to zero. Only with a <code>card_present</code> <code>payment_method</code>, and requires <code>payment:manage</code> on the account. Whop takes each line's discount off the line, then the promo code, then the payment's <code>discount</code>. Tax is calculated on the discounted amounts.</p>
+         */
+        _FinalStage discount(Optional<PaymentRegisterDiscount> discount);
+
+        _FinalStage discount(PaymentRegisterDiscount discount);
+
+        _FinalStage discount(Nullable<PaymentRegisterDiscount> discount);
+
+        /**
          * <p>The buyer's IP address, when your server makes the call on their behalf. Locates the buyer when neither address carries a country and no <code>presentment_country</code> is sent. A quote located this way (<code>located_by</code> is <code>ip_address</code>) is a preview: a payment refuses it with <code>quote_preview_only</code>, so quote again with the buyer's address before paying. Also where <code>presentment_currency</code> <code>auto</code> and <code>recommended_currencies</code> find the buyer's local currency, and where a payment method must be able to collect it.</p>
          */
         _FinalStage ipAddress(Optional<String> ipAddress);
@@ -382,6 +439,15 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
         _FinalStage lineItems(Optional<List<CreatePaymentQuotesRequestLineItemsItem>> lineItems);
 
         _FinalStage lineItems(List<CreatePaymentQuotesRequestLineItemsItem> lineItems);
+
+        /**
+         * <p>Prices the purchase as an in-person sale. Send <code>{ &quot;type&quot;: &quot;card_present&quot; }</code> to quote what a <code>card_present</code> payment charges: tax is calculated at the account's business address, and <code>discount</code> and <code>line_items[].discount</code> are taken off before tax. A <code>card_present</code> payment then charges the quote with <code>quote_id</code>. An in-person quote takes no <code>address</code>, <code>shipping_address</code>, <code>tax_ids</code>, <code>ip_address</code>, <code>presentment_currency</code> or <code>presentment_country</code>.</p>
+         */
+        _FinalStage paymentMethod(Optional<CreatePaymentQuotesRequestPaymentMethod> paymentMethod);
+
+        _FinalStage paymentMethod(CreatePaymentQuotesRequestPaymentMethod paymentMethod);
+
+        _FinalStage paymentMethod(Nullable<CreatePaymentQuotesRequestPaymentMethod> paymentMethod);
 
         /**
          * <p>The country to price the purchase for, as an ISO 3166-1 alpha-2 code such as <code>JP</code>, when the buyer chose one: a store's country picker. Prices in the currency <code>auto</code> would pick for a buyer in that country, so send it instead of <code>presentment_currency</code>, never with it. Whether a payment method can collect that currency is still judged where the buyer is: by <code>ip_address</code>, and by this country only without one. With no address that carries a country, tax is estimated for this country (<code>located_by</code> is <code>presentment_country</code>) at the country level, and a quote located this way is a preview a payment refuses with <code>quote_preview_only</code>. Send it only once the buyer has chosen a country: without it, an <code>ip_address</code> estimates more precisely, such as for a US state. For a country Whop has no currency for, the quote is priced as <code>auto</code> for the buyer's <code>ip_address</code>, and tax is still estimated for the country.</p>
@@ -432,9 +498,13 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
 
         private Optional<String> presentmentCountry = Optional.empty();
 
+        private Optional<CreatePaymentQuotesRequestPaymentMethod> paymentMethod = Optional.empty();
+
         private Optional<List<CreatePaymentQuotesRequestLineItemsItem>> lineItems = Optional.empty();
 
         private Optional<String> ipAddress = Optional.empty();
+
+        private Optional<PaymentRegisterDiscount> discount = Optional.empty();
 
         private Optional<CreatePaymentQuotesRequestAddress> address = Optional.empty();
 
@@ -458,8 +528,10 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
             variant(other.getVariant());
             variantId(other.getVariantId());
             address(other.getAddress());
+            discount(other.getDiscount());
             ipAddress(other.getIpAddress());
             lineItems(other.getLineItems());
+            paymentMethod(other.getPaymentMethod());
             presentmentCountry(other.getPresentmentCountry());
             presentmentCurrency(other.getPresentmentCurrency());
             shippingAddress(other.getShippingAddress());
@@ -623,6 +695,42 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
         }
 
         /**
+         * <p>Prices the purchase as an in-person sale. Send <code>{ &quot;type&quot;: &quot;card_present&quot; }</code> to quote what a <code>card_present</code> payment charges: tax is calculated at the account's business address, and <code>discount</code> and <code>line_items[].discount</code> are taken off before tax. A <code>card_present</code> payment then charges the quote with <code>quote_id</code>. An in-person quote takes no <code>address</code>, <code>shipping_address</code>, <code>tax_ids</code>, <code>ip_address</code>, <code>presentment_currency</code> or <code>presentment_country</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage paymentMethod(Nullable<CreatePaymentQuotesRequestPaymentMethod> paymentMethod) {
+            if (paymentMethod.isNull()) {
+                this.paymentMethod = null;
+            } else if (paymentMethod.isEmpty()) {
+                this.paymentMethod = Optional.empty();
+            } else {
+                this.paymentMethod = Optional.of(paymentMethod.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Prices the purchase as an in-person sale. Send <code>{ &quot;type&quot;: &quot;card_present&quot; }</code> to quote what a <code>card_present</code> payment charges: tax is calculated at the account's business address, and <code>discount</code> and <code>line_items[].discount</code> are taken off before tax. A <code>card_present</code> payment then charges the quote with <code>quote_id</code>. An in-person quote takes no <code>address</code>, <code>shipping_address</code>, <code>tax_ids</code>, <code>ip_address</code>, <code>presentment_currency</code> or <code>presentment_country</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage paymentMethod(CreatePaymentQuotesRequestPaymentMethod paymentMethod) {
+            this.paymentMethod = Optional.ofNullable(paymentMethod);
+            return this;
+        }
+
+        /**
+         * <p>Prices the purchase as an in-person sale. Send <code>{ &quot;type&quot;: &quot;card_present&quot; }</code> to quote what a <code>card_present</code> payment charges: tax is calculated at the account's business address, and <code>discount</code> and <code>line_items[].discount</code> are taken off before tax. A <code>card_present</code> payment then charges the quote with <code>quote_id</code>. An in-person quote takes no <code>address</code>, <code>shipping_address</code>, <code>tax_ids</code>, <code>ip_address</code>, <code>presentment_currency</code> or <code>presentment_country</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "payment_method", nulls = Nulls.SKIP)
+        public _FinalStage paymentMethod(Optional<CreatePaymentQuotesRequestPaymentMethod> paymentMethod) {
+            this.paymentMethod = paymentMethod;
+            return this;
+        }
+
+        /**
          * <p>What the buyer is purchasing. Each entry names an existing variant by <code>variant_id</code>. Several entries form a cart, which requires every variant to be compatible, belong to this account, and use the same currency.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -675,6 +783,42 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
         @JsonSetter(value = "ip_address", nulls = Nulls.SKIP)
         public _FinalStage ipAddress(Optional<String> ipAddress) {
             this.ipAddress = ipAddress;
+            return this;
+        }
+
+        /**
+         * <p>A discount typed at the register for the whole payment. It comes off what the payment costs after line discounts and the promo code, and can't be more than that amount. Discounts can't bring the payment to zero. Only with a <code>card_present</code> <code>payment_method</code>, and requires <code>payment:manage</code> on the account. Whop takes each line's discount off the line, then the promo code, then the payment's <code>discount</code>. Tax is calculated on the discounted amounts.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage discount(Nullable<PaymentRegisterDiscount> discount) {
+            if (discount.isNull()) {
+                this.discount = null;
+            } else if (discount.isEmpty()) {
+                this.discount = Optional.empty();
+            } else {
+                this.discount = Optional.of(discount.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>A discount typed at the register for the whole payment. It comes off what the payment costs after line discounts and the promo code, and can't be more than that amount. Discounts can't bring the payment to zero. Only with a <code>card_present</code> <code>payment_method</code>, and requires <code>payment:manage</code> on the account. Whop takes each line's discount off the line, then the promo code, then the payment's <code>discount</code>. Tax is calculated on the discounted amounts.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage discount(PaymentRegisterDiscount discount) {
+            this.discount = Optional.ofNullable(discount);
+            return this;
+        }
+
+        /**
+         * <p>A discount typed at the register for the whole payment. It comes off what the payment costs after line discounts and the promo code, and can't be more than that amount. Discounts can't bring the payment to zero. Only with a <code>card_present</code> <code>payment_method</code>, and requires <code>payment:manage</code> on the account. Whop takes each line's discount off the line, then the promo code, then the payment's <code>discount</code>. Tax is calculated on the discounted amounts.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "discount", nulls = Nulls.SKIP)
+        public _FinalStage discount(Optional<PaymentRegisterDiscount> discount) {
+            this.discount = discount;
             return this;
         }
 
@@ -835,8 +979,10 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
                     variant,
                     variantId,
                     address,
+                    discount,
                     ipAddress,
                     lineItems,
+                    paymentMethod,
                     presentmentCountry,
                     presentmentCurrency,
                     shippingAddress,
@@ -852,8 +998,10 @@ public final class CreatePaymentQuotesRequest implements IPaymentInput {
                     || key.equalsIgnoreCase("variant")
                     || key.equalsIgnoreCase("variant_id")
                     || key.equalsIgnoreCase("address")
+                    || key.equalsIgnoreCase("discount")
                     || key.equalsIgnoreCase("ip_address")
                     || key.equalsIgnoreCase("line_items")
+                    || key.equalsIgnoreCase("payment_method")
                     || key.equalsIgnoreCase("presentment_country")
                     || key.equalsIgnoreCase("presentment_currency")
                     || key.equalsIgnoreCase("shipping_address")

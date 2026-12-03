@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.types.PaymentRegisterDiscount;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -24,6 +25,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = CreatePaymentQuotesRequestLineItemsItem.Builder.class)
 public final class CreatePaymentQuotesRequestLineItemsItem {
+    private final Optional<PaymentRegisterDiscount> discount;
+
     private final Optional<Integer> quantity;
 
     private final String variantId;
@@ -31,10 +34,25 @@ public final class CreatePaymentQuotesRequestLineItemsItem {
     private final Map<String, Object> additionalProperties;
 
     private CreatePaymentQuotesRequestLineItemsItem(
-            Optional<Integer> quantity, String variantId, Map<String, Object> additionalProperties) {
+            Optional<PaymentRegisterDiscount> discount,
+            Optional<Integer> quantity,
+            String variantId,
+            Map<String, Object> additionalProperties) {
+        this.discount = discount;
         this.quantity = quantity;
         this.variantId = variantId;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return A discount typed at the register for this line. It comes off the line's price for its full quantity, and can't be more than that price. Only with a <code>card_present</code> <code>payment_method</code>, and requires <code>payment:manage</code> on the account. Whop takes each line's discount off the line, then the promo code, then the payment's <code>discount</code>. Tax is calculated on the discounted amounts.
+     */
+    @JsonIgnore
+    public Optional<PaymentRegisterDiscount> getDiscount() {
+        if (discount == null) {
+            return Optional.empty();
+        }
+        return discount;
     }
 
     /**
@@ -57,6 +75,12 @@ public final class CreatePaymentQuotesRequestLineItemsItem {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("discount")
+    private Optional<PaymentRegisterDiscount> _getDiscount() {
+        return discount;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("quantity")
     private Optional<Integer> _getQuantity() {
         return quantity;
@@ -75,12 +99,12 @@ public final class CreatePaymentQuotesRequestLineItemsItem {
     }
 
     private boolean equalTo(CreatePaymentQuotesRequestLineItemsItem other) {
-        return quantity.equals(other.quantity) && variantId.equals(other.variantId);
+        return discount.equals(other.discount) && quantity.equals(other.quantity) && variantId.equals(other.variantId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.quantity, this.variantId);
+        return Objects.hash(this.discount, this.quantity, this.variantId);
     }
 
     @java.lang.Override
@@ -109,6 +133,15 @@ public final class CreatePaymentQuotesRequestLineItemsItem {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>A discount typed at the register for this line. It comes off the line's price for its full quantity, and can't be more than that price. Only with a <code>card_present</code> <code>payment_method</code>, and requires <code>payment:manage</code> on the account. Whop takes each line's discount off the line, then the promo code, then the payment's <code>discount</code>. Tax is calculated on the discounted amounts.</p>
+         */
+        _FinalStage discount(Optional<PaymentRegisterDiscount> discount);
+
+        _FinalStage discount(PaymentRegisterDiscount discount);
+
+        _FinalStage discount(Nullable<PaymentRegisterDiscount> discount);
+
+        /**
          * <p>How many units of the variant to purchase. Defaults to 1; more than 1 requires the variant to allow multiple quantities.</p>
          */
         _FinalStage quantity(Optional<Integer> quantity);
@@ -124,12 +157,15 @@ public final class CreatePaymentQuotesRequestLineItemsItem {
 
         private Optional<Integer> quantity = Optional.empty();
 
+        private Optional<PaymentRegisterDiscount> discount = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(CreatePaymentQuotesRequestLineItemsItem other) {
+            discount(other.getDiscount());
             quantity(other.getQuantity());
             variantId(other.getVariantId());
             return this;
@@ -182,14 +218,52 @@ public final class CreatePaymentQuotesRequestLineItemsItem {
             return this;
         }
 
+        /**
+         * <p>A discount typed at the register for this line. It comes off the line's price for its full quantity, and can't be more than that price. Only with a <code>card_present</code> <code>payment_method</code>, and requires <code>payment:manage</code> on the account. Whop takes each line's discount off the line, then the promo code, then the payment's <code>discount</code>. Tax is calculated on the discounted amounts.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage discount(Nullable<PaymentRegisterDiscount> discount) {
+            if (discount.isNull()) {
+                this.discount = null;
+            } else if (discount.isEmpty()) {
+                this.discount = Optional.empty();
+            } else {
+                this.discount = Optional.of(discount.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>A discount typed at the register for this line. It comes off the line's price for its full quantity, and can't be more than that price. Only with a <code>card_present</code> <code>payment_method</code>, and requires <code>payment:manage</code> on the account. Whop takes each line's discount off the line, then the promo code, then the payment's <code>discount</code>. Tax is calculated on the discounted amounts.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage discount(PaymentRegisterDiscount discount) {
+            this.discount = Optional.ofNullable(discount);
+            return this;
+        }
+
+        /**
+         * <p>A discount typed at the register for this line. It comes off the line's price for its full quantity, and can't be more than that price. Only with a <code>card_present</code> <code>payment_method</code>, and requires <code>payment:manage</code> on the account. Whop takes each line's discount off the line, then the promo code, then the payment's <code>discount</code>. Tax is calculated on the discounted amounts.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "discount", nulls = Nulls.SKIP)
+        public _FinalStage discount(Optional<PaymentRegisterDiscount> discount) {
+            this.discount = discount;
+            return this;
+        }
+
         @java.lang.Override
         public CreatePaymentQuotesRequestLineItemsItem build() {
-            return new CreatePaymentQuotesRequestLineItemsItem(quantity, variantId, additionalProperties);
+            return new CreatePaymentQuotesRequestLineItemsItem(discount, quantity, variantId, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("quantity") || key.equalsIgnoreCase("variant_id")) {
+            if (key.equalsIgnoreCase("discount")
+                    || key.equalsIgnoreCase("quantity")
+                    || key.equalsIgnoreCase("variant_id")) {
                 return;
             }
             this.additionalProperties.put(key, value);

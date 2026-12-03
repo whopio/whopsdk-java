@@ -173,7 +173,7 @@ public final class PaymentQuote {
     }
 
     /**
-     * @return What the promo code takes off. Zero without a code.
+     * @return What the promo code takes off, plus the register discounts of an in-person quote. Zero without either.
      */
     @JsonProperty("discount")
     public Money getDiscount() {
@@ -213,7 +213,7 @@ public final class PaymentQuote {
     }
 
     /**
-     * @return Which location tax was calculated for: <code>shipping_address</code> when it carries a country, else the billing <code>address</code> when it does, else the <code>presentment_country</code> sent, else the buyer's <code>ip_address</code>. A quote located by <code>presentment_country</code> or <code>ip_address</code> is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; <code>tax_status</code> is then <code>not_applicable</code>.
+     * @return Which location tax was calculated for: <code>shipping_address</code> when it carries a country, else the billing <code>address</code> when it does, else the <code>presentment_country</code> sent, else the buyer's <code>ip_address</code>. A quote located by <code>presentment_country</code> or <code>ip_address</code> is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. <code>seller_address</code> for an in-person quote: tax is calculated at the account's business address, where an in-person payment is taxed. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; <code>tax_status</code> is then <code>not_applicable</code>.
      */
     @JsonIgnore
     public Optional<PaymentQuoteLocatedBy> getLocatedBy() {
@@ -462,7 +462,7 @@ public final class PaymentQuote {
 
     public interface DiscountStage {
         /**
-         * <p>What the promo code takes off. Zero without a code.</p>
+         * <p>What the promo code takes off, plus the register discounts of an in-person quote. Zero without either.</p>
          */
         ExpiresAtStage discount(@NotNull Money discount);
     }
@@ -541,7 +541,7 @@ public final class PaymentQuote {
         _FinalStage addAllLineItems(List<PaymentQuoteLineItem> lineItems);
 
         /**
-         * <p>Which location tax was calculated for: <code>shipping_address</code> when it carries a country, else the billing <code>address</code> when it does, else the <code>presentment_country</code> sent, else the buyer's <code>ip_address</code>. A quote located by <code>presentment_country</code> or <code>ip_address</code> is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; <code>tax_status</code> is then <code>not_applicable</code>.</p>
+         * <p>Which location tax was calculated for: <code>shipping_address</code> when it carries a country, else the billing <code>address</code> when it does, else the <code>presentment_country</code> sent, else the buyer's <code>ip_address</code>. A quote located by <code>presentment_country</code> or <code>ip_address</code> is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. <code>seller_address</code> for an in-person quote: tax is calculated at the account's business address, where an in-person payment is taxed. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; <code>tax_status</code> is then <code>not_applicable</code>.</p>
          */
         _FinalStage locatedBy(Optional<PaymentQuoteLocatedBy> locatedBy);
 
@@ -744,7 +744,7 @@ public final class PaymentQuote {
         }
 
         /**
-         * <p>What the promo code takes off. Zero without a code.</p>
+         * <p>What the promo code takes off, plus the register discounts of an in-person quote. Zero without either.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1013,7 +1013,7 @@ public final class PaymentQuote {
         }
 
         /**
-         * <p>Which location tax was calculated for: <code>shipping_address</code> when it carries a country, else the billing <code>address</code> when it does, else the <code>presentment_country</code> sent, else the buyer's <code>ip_address</code>. A quote located by <code>presentment_country</code> or <code>ip_address</code> is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; <code>tax_status</code> is then <code>not_applicable</code>.</p>
+         * <p>Which location tax was calculated for: <code>shipping_address</code> when it carries a country, else the billing <code>address</code> when it does, else the <code>presentment_country</code> sent, else the buyer's <code>ip_address</code>. A quote located by <code>presentment_country</code> or <code>ip_address</code> is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. <code>seller_address</code> for an in-person quote: tax is calculated at the account's business address, where an in-person payment is taxed. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; <code>tax_status</code> is then <code>not_applicable</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1029,7 +1029,7 @@ public final class PaymentQuote {
         }
 
         /**
-         * <p>Which location tax was calculated for: <code>shipping_address</code> when it carries a country, else the billing <code>address</code> when it does, else the <code>presentment_country</code> sent, else the buyer's <code>ip_address</code>. A quote located by <code>presentment_country</code> or <code>ip_address</code> is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; <code>tax_status</code> is then <code>not_applicable</code>.</p>
+         * <p>Which location tax was calculated for: <code>shipping_address</code> when it carries a country, else the billing <code>address</code> when it does, else the <code>presentment_country</code> sent, else the buyer's <code>ip_address</code>. A quote located by <code>presentment_country</code> or <code>ip_address</code> is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. <code>seller_address</code> for an in-person quote: tax is calculated at the account's business address, where an in-person payment is taxed. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; <code>tax_status</code> is then <code>not_applicable</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1039,7 +1039,7 @@ public final class PaymentQuote {
         }
 
         /**
-         * <p>Which location tax was calculated for: <code>shipping_address</code> when it carries a country, else the billing <code>address</code> when it does, else the <code>presentment_country</code> sent, else the buyer's <code>ip_address</code>. A quote located by <code>presentment_country</code> or <code>ip_address</code> is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; <code>tax_status</code> is then <code>not_applicable</code>.</p>
+         * <p>Which location tax was calculated for: <code>shipping_address</code> when it carries a country, else the billing <code>address</code> when it does, else the <code>presentment_country</code> sent, else the buyer's <code>ip_address</code>. A quote located by <code>presentment_country</code> or <code>ip_address</code> is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. <code>seller_address</code> for an in-person quote: tax is calculated at the account's business address, where an in-person payment is taxed. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; <code>tax_status</code> is then <code>not_applicable</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "located_by", nulls = Nulls.SKIP)

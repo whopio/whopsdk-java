@@ -2019,6 +2019,8 @@ src/main/java/com/whop/api/resources/paymentquotes/requests/CreatePaymentQuotesR
 src/main/java/com/whop/api/resources/paymentquotes/requests/RetrievePaymentQuotesRequest.java
 src/main/java/com/whop/api/resources/paymentquotes/types/CreatePaymentQuotesRequestAddress.java
 src/main/java/com/whop/api/resources/paymentquotes/types/CreatePaymentQuotesRequestLineItemsItem.java
+src/main/java/com/whop/api/resources/paymentquotes/types/CreatePaymentQuotesRequestPaymentMethod.java
+src/main/java/com/whop/api/resources/paymentquotes/types/CreatePaymentQuotesRequestPaymentMethodType.java
 src/main/java/com/whop/api/resources/paymentquotes/types/CreatePaymentQuotesRequestShippingAddress.java
 src/main/java/com/whop/api/resources/paymentquotes/types/CreatePaymentQuotesRequestTaxIdsItem.java
 src/main/java/com/whop/api/resources/paymentquotes/types/CreatePaymentQuotesRequestTaxIdsItemType.java
