@@ -296,7 +296,7 @@ public class AsyncAutomationsClient {
     }
 
     /**
-     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. The account must have Economic Intelligence turned on.
+     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default.
      */
     public CompletableFuture<Automation> publish(String id) {
         CompletableFuture<WhopApiHttpResponse<Automation>> rawFuture = this.rawClient.publish(id);
@@ -310,7 +310,7 @@ public class AsyncAutomationsClient {
     }
 
     /**
-     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. The account must have Economic Intelligence turned on.
+     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default.
      */
     public CompletableFuture<Automation> publish(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Automation>> rawFuture = this.rawClient.publish(id, requestOptions);
@@ -324,7 +324,7 @@ public class AsyncAutomationsClient {
     }
 
     /**
-     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. The account must have Economic Intelligence turned on.
+     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default.
      */
     public CompletableFuture<Automation> publish(String id, PublishAutomationsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Automation>> rawFuture = this.rawClient.publish(id, request);
@@ -338,7 +338,7 @@ public class AsyncAutomationsClient {
     }
 
     /**
-     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. The account must have Economic Intelligence turned on.
+     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default.
      */
     public CompletableFuture<Automation> publish(
             String id, PublishAutomationsRequest request, RequestOptions requestOptions) {
