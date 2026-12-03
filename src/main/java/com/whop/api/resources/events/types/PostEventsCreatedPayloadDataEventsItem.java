@@ -40,6 +40,8 @@ public final class PostEventsCreatedPayloadDataEventsItem {
 
     private final Optional<String> referrerUrl;
 
+    private final Optional<PostEventsCreatedPayloadDataEventsItemRelated> related;
+
     private final Optional<String> title;
 
     private final Optional<String> url;
@@ -62,6 +64,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
             String id,
             Optional<String> productId,
             Optional<String> referrerUrl,
+            Optional<PostEventsCreatedPayloadDataEventsItemRelated> related,
             Optional<String> title,
             Optional<String> url,
             PostEventsCreatedPayloadDataEventsItemUser user,
@@ -76,6 +79,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
         this.id = id;
         this.productId = productId;
         this.referrerUrl = referrerUrl;
+        this.related = related;
         this.title = title;
         this.url = url;
         this.user = user;
@@ -148,6 +152,14 @@ public final class PostEventsCreatedPayloadDataEventsItem {
             return Optional.empty();
         }
         return referrerUrl;
+    }
+
+    /**
+     * @return Records the event relates to. Left out when the event has none.
+     */
+    @JsonProperty("related")
+    public Optional<PostEventsCreatedPayloadDataEventsItemRelated> getRelated() {
+        return related;
     }
 
     /**
@@ -281,6 +293,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
                 && id.equals(other.id)
                 && productId.equals(other.productId)
                 && referrerUrl.equals(other.referrerUrl)
+                && related.equals(other.related)
                 && title.equals(other.title)
                 && url.equals(other.url)
                 && user.equals(other.user)
@@ -299,6 +312,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
                 this.id,
                 this.productId,
                 this.referrerUrl,
+                this.related,
                 this.title,
                 this.url,
                 this.user,
@@ -388,6 +402,13 @@ public final class PostEventsCreatedPayloadDataEventsItem {
         _FinalStage referrerUrl(Nullable<String> referrerUrl);
 
         /**
+         * <p>Records the event relates to. Left out when the event has none.</p>
+         */
+        _FinalStage related(Optional<PostEventsCreatedPayloadDataEventsItemRelated> related);
+
+        _FinalStage related(PostEventsCreatedPayloadDataEventsItemRelated related);
+
+        /**
          * <p>The page title.</p>
          */
         _FinalStage title(Optional<String> title);
@@ -456,6 +477,8 @@ public final class PostEventsCreatedPayloadDataEventsItem {
 
         private Optional<String> title = Optional.empty();
 
+        private Optional<PostEventsCreatedPayloadDataEventsItemRelated> related = Optional.empty();
+
         private Optional<String> referrerUrl = Optional.empty();
 
         private Optional<String> productId = Optional.empty();
@@ -475,6 +498,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
             id(other.getId());
             productId(other.getProductId());
             referrerUrl(other.getReferrerUrl());
+            related(other.getRelated());
             title(other.getTitle());
             url(other.getUrl());
             user(other.getUser());
@@ -720,6 +744,26 @@ public final class PostEventsCreatedPayloadDataEventsItem {
         }
 
         /**
+         * <p>Records the event relates to. Left out when the event has none.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage related(PostEventsCreatedPayloadDataEventsItemRelated related) {
+            this.related = Optional.ofNullable(related);
+            return this;
+        }
+
+        /**
+         * <p>Records the event relates to. Left out when the event has none.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "related", nulls = Nulls.SKIP)
+        public _FinalStage related(Optional<PostEventsCreatedPayloadDataEventsItemRelated> related) {
+            this.related = related;
+            return this;
+        }
+
+        /**
          * <p>The page that linked to <code>url</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -837,6 +881,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
                     id,
                     productId,
                     referrerUrl,
+                    related,
                     title,
                     url,
                     user,
@@ -855,6 +900,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("product_id")
                     || key.equalsIgnoreCase("referrer_url")
+                    || key.equalsIgnoreCase("related")
                     || key.equalsIgnoreCase("title")
                     || key.equalsIgnoreCase("url")
                     || key.equalsIgnoreCase("user")

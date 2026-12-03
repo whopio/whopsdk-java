@@ -1343,6 +1343,7 @@ src/main/java/com/whop/api/resources/events/types/PostEventsCreatedPayloadApiVer
 src/main/java/com/whop/api/resources/events/types/PostEventsCreatedPayloadData.java
 src/main/java/com/whop/api/resources/events/types/PostEventsCreatedPayloadDataEventsItem.java
 src/main/java/com/whop/api/resources/events/types/PostEventsCreatedPayloadDataEventsItemContext.java
+src/main/java/com/whop/api/resources/events/types/PostEventsCreatedPayloadDataEventsItemRelated.java
 src/main/java/com/whop/api/resources/events/types/PostEventsCreatedPayloadDataEventsItemUser.java
 src/main/java/com/whop/api/resources/events/types/PostEventsCreatedPayloadType.java
 src/main/java/com/whop/api/resources/events/types/PulseEventsResponse.java

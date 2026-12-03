@@ -15,7 +15,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.types.ReceiptLineItem;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -35,6 +37,8 @@ public final class ListEventsResponseDataItemRelated {
 
     private final Optional<ListEventsResponseDataItemRelatedAudience> audience;
 
+    private final Optional<List<ReceiptLineItem>> lineItems;
+
     private final Optional<ListEventsResponseDataItemRelatedPayment> payment;
 
     private final Optional<ListEventsResponseDataItemRelatedProduct> product;
@@ -52,6 +56,7 @@ public final class ListEventsResponseDataItemRelated {
             Optional<ListEventsResponseDataItemRelatedAdGroup> adGroup,
             Optional<ListEventsResponseDataItemRelatedApp> app,
             Optional<ListEventsResponseDataItemRelatedAudience> audience,
+            Optional<List<ReceiptLineItem>> lineItems,
             Optional<ListEventsResponseDataItemRelatedPayment> payment,
             Optional<ListEventsResponseDataItemRelatedProduct> product,
             Optional<ListEventsResponseDataItemRelatedUser> user,
@@ -63,6 +68,7 @@ public final class ListEventsResponseDataItemRelated {
         this.adGroup = adGroup;
         this.app = app;
         this.audience = audience;
+        this.lineItems = lineItems;
         this.payment = payment;
         this.product = product;
         this.user = user;
@@ -128,6 +134,14 @@ public final class ListEventsResponseDataItemRelated {
             return Optional.empty();
         }
         return audience;
+    }
+
+    /**
+     * @return On a <code>checkout_started</code> event, the cart: one entry per item, shaped like a payment's line items. Amounts are before tax and fees.
+     */
+    @JsonProperty("line_items")
+    public Optional<List<ReceiptLineItem>> getLineItems() {
+        return lineItems;
     }
 
     @JsonIgnore
@@ -240,6 +254,7 @@ public final class ListEventsResponseDataItemRelated {
                 && adGroup.equals(other.adGroup)
                 && app.equals(other.app)
                 && audience.equals(other.audience)
+                && lineItems.equals(other.lineItems)
                 && payment.equals(other.payment)
                 && product.equals(other.product)
                 && user.equals(other.user)
@@ -255,6 +270,7 @@ public final class ListEventsResponseDataItemRelated {
                 this.adGroup,
                 this.app,
                 this.audience,
+                this.lineItems,
                 this.payment,
                 this.product,
                 this.user,
@@ -284,6 +300,8 @@ public final class ListEventsResponseDataItemRelated {
 
         private Optional<ListEventsResponseDataItemRelatedAudience> audience = Optional.empty();
 
+        private Optional<List<ReceiptLineItem>> lineItems = Optional.empty();
+
         private Optional<ListEventsResponseDataItemRelatedPayment> payment = Optional.empty();
 
         private Optional<ListEventsResponseDataItemRelatedProduct> product = Optional.empty();
@@ -303,6 +321,7 @@ public final class ListEventsResponseDataItemRelated {
             adGroup(other.getAdGroup());
             app(other.getApp());
             audience(other.getAudience());
+            lineItems(other.getLineItems());
             payment(other.getPayment());
             product(other.getProduct());
             user(other.getUser());
@@ -454,6 +473,20 @@ public final class ListEventsResponseDataItemRelated {
             return this;
         }
 
+        /**
+         * <p>On a <code>checkout_started</code> event, the cart: one entry per item, shaped like a payment's line items. Amounts are before tax and fees.</p>
+         */
+        @JsonSetter(value = "line_items", nulls = Nulls.SKIP)
+        public Builder lineItems(Optional<List<ReceiptLineItem>> lineItems) {
+            this.lineItems = lineItems;
+            return this;
+        }
+
+        public Builder lineItems(List<ReceiptLineItem> lineItems) {
+            this.lineItems = Optional.ofNullable(lineItems);
+            return this;
+        }
+
         @JsonSetter(value = "payment", nulls = Nulls.SKIP)
         public Builder payment(Optional<ListEventsResponseDataItemRelatedPayment> payment) {
             this.payment = payment;
@@ -550,6 +583,7 @@ public final class ListEventsResponseDataItemRelated {
                     adGroup,
                     app,
                     audience,
+                    lineItems,
                     payment,
                     product,
                     user,
@@ -565,6 +599,7 @@ public final class ListEventsResponseDataItemRelated {
                     || key.equalsIgnoreCase("ad_group")
                     || key.equalsIgnoreCase("app")
                     || key.equalsIgnoreCase("audience")
+                    || key.equalsIgnoreCase("line_items")
                     || key.equalsIgnoreCase("payment")
                     || key.equalsIgnoreCase("product")
                     || key.equalsIgnoreCase("user")
