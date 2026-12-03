@@ -11,6 +11,9 @@ public final class AutomationEnrollmentTriggerEvent {
             new AutomationEnrollmentTriggerEvent(
                     Value.RESOLUTION_CENTER_CASE_CREATED, "resolution_center_case.created");
 
+    public static final AutomationEnrollmentTriggerEvent EVENTS_CREATED =
+            new AutomationEnrollmentTriggerEvent(Value.EVENTS_CREATED, "events.created");
+
     public static final AutomationEnrollmentTriggerEvent MEMBER_CREATED =
             new AutomationEnrollmentTriggerEvent(Value.MEMBER_CREATED, "member.created");
 
@@ -88,6 +91,8 @@ public final class AutomationEnrollmentTriggerEvent {
         switch (value) {
             case RESOLUTION_CENTER_CASE_CREATED:
                 return visitor.visitResolutionCenterCaseCreated();
+            case EVENTS_CREATED:
+                return visitor.visitEventsCreated();
             case MEMBER_CREATED:
                 return visitor.visitMemberCreated();
             case PAYMENT_SUCCEEDED:
@@ -125,6 +130,8 @@ public final class AutomationEnrollmentTriggerEvent {
         switch (value) {
             case "resolution_center_case.created":
                 return RESOLUTION_CENTER_CASE_CREATED;
+            case "events.created":
+                return EVENTS_CREATED;
             case "member.created":
                 return MEMBER_CREATED;
             case "payment.succeeded":
@@ -185,6 +192,8 @@ public final class AutomationEnrollmentTriggerEvent {
 
         COURSE_LESSON_INTERACTION_COMPLETED,
 
+        EVENTS_CREATED,
+
         UNKNOWN
     }
 
@@ -216,6 +225,8 @@ public final class AutomationEnrollmentTriggerEvent {
         T visitResolutionCenterCaseDecided();
 
         T visitCourseLessonInteractionCompleted();
+
+        T visitEventsCreated();
 
         T visitUnknown(String unknownType);
     }

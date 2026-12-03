@@ -11,6 +11,9 @@ public final class CreateAutomationsRequestTriggerEvent {
             new CreateAutomationsRequestTriggerEvent(
                     Value.RESOLUTION_CENTER_CASE_CREATED, "resolution_center_case.created");
 
+    public static final CreateAutomationsRequestTriggerEvent EVENTS_CREATED =
+            new CreateAutomationsRequestTriggerEvent(Value.EVENTS_CREATED, "events.created");
+
     public static final CreateAutomationsRequestTriggerEvent MEMBER_CREATED =
             new CreateAutomationsRequestTriggerEvent(Value.MEMBER_CREATED, "member.created");
 
@@ -89,6 +92,8 @@ public final class CreateAutomationsRequestTriggerEvent {
         switch (value) {
             case RESOLUTION_CENTER_CASE_CREATED:
                 return visitor.visitResolutionCenterCaseCreated();
+            case EVENTS_CREATED:
+                return visitor.visitEventsCreated();
             case MEMBER_CREATED:
                 return visitor.visitMemberCreated();
             case PAYMENT_SUCCEEDED:
@@ -126,6 +131,8 @@ public final class CreateAutomationsRequestTriggerEvent {
         switch (value) {
             case "resolution_center_case.created":
                 return RESOLUTION_CENTER_CASE_CREATED;
+            case "events.created":
+                return EVENTS_CREATED;
             case "member.created":
                 return MEMBER_CREATED;
             case "payment.succeeded":
@@ -186,6 +193,8 @@ public final class CreateAutomationsRequestTriggerEvent {
 
         COURSE_LESSON_INTERACTION_COMPLETED,
 
+        EVENTS_CREATED,
+
         UNKNOWN
     }
 
@@ -217,6 +226,8 @@ public final class CreateAutomationsRequestTriggerEvent {
         T visitResolutionCenterCaseDecided();
 
         T visitCourseLessonInteractionCompleted();
+
+        T visitEventsCreated();
 
         T visitUnknown(String unknownType);
     }
