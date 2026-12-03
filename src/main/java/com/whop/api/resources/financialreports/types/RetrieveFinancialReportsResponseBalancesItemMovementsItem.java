@@ -70,7 +70,7 @@ public final class RetrieveFinancialReportsResponseBalancesItemMovementsItem {
     }
 
     /**
-     * @return Line category of the movement. <code>balance_transfer_in</code> and <code>balance_transfer_out</code> are moves between the account's balances.
+     * @return Line category of the movement. <code>balance_transfer_in</code> and <code>balance_transfer_out</code> are moves between the account's balances. Both sides of a move show the amount that left the sending balance. The gain or loss on arrival is a separate movement on the receiving balance. It is <code>currency_conversion</code> between USD and USDT, and <code>swap</code> into or out of savings.
      */
     @JsonProperty("line_category")
     public String getLineCategory() {
@@ -78,7 +78,7 @@ public final class RetrieveFinancialReportsResponseBalancesItemMovementsItem {
     }
 
     /**
-     * @return Signed movement in the balance's currency. <code>savings_revaluation</code> has zero units.
+     * @return Signed movement in the balance's currency. <code>savings_revaluation</code>, <code>currency_conversion</code> and <code>swap</code> have zero units.
      */
     @JsonProperty("units")
     public Money getUnits() {
@@ -136,14 +136,14 @@ public final class RetrieveFinancialReportsResponseBalancesItemMovementsItem {
 
     public interface LineCategoryStage {
         /**
-         * <p>Line category of the movement. <code>balance_transfer_in</code> and <code>balance_transfer_out</code> are moves between the account's balances.</p>
+         * <p>Line category of the movement. <code>balance_transfer_in</code> and <code>balance_transfer_out</code> are moves between the account's balances. Both sides of a move show the amount that left the sending balance. The gain or loss on arrival is a separate movement on the receiving balance. It is <code>currency_conversion</code> between USD and USDT, and <code>swap</code> into or out of savings.</p>
          */
         UnitsStage lineCategory(@NotNull String lineCategory);
     }
 
     public interface UnitsStage {
         /**
-         * <p>Signed movement in the balance's currency. <code>savings_revaluation</code> has zero units.</p>
+         * <p>Signed movement in the balance's currency. <code>savings_revaluation</code>, <code>currency_conversion</code> and <code>swap</code> have zero units.</p>
          */
         _FinalStage units(@NotNull Money units);
     }
@@ -206,7 +206,7 @@ public final class RetrieveFinancialReportsResponseBalancesItemMovementsItem {
         }
 
         /**
-         * <p>Line category of the movement. <code>balance_transfer_in</code> and <code>balance_transfer_out</code> are moves between the account's balances.</p>
+         * <p>Line category of the movement. <code>balance_transfer_in</code> and <code>balance_transfer_out</code> are moves between the account's balances. Both sides of a move show the amount that left the sending balance. The gain or loss on arrival is a separate movement on the receiving balance. It is <code>currency_conversion</code> between USD and USDT, and <code>swap</code> into or out of savings.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -217,7 +217,7 @@ public final class RetrieveFinancialReportsResponseBalancesItemMovementsItem {
         }
 
         /**
-         * <p>Signed movement in the balance's currency. <code>savings_revaluation</code> has zero units.</p>
+         * <p>Signed movement in the balance's currency. <code>savings_revaluation</code>, <code>currency_conversion</code> and <code>swap</code> have zero units.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
