@@ -30,11 +30,15 @@ public final class ProductListItem {
 
     private final double averageReviewRating;
 
+    private final boolean collectShippingAddress;
+
     private final String createdAt;
 
     private final Optional<ProductPublicVariant> defaultVariant;
 
     private final Optional<String> description;
+
+    private final Optional<ProductDimensions> dimensions;
 
     private final List<ProductExperience> experiences;
 
@@ -68,14 +72,18 @@ public final class ProductListItem {
 
     private final Optional<String> visibility;
 
+    private final Optional<ProductWeight> weight;
+
     private final Map<String, Object> additionalProperties;
 
     private ProductListItem(
             Optional<Map<String, Object>> account,
             double averageReviewRating,
+            boolean collectShippingAddress,
             String createdAt,
             Optional<ProductPublicVariant> defaultVariant,
             Optional<String> description,
+            Optional<ProductDimensions> dimensions,
             List<ProductExperience> experiences,
             Optional<String> externalIdentifier,
             List<ProductGalleryImage> galleryImages,
@@ -92,12 +100,15 @@ public final class ProductListItem {
             Optional<Map<String, Object>> variantAttributes,
             boolean verified,
             Optional<String> visibility,
+            Optional<ProductWeight> weight,
             Map<String, Object> additionalProperties) {
         this.account = account;
         this.averageReviewRating = averageReviewRating;
+        this.collectShippingAddress = collectShippingAddress;
         this.createdAt = createdAt;
         this.defaultVariant = defaultVariant;
         this.description = description;
+        this.dimensions = dimensions;
         this.experiences = experiences;
         this.externalIdentifier = externalIdentifier;
         this.galleryImages = galleryImages;
@@ -114,6 +125,7 @@ public final class ProductListItem {
         this.variantAttributes = variantAttributes;
         this.verified = verified;
         this.visibility = visibility;
+        this.weight = weight;
         this.additionalProperties = additionalProperties;
     }
 
@@ -134,6 +146,14 @@ public final class ProductListItem {
     @JsonProperty("average_review_rating")
     public double getAverageReviewRating() {
         return averageReviewRating;
+    }
+
+    /**
+     * @return Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts.
+     */
+    @JsonProperty("collect_shipping_address")
+    public boolean getCollectShippingAddress() {
+        return collectShippingAddress;
     }
 
     /**
@@ -164,6 +184,17 @@ public final class ProductListItem {
             return Optional.empty();
         }
         return description;
+    }
+
+    /**
+     * @return Dimensions of one item, excluding packaging, in the supplied unit. <code>null</code> if no dimensions are set.
+     */
+    @JsonIgnore
+    public Optional<ProductDimensions> getDimensions() {
+        if (dimensions == null) {
+            return Optional.empty();
+        }
+        return dimensions;
     }
 
     @JsonProperty("experiences")
@@ -303,6 +334,17 @@ public final class ProductListItem {
         return visibility;
     }
 
+    /**
+     * @return Weight of one item, excluding packaging, in the supplied unit. <code>null</code> if no weight is set.
+     */
+    @JsonIgnore
+    public Optional<ProductWeight> getWeight() {
+        if (weight == null) {
+            return Optional.empty();
+        }
+        return weight;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("account")
     private Optional<Map<String, Object>> _getAccount() {
@@ -319,6 +361,12 @@ public final class ProductListItem {
     @JsonProperty("description")
     private Optional<String> _getDescription() {
         return description;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("dimensions")
+    private Optional<ProductDimensions> _getDimensions() {
+        return dimensions;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -357,6 +405,12 @@ public final class ProductListItem {
         return visibility;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("weight")
+    private Optional<ProductWeight> _getWeight() {
+        return weight;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -371,9 +425,11 @@ public final class ProductListItem {
     private boolean equalTo(ProductListItem other) {
         return account.equals(other.account)
                 && averageReviewRating == other.averageReviewRating
+                && collectShippingAddress == other.collectShippingAddress
                 && createdAt.equals(other.createdAt)
                 && defaultVariant.equals(other.defaultVariant)
                 && description.equals(other.description)
+                && dimensions.equals(other.dimensions)
                 && experiences.equals(other.experiences)
                 && externalIdentifier.equals(other.externalIdentifier)
                 && galleryImages.equals(other.galleryImages)
@@ -389,7 +445,8 @@ public final class ProductListItem {
                 && updatedAt.equals(other.updatedAt)
                 && variantAttributes.equals(other.variantAttributes)
                 && verified == other.verified
-                && visibility.equals(other.visibility);
+                && visibility.equals(other.visibility)
+                && weight.equals(other.weight);
     }
 
     @java.lang.Override
@@ -397,9 +454,11 @@ public final class ProductListItem {
         return Objects.hash(
                 this.account,
                 this.averageReviewRating,
+                this.collectShippingAddress,
                 this.createdAt,
                 this.defaultVariant,
                 this.description,
+                this.dimensions,
                 this.experiences,
                 this.externalIdentifier,
                 this.galleryImages,
@@ -415,7 +474,8 @@ public final class ProductListItem {
                 this.updatedAt,
                 this.variantAttributes,
                 this.verified,
-                this.visibility);
+                this.visibility,
+                this.weight);
     }
 
     @java.lang.Override
@@ -431,9 +491,16 @@ public final class ProductListItem {
         /**
          * <p>Average star rating across published reviews for this product, from <code>1.0</code> to <code>5.0</code>. Returns <code>0.0</code> when no published-review rating is available.</p>
          */
-        CreatedAtStage averageReviewRating(double averageReviewRating);
+        CollectShippingAddressStage averageReviewRating(double averageReviewRating);
 
         Builder from(ProductListItem other);
+    }
+
+    public interface CollectShippingAddressStage {
+        /**
+         * <p>Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts.</p>
+         */
+        CreatedAtStage collectShippingAddress(boolean collectShippingAddress);
     }
 
     public interface CreatedAtStage {
@@ -526,6 +593,15 @@ public final class ProductListItem {
 
         _FinalStage description(Nullable<String> description);
 
+        /**
+         * <p>Dimensions of one item, excluding packaging, in the supplied unit. <code>null</code> if no dimensions are set.</p>
+         */
+        _FinalStage dimensions(Optional<ProductDimensions> dimensions);
+
+        _FinalStage dimensions(ProductDimensions dimensions);
+
+        _FinalStage dimensions(Nullable<ProductDimensions> dimensions);
+
         _FinalStage experiences(List<ProductExperience> experiences);
 
         _FinalStage addExperiences(ProductExperience experiences);
@@ -597,11 +673,21 @@ public final class ProductListItem {
         _FinalStage visibility(String visibility);
 
         _FinalStage visibility(Nullable<String> visibility);
+
+        /**
+         * <p>Weight of one item, excluding packaging, in the supplied unit. <code>null</code> if no weight is set.</p>
+         */
+        _FinalStage weight(Optional<ProductWeight> weight);
+
+        _FinalStage weight(ProductWeight weight);
+
+        _FinalStage weight(Nullable<ProductWeight> weight);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
             implements AverageReviewRatingStage,
+                    CollectShippingAddressStage,
                     CreatedAtStage,
                     IdStage,
                     MemberCountStage,
@@ -612,6 +698,8 @@ public final class ProductListItem {
                     VerifiedStage,
                     _FinalStage {
         private double averageReviewRating;
+
+        private boolean collectShippingAddress;
 
         private String createdAt;
 
@@ -628,6 +716,8 @@ public final class ProductListItem {
         private String updatedAt;
 
         private boolean verified;
+
+        private Optional<ProductWeight> weight = Optional.empty();
 
         private Optional<String> visibility = Optional.empty();
 
@@ -647,6 +737,8 @@ public final class ProductListItem {
 
         private List<ProductExperience> experiences = new ArrayList<>();
 
+        private Optional<ProductDimensions> dimensions = Optional.empty();
+
         private Optional<String> description = Optional.empty();
 
         private Optional<ProductPublicVariant> defaultVariant = Optional.empty();
@@ -661,9 +753,11 @@ public final class ProductListItem {
         public Builder from(ProductListItem other) {
             account(other.getAccount());
             averageReviewRating(other.getAverageReviewRating());
+            collectShippingAddress(other.getCollectShippingAddress());
             createdAt(other.getCreatedAt());
             defaultVariant(other.getDefaultVariant());
             description(other.getDescription());
+            dimensions(other.getDimensions());
             experiences(other.getExperiences());
             externalIdentifier(other.getExternalIdentifier());
             galleryImages(other.getGalleryImages());
@@ -680,6 +774,7 @@ public final class ProductListItem {
             variantAttributes(other.getVariantAttributes());
             verified(other.getVerified());
             visibility(other.getVisibility());
+            weight(other.getWeight());
             return this;
         }
 
@@ -689,8 +784,19 @@ public final class ProductListItem {
          */
         @java.lang.Override
         @JsonSetter("average_review_rating")
-        public CreatedAtStage averageReviewRating(double averageReviewRating) {
+        public CollectShippingAddressStage averageReviewRating(double averageReviewRating) {
             this.averageReviewRating = averageReviewRating;
+            return this;
+        }
+
+        /**
+         * <p>Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("collect_shipping_address")
+        public CreatedAtStage collectShippingAddress(boolean collectShippingAddress) {
+            this.collectShippingAddress = collectShippingAddress;
             return this;
         }
 
@@ -779,6 +885,42 @@ public final class ProductListItem {
         @JsonSetter("verified")
         public _FinalStage verified(boolean verified) {
             this.verified = verified;
+            return this;
+        }
+
+        /**
+         * <p>Weight of one item, excluding packaging, in the supplied unit. <code>null</code> if no weight is set.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage weight(Nullable<ProductWeight> weight) {
+            if (weight.isNull()) {
+                this.weight = null;
+            } else if (weight.isEmpty()) {
+                this.weight = Optional.empty();
+            } else {
+                this.weight = Optional.of(weight.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Weight of one item, excluding packaging, in the supplied unit. <code>null</code> if no weight is set.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage weight(ProductWeight weight) {
+            this.weight = Optional.ofNullable(weight);
+            return this;
+        }
+
+        /**
+         * <p>Weight of one item, excluding packaging, in the supplied unit. <code>null</code> if no weight is set.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "weight", nulls = Nulls.SKIP)
+        public _FinalStage weight(Optional<ProductWeight> weight) {
+            this.weight = weight;
             return this;
         }
 
@@ -1071,6 +1213,42 @@ public final class ProductListItem {
         }
 
         /**
+         * <p>Dimensions of one item, excluding packaging, in the supplied unit. <code>null</code> if no dimensions are set.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage dimensions(Nullable<ProductDimensions> dimensions) {
+            if (dimensions.isNull()) {
+                this.dimensions = null;
+            } else if (dimensions.isEmpty()) {
+                this.dimensions = Optional.empty();
+            } else {
+                this.dimensions = Optional.of(dimensions.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Dimensions of one item, excluding packaging, in the supplied unit. <code>null</code> if no dimensions are set.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage dimensions(ProductDimensions dimensions) {
+            this.dimensions = Optional.ofNullable(dimensions);
+            return this;
+        }
+
+        /**
+         * <p>Dimensions of one item, excluding packaging, in the supplied unit. <code>null</code> if no dimensions are set.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "dimensions", nulls = Nulls.SKIP)
+        public _FinalStage dimensions(Optional<ProductDimensions> dimensions) {
+            this.dimensions = dimensions;
+            return this;
+        }
+
+        /**
          * <p>Written description displayed on the product page. <code>null</code> if none is set.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -1183,9 +1361,11 @@ public final class ProductListItem {
             return new ProductListItem(
                     account,
                     averageReviewRating,
+                    collectShippingAddress,
                     createdAt,
                     defaultVariant,
                     description,
+                    dimensions,
                     experiences,
                     externalIdentifier,
                     galleryImages,
@@ -1202,6 +1382,7 @@ public final class ProductListItem {
                     variantAttributes,
                     verified,
                     visibility,
+                    weight,
                     additionalProperties);
         }
 
@@ -1209,9 +1390,11 @@ public final class ProductListItem {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account")
                     || key.equalsIgnoreCase("average_review_rating")
+                    || key.equalsIgnoreCase("collect_shipping_address")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("default_variant")
                     || key.equalsIgnoreCase("description")
+                    || key.equalsIgnoreCase("dimensions")
                     || key.equalsIgnoreCase("experiences")
                     || key.equalsIgnoreCase("external_identifier")
                     || key.equalsIgnoreCase("gallery_images")
@@ -1227,7 +1410,8 @@ public final class ProductListItem {
                     || key.equalsIgnoreCase("updated_at")
                     || key.equalsIgnoreCase("variant_attributes")
                     || key.equalsIgnoreCase("verified")
-                    || key.equalsIgnoreCase("visibility")) {
+                    || key.equalsIgnoreCase("visibility")
+                    || key.equalsIgnoreCase("weight")) {
                 return;
             }
             this.additionalProperties.put(key, value);

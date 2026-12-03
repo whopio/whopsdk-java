@@ -2529,9 +2529,13 @@ src/main/java/com/whop/api/resources/products/requests/RetrieveProductsRequest.j
 src/main/java/com/whop/api/resources/products/requests/UnpublishProductsRequest.java
 src/main/java/com/whop/api/resources/products/requests/UpdateProductsRequest.java
 src/main/java/com/whop/api/resources/products/types/CreateProductsRequestCustomCta.java
+src/main/java/com/whop/api/resources/products/types/CreateProductsRequestDimensions.java
+src/main/java/com/whop/api/resources/products/types/CreateProductsRequestDimensionsUnit.java
 src/main/java/com/whop/api/resources/products/types/CreateProductsRequestGalleryImagesItem.java
 src/main/java/com/whop/api/resources/products/types/CreateProductsRequestGlobalAffiliateStatus.java
 src/main/java/com/whop/api/resources/products/types/CreateProductsRequestMemberAffiliateStatus.java
+src/main/java/com/whop/api/resources/products/types/CreateProductsRequestWeight.java
+src/main/java/com/whop/api/resources/products/types/CreateProductsRequestWeightUnit.java
 src/main/java/com/whop/api/resources/products/types/DeleteProductsResponse.java
 src/main/java/com/whop/api/resources/products/types/ListProductsRequestBillingTypesItem.java
 src/main/java/com/whop/api/resources/products/types/ListProductsRequestDirection.java
@@ -2554,7 +2558,11 @@ src/main/java/com/whop/api/resources/products/types/PostProductUpdatedPayload.ja
 src/main/java/com/whop/api/resources/products/types/PostProductUpdatedPayloadApiVersion.java
 src/main/java/com/whop/api/resources/products/types/PostProductUpdatedPayloadType.java
 src/main/java/com/whop/api/resources/products/types/UpdateProductsRequestBannerImage.java
+src/main/java/com/whop/api/resources/products/types/UpdateProductsRequestDimensions.java
+src/main/java/com/whop/api/resources/products/types/UpdateProductsRequestDimensionsUnit.java
 src/main/java/com/whop/api/resources/products/types/UpdateProductsRequestGalleryImagesItem.java
+src/main/java/com/whop/api/resources/products/types/UpdateProductsRequestWeight.java
+src/main/java/com/whop/api/resources/products/types/UpdateProductsRequestWeightUnit.java
 src/main/java/com/whop/api/resources/promocodes/AsyncPromoCodesClient.java
 src/main/java/com/whop/api/resources/promocodes/AsyncRawPromoCodesClient.java
 src/main/java/com/whop/api/resources/promocodes/PromoCodesClient.java
@@ -4578,6 +4586,8 @@ src/main/java/com/whop/api/types/ProductAffiliate.java
 src/main/java/com/whop/api/types/ProductAffiliateStatus.java
 src/main/java/com/whop/api/types/ProductAffiliateUser.java
 src/main/java/com/whop/api/types/ProductCustomCta.java
+src/main/java/com/whop/api/types/ProductDimensions.java
+src/main/java/com/whop/api/types/ProductDimensionsUnit.java
 src/main/java/com/whop/api/types/ProductExperience.java
 src/main/java/com/whop/api/types/ProductExperienceApp.java
 src/main/java/com/whop/api/types/ProductGalleryImage.java
@@ -4594,6 +4604,8 @@ src/main/java/com/whop/api/types/ProductPublicVariant.java
 src/main/java/com/whop/api/types/ProductPublicVariantBillingType.java
 src/main/java/com/whop/api/types/ProductPublicVariantVisibility.java
 src/main/java/com/whop/api/types/ProductTaxCodeProductTypes.java
+src/main/java/com/whop/api/types/ProductWeight.java
+src/main/java/com/whop/api/types/ProductWeightUnit.java
 src/main/java/com/whop/api/types/PromoCode.java
 src/main/java/com/whop/api/types/PromoCodeAffiliate.java
 src/main/java/com/whop/api/types/PromoCodeAffiliateUser.java

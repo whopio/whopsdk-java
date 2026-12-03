@@ -16,7 +16,9 @@ import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.products.types.UpdateProductsRequestBannerImage;
+import com.whop.api.resources.products.types.UpdateProductsRequestDimensions;
 import com.whop.api.resources.products.types.UpdateProductsRequestGalleryImagesItem;
+import com.whop.api.resources.products.types.UpdateProductsRequestWeight;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -29,6 +31,8 @@ public final class UpdateProductsRequest {
     private final Optional<UpdateProductsRequestBannerImage> bannerImage;
 
     private final Optional<String> description;
+
+    private final Optional<UpdateProductsRequestDimensions> dimensions;
 
     private final Optional<List<UpdateProductsRequestGalleryImagesItem>> galleryImages;
 
@@ -46,11 +50,14 @@ public final class UpdateProductsRequest {
 
     private final Optional<String> visibility;
 
+    private final Optional<UpdateProductsRequestWeight> weight;
+
     private final Map<String, Object> additionalProperties;
 
     private UpdateProductsRequest(
             Optional<UpdateProductsRequestBannerImage> bannerImage,
             Optional<String> description,
+            Optional<UpdateProductsRequestDimensions> dimensions,
             Optional<List<UpdateProductsRequestGalleryImagesItem>> galleryImages,
             Optional<String> headline,
             Optional<List<String>> labels,
@@ -59,9 +66,11 @@ public final class UpdateProductsRequest {
             Optional<Boolean> sendWelcomeMessage,
             Optional<String> title,
             Optional<String> visibility,
+            Optional<UpdateProductsRequestWeight> weight,
             Map<String, Object> additionalProperties) {
         this.bannerImage = bannerImage;
         this.description = description;
+        this.dimensions = dimensions;
         this.galleryImages = galleryImages;
         this.headline = headline;
         this.labels = labels;
@@ -70,6 +79,7 @@ public final class UpdateProductsRequest {
         this.sendWelcomeMessage = sendWelcomeMessage;
         this.title = title;
         this.visibility = visibility;
+        this.weight = weight;
         this.additionalProperties = additionalProperties;
     }
 
@@ -93,6 +103,17 @@ public final class UpdateProductsRequest {
             return Optional.empty();
         }
         return description;
+    }
+
+    /**
+     * @return Dimensions of one item, excluding packaging. Replaces all dimensions. Send <code>null</code> to clear them.
+     */
+    @JsonIgnore
+    public Optional<UpdateProductsRequestDimensions> getDimensions() {
+        if (dimensions == null) {
+            return Optional.empty();
+        }
+        return dimensions;
     }
 
     /**
@@ -177,6 +198,17 @@ public final class UpdateProductsRequest {
         return visibility;
     }
 
+    /**
+     * @return Weight of one item, excluding packaging. Replaces the whole weight. Send <code>null</code> to clear it.
+     */
+    @JsonIgnore
+    public Optional<UpdateProductsRequestWeight> getWeight() {
+        if (weight == null) {
+            return Optional.empty();
+        }
+        return weight;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("banner_image")
     private Optional<UpdateProductsRequestBannerImage> _getBannerImage() {
@@ -187,6 +219,12 @@ public final class UpdateProductsRequest {
     @JsonProperty("description")
     private Optional<String> _getDescription() {
         return description;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("dimensions")
+    private Optional<UpdateProductsRequestDimensions> _getDimensions() {
+        return dimensions;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -225,6 +263,12 @@ public final class UpdateProductsRequest {
         return sendWelcomeMessage;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("weight")
+    private Optional<UpdateProductsRequestWeight> _getWeight() {
+        return weight;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -239,6 +283,7 @@ public final class UpdateProductsRequest {
     private boolean equalTo(UpdateProductsRequest other) {
         return bannerImage.equals(other.bannerImage)
                 && description.equals(other.description)
+                && dimensions.equals(other.dimensions)
                 && galleryImages.equals(other.galleryImages)
                 && headline.equals(other.headline)
                 && labels.equals(other.labels)
@@ -246,7 +291,8 @@ public final class UpdateProductsRequest {
                 && productTaxCodeId.equals(other.productTaxCodeId)
                 && sendWelcomeMessage.equals(other.sendWelcomeMessage)
                 && title.equals(other.title)
-                && visibility.equals(other.visibility);
+                && visibility.equals(other.visibility)
+                && weight.equals(other.weight);
     }
 
     @java.lang.Override
@@ -254,6 +300,7 @@ public final class UpdateProductsRequest {
         return Objects.hash(
                 this.bannerImage,
                 this.description,
+                this.dimensions,
                 this.galleryImages,
                 this.headline,
                 this.labels,
@@ -261,7 +308,8 @@ public final class UpdateProductsRequest {
                 this.productTaxCodeId,
                 this.sendWelcomeMessage,
                 this.title,
-                this.visibility);
+                this.visibility,
+                this.weight);
     }
 
     @java.lang.Override
@@ -279,6 +327,8 @@ public final class UpdateProductsRequest {
 
         private Optional<String> description = Optional.empty();
 
+        private Optional<UpdateProductsRequestDimensions> dimensions = Optional.empty();
+
         private Optional<List<UpdateProductsRequestGalleryImagesItem>> galleryImages = Optional.empty();
 
         private Optional<String> headline = Optional.empty();
@@ -295,6 +345,8 @@ public final class UpdateProductsRequest {
 
         private Optional<String> visibility = Optional.empty();
 
+        private Optional<UpdateProductsRequestWeight> weight = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -302,6 +354,7 @@ public final class UpdateProductsRequest {
         public Builder from(UpdateProductsRequest other) {
             bannerImage(other.getBannerImage());
             description(other.getDescription());
+            dimensions(other.getDimensions());
             galleryImages(other.getGalleryImages());
             headline(other.getHeadline());
             labels(other.getLabels());
@@ -310,6 +363,7 @@ public final class UpdateProductsRequest {
             sendWelcomeMessage(other.getSendWelcomeMessage());
             title(other.getTitle());
             visibility(other.getVisibility());
+            weight(other.getWeight());
             return this;
         }
 
@@ -359,6 +413,31 @@ public final class UpdateProductsRequest {
                 this.description = Optional.empty();
             } else {
                 this.description = Optional.of(description.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Dimensions of one item, excluding packaging. Replaces all dimensions. Send <code>null</code> to clear them.</p>
+         */
+        @JsonSetter(value = "dimensions", nulls = Nulls.SKIP)
+        public Builder dimensions(Optional<UpdateProductsRequestDimensions> dimensions) {
+            this.dimensions = dimensions;
+            return this;
+        }
+
+        public Builder dimensions(UpdateProductsRequestDimensions dimensions) {
+            this.dimensions = Optional.ofNullable(dimensions);
+            return this;
+        }
+
+        public Builder dimensions(Nullable<UpdateProductsRequestDimensions> dimensions) {
+            if (dimensions.isNull()) {
+                this.dimensions = null;
+            } else if (dimensions.isEmpty()) {
+                this.dimensions = Optional.empty();
+            } else {
+                this.dimensions = Optional.of(dimensions.get());
             }
             return this;
         }
@@ -541,10 +620,36 @@ public final class UpdateProductsRequest {
             return this;
         }
 
+        /**
+         * <p>Weight of one item, excluding packaging. Replaces the whole weight. Send <code>null</code> to clear it.</p>
+         */
+        @JsonSetter(value = "weight", nulls = Nulls.SKIP)
+        public Builder weight(Optional<UpdateProductsRequestWeight> weight) {
+            this.weight = weight;
+            return this;
+        }
+
+        public Builder weight(UpdateProductsRequestWeight weight) {
+            this.weight = Optional.ofNullable(weight);
+            return this;
+        }
+
+        public Builder weight(Nullable<UpdateProductsRequestWeight> weight) {
+            if (weight.isNull()) {
+                this.weight = null;
+            } else if (weight.isEmpty()) {
+                this.weight = Optional.empty();
+            } else {
+                this.weight = Optional.of(weight.get());
+            }
+            return this;
+        }
+
         public UpdateProductsRequest build() {
             return new UpdateProductsRequest(
                     bannerImage,
                     description,
+                    dimensions,
                     galleryImages,
                     headline,
                     labels,
@@ -553,6 +658,7 @@ public final class UpdateProductsRequest {
                     sendWelcomeMessage,
                     title,
                     visibility,
+                    weight,
                     additionalProperties);
         }
 
@@ -560,6 +666,7 @@ public final class UpdateProductsRequest {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("banner_image")
                     || key.equalsIgnoreCase("description")
+                    || key.equalsIgnoreCase("dimensions")
                     || key.equalsIgnoreCase("gallery_images")
                     || key.equalsIgnoreCase("headline")
                     || key.equalsIgnoreCase("labels")
@@ -567,7 +674,8 @@ public final class UpdateProductsRequest {
                     || key.equalsIgnoreCase("product_tax_code_id")
                     || key.equalsIgnoreCase("send_welcome_message")
                     || key.equalsIgnoreCase("title")
-                    || key.equalsIgnoreCase("visibility")) {
+                    || key.equalsIgnoreCase("visibility")
+                    || key.equalsIgnoreCase("weight")) {
                 return;
             }
             this.additionalProperties.put(key, value);

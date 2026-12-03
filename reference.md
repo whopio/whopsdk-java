@@ -35908,7 +35908,23 @@ Creates a new product for an account.
 client.products().create(
     CreateProductsRequest
         .builder()
-        .title("Interior Deep Clean")
+        .title("Detailing brush")
+        .dimensions(
+            CreateProductsRequestDimensions
+                .builder()
+                .height(2.0)
+                .length(6.5)
+                .unit(CreateProductsRequestDimensionsUnit.IN)
+                .width(4.0)
+                .build()
+        )
+        .weight(
+            CreateProductsRequestWeight
+                .builder()
+                .unit(CreateProductsRequestWeightUnit.OZ)
+                .value(8.0)
+                .build()
+        )
         .build()
 );
 ```
@@ -35966,6 +35982,14 @@ client.products().create(
 <dd>
 
 **description:** `Optional<String>` — A written description displayed on the product page. Maximum 1,500 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dimensions:** `Optional<CreateProductsRequestDimensions>` — Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
     
 </dd>
 </dl>
@@ -36078,6 +36102,14 @@ client.products().create(
 <dd>
 
 **visibility:** `Optional<String>` — Whether the product is visible to customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**weight:** `Optional<CreateProductsRequestWeight>` — Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
     
 </dd>
 </dl>
@@ -36238,6 +36270,13 @@ client.products().update(
     "id",
     UpdateProductsRequest
         .builder()
+        .weight(
+            UpdateProductsRequestWeight
+                .builder()
+                .unit(UpdateProductsRequestWeightUnit.KG)
+                .value(0.25)
+                .build()
+        )
         .build()
 );
 ```
@@ -36271,6 +36310,14 @@ client.products().update(
 <dd>
 
 **description:** `Optional<String>` — A written description displayed on the product page. Maximum 1,500 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dimensions:** `Optional<UpdateProductsRequestDimensions>` — Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
     
 </dd>
 </dl>
@@ -36335,6 +36382,14 @@ client.products().update(
 <dd>
 
 **visibility:** `Optional<String>` — Whether the product is visible to customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**weight:** `Optional<UpdateProductsRequestWeight>` — Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
     
 </dd>
 </dl>

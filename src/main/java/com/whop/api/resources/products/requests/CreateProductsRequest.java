@@ -16,9 +16,11 @@ import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.products.types.CreateProductsRequestCustomCta;
+import com.whop.api.resources.products.types.CreateProductsRequestDimensions;
 import com.whop.api.resources.products.types.CreateProductsRequestGalleryImagesItem;
 import com.whop.api.resources.products.types.CreateProductsRequestGlobalAffiliateStatus;
 import com.whop.api.resources.products.types.CreateProductsRequestMemberAffiliateStatus;
+import com.whop.api.resources.products.types.CreateProductsRequestWeight;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,6 +42,8 @@ public final class CreateProductsRequest {
     private final Optional<String> customStatementDescriptor;
 
     private final Optional<String> description;
+
+    private final Optional<CreateProductsRequestDimensions> dimensions;
 
     private final Optional<List<CreateProductsRequestGalleryImagesItem>> galleryImages;
 
@@ -69,6 +73,8 @@ public final class CreateProductsRequest {
 
     private final Optional<String> visibility;
 
+    private final Optional<CreateProductsRequestWeight> weight;
+
     private final Map<String, Object> additionalProperties;
 
     private CreateProductsRequest(
@@ -78,6 +84,7 @@ public final class CreateProductsRequest {
             Optional<String> customCtaUrl,
             Optional<String> customStatementDescriptor,
             Optional<String> description,
+            Optional<CreateProductsRequestDimensions> dimensions,
             Optional<List<CreateProductsRequestGalleryImagesItem>> galleryImages,
             Optional<Double> globalAffiliatePercentage,
             Optional<CreateProductsRequestGlobalAffiliateStatus> globalAffiliateStatus,
@@ -92,6 +99,7 @@ public final class CreateProductsRequest {
             Optional<Boolean> sendWelcomeMessage,
             String title,
             Optional<String> visibility,
+            Optional<CreateProductsRequestWeight> weight,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
         this.collectShippingAddress = collectShippingAddress;
@@ -99,6 +107,7 @@ public final class CreateProductsRequest {
         this.customCtaUrl = customCtaUrl;
         this.customStatementDescriptor = customStatementDescriptor;
         this.description = description;
+        this.dimensions = dimensions;
         this.galleryImages = galleryImages;
         this.globalAffiliatePercentage = globalAffiliatePercentage;
         this.globalAffiliateStatus = globalAffiliateStatus;
@@ -113,6 +122,7 @@ public final class CreateProductsRequest {
         this.sendWelcomeMessage = sendWelcomeMessage;
         this.title = title;
         this.visibility = visibility;
+        this.weight = weight;
         this.additionalProperties = additionalProperties;
     }
 
@@ -177,6 +187,17 @@ public final class CreateProductsRequest {
             return Optional.empty();
         }
         return description;
+    }
+
+    /**
+     * @return Dimensions of one item, excluding packaging. Replaces all dimensions. Send <code>null</code> to clear them.
+     */
+    @JsonIgnore
+    public Optional<CreateProductsRequestDimensions> getDimensions() {
+        if (dimensions == null) {
+            return Optional.empty();
+        }
+        return dimensions;
     }
 
     /**
@@ -321,6 +342,17 @@ public final class CreateProductsRequest {
         return visibility;
     }
 
+    /**
+     * @return Weight of one item, excluding packaging. Replaces the whole weight. Send <code>null</code> to clear it.
+     */
+    @JsonIgnore
+    public Optional<CreateProductsRequestWeight> getWeight() {
+        if (weight == null) {
+            return Optional.empty();
+        }
+        return weight;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("collect_shipping_address")
     private Optional<Boolean> _getCollectShippingAddress() {
@@ -349,6 +381,12 @@ public final class CreateProductsRequest {
     @JsonProperty("description")
     private Optional<String> _getDescription() {
         return description;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("dimensions")
+    private Optional<CreateProductsRequestDimensions> _getDimensions() {
+        return dimensions;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -411,6 +449,12 @@ public final class CreateProductsRequest {
         return sendWelcomeMessage;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("weight")
+    private Optional<CreateProductsRequestWeight> _getWeight() {
+        return weight;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -429,6 +473,7 @@ public final class CreateProductsRequest {
                 && customCtaUrl.equals(other.customCtaUrl)
                 && customStatementDescriptor.equals(other.customStatementDescriptor)
                 && description.equals(other.description)
+                && dimensions.equals(other.dimensions)
                 && galleryImages.equals(other.galleryImages)
                 && globalAffiliatePercentage.equals(other.globalAffiliatePercentage)
                 && globalAffiliateStatus.equals(other.globalAffiliateStatus)
@@ -442,7 +487,8 @@ public final class CreateProductsRequest {
                 && route.equals(other.route)
                 && sendWelcomeMessage.equals(other.sendWelcomeMessage)
                 && title.equals(other.title)
-                && visibility.equals(other.visibility);
+                && visibility.equals(other.visibility)
+                && weight.equals(other.weight);
     }
 
     @java.lang.Override
@@ -454,6 +500,7 @@ public final class CreateProductsRequest {
                 this.customCtaUrl,
                 this.customStatementDescriptor,
                 this.description,
+                this.dimensions,
                 this.galleryImages,
                 this.globalAffiliatePercentage,
                 this.globalAffiliateStatus,
@@ -467,7 +514,8 @@ public final class CreateProductsRequest {
                 this.route,
                 this.sendWelcomeMessage,
                 this.title,
-                this.visibility);
+                this.visibility,
+                this.weight);
     }
 
     @java.lang.Override
@@ -546,6 +594,15 @@ public final class CreateProductsRequest {
         _FinalStage description(String description);
 
         _FinalStage description(Nullable<String> description);
+
+        /**
+         * <p>Dimensions of one item, excluding packaging. Replaces all dimensions. Send <code>null</code> to clear them.</p>
+         */
+        _FinalStage dimensions(Optional<CreateProductsRequestDimensions> dimensions);
+
+        _FinalStage dimensions(CreateProductsRequestDimensions dimensions);
+
+        _FinalStage dimensions(Nullable<CreateProductsRequestDimensions> dimensions);
 
         /**
          * <p>Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery.</p>
@@ -657,11 +714,22 @@ public final class CreateProductsRequest {
         _FinalStage visibility(Optional<String> visibility);
 
         _FinalStage visibility(String visibility);
+
+        /**
+         * <p>Weight of one item, excluding packaging. Replaces the whole weight. Send <code>null</code> to clear it.</p>
+         */
+        _FinalStage weight(Optional<CreateProductsRequestWeight> weight);
+
+        _FinalStage weight(CreateProductsRequestWeight weight);
+
+        _FinalStage weight(Nullable<CreateProductsRequestWeight> weight);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements TitleStage, _FinalStage {
         private String title;
+
+        private Optional<CreateProductsRequestWeight> weight = Optional.empty();
 
         private Optional<String> visibility = Optional.empty();
 
@@ -689,6 +757,8 @@ public final class CreateProductsRequest {
 
         private Optional<List<CreateProductsRequestGalleryImagesItem>> galleryImages = Optional.empty();
 
+        private Optional<CreateProductsRequestDimensions> dimensions = Optional.empty();
+
         private Optional<String> description = Optional.empty();
 
         private Optional<String> customStatementDescriptor = Optional.empty();
@@ -713,6 +783,7 @@ public final class CreateProductsRequest {
             customCtaUrl(other.getCustomCtaUrl());
             customStatementDescriptor(other.getCustomStatementDescriptor());
             description(other.getDescription());
+            dimensions(other.getDimensions());
             galleryImages(other.getGalleryImages());
             globalAffiliatePercentage(other.getGlobalAffiliatePercentage());
             globalAffiliateStatus(other.getGlobalAffiliateStatus());
@@ -727,6 +798,7 @@ public final class CreateProductsRequest {
             sendWelcomeMessage(other.getSendWelcomeMessage());
             title(other.getTitle());
             visibility(other.getVisibility());
+            weight(other.getWeight());
             return this;
         }
 
@@ -738,6 +810,42 @@ public final class CreateProductsRequest {
         @JsonSetter("title")
         public _FinalStage title(@NotNull String title) {
             this.title = Objects.requireNonNull(title, "title must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Weight of one item, excluding packaging. Replaces the whole weight. Send <code>null</code> to clear it.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage weight(Nullable<CreateProductsRequestWeight> weight) {
+            if (weight.isNull()) {
+                this.weight = null;
+            } else if (weight.isEmpty()) {
+                this.weight = Optional.empty();
+            } else {
+                this.weight = Optional.of(weight.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Weight of one item, excluding packaging. Replaces the whole weight. Send <code>null</code> to clear it.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage weight(CreateProductsRequestWeight weight) {
+            this.weight = Optional.ofNullable(weight);
+            return this;
+        }
+
+        /**
+         * <p>Weight of one item, excluding packaging. Replaces the whole weight. Send <code>null</code> to clear it.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "weight", nulls = Nulls.SKIP)
+        public _FinalStage weight(Optional<CreateProductsRequestWeight> weight) {
+            this.weight = weight;
             return this;
         }
 
@@ -1164,6 +1272,42 @@ public final class CreateProductsRequest {
         }
 
         /**
+         * <p>Dimensions of one item, excluding packaging. Replaces all dimensions. Send <code>null</code> to clear them.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage dimensions(Nullable<CreateProductsRequestDimensions> dimensions) {
+            if (dimensions.isNull()) {
+                this.dimensions = null;
+            } else if (dimensions.isEmpty()) {
+                this.dimensions = Optional.empty();
+            } else {
+                this.dimensions = Optional.of(dimensions.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Dimensions of one item, excluding packaging. Replaces all dimensions. Send <code>null</code> to clear them.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage dimensions(CreateProductsRequestDimensions dimensions) {
+            this.dimensions = Optional.ofNullable(dimensions);
+            return this;
+        }
+
+        /**
+         * <p>Dimensions of one item, excluding packaging. Replaces all dimensions. Send <code>null</code> to clear them.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "dimensions", nulls = Nulls.SKIP)
+        public _FinalStage dimensions(Optional<CreateProductsRequestDimensions> dimensions) {
+            this.dimensions = dimensions;
+            return this;
+        }
+
+        /**
          * <p>A written description displayed on the product page. Maximum 1,500 characters.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -1372,6 +1516,7 @@ public final class CreateProductsRequest {
                     customCtaUrl,
                     customStatementDescriptor,
                     description,
+                    dimensions,
                     galleryImages,
                     globalAffiliatePercentage,
                     globalAffiliateStatus,
@@ -1386,6 +1531,7 @@ public final class CreateProductsRequest {
                     sendWelcomeMessage,
                     title,
                     visibility,
+                    weight,
                     additionalProperties);
         }
 
@@ -1397,6 +1543,7 @@ public final class CreateProductsRequest {
                     || key.equalsIgnoreCase("custom_cta_url")
                     || key.equalsIgnoreCase("custom_statement_descriptor")
                     || key.equalsIgnoreCase("description")
+                    || key.equalsIgnoreCase("dimensions")
                     || key.equalsIgnoreCase("gallery_images")
                     || key.equalsIgnoreCase("global_affiliate_percentage")
                     || key.equalsIgnoreCase("global_affiliate_status")
@@ -1410,7 +1557,8 @@ public final class CreateProductsRequest {
                     || key.equalsIgnoreCase("route")
                     || key.equalsIgnoreCase("send_welcome_message")
                     || key.equalsIgnoreCase("title")
-                    || key.equalsIgnoreCase("visibility")) {
+                    || key.equalsIgnoreCase("visibility")
+                    || key.equalsIgnoreCase("weight")) {
                 return;
             }
             this.additionalProperties.put(key, value);
