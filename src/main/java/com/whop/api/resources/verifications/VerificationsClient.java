@@ -7,13 +7,11 @@ import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.verifications.requests.CreateVerificationsRequest;
-import com.whop.api.resources.verifications.requests.GenerateDocumentUrlVerificationsRequest;
 import com.whop.api.resources.verifications.requests.ListVerificationsRequest;
 import com.whop.api.resources.verifications.requests.RetrieveVerificationsRequest;
 import com.whop.api.resources.verifications.requests.UpdateVerificationsRequest;
 import com.whop.api.resources.verifications.types.CreateVerificationsRequestBody;
 import com.whop.api.resources.verifications.types.CreateVerificationsResponse;
-import com.whop.api.resources.verifications.types.GenerateDocumentUrlVerificationsResponse;
 import com.whop.api.resources.verifications.types.ListVerificationsResponseDataItem;
 import com.whop.api.resources.verifications.types.RetrieveVerificationsResponse;
 import com.whop.api.resources.verifications.types.UpdateVerificationsResponse;
@@ -134,21 +132,5 @@ public class VerificationsClient {
     public UpdateVerificationsResponse update(
             String id, UpdateVerificationsRequest request, RequestOptions requestOptions) {
         return this.rawClient.update(id, request, requestOptions).body();
-    }
-
-    /**
-     * Generates a short-lived link to download one image that a person sent for an individual verification. Ask for <code>front</code>, <code>back</code>, or <code>selfie</code>. The link always downloads the document that passed the check, whatever its type.
-     */
-    public GenerateDocumentUrlVerificationsResponse generateDocumentUrl(
-            String id, GenerateDocumentUrlVerificationsRequest request) {
-        return this.rawClient.generateDocumentUrl(id, request).body();
-    }
-
-    /**
-     * Generates a short-lived link to download one image that a person sent for an individual verification. Ask for <code>front</code>, <code>back</code>, or <code>selfie</code>. The link always downloads the document that passed the check, whatever its type.
-     */
-    public GenerateDocumentUrlVerificationsResponse generateDocumentUrl(
-            String id, GenerateDocumentUrlVerificationsRequest request, RequestOptions requestOptions) {
-        return this.rawClient.generateDocumentUrl(id, request, requestOptions).body();
     }
 }

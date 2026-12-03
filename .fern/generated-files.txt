@@ -3154,7 +3154,6 @@ src/main/java/com/whop/api/resources/verifications/AsyncVerificationsClient.java
 src/main/java/com/whop/api/resources/verifications/RawVerificationsClient.java
 src/main/java/com/whop/api/resources/verifications/VerificationsClient.java
 src/main/java/com/whop/api/resources/verifications/requests/CreateVerificationsRequest.java
-src/main/java/com/whop/api/resources/verifications/requests/GenerateDocumentUrlVerificationsRequest.java
 src/main/java/com/whop/api/resources/verifications/requests/ListVerificationsRequest.java
 src/main/java/com/whop/api/resources/verifications/requests/RetrieveVerificationsRequest.java
 src/main/java/com/whop/api/resources/verifications/requests/UpdateVerificationsRequest.java
@@ -3195,9 +3194,6 @@ src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResp
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseSelfieCapture.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseSelfieStatus.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseStatus.java
-src/main/java/com/whop/api/resources/verifications/types/GenerateDocumentUrlVerificationsRequestDocument.java
-src/main/java/com/whop/api/resources/verifications/types/GenerateDocumentUrlVerificationsResponse.java
-src/main/java/com/whop/api/resources/verifications/types/GenerateDocumentUrlVerificationsResponseDocument.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsRequestDirection.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsRequestOrder.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponse.java
