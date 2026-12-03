@@ -932,28 +932,28 @@ public class RawAdsClient {
     }
 
     /**
-     * Pauses an active ad.
+     * Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
      */
     public WhopApiHttpResponse<Ad> pause(String id) {
         return pause(id, PauseAdsRequest.builder().build());
     }
 
     /**
-     * Pauses an active ad.
+     * Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
      */
     public WhopApiHttpResponse<Ad> pause(String id, RequestOptions requestOptions) {
         return pause(id, PauseAdsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Pauses an active ad.
+     * Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
      */
     public WhopApiHttpResponse<Ad> pause(String id, PauseAdsRequest request) {
         return pause(id, request, null);
     }
 
     /**
-     * Pauses an active ad.
+     * Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
      */
     public WhopApiHttpResponse<Ad> pause(String id, PauseAdsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
@@ -1015,28 +1015,28 @@ public class RawAdsClient {
     }
 
     /**
-     * Resumes a paused ad.
+     * Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public WhopApiHttpResponse<Ad> unpause(String id) {
         return unpause(id, UnpauseAdsRequest.builder().build());
     }
 
     /**
-     * Resumes a paused ad.
+     * Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public WhopApiHttpResponse<Ad> unpause(String id, RequestOptions requestOptions) {
         return unpause(id, UnpauseAdsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Resumes a paused ad.
+     * Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public WhopApiHttpResponse<Ad> unpause(String id, UnpauseAdsRequest request) {
         return unpause(id, request, null);
     }
 
     /**
-     * Resumes a paused ad.
+     * Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public WhopApiHttpResponse<Ad> unpause(String id, UnpauseAdsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())

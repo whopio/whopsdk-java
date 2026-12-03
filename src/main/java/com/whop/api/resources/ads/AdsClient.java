@@ -251,56 +251,56 @@ public class AdsClient {
     }
 
     /**
-     * Pauses an active ad.
+     * Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
      */
     public Ad pause(String id) {
         return this.rawClient.pause(id).body();
     }
 
     /**
-     * Pauses an active ad.
+     * Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
      */
     public Ad pause(String id, RequestOptions requestOptions) {
         return this.rawClient.pause(id, requestOptions).body();
     }
 
     /**
-     * Pauses an active ad.
+     * Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
      */
     public Ad pause(String id, PauseAdsRequest request) {
         return this.rawClient.pause(id, request).body();
     }
 
     /**
-     * Pauses an active ad.
+     * Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
      */
     public Ad pause(String id, PauseAdsRequest request, RequestOptions requestOptions) {
         return this.rawClient.pause(id, request, requestOptions).body();
     }
 
     /**
-     * Resumes a paused ad.
+     * Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public Ad unpause(String id) {
         return this.rawClient.unpause(id).body();
     }
 
     /**
-     * Resumes a paused ad.
+     * Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public Ad unpause(String id, RequestOptions requestOptions) {
         return this.rawClient.unpause(id, requestOptions).body();
     }
 
     /**
-     * Resumes a paused ad.
+     * Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public Ad unpause(String id, UnpauseAdsRequest request) {
         return this.rawClient.unpause(id, request).body();
     }
 
     /**
-     * Resumes a paused ad.
+     * Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public Ad unpause(String id, UnpauseAdsRequest request, RequestOptions requestOptions) {
         return this.rawClient.unpause(id, request, requestOptions).body();

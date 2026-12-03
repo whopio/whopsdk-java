@@ -472,7 +472,7 @@ public class AsyncAdsClient {
     }
 
     /**
-     * Pauses an active ad.
+     * Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
      */
     public CompletableFuture<Ad> pause(String id) {
         CompletableFuture<WhopApiHttpResponse<Ad>> rawFuture = this.rawClient.pause(id);
@@ -486,7 +486,7 @@ public class AsyncAdsClient {
     }
 
     /**
-     * Pauses an active ad.
+     * Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
      */
     public CompletableFuture<Ad> pause(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Ad>> rawFuture = this.rawClient.pause(id, requestOptions);
@@ -500,7 +500,7 @@ public class AsyncAdsClient {
     }
 
     /**
-     * Pauses an active ad.
+     * Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
      */
     public CompletableFuture<Ad> pause(String id, PauseAdsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Ad>> rawFuture = this.rawClient.pause(id, request);
@@ -514,7 +514,7 @@ public class AsyncAdsClient {
     }
 
     /**
-     * Pauses an active ad.
+     * Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
      */
     public CompletableFuture<Ad> pause(String id, PauseAdsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Ad>> rawFuture = this.rawClient.pause(id, request, requestOptions);
@@ -528,7 +528,7 @@ public class AsyncAdsClient {
     }
 
     /**
-     * Resumes a paused ad.
+     * Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public CompletableFuture<Ad> unpause(String id) {
         CompletableFuture<WhopApiHttpResponse<Ad>> rawFuture = this.rawClient.unpause(id);
@@ -542,7 +542,7 @@ public class AsyncAdsClient {
     }
 
     /**
-     * Resumes a paused ad.
+     * Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public CompletableFuture<Ad> unpause(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Ad>> rawFuture = this.rawClient.unpause(id, requestOptions);
@@ -556,7 +556,7 @@ public class AsyncAdsClient {
     }
 
     /**
-     * Resumes a paused ad.
+     * Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public CompletableFuture<Ad> unpause(String id, UnpauseAdsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Ad>> rawFuture = this.rawClient.unpause(id, request);
@@ -570,7 +570,7 @@ public class AsyncAdsClient {
     }
 
     /**
-     * Resumes a paused ad.
+     * Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public CompletableFuture<Ad> unpause(String id, UnpauseAdsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Ad>> rawFuture = this.rawClient.unpause(id, request, requestOptions);

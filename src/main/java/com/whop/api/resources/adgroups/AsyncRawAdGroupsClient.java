@@ -797,28 +797,28 @@ public class AsyncRawAdGroupsClient {
     }
 
     /**
-     * Pauses delivery of an ad group.
+     * Pauses delivery of an ad group. Also pauses its ad campaign when every other ad group in the campaign is paused.
      */
     public CompletableFuture<WhopApiHttpResponse<AdGroup>> pause(String id) {
         return pause(id, PauseAdGroupsRequest.builder().build());
     }
 
     /**
-     * Pauses delivery of an ad group.
+     * Pauses delivery of an ad group. Also pauses its ad campaign when every other ad group in the campaign is paused.
      */
     public CompletableFuture<WhopApiHttpResponse<AdGroup>> pause(String id, RequestOptions requestOptions) {
         return pause(id, PauseAdGroupsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Pauses delivery of an ad group.
+     * Pauses delivery of an ad group. Also pauses its ad campaign when every other ad group in the campaign is paused.
      */
     public CompletableFuture<WhopApiHttpResponse<AdGroup>> pause(String id, PauseAdGroupsRequest request) {
         return pause(id, request, null);
     }
 
     /**
-     * Pauses delivery of an ad group.
+     * Pauses delivery of an ad group. Also pauses its ad campaign when every other ad group in the campaign is paused.
      */
     public CompletableFuture<WhopApiHttpResponse<AdGroup>> pause(
             String id, PauseAdGroupsRequest request, RequestOptions requestOptions) {
@@ -902,28 +902,28 @@ public class AsyncRawAdGroupsClient {
     }
 
     /**
-     * Resumes delivery of a paused ad group.
+     * Resumes delivery of a paused ad group and every paused ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public CompletableFuture<WhopApiHttpResponse<AdGroup>> unpause(String id) {
         return unpause(id, UnpauseAdGroupsRequest.builder().build());
     }
 
     /**
-     * Resumes delivery of a paused ad group.
+     * Resumes delivery of a paused ad group and every paused ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public CompletableFuture<WhopApiHttpResponse<AdGroup>> unpause(String id, RequestOptions requestOptions) {
         return unpause(id, UnpauseAdGroupsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Resumes delivery of a paused ad group.
+     * Resumes delivery of a paused ad group and every paused ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public CompletableFuture<WhopApiHttpResponse<AdGroup>> unpause(String id, UnpauseAdGroupsRequest request) {
         return unpause(id, request, null);
     }
 
     /**
-     * Resumes delivery of a paused ad group.
+     * Resumes delivery of a paused ad group and every paused ad in it. If its ad campaign is paused, resumes the campaign too.
      */
     public CompletableFuture<WhopApiHttpResponse<AdGroup>> unpause(
             String id, UnpauseAdGroupsRequest request, RequestOptions requestOptions) {

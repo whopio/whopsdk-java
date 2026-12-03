@@ -1021,28 +1021,28 @@ public class AsyncRawAdCampaignsClient {
     }
 
     /**
-     * Resumes a paused ad campaign. Requires an ads payment method on the account.
+     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
      */
     public CompletableFuture<WhopApiHttpResponse<AdCampaign>> unpause(String id) {
         return unpause(id, UnpauseAdCampaignsRequest.builder().build());
     }
 
     /**
-     * Resumes a paused ad campaign. Requires an ads payment method on the account.
+     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
      */
     public CompletableFuture<WhopApiHttpResponse<AdCampaign>> unpause(String id, RequestOptions requestOptions) {
         return unpause(id, UnpauseAdCampaignsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Resumes a paused ad campaign. Requires an ads payment method on the account.
+     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
      */
     public CompletableFuture<WhopApiHttpResponse<AdCampaign>> unpause(String id, UnpauseAdCampaignsRequest request) {
         return unpause(id, request, null);
     }
 
     /**
-     * Resumes a paused ad campaign. Requires an ads payment method on the account.
+     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
      */
     public CompletableFuture<WhopApiHttpResponse<AdCampaign>> unpause(
             String id, UnpauseAdCampaignsRequest request, RequestOptions requestOptions) {
