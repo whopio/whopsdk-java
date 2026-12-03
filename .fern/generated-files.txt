@@ -1500,6 +1500,10 @@ src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialRep
 src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialReportsRequestLineTypesItem.java
 src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialReportsRequestReportType.java
 src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialReportsResponse.java
+src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialReportsResponseBalancesItem.java
+src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialReportsResponseBalancesItemBalance.java
+src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialReportsResponseBalancesItemMovementsItem.java
+src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance.java
 src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialReportsResponsePaymentFeeBreakdownItem.java
 src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialReportsResponsePaymentFeeBreakdownItemCategory.java
 src/main/java/com/whop/api/resources/financialreports/types/RetrieveFinancialReportsResponseReportType.java

@@ -26,6 +26,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = RetrieveFinancialReportsResponse.Builder.class)
 public final class RetrieveFinancialReportsResponse {
+    private final Optional<List<RetrieveFinancialReportsResponseBalancesItem>> balances;
+
     private final Optional<Double> beginningBalance;
 
     private final Optional<List<String>> currencies;
@@ -47,6 +49,7 @@ public final class RetrieveFinancialReportsResponse {
     private final Map<String, Object> additionalProperties;
 
     private RetrieveFinancialReportsResponse(
+            Optional<List<RetrieveFinancialReportsResponseBalancesItem>> balances,
             Optional<Double> beginningBalance,
             Optional<List<String>> currencies,
             Optional<Double> endingBalance,
@@ -57,6 +60,7 @@ public final class RetrieveFinancialReportsResponse {
             Optional<RetrieveFinancialReportsResponseSavings> savings,
             double total,
             Map<String, Object> additionalProperties) {
+        this.balances = balances;
         this.beginningBalance = beginningBalance;
         this.currencies = currencies;
         this.endingBalance = endingBalance;
@@ -67,6 +71,14 @@ public final class RetrieveFinancialReportsResponse {
         this.savings = savings;
         this.total = total;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Balances that make up the account total, each with its opening value, movements and closing value in USD. Set only on <code>balance_activity</code> reports in USD with no <code>line_types</code> or <code>direction</code> filter. The opening and closing values add up to <code>beginning_balance</code> and <code>ending_balance</code>. A balance with no value and no movement in the report is left out.
+     */
+    @JsonProperty("balances")
+    public Optional<List<RetrieveFinancialReportsResponseBalancesItem>> getBalances() {
+        return balances;
     }
 
     @JsonIgnore
@@ -156,7 +168,8 @@ public final class RetrieveFinancialReportsResponse {
     }
 
     private boolean equalTo(RetrieveFinancialReportsResponse other) {
-        return beginningBalance.equals(other.beginningBalance)
+        return balances.equals(other.balances)
+                && beginningBalance.equals(other.beginningBalance)
                 && currencies.equals(other.currencies)
                 && endingBalance.equals(other.endingBalance)
                 && fxExcludedCurrencies.equals(other.fxExcludedCurrencies)
@@ -170,6 +183,7 @@ public final class RetrieveFinancialReportsResponse {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.balances,
                 this.beginningBalance,
                 this.currencies,
                 this.endingBalance,
@@ -209,6 +223,13 @@ public final class RetrieveFinancialReportsResponse {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>Balances that make up the account total, each with its opening value, movements and closing value in USD. Set only on <code>balance_activity</code> reports in USD with no <code>line_types</code> or <code>direction</code> filter. The opening and closing values add up to <code>beginning_balance</code> and <code>ending_balance</code>. A balance with no value and no movement in the report is left out.</p>
+         */
+        _FinalStage balances(Optional<List<RetrieveFinancialReportsResponseBalancesItem>> balances);
+
+        _FinalStage balances(List<RetrieveFinancialReportsResponseBalancesItem> balances);
 
         _FinalStage beginningBalance(Optional<Double> beginningBalance);
 
@@ -277,12 +298,15 @@ public final class RetrieveFinancialReportsResponse {
 
         private Optional<Double> beginningBalance = Optional.empty();
 
+        private Optional<List<RetrieveFinancialReportsResponseBalancesItem>> balances = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(RetrieveFinancialReportsResponse other) {
+            balances(other.getBalances());
             beginningBalance(other.getBeginningBalance());
             currencies(other.getCurrencies());
             endingBalance(other.getEndingBalance());
@@ -462,9 +486,30 @@ public final class RetrieveFinancialReportsResponse {
             return this;
         }
 
+        /**
+         * <p>Balances that make up the account total, each with its opening value, movements and closing value in USD. Set only on <code>balance_activity</code> reports in USD with no <code>line_types</code> or <code>direction</code> filter. The opening and closing values add up to <code>beginning_balance</code> and <code>ending_balance</code>. A balance with no value and no movement in the report is left out.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage balances(List<RetrieveFinancialReportsResponseBalancesItem> balances) {
+            this.balances = Optional.ofNullable(balances);
+            return this;
+        }
+
+        /**
+         * <p>Balances that make up the account total, each with its opening value, movements and closing value in USD. Set only on <code>balance_activity</code> reports in USD with no <code>line_types</code> or <code>direction</code> filter. The opening and closing values add up to <code>beginning_balance</code> and <code>ending_balance</code>. A balance with no value and no movement in the report is left out.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "balances", nulls = Nulls.SKIP)
+        public _FinalStage balances(Optional<List<RetrieveFinancialReportsResponseBalancesItem>> balances) {
+            this.balances = balances;
+            return this;
+        }
+
         @java.lang.Override
         public RetrieveFinancialReportsResponse build() {
             return new RetrieveFinancialReportsResponse(
+                    balances,
                     beginningBalance,
                     currencies,
                     endingBalance,
@@ -479,7 +524,8 @@ public final class RetrieveFinancialReportsResponse {
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("beginning_balance")
+            if (key.equalsIgnoreCase("balances")
+                    || key.equalsIgnoreCase("beginning_balance")
                     || key.equalsIgnoreCase("currencies")
                     || key.equalsIgnoreCase("ending_balance")
                     || key.equalsIgnoreCase("fx_excluded_currencies")
