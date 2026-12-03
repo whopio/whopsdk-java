@@ -14,6 +14,7 @@ import com.whop.api.resources.messages.requests.ListReactionsMessagesRequest;
 import com.whop.api.resources.messages.requests.PinMessagesRequest;
 import com.whop.api.resources.messages.requests.ReactMessagesRequest;
 import com.whop.api.resources.messages.requests.RetrieveMessagesRequest;
+import com.whop.api.resources.messages.requests.SearchMessagesRequest;
 import com.whop.api.resources.messages.requests.UnpinMessagesRequest;
 import com.whop.api.resources.messages.requests.UnreactMessagesRequest;
 import com.whop.api.resources.messages.requests.UpdateMessagesRequest;
@@ -90,6 +91,66 @@ public class AsyncMessagesClient {
     public CompletableFuture<ChatMessage> create(CreateMessagesRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<ChatMessage>> rawFuture = this.rawClient.create(request, requestOptions);
         CompletableFuture<ChatMessage> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than <code>first</code> messages, or no messages, even when <code>has_next_page</code> is <code>true</code>. Continue with <code>end_cursor</code> and the same filters while <code>has_next_page</code> is <code>true</code>.
+     */
+    public CompletableFuture<SyncPagingIterable<ChatMessage>> search() {
+        CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<ChatMessage>>> rawFuture = this.rawClient.search();
+        CompletableFuture<SyncPagingIterable<ChatMessage>> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than <code>first</code> messages, or no messages, even when <code>has_next_page</code> is <code>true</code>. Continue with <code>end_cursor</code> and the same filters while <code>has_next_page</code> is <code>true</code>.
+     */
+    public CompletableFuture<SyncPagingIterable<ChatMessage>> search(RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<ChatMessage>>> rawFuture =
+                this.rawClient.search(requestOptions);
+        CompletableFuture<SyncPagingIterable<ChatMessage>> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than <code>first</code> messages, or no messages, even when <code>has_next_page</code> is <code>true</code>. Continue with <code>end_cursor</code> and the same filters while <code>has_next_page</code> is <code>true</code>.
+     */
+    public CompletableFuture<SyncPagingIterable<ChatMessage>> search(SearchMessagesRequest request) {
+        CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<ChatMessage>>> rawFuture =
+                this.rawClient.search(request);
+        CompletableFuture<SyncPagingIterable<ChatMessage>> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than <code>first</code> messages, or no messages, even when <code>has_next_page</code> is <code>true</code>. Continue with <code>end_cursor</code> and the same filters while <code>has_next_page</code> is <code>true</code>.
+     */
+    public CompletableFuture<SyncPagingIterable<ChatMessage>> search(
+            SearchMessagesRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<ChatMessage>>> rawFuture =
+                this.rawClient.search(request, requestOptions);
+        CompletableFuture<SyncPagingIterable<ChatMessage>> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

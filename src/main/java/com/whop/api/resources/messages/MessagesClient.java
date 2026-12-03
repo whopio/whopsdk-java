@@ -13,6 +13,7 @@ import com.whop.api.resources.messages.requests.ListReactionsMessagesRequest;
 import com.whop.api.resources.messages.requests.PinMessagesRequest;
 import com.whop.api.resources.messages.requests.ReactMessagesRequest;
 import com.whop.api.resources.messages.requests.RetrieveMessagesRequest;
+import com.whop.api.resources.messages.requests.SearchMessagesRequest;
 import com.whop.api.resources.messages.requests.UnpinMessagesRequest;
 import com.whop.api.resources.messages.requests.UnreactMessagesRequest;
 import com.whop.api.resources.messages.requests.UpdateMessagesRequest;
@@ -63,6 +64,34 @@ public class MessagesClient {
      */
     public ChatMessage create(CreateMessagesRequest request, RequestOptions requestOptions) {
         return this.rawClient.create(request, requestOptions).body();
+    }
+
+    /**
+     * Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than <code>first</code> messages, or no messages, even when <code>has_next_page</code> is <code>true</code>. Continue with <code>end_cursor</code> and the same filters while <code>has_next_page</code> is <code>true</code>.
+     */
+    public SyncPagingIterable<ChatMessage> search() {
+        return this.rawClient.search().body();
+    }
+
+    /**
+     * Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than <code>first</code> messages, or no messages, even when <code>has_next_page</code> is <code>true</code>. Continue with <code>end_cursor</code> and the same filters while <code>has_next_page</code> is <code>true</code>.
+     */
+    public SyncPagingIterable<ChatMessage> search(RequestOptions requestOptions) {
+        return this.rawClient.search(requestOptions).body();
+    }
+
+    /**
+     * Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than <code>first</code> messages, or no messages, even when <code>has_next_page</code> is <code>true</code>. Continue with <code>end_cursor</code> and the same filters while <code>has_next_page</code> is <code>true</code>.
+     */
+    public SyncPagingIterable<ChatMessage> search(SearchMessagesRequest request) {
+        return this.rawClient.search(request).body();
+    }
+
+    /**
+     * Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than <code>first</code> messages, or no messages, even when <code>has_next_page</code> is <code>true</code>. Continue with <code>end_cursor</code> and the same filters while <code>has_next_page</code> is <code>true</code>.
+     */
+    public SyncPagingIterable<ChatMessage> search(SearchMessagesRequest request, RequestOptions requestOptions) {
+        return this.rawClient.search(request, requestOptions).body();
     }
 
     /**

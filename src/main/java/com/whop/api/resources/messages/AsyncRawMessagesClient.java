@@ -20,6 +20,7 @@ import com.whop.api.errors.BadRequestError;
 import com.whop.api.errors.ConflictError;
 import com.whop.api.errors.ForbiddenError;
 import com.whop.api.errors.NotFoundError;
+import com.whop.api.errors.ServiceUnavailableError;
 import com.whop.api.errors.UnauthorizedError;
 import com.whop.api.resources.messages.requests.CreateMessagesRequest;
 import com.whop.api.resources.messages.requests.DeleteMessagesRequest;
@@ -28,14 +29,17 @@ import com.whop.api.resources.messages.requests.ListReactionsMessagesRequest;
 import com.whop.api.resources.messages.requests.PinMessagesRequest;
 import com.whop.api.resources.messages.requests.ReactMessagesRequest;
 import com.whop.api.resources.messages.requests.RetrieveMessagesRequest;
+import com.whop.api.resources.messages.requests.SearchMessagesRequest;
 import com.whop.api.resources.messages.requests.UnpinMessagesRequest;
 import com.whop.api.resources.messages.requests.UnreactMessagesRequest;
 import com.whop.api.resources.messages.requests.UpdateMessagesRequest;
 import com.whop.api.resources.messages.requests.VoteMessagesRequest;
 import com.whop.api.resources.messages.types.ListMessagesResponse;
 import com.whop.api.resources.messages.types.ListReactionsMessagesResponse;
+import com.whop.api.resources.messages.types.SearchMessagesResponse;
 import com.whop.api.types.ChatMessage;
 import com.whop.api.types.ChatReaction;
+import com.whop.api.types.V1ErrorResponse;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -335,6 +339,216 @@ public class AsyncRawMessagesClient {
                             case 409:
                                 future.completeExceptionally(new ConflictError(
                                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new WhopApiApiException(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new WhopApiException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+            }
+        });
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                okhttpCall.cancel();
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than <code>first</code> messages, or no messages, even when <code>has_next_page</code> is <code>true</code>. Continue with <code>end_cursor</code> and the same filters while <code>has_next_page</code> is <code>true</code>.
+     */
+    public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<ChatMessage>>> search() {
+        return search(SearchMessagesRequest.builder().build());
+    }
+
+    /**
+     * Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than <code>first</code> messages, or no messages, even when <code>has_next_page</code> is <code>true</code>. Continue with <code>end_cursor</code> and the same filters while <code>has_next_page</code> is <code>true</code>.
+     */
+    public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<ChatMessage>>> search(
+            RequestOptions requestOptions) {
+        return search(SearchMessagesRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than <code>first</code> messages, or no messages, even when <code>has_next_page</code> is <code>true</code>. Continue with <code>end_cursor</code> and the same filters while <code>has_next_page</code> is <code>true</code>.
+     */
+    public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<ChatMessage>>> search(
+            SearchMessagesRequest request) {
+        return search(request, null);
+    }
+
+    /**
+     * Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than <code>first</code> messages, or no messages, even when <code>has_next_page</code> is <code>true</code>. Continue with <code>end_cursor</code> and the same filters while <code>has_next_page</code> is <code>true</code>.
+     */
+    public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<ChatMessage>>> search(
+            SearchMessagesRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("messages/search");
+        if (request.getQuery().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "query", request.getQuery().get(), false);
+        }
+        if (request.getAccountId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "account_id", request.getAccountId().get(), false);
+        }
+        if (request.getExperienceId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "experience_id", request.getExperienceId().get(), false);
+        }
+        if (request.getChannelId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "channel_id", request.getChannelId().get(), false);
+        }
+        if (request.getAuthorUserId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "author_user_id", request.getAuthorUserId().get(), false);
+        }
+        if (request.getPinned().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "pinned", request.getPinned().get(), false);
+        }
+        if (request.getMessageType().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "message_type", request.getMessageType().get(), false);
+        }
+        if (request.getCreatedAfter().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "created_after", request.getCreatedAfter().get(), false);
+        }
+        if (request.getCreatedBefore().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "created_before", request.getCreatedBefore().get(), false);
+        }
+        if (request.getOrder().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "order", request.getOrder().get(), false);
+        }
+        if (request.getDirection().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "direction", request.getDirection().get(), false);
+        }
+        if (request.getFirst().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "first", request.getFirst().get(), false);
+        }
+        if (request.getAfter().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "after", request.getAfter().get(), false);
+        }
+        if (request.getKind().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "kind", request.getKind().get(), true);
+        }
+        if (request.getMentionedUserIds().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "mentioned_user_ids", request.getMentionedUserIds().get(), true);
+        }
+        if (request.getContentTypes().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "content_types", request.getContentTypes().get(), true);
+        }
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<ChatMessage>>> future = new CompletableFuture<>();
+        RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
+        okhttpCall.enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        SearchMessagesResponse parsedResponse =
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, SearchMessagesResponse.class);
+                        Optional<String> startingAfter =
+                                parsedResponse.getPageInfo().getEndCursor();
+                        SearchMessagesRequest nextRequest = SearchMessagesRequest.builder()
+                                .from(request)
+                                .after(startingAfter)
+                                .build();
+                        List<ChatMessage> result = parsedResponse.getData();
+                        future.complete(new WhopApiHttpResponse<>(
+                                new SyncPagingIterable<ChatMessage>(
+                                        startingAfter.isPresent()
+                                                && !startingAfter.get().isEmpty(),
+                                        result,
+                                        parsedResponse,
+                                        () -> {
+                                            try {
+                                                return search(nextRequest, requestOptions)
+                                                        .get()
+                                                        .body();
+                                            } catch (InterruptedException | ExecutionException e) {
+                                                throw new RuntimeException(e);
+                                            }
+                                        }),
+                                response));
+                        return;
+                    }
+                    try {
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 401:
+                                future.completeExceptionally(new UnauthorizedError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 403:
+                                future.completeExceptionally(new ForbiddenError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 404:
+                                future.completeExceptionally(new NotFoundError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 503:
+                                future.completeExceptionally(new ServiceUnavailableError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, V1ErrorResponse.class),
                                         response));
                                 return;
                         }

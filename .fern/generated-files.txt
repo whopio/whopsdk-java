@@ -1766,6 +1766,7 @@ src/main/java/com/whop/api/resources/messages/requests/ListReactionsMessagesRequ
 src/main/java/com/whop/api/resources/messages/requests/PinMessagesRequest.java
 src/main/java/com/whop/api/resources/messages/requests/ReactMessagesRequest.java
 src/main/java/com/whop/api/resources/messages/requests/RetrieveMessagesRequest.java
+src/main/java/com/whop/api/resources/messages/requests/SearchMessagesRequest.java
 src/main/java/com/whop/api/resources/messages/requests/UnpinMessagesRequest.java
 src/main/java/com/whop/api/resources/messages/requests/UnreactMessagesRequest.java
 src/main/java/com/whop/api/resources/messages/requests/UpdateMessagesRequest.java
@@ -1789,6 +1790,13 @@ src/main/java/com/whop/api/resources/messages/types/PostChatMessageCreatedPayloa
 src/main/java/com/whop/api/resources/messages/types/PostChatMessageCreatedPayloadDataChannel.java
 src/main/java/com/whop/api/resources/messages/types/PostChatMessageCreatedPayloadDataChannelType.java
 src/main/java/com/whop/api/resources/messages/types/PostChatMessageCreatedPayloadType.java
+src/main/java/com/whop/api/resources/messages/types/SearchMessagesRequestContentTypesItem.java
+src/main/java/com/whop/api/resources/messages/types/SearchMessagesRequestDirection.java
+src/main/java/com/whop/api/resources/messages/types/SearchMessagesRequestKindItem.java
+src/main/java/com/whop/api/resources/messages/types/SearchMessagesRequestMessageType.java
+src/main/java/com/whop/api/resources/messages/types/SearchMessagesRequestOrder.java
+src/main/java/com/whop/api/resources/messages/types/SearchMessagesResponse.java
+src/main/java/com/whop/api/resources/messages/types/SearchMessagesResponsePageInfo.java
 src/main/java/com/whop/api/resources/messages/types/UpdateMessagesRequestAttachmentsItem.java
 src/main/java/com/whop/api/resources/messages/types/UpdateMessagesRequestGifsItem.java
 src/main/java/com/whop/api/resources/messages/types/UpdateMessagesRequestLinkPreviewsItem.java
