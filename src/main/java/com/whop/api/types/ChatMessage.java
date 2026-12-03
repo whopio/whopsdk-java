@@ -70,6 +70,8 @@ public final class ChatMessage {
 
     private final List<MessageReactionCount> reactionCounts;
 
+    private final int replyCount;
+
     private final Optional<ChatMessage> replyingToMessage;
 
     private final Optional<String> replyingToMessageId;
@@ -105,6 +107,7 @@ public final class ChatMessage {
             Optional<String> plainContent,
             Optional<ChatMessagePoll> poll,
             List<MessageReactionCount> reactionCounts,
+            int replyCount,
             Optional<ChatMessage> replyingToMessage,
             Optional<String> replyingToMessageId,
             Optional<String> replyingToUserId,
@@ -133,6 +136,7 @@ public final class ChatMessage {
         this.plainContent = plainContent;
         this.poll = poll;
         this.reactionCounts = reactionCounts;
+        this.replyCount = replyCount;
         this.replyingToMessage = replyingToMessage;
         this.replyingToMessageId = replyingToMessageId;
         this.replyingToUserId = replyingToUserId;
@@ -303,6 +307,14 @@ public final class ChatMessage {
     }
 
     /**
+     * @return Number of direct replies in the same channel, excluding deleted replies. Zero for a deleted message.
+     */
+    @JsonProperty("reply_count")
+    public int getReplyCount() {
+        return replyCount;
+    }
+
+    /**
      * @return The replied-to message. Omitted unless <code>include_replying_to_message=true</code>. Includes all message fields except <code>replying_to_message</code>. <code>null</code> when this message is deleted or no same-channel target exists.
      */
     @JsonIgnore
@@ -463,6 +475,7 @@ public final class ChatMessage {
                 && plainContent.equals(other.plainContent)
                 && poll.equals(other.poll)
                 && reactionCounts.equals(other.reactionCounts)
+                && replyCount == other.replyCount
                 && replyingToMessage.equals(other.replyingToMessage)
                 && replyingToMessageId.equals(other.replyingToMessageId)
                 && replyingToUserId.equals(other.replyingToUserId)
@@ -495,6 +508,7 @@ public final class ChatMessage {
                 this.plainContent,
                 this.poll,
                 this.reactionCounts,
+                this.replyCount,
                 this.replyingToMessage,
                 this.replyingToMessageId,
                 this.replyingToUserId,
@@ -547,7 +561,14 @@ public final class ChatMessage {
     }
 
     public interface PinnedStage {
-        UpdatedAtStage pinned(boolean pinned);
+        ReplyCountStage pinned(boolean pinned);
+    }
+
+    public interface ReplyCountStage {
+        /**
+         * <p>Number of direct replies in the same channel, excluding deleted replies. Zero for a deleted message.</p>
+         */
+        UpdatedAtStage replyCount(int replyCount);
     }
 
     public interface UpdatedAtStage {
@@ -712,6 +733,7 @@ public final class ChatMessage {
                     IdStage,
                     MessageTypeStage,
                     PinnedStage,
+                    ReplyCountStage,
                     UpdatedAtStage,
                     _FinalStage {
         private boolean authorIsTeamMember;
@@ -727,6 +749,8 @@ public final class ChatMessage {
         private ChatMessageMessageType messageType;
 
         private boolean pinned;
+
+        private int replyCount;
 
         private String updatedAt;
 
@@ -796,6 +820,7 @@ public final class ChatMessage {
             plainContent(other.getPlainContent());
             poll(other.getPoll());
             reactionCounts(other.getReactionCounts());
+            replyCount(other.getReplyCount());
             replyingToMessage(other.getReplyingToMessage());
             replyingToMessageId(other.getReplyingToMessageId());
             replyingToUserId(other.getReplyingToUserId());
@@ -860,8 +885,19 @@ public final class ChatMessage {
 
         @java.lang.Override
         @JsonSetter("pinned")
-        public UpdatedAtStage pinned(boolean pinned) {
+        public ReplyCountStage pinned(boolean pinned) {
             this.pinned = pinned;
+            return this;
+        }
+
+        /**
+         * <p>Number of direct replies in the same channel, excluding deleted replies. Zero for a deleted message.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("reply_count")
+        public UpdatedAtStage replyCount(int replyCount) {
+            this.replyCount = replyCount;
             return this;
         }
 
@@ -1458,6 +1494,7 @@ public final class ChatMessage {
                     plainContent,
                     poll,
                     reactionCounts,
+                    replyCount,
                     replyingToMessage,
                     replyingToMessageId,
                     replyingToUserId,
@@ -1490,6 +1527,7 @@ public final class ChatMessage {
                     || key.equalsIgnoreCase("plain_content")
                     || key.equalsIgnoreCase("poll")
                     || key.equalsIgnoreCase("reaction_counts")
+                    || key.equalsIgnoreCase("reply_count")
                     || key.equalsIgnoreCase("replying_to_message")
                     || key.equalsIgnoreCase("replying_to_message_id")
                     || key.equalsIgnoreCase("replying_to_user_id")
