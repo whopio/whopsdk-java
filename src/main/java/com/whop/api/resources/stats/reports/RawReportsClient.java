@@ -15,9 +15,10 @@ import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.errors.BadRequestError;
 import com.whop.api.errors.ForbiddenError;
 import com.whop.api.errors.UnauthorizedError;
+import com.whop.api.resources.stats.reports.requests.BuildReportsRequest;
 import com.whop.api.resources.stats.reports.requests.PartnerRevenueLinesReportsRequest;
 import com.whop.api.resources.stats.reports.requests.PlatformTrendsReportsRequest;
-import com.whop.api.resources.stats.reports.types.ListReportsResponse;
+import com.whop.api.resources.stats.reports.types.BuildReportsResponse;
 import com.whop.api.resources.stats.reports.types.PartnerRevenueLinesReportsResponse;
 import com.whop.api.resources.stats.reports.types.PlatformTrendsReportsResponse;
 import java.io.IOException;
@@ -36,30 +37,94 @@ public class RawReportsClient {
     }
 
     /**
-     * Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use <code>GET /stats/time_series</code>.
+     * Builds a report of the metrics you name, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/time_series</code>.
      */
-    public WhopApiHttpResponse<ListReportsResponse> list() {
-        return list(null);
+    public WhopApiHttpResponse<BuildReportsResponse> build(BuildReportsRequest request) {
+        return build(request, null);
     }
 
     /**
-     * Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use <code>GET /stats/time_series</code>.
+     * Builds a report of the metrics you name, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/time_series</code>.
      */
-    public WhopApiHttpResponse<ListReportsResponse> list(RequestOptions requestOptions) {
+    public WhopApiHttpResponse<BuildReportsResponse> build(BuildReportsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
                 .newBuilder()
                 .addPathSegments("stats/reports");
+        QueryStringMapper.addQueryParameter(httpUrl, "metrics", request.getMetrics(), false);
+        if (request.getMode().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "mode", request.getMode().get(), false);
+        }
+        if (request.getAccountId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "account_id", request.getAccountId().get(), false);
+        }
+        if (request.getAccountIds().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "account_ids", request.getAccountIds().get(), false);
+        }
+        if (request.getUserId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "user_id", request.getUserId().get(), false);
+        }
+        if (request.getPeriod().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "period", request.getPeriod().get(), false);
+        }
+        if (request.getFrom().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "from", request.getFrom().get(), false);
+        }
+        if (request.getTo().isPresent()) {
+            QueryStringMapper.addQueryParameter(httpUrl, "to", request.getTo().get(), false);
+        }
+        if (request.getCompareTo().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "compare_to", request.getCompareTo().get(), false);
+        }
+        if (request.getBreakdownBy().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "breakdown_by", request.getBreakdownBy().get(), false);
+        }
+        if (request.getWindow().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "window", request.getWindow().get(), false);
+        }
+        if (request.getAggregation().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "aggregation", request.getAggregation().get(), false);
+        }
+        if (request.getInterval().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "interval", request.getInterval().get(), false);
+        }
+        if (request.getOrder().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "order", request.getOrder().get(), false);
+        }
+        if (request.getDirection().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "direction", request.getDirection().get(), false);
+        }
+        if (request.getFirst().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "first", request.getFirst().get(), false);
+        }
+        if (request.getAfter().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "after", request.getAfter().get(), false);
+        }
         if (requestOptions != null) {
             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                 httpUrl.addQueryParameter(_key, _value);
             });
         }
-        Request okhttpRequest = new Request.Builder()
+        Request.Builder _requestBuilder = new Request.Builder()
                 .url(httpUrl.build())
                 .method("GET", null)
                 .headers(Headers.of(clientOptions.headers(requestOptions)))
-                .addHeader("Accept", "application/json")
-                .build();
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
         OkHttpClient client = clientOptions.httpClient();
         if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
             client = clientOptions.httpClientWithTimeout(requestOptions);
@@ -78,12 +143,19 @@ public class RawReportsClient {
             String responseBodyString = responseBody != null ? responseBody.string() : "{}";
             if (response.isSuccessful()) {
                 return new WhopApiHttpResponse<>(
-                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ListReportsResponse.class), response);
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BuildReportsResponse.class), response);
             }
             try {
-                if (response.code() == 401) {
-                    throw new UnauthorizedError(
-                            ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                switch (response.code()) {
+                    case 400:
+                        throw new BadRequestError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 401:
+                        throw new UnauthorizedError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 403:
+                        throw new ForbiddenError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                 }
             } catch (JsonProcessingException ignored) {
                 // unable to map error response, throwing generic error

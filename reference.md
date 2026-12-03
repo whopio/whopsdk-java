@@ -12670,6 +12670,14 @@ client.channels().list(
 <dl>
 <dd>
 
+**externalId:** `Optional<String>` — Return only the channel with this `external_id`. Requires `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **query:** `Optional<String>` — Return only channels whose name contains this text. Private and support channels also match a member's username or name. `%` and `_` match literally.
     
 </dd>
@@ -12850,6 +12858,14 @@ client.channels().create(
 <dd>
 
 **customerUserId:** `Optional<String>` — Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**externalId:** `Optional<String>` — Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status `200`. Another kind of channel with it returns `409`.
     
 </dd>
 </dl>
@@ -13083,6 +13099,14 @@ client.channels().update(
 <dd>
 
 **id:** `String` — Public resource ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**externalId:** `Optional<String>` — Your own identifier for the channel. It must be unique among the account's live channels. Another channel with it returns `409`. Send `null` to clear it.
     
 </dd>
 </dl>
@@ -40809,7 +40833,7 @@ client.socialAccounts().refresh(
 <dl>
 <dd>
 
-Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with `GET /stats/time_series`, and aggregates that are not bucketed over time with `GET /stats/reports`.
+Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals, aggregations, properties and modes of each.
 </dd>
 </dl>
 </dd>
@@ -50945,7 +50969,7 @@ client.setupIntents().direct().create(
 </details>
 
 ## Stats Reports
-<details><summary><code>client.stats.reports.list() -> ListReportsResponse</code></summary>
+<details><summary><code>client.stats.reports.build() -> BuildReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -50957,7 +50981,7 @@ client.setupIntents().direct().create(
 <dl>
 <dd>
 
-Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use `GET /stats/time_series`.
+Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/time_series`.
 </dd>
 </dl>
 </dd>
@@ -50972,8 +50996,175 @@ Lists every report: the aggregates that are not bucketed over time, with the bre
 <dd>
 
 ```java
-client.stats().reports().list();
+client.stats().reports().build(
+    BuildReportsRequest
+        .builder()
+        .metrics("metrics")
+        .build()
+);
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**metrics:** `String` 
+
+Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+
+| Metric | Description |
+| --- | --- |
+| `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+| `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mode:** `Optional<BuildReportsRequestMode>` — Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountId:** `Optional<String>` — Account to read, prefixed `biz_`. Defaults to the account of your credential.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountIds:** `Optional<String>` — Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userId:** `Optional<String>` — User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**period:** `Optional<String>` — Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `Optional<String>` — Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**to:** `Optional<String>` — End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**compareTo:** `Optional<BuildReportsRequestCompareTo>` — Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**breakdownBy:** `Optional<String>` 
+
+Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+
+| Property | Description |
+| --- | --- |
+| `account_country` | Country of the account. |
+| `business_type` | Business type of the account, such as `education`. |
+| `customer_country` | Country of the customer who paid. |
+| `industry_type` | Industry type of the account. Each industry type is in one business type. |
+| `member` | Member of the team of a partner organization, prefixed `mber_`. |
+| `product_category` | Category of the product that was sold. |
+| `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**window:** `Optional<String>` — Trailing span that each value includes, such as `30d`. Each metric must have the window.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**aggregation:** `Optional<BuildReportsRequestAggregation>` — How each metric becomes one value over the period. Defaults to the first aggregation of each metric.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**interval:** `Optional<String>` — Interval that `aggregation=average` divides by, such as `day`. Required with `average`. Not used with other aggregations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `Optional<String>` — Metric that ranks the rows, by its value in the first period. Defaults to the first metric.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `Optional<BuildReportsRequestDirection>` — Direction of the ranking. Defaults to `desc`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Optional<Integer>` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `Optional<String>` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
 </dd>
 </dl>
 </dd>
@@ -51318,7 +51509,7 @@ client.stats().reports().platformTrends(
 </details>
 
 ## Stats TimeSeries
-<details><summary><code>client.stats.timeSeries.list() -> ListTimeSeriesResponse</code></summary>
+<details><summary><code>client.stats.timeSeries.build() -> BuildTimeSeriesResponse</code></summary>
 <dl>
 <dd>
 
@@ -51330,7 +51521,7 @@ client.stats().reports().platformTrends(
 <dl>
 <dd>
 
-Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at `GET /stats/reports`.
+Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
 </dd>
 </dl>
 </dd>
@@ -51345,8 +51536,136 @@ Lists the metrics you can chart over time, with the unit each reports and the pr
 <dd>
 
 ```java
-client.stats().timeSeries().list();
+client.stats().timeSeries().build(
+    BuildTimeSeriesRequest
+        .builder()
+        .metrics("metrics")
+        .interval(BuildTimeSeriesRequestInterval.HOUR)
+        .build()
+);
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**metrics:** `String` 
+
+Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+
+| Metric | Description |
+| --- | --- |
+| `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+| `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mode:** `Optional<BuildTimeSeriesRequestMode>` — Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountId:** `Optional<String>` — Account to read, prefixed `biz_`. Defaults to the account of your credential.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountIds:** `Optional<String>` — Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userId:** `Optional<String>` — User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**period:** `Optional<String>` — Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `Optional<String>` — Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**to:** `Optional<String>` — End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**compareTo:** `Optional<BuildTimeSeriesRequestCompareTo>` — Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**breakdownBy:** `Optional<String>` 
+
+Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+
+| Property | Description |
+| --- | --- |
+| `account_country` | Country of the account. |
+| `business_type` | Business type of the account, such as `education`. |
+| `customer_country` | Country of the customer who paid. |
+| `industry_type` | Industry type of the account. Each industry type is in one business type. |
+| `member` | Member of the team of a partner organization, prefixed `mber_`. |
+| `product_category` | Category of the product that was sold. |
+| `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**window:** `Optional<String>` — Trailing span that each value includes, such as `30d`. Each metric must have the window.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**interval:** `BuildTimeSeriesRequestInterval` — Length of each row of the series. Each metric must have the interval.
+    
 </dd>
 </dl>
 </dd>
@@ -51421,7 +51740,7 @@ client.stats().timeSeries().retrieve(
 <dl>
 <dd>
 
-**metric:** `String` — The metric to retrieve, for example net_revenue. Use GET /stats/time_series to see every metric key. The metric sets the unit and the properties you can filter or break down by.
+**metric:** `String` — The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by.
     
 </dd>
 </dl>

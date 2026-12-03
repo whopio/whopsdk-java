@@ -37,14 +37,14 @@ public class StatsClient {
     }
 
     /**
-     * Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with <code>GET /stats/time_series</code>, and aggregates that are not bucketed over time with <code>GET /stats/reports</code>.
+     * Lists the metrics that <code>GET /stats/time_series</code> and <code>GET /stats/reports</code> read, with the unit, intervals, aggregations, properties and modes of each.
      */
     public ListStatsResponse list() {
         return this.rawClient.list().body();
     }
 
     /**
-     * Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with <code>GET /stats/time_series</code>, and aggregates that are not bucketed over time with <code>GET /stats/reports</code>.
+     * Lists the metrics that <code>GET /stats/time_series</code> and <code>GET /stats/reports</code> read, with the unit, intervals, aggregations, properties and modes of each.
      */
     public ListStatsResponse list(RequestOptions requestOptions) {
         return this.rawClient.list(requestOptions).body();

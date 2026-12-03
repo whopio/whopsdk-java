@@ -77,22 +77,21 @@ A live read answers now and again each time its answer changes. `Whop` is a `Who
 import com.whop.api.Whop;
 import com.whop.api.WhopApiClient;
 import com.whop.api.live.LiveStream;
-import com.whop.api.resources.stats.timeseries.requests.RetrieveTimeSeriesRequest;
-import com.whop.api.resources.stats.timeseries.types.RetrieveTimeSeriesResponse;
+import com.whop.api.resources.stats.reports.requests.BuildReportsRequest;
+import com.whop.api.resources.stats.reports.types.BuildReportsResponse;
 
 Whop whop = Whop.of(WhopApiClient.builder().token(apiKey).build());
-RetrieveTimeSeriesRequest request = RetrieveTimeSeriesRequest.builder()
-        .from("<from>")
-        .to("<to>")
+BuildReportsRequest request = BuildReportsRequest.builder()
+        .metrics("<metrics>")
         .build();
 
-try (LiveStream<RetrieveTimeSeriesResponse> answers = whop.stats().timeSeries().watch("<metric>", request)) {
-    for (RetrieveTimeSeriesResponse answer : answers) {
+try (LiveStream<BuildReportsResponse> answers = whop.stats().reports().watchBuild(request)) {
+    for (BuildReportsResponse answer : answers) {
         System.out.println(answer);
     }
 }
 ```
 
-The stream reconnects on its own and ends when the read stops being live. `close()` from another thread ends the loop and closes the connection. `waitFor` takes the same parameters, then `until`, `failWhen` and `timeout`, and returns the first answer `until` accepts.
+The stream reconnects on its own and ends when the read stops being live. `close()` from another thread ends the loop and closes the connection. `waitForBuild` takes the same parameters, then `until`, `failWhen` and `timeout`, and returns the first answer `until` accepts.
 
 [Android and Maven setup](INSTALL.md) · [API reference](reference.md)

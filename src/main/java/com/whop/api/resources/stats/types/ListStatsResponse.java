@@ -31,7 +31,7 @@ public final class ListStatsResponse {
     }
 
     /**
-     * @return The available metrics.
+     * @return The metrics, sorted by key.
      */
     @JsonProperty("data")
     public List<ListStatsResponseDataItem> getData() {
@@ -81,7 +81,7 @@ public final class ListStatsResponse {
         }
 
         /**
-         * <p>The available metrics.</p>
+         * <p>The metrics, sorted by key.</p>
          */
         @JsonSetter(value = "data", nulls = Nulls.SKIP)
         public Builder data(List<ListStatsResponseDataItem> data) {

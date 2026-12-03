@@ -17,8 +17,9 @@ import com.whop.api.errors.BadRequestError;
 import com.whop.api.errors.ForbiddenError;
 import com.whop.api.errors.NotFoundError;
 import com.whop.api.errors.UnauthorizedError;
+import com.whop.api.resources.stats.timeseries.requests.BuildTimeSeriesRequest;
 import com.whop.api.resources.stats.timeseries.requests.RetrieveTimeSeriesRequest;
-import com.whop.api.resources.stats.timeseries.types.ListTimeSeriesResponse;
+import com.whop.api.resources.stats.timeseries.types.BuildTimeSeriesResponse;
 import com.whop.api.resources.stats.timeseries.types.RetrieveTimeSeriesResponse;
 import java.io.IOException;
 import okhttp3.Headers;
@@ -36,30 +37,72 @@ public class RawTimeSeriesClient {
     }
 
     /**
-     * Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at <code>GET /stats/reports</code>.
+     * Builds a time series of the metrics you name. Each period has one row for each interval. With <code>breakdown_by</code>, each period has one row for each interval and value of the property. To get one value for each metric over the period, use <code>GET /stats/reports</code>.
      */
-    public WhopApiHttpResponse<ListTimeSeriesResponse> list() {
-        return list(null);
+    public WhopApiHttpResponse<BuildTimeSeriesResponse> build(BuildTimeSeriesRequest request) {
+        return build(request, null);
     }
 
     /**
-     * Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at <code>GET /stats/reports</code>.
+     * Builds a time series of the metrics you name. Each period has one row for each interval. With <code>breakdown_by</code>, each period has one row for each interval and value of the property. To get one value for each metric over the period, use <code>GET /stats/reports</code>.
      */
-    public WhopApiHttpResponse<ListTimeSeriesResponse> list(RequestOptions requestOptions) {
+    public WhopApiHttpResponse<BuildTimeSeriesResponse> build(
+            BuildTimeSeriesRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
                 .newBuilder()
                 .addPathSegments("stats/time_series");
+        QueryStringMapper.addQueryParameter(httpUrl, "metrics", request.getMetrics(), false);
+        if (request.getMode().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "mode", request.getMode().get(), false);
+        }
+        if (request.getAccountId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "account_id", request.getAccountId().get(), false);
+        }
+        if (request.getAccountIds().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "account_ids", request.getAccountIds().get(), false);
+        }
+        if (request.getUserId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "user_id", request.getUserId().get(), false);
+        }
+        if (request.getPeriod().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "period", request.getPeriod().get(), false);
+        }
+        if (request.getFrom().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "from", request.getFrom().get(), false);
+        }
+        if (request.getTo().isPresent()) {
+            QueryStringMapper.addQueryParameter(httpUrl, "to", request.getTo().get(), false);
+        }
+        if (request.getCompareTo().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "compare_to", request.getCompareTo().get(), false);
+        }
+        if (request.getBreakdownBy().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "breakdown_by", request.getBreakdownBy().get(), false);
+        }
+        if (request.getWindow().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "window", request.getWindow().get(), false);
+        }
+        QueryStringMapper.addQueryParameter(httpUrl, "interval", request.getInterval(), false);
         if (requestOptions != null) {
             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                 httpUrl.addQueryParameter(_key, _value);
             });
         }
-        Request okhttpRequest = new Request.Builder()
+        Request.Builder _requestBuilder = new Request.Builder()
                 .url(httpUrl.build())
                 .method("GET", null)
                 .headers(Headers.of(clientOptions.headers(requestOptions)))
-                .addHeader("Accept", "application/json")
-                .build();
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
         OkHttpClient client = clientOptions.httpClient();
         if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
             client = clientOptions.httpClientWithTimeout(requestOptions);
@@ -78,13 +121,20 @@ public class RawTimeSeriesClient {
             String responseBodyString = responseBody != null ? responseBody.string() : "{}";
             if (response.isSuccessful()) {
                 return new WhopApiHttpResponse<>(
-                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ListTimeSeriesResponse.class),
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BuildTimeSeriesResponse.class),
                         response);
             }
             try {
-                if (response.code() == 401) {
-                    throw new UnauthorizedError(
-                            ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                switch (response.code()) {
+                    case 400:
+                        throw new BadRequestError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 401:
+                        throw new UnauthorizedError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 403:
+                        throw new ForbiddenError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                 }
             } catch (JsonProcessingException ignored) {
                 // unable to map error response, throwing generic error

@@ -47,6 +47,8 @@ public final class ListChannelsRequest {
 
     private final Optional<String> accountId;
 
+    private final Optional<String> externalId;
+
     private final Optional<String> query;
 
     private final Optional<ListChannelsRequestStatus> status;
@@ -88,6 +90,7 @@ public final class ListChannelsRequest {
             Optional<Boolean> includeTotalCount,
             Optional<ListChannelsRequestSupportRole> supportRole,
             Optional<String> accountId,
+            Optional<String> externalId,
             Optional<String> query,
             Optional<ListChannelsRequestStatus> status,
             Optional<Boolean> awaitingReply,
@@ -112,6 +115,7 @@ public final class ListChannelsRequest {
         this.includeTotalCount = includeTotalCount;
         this.supportRole = supportRole;
         this.accountId = accountId;
+        this.externalId = externalId;
         this.query = query;
         this.status = status;
         this.awaitingReply = awaitingReply;
@@ -192,6 +196,14 @@ public final class ListChannelsRequest {
     @JsonProperty("account_id")
     public Optional<String> getAccountId() {
         return accountId;
+    }
+
+    /**
+     * @return Return only the channel with this <code>external_id</code>. Requires <code>account_id</code>.
+     */
+    @JsonProperty("external_id")
+    public Optional<String> getExternalId() {
+        return externalId;
     }
 
     /**
@@ -343,6 +355,7 @@ public final class ListChannelsRequest {
                 && includeTotalCount.equals(other.includeTotalCount)
                 && supportRole.equals(other.supportRole)
                 && accountId.equals(other.accountId)
+                && externalId.equals(other.externalId)
                 && query.equals(other.query)
                 && status.equals(other.status)
                 && awaitingReply.equals(other.awaitingReply)
@@ -371,6 +384,7 @@ public final class ListChannelsRequest {
                 this.includeTotalCount,
                 this.supportRole,
                 this.accountId,
+                this.externalId,
                 this.query,
                 this.status,
                 this.awaitingReply,
@@ -415,6 +429,8 @@ public final class ListChannelsRequest {
 
         private Optional<String> accountId = Optional.empty();
 
+        private Optional<String> externalId = Optional.empty();
+
         private Optional<String> query = Optional.empty();
 
         private Optional<ListChannelsRequestStatus> status = Optional.empty();
@@ -458,6 +474,7 @@ public final class ListChannelsRequest {
             includeTotalCount(other.getIncludeTotalCount());
             supportRole(other.getSupportRole());
             accountId(other.getAccountId());
+            externalId(other.getExternalId());
             query(other.getQuery());
             status(other.getStatus());
             awaitingReply(other.getAwaitingReply());
@@ -590,6 +607,20 @@ public final class ListChannelsRequest {
 
         public Builder accountId(String accountId) {
             this.accountId = Optional.ofNullable(accountId);
+            return this;
+        }
+
+        /**
+         * <p>Return only the channel with this <code>external_id</code>. Requires <code>account_id</code>.</p>
+         */
+        @JsonSetter(value = "external_id", nulls = Nulls.SKIP)
+        public Builder externalId(Optional<String> externalId) {
+            this.externalId = externalId;
+            return this;
+        }
+
+        public Builder externalId(String externalId) {
+            this.externalId = Optional.ofNullable(externalId);
             return this;
         }
 
@@ -824,6 +855,7 @@ public final class ListChannelsRequest {
                     includeTotalCount,
                     supportRole,
                     accountId,
+                    externalId,
                     query,
                     status,
                     awaitingReply,
@@ -852,6 +884,7 @@ public final class ListChannelsRequest {
                     || key.equalsIgnoreCase("include_total_count")
                     || key.equalsIgnoreCase("support_role")
                     || key.equalsIgnoreCase("account_id")
+                    || key.equalsIgnoreCase("external_id")
                     || key.equalsIgnoreCase("query")
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("awaiting_reply")

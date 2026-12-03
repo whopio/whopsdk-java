@@ -39,7 +39,7 @@ public class AsyncStatsClient {
     }
 
     /**
-     * Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with <code>GET /stats/time_series</code>, and aggregates that are not bucketed over time with <code>GET /stats/reports</code>.
+     * Lists the metrics that <code>GET /stats/time_series</code> and <code>GET /stats/reports</code> read, with the unit, intervals, aggregations, properties and modes of each.
      */
     public CompletableFuture<ListStatsResponse> list() {
         CompletableFuture<WhopApiHttpResponse<ListStatsResponse>> rawFuture = this.rawClient.list();
@@ -53,7 +53,7 @@ public class AsyncStatsClient {
     }
 
     /**
-     * Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with <code>GET /stats/time_series</code>, and aggregates that are not bucketed over time with <code>GET /stats/reports</code>.
+     * Lists the metrics that <code>GET /stats/time_series</code> and <code>GET /stats/reports</code> read, with the unit, intervals, aggregations, properties and modes of each.
      */
     public CompletableFuture<ListStatsResponse> list(RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<ListStatsResponse>> rawFuture = this.rawClient.list(requestOptions);

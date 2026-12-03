@@ -6,18 +6,18 @@ package com.whop.api.resources.stats.reports.types;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
-public final class ListReportsResponseDataItemWindowKind {
-    public static final ListReportsResponseDataItemWindowKind AS_OF =
-            new ListReportsResponseDataItemWindowKind(Value.AS_OF, "as_of");
+public final class BuildReportsRequestCompareTo {
+    public static final BuildReportsRequestCompareTo PREVIOUS_PERIOD =
+            new BuildReportsRequestCompareTo(Value.PREVIOUS_PERIOD, "previous_period");
 
-    public static final ListReportsResponseDataItemWindowKind RANGE =
-            new ListReportsResponseDataItemWindowKind(Value.RANGE, "range");
+    public static final BuildReportsRequestCompareTo PREVIOUS_YEAR =
+            new BuildReportsRequestCompareTo(Value.PREVIOUS_YEAR, "previous_year");
 
     private final Value value;
 
     private final String string;
 
-    ListReportsResponseDataItemWindowKind(Value value, String string) {
+    BuildReportsRequestCompareTo(Value value, String string) {
         this.value = value;
         this.string = string;
     }
@@ -35,8 +35,8 @@ public final class ListReportsResponseDataItemWindowKind {
     @java.lang.Override
     public boolean equals(Object other) {
         return (this == other)
-                || (other instanceof ListReportsResponseDataItemWindowKind
-                        && this.string.equals(((ListReportsResponseDataItemWindowKind) other).string));
+                || (other instanceof BuildReportsRequestCompareTo
+                        && this.string.equals(((BuildReportsRequestCompareTo) other).string));
     }
 
     @java.lang.Override
@@ -46,10 +46,10 @@ public final class ListReportsResponseDataItemWindowKind {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case AS_OF:
-                return visitor.visitAsOf();
-            case RANGE:
-                return visitor.visitRange();
+            case PREVIOUS_PERIOD:
+                return visitor.visitPreviousPeriod();
+            case PREVIOUS_YEAR:
+                return visitor.visitPreviousYear();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -57,29 +57,29 @@ public final class ListReportsResponseDataItemWindowKind {
     }
 
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-    public static ListReportsResponseDataItemWindowKind valueOf(String value) {
+    public static BuildReportsRequestCompareTo valueOf(String value) {
         switch (value) {
-            case "as_of":
-                return AS_OF;
-            case "range":
-                return RANGE;
+            case "previous_period":
+                return PREVIOUS_PERIOD;
+            case "previous_year":
+                return PREVIOUS_YEAR;
             default:
-                return new ListReportsResponseDataItemWindowKind(Value.UNKNOWN, value);
+                return new BuildReportsRequestCompareTo(Value.UNKNOWN, value);
         }
     }
 
     public enum Value {
-        RANGE,
+        PREVIOUS_PERIOD,
 
-        AS_OF,
+        PREVIOUS_YEAR,
 
         UNKNOWN
     }
 
     public interface Visitor<T> {
-        T visitRange();
+        T visitPreviousPeriod();
 
-        T visitAsOf();
+        T visitPreviousYear();
 
         T visitUnknown(String unknownType);
     }

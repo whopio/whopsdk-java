@@ -6,9 +6,10 @@ package com.whop.api.resources.stats.reports;
 import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.WhopApiHttpResponse;
+import com.whop.api.resources.stats.reports.requests.BuildReportsRequest;
 import com.whop.api.resources.stats.reports.requests.PartnerRevenueLinesReportsRequest;
 import com.whop.api.resources.stats.reports.requests.PlatformTrendsReportsRequest;
-import com.whop.api.resources.stats.reports.types.ListReportsResponse;
+import com.whop.api.resources.stats.reports.types.BuildReportsResponse;
 import com.whop.api.resources.stats.reports.types.PartnerRevenueLinesReportsResponse;
 import com.whop.api.resources.stats.reports.types.PlatformTrendsReportsResponse;
 import java.util.concurrent.CompletableFuture;
@@ -31,11 +32,11 @@ public class AsyncReportsClient {
     }
 
     /**
-     * Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use <code>GET /stats/time_series</code>.
+     * Builds a report of the metrics you name, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/time_series</code>.
      */
-    public CompletableFuture<ListReportsResponse> list() {
-        CompletableFuture<WhopApiHttpResponse<ListReportsResponse>> rawFuture = this.rawClient.list();
-        CompletableFuture<ListReportsResponse> future = rawFuture.thenApply(response -> response.body());
+    public CompletableFuture<BuildReportsResponse> build(BuildReportsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> rawFuture = this.rawClient.build(request);
+        CompletableFuture<BuildReportsResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);
@@ -45,11 +46,12 @@ public class AsyncReportsClient {
     }
 
     /**
-     * Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use <code>GET /stats/time_series</code>.
+     * Builds a report of the metrics you name, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/time_series</code>.
      */
-    public CompletableFuture<ListReportsResponse> list(RequestOptions requestOptions) {
-        CompletableFuture<WhopApiHttpResponse<ListReportsResponse>> rawFuture = this.rawClient.list(requestOptions);
-        CompletableFuture<ListReportsResponse> future = rawFuture.thenApply(response -> response.body());
+    public CompletableFuture<BuildReportsResponse> build(BuildReportsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> rawFuture =
+                this.rawClient.build(request, requestOptions);
+        CompletableFuture<BuildReportsResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

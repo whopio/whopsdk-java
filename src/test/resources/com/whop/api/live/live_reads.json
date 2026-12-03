@@ -3,6 +3,32 @@
     "root": "com.whop.api.Whop",
     "accessors": [
       "stats",
+      "reports"
+    ],
+    "client": "com.whop.api.resources.stats.reports.ReportsClient",
+    "live": "com.whop.api.resources.stats.reports.LiveReportsClient",
+    "read": "build",
+    "watch": "watchBuild",
+    "waitFor": "waitForBuild",
+    "answer": "com.whop.api.resources.stats.reports.types.BuildReportsResponse"
+  },
+  {
+    "root": "com.whop.api.Whop",
+    "accessors": [
+      "stats",
+      "timeSeries"
+    ],
+    "client": "com.whop.api.resources.stats.timeseries.TimeSeriesClient",
+    "live": "com.whop.api.resources.stats.timeseries.LiveTimeSeriesClient",
+    "read": "build",
+    "watch": "watchBuild",
+    "waitFor": "waitForBuild",
+    "answer": "com.whop.api.resources.stats.timeseries.types.BuildTimeSeriesResponse"
+  },
+  {
+    "root": "com.whop.api.Whop",
+    "accessors": [
+      "stats",
       "timeSeries"
     ],
     "client": "com.whop.api.resources.stats.timeseries.TimeSeriesClient",

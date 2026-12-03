@@ -35,6 +35,8 @@ public final class ChannelListItem {
 
     private final Optional<String> experienceId;
 
+    private final Optional<String> externalId;
+
     private final Optional<File> icon;
 
     private final String id;
@@ -71,6 +73,7 @@ public final class ChannelListItem {
             String createdAt,
             Optional<String> deletedAt,
             Optional<String> experienceId,
+            Optional<String> externalId,
             Optional<File> icon,
             String id,
             ChannelListItemKind kind,
@@ -91,6 +94,7 @@ public final class ChannelListItem {
         this.createdAt = createdAt;
         this.deletedAt = deletedAt;
         this.experienceId = experienceId;
+        this.externalId = externalId;
         this.icon = icon;
         this.id = id;
         this.kind = kind;
@@ -152,6 +156,17 @@ public final class ChannelListItem {
             return Optional.empty();
         }
         return experienceId;
+    }
+
+    /**
+     * @return Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.
+     */
+    @JsonIgnore
+    public Optional<String> getExternalId() {
+        if (externalId == null) {
+            return Optional.empty();
+        }
+        return externalId;
     }
 
     /**
@@ -294,6 +309,12 @@ public final class ChannelListItem {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("external_id")
+    private Optional<String> _getExternalId() {
+        return externalId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("icon")
     private Optional<File> _getIcon() {
         return icon;
@@ -358,6 +379,7 @@ public final class ChannelListItem {
                 && createdAt.equals(other.createdAt)
                 && deletedAt.equals(other.deletedAt)
                 && experienceId.equals(other.experienceId)
+                && externalId.equals(other.externalId)
                 && icon.equals(other.icon)
                 && id.equals(other.id)
                 && kind.equals(other.kind)
@@ -382,6 +404,7 @@ public final class ChannelListItem {
                 this.createdAt,
                 this.deletedAt,
                 this.experienceId,
+                this.externalId,
                 this.icon,
                 this.id,
                 this.kind,
@@ -477,6 +500,15 @@ public final class ChannelListItem {
         _FinalStage experienceId(String experienceId);
 
         _FinalStage experienceId(Nullable<String> experienceId);
+
+        /**
+         * <p>Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.</p>
+         */
+        _FinalStage externalId(Optional<String> externalId);
+
+        _FinalStage externalId(String externalId);
+
+        _FinalStage externalId(Nullable<String> externalId);
 
         /**
          * <p>The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.</p>
@@ -580,6 +612,8 @@ public final class ChannelListItem {
 
         private Optional<File> icon = Optional.empty();
 
+        private Optional<String> externalId = Optional.empty();
+
         private Optional<String> experienceId = Optional.empty();
 
         private Optional<String> deletedAt = Optional.empty();
@@ -599,6 +633,7 @@ public final class ChannelListItem {
             createdAt(other.getCreatedAt());
             deletedAt(other.getDeletedAt());
             experienceId(other.getExperienceId());
+            externalId(other.getExternalId());
             icon(other.getIcon());
             id(other.getId());
             kind(other.getKind());
@@ -933,6 +968,42 @@ public final class ChannelListItem {
             return this;
         }
 
+        /**
+         * <p>Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage externalId(Nullable<String> externalId) {
+            if (externalId.isNull()) {
+                this.externalId = null;
+            } else if (externalId.isEmpty()) {
+                this.externalId = Optional.empty();
+            } else {
+                this.externalId = Optional.of(externalId.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage externalId(String externalId) {
+            this.externalId = Optional.ofNullable(externalId);
+            return this;
+        }
+
+        /**
+         * <p>Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "external_id", nulls = Nulls.SKIP)
+        public _FinalStage externalId(Optional<String> externalId) {
+            this.externalId = externalId;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage experienceId(Nullable<String> experienceId) {
             if (experienceId.isNull()) {
@@ -1063,6 +1134,7 @@ public final class ChannelListItem {
                     createdAt,
                     deletedAt,
                     experienceId,
+                    externalId,
                     icon,
                     id,
                     kind,
@@ -1087,6 +1159,7 @@ public final class ChannelListItem {
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("deleted_at")
                     || key.equalsIgnoreCase("experience_id")
+                    || key.equalsIgnoreCase("external_id")
                     || key.equalsIgnoreCase("icon")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("kind")

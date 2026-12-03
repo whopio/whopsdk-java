@@ -5,9 +5,10 @@ package com.whop.api.resources.stats.reports;
 
 import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
+import com.whop.api.resources.stats.reports.requests.BuildReportsRequest;
 import com.whop.api.resources.stats.reports.requests.PartnerRevenueLinesReportsRequest;
 import com.whop.api.resources.stats.reports.requests.PlatformTrendsReportsRequest;
-import com.whop.api.resources.stats.reports.types.ListReportsResponse;
+import com.whop.api.resources.stats.reports.types.BuildReportsResponse;
 import com.whop.api.resources.stats.reports.types.PartnerRevenueLinesReportsResponse;
 import com.whop.api.resources.stats.reports.types.PlatformTrendsReportsResponse;
 
@@ -29,17 +30,17 @@ public class ReportsClient {
     }
 
     /**
-     * Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use <code>GET /stats/time_series</code>.
+     * Builds a report of the metrics you name, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/time_series</code>.
      */
-    public ListReportsResponse list() {
-        return this.rawClient.list().body();
+    public BuildReportsResponse build(BuildReportsRequest request) {
+        return this.rawClient.build(request).body();
     }
 
     /**
-     * Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use <code>GET /stats/time_series</code>.
+     * Builds a report of the metrics you name, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/time_series</code>.
      */
-    public ListReportsResponse list(RequestOptions requestOptions) {
-        return this.rawClient.list(requestOptions).body();
+    public BuildReportsResponse build(BuildReportsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.build(request, requestOptions).body();
     }
 
     /**

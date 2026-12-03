@@ -6,18 +6,16 @@ package com.whop.api.resources.stats.reports.types;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
-public final class ListReportsResponseDataItemColumnsItemSet {
-    public static final ListReportsResponseDataItemColumnsItemSet FIXED =
-            new ListReportsResponseDataItemColumnsItemSet(Value.FIXED, "fixed");
+public final class BuildReportsRequestDirection {
+    public static final BuildReportsRequestDirection ASC = new BuildReportsRequestDirection(Value.ASC, "asc");
 
-    public static final ListReportsResponseDataItemColumnsItemSet OPEN =
-            new ListReportsResponseDataItemColumnsItemSet(Value.OPEN, "open");
+    public static final BuildReportsRequestDirection DESC = new BuildReportsRequestDirection(Value.DESC, "desc");
 
     private final Value value;
 
     private final String string;
 
-    ListReportsResponseDataItemColumnsItemSet(Value value, String string) {
+    BuildReportsRequestDirection(Value value, String string) {
         this.value = value;
         this.string = string;
     }
@@ -35,8 +33,8 @@ public final class ListReportsResponseDataItemColumnsItemSet {
     @java.lang.Override
     public boolean equals(Object other) {
         return (this == other)
-                || (other instanceof ListReportsResponseDataItemColumnsItemSet
-                        && this.string.equals(((ListReportsResponseDataItemColumnsItemSet) other).string));
+                || (other instanceof BuildReportsRequestDirection
+                        && this.string.equals(((BuildReportsRequestDirection) other).string));
     }
 
     @java.lang.Override
@@ -46,10 +44,10 @@ public final class ListReportsResponseDataItemColumnsItemSet {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case FIXED:
-                return visitor.visitFixed();
-            case OPEN:
-                return visitor.visitOpen();
+            case ASC:
+                return visitor.visitAsc();
+            case DESC:
+                return visitor.visitDesc();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -57,29 +55,29 @@ public final class ListReportsResponseDataItemColumnsItemSet {
     }
 
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-    public static ListReportsResponseDataItemColumnsItemSet valueOf(String value) {
+    public static BuildReportsRequestDirection valueOf(String value) {
         switch (value) {
-            case "fixed":
-                return FIXED;
-            case "open":
-                return OPEN;
+            case "asc":
+                return ASC;
+            case "desc":
+                return DESC;
             default:
-                return new ListReportsResponseDataItemColumnsItemSet(Value.UNKNOWN, value);
+                return new BuildReportsRequestDirection(Value.UNKNOWN, value);
         }
     }
 
     public enum Value {
-        FIXED,
+        DESC,
 
-        OPEN,
+        ASC,
 
         UNKNOWN
     }
 
     public interface Visitor<T> {
-        T visitFixed();
+        T visitDesc();
 
-        T visitOpen();
+        T visitAsc();
 
         T visitUnknown(String unknownType);
     }

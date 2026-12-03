@@ -5,12 +5,15 @@ package com.whop.api.resources.stats.types;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.whop.api.core.Nullable;
+import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -23,63 +26,82 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ListStatsResponseDataItem.Builder.class)
 public final class ListStatsResponseDataItem {
-    private final Optional<List<String>> breakdowns;
+    private final List<ListStatsResponseDataItemAggregationsItem> aggregations;
 
-    private final String description;
+    private final List<String> cumulativeWindows;
+
+    private final Optional<String> description;
+
+    private final List<String> intervals;
 
     private final String key;
 
-    private final Optional<List<String>> modes;
+    private final List<String> modes;
 
-    private final String name;
-
-    private final List<String> properties;
+    private final List<ListStatsResponseDataItemPropertiesItem> properties;
 
     private final ListStatsResponseDataItemUnit unit;
-
-    private final Optional<List<String>> windows;
 
     private final Map<String, Object> additionalProperties;
 
     private ListStatsResponseDataItem(
-            Optional<List<String>> breakdowns,
-            String description,
+            List<ListStatsResponseDataItemAggregationsItem> aggregations,
+            List<String> cumulativeWindows,
+            Optional<String> description,
+            List<String> intervals,
             String key,
-            Optional<List<String>> modes,
-            String name,
-            List<String> properties,
+            List<String> modes,
+            List<ListStatsResponseDataItemPropertiesItem> properties,
             ListStatsResponseDataItemUnit unit,
-            Optional<List<String>> windows,
             Map<String, Object> additionalProperties) {
-        this.breakdowns = breakdowns;
+        this.aggregations = aggregations;
+        this.cumulativeWindows = cumulativeWindows;
         this.description = description;
+        this.intervals = intervals;
         this.key = key;
         this.modes = modes;
-        this.name = name;
         this.properties = properties;
         this.unit = unit;
-        this.windows = windows;
         this.additionalProperties = additionalProperties;
     }
 
     /**
-     * @return Supported breakdown_by values when they differ from the filter properties.
+     * @return Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period.
      */
-    @JsonProperty("breakdowns")
-    public Optional<List<String>> getBreakdowns() {
-        return breakdowns;
+    @JsonProperty("aggregations")
+    public List<ListStatsResponseDataItemAggregationsItem> getAggregations() {
+        return aggregations;
     }
 
     /**
-     * @return A short description of what the metric measures.
+     * @return Values of <code>window</code> that the metric takes. Empty when it takes none.
      */
-    @JsonProperty("description")
-    public String getDescription() {
+    @JsonProperty("cumulative_windows")
+    public List<String> getCumulativeWindows() {
+        return cumulativeWindows;
+    }
+
+    /**
+     * @return What the metric measures.
+     */
+    @JsonIgnore
+    public Optional<String> getDescription() {
+        if (description == null) {
+            return Optional.empty();
+        }
         return description;
     }
 
     /**
-     * @return The metric's key. Pass it to GET /stats/time_series/{metric} to query its values.
+     * @return Intervals of a time series of the metric. Empty when the metric has no time series.
+     */
+    @JsonProperty("intervals")
+    public List<String> getIntervals() {
+        return intervals;
+    }
+
+    /**
+     * @return Key of the metric. Pass it in <code>metrics</code>.
      */
     @JsonProperty("key")
     public String getKey() {
@@ -87,43 +109,33 @@ public final class ListStatsResponseDataItem {
     }
 
     /**
-     * @return The values of the mode parameter that the metric takes. owner reads the account or user named. global reads all of Whop.
+     * @return Values of <code>mode</code> that the metric takes.
      */
     @JsonProperty("modes")
-    public Optional<List<String>> getModes() {
+    public List<String> getModes() {
         return modes;
     }
 
     /**
-     * @return Human-readable display name for the metric.
-     */
-    @JsonProperty("name")
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * @return The properties you can use with this metric — pass one as a filter (property=value) to narrow the series, or as breakdown_by=property to split it.
+     * @return Properties that filter the metric or break it down.
      */
     @JsonProperty("properties")
-    public List<String> getProperties() {
+    public List<ListStatsResponseDataItemPropertiesItem> getProperties() {
         return properties;
     }
 
     /**
-     * @return How to read the metric's values: count is an integer, currency is a decimal amount, and percent is a number where 1.6 means 1.6%.
+     * @return Unit of the values of the metric.
      */
     @JsonProperty("unit")
     public ListStatsResponseDataItemUnit getUnit() {
         return unit;
     }
 
-    /**
-     * @return Snapshot metrics only: the trailing windows you can pass as snapshot_window, for example 30d. Absent on live metrics, which use from/to instead.
-     */
-    @JsonProperty("windows")
-    public Optional<List<String>> getWindows() {
-        return windows;
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("description")
+    private Optional<String> _getDescription() {
+        return description;
     }
 
     @java.lang.Override
@@ -138,27 +150,27 @@ public final class ListStatsResponseDataItem {
     }
 
     private boolean equalTo(ListStatsResponseDataItem other) {
-        return breakdowns.equals(other.breakdowns)
+        return aggregations.equals(other.aggregations)
+                && cumulativeWindows.equals(other.cumulativeWindows)
                 && description.equals(other.description)
+                && intervals.equals(other.intervals)
                 && key.equals(other.key)
                 && modes.equals(other.modes)
-                && name.equals(other.name)
                 && properties.equals(other.properties)
-                && unit.equals(other.unit)
-                && windows.equals(other.windows);
+                && unit.equals(other.unit);
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.breakdowns,
+                this.aggregations,
+                this.cumulativeWindows,
                 this.description,
+                this.intervals,
                 this.key,
                 this.modes,
-                this.name,
                 this.properties,
-                this.unit,
-                this.windows);
+                this.unit);
     }
 
     @java.lang.Override
@@ -166,36 +178,22 @@ public final class ListStatsResponseDataItem {
         return ObjectMappers.stringify(this);
     }
 
-    public static DescriptionStage builder() {
+    public static KeyStage builder() {
         return new Builder();
-    }
-
-    public interface DescriptionStage {
-        /**
-         * <p>A short description of what the metric measures.</p>
-         */
-        KeyStage description(@NotNull String description);
-
-        Builder from(ListStatsResponseDataItem other);
     }
 
     public interface KeyStage {
         /**
-         * <p>The metric's key. Pass it to GET /stats/time_series/{metric} to query its values.</p>
+         * <p>Key of the metric. Pass it in <code>metrics</code>.</p>
          */
-        NameStage key(@NotNull String key);
-    }
+        UnitStage key(@NotNull String key);
 
-    public interface NameStage {
-        /**
-         * <p>Human-readable display name for the metric.</p>
-         */
-        UnitStage name(@NotNull String name);
+        Builder from(ListStatsResponseDataItem other);
     }
 
     public interface UnitStage {
         /**
-         * <p>How to read the metric's values: count is an integer, currency is a decimal amount, and percent is a number where 1.6 means 1.6%.</p>
+         * <p>Unit of the values of the metric.</p>
          */
         _FinalStage unit(@NotNull ListStatsResponseDataItemUnit unit);
     }
@@ -208,53 +206,77 @@ public final class ListStatsResponseDataItem {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>Supported breakdown_by values when they differ from the filter properties.</p>
+         * <p>Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period.</p>
          */
-        _FinalStage breakdowns(Optional<List<String>> breakdowns);
+        _FinalStage aggregations(List<ListStatsResponseDataItemAggregationsItem> aggregations);
 
-        _FinalStage breakdowns(List<String> breakdowns);
+        _FinalStage addAggregations(ListStatsResponseDataItemAggregationsItem aggregations);
+
+        _FinalStage addAllAggregations(List<ListStatsResponseDataItemAggregationsItem> aggregations);
 
         /**
-         * <p>The values of the mode parameter that the metric takes. owner reads the account or user named. global reads all of Whop.</p>
+         * <p>Values of <code>window</code> that the metric takes. Empty when it takes none.</p>
          */
-        _FinalStage modes(Optional<List<String>> modes);
+        _FinalStage cumulativeWindows(List<String> cumulativeWindows);
 
+        _FinalStage addCumulativeWindows(String cumulativeWindows);
+
+        _FinalStage addAllCumulativeWindows(List<String> cumulativeWindows);
+
+        /**
+         * <p>What the metric measures.</p>
+         */
+        _FinalStage description(Optional<String> description);
+
+        _FinalStage description(String description);
+
+        _FinalStage description(Nullable<String> description);
+
+        /**
+         * <p>Intervals of a time series of the metric. Empty when the metric has no time series.</p>
+         */
+        _FinalStage intervals(List<String> intervals);
+
+        _FinalStage addIntervals(String intervals);
+
+        _FinalStage addAllIntervals(List<String> intervals);
+
+        /**
+         * <p>Values of <code>mode</code> that the metric takes.</p>
+         */
         _FinalStage modes(List<String> modes);
 
-        /**
-         * <p>The properties you can use with this metric — pass one as a filter (property=value) to narrow the series, or as breakdown_by=property to split it.</p>
-         */
-        _FinalStage properties(List<String> properties);
+        _FinalStage addModes(String modes);
 
-        _FinalStage addProperties(String properties);
-
-        _FinalStage addAllProperties(List<String> properties);
+        _FinalStage addAllModes(List<String> modes);
 
         /**
-         * <p>Snapshot metrics only: the trailing windows you can pass as snapshot_window, for example 30d. Absent on live metrics, which use from/to instead.</p>
+         * <p>Properties that filter the metric or break it down.</p>
          */
-        _FinalStage windows(Optional<List<String>> windows);
+        _FinalStage properties(List<ListStatsResponseDataItemPropertiesItem> properties);
 
-        _FinalStage windows(List<String> windows);
+        _FinalStage addProperties(ListStatsResponseDataItemPropertiesItem properties);
+
+        _FinalStage addAllProperties(List<ListStatsResponseDataItemPropertiesItem> properties);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements DescriptionStage, KeyStage, NameStage, UnitStage, _FinalStage {
-        private String description;
-
+    public static final class Builder implements KeyStage, UnitStage, _FinalStage {
         private String key;
-
-        private String name;
 
         private ListStatsResponseDataItemUnit unit;
 
-        private Optional<List<String>> windows = Optional.empty();
+        private List<ListStatsResponseDataItemPropertiesItem> properties = new ArrayList<>();
 
-        private List<String> properties = new ArrayList<>();
+        private List<String> modes = new ArrayList<>();
 
-        private Optional<List<String>> modes = Optional.empty();
+        private List<String> intervals = new ArrayList<>();
 
-        private Optional<List<String>> breakdowns = Optional.empty();
+        private Optional<String> description = Optional.empty();
+
+        private List<String> cumulativeWindows = new ArrayList<>();
+
+        private List<ListStatsResponseDataItemAggregationsItem> aggregations = new ArrayList<>();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -262,52 +284,30 @@ public final class ListStatsResponseDataItem {
 
         @java.lang.Override
         public Builder from(ListStatsResponseDataItem other) {
-            breakdowns(other.getBreakdowns());
+            aggregations(other.getAggregations());
+            cumulativeWindows(other.getCumulativeWindows());
             description(other.getDescription());
+            intervals(other.getIntervals());
             key(other.getKey());
             modes(other.getModes());
-            name(other.getName());
             properties(other.getProperties());
             unit(other.getUnit());
-            windows(other.getWindows());
             return this;
         }
 
         /**
-         * <p>A short description of what the metric measures.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("description")
-        public KeyStage description(@NotNull String description) {
-            this.description = Objects.requireNonNull(description, "description must not be null");
-            return this;
-        }
-
-        /**
-         * <p>The metric's key. Pass it to GET /stats/time_series/{metric} to query its values.</p>
+         * <p>Key of the metric. Pass it in <code>metrics</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
         @JsonSetter("key")
-        public NameStage key(@NotNull String key) {
+        public UnitStage key(@NotNull String key) {
             this.key = Objects.requireNonNull(key, "key must not be null");
             return this;
         }
 
         /**
-         * <p>Human-readable display name for the metric.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("name")
-        public UnitStage name(@NotNull String name) {
-            this.name = Objects.requireNonNull(name, "name must not be null");
-            return this;
-        }
-
-        /**
-         * <p>How to read the metric's values: count is an integer, currency is a decimal amount, and percent is a number where 1.6 means 1.6%.</p>
+         * <p>Unit of the values of the metric.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -318,31 +318,11 @@ public final class ListStatsResponseDataItem {
         }
 
         /**
-         * <p>Snapshot metrics only: the trailing windows you can pass as snapshot_window, for example 30d. Absent on live metrics, which use from/to instead.</p>
+         * <p>Properties that filter the metric or break it down.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage windows(List<String> windows) {
-            this.windows = Optional.ofNullable(windows);
-            return this;
-        }
-
-        /**
-         * <p>Snapshot metrics only: the trailing windows you can pass as snapshot_window, for example 30d. Absent on live metrics, which use from/to instead.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "windows", nulls = Nulls.SKIP)
-        public _FinalStage windows(Optional<List<String>> windows) {
-            this.windows = windows;
-            return this;
-        }
-
-        /**
-         * <p>The properties you can use with this metric — pass one as a filter (property=value) to narrow the series, or as breakdown_by=property to split it.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage addAllProperties(List<String> properties) {
+        public _FinalStage addAllProperties(List<ListStatsResponseDataItemPropertiesItem> properties) {
             if (properties != null) {
                 this.properties.addAll(properties);
             }
@@ -350,21 +330,21 @@ public final class ListStatsResponseDataItem {
         }
 
         /**
-         * <p>The properties you can use with this metric — pass one as a filter (property=value) to narrow the series, or as breakdown_by=property to split it.</p>
+         * <p>Properties that filter the metric or break it down.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage addProperties(String properties) {
+        public _FinalStage addProperties(ListStatsResponseDataItemPropertiesItem properties) {
             this.properties.add(properties);
             return this;
         }
 
         /**
-         * <p>The properties you can use with this metric — pass one as a filter (property=value) to narrow the series, or as breakdown_by=property to split it.</p>
+         * <p>Properties that filter the metric or break it down.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "properties", nulls = Nulls.SKIP)
-        public _FinalStage properties(List<String> properties) {
+        public _FinalStage properties(List<ListStatsResponseDataItemPropertiesItem> properties) {
             this.properties.clear();
             if (properties != null) {
                 this.properties.addAll(properties);
@@ -373,61 +353,205 @@ public final class ListStatsResponseDataItem {
         }
 
         /**
-         * <p>The values of the mode parameter that the metric takes. owner reads the account or user named. global reads all of Whop.</p>
+         * <p>Values of <code>mode</code> that the metric takes.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage modes(List<String> modes) {
-            this.modes = Optional.ofNullable(modes);
+        public _FinalStage addAllModes(List<String> modes) {
+            if (modes != null) {
+                this.modes.addAll(modes);
+            }
             return this;
         }
 
         /**
-         * <p>The values of the mode parameter that the metric takes. owner reads the account or user named. global reads all of Whop.</p>
+         * <p>Values of <code>mode</code> that the metric takes.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addModes(String modes) {
+            this.modes.add(modes);
+            return this;
+        }
+
+        /**
+         * <p>Values of <code>mode</code> that the metric takes.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "modes", nulls = Nulls.SKIP)
-        public _FinalStage modes(Optional<List<String>> modes) {
-            this.modes = modes;
+        public _FinalStage modes(List<String> modes) {
+            this.modes.clear();
+            if (modes != null) {
+                this.modes.addAll(modes);
+            }
             return this;
         }
 
         /**
-         * <p>Supported breakdown_by values when they differ from the filter properties.</p>
+         * <p>Intervals of a time series of the metric. Empty when the metric has no time series.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage breakdowns(List<String> breakdowns) {
-            this.breakdowns = Optional.ofNullable(breakdowns);
+        public _FinalStage addAllIntervals(List<String> intervals) {
+            if (intervals != null) {
+                this.intervals.addAll(intervals);
+            }
             return this;
         }
 
         /**
-         * <p>Supported breakdown_by values when they differ from the filter properties.</p>
+         * <p>Intervals of a time series of the metric. Empty when the metric has no time series.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        @JsonSetter(value = "breakdowns", nulls = Nulls.SKIP)
-        public _FinalStage breakdowns(Optional<List<String>> breakdowns) {
-            this.breakdowns = breakdowns;
+        public _FinalStage addIntervals(String intervals) {
+            this.intervals.add(intervals);
+            return this;
+        }
+
+        /**
+         * <p>Intervals of a time series of the metric. Empty when the metric has no time series.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "intervals", nulls = Nulls.SKIP)
+        public _FinalStage intervals(List<String> intervals) {
+            this.intervals.clear();
+            if (intervals != null) {
+                this.intervals.addAll(intervals);
+            }
+            return this;
+        }
+
+        /**
+         * <p>What the metric measures.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage description(Nullable<String> description) {
+            if (description.isNull()) {
+                this.description = null;
+            } else if (description.isEmpty()) {
+                this.description = Optional.empty();
+            } else {
+                this.description = Optional.of(description.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>What the metric measures.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage description(String description) {
+            this.description = Optional.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * <p>What the metric measures.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "description", nulls = Nulls.SKIP)
+        public _FinalStage description(Optional<String> description) {
+            this.description = description;
+            return this;
+        }
+
+        /**
+         * <p>Values of <code>window</code> that the metric takes. Empty when it takes none.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllCumulativeWindows(List<String> cumulativeWindows) {
+            if (cumulativeWindows != null) {
+                this.cumulativeWindows.addAll(cumulativeWindows);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Values of <code>window</code> that the metric takes. Empty when it takes none.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addCumulativeWindows(String cumulativeWindows) {
+            this.cumulativeWindows.add(cumulativeWindows);
+            return this;
+        }
+
+        /**
+         * <p>Values of <code>window</code> that the metric takes. Empty when it takes none.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "cumulative_windows", nulls = Nulls.SKIP)
+        public _FinalStage cumulativeWindows(List<String> cumulativeWindows) {
+            this.cumulativeWindows.clear();
+            if (cumulativeWindows != null) {
+                this.cumulativeWindows.addAll(cumulativeWindows);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllAggregations(List<ListStatsResponseDataItemAggregationsItem> aggregations) {
+            if (aggregations != null) {
+                this.aggregations.addAll(aggregations);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAggregations(ListStatsResponseDataItemAggregationsItem aggregations) {
+            this.aggregations.add(aggregations);
+            return this;
+        }
+
+        /**
+         * <p>Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "aggregations", nulls = Nulls.SKIP)
+        public _FinalStage aggregations(List<ListStatsResponseDataItemAggregationsItem> aggregations) {
+            this.aggregations.clear();
+            if (aggregations != null) {
+                this.aggregations.addAll(aggregations);
+            }
             return this;
         }
 
         @java.lang.Override
         public ListStatsResponseDataItem build() {
             return new ListStatsResponseDataItem(
-                    breakdowns, description, key, modes, name, properties, unit, windows, additionalProperties);
+                    aggregations,
+                    cumulativeWindows,
+                    description,
+                    intervals,
+                    key,
+                    modes,
+                    properties,
+                    unit,
+                    additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("breakdowns")
+            if (key.equalsIgnoreCase("aggregations")
+                    || key.equalsIgnoreCase("cumulative_windows")
                     || key.equalsIgnoreCase("description")
+                    || key.equalsIgnoreCase("intervals")
                     || key.equalsIgnoreCase("key")
                     || key.equalsIgnoreCase("modes")
-                    || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("properties")
-                    || key.equalsIgnoreCase("unit")
-                    || key.equalsIgnoreCase("windows")) {
+                    || key.equalsIgnoreCase("unit")) {
                 return;
             }
             this.additionalProperties.put(key, value);

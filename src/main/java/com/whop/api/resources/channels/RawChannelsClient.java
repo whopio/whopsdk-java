@@ -116,6 +116,10 @@ public class RawChannelsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "account_id", request.getAccountId().get(), false);
         }
+        if (request.getExternalId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "external_id", request.getExternalId().get(), false);
+        }
         if (request.getQuery().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "query", request.getQuery().get(), false);

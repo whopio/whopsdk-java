@@ -13,6 +13,7 @@ import com.whop.api.core.RetryInterceptor;
 import com.whop.api.core.WhopApiApiException;
 import com.whop.api.core.WhopApiException;
 import com.whop.api.core.WhopApiHttpResponse;
+import com.whop.api.errors.UnauthorizedError;
 import com.whop.api.resources.stats.requests.RetrieveStatsRequest;
 import com.whop.api.resources.stats.types.ListStatsResponse;
 import com.whop.api.resources.stats.types.RetrieveStatsResponse;
@@ -32,14 +33,14 @@ public class RawStatsClient {
     }
 
     /**
-     * Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with <code>GET /stats/time_series</code>, and aggregates that are not bucketed over time with <code>GET /stats/reports</code>.
+     * Lists the metrics that <code>GET /stats/time_series</code> and <code>GET /stats/reports</code> read, with the unit, intervals, aggregations, properties and modes of each.
      */
     public WhopApiHttpResponse<ListStatsResponse> list() {
         return list(null);
     }
 
     /**
-     * Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with <code>GET /stats/time_series</code>, and aggregates that are not bucketed over time with <code>GET /stats/reports</code>.
+     * Lists the metrics that <code>GET /stats/time_series</code> and <code>GET /stats/reports</code> read, with the unit, intervals, aggregations, properties and modes of each.
      */
     public WhopApiHttpResponse<ListStatsResponse> list(RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
@@ -75,6 +76,14 @@ public class RawStatsClient {
             if (response.isSuccessful()) {
                 return new WhopApiHttpResponse<>(
                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ListStatsResponse.class), response);
+            }
+            try {
+                if (response.code() == 401) {
+                    throw new UnauthorizedError(
+                            ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
             }
             Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
             throw new WhopApiApiException(

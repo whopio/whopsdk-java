@@ -25,6 +25,8 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = UpdateChannelsRequest.Builder.class)
 public final class UpdateChannelsRequest {
+    private final Optional<String> externalId;
+
     private final Optional<UpdateChannelsRequestIcon> icon;
 
     private final Optional<UpdateChannelsRequestModeration> moderation;
@@ -36,16 +38,29 @@ public final class UpdateChannelsRequest {
     private final Map<String, Object> additionalProperties;
 
     private UpdateChannelsRequest(
+            Optional<String> externalId,
             Optional<UpdateChannelsRequestIcon> icon,
             Optional<UpdateChannelsRequestModeration> moderation,
             Optional<String> name,
             Optional<Boolean> notificationsEnabled,
             Map<String, Object> additionalProperties) {
+        this.externalId = externalId;
         this.icon = icon;
         this.moderation = moderation;
         this.name = name;
         this.notificationsEnabled = notificationsEnabled;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Your own identifier for the channel. It must be unique among the account's live channels. Another channel with it returns <code>409</code>. Send <code>null</code> to clear it.
+     */
+    @JsonIgnore
+    public Optional<String> getExternalId() {
+        if (externalId == null) {
+            return Optional.empty();
+        }
+        return externalId;
     }
 
     /**
@@ -87,6 +102,12 @@ public final class UpdateChannelsRequest {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("external_id")
+    private Optional<String> _getExternalId() {
+        return externalId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("icon")
     private Optional<UpdateChannelsRequestIcon> _getIcon() {
         return icon;
@@ -110,7 +131,8 @@ public final class UpdateChannelsRequest {
     }
 
     private boolean equalTo(UpdateChannelsRequest other) {
-        return icon.equals(other.icon)
+        return externalId.equals(other.externalId)
+                && icon.equals(other.icon)
                 && moderation.equals(other.moderation)
                 && name.equals(other.name)
                 && notificationsEnabled.equals(other.notificationsEnabled);
@@ -118,7 +140,7 @@ public final class UpdateChannelsRequest {
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.icon, this.moderation, this.name, this.notificationsEnabled);
+        return Objects.hash(this.externalId, this.icon, this.moderation, this.name, this.notificationsEnabled);
     }
 
     @java.lang.Override
@@ -132,6 +154,8 @@ public final class UpdateChannelsRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<String> externalId = Optional.empty();
+
         private Optional<UpdateChannelsRequestIcon> icon = Optional.empty();
 
         private Optional<UpdateChannelsRequestModeration> moderation = Optional.empty();
@@ -145,10 +169,36 @@ public final class UpdateChannelsRequest {
         private Builder() {}
 
         public Builder from(UpdateChannelsRequest other) {
+            externalId(other.getExternalId());
             icon(other.getIcon());
             moderation(other.getModeration());
             name(other.getName());
             notificationsEnabled(other.getNotificationsEnabled());
+            return this;
+        }
+
+        /**
+         * <p>Your own identifier for the channel. It must be unique among the account's live channels. Another channel with it returns <code>409</code>. Send <code>null</code> to clear it.</p>
+         */
+        @JsonSetter(value = "external_id", nulls = Nulls.SKIP)
+        public Builder externalId(Optional<String> externalId) {
+            this.externalId = externalId;
+            return this;
+        }
+
+        public Builder externalId(String externalId) {
+            this.externalId = Optional.ofNullable(externalId);
+            return this;
+        }
+
+        public Builder externalId(Nullable<String> externalId) {
+            if (externalId.isNull()) {
+                this.externalId = null;
+            } else if (externalId.isEmpty()) {
+                this.externalId = Optional.empty();
+            } else {
+                this.externalId = Optional.of(externalId.get());
+            }
             return this;
         }
 
@@ -231,12 +281,14 @@ public final class UpdateChannelsRequest {
         }
 
         public UpdateChannelsRequest build() {
-            return new UpdateChannelsRequest(icon, moderation, name, notificationsEnabled, additionalProperties);
+            return new UpdateChannelsRequest(
+                    externalId, icon, moderation, name, notificationsEnabled, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("icon")
+            if (key.equalsIgnoreCase("external_id")
+                    || key.equalsIgnoreCase("icon")
                     || key.equalsIgnoreCase("moderation")
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("notifications_enabled")) {

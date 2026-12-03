@@ -26,6 +26,8 @@ import org.jetbrains.annotations.NotNull;
 public final class PostChatMessageCreatedPayloadDataChannel {
     private final Optional<String> experienceId;
 
+    private final Optional<String> externalId;
+
     private final String id;
 
     private final PostChatMessageCreatedPayloadDataChannelType type;
@@ -34,10 +36,12 @@ public final class PostChatMessageCreatedPayloadDataChannel {
 
     private PostChatMessageCreatedPayloadDataChannel(
             Optional<String> experienceId,
+            Optional<String> externalId,
             String id,
             PostChatMessageCreatedPayloadDataChannelType type,
             Map<String, Object> additionalProperties) {
         this.experienceId = experienceId;
+        this.externalId = externalId;
         this.id = id;
         this.type = type;
         this.additionalProperties = additionalProperties;
@@ -49,6 +53,14 @@ public final class PostChatMessageCreatedPayloadDataChannel {
             return Optional.empty();
         }
         return experienceId;
+    }
+
+    @JsonIgnore
+    public Optional<String> getExternalId() {
+        if (externalId == null) {
+            return Optional.empty();
+        }
+        return externalId;
     }
 
     @JsonProperty("id")
@@ -67,6 +79,12 @@ public final class PostChatMessageCreatedPayloadDataChannel {
         return experienceId;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("external_id")
+    private Optional<String> _getExternalId() {
+        return externalId;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -80,12 +98,15 @@ public final class PostChatMessageCreatedPayloadDataChannel {
     }
 
     private boolean equalTo(PostChatMessageCreatedPayloadDataChannel other) {
-        return experienceId.equals(other.experienceId) && id.equals(other.id) && type.equals(other.type);
+        return experienceId.equals(other.experienceId)
+                && externalId.equals(other.externalId)
+                && id.equals(other.id)
+                && type.equals(other.type);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.experienceId, this.id, this.type);
+        return Objects.hash(this.experienceId, this.externalId, this.id, this.type);
     }
 
     @java.lang.Override
@@ -119,6 +140,12 @@ public final class PostChatMessageCreatedPayloadDataChannel {
         _FinalStage experienceId(String experienceId);
 
         _FinalStage experienceId(Nullable<String> experienceId);
+
+        _FinalStage externalId(Optional<String> externalId);
+
+        _FinalStage externalId(String externalId);
+
+        _FinalStage externalId(Nullable<String> externalId);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -126,6 +153,8 @@ public final class PostChatMessageCreatedPayloadDataChannel {
         private String id;
 
         private PostChatMessageCreatedPayloadDataChannelType type;
+
+        private Optional<String> externalId = Optional.empty();
 
         private Optional<String> experienceId = Optional.empty();
 
@@ -136,6 +165,7 @@ public final class PostChatMessageCreatedPayloadDataChannel {
         @java.lang.Override
         public Builder from(PostChatMessageCreatedPayloadDataChannel other) {
             experienceId(other.getExperienceId());
+            externalId(other.getExternalId());
             id(other.getId());
             type(other.getType());
             return this;
@@ -152,6 +182,31 @@ public final class PostChatMessageCreatedPayloadDataChannel {
         @JsonSetter("type")
         public _FinalStage type(@NotNull PostChatMessageCreatedPayloadDataChannelType type) {
             this.type = Objects.requireNonNull(type, "type must not be null");
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage externalId(Nullable<String> externalId) {
+            if (externalId.isNull()) {
+                this.externalId = null;
+            } else if (externalId.isEmpty()) {
+                this.externalId = Optional.empty();
+            } else {
+                this.externalId = Optional.of(externalId.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage externalId(String externalId) {
+            this.externalId = Optional.ofNullable(externalId);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "external_id", nulls = Nulls.SKIP)
+        public _FinalStage externalId(Optional<String> externalId) {
+            this.externalId = externalId;
             return this;
         }
 
@@ -182,12 +237,16 @@ public final class PostChatMessageCreatedPayloadDataChannel {
 
         @java.lang.Override
         public PostChatMessageCreatedPayloadDataChannel build() {
-            return new PostChatMessageCreatedPayloadDataChannel(experienceId, id, type, additionalProperties);
+            return new PostChatMessageCreatedPayloadDataChannel(
+                    experienceId, externalId, id, type, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("experience_id") || key.equalsIgnoreCase("id") || key.equalsIgnoreCase("type")) {
+            if (key.equalsIgnoreCase("experience_id")
+                    || key.equalsIgnoreCase("external_id")
+                    || key.equalsIgnoreCase("id")
+                    || key.equalsIgnoreCase("type")) {
                 return;
             }
             this.additionalProperties.put(key, value);

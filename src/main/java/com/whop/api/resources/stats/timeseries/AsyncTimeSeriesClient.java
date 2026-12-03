@@ -6,8 +6,9 @@ package com.whop.api.resources.stats.timeseries;
 import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.WhopApiHttpResponse;
+import com.whop.api.resources.stats.timeseries.requests.BuildTimeSeriesRequest;
 import com.whop.api.resources.stats.timeseries.requests.RetrieveTimeSeriesRequest;
-import com.whop.api.resources.stats.timeseries.types.ListTimeSeriesResponse;
+import com.whop.api.resources.stats.timeseries.types.BuildTimeSeriesResponse;
 import com.whop.api.resources.stats.timeseries.types.RetrieveTimeSeriesResponse;
 import java.util.concurrent.CompletableFuture;
 
@@ -29,11 +30,11 @@ public class AsyncTimeSeriesClient {
     }
 
     /**
-     * Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at <code>GET /stats/reports</code>.
+     * Builds a time series of the metrics you name. Each period has one row for each interval. With <code>breakdown_by</code>, each period has one row for each interval and value of the property. To get one value for each metric over the period, use <code>GET /stats/reports</code>.
      */
-    public CompletableFuture<ListTimeSeriesResponse> list() {
-        CompletableFuture<WhopApiHttpResponse<ListTimeSeriesResponse>> rawFuture = this.rawClient.list();
-        CompletableFuture<ListTimeSeriesResponse> future = rawFuture.thenApply(response -> response.body());
+    public CompletableFuture<BuildTimeSeriesResponse> build(BuildTimeSeriesRequest request) {
+        CompletableFuture<WhopApiHttpResponse<BuildTimeSeriesResponse>> rawFuture = this.rawClient.build(request);
+        CompletableFuture<BuildTimeSeriesResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);
@@ -43,11 +44,13 @@ public class AsyncTimeSeriesClient {
     }
 
     /**
-     * Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at <code>GET /stats/reports</code>.
+     * Builds a time series of the metrics you name. Each period has one row for each interval. With <code>breakdown_by</code>, each period has one row for each interval and value of the property. To get one value for each metric over the period, use <code>GET /stats/reports</code>.
      */
-    public CompletableFuture<ListTimeSeriesResponse> list(RequestOptions requestOptions) {
-        CompletableFuture<WhopApiHttpResponse<ListTimeSeriesResponse>> rawFuture = this.rawClient.list(requestOptions);
-        CompletableFuture<ListTimeSeriesResponse> future = rawFuture.thenApply(response -> response.body());
+    public CompletableFuture<BuildTimeSeriesResponse> build(
+            BuildTimeSeriesRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<BuildTimeSeriesResponse>> rawFuture =
+                this.rawClient.build(request, requestOptions);
+        CompletableFuture<BuildTimeSeriesResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

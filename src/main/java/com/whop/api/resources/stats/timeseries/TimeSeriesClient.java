@@ -5,8 +5,9 @@ package com.whop.api.resources.stats.timeseries;
 
 import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
+import com.whop.api.resources.stats.timeseries.requests.BuildTimeSeriesRequest;
 import com.whop.api.resources.stats.timeseries.requests.RetrieveTimeSeriesRequest;
-import com.whop.api.resources.stats.timeseries.types.ListTimeSeriesResponse;
+import com.whop.api.resources.stats.timeseries.types.BuildTimeSeriesResponse;
 import com.whop.api.resources.stats.timeseries.types.RetrieveTimeSeriesResponse;
 
 public class TimeSeriesClient {
@@ -27,17 +28,17 @@ public class TimeSeriesClient {
     }
 
     /**
-     * Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at <code>GET /stats/reports</code>.
+     * Builds a time series of the metrics you name. Each period has one row for each interval. With <code>breakdown_by</code>, each period has one row for each interval and value of the property. To get one value for each metric over the period, use <code>GET /stats/reports</code>.
      */
-    public ListTimeSeriesResponse list() {
-        return this.rawClient.list().body();
+    public BuildTimeSeriesResponse build(BuildTimeSeriesRequest request) {
+        return this.rawClient.build(request).body();
     }
 
     /**
-     * Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at <code>GET /stats/reports</code>.
+     * Builds a time series of the metrics you name. Each period has one row for each interval. With <code>breakdown_by</code>, each period has one row for each interval and value of the property. To get one value for each metric over the period, use <code>GET /stats/reports</code>.
      */
-    public ListTimeSeriesResponse list(RequestOptions requestOptions) {
-        return this.rawClient.list(requestOptions).body();
+    public BuildTimeSeriesResponse build(BuildTimeSeriesRequest request, RequestOptions requestOptions) {
+        return this.rawClient.build(request, requestOptions).body();
     }
 
     /**

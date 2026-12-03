@@ -28,6 +28,8 @@ public final class CreateChannelsRequest {
 
     private final Optional<String> customerUserId;
 
+    private final Optional<String> externalId;
+
     private final Optional<CreateChannelsRequestIcon> icon;
 
     private final CreateChannelsRequestKind kind;
@@ -47,6 +49,7 @@ public final class CreateChannelsRequest {
     private CreateChannelsRequest(
             Optional<String> accountId,
             Optional<String> customerUserId,
+            Optional<String> externalId,
             Optional<CreateChannelsRequestIcon> icon,
             CreateChannelsRequestKind kind,
             Optional<String> name,
@@ -57,6 +60,7 @@ public final class CreateChannelsRequest {
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
         this.customerUserId = customerUserId;
+        this.externalId = externalId;
         this.icon = icon;
         this.kind = kind;
         this.name = name;
@@ -81,6 +85,14 @@ public final class CreateChannelsRequest {
     @JsonProperty("customer_user_id")
     public Optional<String> getCustomerUserId() {
         return customerUserId;
+    }
+
+    /**
+     * @return Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status <code>200</code>. Another kind of channel with it returns <code>409</code>.
+     */
+    @JsonProperty("external_id")
+    public Optional<String> getExternalId() {
+        return externalId;
     }
 
     /**
@@ -153,6 +165,7 @@ public final class CreateChannelsRequest {
     private boolean equalTo(CreateChannelsRequest other) {
         return accountId.equals(other.accountId)
                 && customerUserId.equals(other.customerUserId)
+                && externalId.equals(other.externalId)
                 && icon.equals(other.icon)
                 && kind.equals(other.kind)
                 && name.equals(other.name)
@@ -167,6 +180,7 @@ public final class CreateChannelsRequest {
         return Objects.hash(
                 this.accountId,
                 this.customerUserId,
+                this.externalId,
                 this.icon,
                 this.kind,
                 this.name,
@@ -214,6 +228,13 @@ public final class CreateChannelsRequest {
         _FinalStage customerUserId(Optional<String> customerUserId);
 
         _FinalStage customerUserId(String customerUserId);
+
+        /**
+         * <p>Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status <code>200</code>. Another kind of channel with it returns <code>409</code>.</p>
+         */
+        _FinalStage externalId(Optional<String> externalId);
+
+        _FinalStage externalId(String externalId);
 
         /**
          * <p>Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.</p>
@@ -274,6 +295,8 @@ public final class CreateChannelsRequest {
 
         private Optional<CreateChannelsRequestIcon> icon = Optional.empty();
 
+        private Optional<String> externalId = Optional.empty();
+
         private Optional<String> customerUserId = Optional.empty();
 
         private Optional<String> accountId = Optional.empty();
@@ -286,6 +309,7 @@ public final class CreateChannelsRequest {
         public Builder from(CreateChannelsRequest other) {
             accountId(other.getAccountId());
             customerUserId(other.getCustomerUserId());
+            externalId(other.getExternalId());
             icon(other.getIcon());
             kind(other.getKind());
             name(other.getName());
@@ -428,6 +452,26 @@ public final class CreateChannelsRequest {
         }
 
         /**
+         * <p>Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status <code>200</code>. Another kind of channel with it returns <code>409</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage externalId(String externalId) {
+            this.externalId = Optional.ofNullable(externalId);
+            return this;
+        }
+
+        /**
+         * <p>Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status <code>200</code>. Another kind of channel with it returns <code>409</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "external_id", nulls = Nulls.SKIP)
+        public _FinalStage externalId(Optional<String> externalId) {
+            this.externalId = externalId;
+            return this;
+        }
+
+        /**
          * <p>Customer ID, prefixed <code>user_</code>. Support channels only; requires support management permission. Omit to open your own support conversation.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -472,6 +516,7 @@ public final class CreateChannelsRequest {
             return new CreateChannelsRequest(
                     accountId,
                     customerUserId,
+                    externalId,
                     icon,
                     kind,
                     name,
@@ -486,6 +531,7 @@ public final class CreateChannelsRequest {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("customer_user_id")
+                    || key.equalsIgnoreCase("external_id")
                     || key.equalsIgnoreCase("icon")
                     || key.equalsIgnoreCase("kind")
                     || key.equalsIgnoreCase("name")
