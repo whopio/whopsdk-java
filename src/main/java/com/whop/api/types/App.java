@@ -80,6 +80,10 @@ public final class App {
 
     private final boolean isWhopApp;
 
+    private final Optional<String> localizedDescription;
+
+    private final String localizedName;
+
     private final Optional<AppMarketplaceStatus> marketplaceStatus;
 
     private final Optional<AppMigratedFromWebsite> migratedFromWebsite;
@@ -156,6 +160,8 @@ public final class App {
             Optional<String> importedFromUrl,
             boolean isAppStoreListed,
             boolean isWhopApp,
+            Optional<String> localizedDescription,
+            String localizedName,
             Optional<AppMarketplaceStatus> marketplaceStatus,
             Optional<AppMigratedFromWebsite> migratedFromWebsite,
             String name,
@@ -207,6 +213,8 @@ public final class App {
         this.importedFromUrl = importedFromUrl;
         this.isAppStoreListed = isAppStoreListed;
         this.isWhopApp = isWhopApp;
+        this.localizedDescription = localizedDescription;
+        this.localizedName = localizedName;
         this.marketplaceStatus = marketplaceStatus;
         this.migratedFromWebsite = migratedFromWebsite;
         this.name = name;
@@ -478,6 +486,25 @@ public final class App {
     @JsonProperty("is_whop_app")
     public boolean getIsWhopApp() {
         return isWhopApp;
+    }
+
+    /**
+     * @return The description to show a reader, in the language of the request when Whop has a current translation of <code>description</code> in that language. Otherwise the same as <code>description</code>.
+     */
+    @JsonIgnore
+    public Optional<String> getLocalizedDescription() {
+        if (localizedDescription == null) {
+            return Optional.empty();
+        }
+        return localizedDescription;
+    }
+
+    /**
+     * @return The name to show a reader, in the language of the request when Whop has a current translation of <code>name</code> in that language. Otherwise the same as <code>name</code>.
+     */
+    @JsonProperty("localized_name")
+    public String getLocalizedName() {
+        return localizedName;
     }
 
     /**
@@ -780,6 +807,12 @@ public final class App {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("localized_description")
+    private Optional<String> _getLocalizedDescription() {
+        return localizedDescription;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("marketplace_status")
     private Optional<AppMarketplaceStatus> _getMarketplaceStatus() {
         return marketplaceStatus;
@@ -908,6 +941,8 @@ public final class App {
                 && importedFromUrl.equals(other.importedFromUrl)
                 && isAppStoreListed == other.isAppStoreListed
                 && isWhopApp == other.isWhopApp
+                && localizedDescription.equals(other.localizedDescription)
+                && localizedName.equals(other.localizedName)
                 && marketplaceStatus.equals(other.marketplaceStatus)
                 && migratedFromWebsite.equals(other.migratedFromWebsite)
                 && name.equals(other.name)
@@ -963,6 +998,8 @@ public final class App {
                 this.importedFromUrl,
                 this.isAppStoreListed,
                 this.isWhopApp,
+                this.localizedDescription,
+                this.localizedName,
                 this.marketplaceStatus,
                 this.migratedFromWebsite,
                 this.name,
@@ -1073,7 +1110,14 @@ public final class App {
         /**
          * <p>Whether Whop publishes this app.</p>
          */
-        NameStage isWhopApp(boolean isWhopApp);
+        LocalizedNameStage isWhopApp(boolean isWhopApp);
+    }
+
+    public interface LocalizedNameStage {
+        /**
+         * <p>The name to show a reader, in the language of the request when Whop has a current translation of <code>name</code> in that language. Otherwise the same as <code>name</code>.</p>
+         */
+        NameStage localizedName(@NotNull String localizedName);
     }
 
     public interface NameStage {
@@ -1255,6 +1299,15 @@ public final class App {
         _FinalStage importedFromUrl(Nullable<String> importedFromUrl);
 
         /**
+         * <p>The description to show a reader, in the language of the request when Whop has a current translation of <code>description</code> in that language. Otherwise the same as <code>description</code>.</p>
+         */
+        _FinalStage localizedDescription(Optional<String> localizedDescription);
+
+        _FinalStage localizedDescription(String localizedDescription);
+
+        _FinalStage localizedDescription(Nullable<String> localizedDescription);
+
+        /**
          * <p>Approval status of the app's product listing on the Whop app store, or <code>null</code> when the app has no associated product.</p>
          */
         _FinalStage marketplaceStatus(Optional<AppMarketplaceStatus> marketplaceStatus);
@@ -1422,6 +1475,7 @@ public final class App {
                     IdStage,
                     IsAppStoreListedStage,
                     IsWhopAppStage,
+                    LocalizedNameStage,
                     NameStage,
                     OauthClientTypeStage,
                     PublishedReviewsCountStage,
@@ -1449,6 +1503,8 @@ public final class App {
         private boolean isAppStoreListed;
 
         private boolean isWhopApp;
+
+        private String localizedName;
 
         private String name;
 
@@ -1495,6 +1551,8 @@ public final class App {
         private Optional<AppMigratedFromWebsite> migratedFromWebsite = Optional.empty();
 
         private Optional<AppMarketplaceStatus> marketplaceStatus = Optional.empty();
+
+        private Optional<String> localizedDescription = Optional.empty();
 
         private Optional<String> importedFromUrl = Optional.empty();
 
@@ -1561,6 +1619,8 @@ public final class App {
             importedFromUrl(other.getImportedFromUrl());
             isAppStoreListed(other.getIsAppStoreListed());
             isWhopApp(other.getIsWhopApp());
+            localizedDescription(other.getLocalizedDescription());
+            localizedName(other.getLocalizedName());
             marketplaceStatus(other.getMarketplaceStatus());
             migratedFromWebsite(other.getMigratedFromWebsite());
             name(other.getName());
@@ -1703,8 +1763,19 @@ public final class App {
          */
         @java.lang.Override
         @JsonSetter("is_whop_app")
-        public NameStage isWhopApp(boolean isWhopApp) {
+        public LocalizedNameStage isWhopApp(boolean isWhopApp) {
             this.isWhopApp = isWhopApp;
+            return this;
+        }
+
+        /**
+         * <p>The name to show a reader, in the language of the request when Whop has a current translation of <code>name</code> in that language. Otherwise the same as <code>name</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("localized_name")
+        public NameStage localizedName(@NotNull String localizedName) {
+            this.localizedName = Objects.requireNonNull(localizedName, "localizedName must not be null");
             return this;
         }
 
@@ -2379,6 +2450,42 @@ public final class App {
         }
 
         /**
+         * <p>The description to show a reader, in the language of the request when Whop has a current translation of <code>description</code> in that language. Otherwise the same as <code>description</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage localizedDescription(Nullable<String> localizedDescription) {
+            if (localizedDescription.isNull()) {
+                this.localizedDescription = null;
+            } else if (localizedDescription.isEmpty()) {
+                this.localizedDescription = Optional.empty();
+            } else {
+                this.localizedDescription = Optional.of(localizedDescription.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The description to show a reader, in the language of the request when Whop has a current translation of <code>description</code> in that language. Otherwise the same as <code>description</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage localizedDescription(String localizedDescription) {
+            this.localizedDescription = Optional.ofNullable(localizedDescription);
+            return this;
+        }
+
+        /**
+         * <p>The description to show a reader, in the language of the request when Whop has a current translation of <code>description</code> in that language. Otherwise the same as <code>description</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "localized_description", nulls = Nulls.SKIP)
+        public _FinalStage localizedDescription(Optional<String> localizedDescription) {
+            this.localizedDescription = localizedDescription;
+            return this;
+        }
+
+        /**
          * <p>The address of the existing website this app was imported from, such as <code>https://shop.example.com</code>. <code>null</code> if the app was not imported from another site, or if the caller lacks the <code>developer:basic:read</code> permission on the app's account.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -2951,6 +3058,8 @@ public final class App {
                     importedFromUrl,
                     isAppStoreListed,
                     isWhopApp,
+                    localizedDescription,
+                    localizedName,
                     marketplaceStatus,
                     migratedFromWebsite,
                     name,
@@ -3006,6 +3115,8 @@ public final class App {
                     || key.equalsIgnoreCase("imported_from_url")
                     || key.equalsIgnoreCase("is_app_store_listed")
                     || key.equalsIgnoreCase("is_whop_app")
+                    || key.equalsIgnoreCase("localized_description")
+                    || key.equalsIgnoreCase("localized_name")
                     || key.equalsIgnoreCase("marketplace_status")
                     || key.equalsIgnoreCase("migrated_from_website")
                     || key.equalsIgnoreCase("name")
