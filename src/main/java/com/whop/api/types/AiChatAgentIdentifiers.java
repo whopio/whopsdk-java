@@ -14,6 +14,9 @@ public final class AiChatAgentIdentifiers {
     public static final AiChatAgentIdentifiers AUTOMATION_EDITOR =
             new AiChatAgentIdentifiers(Value.AUTOMATION_EDITOR, "automation_editor");
 
+    public static final AiChatAgentIdentifiers CUSTOMER_AGENT =
+            new AiChatAgentIdentifiers(Value.CUSTOMER_AGENT, "customer_agent");
+
     private final Value value;
 
     private final String string;
@@ -53,6 +56,8 @@ public final class AiChatAgentIdentifiers {
                 return visitor.visitSupport();
             case AUTOMATION_EDITOR:
                 return visitor.visitAutomationEditor();
+            case CUSTOMER_AGENT:
+                return visitor.visitCustomerAgent();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -68,6 +73,8 @@ public final class AiChatAgentIdentifiers {
                 return SUPPORT;
             case "automation_editor":
                 return AUTOMATION_EDITOR;
+            case "customer_agent":
+                return CUSTOMER_AGENT;
             default:
                 return new AiChatAgentIdentifiers(Value.UNKNOWN, value);
         }
@@ -80,6 +87,8 @@ public final class AiChatAgentIdentifiers {
 
         AUTOMATION_EDITOR,
 
+        CUSTOMER_AGENT,
+
         UNKNOWN
     }
 
@@ -89,6 +98,8 @@ public final class AiChatAgentIdentifiers {
         T visitSupport();
 
         T visitAutomationEditor();
+
+        T visitCustomerAgent();
 
         T visitUnknown(String unknownType);
     }
