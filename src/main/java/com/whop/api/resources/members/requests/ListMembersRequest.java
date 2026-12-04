@@ -18,6 +18,7 @@ import com.whop.api.resources.members.types.ListMembersRequestMembershipStatus;
 import com.whop.api.resources.members.types.ListMembersRequestMostRecentActionsItem;
 import com.whop.api.resources.members.types.ListMembersRequestOrder;
 import com.whop.api.resources.members.types.ListMembersRequestStatus;
+import com.whop.api.resources.members.types.ListMembersRequestSupportStatus;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -51,6 +52,8 @@ public final class ListMembersRequest {
     private final Optional<String> affiliateId;
 
     private final Optional<String> metadata;
+
+    private final Optional<ListMembersRequestSupportStatus> supportStatus;
 
     private final Optional<String> query;
 
@@ -87,6 +90,7 @@ public final class ListMembersRequest {
             Optional<ListMembersRequestMembershipStatus> membershipStatus,
             Optional<String> affiliateId,
             Optional<String> metadata,
+            Optional<ListMembersRequestSupportStatus> supportStatus,
             Optional<String> query,
             Optional<String> createdAfter,
             Optional<String> createdBefore,
@@ -110,6 +114,7 @@ public final class ListMembersRequest {
         this.membershipStatus = membershipStatus;
         this.affiliateId = affiliateId;
         this.metadata = metadata;
+        this.supportStatus = supportStatus;
         this.query = query;
         this.createdAfter = createdAfter;
         this.createdBefore = createdBefore;
@@ -220,6 +225,14 @@ public final class ListMembersRequest {
     }
 
     /**
+     * @return Only return customers whose support chat with the account is in this state. <code>needs_reply</code> means the customer wrote last and the chat is unresolved. <code>responded</code> means the team wrote last and the chat is unresolved. <code>resolved</code> means the chat was resolved. Combines with the other filters. Requires <code>support_chat:read</code>.
+     */
+    @JsonProperty("support_status")
+    public Optional<ListMembersRequestSupportStatus> getSupportStatus() {
+        return supportStatus;
+    }
+
+    /**
      * @return Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
      */
     @JsonProperty("query")
@@ -323,6 +336,7 @@ public final class ListMembersRequest {
                 && membershipStatus.equals(other.membershipStatus)
                 && affiliateId.equals(other.affiliateId)
                 && metadata.equals(other.metadata)
+                && supportStatus.equals(other.supportStatus)
                 && query.equals(other.query)
                 && createdAfter.equals(other.createdAfter)
                 && createdBefore.equals(other.createdBefore)
@@ -350,6 +364,7 @@ public final class ListMembersRequest {
                 this.membershipStatus,
                 this.affiliateId,
                 this.metadata,
+                this.supportStatus,
                 this.query,
                 this.createdAfter,
                 this.createdBefore,
@@ -397,6 +412,8 @@ public final class ListMembersRequest {
 
         private Optional<String> metadata = Optional.empty();
 
+        private Optional<ListMembersRequestSupportStatus> supportStatus = Optional.empty();
+
         private Optional<String> query = Optional.empty();
 
         private Optional<String> createdAfter = Optional.empty();
@@ -434,6 +451,7 @@ public final class ListMembersRequest {
             membershipStatus(other.getMembershipStatus());
             affiliateId(other.getAffiliateId());
             metadata(other.getMetadata());
+            supportStatus(other.getSupportStatus());
             query(other.getQuery());
             createdAfter(other.getCreatedAfter());
             createdBefore(other.getCreatedBefore());
@@ -646,6 +664,20 @@ public final class ListMembersRequest {
         }
 
         /**
+         * <p>Only return customers whose support chat with the account is in this state. <code>needs_reply</code> means the customer wrote last and the chat is unresolved. <code>responded</code> means the team wrote last and the chat is unresolved. <code>resolved</code> means the chat was resolved. Combines with the other filters. Requires <code>support_chat:read</code>.</p>
+         */
+        @JsonSetter(value = "support_status", nulls = Nulls.SKIP)
+        public Builder supportStatus(Optional<ListMembersRequestSupportStatus> supportStatus) {
+            this.supportStatus = supportStatus;
+            return this;
+        }
+
+        public Builder supportStatus(ListMembersRequestSupportStatus supportStatus) {
+            this.supportStatus = Optional.ofNullable(supportStatus);
+            return this;
+        }
+
+        /**
          * <p>Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.</p>
          */
         @JsonSetter(value = "query", nulls = Nulls.SKIP)
@@ -799,6 +831,7 @@ public final class ListMembersRequest {
                     membershipStatus,
                     affiliateId,
                     metadata,
+                    supportStatus,
                     query,
                     createdAfter,
                     createdBefore,
@@ -826,6 +859,7 @@ public final class ListMembersRequest {
                     || key.equalsIgnoreCase("membership_status")
                     || key.equalsIgnoreCase("affiliate_id")
                     || key.equalsIgnoreCase("metadata")
+                    || key.equalsIgnoreCase("support_status")
                     || key.equalsIgnoreCase("query")
                     || key.equalsIgnoreCase("created_after")
                     || key.equalsIgnoreCase("created_before")

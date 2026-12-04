@@ -1711,6 +1711,7 @@ src/main/java/com/whop/api/resources/members/types/ListMembersRequestMembershipS
 src/main/java/com/whop/api/resources/members/types/ListMembersRequestMostRecentActionsItem.java
 src/main/java/com/whop/api/resources/members/types/ListMembersRequestOrder.java
 src/main/java/com/whop/api/resources/members/types/ListMembersRequestStatus.java
+src/main/java/com/whop/api/resources/members/types/ListMembersRequestSupportStatus.java
 src/main/java/com/whop/api/resources/members/types/ListMembersResponse.java
 src/main/java/com/whop/api/resources/members/types/ListMembersResponsePageInfo.java
 src/main/java/com/whop/api/resources/members/types/PostMemberCreatedPayload.java
@@ -2795,6 +2796,14 @@ src/main/java/com/whop/api/resources/stats/AsyncRawStatsClient.java
 src/main/java/com/whop/api/resources/stats/AsyncStatsClient.java
 src/main/java/com/whop/api/resources/stats/RawStatsClient.java
 src/main/java/com/whop/api/resources/stats/StatsClient.java
+src/main/java/com/whop/api/resources/stats/cohorts/AsyncCohortsClient.java
+src/main/java/com/whop/api/resources/stats/cohorts/AsyncRawCohortsClient.java
+src/main/java/com/whop/api/resources/stats/cohorts/CohortsClient.java
+src/main/java/com/whop/api/resources/stats/cohorts/RawCohortsClient.java
+src/main/java/com/whop/api/resources/stats/cohorts/requests/BuildCohortsRequest.java
+src/main/java/com/whop/api/resources/stats/cohorts/types/BuildCohortsRequestInterval.java
+src/main/java/com/whop/api/resources/stats/cohorts/types/BuildCohortsRequestMode.java
+src/main/java/com/whop/api/resources/stats/cohorts/types/BuildCohortsResponse.java
 src/main/java/com/whop/api/resources/stats/reports/AsyncRawReportsClient.java
 src/main/java/com/whop/api/resources/stats/reports/AsyncReportsClient.java
 src/main/java/com/whop/api/resources/stats/reports/RawReportsClient.java
@@ -2869,6 +2878,8 @@ src/main/java/com/whop/api/resources/stats/timeseries/types/RetrieveTimeSeriesRe
 src/main/java/com/whop/api/resources/stats/types/ListStatsResponse.java
 src/main/java/com/whop/api/resources/stats/types/ListStatsResponseDataItem.java
 src/main/java/com/whop/api/resources/stats/types/ListStatsResponseDataItemAggregationsItem.java
+src/main/java/com/whop/api/resources/stats/types/ListStatsResponseDataItemCohortAnchorsItem.java
+src/main/java/com/whop/api/resources/stats/types/ListStatsResponseDataItemCohortAnchorsItemMode.java
 src/main/java/com/whop/api/resources/stats/types/ListStatsResponseDataItemPropertiesItem.java
 src/main/java/com/whop/api/resources/stats/types/ListStatsResponseDataItemUnit.java
 src/main/java/com/whop/api/resources/stats/types/RetrieveStatsRequestActivity.java
@@ -4772,6 +4783,9 @@ src/main/java/com/whop/api/types/SocialAccountParent.java
 src/main/java/com/whop/api/types/SocialAccountParentPlatform.java
 src/main/java/com/whop/api/types/SocialAccountPlatform.java
 src/main/java/com/whop/api/types/SpecificFeeOrigins.java
+src/main/java/com/whop/api/types/StatsCohorts.java
+src/main/java/com/whop/api/types/StatsCohortsCohortsItem.java
+src/main/java/com/whop/api/types/StatsCohortsCohortsItemPointsItem.java
 src/main/java/com/whop/api/types/StatsColumn.java
 src/main/java/com/whop/api/types/StatsColumnAggregation.java
 src/main/java/com/whop/api/types/StatsColumnType.java

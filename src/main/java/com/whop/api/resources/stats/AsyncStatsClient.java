@@ -7,6 +7,7 @@ import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.Suppliers;
 import com.whop.api.core.WhopApiHttpResponse;
+import com.whop.api.resources.stats.cohorts.AsyncCohortsClient;
 import com.whop.api.resources.stats.reports.AsyncReportsClient;
 import com.whop.api.resources.stats.requests.RetrieveStatsRequest;
 import com.whop.api.resources.stats.timeseries.AsyncTimeSeriesClient;
@@ -20,6 +21,8 @@ public class AsyncStatsClient {
 
     private final AsyncRawStatsClient rawClient;
 
+    protected final Supplier<AsyncCohortsClient> cohortsClient;
+
     protected final Supplier<AsyncReportsClient> reportsClient;
 
     protected final Supplier<AsyncTimeSeriesClient> timeSeriesClient;
@@ -27,6 +30,7 @@ public class AsyncStatsClient {
     public AsyncStatsClient(ClientOptions clientOptions) {
         this.clientOptions = clientOptions;
         this.rawClient = new AsyncRawStatsClient(clientOptions);
+        this.cohortsClient = Suppliers.memoize(() -> new AsyncCohortsClient(clientOptions));
         this.reportsClient = Suppliers.memoize(() -> new AsyncReportsClient(clientOptions));
         this.timeSeriesClient = Suppliers.memoize(() -> new AsyncTimeSeriesClient(clientOptions));
     }
@@ -39,7 +43,7 @@ public class AsyncStatsClient {
     }
 
     /**
-     * Lists the metrics that <code>GET /stats/time_series</code> and <code>GET /stats/reports</code> read, with the unit, intervals, aggregations, properties and modes of each.
+     * Lists the metrics that <code>GET /stats/time_series</code>, <code>GET /stats/reports</code> and <code>GET /stats/cohorts</code> read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
      */
     public CompletableFuture<ListStatsResponse> list() {
         CompletableFuture<WhopApiHttpResponse<ListStatsResponse>> rawFuture = this.rawClient.list();
@@ -53,7 +57,7 @@ public class AsyncStatsClient {
     }
 
     /**
-     * Lists the metrics that <code>GET /stats/time_series</code> and <code>GET /stats/reports</code> read, with the unit, intervals, aggregations, properties and modes of each.
+     * Lists the metrics that <code>GET /stats/time_series</code>, <code>GET /stats/reports</code> and <code>GET /stats/cohorts</code> read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
      */
     public CompletableFuture<ListStatsResponse> list(RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<ListStatsResponse>> rawFuture = this.rawClient.list(requestOptions);
@@ -95,6 +99,10 @@ public class AsyncStatsClient {
             }
         });
         return future;
+    }
+
+    public AsyncCohortsClient cohorts() {
+        return this.cohortsClient.get();
     }
 
     public AsyncReportsClient reports() {

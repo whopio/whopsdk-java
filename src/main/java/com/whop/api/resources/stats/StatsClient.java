@@ -6,6 +6,7 @@ package com.whop.api.resources.stats;
 import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.Suppliers;
+import com.whop.api.resources.stats.cohorts.CohortsClient;
 import com.whop.api.resources.stats.reports.ReportsClient;
 import com.whop.api.resources.stats.requests.RetrieveStatsRequest;
 import com.whop.api.resources.stats.timeseries.TimeSeriesClient;
@@ -18,6 +19,8 @@ public class StatsClient {
 
     private final RawStatsClient rawClient;
 
+    protected final Supplier<CohortsClient> cohortsClient;
+
     protected final Supplier<ReportsClient> reportsClient;
 
     protected final Supplier<TimeSeriesClient> timeSeriesClient;
@@ -25,6 +28,7 @@ public class StatsClient {
     public StatsClient(ClientOptions clientOptions) {
         this.clientOptions = clientOptions;
         this.rawClient = new RawStatsClient(clientOptions);
+        this.cohortsClient = Suppliers.memoize(() -> new CohortsClient(clientOptions));
         this.reportsClient = Suppliers.memoize(() -> new ReportsClient(clientOptions));
         this.timeSeriesClient = Suppliers.memoize(() -> new TimeSeriesClient(clientOptions));
     }
@@ -37,14 +41,14 @@ public class StatsClient {
     }
 
     /**
-     * Lists the metrics that <code>GET /stats/time_series</code> and <code>GET /stats/reports</code> read, with the unit, intervals, aggregations, properties and modes of each.
+     * Lists the metrics that <code>GET /stats/time_series</code>, <code>GET /stats/reports</code> and <code>GET /stats/cohorts</code> read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
      */
     public ListStatsResponse list() {
         return this.rawClient.list().body();
     }
 
     /**
-     * Lists the metrics that <code>GET /stats/time_series</code> and <code>GET /stats/reports</code> read, with the unit, intervals, aggregations, properties and modes of each.
+     * Lists the metrics that <code>GET /stats/time_series</code>, <code>GET /stats/reports</code> and <code>GET /stats/cohorts</code> read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
      */
     public ListStatsResponse list(RequestOptions requestOptions) {
         return this.rawClient.list(requestOptions).body();
@@ -62,6 +66,10 @@ public class StatsClient {
      */
     public RetrieveStatsResponse retrieve(String metric, RetrieveStatsRequest request, RequestOptions requestOptions) {
         return this.rawClient.retrieve(metric, request, requestOptions).body();
+    }
+
+    public CohortsClient cohorts() {
+        return this.cohortsClient.get();
     }
 
     public ReportsClient reports() {

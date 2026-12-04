@@ -104,6 +104,10 @@ public class AsyncRawMembersClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "metadata", request.getMetadata().get(), false);
         }
+        if (request.getSupportStatus().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "support_status", request.getSupportStatus().get(), false);
+        }
         if (request.getQuery().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "query", request.getQuery().get(), false);

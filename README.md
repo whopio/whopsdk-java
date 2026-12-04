@@ -77,16 +77,19 @@ A live read answers now and again each time its answer changes. `Whop` is a `Who
 import com.whop.api.Whop;
 import com.whop.api.WhopApiClient;
 import com.whop.api.live.LiveStream;
-import com.whop.api.resources.stats.reports.requests.BuildReportsRequest;
-import com.whop.api.resources.stats.reports.types.BuildReportsResponse;
+import com.whop.api.resources.stats.cohorts.requests.BuildCohortsRequest;
+import com.whop.api.resources.stats.cohorts.types.BuildCohortsRequestInterval;
+import com.whop.api.resources.stats.cohorts.types.BuildCohortsResponse;
 
 Whop whop = Whop.of(WhopApiClient.builder().token(apiKey).build());
-BuildReportsRequest request = BuildReportsRequest.builder()
+BuildCohortsRequest request = BuildCohortsRequest.builder()
         .metrics("<metrics>")
+        .anchor("<anchor>")
+        .interval(BuildCohortsRequestInterval.DAY)
         .build();
 
-try (LiveStream<BuildReportsResponse> answers = whop.stats().reports().watchBuild(request)) {
-    for (BuildReportsResponse answer : answers) {
+try (LiveStream<BuildCohortsResponse> answers = whop.stats().cohorts().watchBuild(request)) {
+    for (BuildCohortsResponse answer : answers) {
         System.out.println(answer);
     }
 }

@@ -28,6 +28,8 @@ import org.jetbrains.annotations.NotNull;
 public final class ListStatsResponseDataItem {
     private final List<ListStatsResponseDataItemAggregationsItem> aggregations;
 
+    private final List<ListStatsResponseDataItemCohortAnchorsItem> cohortAnchors;
+
     private final List<String> cumulativeWindows;
 
     private final Optional<String> description;
@@ -46,6 +48,7 @@ public final class ListStatsResponseDataItem {
 
     private ListStatsResponseDataItem(
             List<ListStatsResponseDataItemAggregationsItem> aggregations,
+            List<ListStatsResponseDataItemCohortAnchorsItem> cohortAnchors,
             List<String> cumulativeWindows,
             Optional<String> description,
             List<String> intervals,
@@ -55,6 +58,7 @@ public final class ListStatsResponseDataItem {
             ListStatsResponseDataItemUnit unit,
             Map<String, Object> additionalProperties) {
         this.aggregations = aggregations;
+        this.cohortAnchors = cohortAnchors;
         this.cumulativeWindows = cumulativeWindows;
         this.description = description;
         this.intervals = intervals;
@@ -71,6 +75,14 @@ public final class ListStatsResponseDataItem {
     @JsonProperty("aggregations")
     public List<ListStatsResponseDataItemAggregationsItem> getAggregations() {
         return aggregations;
+    }
+
+    /**
+     * @return Cohorts that <code>GET /stats/cohorts</code> builds from the metric. Empty when it builds none.
+     */
+    @JsonProperty("cohort_anchors")
+    public List<ListStatsResponseDataItemCohortAnchorsItem> getCohortAnchors() {
+        return cohortAnchors;
     }
 
     /**
@@ -151,6 +163,7 @@ public final class ListStatsResponseDataItem {
 
     private boolean equalTo(ListStatsResponseDataItem other) {
         return aggregations.equals(other.aggregations)
+                && cohortAnchors.equals(other.cohortAnchors)
                 && cumulativeWindows.equals(other.cumulativeWindows)
                 && description.equals(other.description)
                 && intervals.equals(other.intervals)
@@ -164,6 +177,7 @@ public final class ListStatsResponseDataItem {
     public int hashCode() {
         return Objects.hash(
                 this.aggregations,
+                this.cohortAnchors,
                 this.cumulativeWindows,
                 this.description,
                 this.intervals,
@@ -213,6 +227,15 @@ public final class ListStatsResponseDataItem {
         _FinalStage addAggregations(ListStatsResponseDataItemAggregationsItem aggregations);
 
         _FinalStage addAllAggregations(List<ListStatsResponseDataItemAggregationsItem> aggregations);
+
+        /**
+         * <p>Cohorts that <code>GET /stats/cohorts</code> builds from the metric. Empty when it builds none.</p>
+         */
+        _FinalStage cohortAnchors(List<ListStatsResponseDataItemCohortAnchorsItem> cohortAnchors);
+
+        _FinalStage addCohortAnchors(ListStatsResponseDataItemCohortAnchorsItem cohortAnchors);
+
+        _FinalStage addAllCohortAnchors(List<ListStatsResponseDataItemCohortAnchorsItem> cohortAnchors);
 
         /**
          * <p>Values of <code>window</code> that the metric takes. Empty when it takes none.</p>
@@ -276,6 +299,8 @@ public final class ListStatsResponseDataItem {
 
         private List<String> cumulativeWindows = new ArrayList<>();
 
+        private List<ListStatsResponseDataItemCohortAnchorsItem> cohortAnchors = new ArrayList<>();
+
         private List<ListStatsResponseDataItemAggregationsItem> aggregations = new ArrayList<>();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -285,6 +310,7 @@ public final class ListStatsResponseDataItem {
         @java.lang.Override
         public Builder from(ListStatsResponseDataItem other) {
             aggregations(other.getAggregations());
+            cohortAnchors(other.getCohortAnchors());
             cumulativeWindows(other.getCumulativeWindows());
             description(other.getDescription());
             intervals(other.getIntervals());
@@ -494,6 +520,41 @@ public final class ListStatsResponseDataItem {
         }
 
         /**
+         * <p>Cohorts that <code>GET /stats/cohorts</code> builds from the metric. Empty when it builds none.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllCohortAnchors(List<ListStatsResponseDataItemCohortAnchorsItem> cohortAnchors) {
+            if (cohortAnchors != null) {
+                this.cohortAnchors.addAll(cohortAnchors);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Cohorts that <code>GET /stats/cohorts</code> builds from the metric. Empty when it builds none.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addCohortAnchors(ListStatsResponseDataItemCohortAnchorsItem cohortAnchors) {
+            this.cohortAnchors.add(cohortAnchors);
+            return this;
+        }
+
+        /**
+         * <p>Cohorts that <code>GET /stats/cohorts</code> builds from the metric. Empty when it builds none.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "cohort_anchors", nulls = Nulls.SKIP)
+        public _FinalStage cohortAnchors(List<ListStatsResponseDataItemCohortAnchorsItem> cohortAnchors) {
+            this.cohortAnchors.clear();
+            if (cohortAnchors != null) {
+                this.cohortAnchors.addAll(cohortAnchors);
+            }
+            return this;
+        }
+
+        /**
          * <p>Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -532,6 +593,7 @@ public final class ListStatsResponseDataItem {
         public ListStatsResponseDataItem build() {
             return new ListStatsResponseDataItem(
                     aggregations,
+                    cohortAnchors,
                     cumulativeWindows,
                     description,
                     intervals,
@@ -545,6 +607,7 @@ public final class ListStatsResponseDataItem {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("aggregations")
+                    || key.equalsIgnoreCase("cohort_anchors")
                     || key.equalsIgnoreCase("cumulative_windows")
                     || key.equalsIgnoreCase("description")
                     || key.equalsIgnoreCase("intervals")

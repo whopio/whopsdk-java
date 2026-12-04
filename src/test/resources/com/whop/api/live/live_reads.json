@@ -3,6 +3,19 @@
     "root": "com.whop.api.Whop",
     "accessors": [
       "stats",
+      "cohorts"
+    ],
+    "client": "com.whop.api.resources.stats.cohorts.CohortsClient",
+    "live": "com.whop.api.resources.stats.cohorts.LiveCohortsClient",
+    "read": "build",
+    "watch": "watchBuild",
+    "waitFor": "waitForBuild",
+    "answer": "com.whop.api.resources.stats.cohorts.types.BuildCohortsResponse"
+  },
+  {
+    "root": "com.whop.api.Whop",
+    "accessors": [
+      "stats",
       "reports"
     ],
     "client": "com.whop.api.resources.stats.reports.ReportsClient",
