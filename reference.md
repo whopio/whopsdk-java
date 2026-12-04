@@ -37553,6 +37553,73 @@ client.recommendedActions().list(
 </dl>
 </details>
 
+<details><summary><code>client.recommendedActions.generate(request)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.recommendedActions().generate(
+    GenerateRecommendedActionsRequest
+        .builder()
+        .accountId("biz_xxxxxxxxxxxxxx")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `String` — The account to generate new actions for, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prompt:** `Optional<String>` — Why the account wants new actions, at most 500 characters. The new ones are generated considering it.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.recommendedActions.retrieve(id) -> RecommendedAction</code></summary>
 <dl>
 <dd>

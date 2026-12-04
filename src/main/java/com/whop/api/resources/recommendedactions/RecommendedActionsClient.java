@@ -8,6 +8,7 @@ import com.whop.api.core.RequestOptions;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.recommendedactions.requests.DismissRecommendedActionsRequest;
 import com.whop.api.resources.recommendedactions.requests.ExecuteRecommendedActionsRequest;
+import com.whop.api.resources.recommendedactions.requests.GenerateRecommendedActionsRequest;
 import com.whop.api.resources.recommendedactions.requests.ListRecommendedActionsRequest;
 import com.whop.api.resources.recommendedactions.requests.RetrieveRecommendedActionsRequest;
 import com.whop.api.resources.recommendedactions.requests.UpdateRecommendedActionsRequest;
@@ -57,6 +58,20 @@ public class RecommendedActionsClient {
     public SyncPagingIterable<RecommendedAction> list(
             ListRecommendedActionsRequest request, RequestOptions requestOptions) {
         return this.rawClient.list(request, requestOptions).body();
+    }
+
+    /**
+     * Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action.
+     */
+    public void generate(GenerateRecommendedActionsRequest request) {
+        this.rawClient.generate(request).body();
+    }
+
+    /**
+     * Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action.
+     */
+    public void generate(GenerateRecommendedActionsRequest request, RequestOptions requestOptions) {
+        this.rawClient.generate(request, requestOptions).body();
     }
 
     /**

@@ -9,6 +9,7 @@ import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.recommendedactions.requests.DismissRecommendedActionsRequest;
 import com.whop.api.resources.recommendedactions.requests.ExecuteRecommendedActionsRequest;
+import com.whop.api.resources.recommendedactions.requests.GenerateRecommendedActionsRequest;
 import com.whop.api.resources.recommendedactions.requests.ListRecommendedActionsRequest;
 import com.whop.api.resources.recommendedactions.requests.RetrieveRecommendedActionsRequest;
 import com.whop.api.resources.recommendedactions.requests.UpdateRecommendedActionsRequest;
@@ -88,6 +89,34 @@ public class AsyncRecommendedActionsClient {
                 this.rawClient.list(request, requestOptions);
         CompletableFuture<SyncPagingIterable<RecommendedAction>> future =
                 rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action.
+     */
+    public CompletableFuture<Void> generate(GenerateRecommendedActionsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<Void>> rawFuture = this.rawClient.generate(request);
+        CompletableFuture<Void> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action.
+     */
+    public CompletableFuture<Void> generate(GenerateRecommendedActionsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Void>> rawFuture = this.rawClient.generate(request, requestOptions);
+        CompletableFuture<Void> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

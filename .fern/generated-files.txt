@@ -2622,6 +2622,7 @@ src/main/java/com/whop/api/resources/recommendedactions/RawRecommendedActionsCli
 src/main/java/com/whop/api/resources/recommendedactions/RecommendedActionsClient.java
 src/main/java/com/whop/api/resources/recommendedactions/requests/DismissRecommendedActionsRequest.java
 src/main/java/com/whop/api/resources/recommendedactions/requests/ExecuteRecommendedActionsRequest.java
+src/main/java/com/whop/api/resources/recommendedactions/requests/GenerateRecommendedActionsRequest.java
 src/main/java/com/whop/api/resources/recommendedactions/requests/ListRecommendedActionsRequest.java
 src/main/java/com/whop/api/resources/recommendedactions/requests/RetrieveRecommendedActionsRequest.java
 src/main/java/com/whop/api/resources/recommendedactions/requests/UpdateRecommendedActionsRequest.java
