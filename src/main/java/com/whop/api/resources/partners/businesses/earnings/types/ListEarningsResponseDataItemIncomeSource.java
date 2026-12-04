@@ -32,6 +32,9 @@ public final class ListEarningsResponseDataItemIncomeSource {
     public static final ListEarningsResponseDataItemIncomeSource PARTNER_REWARD =
             new ListEarningsResponseDataItemIncomeSource(Value.PARTNER_REWARD, "partner_reward");
 
+    public static final ListEarningsResponseDataItemIncomeSource INVEST =
+            new ListEarningsResponseDataItemIncomeSource(Value.INVEST, "invest");
+
     public static final ListEarningsResponseDataItemIncomeSource COMMISSION_ADVANCE =
             new ListEarningsResponseDataItemIncomeSource(Value.COMMISSION_ADVANCE, "commission_advance");
 
@@ -87,6 +90,8 @@ public final class ListEarningsResponseDataItemIncomeSource {
                 return visitor.visitAdSpend();
             case PARTNER_REWARD:
                 return visitor.visitPartnerReward();
+            case INVEST:
+                return visitor.visitInvest();
             case COMMISSION_ADVANCE:
                 return visitor.visitCommissionAdvance();
             case ONBOARDING_REWARD:
@@ -116,6 +121,8 @@ public final class ListEarningsResponseDataItemIncomeSource {
                 return AD_SPEND;
             case "partner_reward":
                 return PARTNER_REWARD;
+            case "invest":
+                return INVEST;
             case "commission_advance":
                 return COMMISSION_ADVANCE;
             case "onboarding_reward":
@@ -146,6 +153,8 @@ public final class ListEarningsResponseDataItemIncomeSource {
 
         COMMISSION_ADVANCE,
 
+        INVEST,
+
         UNKNOWN
     }
 
@@ -169,6 +178,8 @@ public final class ListEarningsResponseDataItemIncomeSource {
         T visitVerifiedPartnerReferralPayback();
 
         T visitCommissionAdvance();
+
+        T visitInvest();
 
         T visitUnknown(String unknownType);
     }
