@@ -22,6 +22,9 @@ public final class RetrieveFinancialReportsResponseRowsItemGrouping {
     public static final RetrieveFinancialReportsResponseRowsItemGrouping AFFILIATES =
             new RetrieveFinancialReportsResponseRowsItemGrouping(Value.AFFILIATES, "affiliates");
 
+    public static final RetrieveFinancialReportsResponseRowsItemGrouping CARDS =
+            new RetrieveFinancialReportsResponseRowsItemGrouping(Value.CARDS, "cards");
+
     public static final RetrieveFinancialReportsResponseRowsItemGrouping OPERATIONAL_COSTS =
             new RetrieveFinancialReportsResponseRowsItemGrouping(Value.OPERATIONAL_COSTS, "operational_costs");
 
@@ -36,9 +39,6 @@ public final class RetrieveFinancialReportsResponseRowsItemGrouping {
 
     public static final RetrieveFinancialReportsResponseRowsItemGrouping SUBACCOUNTS =
             new RetrieveFinancialReportsResponseRowsItemGrouping(Value.SUBACCOUNTS, "subaccounts");
-
-    public static final RetrieveFinancialReportsResponseRowsItemGrouping LEVELS_POINTS =
-            new RetrieveFinancialReportsResponseRowsItemGrouping(Value.LEVELS_POINTS, "levels_points");
 
     public static final RetrieveFinancialReportsResponseRowsItemGrouping LEGACY =
             new RetrieveFinancialReportsResponseRowsItemGrouping(Value.LEGACY, "legacy");
@@ -70,8 +70,8 @@ public final class RetrieveFinancialReportsResponseRowsItemGrouping {
     public static final RetrieveFinancialReportsResponseRowsItemGrouping TRANSFERS =
             new RetrieveFinancialReportsResponseRowsItemGrouping(Value.TRANSFERS, "transfers");
 
-    public static final RetrieveFinancialReportsResponseRowsItemGrouping CARD_SPEND =
-            new RetrieveFinancialReportsResponseRowsItemGrouping(Value.CARD_SPEND, "card_spend");
+    public static final RetrieveFinancialReportsResponseRowsItemGrouping LEVELS =
+            new RetrieveFinancialReportsResponseRowsItemGrouping(Value.LEVELS, "levels");
 
     public static final RetrieveFinancialReportsResponseRowsItemGrouping BALANCE =
             new RetrieveFinancialReportsResponseRowsItemGrouping(Value.BALANCE, "balance");
@@ -141,6 +141,8 @@ public final class RetrieveFinancialReportsResponseRowsItemGrouping {
                 return visitor.visitDeposits();
             case AFFILIATES:
                 return visitor.visitAffiliates();
+            case CARDS:
+                return visitor.visitCards();
             case OPERATIONAL_COSTS:
                 return visitor.visitOperationalCosts();
             case INVEST:
@@ -151,8 +153,6 @@ public final class RetrieveFinancialReportsResponseRowsItemGrouping {
                 return visitor.visitFees();
             case SUBACCOUNTS:
                 return visitor.visitSubaccounts();
-            case LEVELS_POINTS:
-                return visitor.visitLevelsPoints();
             case LEGACY:
                 return visitor.visitLegacy();
             case MISC:
@@ -173,8 +173,8 @@ public final class RetrieveFinancialReportsResponseRowsItemGrouping {
                 return visitor.visitCapital();
             case TRANSFERS:
                 return visitor.visitTransfers();
-            case CARD_SPEND:
-                return visitor.visitCardSpend();
+            case LEVELS:
+                return visitor.visitLevels();
             case BALANCE:
                 return visitor.visitBalance();
             case OTHER:
@@ -210,6 +210,8 @@ public final class RetrieveFinancialReportsResponseRowsItemGrouping {
                 return DEPOSITS;
             case "affiliates":
                 return AFFILIATES;
+            case "cards":
+                return CARDS;
             case "operational_costs":
                 return OPERATIONAL_COSTS;
             case "invest":
@@ -220,8 +222,6 @@ public final class RetrieveFinancialReportsResponseRowsItemGrouping {
                 return FEES;
             case "subaccounts":
                 return SUBACCOUNTS;
-            case "levels_points":
-                return LEVELS_POINTS;
             case "legacy":
                 return LEGACY;
             case "misc":
@@ -242,8 +242,8 @@ public final class RetrieveFinancialReportsResponseRowsItemGrouping {
                 return CAPITAL;
             case "transfers":
                 return TRANSFERS;
-            case "card_spend":
-                return CARD_SPEND;
+            case "levels":
+                return LEVELS;
             case "balance":
                 return BALANCE;
             case "other":
@@ -280,7 +280,7 @@ public final class RetrieveFinancialReportsResponseRowsItemGrouping {
 
         CAPITAL,
 
-        CARD_SPEND,
+        CARDS,
 
         CLAWBACKS,
 
@@ -298,7 +298,7 @@ public final class RetrieveFinancialReportsResponseRowsItemGrouping {
 
         LEGACY,
 
-        LEVELS_POINTS,
+        LEVELS,
 
         MISC,
 
@@ -344,7 +344,7 @@ public final class RetrieveFinancialReportsResponseRowsItemGrouping {
 
         T visitCapital();
 
-        T visitCardSpend();
+        T visitCards();
 
         T visitClawbacks();
 
@@ -362,7 +362,7 @@ public final class RetrieveFinancialReportsResponseRowsItemGrouping {
 
         T visitLegacy();
 
-        T visitLevelsPoints();
+        T visitLevels();
 
         T visitMisc();
 
