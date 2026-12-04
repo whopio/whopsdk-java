@@ -272,7 +272,7 @@ public final class PostAdCampaignPaymentFailedPayloadData {
     }
 
     /**
-     * @return When the campaign next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the campaign, and runners must not deliver it. <code>null</code> when it has no schedule.
+     * @return When the campaign next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code> and Whop pauses the campaign. <code>null</code> when it has no schedule.
      */
     @JsonIgnore
     public Optional<String> getNextScheduleChangeAt() {
@@ -662,7 +662,7 @@ public final class PostAdCampaignPaymentFailedPayloadData {
         _FinalStage addAllIssues(List<AdPlatformIssue> issues);
 
         /**
-         * <p>When the campaign next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the campaign, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         * <p>When the campaign next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code> and Whop pauses the campaign. <code>null</code> when it has no schedule.</p>
          */
         _FinalStage nextScheduleChangeAt(Optional<String> nextScheduleChangeAt);
 
@@ -1070,7 +1070,7 @@ public final class PostAdCampaignPaymentFailedPayloadData {
         }
 
         /**
-         * <p>When the campaign next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the campaign, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         * <p>When the campaign next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code> and Whop pauses the campaign. <code>null</code> when it has no schedule.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1086,7 +1086,7 @@ public final class PostAdCampaignPaymentFailedPayloadData {
         }
 
         /**
-         * <p>When the campaign next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the campaign, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         * <p>When the campaign next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code> and Whop pauses the campaign. <code>null</code> when it has no schedule.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1096,7 +1096,7 @@ public final class PostAdCampaignPaymentFailedPayloadData {
         }
 
         /**
-         * <p>When the campaign next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the campaign, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         * <p>When the campaign next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code> and Whop pauses the campaign. <code>null</code> when it has no schedule.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "next_schedule_change_at", nulls = Nulls.SKIP)

@@ -766,7 +766,7 @@ public final class AdGroup {
     }
 
     /**
-     * @return When the ad group next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the ad group, and runners must not deliver it. <code>null</code> when it has no schedule.
+     * @return When the ad group next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code> and Whop pauses the ad group. <code>null</code> when it has no schedule.
      */
     @JsonIgnore
     public Optional<String> getNextScheduleChangeAt() {
@@ -1815,7 +1815,7 @@ public final class AdGroup {
         _FinalStage medium(Nullable<AdGroupMedium> medium);
 
         /**
-         * <p>When the ad group next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the ad group, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         * <p>When the ad group next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code> and Whop pauses the ad group. <code>null</code> when it has no schedule.</p>
          */
         _FinalStage nextScheduleChangeAt(Optional<String> nextScheduleChangeAt);
 
@@ -2824,7 +2824,7 @@ public final class AdGroup {
         }
 
         /**
-         * <p>When the ad group next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the ad group, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         * <p>When the ad group next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code> and Whop pauses the ad group. <code>null</code> when it has no schedule.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -2840,7 +2840,7 @@ public final class AdGroup {
         }
 
         /**
-         * <p>When the ad group next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the ad group, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         * <p>When the ad group next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code> and Whop pauses the ad group. <code>null</code> when it has no schedule.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -2850,7 +2850,7 @@ public final class AdGroup {
         }
 
         /**
-         * <p>When the ad group next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the ad group, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         * <p>When the ad group next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code> and Whop pauses the ad group. <code>null</code> when it has no schedule.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "next_schedule_change_at", nulls = Nulls.SKIP)
