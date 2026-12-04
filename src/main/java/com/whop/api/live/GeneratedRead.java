@@ -21,6 +21,11 @@ import okhttp3.ResponseBody;
 final class GeneratedRead<T> {
     static final String EVENT_STREAM = "text/event-stream";
 
+    /** The preference each connection sends: updates as JSON Patch where the server supports them. */
+    static final String PATCH_PREFERENCE = "stream-patch=\"application/json-patch+json\"";
+
+    private static final String PREFER = "Prefer";
+
     private static final MediaType JSON = MediaType.get("application/json");
 
     private final Live.Read<T> read;
@@ -60,7 +65,7 @@ final class GeneratedRead<T> {
         return transport;
     }
 
-    /** The request the read sends, asking for the event stream. */
+    /** The request the read sends, asking for the event stream and for its changes as JSON Patch. */
     Request streamRequest() {
         Request captured = null;
         try {
@@ -73,7 +78,11 @@ final class GeneratedRead<T> {
         if (captured == null) {
             throw new IllegalStateException("A live read must call one generated read and return its answer");
         }
-        return captured.newBuilder().header("Accept", EVENT_STREAM).build();
+        String prefer = String.join(", ", captured.headers(PREFER));
+        return captured.newBuilder()
+                .header("Accept", EVENT_STREAM)
+                .header(PREFER, prefer.isEmpty() ? PATCH_PREFERENCE : prefer + ", " + PATCH_PREFERENCE)
+                .build();
     }
 
     /** What the read makes of {@code response}: its answer, or the error it throws for it. */

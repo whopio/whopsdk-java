@@ -97,4 +97,6 @@ try (LiveStream<BuildCohortsResponse> answers = whop.stats().cohorts().watchBuil
 
 The stream reconnects on its own and ends when the read stops being live. `close()` from another thread ends the loop and closes the connection. `waitForBuild` takes the same parameters, then `until`, `failWhen` and `timeout`, and returns the first answer `until` accepts.
 
+`watch` asks the API to send only what changed and applies it, so each answer is still the whole answer.
+
 [Android and Maven setup](INSTALL.md) · [API reference](reference.md)

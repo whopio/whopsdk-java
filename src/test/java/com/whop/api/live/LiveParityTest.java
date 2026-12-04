@@ -3,6 +3,7 @@ package com.whop.api.live;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -40,7 +41,7 @@ import org.junit.jupiter.api.TestFactory;
 
 /**
  * Each live read's {@code watch} and {@code waitFor} take exactly the read's parameters, then their own options, and
- * send exactly the request the read sends, with {@code Accept: text/event-stream}.
+ * send exactly the request the read sends, with {@code Accept: text/event-stream} and the JSON Patch preference.
  *
  * <p>{@code live_reads.json} lists the live reads; the pipeline writes it from the spec. Each form of each read, and
  * its {@code watch} and {@code waitFor}, are called against one recording server with a sample for every parameter
@@ -174,12 +175,14 @@ class LiveParityTest {
 
             assertEquals(3, server.requests.size());
             EventServer.Recorded sent = server.request(0);
+            assertNull(sent.headers.get("Prefer"));
             for (EventServer.Recorded live : Arrays.asList(server.request(1), server.request(2))) {
                 assertEquals(sent.method, live.method);
                 assertEquals(sent.target, live.target);
                 assertEquals(sent.body, live.body);
-                assertEquals(withoutAccept(sent.headers), withoutAccept(live.headers));
+                assertEquals(withoutStreamHeaders(sent.headers), withoutStreamHeaders(live.headers));
                 assertEquals(Arrays.asList("text/event-stream"), live.headers.get("Accept"));
+                assertEquals(Arrays.asList(GeneratedRead.PATCH_PREFERENCE), live.headers.get("Prefer"));
             }
         }
     }
@@ -192,10 +195,11 @@ class LiveParityTest {
         }
     }
 
-    private static Map<String, List<String>> withoutAccept(Map<String, List<String>> headers) {
+    private static Map<String, List<String>> withoutStreamHeaders(Map<String, List<String>> headers) {
         Map<String, List<String>> rest = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
         rest.putAll(headers);
         rest.remove("Accept");
+        rest.remove("Prefer");
         return rest;
     }
 

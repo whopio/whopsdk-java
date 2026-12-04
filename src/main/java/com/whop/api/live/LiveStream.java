@@ -1,12 +1,15 @@
 package com.whop.api.live;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectReader;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.core.WhopApiApiException;
 import com.whop.api.core.WhopApiException;
 import java.io.IOException;
+import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.security.cert.CertificateException;
 import java.time.Duration;
@@ -15,6 +18,7 @@ import java.util.NoSuchElementException;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
+import java.util.regex.Pattern;
 import javax.net.ssl.SSLPeerUnverifiedException;
 import okhttp3.Call;
 import okhttp3.MediaType;
@@ -44,6 +48,14 @@ import okhttp3.ResponseBody;
  *   <li>a success that is not an event stream is the read's one answer, and the iteration ends after it.
  * </ul>
  *
+ * <p>Each connection asks for changes as JSON Patch ({@code Prefer: stream-patch="application/json-patch+json"}). A
+ * server that honors it sends the answer as a {@code stream.snapshot}, then each change as a {@code stream.patch}: an
+ * RFC 6902 operations array that applies to the answer the event before it built, its SSE {@code id} one past that
+ * event's. The stream applies each one and yields the whole patched answer, decoded as a snapshot is; a snapshot may
+ * still come at any time and replaces the answer. A server that does not honor the preference sends snapshots alone.
+ * A patch whose id does not follow the event before it, whose data is not JSON, or that cannot be applied is a drop
+ * ({@link LiveStreamOutOfSyncException}): the stream reconnects for a fresh snapshot.
+ *
  * <p>Reconnects back off as {@link LiveOptions} says: the first waits a random 0 to 1 second, each after it 1 second
  * doubling up to the maximum backoff, plus up to 25%; the count starts over after a connection that stayed open at
  * least 30 seconds.
@@ -57,9 +69,19 @@ public final class LiveStream<T> implements Iterator<T>, Iterable<T>, AutoClosea
 
     private static final String CLOSED_EVENT = "stream.closed";
 
+    private static final String PATCH_EVENT = "stream.patch";
+
     private static final String EVENT_FIELD = "event";
 
     private static final byte[] EMPTY_ERROR = "{}".getBytes(StandardCharsets.UTF_8);
+
+    private static final ObjectReader PATCH_READER =
+            ObjectMappers.JSON_MAPPER.reader().with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
+
+    private static final Pattern EVENT_ID = Pattern.compile("[0-9]+");
+
+    // The TypeScript runtime compares ids as JavaScript numbers, so an id past 2^53 - 1 follows nothing there.
+    private static final BigInteger LARGEST_EVENT_ID = BigInteger.valueOf((1L << 53) - 1);
 
     private final GeneratedRead<T> read;
 
@@ -88,6 +110,11 @@ public final class LiveStream<T> implements Iterator<T>, Iterable<T>, AutoClosea
     private Response response;
 
     private ServerSentEvents events;
+
+    // The answer this connection's events built so far, and the id of the event that built it.
+    private JsonNode held;
+
+    private String heldId;
 
     private boolean opened;
 
@@ -183,7 +210,11 @@ public final class LiveStream<T> implements Iterator<T>, Iterable<T>, AutoClosea
                     throw new LiveStreamEndedException();
                 }
                 if (event.name.equals(SNAPSHOT_EVENT)) {
-                    answer = snapshot(event.data);
+                    answer = snapshot(event);
+                    return true;
+                }
+                if (event.name.equals(PATCH_EVENT)) {
+                    answer = patched(event);
                     return true;
                 }
                 if (!event.name.equals(CLOSED_EVENT)) {
@@ -299,16 +330,69 @@ public final class LiveStream<T> implements Iterator<T>, Iterable<T>, AutoClosea
         return true;
     }
 
-    private T snapshot(String data) {
-        JsonNode snapshot = json(new ServerSentEvents.Event(SNAPSHOT_EVENT, data));
+    private T snapshot(ServerSentEvents.Event event) {
+        JsonNode snapshot = json(event);
         if (snapshot instanceof ObjectNode) {
             ((ObjectNode) snapshot).remove(EVENT_FIELD);
         }
+        return hold(snapshot, event);
+    }
+
+    /** The answer {@code event}'s patch makes of the one before it, which its id must follow by one. */
+    private T patched(ServerSentEvents.Event event) throws LiveStreamOutOfSyncException {
+        JsonNode operations = null;
+        JsonProcessingException unreadable = null;
         try {
-            return read.snapshot(ObjectMappers.JSON_MAPPER.writeValueAsBytes(snapshot));
+            operations = PATCH_READER.readTree(event.data);
         } catch (JsonProcessingException error) {
-            throw new WhopApiException("A " + SNAPSHOT_EVENT + " event could not be read", error);
+            unreadable = error;
         }
+        if (operations == null || operations.isMissingNode()) {
+            throw new LiveStreamOutOfSyncException(
+                    "The stream sent a " + PATCH_EVENT + " whose data is not JSON", unreadable);
+        }
+        if (held == null) {
+            throw new LiveStreamOutOfSyncException("The stream sent a " + PATCH_EVENT + " before any answer");
+        }
+        if (!follows(event.id, heldId)) {
+            throw new LiveStreamOutOfSyncException("The stream sent a " + PATCH_EVENT + " with id " + idOf(event.id)
+                    + " after the event with id " + idOf(heldId));
+        }
+        JsonNode patched;
+        try {
+            patched = JsonPatch.apply(held, operations);
+        } catch (JsonPatch.PatchException error) {
+            throw new LiveStreamOutOfSyncException(
+                    "The stream sent a " + PATCH_EVENT + " that does not apply to its answer", error);
+        }
+        return hold(patched, event);
+    }
+
+    private T hold(JsonNode answer, ServerSentEvents.Event event) {
+        T decoded;
+        try {
+            decoded = read.snapshot(ObjectMappers.JSON_MAPPER.writeValueAsBytes(answer));
+        } catch (JsonProcessingException error) {
+            throw new WhopApiException("A " + event.name + " event could not be read", error);
+        }
+        held = answer;
+        heldId = event.id;
+        return decoded;
+    }
+
+    private static boolean follows(String id, String previous) {
+        if (id == null
+                || previous == null
+                || !EVENT_ID.matcher(id).matches()
+                || !EVENT_ID.matcher(previous).matches()) {
+            return false;
+        }
+        BigInteger next = new BigInteger(id);
+        return next.compareTo(LARGEST_EVENT_ID) <= 0 && next.equals(new BigInteger(previous).add(BigInteger.ONE));
+    }
+
+    private static String idOf(String id) {
+        return id == null ? "(none)" : id;
     }
 
     private static JsonNode json(ServerSentEvents.Event event) {
@@ -371,6 +455,8 @@ public final class LiveStream<T> implements Iterator<T>, Iterable<T>, AutoClosea
 
     private synchronized void disconnect() {
         events = null;
+        held = null;
+        heldId = null;
         call = null;
         if (response != null) {
             response.close();

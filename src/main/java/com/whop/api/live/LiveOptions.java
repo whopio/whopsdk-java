@@ -33,7 +33,8 @@ public final class LiveOptions {
 
     /**
      * Called on the iterating thread with each drop before the reconnect: a network error, an idle or ended stream
-     * ({@link LiveStreamEndedException}), or the read's error for a 408, a 429 or a server error.
+     * ({@link LiveStreamEndedException}), a {@code stream.patch} the stream could not apply ({@link
+     * LiveStreamOutOfSyncException}), or the read's error for a 408, a 429 or a server error.
      */
     public Consumer<? super Exception> getOnDisconnect() {
         return onDisconnect;

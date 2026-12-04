@@ -35,6 +35,27 @@ class ServerSentEventsTest {
     }
 
     @Test
+    void carriesTheLastEventIdWhichAnEventWithoutOneKeeps() throws IOException {
+        ServerSentEvents events = new ServerSentEvents(new Buffer()
+                .writeUtf8("id: 1\nevent: a\ndata: 1\n\n")
+                .writeUtf8("event: b\ndata: 2\n\n")
+                .writeUtf8("id: 3\n\n")
+                .writeUtf8("event: c\ndata: 3\n\n")
+                .writeUtf8("id: 4\u0000\nevent: d\ndata: 4\n\n")
+                .writeUtf8("id\nevent: e\ndata: 5\n\n"));
+        List<String> read = new ArrayList<>();
+        for (ServerSentEvents.Event event = events.next(); event != null; event = events.next()) {
+            read.add(event.name + "@" + event.id);
+        }
+        assertEquals(Arrays.asList("a@1", "b@1", "c@3", "d@3", "e@"), read);
+    }
+
+    @Test
+    void startsWithNoEventId() throws IOException {
+        assertNull(new ServerSentEvents(new Buffer().writeUtf8("data: x\n\n")).next().id);
+    }
+
+    @Test
     void endsWithoutDispatchingAnUnfinishedEvent() throws IOException {
         ServerSentEvents events = new ServerSentEvents(new Buffer().writeUtf8("event: a\ndata: 1\n"));
         assertNull(events.next());

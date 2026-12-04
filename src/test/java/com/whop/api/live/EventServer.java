@@ -129,12 +129,26 @@ final class EventServer implements AutoCloseable {
                 + ",\"value\":1.5}]},\"event\":\"stream.snapshot\"}\n\n";
     }
 
+    /** A {@code stream.patch} event with SSE id {@code id}, its JSON written with single quotes for double. */
+    static String patch(int id, String operations) {
+        return "id: " + id + "\nevent: stream.patch\ndata: " + operations.replace('\'', '"') + "\n\n";
+    }
+
     static String closed(String reason, Integer status) {
         return "event: stream.closed\ndata: {\"reason\":\"" + reason + "\",\"status\":" + status + "}\n\n";
     }
 
     static String answer(int timestamp) {
         return "{\"data\":{\"points\":[{\"timestamp\":" + timestamp + ",\"value\":1.5}]}}";
+    }
+
+    /** {@code answer}, from a server that honors the JSON Patch preference. */
+    static Answer negotiated(Answer answer) {
+        return exchange -> {
+            exchange.getResponseHeaders().set("Preference-Applied", GeneratedRead.PATCH_PREFERENCE);
+            exchange.getResponseHeaders().set("Vary", "Prefer");
+            answer.answer(exchange);
+        };
     }
 
     /** An event stream of {@code frames}, which then ends. */

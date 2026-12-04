@@ -18,6 +18,8 @@ final class ServerSentEvents {
 
     private boolean skipsLineFeed;
 
+    private String lastEventId;
+
     ServerSentEvents(BufferedSource source) {
         this.source = source;
     }
@@ -27,9 +29,13 @@ final class ServerSentEvents {
 
         final String data;
 
-        Event(String name, String data) {
+        /** The stream's last event id as of this event: an event without an {@code id} field keeps the one before. */
+        final String id;
+
+        Event(String name, String data, String id) {
             this.name = name;
             this.data = data;
+            this.id = id;
         }
     }
 
@@ -44,7 +50,7 @@ final class ServerSentEvents {
             }
             if (line.isEmpty()) {
                 if (!data.isEmpty()) {
-                    return new Event(name.isEmpty() ? "message" : name, String.join("\n", data));
+                    return new Event(name.isEmpty() ? "message" : name, String.join("\n", data), lastEventId);
                 }
                 name = "";
                 continue;
@@ -62,6 +68,8 @@ final class ServerSentEvents {
                 name = value;
             } else if (field.equals("data")) {
                 data.add(value);
+            } else if (field.equals("id") && value.indexOf('\0') < 0) {
+                lastEventId = value;
             }
         }
     }
