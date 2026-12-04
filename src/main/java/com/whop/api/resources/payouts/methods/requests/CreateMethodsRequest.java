@@ -82,7 +82,7 @@ public final class CreateMethodsRequest {
     }
 
     /**
-     * @return The supported payout method's required field values, keyed by field id. List them with <code>GET /payouts/supported_methods?supported_payout_method_id=...</code>. Field ids are stable <code>fld_</code> identifiers you may hardcode. They never change for a given field. Card-number fields require a Basis Theory token id. Other fields retain their documented required-field formats. For a U.S. bank routing-number field, a raw nine-digit value must also pass the ABA checksum. A validation failure returns the method's full required_fields schema alongside the error. Required whenever the account details are supplied directly.
+     * @return The supported payout method's required field values, keyed by field id. List them with <code>GET /payouts/supported_methods?supported_payout_method_id=...</code>. Field ids are stable <code>fld_</code> identifiers you may hardcode. They never change for a given field. Card-number fields require a Basis Theory token id. Other fields retain their documented required-field formats. For a U.S. bank routing-number field, a raw nine-digit value must also pass the ABA checksum. A validation failure returns the method's full required_fields schema alongside the error. Required whenever the account details are supplied directly. For bank accounts without <code>recipient</code>, <code>fld_bank_account_name</code> must match the verified account holder or business name.
      */
     @JsonProperty("fields")
     public Optional<Map<String, String>> getFields() {
@@ -214,7 +214,7 @@ public final class CreateMethodsRequest {
         _FinalStage destinationCurrency(String destinationCurrency);
 
         /**
-         * <p>The supported payout method's required field values, keyed by field id. List them with <code>GET /payouts/supported_methods?supported_payout_method_id=...</code>. Field ids are stable <code>fld_</code> identifiers you may hardcode. They never change for a given field. Card-number fields require a Basis Theory token id. Other fields retain their documented required-field formats. For a U.S. bank routing-number field, a raw nine-digit value must also pass the ABA checksum. A validation failure returns the method's full required_fields schema alongside the error. Required whenever the account details are supplied directly.</p>
+         * <p>The supported payout method's required field values, keyed by field id. List them with <code>GET /payouts/supported_methods?supported_payout_method_id=...</code>. Field ids are stable <code>fld_</code> identifiers you may hardcode. They never change for a given field. Card-number fields require a Basis Theory token id. Other fields retain their documented required-field formats. For a U.S. bank routing-number field, a raw nine-digit value must also pass the ABA checksum. A validation failure returns the method's full required_fields schema alongside the error. Required whenever the account details are supplied directly. For bank accounts without <code>recipient</code>, <code>fld_bank_account_name</code> must match the verified account holder or business name.</p>
          */
         _FinalStage fields(Optional<Map<String, String>> fields);
 
@@ -407,7 +407,7 @@ public final class CreateMethodsRequest {
         }
 
         /**
-         * <p>The supported payout method's required field values, keyed by field id. List them with <code>GET /payouts/supported_methods?supported_payout_method_id=...</code>. Field ids are stable <code>fld_</code> identifiers you may hardcode. They never change for a given field. Card-number fields require a Basis Theory token id. Other fields retain their documented required-field formats. For a U.S. bank routing-number field, a raw nine-digit value must also pass the ABA checksum. A validation failure returns the method's full required_fields schema alongside the error. Required whenever the account details are supplied directly.</p>
+         * <p>The supported payout method's required field values, keyed by field id. List them with <code>GET /payouts/supported_methods?supported_payout_method_id=...</code>. Field ids are stable <code>fld_</code> identifiers you may hardcode. They never change for a given field. Card-number fields require a Basis Theory token id. Other fields retain their documented required-field formats. For a U.S. bank routing-number field, a raw nine-digit value must also pass the ABA checksum. A validation failure returns the method's full required_fields schema alongside the error. Required whenever the account details are supplied directly. For bank accounts without <code>recipient</code>, <code>fld_bank_account_name</code> must match the verified account holder or business name.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -417,7 +417,7 @@ public final class CreateMethodsRequest {
         }
 
         /**
-         * <p>The supported payout method's required field values, keyed by field id. List them with <code>GET /payouts/supported_methods?supported_payout_method_id=...</code>. Field ids are stable <code>fld_</code> identifiers you may hardcode. They never change for a given field. Card-number fields require a Basis Theory token id. Other fields retain their documented required-field formats. For a U.S. bank routing-number field, a raw nine-digit value must also pass the ABA checksum. A validation failure returns the method's full required_fields schema alongside the error. Required whenever the account details are supplied directly.</p>
+         * <p>The supported payout method's required field values, keyed by field id. List them with <code>GET /payouts/supported_methods?supported_payout_method_id=...</code>. Field ids are stable <code>fld_</code> identifiers you may hardcode. They never change for a given field. Card-number fields require a Basis Theory token id. Other fields retain their documented required-field formats. For a U.S. bank routing-number field, a raw nine-digit value must also pass the ABA checksum. A validation failure returns the method's full required_fields schema alongside the error. Required whenever the account details are supplied directly. For bank accounts without <code>recipient</code>, <code>fld_bank_account_name</code> must match the verified account holder or business name.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "fields", nulls = Nulls.SKIP)

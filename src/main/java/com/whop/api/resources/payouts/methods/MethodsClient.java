@@ -62,14 +62,14 @@ public class MethodsClient {
     }
 
     /**
-     * Saves a bank account, wallet, or crypto address an account or user can pay out to, from a method listed by <code>GET /payouts/supported_methods</code>. Sensitive details are vaulted in transit and never stored raw.
+     * Saves a bank account, wallet, or crypto address an account or user can pay out to, from a method listed by <code>GET /payouts/supported_methods</code>. Sensitive details are vaulted in transit and never stored raw. Without <code>recipient</code>, the destination must belong to the verified payout account holder. Withdrawing to a third-party account can trigger a compliance hold. Pass <code>recipient</code> to save a bank method for a third party.
      */
     public CreateMethodsResponse create(CreateMethodsRequest request) {
         return this.rawClient.create(request).body();
     }
 
     /**
-     * Saves a bank account, wallet, or crypto address an account or user can pay out to, from a method listed by <code>GET /payouts/supported_methods</code>. Sensitive details are vaulted in transit and never stored raw.
+     * Saves a bank account, wallet, or crypto address an account or user can pay out to, from a method listed by <code>GET /payouts/supported_methods</code>. Sensitive details are vaulted in transit and never stored raw. Without <code>recipient</code>, the destination must belong to the verified payout account holder. Withdrawing to a third-party account can trigger a compliance hold. Pass <code>recipient</code> to save a bank method for a third party.
      */
     public CreateMethodsResponse create(CreateMethodsRequest request, RequestOptions requestOptions) {
         return this.rawClient.create(request, requestOptions).body();
