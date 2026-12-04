@@ -55,6 +55,12 @@ public final class AccountPreferences {
 
     private final Optional<CustomerTrackingPreferences> customerTracking;
 
+    private final boolean disputeAlertAutoRefundLocked;
+
+    private final int disputeAlertAutoRefundMinimumUsd;
+
+    private final int disputeAlertAutoRefundThresholdUsd;
+
     private final boolean disputeFighterEnabled;
 
     private final boolean economicIntelligence;
@@ -112,6 +118,9 @@ public final class AccountPreferences {
             boolean cardsNotifications,
             Optional<Boolean> coversSubaccountNegativeBalances,
             Optional<CustomerTrackingPreferences> customerTracking,
+            boolean disputeAlertAutoRefundLocked,
+            int disputeAlertAutoRefundMinimumUsd,
+            int disputeAlertAutoRefundThresholdUsd,
             boolean disputeFighterEnabled,
             boolean economicIntelligence,
             boolean economicIntelligenceAutoRenew,
@@ -147,6 +156,9 @@ public final class AccountPreferences {
         this.cardsNotifications = cardsNotifications;
         this.coversSubaccountNegativeBalances = coversSubaccountNegativeBalances;
         this.customerTracking = customerTracking;
+        this.disputeAlertAutoRefundLocked = disputeAlertAutoRefundLocked;
+        this.disputeAlertAutoRefundMinimumUsd = disputeAlertAutoRefundMinimumUsd;
+        this.disputeAlertAutoRefundThresholdUsd = disputeAlertAutoRefundThresholdUsd;
         this.disputeFighterEnabled = disputeFighterEnabled;
         this.economicIntelligence = economicIntelligence;
         this.economicIntelligenceAutoRenew = economicIntelligenceAutoRenew;
@@ -286,6 +298,30 @@ public final class AccountPreferences {
             return Optional.empty();
         }
         return customerTracking;
+    }
+
+    /**
+     * @return Whether Whop has locked <code>dispute_alert_auto_refund_threshold_usd</code>, so the account cannot change it.
+     */
+    @JsonProperty("dispute_alert_auto_refund_locked")
+    public boolean getDisputeAlertAutoRefundLocked() {
+        return disputeAlertAutoRefundLocked;
+    }
+
+    /**
+     * @return The lowest <code>dispute_alert_auto_refund_threshold_usd</code> the account can set. It is higher for accounts under 60 days old.
+     */
+    @JsonProperty("dispute_alert_auto_refund_minimum_usd")
+    public int getDisputeAlertAutoRefundMinimumUsd() {
+        return disputeAlertAutoRefundMinimumUsd;
+    }
+
+    /**
+     * @return Dispute alerts on payments up to this amount in USD are refunded automatically. Equals <code>dispute_alert_auto_refund_minimum_usd</code> until the account sets its own.
+     */
+    @JsonProperty("dispute_alert_auto_refund_threshold_usd")
+    public int getDisputeAlertAutoRefundThresholdUsd() {
+        return disputeAlertAutoRefundThresholdUsd;
     }
 
     /**
@@ -567,6 +603,9 @@ public final class AccountPreferences {
                 && cardsNotifications == other.cardsNotifications
                 && coversSubaccountNegativeBalances.equals(other.coversSubaccountNegativeBalances)
                 && customerTracking.equals(other.customerTracking)
+                && disputeAlertAutoRefundLocked == other.disputeAlertAutoRefundLocked
+                && disputeAlertAutoRefundMinimumUsd == other.disputeAlertAutoRefundMinimumUsd
+                && disputeAlertAutoRefundThresholdUsd == other.disputeAlertAutoRefundThresholdUsd
                 && disputeFighterEnabled == other.disputeFighterEnabled
                 && economicIntelligence == other.economicIntelligence
                 && economicIntelligenceAutoRenew == other.economicIntelligenceAutoRenew
@@ -606,6 +645,9 @@ public final class AccountPreferences {
                 this.cardsNotifications,
                 this.coversSubaccountNegativeBalances,
                 this.customerTracking,
+                this.disputeAlertAutoRefundLocked,
+                this.disputeAlertAutoRefundMinimumUsd,
+                this.disputeAlertAutoRefundThresholdUsd,
                 this.disputeFighterEnabled,
                 this.economicIntelligence,
                 this.economicIntelligenceAutoRenew,
@@ -692,7 +734,28 @@ public final class AccountPreferences {
         /**
          * <p>Whether Whop Card notifications reach this account's team. <code>true</code> by default, including when the account has no cards balance. Set it to <code>false</code> to stop every card email and push notification for the account — application status, verification and action-required alerts, card-ready alerts, declines, large charges, and cashback summaries. Cardholder onboarding invitations still send, because they carry the only link an invited cardholder can onboard with. Requesting a card is rejected while notifications are off, since the request reaches nobody. Cards on personal accounts are unaffected.</p>
          */
-        DisputeFighterEnabledStage cardsNotifications(boolean cardsNotifications);
+        DisputeAlertAutoRefundLockedStage cardsNotifications(boolean cardsNotifications);
+    }
+
+    public interface DisputeAlertAutoRefundLockedStage {
+        /**
+         * <p>Whether Whop has locked <code>dispute_alert_auto_refund_threshold_usd</code>, so the account cannot change it.</p>
+         */
+        DisputeAlertAutoRefundMinimumUsdStage disputeAlertAutoRefundLocked(boolean disputeAlertAutoRefundLocked);
+    }
+
+    public interface DisputeAlertAutoRefundMinimumUsdStage {
+        /**
+         * <p>The lowest <code>dispute_alert_auto_refund_threshold_usd</code> the account can set. It is higher for accounts under 60 days old.</p>
+         */
+        DisputeAlertAutoRefundThresholdUsdStage disputeAlertAutoRefundMinimumUsd(int disputeAlertAutoRefundMinimumUsd);
+    }
+
+    public interface DisputeAlertAutoRefundThresholdUsdStage {
+        /**
+         * <p>Dispute alerts on payments up to this amount in USD are refunded automatically. Equals <code>dispute_alert_auto_refund_minimum_usd</code> until the account sets its own.</p>
+         */
+        DisputeFighterEnabledStage disputeAlertAutoRefundThresholdUsd(int disputeAlertAutoRefundThresholdUsd);
     }
 
     public interface DisputeFighterEnabledStage {
@@ -927,6 +990,9 @@ public final class AccountPreferences {
                     CardSurchargeStage,
                     CardsAutoTopUpStage,
                     CardsNotificationsStage,
+                    DisputeAlertAutoRefundLockedStage,
+                    DisputeAlertAutoRefundMinimumUsdStage,
+                    DisputeAlertAutoRefundThresholdUsdStage,
                     DisputeFighterEnabledStage,
                     EconomicIntelligenceStage,
                     EconomicIntelligenceAutoRenewStage,
@@ -952,6 +1018,12 @@ public final class AccountPreferences {
         private boolean cardsAutoTopUp;
 
         private boolean cardsNotifications;
+
+        private boolean disputeAlertAutoRefundLocked;
+
+        private int disputeAlertAutoRefundMinimumUsd;
+
+        private int disputeAlertAutoRefundThresholdUsd;
 
         private boolean disputeFighterEnabled;
 
@@ -1026,6 +1098,9 @@ public final class AccountPreferences {
             cardsNotifications(other.getCardsNotifications());
             coversSubaccountNegativeBalances(other.getCoversSubaccountNegativeBalances());
             customerTracking(other.getCustomerTracking());
+            disputeAlertAutoRefundLocked(other.getDisputeAlertAutoRefundLocked());
+            disputeAlertAutoRefundMinimumUsd(other.getDisputeAlertAutoRefundMinimumUsd());
+            disputeAlertAutoRefundThresholdUsd(other.getDisputeAlertAutoRefundThresholdUsd());
             disputeFighterEnabled(other.getDisputeFighterEnabled());
             economicIntelligence(other.getEconomicIntelligence());
             economicIntelligenceAutoRenew(other.getEconomicIntelligenceAutoRenew());
@@ -1134,8 +1209,43 @@ public final class AccountPreferences {
          */
         @java.lang.Override
         @JsonSetter("cards_notifications")
-        public DisputeFighterEnabledStage cardsNotifications(boolean cardsNotifications) {
+        public DisputeAlertAutoRefundLockedStage cardsNotifications(boolean cardsNotifications) {
             this.cardsNotifications = cardsNotifications;
+            return this;
+        }
+
+        /**
+         * <p>Whether Whop has locked <code>dispute_alert_auto_refund_threshold_usd</code>, so the account cannot change it.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("dispute_alert_auto_refund_locked")
+        public DisputeAlertAutoRefundMinimumUsdStage disputeAlertAutoRefundLocked(
+                boolean disputeAlertAutoRefundLocked) {
+            this.disputeAlertAutoRefundLocked = disputeAlertAutoRefundLocked;
+            return this;
+        }
+
+        /**
+         * <p>The lowest <code>dispute_alert_auto_refund_threshold_usd</code> the account can set. It is higher for accounts under 60 days old.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("dispute_alert_auto_refund_minimum_usd")
+        public DisputeAlertAutoRefundThresholdUsdStage disputeAlertAutoRefundMinimumUsd(
+                int disputeAlertAutoRefundMinimumUsd) {
+            this.disputeAlertAutoRefundMinimumUsd = disputeAlertAutoRefundMinimumUsd;
+            return this;
+        }
+
+        /**
+         * <p>Dispute alerts on payments up to this amount in USD are refunded automatically. Equals <code>dispute_alert_auto_refund_minimum_usd</code> until the account sets its own.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("dispute_alert_auto_refund_threshold_usd")
+        public DisputeFighterEnabledStage disputeAlertAutoRefundThresholdUsd(int disputeAlertAutoRefundThresholdUsd) {
+            this.disputeAlertAutoRefundThresholdUsd = disputeAlertAutoRefundThresholdUsd;
             return this;
         }
 
@@ -1842,6 +1952,9 @@ public final class AccountPreferences {
                     cardsNotifications,
                     coversSubaccountNegativeBalances,
                     customerTracking,
+                    disputeAlertAutoRefundLocked,
+                    disputeAlertAutoRefundMinimumUsd,
+                    disputeAlertAutoRefundThresholdUsd,
                     disputeFighterEnabled,
                     economicIntelligence,
                     economicIntelligenceAutoRenew,
@@ -1881,6 +1994,9 @@ public final class AccountPreferences {
                     || key.equalsIgnoreCase("cards_notifications")
                     || key.equalsIgnoreCase("covers_subaccount_negative_balances")
                     || key.equalsIgnoreCase("customer_tracking")
+                    || key.equalsIgnoreCase("dispute_alert_auto_refund_locked")
+                    || key.equalsIgnoreCase("dispute_alert_auto_refund_minimum_usd")
+                    || key.equalsIgnoreCase("dispute_alert_auto_refund_threshold_usd")
                     || key.equalsIgnoreCase("dispute_fighter_enabled")
                     || key.equalsIgnoreCase("economic_intelligence")
                     || key.equalsIgnoreCase("economic_intelligence_auto_renew")
