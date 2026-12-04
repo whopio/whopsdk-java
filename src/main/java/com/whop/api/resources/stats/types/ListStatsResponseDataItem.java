@@ -38,6 +38,10 @@ public final class ListStatsResponseDataItem {
 
     private final String key;
 
+    private final boolean live;
+
+    private final List<ListStatsResponseDataItemModeParamsItem> modeParams;
+
     private final List<String> modes;
 
     private final List<ListStatsResponseDataItemPropertiesItem> properties;
@@ -53,6 +57,8 @@ public final class ListStatsResponseDataItem {
             Optional<String> description,
             List<String> intervals,
             String key,
+            boolean live,
+            List<ListStatsResponseDataItemModeParamsItem> modeParams,
             List<String> modes,
             List<ListStatsResponseDataItemPropertiesItem> properties,
             ListStatsResponseDataItemUnit unit,
@@ -63,6 +69,8 @@ public final class ListStatsResponseDataItem {
         this.description = description;
         this.intervals = intervals;
         this.key = key;
+        this.live = live;
+        this.modeParams = modeParams;
         this.modes = modes;
         this.properties = properties;
         this.unit = unit;
@@ -121,6 +129,22 @@ public final class ListStatsResponseDataItem {
     }
 
     /**
+     * @return Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With <code>breakdown_by</code> or the <code>average</code> aggregation, a live update reads the values again after a change.
+     */
+    @JsonProperty("live")
+    public boolean getLive() {
+        return live;
+    }
+
+    /**
+     * @return Params that each value of <code>mode</code> takes to name whose figures a read covers.
+     */
+    @JsonProperty("mode_params")
+    public List<ListStatsResponseDataItemModeParamsItem> getModeParams() {
+        return modeParams;
+    }
+
+    /**
      * @return Values of <code>mode</code> that the metric takes.
      */
     @JsonProperty("modes")
@@ -129,7 +153,7 @@ public final class ListStatsResponseDataItem {
     }
 
     /**
-     * @return Properties that filter the metric or break it down.
+     * @return Properties that filter the metric or break it down. A filter by one property with a breakdown by another can return a 400 error.
      */
     @JsonProperty("properties")
     public List<ListStatsResponseDataItemPropertiesItem> getProperties() {
@@ -168,6 +192,8 @@ public final class ListStatsResponseDataItem {
                 && description.equals(other.description)
                 && intervals.equals(other.intervals)
                 && key.equals(other.key)
+                && live == other.live
+                && modeParams.equals(other.modeParams)
                 && modes.equals(other.modes)
                 && properties.equals(other.properties)
                 && unit.equals(other.unit);
@@ -182,6 +208,8 @@ public final class ListStatsResponseDataItem {
                 this.description,
                 this.intervals,
                 this.key,
+                this.live,
+                this.modeParams,
                 this.modes,
                 this.properties,
                 this.unit);
@@ -200,9 +228,16 @@ public final class ListStatsResponseDataItem {
         /**
          * <p>Key of the metric. Pass it in <code>metrics</code>.</p>
          */
-        UnitStage key(@NotNull String key);
+        LiveStage key(@NotNull String key);
 
         Builder from(ListStatsResponseDataItem other);
+    }
+
+    public interface LiveStage {
+        /**
+         * <p>Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With <code>breakdown_by</code> or the <code>average</code> aggregation, a live update reads the values again after a change.</p>
+         */
+        UnitStage live(boolean live);
     }
 
     public interface UnitStage {
@@ -265,6 +300,15 @@ public final class ListStatsResponseDataItem {
         _FinalStage addAllIntervals(List<String> intervals);
 
         /**
+         * <p>Params that each value of <code>mode</code> takes to name whose figures a read covers.</p>
+         */
+        _FinalStage modeParams(List<ListStatsResponseDataItemModeParamsItem> modeParams);
+
+        _FinalStage addModeParams(ListStatsResponseDataItemModeParamsItem modeParams);
+
+        _FinalStage addAllModeParams(List<ListStatsResponseDataItemModeParamsItem> modeParams);
+
+        /**
          * <p>Values of <code>mode</code> that the metric takes.</p>
          */
         _FinalStage modes(List<String> modes);
@@ -274,7 +318,7 @@ public final class ListStatsResponseDataItem {
         _FinalStage addAllModes(List<String> modes);
 
         /**
-         * <p>Properties that filter the metric or break it down.</p>
+         * <p>Properties that filter the metric or break it down. A filter by one property with a breakdown by another can return a 400 error.</p>
          */
         _FinalStage properties(List<ListStatsResponseDataItemPropertiesItem> properties);
 
@@ -284,14 +328,18 @@ public final class ListStatsResponseDataItem {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements KeyStage, UnitStage, _FinalStage {
+    public static final class Builder implements KeyStage, LiveStage, UnitStage, _FinalStage {
         private String key;
+
+        private boolean live;
 
         private ListStatsResponseDataItemUnit unit;
 
         private List<ListStatsResponseDataItemPropertiesItem> properties = new ArrayList<>();
 
         private List<String> modes = new ArrayList<>();
+
+        private List<ListStatsResponseDataItemModeParamsItem> modeParams = new ArrayList<>();
 
         private List<String> intervals = new ArrayList<>();
 
@@ -315,6 +363,8 @@ public final class ListStatsResponseDataItem {
             description(other.getDescription());
             intervals(other.getIntervals());
             key(other.getKey());
+            live(other.getLive());
+            modeParams(other.getModeParams());
             modes(other.getModes());
             properties(other.getProperties());
             unit(other.getUnit());
@@ -327,8 +377,19 @@ public final class ListStatsResponseDataItem {
          */
         @java.lang.Override
         @JsonSetter("key")
-        public UnitStage key(@NotNull String key) {
+        public LiveStage key(@NotNull String key) {
             this.key = Objects.requireNonNull(key, "key must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With <code>breakdown_by</code> or the <code>average</code> aggregation, a live update reads the values again after a change.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("live")
+        public UnitStage live(boolean live) {
+            this.live = live;
             return this;
         }
 
@@ -344,7 +405,7 @@ public final class ListStatsResponseDataItem {
         }
 
         /**
-         * <p>Properties that filter the metric or break it down.</p>
+         * <p>Properties that filter the metric or break it down. A filter by one property with a breakdown by another can return a 400 error.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -356,7 +417,7 @@ public final class ListStatsResponseDataItem {
         }
 
         /**
-         * <p>Properties that filter the metric or break it down.</p>
+         * <p>Properties that filter the metric or break it down. A filter by one property with a breakdown by another can return a 400 error.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -366,7 +427,7 @@ public final class ListStatsResponseDataItem {
         }
 
         /**
-         * <p>Properties that filter the metric or break it down.</p>
+         * <p>Properties that filter the metric or break it down. A filter by one property with a breakdown by another can return a 400 error.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "properties", nulls = Nulls.SKIP)
@@ -409,6 +470,41 @@ public final class ListStatsResponseDataItem {
             this.modes.clear();
             if (modes != null) {
                 this.modes.addAll(modes);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Params that each value of <code>mode</code> takes to name whose figures a read covers.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllModeParams(List<ListStatsResponseDataItemModeParamsItem> modeParams) {
+            if (modeParams != null) {
+                this.modeParams.addAll(modeParams);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Params that each value of <code>mode</code> takes to name whose figures a read covers.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addModeParams(ListStatsResponseDataItemModeParamsItem modeParams) {
+            this.modeParams.add(modeParams);
+            return this;
+        }
+
+        /**
+         * <p>Params that each value of <code>mode</code> takes to name whose figures a read covers.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "mode_params", nulls = Nulls.SKIP)
+        public _FinalStage modeParams(List<ListStatsResponseDataItemModeParamsItem> modeParams) {
+            this.modeParams.clear();
+            if (modeParams != null) {
+                this.modeParams.addAll(modeParams);
             }
             return this;
         }
@@ -598,6 +694,8 @@ public final class ListStatsResponseDataItem {
                     description,
                     intervals,
                     key,
+                    live,
+                    modeParams,
                     modes,
                     properties,
                     unit,
@@ -612,6 +710,8 @@ public final class ListStatsResponseDataItem {
                     || key.equalsIgnoreCase("description")
                     || key.equalsIgnoreCase("intervals")
                     || key.equalsIgnoreCase("key")
+                    || key.equalsIgnoreCase("live")
+                    || key.equalsIgnoreCase("mode_params")
                     || key.equalsIgnoreCase("modes")
                     || key.equalsIgnoreCase("properties")
                     || key.equalsIgnoreCase("unit")) {

@@ -15,7 +15,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -24,17 +26,35 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ListStatsResponseDataItemPropertiesItem.Builder.class)
 public final class ListStatsResponseDataItemPropertiesItem {
+    private final List<String> breakdownModes;
+
     private final Optional<String> description;
 
     private final String key;
 
+    private final List<String> modes;
+
     private final Map<String, Object> additionalProperties;
 
     private ListStatsResponseDataItemPropertiesItem(
-            Optional<String> description, String key, Map<String, Object> additionalProperties) {
+            List<String> breakdownModes,
+            Optional<String> description,
+            String key,
+            List<String> modes,
+            Map<String, Object> additionalProperties) {
+        this.breakdownModes = breakdownModes;
         this.description = description;
         this.key = key;
+        this.modes = modes;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Values of <code>mode</code> in which <code>breakdown_by</code> takes the property. The property breaks the metric down only in these modes. Empty when the metric cannot be broken down.
+     */
+    @JsonProperty("breakdown_modes")
+    public List<String> getBreakdownModes() {
+        return breakdownModes;
     }
 
     /**
@@ -56,6 +76,14 @@ public final class ListStatsResponseDataItemPropertiesItem {
         return key;
     }
 
+    /**
+     * @return Values of <code>mode</code> in which the property filters the metric. A read in another mode that filters by it returns a 400 error.
+     */
+    @JsonProperty("modes")
+    public List<String> getModes() {
+        return modes;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("description")
     private Optional<String> _getDescription() {
@@ -75,12 +103,15 @@ public final class ListStatsResponseDataItemPropertiesItem {
     }
 
     private boolean equalTo(ListStatsResponseDataItemPropertiesItem other) {
-        return description.equals(other.description) && key.equals(other.key);
+        return breakdownModes.equals(other.breakdownModes)
+                && description.equals(other.description)
+                && key.equals(other.key)
+                && modes.equals(other.modes);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.description, this.key);
+        return Objects.hash(this.breakdownModes, this.description, this.key, this.modes);
     }
 
     @java.lang.Override
@@ -109,6 +140,15 @@ public final class ListStatsResponseDataItemPropertiesItem {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>Values of <code>mode</code> in which <code>breakdown_by</code> takes the property. The property breaks the metric down only in these modes. Empty when the metric cannot be broken down.</p>
+         */
+        _FinalStage breakdownModes(List<String> breakdownModes);
+
+        _FinalStage addBreakdownModes(String breakdownModes);
+
+        _FinalStage addAllBreakdownModes(List<String> breakdownModes);
+
+        /**
          * <p>What the property is.</p>
          */
         _FinalStage description(Optional<String> description);
@@ -116,13 +156,26 @@ public final class ListStatsResponseDataItemPropertiesItem {
         _FinalStage description(String description);
 
         _FinalStage description(Nullable<String> description);
+
+        /**
+         * <p>Values of <code>mode</code> in which the property filters the metric. A read in another mode that filters by it returns a 400 error.</p>
+         */
+        _FinalStage modes(List<String> modes);
+
+        _FinalStage addModes(String modes);
+
+        _FinalStage addAllModes(List<String> modes);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements KeyStage, _FinalStage {
         private String key;
 
+        private List<String> modes = new ArrayList<>();
+
         private Optional<String> description = Optional.empty();
+
+        private List<String> breakdownModes = new ArrayList<>();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -130,8 +183,10 @@ public final class ListStatsResponseDataItemPropertiesItem {
 
         @java.lang.Override
         public Builder from(ListStatsResponseDataItemPropertiesItem other) {
+            breakdownModes(other.getBreakdownModes());
             description(other.getDescription());
             key(other.getKey());
+            modes(other.getModes());
             return this;
         }
 
@@ -143,6 +198,41 @@ public final class ListStatsResponseDataItemPropertiesItem {
         @JsonSetter("key")
         public _FinalStage key(@NotNull String key) {
             this.key = Objects.requireNonNull(key, "key must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Values of <code>mode</code> in which the property filters the metric. A read in another mode that filters by it returns a 400 error.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllModes(List<String> modes) {
+            if (modes != null) {
+                this.modes.addAll(modes);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Values of <code>mode</code> in which the property filters the metric. A read in another mode that filters by it returns a 400 error.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addModes(String modes) {
+            this.modes.add(modes);
+            return this;
+        }
+
+        /**
+         * <p>Values of <code>mode</code> in which the property filters the metric. A read in another mode that filters by it returns a 400 error.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "modes", nulls = Nulls.SKIP)
+        public _FinalStage modes(List<String> modes) {
+            this.modes.clear();
+            if (modes != null) {
+                this.modes.addAll(modes);
+            }
             return this;
         }
 
@@ -182,14 +272,53 @@ public final class ListStatsResponseDataItemPropertiesItem {
             return this;
         }
 
+        /**
+         * <p>Values of <code>mode</code> in which <code>breakdown_by</code> takes the property. The property breaks the metric down only in these modes. Empty when the metric cannot be broken down.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllBreakdownModes(List<String> breakdownModes) {
+            if (breakdownModes != null) {
+                this.breakdownModes.addAll(breakdownModes);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Values of <code>mode</code> in which <code>breakdown_by</code> takes the property. The property breaks the metric down only in these modes. Empty when the metric cannot be broken down.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addBreakdownModes(String breakdownModes) {
+            this.breakdownModes.add(breakdownModes);
+            return this;
+        }
+
+        /**
+         * <p>Values of <code>mode</code> in which <code>breakdown_by</code> takes the property. The property breaks the metric down only in these modes. Empty when the metric cannot be broken down.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "breakdown_modes", nulls = Nulls.SKIP)
+        public _FinalStage breakdownModes(List<String> breakdownModes) {
+            this.breakdownModes.clear();
+            if (breakdownModes != null) {
+                this.breakdownModes.addAll(breakdownModes);
+            }
+            return this;
+        }
+
         @java.lang.Override
         public ListStatsResponseDataItemPropertiesItem build() {
-            return new ListStatsResponseDataItemPropertiesItem(description, key, additionalProperties);
+            return new ListStatsResponseDataItemPropertiesItem(
+                    breakdownModes, description, key, modes, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("description") || key.equalsIgnoreCase("key")) {
+            if (key.equalsIgnoreCase("breakdown_modes")
+                    || key.equalsIgnoreCase("description")
+                    || key.equalsIgnoreCase("key")
+                    || key.equalsIgnoreCase("modes")) {
                 return;
             }
             this.additionalProperties.put(key, value);

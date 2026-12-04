@@ -2896,6 +2896,9 @@ src/main/java/com/whop/api/resources/stats/types/ListStatsResponseDataItem.java
 src/main/java/com/whop/api/resources/stats/types/ListStatsResponseDataItemAggregationsItem.java
 src/main/java/com/whop/api/resources/stats/types/ListStatsResponseDataItemCohortAnchorsItem.java
 src/main/java/com/whop/api/resources/stats/types/ListStatsResponseDataItemCohortAnchorsItemMode.java
+src/main/java/com/whop/api/resources/stats/types/ListStatsResponseDataItemModeParamsItem.java
+src/main/java/com/whop/api/resources/stats/types/ListStatsResponseDataItemModeParamsItemMode.java
+src/main/java/com/whop/api/resources/stats/types/ListStatsResponseDataItemModeParamsItemParamsItem.java
 src/main/java/com/whop/api/resources/stats/types/ListStatsResponseDataItemPropertiesItem.java
 src/main/java/com/whop/api/resources/stats/types/ListStatsResponseDataItemUnit.java
 src/main/java/com/whop/api/resources/stats/types/RetrieveStatsRequestActivity.java
