@@ -19,6 +19,9 @@ public final class AccountReserveTypeType {
 
     public static final AccountReserveTypeType BNPL = new AccountReserveTypeType(Value.BNPL, "bnpl");
 
+    public static final AccountReserveTypeType PLATFORM_COLLATERAL =
+            new AccountReserveTypeType(Value.PLATFORM_COLLATERAL, "platform_collateral");
+
     public static final AccountReserveTypeType FRAUD_HOLD = new AccountReserveTypeType(Value.FRAUD_HOLD, "fraud_hold");
 
     private final Value value;
@@ -64,6 +67,8 @@ public final class AccountReserveTypeType {
                 return visitor.visitRegular();
             case BNPL:
                 return visitor.visitBnpl();
+            case PLATFORM_COLLATERAL:
+                return visitor.visitPlatformCollateral();
             case FRAUD_HOLD:
                 return visitor.visitFraudHold();
             case UNKNOWN:
@@ -85,6 +90,8 @@ public final class AccountReserveTypeType {
                 return REGULAR;
             case "bnpl":
                 return BNPL;
+            case "platform_collateral":
+                return PLATFORM_COLLATERAL;
             case "fraud_hold":
                 return FRAUD_HOLD;
             default:
@@ -105,6 +112,8 @@ public final class AccountReserveTypeType {
 
         SUBACCOUNT_NEGATIVE_BALANCES,
 
+        PLATFORM_COLLATERAL,
+
         UNKNOWN
     }
 
@@ -120,6 +129,8 @@ public final class AccountReserveTypeType {
         T visitPreshipmentHold();
 
         T visitSubaccountNegativeBalances();
+
+        T visitPlatformCollateral();
 
         T visitUnknown(String unknownType);
     }

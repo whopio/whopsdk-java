@@ -220,6 +220,9 @@ public final class UpdateApiKeysRequestApiVersionDate {
     public static final UpdateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX11041 =
             new UpdateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX11041, "2026-11-04-1");
 
+    public static final UpdateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX1204 =
+            new UpdateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX1204, "2026-12-04");
+
     public static final UpdateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX0906 =
             new UpdateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX0906, "2026-09-06");
 
@@ -563,6 +566,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
                 return visitor.visitTwoThousandTwentySix08051();
             case TWO_THOUSAND_TWENTY_SIX11041:
                 return visitor.visitTwoThousandTwentySix11041();
+            case TWO_THOUSAND_TWENTY_SIX1204:
+                return visitor.visitTwoThousandTwentySix1204();
             case TWO_THOUSAND_TWENTY_SIX0906:
                 return visitor.visitTwoThousandTwentySix0906();
             case TWO_THOUSAND_TWENTY_SIX1113:
@@ -826,6 +831,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
                 return TWO_THOUSAND_TWENTY_SIX08051;
             case "2026-11-04-1":
                 return TWO_THOUSAND_TWENTY_SIX11041;
+            case "2026-12-04":
+                return TWO_THOUSAND_TWENTY_SIX1204;
             case "2026-09-06":
                 return TWO_THOUSAND_TWENTY_SIX0906;
             case "2026-11-13":
@@ -1198,6 +1205,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
 
         TWO_THOUSAND_TWENTY_SIX12033,
 
+        TWO_THOUSAND_TWENTY_SIX1204,
+
         UNKNOWN
     }
 
@@ -1455,6 +1464,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
         T visitTwoThousandTwentySix12032();
 
         T visitTwoThousandTwentySix12033();
+
+        T visitTwoThousandTwentySix1204();
 
         T visitUnknown(String unknownType);
     }
