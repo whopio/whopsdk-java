@@ -67,6 +67,8 @@ public final class Experiment {
 
     private final Optional<List<ExperimentStat>> targetStats;
 
+    private final List<ExperimentTargetingRulesItem> targetingRules;
+
     private final Optional<OffsetDateTime> updatedAt;
 
     private final List<ExperimentVariantsItem> variants;
@@ -96,6 +98,7 @@ public final class Experiment {
             Optional<String> startedAt,
             ExperimentStatus status,
             Optional<List<ExperimentStat>> targetStats,
+            List<ExperimentTargetingRulesItem> targetingRules,
             Optional<OffsetDateTime> updatedAt,
             List<ExperimentVariantsItem> variants,
             Optional<String> winningArm,
@@ -120,6 +123,7 @@ public final class Experiment {
         this.startedAt = startedAt;
         this.status = status;
         this.targetStats = targetStats;
+        this.targetingRules = targetingRules;
         this.updatedAt = updatedAt;
         this.variants = variants;
         this.winningArm = winningArm;
@@ -310,6 +314,14 @@ public final class Experiment {
         return targetStats;
     }
 
+    /**
+     * @return Rules that decide which subjects qualify for the experiment. A subject that matches an <code>exclude</code> rule never qualifies. When there are <code>include</code> rules, a subject must match one of them and fall within its <code>pass_percentage</code>. Empty means every subject qualifies.
+     */
+    @JsonProperty("targeting_rules")
+    public List<ExperimentTargetingRulesItem> getTargetingRules() {
+        return targetingRules;
+    }
+
     @JsonIgnore
     public Optional<OffsetDateTime> getUpdatedAt() {
         if (updatedAt == null) {
@@ -435,6 +447,7 @@ public final class Experiment {
                 && startedAt.equals(other.startedAt)
                 && status.equals(other.status)
                 && targetStats.equals(other.targetStats)
+                && targetingRules.equals(other.targetingRules)
                 && updatedAt.equals(other.updatedAt)
                 && variants.equals(other.variants)
                 && winningArm.equals(other.winningArm);
@@ -463,6 +476,7 @@ public final class Experiment {
                 this.startedAt,
                 this.status,
                 this.targetStats,
+                this.targetingRules,
                 this.updatedAt,
                 this.variants,
                 this.winningArm);
@@ -641,6 +655,15 @@ public final class Experiment {
 
         _FinalStage targetStats(Nullable<List<ExperimentStat>> targetStats);
 
+        /**
+         * <p>Rules that decide which subjects qualify for the experiment. A subject that matches an <code>exclude</code> rule never qualifies. When there are <code>include</code> rules, a subject must match one of them and fall within its <code>pass_percentage</code>. Empty means every subject qualifies.</p>
+         */
+        _FinalStage targetingRules(List<ExperimentTargetingRulesItem> targetingRules);
+
+        _FinalStage addTargetingRules(ExperimentTargetingRulesItem targetingRules);
+
+        _FinalStage addAllTargetingRules(List<ExperimentTargetingRulesItem> targetingRules);
+
         _FinalStage updatedAt(Optional<OffsetDateTime> updatedAt);
 
         _FinalStage updatedAt(OffsetDateTime updatedAt);
@@ -702,6 +725,8 @@ public final class Experiment {
 
         private Optional<OffsetDateTime> updatedAt = Optional.empty();
 
+        private List<ExperimentTargetingRulesItem> targetingRules = new ArrayList<>();
+
         private Optional<List<ExperimentStat>> targetStats = Optional.empty();
 
         private Optional<String> startedAt = Optional.empty();
@@ -750,6 +775,7 @@ public final class Experiment {
             startedAt(other.getStartedAt());
             status(other.getStatus());
             targetStats(other.getTargetStats());
+            targetingRules(other.getTargetingRules());
             updatedAt(other.getUpdatedAt());
             variants(other.getVariants());
             winningArm(other.getWinningArm());
@@ -944,6 +970,41 @@ public final class Experiment {
         @JsonSetter(value = "updated_at", nulls = Nulls.SKIP)
         public _FinalStage updatedAt(Optional<OffsetDateTime> updatedAt) {
             this.updatedAt = updatedAt;
+            return this;
+        }
+
+        /**
+         * <p>Rules that decide which subjects qualify for the experiment. A subject that matches an <code>exclude</code> rule never qualifies. When there are <code>include</code> rules, a subject must match one of them and fall within its <code>pass_percentage</code>. Empty means every subject qualifies.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllTargetingRules(List<ExperimentTargetingRulesItem> targetingRules) {
+            if (targetingRules != null) {
+                this.targetingRules.addAll(targetingRules);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Rules that decide which subjects qualify for the experiment. A subject that matches an <code>exclude</code> rule never qualifies. When there are <code>include</code> rules, a subject must match one of them and fall within its <code>pass_percentage</code>. Empty means every subject qualifies.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addTargetingRules(ExperimentTargetingRulesItem targetingRules) {
+            this.targetingRules.add(targetingRules);
+            return this;
+        }
+
+        /**
+         * <p>Rules that decide which subjects qualify for the experiment. A subject that matches an <code>exclude</code> rule never qualifies. When there are <code>include</code> rules, a subject must match one of them and fall within its <code>pass_percentage</code>. Empty means every subject qualifies.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "targeting_rules", nulls = Nulls.SKIP)
+        public _FinalStage targetingRules(List<ExperimentTargetingRulesItem> targetingRules) {
+            this.targetingRules.clear();
+            if (targetingRules != null) {
+                this.targetingRules.addAll(targetingRules);
+            }
             return this;
         }
 
@@ -1334,6 +1395,7 @@ public final class Experiment {
                     startedAt,
                     status,
                     targetStats,
+                    targetingRules,
                     updatedAt,
                     variants,
                     winningArm,
@@ -1362,6 +1424,7 @@ public final class Experiment {
                     || key.equalsIgnoreCase("started_at")
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("target_stats")
+                    || key.equalsIgnoreCase("targeting_rules")
                     || key.equalsIgnoreCase("updated_at")
                     || key.equalsIgnoreCase("variants")
                     || key.equalsIgnoreCase("winning_arm")) {

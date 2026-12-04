@@ -105,7 +105,7 @@ public final class CreateQuotePayoutsRequest {
     }
 
     /**
-     * @return The saved payout method to quote (a potk_ identifier).
+     * @return The saved payout method to quote (a potk_ identifier), or <code>default</code> for the account's default payout method. The request fails with 400 when the account has no default.
      */
     @JsonProperty("payout_method_id")
     public String getPayoutMethodId() {
@@ -211,7 +211,7 @@ public final class CreateQuotePayoutsRequest {
 
     public interface PayoutMethodIdStage {
         /**
-         * <p>The saved payout method to quote (a potk_ identifier).</p>
+         * <p>The saved payout method to quote (a potk_ identifier), or <code>default</code> for the account's default payout method. The request fails with 400 when the account has no default.</p>
          */
         _FinalStage payoutMethodId(@NotNull String payoutMethodId);
 
@@ -333,7 +333,7 @@ public final class CreateQuotePayoutsRequest {
         }
 
         /**
-         * <p>The saved payout method to quote (a potk_ identifier).</p>
+         * <p>The saved payout method to quote (a potk_ identifier), or <code>default</code> for the account's default payout method. The request fails with 400 when the account has no default.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

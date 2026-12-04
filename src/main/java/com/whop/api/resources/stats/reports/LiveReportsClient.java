@@ -6,7 +6,9 @@ import com.whop.api.live.Live;
 import com.whop.api.live.LiveOptions;
 import com.whop.api.live.LiveStream;
 import com.whop.api.resources.stats.reports.requests.BuildReportsRequest;
+import com.whop.api.resources.stats.reports.requests.PlatformTrendsReportsRequest;
 import com.whop.api.resources.stats.reports.types.BuildReportsResponse;
+import com.whop.api.resources.stats.reports.types.PlatformTrendsReportsResponse;
 import java.time.Duration;
 import java.util.function.Predicate;
 
@@ -92,6 +94,175 @@ public class LiveReportsClient extends ReportsClient {
         return Live.waitFor(
                 clientOptions,
                 through -> new ReportsClient(through).build(request, requestOptions),
+                until,
+                failWhen,
+                timeout,
+                options);
+    }
+
+    /** {@code platformTrends}'s answer now and each time it changes; see {@link LiveStream}. */
+    public LiveStream<PlatformTrendsReportsResponse> watchPlatformTrends() {
+        return watchPlatformTrends(LiveOptions.defaults());
+    }
+
+    /** {@code platformTrends}'s answer now and each time it changes; see {@link LiveStream}. */
+    public LiveStream<PlatformTrendsReportsResponse> watchPlatformTrends(LiveOptions options) {
+        return Live.watch(clientOptions, through -> new ReportsClient(through).platformTrends(), options);
+    }
+
+    /**
+     * The first of {@code platformTrends}'s answers that {@code until} accepts, the current one included. {@code
+     * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
+     */
+    public PlatformTrendsReportsResponse waitForPlatformTrends(
+            Predicate<? super PlatformTrendsReportsResponse> until,
+            Predicate<? super PlatformTrendsReportsResponse> failWhen,
+            Duration timeout) {
+        return waitForPlatformTrends(until, failWhen, timeout, LiveOptions.defaults());
+    }
+
+    /**
+     * The first of {@code platformTrends}'s answers that {@code until} accepts, the current one included. {@code
+     * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
+     */
+    public PlatformTrendsReportsResponse waitForPlatformTrends(
+            Predicate<? super PlatformTrendsReportsResponse> until,
+            Predicate<? super PlatformTrendsReportsResponse> failWhen,
+            Duration timeout,
+            LiveOptions options) {
+        return Live.waitFor(
+                clientOptions,
+                through -> new ReportsClient(through).platformTrends(),
+                until,
+                failWhen,
+                timeout,
+                options);
+    }
+
+    /** {@code platformTrends}'s answer now and each time it changes; see {@link LiveStream}. */
+    public LiveStream<PlatformTrendsReportsResponse> watchPlatformTrends(RequestOptions requestOptions) {
+        return watchPlatformTrends(requestOptions, LiveOptions.defaults());
+    }
+
+    /** {@code platformTrends}'s answer now and each time it changes; see {@link LiveStream}. */
+    public LiveStream<PlatformTrendsReportsResponse> watchPlatformTrends(
+            RequestOptions requestOptions, LiveOptions options) {
+        return Live.watch(clientOptions, through -> new ReportsClient(through).platformTrends(requestOptions), options);
+    }
+
+    /**
+     * The first of {@code platformTrends}'s answers that {@code until} accepts, the current one included. {@code
+     * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
+     */
+    public PlatformTrendsReportsResponse waitForPlatformTrends(
+            RequestOptions requestOptions,
+            Predicate<? super PlatformTrendsReportsResponse> until,
+            Predicate<? super PlatformTrendsReportsResponse> failWhen,
+            Duration timeout) {
+        return waitForPlatformTrends(requestOptions, until, failWhen, timeout, LiveOptions.defaults());
+    }
+
+    /**
+     * The first of {@code platformTrends}'s answers that {@code until} accepts, the current one included. {@code
+     * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
+     */
+    public PlatformTrendsReportsResponse waitForPlatformTrends(
+            RequestOptions requestOptions,
+            Predicate<? super PlatformTrendsReportsResponse> until,
+            Predicate<? super PlatformTrendsReportsResponse> failWhen,
+            Duration timeout,
+            LiveOptions options) {
+        return Live.waitFor(
+                clientOptions,
+                through -> new ReportsClient(through).platformTrends(requestOptions),
+                until,
+                failWhen,
+                timeout,
+                options);
+    }
+
+    /** {@code platformTrends}'s answer now and each time it changes; see {@link LiveStream}. */
+    public LiveStream<PlatformTrendsReportsResponse> watchPlatformTrends(PlatformTrendsReportsRequest request) {
+        return watchPlatformTrends(request, LiveOptions.defaults());
+    }
+
+    /** {@code platformTrends}'s answer now and each time it changes; see {@link LiveStream}. */
+    public LiveStream<PlatformTrendsReportsResponse> watchPlatformTrends(
+            PlatformTrendsReportsRequest request, LiveOptions options) {
+        return Live.watch(clientOptions, through -> new ReportsClient(through).platformTrends(request), options);
+    }
+
+    /**
+     * The first of {@code platformTrends}'s answers that {@code until} accepts, the current one included. {@code
+     * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
+     */
+    public PlatformTrendsReportsResponse waitForPlatformTrends(
+            PlatformTrendsReportsRequest request,
+            Predicate<? super PlatformTrendsReportsResponse> until,
+            Predicate<? super PlatformTrendsReportsResponse> failWhen,
+            Duration timeout) {
+        return waitForPlatformTrends(request, until, failWhen, timeout, LiveOptions.defaults());
+    }
+
+    /**
+     * The first of {@code platformTrends}'s answers that {@code until} accepts, the current one included. {@code
+     * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
+     */
+    public PlatformTrendsReportsResponse waitForPlatformTrends(
+            PlatformTrendsReportsRequest request,
+            Predicate<? super PlatformTrendsReportsResponse> until,
+            Predicate<? super PlatformTrendsReportsResponse> failWhen,
+            Duration timeout,
+            LiveOptions options) {
+        return Live.waitFor(
+                clientOptions,
+                through -> new ReportsClient(through).platformTrends(request),
+                until,
+                failWhen,
+                timeout,
+                options);
+    }
+
+    /** {@code platformTrends}'s answer now and each time it changes; see {@link LiveStream}. */
+    public LiveStream<PlatformTrendsReportsResponse> watchPlatformTrends(
+            PlatformTrendsReportsRequest request, RequestOptions requestOptions) {
+        return watchPlatformTrends(request, requestOptions, LiveOptions.defaults());
+    }
+
+    /** {@code platformTrends}'s answer now and each time it changes; see {@link LiveStream}. */
+    public LiveStream<PlatformTrendsReportsResponse> watchPlatformTrends(
+            PlatformTrendsReportsRequest request, RequestOptions requestOptions, LiveOptions options) {
+        return Live.watch(
+                clientOptions, through -> new ReportsClient(through).platformTrends(request, requestOptions), options);
+    }
+
+    /**
+     * The first of {@code platformTrends}'s answers that {@code until} accepts, the current one included. {@code
+     * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
+     */
+    public PlatformTrendsReportsResponse waitForPlatformTrends(
+            PlatformTrendsReportsRequest request,
+            RequestOptions requestOptions,
+            Predicate<? super PlatformTrendsReportsResponse> until,
+            Predicate<? super PlatformTrendsReportsResponse> failWhen,
+            Duration timeout) {
+        return waitForPlatformTrends(request, requestOptions, until, failWhen, timeout, LiveOptions.defaults());
+    }
+
+    /**
+     * The first of {@code platformTrends}'s answers that {@code until} accepts, the current one included. {@code
+     * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
+     */
+    public PlatformTrendsReportsResponse waitForPlatformTrends(
+            PlatformTrendsReportsRequest request,
+            RequestOptions requestOptions,
+            Predicate<? super PlatformTrendsReportsResponse> until,
+            Predicate<? super PlatformTrendsReportsResponse> failWhen,
+            Duration timeout,
+            LiveOptions options) {
+        return Live.waitFor(
+                clientOptions,
+                through -> new ReportsClient(through).platformTrends(request, requestOptions),
                 until,
                 failWhen,
                 timeout,

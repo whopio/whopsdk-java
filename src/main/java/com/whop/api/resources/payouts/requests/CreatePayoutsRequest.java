@@ -144,7 +144,7 @@ public final class CreatePayoutsRequest {
     }
 
     /**
-     * @return The saved payout method to deliver to (a potk_ identifier).
+     * @return The saved payout method to deliver to (a potk_ identifier), or <code>default</code>. Pass <code>default</code> to use the account's default payout method. It must match the method the <code>quote_token</code> was quoted for.
      */
     @JsonProperty("payout_method_id")
     public String getPayoutMethodId() {
@@ -271,7 +271,7 @@ public final class CreatePayoutsRequest {
 
     public interface PayoutMethodIdStage {
         /**
-         * <p>The saved payout method to deliver to (a potk_ identifier).</p>
+         * <p>The saved payout method to deliver to (a potk_ identifier), or <code>default</code>. Pass <code>default</code> to use the account's default payout method. It must match the method the <code>quote_token</code> was quoted for.</p>
          */
         QuoteTokenStage payoutMethodId(@NotNull String payoutMethodId);
     }
@@ -427,7 +427,7 @@ public final class CreatePayoutsRequest {
         }
 
         /**
-         * <p>The saved payout method to deliver to (a potk_ identifier).</p>
+         * <p>The saved payout method to deliver to (a potk_ identifier), or <code>default</code>. Pass <code>default</code> to use the account's default payout method. It must match the method the <code>quote_token</code> was quoted for.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

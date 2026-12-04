@@ -198,14 +198,14 @@ public class RawShipmentsClient {
     }
 
     /**
-     * Attaches a carrier tracking number to a payment and begins tracking it.
+     * Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
      */
     public WhopApiHttpResponse<Shipment> create(CreateShipmentsRequest request) {
         return create(request, null);
     }
 
     /**
-     * Attaches a carrier tracking number to a payment and begins tracking it.
+     * Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
      */
     public WhopApiHttpResponse<Shipment> create(CreateShipmentsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
@@ -447,14 +447,14 @@ public class RawShipmentsClient {
     }
 
     /**
-     * Updates a shipment's tracking number and re-tracks it with the carrier.
+     * Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
      */
     public WhopApiHttpResponse<Shipment> update(String id, UpdateShipmentsRequest request) {
         return update(id, request, null);
     }
 
     /**
-     * Updates a shipment's tracking number and re-tracks it with the carrier.
+     * Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
      */
     public WhopApiHttpResponse<Shipment> update(
             String id, UpdateShipmentsRequest request, RequestOptions requestOptions) {

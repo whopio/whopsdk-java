@@ -48,6 +48,8 @@ public final class CreateQuotePayoutsResponse {
 
     private final CreateQuotePayoutsResponseObject object;
 
+    private final String payoutMethodId;
+
     private final String quoteToken;
 
     private final Optional<CreateQuotePayoutsResponseRecommendedMethod> recommendedMethod;
@@ -68,6 +70,7 @@ public final class CreateQuotePayoutsResponse {
             Optional<OffsetDateTime> marketExchangeRateAt,
             Money netAmount,
             CreateQuotePayoutsResponseObject object,
+            String payoutMethodId,
             String quoteToken,
             Optional<CreateQuotePayoutsResponseRecommendedMethod> recommendedMethod,
             OffsetDateTime serverTime,
@@ -83,6 +86,7 @@ public final class CreateQuotePayoutsResponse {
         this.marketExchangeRateAt = marketExchangeRateAt;
         this.netAmount = netAmount;
         this.object = object;
+        this.payoutMethodId = payoutMethodId;
         this.quoteToken = quoteToken;
         this.recommendedMethod = recommendedMethod;
         this.serverTime = serverTime;
@@ -184,6 +188,14 @@ public final class CreateQuotePayoutsResponse {
     }
 
     /**
+     * @return The payout method the quote is for: the one you passed, or the account's default when you omit it.
+     */
+    @JsonProperty("payout_method_id")
+    public String getPayoutMethodId() {
+        return payoutMethodId;
+    }
+
+    /**
      * @return Server-signed quote token to submit to POST /payouts.
      */
     @JsonProperty("quote_token")
@@ -257,6 +269,7 @@ public final class CreateQuotePayoutsResponse {
                 && marketExchangeRateAt.equals(other.marketExchangeRateAt)
                 && netAmount.equals(other.netAmount)
                 && object.equals(other.object)
+                && payoutMethodId.equals(other.payoutMethodId)
                 && quoteToken.equals(other.quoteToken)
                 && recommendedMethod.equals(other.recommendedMethod)
                 && serverTime.equals(other.serverTime);
@@ -276,6 +289,7 @@ public final class CreateQuotePayoutsResponse {
                 this.marketExchangeRateAt,
                 this.netAmount,
                 this.object,
+                this.payoutMethodId,
                 this.quoteToken,
                 this.recommendedMethod,
                 this.serverTime);
@@ -342,7 +356,14 @@ public final class CreateQuotePayoutsResponse {
     }
 
     public interface ObjectStage {
-        QuoteTokenStage object(@NotNull CreateQuotePayoutsResponseObject object);
+        PayoutMethodIdStage object(@NotNull CreateQuotePayoutsResponseObject object);
+    }
+
+    public interface PayoutMethodIdStage {
+        /**
+         * <p>The payout method the quote is for: the one you passed, or the account's default when you omit it.</p>
+         */
+        QuoteTokenStage payoutMethodId(@NotNull String payoutMethodId);
     }
 
     public interface QuoteTokenStage {
@@ -413,6 +434,7 @@ public final class CreateQuotePayoutsResponse {
                     IdStage,
                     NetAmountStage,
                     ObjectStage,
+                    PayoutMethodIdStage,
                     QuoteTokenStage,
                     ServerTimeStage,
                     _FinalStage {
@@ -431,6 +453,8 @@ public final class CreateQuotePayoutsResponse {
         private Money netAmount;
 
         private CreateQuotePayoutsResponseObject object;
+
+        private String payoutMethodId;
 
         private String quoteToken;
 
@@ -461,6 +485,7 @@ public final class CreateQuotePayoutsResponse {
             marketExchangeRateAt(other.getMarketExchangeRateAt());
             netAmount(other.getNetAmount());
             object(other.getObject());
+            payoutMethodId(other.getPayoutMethodId());
             quoteToken(other.getQuoteToken());
             recommendedMethod(other.getRecommendedMethod());
             serverTime(other.getServerTime());
@@ -546,8 +571,19 @@ public final class CreateQuotePayoutsResponse {
 
         @java.lang.Override
         @JsonSetter("object")
-        public QuoteTokenStage object(@NotNull CreateQuotePayoutsResponseObject object) {
+        public PayoutMethodIdStage object(@NotNull CreateQuotePayoutsResponseObject object) {
             this.object = Objects.requireNonNull(object, "object must not be null");
+            return this;
+        }
+
+        /**
+         * <p>The payout method the quote is for: the one you passed, or the account's default when you omit it.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("payout_method_id")
+        public QuoteTokenStage payoutMethodId(@NotNull String payoutMethodId) {
+            this.payoutMethodId = Objects.requireNonNull(payoutMethodId, "payoutMethodId must not be null");
             return this;
         }
 
@@ -731,6 +767,7 @@ public final class CreateQuotePayoutsResponse {
                     marketExchangeRateAt,
                     netAmount,
                     object,
+                    payoutMethodId,
                     quoteToken,
                     recommendedMethod,
                     serverTime,
@@ -750,6 +787,7 @@ public final class CreateQuotePayoutsResponse {
                     || key.equalsIgnoreCase("market_exchange_rate_at")
                     || key.equalsIgnoreCase("net_amount")
                     || key.equalsIgnoreCase("object")
+                    || key.equalsIgnoreCase("payout_method_id")
                     || key.equalsIgnoreCase("quote_token")
                     || key.equalsIgnoreCase("recommended_method")
                     || key.equalsIgnoreCase("server_time")) {

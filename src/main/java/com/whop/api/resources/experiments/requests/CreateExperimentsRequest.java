@@ -19,6 +19,7 @@ import com.whop.api.resources.experiments.types.CreateExperimentsRequestBucketBy
 import com.whop.api.resources.experiments.types.CreateExperimentsRequestControl;
 import com.whop.api.resources.experiments.types.CreateExperimentsRequestDecisionMode;
 import com.whop.api.resources.experiments.types.CreateExperimentsRequestKind;
+import com.whop.api.resources.experiments.types.CreateExperimentsRequestTargetingRulesItem;
 import com.whop.api.resources.experiments.types.CreateExperimentsRequestVariantsItem;
 import com.whop.api.types.ExperimentResourceReference;
 import com.whop.api.types.ExperimentStat;
@@ -54,6 +55,8 @@ public final class CreateExperimentsRequest {
 
     private final Optional<List<ExperimentStat>> targetStats;
 
+    private final Optional<List<CreateExperimentsRequestTargetingRulesItem>> targetingRules;
+
     private final Optional<List<CreateExperimentsRequestVariantsItem>> variants;
 
     private final Map<String, Object> additionalProperties;
@@ -70,6 +73,7 @@ public final class CreateExperimentsRequest {
             Optional<String> name,
             Optional<ExperimentResourceReference> relatedResource,
             Optional<List<ExperimentStat>> targetStats,
+            Optional<List<CreateExperimentsRequestTargetingRulesItem>> targetingRules,
             Optional<List<CreateExperimentsRequestVariantsItem>> variants,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
@@ -83,6 +87,7 @@ public final class CreateExperimentsRequest {
         this.name = name;
         this.relatedResource = relatedResource;
         this.targetStats = targetStats;
+        this.targetingRules = targetingRules;
         this.variants = variants;
         this.additionalProperties = additionalProperties;
     }
@@ -179,6 +184,14 @@ public final class CreateExperimentsRequest {
     }
 
     /**
+     * @return Rules that decide which subjects qualify for the experiment. A subject that matches an <code>exclude</code> rule never qualifies. When there are <code>include</code> rules, a subject must match one of them and fall within its <code>pass_percentage</code>. Empty means every subject qualifies. Must be empty for a <code>beforeafter</code> experiment.
+     */
+    @JsonProperty("targeting_rules")
+    public Optional<List<CreateExperimentsRequestTargetingRulesItem>> getTargetingRules() {
+        return targetingRules;
+    }
+
+    /**
      * @return Treatment arms to create. Users outside every arm form the implicit <code>control</code> group. Required unless <code>feature_flag_only</code> is <code>true</code>.
      */
     @JsonProperty("variants")
@@ -221,6 +234,7 @@ public final class CreateExperimentsRequest {
                 && name.equals(other.name)
                 && relatedResource.equals(other.relatedResource)
                 && targetStats.equals(other.targetStats)
+                && targetingRules.equals(other.targetingRules)
                 && variants.equals(other.variants);
     }
 
@@ -238,6 +252,7 @@ public final class CreateExperimentsRequest {
                 this.name,
                 this.relatedResource,
                 this.targetStats,
+                this.targetingRules,
                 this.variants);
     }
 
@@ -338,6 +353,13 @@ public final class CreateExperimentsRequest {
         _FinalStage targetStats(List<ExperimentStat> targetStats);
 
         /**
+         * <p>Rules that decide which subjects qualify for the experiment. A subject that matches an <code>exclude</code> rule never qualifies. When there are <code>include</code> rules, a subject must match one of them and fall within its <code>pass_percentage</code>. Empty means every subject qualifies. Must be empty for a <code>beforeafter</code> experiment.</p>
+         */
+        _FinalStage targetingRules(Optional<List<CreateExperimentsRequestTargetingRulesItem>> targetingRules);
+
+        _FinalStage targetingRules(List<CreateExperimentsRequestTargetingRulesItem> targetingRules);
+
+        /**
          * <p>Treatment arms to create. Users outside every arm form the implicit <code>control</code> group. Required unless <code>feature_flag_only</code> is <code>true</code>.</p>
          */
         _FinalStage variants(Optional<List<CreateExperimentsRequestVariantsItem>> variants);
@@ -352,6 +374,8 @@ public final class CreateExperimentsRequest {
         private String flagKey;
 
         private Optional<List<CreateExperimentsRequestVariantsItem>> variants = Optional.empty();
+
+        private Optional<List<CreateExperimentsRequestTargetingRulesItem>> targetingRules = Optional.empty();
 
         private Optional<List<ExperimentStat>> targetStats = Optional.empty();
 
@@ -388,6 +412,7 @@ public final class CreateExperimentsRequest {
             name(other.getName());
             relatedResource(other.getRelatedResource());
             targetStats(other.getTargetStats());
+            targetingRules(other.getTargetingRules());
             variants(other.getVariants());
             return this;
         }
@@ -431,6 +456,26 @@ public final class CreateExperimentsRequest {
         @JsonSetter(value = "variants", nulls = Nulls.SKIP)
         public _FinalStage variants(Optional<List<CreateExperimentsRequestVariantsItem>> variants) {
             this.variants = variants;
+            return this;
+        }
+
+        /**
+         * <p>Rules that decide which subjects qualify for the experiment. A subject that matches an <code>exclude</code> rule never qualifies. When there are <code>include</code> rules, a subject must match one of them and fall within its <code>pass_percentage</code>. Empty means every subject qualifies. Must be empty for a <code>beforeafter</code> experiment.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage targetingRules(List<CreateExperimentsRequestTargetingRulesItem> targetingRules) {
+            this.targetingRules = Optional.ofNullable(targetingRules);
+            return this;
+        }
+
+        /**
+         * <p>Rules that decide which subjects qualify for the experiment. A subject that matches an <code>exclude</code> rule never qualifies. When there are <code>include</code> rules, a subject must match one of them and fall within its <code>pass_percentage</code>. Empty means every subject qualifies. Must be empty for a <code>beforeafter</code> experiment.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "targeting_rules", nulls = Nulls.SKIP)
+        public _FinalStage targetingRules(Optional<List<CreateExperimentsRequestTargetingRulesItem>> targetingRules) {
+            this.targetingRules = targetingRules;
             return this;
         }
 
@@ -653,6 +698,7 @@ public final class CreateExperimentsRequest {
                     name,
                     relatedResource,
                     targetStats,
+                    targetingRules,
                     variants,
                     additionalProperties);
         }
@@ -670,6 +716,7 @@ public final class CreateExperimentsRequest {
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("related_resource")
                     || key.equalsIgnoreCase("target_stats")
+                    || key.equalsIgnoreCase("targeting_rules")
                     || key.equalsIgnoreCase("variants")) {
                 return;
             }

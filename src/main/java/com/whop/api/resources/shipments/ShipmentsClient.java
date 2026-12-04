@@ -60,14 +60,14 @@ public class ShipmentsClient {
     }
 
     /**
-     * Attaches a carrier tracking number to a payment and begins tracking it.
+     * Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
      */
     public Shipment create(CreateShipmentsRequest request) {
         return this.rawClient.create(request).body();
     }
 
     /**
-     * Attaches a carrier tracking number to a payment and begins tracking it.
+     * Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
      */
     public Shipment create(CreateShipmentsRequest request, RequestOptions requestOptions) {
         return this.rawClient.create(request, requestOptions).body();
@@ -116,14 +116,14 @@ public class ShipmentsClient {
     }
 
     /**
-     * Updates a shipment's tracking number and re-tracks it with the carrier.
+     * Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
      */
     public Shipment update(String id, UpdateShipmentsRequest request) {
         return this.rawClient.update(id, request).body();
     }
 
     /**
-     * Updates a shipment's tracking number and re-tracks it with the carrier.
+     * Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
      */
     public Shipment update(String id, UpdateShipmentsRequest request, RequestOptions requestOptions) {
         return this.rawClient.update(id, request, requestOptions).body();

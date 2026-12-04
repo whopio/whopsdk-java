@@ -478,7 +478,7 @@ public class AsyncAdCampaignsClient {
     }
 
     /**
-     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
+     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. A new account that pays by card can get a temporary hold of up to one day of budget when it resumes. A declined hold refuses the request.
      */
     public CompletableFuture<AdCampaign> unpause(String id) {
         CompletableFuture<WhopApiHttpResponse<AdCampaign>> rawFuture = this.rawClient.unpause(id);
@@ -492,7 +492,7 @@ public class AsyncAdCampaignsClient {
     }
 
     /**
-     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
+     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. A new account that pays by card can get a temporary hold of up to one day of budget when it resumes. A declined hold refuses the request.
      */
     public CompletableFuture<AdCampaign> unpause(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<AdCampaign>> rawFuture = this.rawClient.unpause(id, requestOptions);
@@ -506,7 +506,7 @@ public class AsyncAdCampaignsClient {
     }
 
     /**
-     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
+     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. A new account that pays by card can get a temporary hold of up to one day of budget when it resumes. A declined hold refuses the request.
      */
     public CompletableFuture<AdCampaign> unpause(String id, UnpauseAdCampaignsRequest request) {
         CompletableFuture<WhopApiHttpResponse<AdCampaign>> rawFuture = this.rawClient.unpause(id, request);
@@ -520,7 +520,7 @@ public class AsyncAdCampaignsClient {
     }
 
     /**
-     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
+     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. A new account that pays by card can get a temporary hold of up to one day of budget when it resumes. A declined hold refuses the request.
      */
     public CompletableFuture<AdCampaign> unpause(
             String id, UnpauseAdCampaignsRequest request, RequestOptions requestOptions) {

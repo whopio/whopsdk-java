@@ -17,6 +17,7 @@ import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.experiments.types.UpdateExperimentsRequestControl;
 import com.whop.api.resources.experiments.types.UpdateExperimentsRequestDecisionMode;
+import com.whop.api.resources.experiments.types.UpdateExperimentsRequestTargetingRulesItem;
 import com.whop.api.resources.experiments.types.UpdateExperimentsRequestVariantsItem;
 import com.whop.api.types.ExperimentResourceReference;
 import java.util.HashMap;
@@ -38,6 +39,8 @@ public final class UpdateExperimentsRequest {
 
     private final Optional<ExperimentResourceReference> relatedResource;
 
+    private final Optional<List<UpdateExperimentsRequestTargetingRulesItem>> targetingRules;
+
     private final Optional<List<UpdateExperimentsRequestVariantsItem>> variants;
 
     private final Map<String, Object> additionalProperties;
@@ -48,6 +51,7 @@ public final class UpdateExperimentsRequest {
             Optional<UpdateExperimentsRequestDecisionMode> decisionMode,
             Optional<String> hypothesis,
             Optional<ExperimentResourceReference> relatedResource,
+            Optional<List<UpdateExperimentsRequestTargetingRulesItem>> targetingRules,
             Optional<List<UpdateExperimentsRequestVariantsItem>> variants,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
@@ -55,6 +59,7 @@ public final class UpdateExperimentsRequest {
         this.decisionMode = decisionMode;
         this.hypothesis = hypothesis;
         this.relatedResource = relatedResource;
+        this.targetingRules = targetingRules;
         this.variants = variants;
         this.additionalProperties = additionalProperties;
     }
@@ -103,6 +108,14 @@ public final class UpdateExperimentsRequest {
     }
 
     /**
+     * @return Rules that decide which subjects qualify for the experiment. A subject that matches an <code>exclude</code> rule never qualifies. When there are <code>include</code> rules, a subject must match one of them and fall within its <code>pass_percentage</code>. Empty means every subject qualifies. Must be empty for a <code>beforeafter</code> experiment.
+     */
+    @JsonProperty("targeting_rules")
+    public Optional<List<UpdateExperimentsRequestTargetingRulesItem>> getTargetingRules() {
+        return targetingRules;
+    }
+
+    /**
      * @return Grow treatment allocation. Pass every existing treatment with an equal-or-higher weight; append new names to add arms. Weights never decrease and arms are never removed. Omit to leave unchanged.
      */
     @JsonProperty("variants")
@@ -139,13 +152,20 @@ public final class UpdateExperimentsRequest {
                 && decisionMode.equals(other.decisionMode)
                 && hypothesis.equals(other.hypothesis)
                 && relatedResource.equals(other.relatedResource)
+                && targetingRules.equals(other.targetingRules)
                 && variants.equals(other.variants);
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.accountId, this.control, this.decisionMode, this.hypothesis, this.relatedResource, this.variants);
+                this.accountId,
+                this.control,
+                this.decisionMode,
+                this.hypothesis,
+                this.relatedResource,
+                this.targetingRules,
+                this.variants);
     }
 
     @java.lang.Override
@@ -169,6 +189,8 @@ public final class UpdateExperimentsRequest {
 
         private Optional<ExperimentResourceReference> relatedResource = Optional.empty();
 
+        private Optional<List<UpdateExperimentsRequestTargetingRulesItem>> targetingRules = Optional.empty();
+
         private Optional<List<UpdateExperimentsRequestVariantsItem>> variants = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -181,6 +203,7 @@ public final class UpdateExperimentsRequest {
             decisionMode(other.getDecisionMode());
             hypothesis(other.getHypothesis());
             relatedResource(other.getRelatedResource());
+            targetingRules(other.getTargetingRules());
             variants(other.getVariants());
             return this;
         }
@@ -275,6 +298,20 @@ public final class UpdateExperimentsRequest {
         }
 
         /**
+         * <p>Rules that decide which subjects qualify for the experiment. A subject that matches an <code>exclude</code> rule never qualifies. When there are <code>include</code> rules, a subject must match one of them and fall within its <code>pass_percentage</code>. Empty means every subject qualifies. Must be empty for a <code>beforeafter</code> experiment.</p>
+         */
+        @JsonSetter(value = "targeting_rules", nulls = Nulls.SKIP)
+        public Builder targetingRules(Optional<List<UpdateExperimentsRequestTargetingRulesItem>> targetingRules) {
+            this.targetingRules = targetingRules;
+            return this;
+        }
+
+        public Builder targetingRules(List<UpdateExperimentsRequestTargetingRulesItem> targetingRules) {
+            this.targetingRules = Optional.ofNullable(targetingRules);
+            return this;
+        }
+
+        /**
          * <p>Grow treatment allocation. Pass every existing treatment with an equal-or-higher weight; append new names to add arms. Weights never decrease and arms are never removed. Omit to leave unchanged.</p>
          */
         @JsonSetter(value = "variants", nulls = Nulls.SKIP)
@@ -290,7 +327,14 @@ public final class UpdateExperimentsRequest {
 
         public UpdateExperimentsRequest build() {
             return new UpdateExperimentsRequest(
-                    accountId, control, decisionMode, hypothesis, relatedResource, variants, additionalProperties);
+                    accountId,
+                    control,
+                    decisionMode,
+                    hypothesis,
+                    relatedResource,
+                    targetingRules,
+                    variants,
+                    additionalProperties);
         }
 
         @JsonAnySetter
@@ -299,6 +343,7 @@ public final class UpdateExperimentsRequest {
                     || key.equalsIgnoreCase("decision_mode")
                     || key.equalsIgnoreCase("hypothesis")
                     || key.equalsIgnoreCase("related_resource")
+                    || key.equalsIgnoreCase("targeting_rules")
                     || key.equalsIgnoreCase("variants")) {
                 return;
             }

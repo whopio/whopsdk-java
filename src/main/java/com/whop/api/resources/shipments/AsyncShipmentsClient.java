@@ -93,7 +93,7 @@ public class AsyncShipmentsClient {
     }
 
     /**
-     * Attaches a carrier tracking number to a payment and begins tracking it.
+     * Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
      */
     public CompletableFuture<Shipment> create(CreateShipmentsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Shipment>> rawFuture = this.rawClient.create(request);
@@ -107,7 +107,7 @@ public class AsyncShipmentsClient {
     }
 
     /**
-     * Attaches a carrier tracking number to a payment and begins tracking it.
+     * Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
      */
     public CompletableFuture<Shipment> create(CreateShipmentsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Shipment>> rawFuture = this.rawClient.create(request, requestOptions);
@@ -208,7 +208,7 @@ public class AsyncShipmentsClient {
     }
 
     /**
-     * Updates a shipment's tracking number and re-tracks it with the carrier.
+     * Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
      */
     public CompletableFuture<Shipment> update(String id, UpdateShipmentsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Shipment>> rawFuture = this.rawClient.update(id, request);
@@ -222,7 +222,7 @@ public class AsyncShipmentsClient {
     }
 
     /**
-     * Updates a shipment's tracking number and re-tracks it with the carrier.
+     * Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
      */
     public CompletableFuture<Shipment> update(
             String id, UpdateShipmentsRequest request, RequestOptions requestOptions) {

@@ -1400,6 +1400,11 @@ src/main/java/com/whop/api/resources/experiments/types/CreateExperimentsRequestB
 src/main/java/com/whop/api/resources/experiments/types/CreateExperimentsRequestControl.java
 src/main/java/com/whop/api/resources/experiments/types/CreateExperimentsRequestDecisionMode.java
 src/main/java/com/whop/api/resources/experiments/types/CreateExperimentsRequestKind.java
+src/main/java/com/whop/api/resources/experiments/types/CreateExperimentsRequestTargetingRulesItem.java
+src/main/java/com/whop/api/resources/experiments/types/CreateExperimentsRequestTargetingRulesItemConditionsItem.java
+src/main/java/com/whop/api/resources/experiments/types/CreateExperimentsRequestTargetingRulesItemConditionsItemOperator.java
+src/main/java/com/whop/api/resources/experiments/types/CreateExperimentsRequestTargetingRulesItemConditionsItemType.java
+src/main/java/com/whop/api/resources/experiments/types/CreateExperimentsRequestTargetingRulesItemType.java
 src/main/java/com/whop/api/resources/experiments/types/CreateExperimentsRequestVariantsItem.java
 src/main/java/com/whop/api/resources/experiments/types/ExposuresExperimentsResponse.java
 src/main/java/com/whop/api/resources/experiments/types/ListExperimentsRequestDirection.java
@@ -1411,6 +1416,11 @@ src/main/java/com/whop/api/resources/experiments/types/ResultsExperimentsRespons
 src/main/java/com/whop/api/resources/experiments/types/ResultsExperimentsResponseStatus.java
 src/main/java/com/whop/api/resources/experiments/types/UpdateExperimentsRequestControl.java
 src/main/java/com/whop/api/resources/experiments/types/UpdateExperimentsRequestDecisionMode.java
+src/main/java/com/whop/api/resources/experiments/types/UpdateExperimentsRequestTargetingRulesItem.java
+src/main/java/com/whop/api/resources/experiments/types/UpdateExperimentsRequestTargetingRulesItemConditionsItem.java
+src/main/java/com/whop/api/resources/experiments/types/UpdateExperimentsRequestTargetingRulesItemConditionsItemOperator.java
+src/main/java/com/whop/api/resources/experiments/types/UpdateExperimentsRequestTargetingRulesItemConditionsItemType.java
+src/main/java/com/whop/api/resources/experiments/types/UpdateExperimentsRequestTargetingRulesItemType.java
 src/main/java/com/whop/api/resources/experiments/types/UpdateExperimentsRequestVariantsItem.java
 src/main/java/com/whop/api/resources/exports/AsyncExportsClient.java
 src/main/java/com/whop/api/resources/exports/AsyncRawExportsClient.java
@@ -3981,6 +3991,11 @@ src/main/java/com/whop/api/types/ExperimentResourceReferenceObject.java
 src/main/java/com/whop/api/types/ExperimentStat.java
 src/main/java/com/whop/api/types/ExperimentStatDirection.java
 src/main/java/com/whop/api/types/ExperimentStatus.java
+src/main/java/com/whop/api/types/ExperimentTargetingRulesItem.java
+src/main/java/com/whop/api/types/ExperimentTargetingRulesItemConditionsItem.java
+src/main/java/com/whop/api/types/ExperimentTargetingRulesItemConditionsItemOperator.java
+src/main/java/com/whop/api/types/ExperimentTargetingRulesItemConditionsItemType.java
+src/main/java/com/whop/api/types/ExperimentTargetingRulesItemType.java
 src/main/java/com/whop/api/types/ExperimentVariantsItem.java
 src/main/java/com/whop/api/types/Export.java
 src/main/java/com/whop/api/types/ExportResource.java

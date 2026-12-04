@@ -249,28 +249,28 @@ public class AdCampaignsClient {
     }
 
     /**
-     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
+     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. A new account that pays by card can get a temporary hold of up to one day of budget when it resumes. A declined hold refuses the request.
      */
     public AdCampaign unpause(String id) {
         return this.rawClient.unpause(id).body();
     }
 
     /**
-     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
+     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. A new account that pays by card can get a temporary hold of up to one day of budget when it resumes. A declined hold refuses the request.
      */
     public AdCampaign unpause(String id, RequestOptions requestOptions) {
         return this.rawClient.unpause(id, requestOptions).body();
     }
 
     /**
-     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
+     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. A new account that pays by card can get a temporary hold of up to one day of budget when it resumes. A declined hold refuses the request.
      */
     public AdCampaign unpause(String id, UnpauseAdCampaignsRequest request) {
         return this.rawClient.unpause(id, request).body();
     }
 
     /**
-     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
+     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. A new account that pays by card can get a temporary hold of up to one day of budget when it resumes. A declined hold refuses the request.
      */
     public AdCampaign unpause(String id, UnpauseAdCampaignsRequest request, RequestOptions requestOptions) {
         return this.rawClient.unpause(id, request, requestOptions).body();

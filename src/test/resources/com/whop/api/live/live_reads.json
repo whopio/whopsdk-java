@@ -29,6 +29,19 @@
     "root": "com.whop.api.Whop",
     "accessors": [
       "stats",
+      "reports"
+    ],
+    "client": "com.whop.api.resources.stats.reports.ReportsClient",
+    "live": "com.whop.api.resources.stats.reports.LiveReportsClient",
+    "read": "platformTrends",
+    "watch": "watchPlatformTrends",
+    "waitFor": "waitForPlatformTrends",
+    "answer": "com.whop.api.resources.stats.reports.types.PlatformTrendsReportsResponse"
+  },
+  {
+    "root": "com.whop.api.Whop",
+    "accessors": [
+      "stats",
       "timeSeries"
     ],
     "client": "com.whop.api.resources.stats.timeseries.TimeSeriesClient",
