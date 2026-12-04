@@ -36,9 +36,9 @@ public final class ListStatsResponseDataItem {
 
     private final List<String> intervals;
 
-    private final String key;
+    private final boolean isLive;
 
-    private final boolean live;
+    private final String key;
 
     private final List<ListStatsResponseDataItemModeParamsItem> modeParams;
 
@@ -56,8 +56,8 @@ public final class ListStatsResponseDataItem {
             List<String> cumulativeWindows,
             Optional<String> description,
             List<String> intervals,
+            boolean isLive,
             String key,
-            boolean live,
             List<ListStatsResponseDataItemModeParamsItem> modeParams,
             List<String> modes,
             List<ListStatsResponseDataItemPropertiesItem> properties,
@@ -68,8 +68,8 @@ public final class ListStatsResponseDataItem {
         this.cumulativeWindows = cumulativeWindows;
         this.description = description;
         this.intervals = intervals;
+        this.isLive = isLive;
         this.key = key;
-        this.live = live;
         this.modeParams = modeParams;
         this.modes = modes;
         this.properties = properties;
@@ -121,19 +121,19 @@ public final class ListStatsResponseDataItem {
     }
 
     /**
+     * @return Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With <code>breakdown_by</code> or the <code>average</code> aggregation, a live update reads the values again after a change.
+     */
+    @JsonProperty("is_live")
+    public boolean getIsLive() {
+        return isLive;
+    }
+
+    /**
      * @return Key of the metric. Pass it in <code>metrics</code>.
      */
     @JsonProperty("key")
     public String getKey() {
         return key;
-    }
-
-    /**
-     * @return Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With <code>breakdown_by</code> or the <code>average</code> aggregation, a live update reads the values again after a change.
-     */
-    @JsonProperty("live")
-    public boolean getLive() {
-        return live;
     }
 
     /**
@@ -191,8 +191,8 @@ public final class ListStatsResponseDataItem {
                 && cumulativeWindows.equals(other.cumulativeWindows)
                 && description.equals(other.description)
                 && intervals.equals(other.intervals)
+                && isLive == other.isLive
                 && key.equals(other.key)
-                && live == other.live
                 && modeParams.equals(other.modeParams)
                 && modes.equals(other.modes)
                 && properties.equals(other.properties)
@@ -207,8 +207,8 @@ public final class ListStatsResponseDataItem {
                 this.cumulativeWindows,
                 this.description,
                 this.intervals,
+                this.isLive,
                 this.key,
-                this.live,
                 this.modeParams,
                 this.modes,
                 this.properties,
@@ -220,24 +220,24 @@ public final class ListStatsResponseDataItem {
         return ObjectMappers.stringify(this);
     }
 
-    public static KeyStage builder() {
+    public static IsLiveStage builder() {
         return new Builder();
+    }
+
+    public interface IsLiveStage {
+        /**
+         * <p>Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With <code>breakdown_by</code> or the <code>average</code> aggregation, a live update reads the values again after a change.</p>
+         */
+        KeyStage isLive(boolean isLive);
+
+        Builder from(ListStatsResponseDataItem other);
     }
 
     public interface KeyStage {
         /**
          * <p>Key of the metric. Pass it in <code>metrics</code>.</p>
          */
-        LiveStage key(@NotNull String key);
-
-        Builder from(ListStatsResponseDataItem other);
-    }
-
-    public interface LiveStage {
-        /**
-         * <p>Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With <code>breakdown_by</code> or the <code>average</code> aggregation, a live update reads the values again after a change.</p>
-         */
-        UnitStage live(boolean live);
+        UnitStage key(@NotNull String key);
     }
 
     public interface UnitStage {
@@ -328,10 +328,10 @@ public final class ListStatsResponseDataItem {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements KeyStage, LiveStage, UnitStage, _FinalStage {
-        private String key;
+    public static final class Builder implements IsLiveStage, KeyStage, UnitStage, _FinalStage {
+        private boolean isLive;
 
-        private boolean live;
+        private String key;
 
         private ListStatsResponseDataItemUnit unit;
 
@@ -362,12 +362,23 @@ public final class ListStatsResponseDataItem {
             cumulativeWindows(other.getCumulativeWindows());
             description(other.getDescription());
             intervals(other.getIntervals());
+            isLive(other.getIsLive());
             key(other.getKey());
-            live(other.getLive());
             modeParams(other.getModeParams());
             modes(other.getModes());
             properties(other.getProperties());
             unit(other.getUnit());
+            return this;
+        }
+
+        /**
+         * <p>Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With <code>breakdown_by</code> or the <code>average</code> aggregation, a live update reads the values again after a change.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("is_live")
+        public KeyStage isLive(boolean isLive) {
+            this.isLive = isLive;
             return this;
         }
 
@@ -377,19 +388,8 @@ public final class ListStatsResponseDataItem {
          */
         @java.lang.Override
         @JsonSetter("key")
-        public LiveStage key(@NotNull String key) {
+        public UnitStage key(@NotNull String key) {
             this.key = Objects.requireNonNull(key, "key must not be null");
-            return this;
-        }
-
-        /**
-         * <p>Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With <code>breakdown_by</code> or the <code>average</code> aggregation, a live update reads the values again after a change.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("live")
-        public UnitStage live(boolean live) {
-            this.live = live;
             return this;
         }
 
@@ -693,8 +693,8 @@ public final class ListStatsResponseDataItem {
                     cumulativeWindows,
                     description,
                     intervals,
+                    isLive,
                     key,
-                    live,
                     modeParams,
                     modes,
                     properties,
@@ -709,8 +709,8 @@ public final class ListStatsResponseDataItem {
                     || key.equalsIgnoreCase("cumulative_windows")
                     || key.equalsIgnoreCase("description")
                     || key.equalsIgnoreCase("intervals")
+                    || key.equalsIgnoreCase("is_live")
                     || key.equalsIgnoreCase("key")
-                    || key.equalsIgnoreCase("live")
                     || key.equalsIgnoreCase("mode_params")
                     || key.equalsIgnoreCase("modes")
                     || key.equalsIgnoreCase("properties")
