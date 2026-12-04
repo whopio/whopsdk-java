@@ -97,6 +97,11 @@ public final class RetrieveFinancialReportsRequestLineTypesItem {
             new RetrieveFinancialReportsRequestLineTypesItem(
                     Value.PAYMENT_REVSHARE_REINSTATED_PAYOUT, "payment_revshare_reinstated_payout");
 
+    public static final RetrieveFinancialReportsRequestLineTypesItem SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING =
+            new RetrieveFinancialReportsRequestLineTypesItem(
+                    Value.SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING,
+                    "subaccount_negative_balance_settlement_outgoing");
+
     public static final RetrieveFinancialReportsRequestLineTypesItem AD_BALANCE_FUNDING_RECEIPT =
             new RetrieveFinancialReportsRequestLineTypesItem(
                     Value.AD_BALANCE_FUNDING_RECEIPT, "ad_balance_funding_receipt");
@@ -320,6 +325,11 @@ public final class RetrieveFinancialReportsRequestLineTypesItem {
             new RetrieveFinancialReportsRequestLineTypesItem(
                     Value.INTERNAL_WITHDRAWAL_MARKUP_FEE_PAYOUT_REVERSAL,
                     "internal_withdrawal_markup_fee_payout_reversal");
+
+    public static final RetrieveFinancialReportsRequestLineTypesItem SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING =
+            new RetrieveFinancialReportsRequestLineTypesItem(
+                    Value.SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING,
+                    "subaccount_negative_balance_settlement_incoming");
 
     public static final RetrieveFinancialReportsRequestLineTypesItem AD_PUBLISHER_PAYOUT =
             new RetrieveFinancialReportsRequestLineTypesItem(Value.AD_PUBLISHER_PAYOUT, "ad_publisher_payout");
@@ -650,6 +660,8 @@ public final class RetrieveFinancialReportsRequestLineTypesItem {
                 return visitor.visitLegacyCryptoPayment();
             case PAYMENT_REVSHARE_REINSTATED_PAYOUT:
                 return visitor.visitPaymentRevshareReinstatedPayout();
+            case SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING:
+                return visitor.visitSubaccountNegativeBalanceSettlementOutgoing();
             case AD_BALANCE_FUNDING_RECEIPT:
                 return visitor.visitAdBalanceFundingReceipt();
             case PLATFORM_MARKUP_FEE:
@@ -782,6 +794,8 @@ public final class RetrieveFinancialReportsRequestLineTypesItem {
                 return visitor.visitPaymentDisputeFee();
             case INTERNAL_WITHDRAWAL_MARKUP_FEE_PAYOUT_REVERSAL:
                 return visitor.visitInternalWithdrawalMarkupFeePayoutReversal();
+            case SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING:
+                return visitor.visitSubaccountNegativeBalanceSettlementIncoming();
             case AD_PUBLISHER_PAYOUT:
                 return visitor.visitAdPublisherPayout();
             case BILLING_PERCENTAGE_FEE:
@@ -983,6 +997,8 @@ public final class RetrieveFinancialReportsRequestLineTypesItem {
                 return LEGACY_CRYPTO_PAYMENT;
             case "payment_revshare_reinstated_payout":
                 return PAYMENT_REVSHARE_REINSTATED_PAYOUT;
+            case "subaccount_negative_balance_settlement_outgoing":
+                return SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING;
             case "ad_balance_funding_receipt":
                 return AD_BALANCE_FUNDING_RECEIPT;
             case "platform_markup_fee":
@@ -1115,6 +1131,8 @@ public final class RetrieveFinancialReportsRequestLineTypesItem {
                 return PAYMENT_DISPUTE_FEE;
             case "internal_withdrawal_markup_fee_payout_reversal":
                 return INTERNAL_WITHDRAWAL_MARKUP_FEE_PAYOUT_REVERSAL;
+            case "subaccount_negative_balance_settlement_incoming":
+                return SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING;
             case "ad_publisher_payout":
                 return AD_PUBLISHER_PAYOUT;
             case "billing_percentage_fee":
@@ -1549,6 +1567,10 @@ public final class RetrieveFinancialReportsRequestLineTypesItem {
 
         STRIPE_INTERNATIONAL_PROCESSING_FEE,
 
+        SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING,
+
+        SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING,
+
         SWAP_FEE,
 
         THREE_DS_FIXED_FEE,
@@ -1876,6 +1898,10 @@ public final class RetrieveFinancialReportsRequestLineTypesItem {
         T visitStripeDomesticProcessingFee();
 
         T visitStripeInternationalProcessingFee();
+
+        T visitSubaccountNegativeBalanceSettlementIncoming();
+
+        T visitSubaccountNegativeBalanceSettlementOutgoing();
 
         T visitSwapFee();
 

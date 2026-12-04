@@ -241,7 +241,7 @@ public final class UpdatePreferencesRequest {
     }
 
     /**
-     * @return Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Once it is on, only Whop can turn it off. Only accounts with subaccounts can set it. Requires the <code>payout:account:update</code> scope on your API key.
+     * @return Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released back to this account when the subaccount's balance is back to zero. A reserve still held 180 days later is paid to the subaccount and never comes back to this account. The 180 days start when the subaccount went negative or when this was turned on, whichever is later. Once it is on, only Whop can turn it off. Only accounts with subaccounts can set it. Requires the <code>payout:account:update</code> scope on your API key.
      */
     @JsonProperty("covers_subaccount_negative_balances")
     public Optional<Boolean> getCoversSubaccountNegativeBalances() {
@@ -723,7 +723,7 @@ public final class UpdatePreferencesRequest {
         }
 
         /**
-         * <p>Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Once it is on, only Whop can turn it off. Only accounts with subaccounts can set it. Requires the <code>payout:account:update</code> scope on your API key.</p>
+         * <p>Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released back to this account when the subaccount's balance is back to zero. A reserve still held 180 days later is paid to the subaccount and never comes back to this account. The 180 days start when the subaccount went negative or when this was turned on, whichever is later. Once it is on, only Whop can turn it off. Only accounts with subaccounts can set it. Requires the <code>payout:account:update</code> scope on your API key.</p>
          */
         @JsonSetter(value = "covers_subaccount_negative_balances", nulls = Nulls.SKIP)
         public Builder coversSubaccountNegativeBalances(Optional<Boolean> coversSubaccountNegativeBalances) {

@@ -761,6 +761,11 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
                     Value.LEGACY_CRYPTO_PAYMENT, "legacy_crypto_payment");
 
+    public static final RetrieveFinancialReportsResponseRowsItemLineCategory
+            SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING = new RetrieveFinancialReportsResponseRowsItemLineCategory(
+                    Value.SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING,
+                    "subaccount_negative_balance_settlement_outgoing");
+
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory CLAWBACK_RECEIVABLE_REVERSAL =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
                     Value.CLAWBACK_RECEIVABLE_REVERSAL, "clawback_receivable_reversal");
@@ -996,6 +1001,11 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
 
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory PAYMENT_DISPUTE_FEE =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(Value.PAYMENT_DISPUTE_FEE, "payment_dispute_fee");
+
+    public static final RetrieveFinancialReportsResponseRowsItemLineCategory
+            SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING = new RetrieveFinancialReportsResponseRowsItemLineCategory(
+                    Value.SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING,
+                    "subaccount_negative_balance_settlement_incoming");
 
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory CAPITAL_HOLD_RELEASE =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
@@ -1736,6 +1746,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return visitor.visitPerpsUnloadDeposit();
             case LEGACY_CRYPTO_PAYMENT:
                 return visitor.visitLegacyCryptoPayment();
+            case SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING:
+                return visitor.visitSubaccountNegativeBalanceSettlementOutgoing();
             case CLAWBACK_RECEIVABLE_REVERSAL:
                 return visitor.visitClawbackReceivableReversal();
             case PSP_REFUND_PAYABLE:
@@ -1870,6 +1882,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return visitor.visitBadDebtExpense();
             case PAYMENT_DISPUTE_FEE:
                 return visitor.visitPaymentDisputeFee();
+            case SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING:
+                return visitor.visitSubaccountNegativeBalanceSettlementIncoming();
             case CAPITAL_HOLD_RELEASE:
                 return visitor.visitCapitalHoldRelease();
             case AIRDROP_EXPENSE_REVERSAL:
@@ -2457,6 +2471,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return PERPS_UNLOAD_DEPOSIT;
             case "legacy_crypto_payment":
                 return LEGACY_CRYPTO_PAYMENT;
+            case "subaccount_negative_balance_settlement_outgoing":
+                return SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING;
             case "clawback_receivable_reversal":
                 return CLAWBACK_RECEIVABLE_REVERSAL;
             case "psp_refund_payable":
@@ -2591,6 +2607,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return BAD_DEBT_EXPENSE;
             case "payment_dispute_fee":
                 return PAYMENT_DISPUTE_FEE;
+            case "subaccount_negative_balance_settlement_incoming":
+                return SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING;
             case "capital_hold_release":
                 return CAPITAL_HOLD_RELEASE;
             case "airdrop_expense_reversal":
@@ -3405,6 +3423,10 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
 
         STRIPE_INTERNATIONAL_PROCESSING_FEE,
 
+        SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING,
+
+        SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING,
+
         SWAP_FEE,
 
         TAX_FILING_FEE,
@@ -4120,6 +4142,10 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
         T visitStripeDomesticProcessingFee();
 
         T visitStripeInternationalProcessingFee();
+
+        T visitSubaccountNegativeBalanceSettlementIncoming();
+
+        T visitSubaccountNegativeBalanceSettlementOutgoing();
 
         T visitSwapFee();
 

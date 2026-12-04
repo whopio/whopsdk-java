@@ -627,6 +627,11 @@ public final class LedgerActivityLineType {
     public static final LedgerActivityLineType AD_PUBLISHER_PAYOUT_RECEIVED =
             new LedgerActivityLineType(Value.AD_PUBLISHER_PAYOUT_RECEIVED, "ad_publisher_payout_received");
 
+    public static final LedgerActivityLineType SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING =
+            new LedgerActivityLineType(
+                    Value.SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING,
+                    "subaccount_negative_balance_settlement_outgoing");
+
     public static final LedgerActivityLineType LEGACY_CRYPTO_PAYMENT =
             new LedgerActivityLineType(Value.LEGACY_CRYPTO_PAYMENT, "legacy_crypto_payment");
 
@@ -829,6 +834,11 @@ public final class LedgerActivityLineType {
 
     public static final LedgerActivityLineType BAD_DEBT_EXPENSE =
             new LedgerActivityLineType(Value.BAD_DEBT_EXPENSE, "bad_debt_expense");
+
+    public static final LedgerActivityLineType SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING =
+            new LedgerActivityLineType(
+                    Value.SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING,
+                    "subaccount_negative_balance_settlement_incoming");
 
     public static final LedgerActivityLineType CAPITAL_HOLD_RELEASE =
             new LedgerActivityLineType(Value.CAPITAL_HOLD_RELEASE, "capital_hold_release");
@@ -1516,6 +1526,8 @@ public final class LedgerActivityLineType {
                 return visitor.visitPerpsUnloadDeposit();
             case AD_PUBLISHER_PAYOUT_RECEIVED:
                 return visitor.visitAdPublisherPayoutReceived();
+            case SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING:
+                return visitor.visitSubaccountNegativeBalanceSettlementOutgoing();
             case LEGACY_CRYPTO_PAYMENT:
                 return visitor.visitLegacyCryptoPayment();
             case CLAWBACK_RECEIVABLE_REVERSAL:
@@ -1652,6 +1664,8 @@ public final class LedgerActivityLineType {
                 return visitor.visitPaymentDisputeFee();
             case BAD_DEBT_EXPENSE:
                 return visitor.visitBadDebtExpense();
+            case SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING:
+                return visitor.visitSubaccountNegativeBalanceSettlementIncoming();
             case CAPITAL_HOLD_RELEASE:
                 return visitor.visitCapitalHoldRelease();
             case AIRDROP_EXPENSE_REVERSAL:
@@ -2237,6 +2251,8 @@ public final class LedgerActivityLineType {
                 return PERPS_UNLOAD_DEPOSIT;
             case "ad_publisher_payout_received":
                 return AD_PUBLISHER_PAYOUT_RECEIVED;
+            case "subaccount_negative_balance_settlement_outgoing":
+                return SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING;
             case "legacy_crypto_payment":
                 return LEGACY_CRYPTO_PAYMENT;
             case "clawback_receivable_reversal":
@@ -2373,6 +2389,8 @@ public final class LedgerActivityLineType {
                 return PAYMENT_DISPUTE_FEE;
             case "bad_debt_expense":
                 return BAD_DEBT_EXPENSE;
+            case "subaccount_negative_balance_settlement_incoming":
+                return SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING;
             case "capital_hold_release":
                 return CAPITAL_HOLD_RELEASE;
             case "airdrop_expense_reversal":
@@ -2886,6 +2904,10 @@ public final class LedgerActivityLineType {
         MARKETING_EXPENSE,
 
         PLATFORM_BALANCE_TRANSFER_OUTGOING,
+
+        SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING,
+
+        SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING,
 
         PLATFORM_BALANCE_TRANSFER_INCOMING,
 
@@ -3602,6 +3624,10 @@ public final class LedgerActivityLineType {
         T visitMarketingExpense();
 
         T visitPlatformBalanceTransferOutgoing();
+
+        T visitSubaccountNegativeBalanceSettlementOutgoing();
+
+        T visitSubaccountNegativeBalanceSettlementIncoming();
 
         T visitPlatformBalanceTransferIncoming();
 

@@ -267,7 +267,7 @@ public final class AccountPreferences {
     }
 
     /**
-     * @return Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. <code>null</code> when the account has no subaccounts.
+     * @return Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released back to this account when the subaccount's balance is back to zero. A reserve still held 180 days later is paid to the subaccount and never comes back to this account. The 180 days start when the subaccount went negative or when this was turned on, whichever is later. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. <code>null</code> when the account has no subaccounts.
      */
     @JsonIgnore
     public Optional<Boolean> getCoversSubaccountNegativeBalances() {
@@ -800,7 +800,7 @@ public final class AccountPreferences {
         _FinalStage adsTripleWhaleIntegration(String key, Object value);
 
         /**
-         * <p>Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. <code>null</code> when the account has no subaccounts.</p>
+         * <p>Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released back to this account when the subaccount's balance is back to zero. A reserve still held 180 days later is paid to the subaccount and never comes back to this account. The 180 days start when the subaccount went negative or when this was turned on, whichever is later. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. <code>null</code> when the account has no subaccounts.</p>
          */
         _FinalStage coversSubaccountNegativeBalances(Optional<Boolean> coversSubaccountNegativeBalances);
 
@@ -1660,7 +1660,7 @@ public final class AccountPreferences {
         }
 
         /**
-         * <p>Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. <code>null</code> when the account has no subaccounts.</p>
+         * <p>Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released back to this account when the subaccount's balance is back to zero. A reserve still held 180 days later is paid to the subaccount and never comes back to this account. The 180 days start when the subaccount went negative or when this was turned on, whichever is later. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. <code>null</code> when the account has no subaccounts.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1676,7 +1676,7 @@ public final class AccountPreferences {
         }
 
         /**
-         * <p>Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. <code>null</code> when the account has no subaccounts.</p>
+         * <p>Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released back to this account when the subaccount's balance is back to zero. A reserve still held 180 days later is paid to the subaccount and never comes back to this account. The 180 days start when the subaccount went negative or when this was turned on, whichever is later. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. <code>null</code> when the account has no subaccounts.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1686,7 +1686,7 @@ public final class AccountPreferences {
         }
 
         /**
-         * <p>Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. <code>null</code> when the account has no subaccounts.</p>
+         * <p>Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released back to this account when the subaccount's balance is back to zero. A reserve still held 180 days later is paid to the subaccount and never comes back to this account. The 180 days start when the subaccount went negative or when this was turned on, whichever is later. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. <code>null</code> when the account has no subaccounts.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "covers_subaccount_negative_balances", nulls = Nulls.SKIP)
