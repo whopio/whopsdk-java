@@ -174,7 +174,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
     }
 
     /**
-     * @return The page the event happened on.
+     * @return The page the event happened on. On <code>checkout_started</code>, a link that reopens the cart on any device.
      */
     @JsonIgnore
     public Optional<String> getUrl() {
@@ -418,7 +418,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
         _FinalStage title(Nullable<String> title);
 
         /**
-         * <p>The page the event happened on.</p>
+         * <p>The page the event happened on. On <code>checkout_started</code>, a link that reopens the cart on any device.</p>
          */
         _FinalStage url(Optional<String> url);
 
@@ -672,7 +672,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
         }
 
         /**
-         * <p>The page the event happened on.</p>
+         * <p>The page the event happened on. On <code>checkout_started</code>, a link that reopens the cart on any device.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -688,7 +688,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
         }
 
         /**
-         * <p>The page the event happened on.</p>
+         * <p>The page the event happened on. On <code>checkout_started</code>, a link that reopens the cart on any device.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -698,7 +698,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
         }
 
         /**
-         * <p>The page the event happened on.</p>
+         * <p>The page the event happened on. On <code>checkout_started</code>, a link that reopens the cart on any device.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "url", nulls = Nulls.SKIP)
