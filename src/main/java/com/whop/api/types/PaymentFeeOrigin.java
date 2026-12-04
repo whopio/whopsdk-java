@@ -36,6 +36,9 @@ public final class PaymentFeeOrigin {
     public static final PaymentFeeOrigin THREE_DS_FIXED_FEE =
             new PaymentFeeOrigin(Value.THREE_DS_FIXED_FEE, "three_ds_fixed_fee");
 
+    public static final PaymentFeeOrigin DISPUTE_INSURANCE_FEE =
+            new PaymentFeeOrigin(Value.DISPUTE_INSURANCE_FEE, "dispute_insurance_fee");
+
     public static final PaymentFeeOrigin PAYPAL_FEE = new PaymentFeeOrigin(Value.PAYPAL_FEE, "paypal_fee");
 
     public static final PaymentFeeOrigin DISPUTE_ALERT_FEE =
@@ -159,6 +162,8 @@ public final class PaymentFeeOrigin {
                 return visitor.visitPaymentProcessingPercentageFee();
             case THREE_DS_FIXED_FEE:
                 return visitor.visitThreeDsFixedFee();
+            case DISPUTE_INSURANCE_FEE:
+                return visitor.visitDisputeInsuranceFee();
             case PAYPAL_FEE:
                 return visitor.visitPaypalFee();
             case DISPUTE_ALERT_FEE:
@@ -238,6 +243,8 @@ public final class PaymentFeeOrigin {
                 return PAYMENT_PROCESSING_PERCENTAGE_FEE;
             case "three_ds_fixed_fee":
                 return THREE_DS_FIXED_FEE;
+            case "dispute_insurance_fee":
+                return DISPUTE_INSURANCE_FEE;
             case "paypal_fee":
                 return PAYPAL_FEE;
             case "dispute_alert_fee":
@@ -360,6 +367,8 @@ public final class PaymentFeeOrigin {
 
         HIGH_RISK_MERCHANT_FEE,
 
+        DISPUTE_INSURANCE_FEE,
+
         ECONOMIC_INTELLIGENCE_PERCENTAGE_FEE,
 
         PAYMENT_RETURN_FEE,
@@ -433,6 +442,8 @@ public final class PaymentFeeOrigin {
         T visitApplicationFee();
 
         T visitHighRiskMerchantFee();
+
+        T visitDisputeInsuranceFee();
 
         T visitEconomicIntelligencePercentageFee();
 

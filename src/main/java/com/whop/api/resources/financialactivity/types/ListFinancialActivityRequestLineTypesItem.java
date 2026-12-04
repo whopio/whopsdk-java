@@ -34,6 +34,9 @@ public final class ListFinancialActivityRequestLineTypesItem {
     public static final ListFinancialActivityRequestLineTypesItem RESOLUTION_CENTER_REFUND =
             new ListFinancialActivityRequestLineTypesItem(Value.RESOLUTION_CENTER_REFUND, "resolution_center_refund");
 
+    public static final ListFinancialActivityRequestLineTypesItem DISPUTE_INSURANCE_FEE =
+            new ListFinancialActivityRequestLineTypesItem(Value.DISPUTE_INSURANCE_FEE, "dispute_insurance_fee");
+
     public static final ListFinancialActivityRequestLineTypesItem THREE_DS_FIXED_FEE =
             new ListFinancialActivityRequestLineTypesItem(Value.THREE_DS_FIXED_FEE, "three_ds_fixed_fee");
 
@@ -600,6 +603,8 @@ public final class ListFinancialActivityRequestLineTypesItem {
                 return visitor.visitPlatformCoveredDispute();
             case RESOLUTION_CENTER_REFUND:
                 return visitor.visitResolutionCenterRefund();
+            case DISPUTE_INSURANCE_FEE:
+                return visitor.visitDisputeInsuranceFee();
             case THREE_DS_FIXED_FEE:
                 return visitor.visitThreeDsFixedFee();
             case PAYMENT_REVSHARE_REFUND:
@@ -931,6 +936,8 @@ public final class ListFinancialActivityRequestLineTypesItem {
                 return PLATFORM_COVERED_DISPUTE;
             case "resolution_center_refund":
                 return RESOLUTION_CENTER_REFUND;
+            case "dispute_insurance_fee":
+                return DISPUTE_INSURANCE_FEE;
             case "three_ds_fixed_fee":
                 return THREE_DS_FIXED_FEE;
             case "payment_revshare_refund":
@@ -1329,6 +1336,8 @@ public final class ListFinancialActivityRequestLineTypesItem {
 
         DISPUTE_HOLD_ADJUSTMENT,
 
+        DISPUTE_INSURANCE_FEE,
+
         DISPUTE_REPRESENTMENT_FEE,
 
         ECONOMIC_INTELLIGENCE_PERCENTAGE_FEE,
@@ -1654,6 +1663,8 @@ public final class ListFinancialActivityRequestLineTypesItem {
         T visitDisputeAlertFee();
 
         T visitDisputeHoldAdjustment();
+
+        T visitDisputeInsuranceFee();
 
         T visitDisputeRepresentmentFee();
 

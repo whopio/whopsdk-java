@@ -36,6 +36,10 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory REFUND_SETTLEMENT =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(Value.REFUND_SETTLEMENT, "refund_settlement");
 
+    public static final RetrieveFinancialReportsResponseRowsItemLineCategory DISPUTE_INSURANCE_FEE =
+            new RetrieveFinancialReportsResponseRowsItemLineCategory(
+                    Value.DISPUTE_INSURANCE_FEE, "dispute_insurance_fee");
+
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory PSP_FX_ADJUSTMENT =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(Value.PSP_FX_ADJUSTMENT, "psp_fx_adjustment");
 
@@ -1330,6 +1334,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return visitor.visitPlatformCoveredDispute();
             case REFUND_SETTLEMENT:
                 return visitor.visitRefundSettlement();
+            case DISPUTE_INSURANCE_FEE:
+                return visitor.visitDisputeInsuranceFee();
             case PSP_FX_ADJUSTMENT:
                 return visitor.visitPspFxAdjustment();
             case PSP_CLAWBACK_FEE:
@@ -2049,6 +2055,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return PLATFORM_COVERED_DISPUTE;
             case "refund_settlement":
                 return REFUND_SETTLEMENT;
+            case "dispute_insurance_fee":
+                return DISPUTE_INSURANCE_FEE;
             case "psp_fx_adjustment":
                 return PSP_FX_ADJUSTMENT;
             case "psp_clawback_fee":
@@ -2921,6 +2929,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
 
         DISPUTE_HOLD_BLOCKED,
 
+        DISPUTE_INSURANCE_FEE,
+
         DISPUTE_MANAGEMENT_FEE,
 
         DISPUTE_PAYABLE_CLEARING,
@@ -3634,6 +3644,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
         T visitDisputeHoldAdjustment();
 
         T visitDisputeHoldBlocked();
+
+        T visitDisputeInsuranceFee();
 
         T visitDisputeManagementFee();
 

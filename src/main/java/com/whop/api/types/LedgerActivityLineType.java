@@ -31,6 +31,9 @@ public final class LedgerActivityLineType {
     public static final LedgerActivityLineType REFUND_SETTLEMENT =
             new LedgerActivityLineType(Value.REFUND_SETTLEMENT, "refund_settlement");
 
+    public static final LedgerActivityLineType DISPUTE_INSURANCE_FEE =
+            new LedgerActivityLineType(Value.DISPUTE_INSURANCE_FEE, "dispute_insurance_fee");
+
     public static final LedgerActivityLineType PSP_FX_ADJUSTMENT =
             new LedgerActivityLineType(Value.PSP_FX_ADJUSTMENT, "psp_fx_adjustment");
 
@@ -1111,6 +1114,8 @@ public final class LedgerActivityLineType {
                 return visitor.visitPlatformCoveredDispute();
             case REFUND_SETTLEMENT:
                 return visitor.visitRefundSettlement();
+            case DISPUTE_INSURANCE_FEE:
+                return visitor.visitDisputeInsuranceFee();
             case PSP_FX_ADJUSTMENT:
                 return visitor.visitPspFxAdjustment();
             case PSP_CLAWBACK_FEE:
@@ -1830,6 +1835,8 @@ public final class LedgerActivityLineType {
                 return PLATFORM_COVERED_DISPUTE;
             case "refund_settlement":
                 return REFUND_SETTLEMENT;
+            case "dispute_insurance_fee":
+                return DISPUTE_INSURANCE_FEE;
             case "psp_fx_adjustment":
                 return PSP_FX_ADJUSTMENT;
             case "psp_clawback_fee":
@@ -2590,6 +2597,8 @@ public final class LedgerActivityLineType {
 
         HIGH_RISK_MERCHANT_FEE,
 
+        DISPUTE_INSURANCE_FEE,
+
         FRAUD_PREVENTION_FEE,
 
         BUYER_FEE,
@@ -3303,6 +3312,8 @@ public final class LedgerActivityLineType {
         T visitEconomicIntelligencePercentageFee();
 
         T visitHighRiskMerchantFee();
+
+        T visitDisputeInsuranceFee();
 
         T visitFraudPreventionFee();
 
