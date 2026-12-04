@@ -1992,6 +1992,14 @@ client.adCampaigns().create(
 <dl>
 <dd>
 
+**deliverySchedule:** `Optional<CreateAdCampaignsRequestDeliverySchedule>` — Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **desiredCostPerResult:** `Optional<Double>` — The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
     
 </dd>
@@ -2282,6 +2290,14 @@ client.adCampaigns().update(
 <dd>
 
 **campaignType:** `Optional<UpdateAdCampaignsRequestCampaignType>` — Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**deliverySchedule:** `Optional<UpdateAdCampaignsRequestDeliverySchedule>` — Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
     
 </dd>
 </dl>
@@ -2878,7 +2894,7 @@ client.adGroups().create(
 <dl>
 <dd>
 
-**deliverySchedule:** `Optional<CreateAdGroupsRequestDeliverySchedule>` — Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+**deliverySchedule:** `Optional<CreateAdGroupsRequestDeliverySchedule>` — Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.
     
 </dd>
 </dl>
@@ -3231,7 +3247,7 @@ client.adGroups().update(
 <dl>
 <dd>
 
-**deliverySchedule:** `Optional<UpdateAdGroupsRequestDeliverySchedule>` — Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+**deliverySchedule:** `Optional<UpdateAdGroupsRequestDeliverySchedule>` — Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.
     
 </dd>
 </dl>

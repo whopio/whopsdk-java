@@ -10,6 +10,9 @@ public final class AdGroupDeliveryStatus {
     public static final AdGroupDeliveryStatus REVISE_CONTENT =
             new AdGroupDeliveryStatus(Value.REVISE_CONTENT, "revise_content");
 
+    public static final AdGroupDeliveryStatus OFF_SCHEDULE =
+            new AdGroupDeliveryStatus(Value.OFF_SCHEDULE, "off_schedule");
+
     public static final AdGroupDeliveryStatus PROCESSING = new AdGroupDeliveryStatus(Value.PROCESSING, "processing");
 
     public static final AdGroupDeliveryStatus COMPLETED = new AdGroupDeliveryStatus(Value.COMPLETED, "completed");
@@ -65,6 +68,8 @@ public final class AdGroupDeliveryStatus {
         switch (value) {
             case REVISE_CONTENT:
                 return visitor.visitReviseContent();
+            case OFF_SCHEDULE:
+                return visitor.visitOffSchedule();
             case PROCESSING:
                 return visitor.visitProcessing();
             case COMPLETED:
@@ -96,6 +101,8 @@ public final class AdGroupDeliveryStatus {
         switch (value) {
             case "revise_content":
                 return REVISE_CONTENT;
+            case "off_schedule":
+                return OFF_SCHEDULE;
             case "processing":
                 return PROCESSING;
             case "completed":
@@ -140,6 +147,8 @@ public final class AdGroupDeliveryStatus {
 
         COMPLETED,
 
+        OFF_SCHEDULE,
+
         LEARNING,
 
         ACTIVE,
@@ -165,6 +174,8 @@ public final class AdGroupDeliveryStatus {
         T visitScheduled();
 
         T visitCompleted();
+
+        T visitOffSchedule();
 
         T visitLearning();
 

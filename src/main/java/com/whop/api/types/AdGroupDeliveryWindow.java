@@ -32,7 +32,7 @@ public final class AdGroupDeliveryWindow {
     }
 
     /**
-     * @return When delivery stops, as a 24-hour <code>HH:00</code> time up to <code>24:00</code> for midnight. Later than <code>start</code>; a window past midnight is split across two days.
+     * @return When delivery stops, as a 24-hour <code>HH:00</code> time up to <code>24:00</code> for midnight. Later than <code>start</code>. A window past midnight is split across two days.
      */
     @JsonProperty("end")
     public String getEnd() {
@@ -78,7 +78,7 @@ public final class AdGroupDeliveryWindow {
 
     public interface EndStage {
         /**
-         * <p>When delivery stops, as a 24-hour <code>HH:00</code> time up to <code>24:00</code> for midnight. Later than <code>start</code>; a window past midnight is split across two days.</p>
+         * <p>When delivery stops, as a 24-hour <code>HH:00</code> time up to <code>24:00</code> for midnight. Later than <code>start</code>. A window past midnight is split across two days.</p>
          */
         StartStage end(@NotNull String end);
 
@@ -118,7 +118,7 @@ public final class AdGroupDeliveryWindow {
         }
 
         /**
-         * <p>When delivery stops, as a 24-hour <code>HH:00</code> time up to <code>24:00</code> for midnight. Later than <code>start</code>; a window past midnight is split across two days.</p>
+         * <p>When delivery stops, as a 24-hour <code>HH:00</code> time up to <code>24:00</code> for midnight. Later than <code>start</code>. A window past midnight is split across two days.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

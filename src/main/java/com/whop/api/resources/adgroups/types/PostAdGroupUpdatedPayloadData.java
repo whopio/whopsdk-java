@@ -78,6 +78,8 @@ public final class PostAdGroupUpdatedPayloadData {
 
     private final Optional<PostAdGroupUpdatedPayloadDataMedium> medium;
 
+    private final Optional<String> nextScheduleChangeAt;
+
     private final AdGroupRegions regions;
 
     private final Optional<String> startsAt;
@@ -112,6 +114,7 @@ public final class PostAdGroupUpdatedPayloadData {
             List<String> languages,
             Optional<AdGroupLearningProgress> learningProgress,
             Optional<PostAdGroupUpdatedPayloadDataMedium> medium,
+            Optional<String> nextScheduleChangeAt,
             AdGroupRegions regions,
             Optional<String> startsAt,
             PostAdGroupUpdatedPayloadDataStatus status,
@@ -139,6 +142,7 @@ public final class PostAdGroupUpdatedPayloadData {
         this.languages = languages;
         this.learningProgress = learningProgress;
         this.medium = medium;
+        this.nextScheduleChangeAt = nextScheduleChangeAt;
         this.regions = regions;
         this.startsAt = startsAt;
         this.status = status;
@@ -232,7 +236,7 @@ public final class PostAdGroupUpdatedPayloadData {
     }
 
     /**
-     * @return Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. <code>null</code> when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+     * @return Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the ad group off outside these hours and on again inside them. Days it doesn't run are omitted. <code>null</code> when it runs at every hour.
      */
     @JsonIgnore
     public Optional<AdGroupDeliverySchedule> getDeliverySchedule() {
@@ -331,6 +335,17 @@ public final class PostAdGroupUpdatedPayloadData {
             return Optional.empty();
         }
         return medium;
+    }
+
+    /**
+     * @return When the ad group next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the ad group, and runners must not deliver it. <code>null</code> when it has no schedule.
+     */
+    @JsonIgnore
+    public Optional<String> getNextScheduleChangeAt() {
+        if (nextScheduleChangeAt == null) {
+            return Optional.empty();
+        }
+        return nextScheduleChangeAt;
     }
 
     /**
@@ -440,6 +455,12 @@ public final class PostAdGroupUpdatedPayloadData {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("next_schedule_change_at")
+    private Optional<String> _getNextScheduleChangeAt() {
+        return nextScheduleChangeAt;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("starts_at")
     private Optional<String> _getStartsAt() {
         return startsAt;
@@ -484,6 +505,7 @@ public final class PostAdGroupUpdatedPayloadData {
                 && languages.equals(other.languages)
                 && learningProgress.equals(other.learningProgress)
                 && medium.equals(other.medium)
+                && nextScheduleChangeAt.equals(other.nextScheduleChangeAt)
                 && regions.equals(other.regions)
                 && startsAt.equals(other.startsAt)
                 && status.equals(other.status)
@@ -515,6 +537,7 @@ public final class PostAdGroupUpdatedPayloadData {
                 this.languages,
                 this.learningProgress,
                 this.medium,
+                this.nextScheduleChangeAt,
                 this.regions,
                 this.startsAt,
                 this.status,
@@ -660,7 +683,7 @@ public final class PostAdGroupUpdatedPayloadData {
         _FinalStage conversionEvent(Nullable<ConversionEvent> conversionEvent);
 
         /**
-         * <p>Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. <code>null</code> when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.</p>
+         * <p>Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the ad group off outside these hours and on again inside them. Days it doesn't run are omitted. <code>null</code> when it runs at every hour.</p>
          */
         _FinalStage deliverySchedule(Optional<AdGroupDeliverySchedule> deliverySchedule);
 
@@ -721,6 +744,15 @@ public final class PostAdGroupUpdatedPayloadData {
         _FinalStage medium(Nullable<PostAdGroupUpdatedPayloadDataMedium> medium);
 
         /**
+         * <p>When the ad group next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the ad group, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         */
+        _FinalStage nextScheduleChangeAt(Optional<String> nextScheduleChangeAt);
+
+        _FinalStage nextScheduleChangeAt(String nextScheduleChangeAt);
+
+        _FinalStage nextScheduleChangeAt(Nullable<String> nextScheduleChangeAt);
+
+        /**
          * <p>When the ad group starts delivering, as an ISO 8601 timestamp. <code>null</code> when it starts as soon as it's active.</p>
          */
         _FinalStage startsAt(Optional<String> startsAt);
@@ -779,6 +811,8 @@ public final class PostAdGroupUpdatedPayloadData {
 
         private Optional<String> startsAt = Optional.empty();
 
+        private Optional<String> nextScheduleChangeAt = Optional.empty();
+
         private Optional<PostAdGroupUpdatedPayloadDataMedium> medium = Optional.empty();
 
         private Optional<AdGroupLearningProgress> learningProgress = Optional.empty();
@@ -832,6 +866,7 @@ public final class PostAdGroupUpdatedPayloadData {
             languages(other.getLanguages());
             learningProgress(other.getLearningProgress());
             medium(other.getMedium());
+            nextScheduleChangeAt(other.getNextScheduleChangeAt());
             regions(other.getRegions());
             startsAt(other.getStartsAt());
             status(other.getStatus());
@@ -1030,6 +1065,42 @@ public final class PostAdGroupUpdatedPayloadData {
         @JsonSetter(value = "starts_at", nulls = Nulls.SKIP)
         public _FinalStage startsAt(Optional<String> startsAt) {
             this.startsAt = startsAt;
+            return this;
+        }
+
+        /**
+         * <p>When the ad group next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the ad group, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage nextScheduleChangeAt(Nullable<String> nextScheduleChangeAt) {
+            if (nextScheduleChangeAt.isNull()) {
+                this.nextScheduleChangeAt = null;
+            } else if (nextScheduleChangeAt.isEmpty()) {
+                this.nextScheduleChangeAt = Optional.empty();
+            } else {
+                this.nextScheduleChangeAt = Optional.of(nextScheduleChangeAt.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>When the ad group next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the ad group, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage nextScheduleChangeAt(String nextScheduleChangeAt) {
+            this.nextScheduleChangeAt = Optional.ofNullable(nextScheduleChangeAt);
+            return this;
+        }
+
+        /**
+         * <p>When the ad group next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the ad group, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "next_schedule_change_at", nulls = Nulls.SKIP)
+        public _FinalStage nextScheduleChangeAt(Optional<String> nextScheduleChangeAt) {
+            this.nextScheduleChangeAt = nextScheduleChangeAt;
             return this;
         }
 
@@ -1239,7 +1310,7 @@ public final class PostAdGroupUpdatedPayloadData {
         }
 
         /**
-         * <p>Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. <code>null</code> when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.</p>
+         * <p>Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the ad group off outside these hours and on again inside them. Days it doesn't run are omitted. <code>null</code> when it runs at every hour.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1255,7 +1326,7 @@ public final class PostAdGroupUpdatedPayloadData {
         }
 
         /**
-         * <p>Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. <code>null</code> when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.</p>
+         * <p>Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the ad group off outside these hours and on again inside them. Days it doesn't run are omitted. <code>null</code> when it runs at every hour.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1265,7 +1336,7 @@ public final class PostAdGroupUpdatedPayloadData {
         }
 
         /**
-         * <p>Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. <code>null</code> when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.</p>
+         * <p>Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the ad group off outside these hours and on again inside them. Days it doesn't run are omitted. <code>null</code> when it runs at every hour.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "delivery_schedule", nulls = Nulls.SKIP)
@@ -1467,6 +1538,7 @@ public final class PostAdGroupUpdatedPayloadData {
                     languages,
                     learningProgress,
                     medium,
+                    nextScheduleChangeAt,
                     regions,
                     startsAt,
                     status,
@@ -1498,6 +1570,7 @@ public final class PostAdGroupUpdatedPayloadData {
                     || key.equalsIgnoreCase("languages")
                     || key.equalsIgnoreCase("learning_progress")
                     || key.equalsIgnoreCase("medium")
+                    || key.equalsIgnoreCase("next_schedule_change_at")
                     || key.equalsIgnoreCase("regions")
                     || key.equalsIgnoreCase("starts_at")
                     || key.equalsIgnoreCase("status")

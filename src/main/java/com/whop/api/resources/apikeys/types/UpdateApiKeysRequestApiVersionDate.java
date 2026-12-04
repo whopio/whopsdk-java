@@ -253,6 +253,9 @@ public final class UpdateApiKeysRequestApiVersionDate {
     public static final UpdateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_FIVE0101 =
             new UpdateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_FIVE0101, "2025-01-01");
 
+    public static final UpdateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX12041 =
+            new UpdateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX12041, "2026-12-04-1");
+
     public static final UpdateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX0722 =
             new UpdateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX0722, "2026-07-22");
 
@@ -588,6 +591,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
                 return visitor.visitTwoThousandTwentySix08211();
             case TWO_THOUSAND_TWENTY_FIVE0101:
                 return visitor.visitTwoThousandTwentyFive0101();
+            case TWO_THOUSAND_TWENTY_SIX12041:
+                return visitor.visitTwoThousandTwentySix12041();
             case TWO_THOUSAND_TWENTY_SIX0722:
                 return visitor.visitTwoThousandTwentySix0722();
             case TWO_THOUSAND_TWENTY_SIX1130:
@@ -853,6 +858,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
                 return TWO_THOUSAND_TWENTY_SIX08211;
             case "2025-01-01":
                 return TWO_THOUSAND_TWENTY_FIVE0101;
+            case "2026-12-04-1":
+                return TWO_THOUSAND_TWENTY_SIX12041;
             case "2026-07-22":
                 return TWO_THOUSAND_TWENTY_SIX0722;
             case "2026-11-30":
@@ -1207,6 +1214,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
 
         TWO_THOUSAND_TWENTY_SIX1204,
 
+        TWO_THOUSAND_TWENTY_SIX12041,
+
         UNKNOWN
     }
 
@@ -1466,6 +1475,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
         T visitTwoThousandTwentySix12033();
 
         T visitTwoThousandTwentySix1204();
+
+        T visitTwoThousandTwentySix12041();
 
         T visitUnknown(String unknownType);
     }

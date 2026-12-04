@@ -9,6 +9,8 @@ import com.fasterxml.jackson.annotation.JsonValue;
 public final class AdDeliveryStatus {
     public static final AdDeliveryStatus REVISE_CONTENT = new AdDeliveryStatus(Value.REVISE_CONTENT, "revise_content");
 
+    public static final AdDeliveryStatus OFF_SCHEDULE = new AdDeliveryStatus(Value.OFF_SCHEDULE, "off_schedule");
+
     public static final AdDeliveryStatus PROCESSING = new AdDeliveryStatus(Value.PROCESSING, "processing");
 
     public static final AdDeliveryStatus PAUSED = new AdDeliveryStatus(Value.PAUSED, "paused");
@@ -61,6 +63,8 @@ public final class AdDeliveryStatus {
         switch (value) {
             case REVISE_CONTENT:
                 return visitor.visitReviseContent();
+            case OFF_SCHEDULE:
+                return visitor.visitOffSchedule();
             case PROCESSING:
                 return visitor.visitProcessing();
             case PAUSED:
@@ -90,6 +94,8 @@ public final class AdDeliveryStatus {
         switch (value) {
             case "revise_content":
                 return REVISE_CONTENT;
+            case "off_schedule":
+                return OFF_SCHEDULE;
             case "processing":
                 return PROCESSING;
             case "paused":
@@ -130,6 +136,8 @@ public final class AdDeliveryStatus {
 
         SCHEDULED,
 
+        OFF_SCHEDULE,
+
         LEARNING,
 
         ACTIVE,
@@ -153,6 +161,8 @@ public final class AdDeliveryStatus {
         T visitIssues();
 
         T visitScheduled();
+
+        T visitOffSchedule();
 
         T visitLearning();
 

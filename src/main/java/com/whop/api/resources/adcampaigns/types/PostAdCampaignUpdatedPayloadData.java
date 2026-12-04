@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.types.AdGroupDeliverySchedule;
 import com.whop.api.types.AdPlatformIssue;
 import com.whop.api.types.AdsCertification;
 import com.whop.api.types.StorefrontAccount;
@@ -47,6 +48,8 @@ public final class PostAdCampaignUpdatedPayloadData {
 
     private final String createdAt;
 
+    private final Optional<AdGroupDeliverySchedule> deliverySchedule;
+
     private final PostAdCampaignUpdatedPayloadDataDeliveryStatus deliveryStatus;
 
     private final Optional<Double> desiredCostPerResult;
@@ -56,6 +59,8 @@ public final class PostAdCampaignUpdatedPayloadData {
     private final String id;
 
     private final List<AdPlatformIssue> issues;
+
+    private final Optional<String> nextScheduleChangeAt;
 
     private final Optional<PostAdCampaignUpdatedPayloadDataObjective> objective;
 
@@ -85,11 +90,13 @@ public final class PostAdCampaignUpdatedPayloadData {
             Optional<PostAdCampaignUpdatedPayloadDataBudgetType> budgetType,
             PostAdCampaignUpdatedPayloadDataCampaignType campaignType,
             String createdAt,
+            Optional<AdGroupDeliverySchedule> deliverySchedule,
             PostAdCampaignUpdatedPayloadDataDeliveryStatus deliveryStatus,
             Optional<Double> desiredCostPerResult,
             Optional<String> endsAt,
             String id,
             List<AdPlatformIssue> issues,
+            Optional<String> nextScheduleChangeAt,
             Optional<PostAdCampaignUpdatedPayloadDataObjective> objective,
             List<PostAdCampaignUpdatedPayloadDataSpecialAdCategoriesItem> specialAdCategories,
             Optional<String> startsAt,
@@ -108,11 +115,13 @@ public final class PostAdCampaignUpdatedPayloadData {
         this.budgetType = budgetType;
         this.campaignType = campaignType;
         this.createdAt = createdAt;
+        this.deliverySchedule = deliverySchedule;
         this.deliveryStatus = deliveryStatus;
         this.desiredCostPerResult = desiredCostPerResult;
         this.endsAt = endsAt;
         this.id = id;
         this.issues = issues;
+        this.nextScheduleChangeAt = nextScheduleChangeAt;
         this.objective = objective;
         this.specialAdCategories = specialAdCategories;
         this.startsAt = startsAt;
@@ -209,6 +218,17 @@ public final class PostAdCampaignUpdatedPayloadData {
     }
 
     /**
+     * @return Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. <code>null</code> when it runs at every hour.
+     */
+    @JsonIgnore
+    public Optional<AdGroupDeliverySchedule> getDeliverySchedule() {
+        if (deliverySchedule == null) {
+            return Optional.empty();
+        }
+        return deliverySchedule;
+    }
+
+    /**
      * @return Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
      */
     @JsonProperty("delivery_status")
@@ -249,6 +269,17 @@ public final class PostAdCampaignUpdatedPayloadData {
     @JsonProperty("issues")
     public List<AdPlatformIssue> getIssues() {
         return issues;
+    }
+
+    /**
+     * @return When the campaign next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the campaign, and runners must not deliver it. <code>null</code> when it has no schedule.
+     */
+    @JsonIgnore
+    public Optional<String> getNextScheduleChangeAt() {
+        if (nextScheduleChangeAt == null) {
+            return Optional.empty();
+        }
+        return nextScheduleChangeAt;
     }
 
     /**
@@ -355,6 +386,12 @@ public final class PostAdCampaignUpdatedPayloadData {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("delivery_schedule")
+    private Optional<AdGroupDeliverySchedule> _getDeliverySchedule() {
+        return deliverySchedule;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("desired_cost_per_result")
     private Optional<Double> _getDesiredCostPerResult() {
         return desiredCostPerResult;
@@ -364,6 +401,12 @@ public final class PostAdCampaignUpdatedPayloadData {
     @JsonProperty("ends_at")
     private Optional<String> _getEndsAt() {
         return endsAt;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("next_schedule_change_at")
+    private Optional<String> _getNextScheduleChangeAt() {
+        return nextScheduleChangeAt;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -411,11 +454,13 @@ public final class PostAdCampaignUpdatedPayloadData {
                 && budgetType.equals(other.budgetType)
                 && campaignType.equals(other.campaignType)
                 && createdAt.equals(other.createdAt)
+                && deliverySchedule.equals(other.deliverySchedule)
                 && deliveryStatus.equals(other.deliveryStatus)
                 && desiredCostPerResult.equals(other.desiredCostPerResult)
                 && endsAt.equals(other.endsAt)
                 && id.equals(other.id)
                 && issues.equals(other.issues)
+                && nextScheduleChangeAt.equals(other.nextScheduleChangeAt)
                 && objective.equals(other.objective)
                 && specialAdCategories.equals(other.specialAdCategories)
                 && startsAt.equals(other.startsAt)
@@ -438,11 +483,13 @@ public final class PostAdCampaignUpdatedPayloadData {
                 this.budgetType,
                 this.campaignType,
                 this.createdAt,
+                this.deliverySchedule,
                 this.deliveryStatus,
                 this.desiredCostPerResult,
                 this.endsAt,
                 this.id,
                 this.issues,
+                this.nextScheduleChangeAt,
                 this.objective,
                 this.specialAdCategories,
                 this.startsAt,
@@ -579,6 +626,15 @@ public final class PostAdCampaignUpdatedPayloadData {
         _FinalStage budgetType(Nullable<PostAdCampaignUpdatedPayloadDataBudgetType> budgetType);
 
         /**
+         * <p>Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. <code>null</code> when it runs at every hour.</p>
+         */
+        _FinalStage deliverySchedule(Optional<AdGroupDeliverySchedule> deliverySchedule);
+
+        _FinalStage deliverySchedule(AdGroupDeliverySchedule deliverySchedule);
+
+        _FinalStage deliverySchedule(Nullable<AdGroupDeliverySchedule> deliverySchedule);
+
+        /**
          * <p>The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> when no target is set.</p>
          */
         _FinalStage desiredCostPerResult(Optional<Double> desiredCostPerResult);
@@ -601,6 +657,15 @@ public final class PostAdCampaignUpdatedPayloadData {
         _FinalStage addIssues(AdPlatformIssue issues);
 
         _FinalStage addAllIssues(List<AdPlatformIssue> issues);
+
+        /**
+         * <p>When the campaign next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the campaign, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         */
+        _FinalStage nextScheduleChangeAt(Optional<String> nextScheduleChangeAt);
+
+        _FinalStage nextScheduleChangeAt(String nextScheduleChangeAt);
+
+        _FinalStage nextScheduleChangeAt(Nullable<String> nextScheduleChangeAt);
 
         /**
          * <p>The goal the campaign optimizes toward. <code>awareness</code> optimizes for impressions. <code>engagement</code> appears only on campaigns created before it was retired.</p>
@@ -684,11 +749,15 @@ public final class PostAdCampaignUpdatedPayloadData {
 
         private Optional<PostAdCampaignUpdatedPayloadDataObjective> objective = Optional.empty();
 
+        private Optional<String> nextScheduleChangeAt = Optional.empty();
+
         private List<AdPlatformIssue> issues = new ArrayList<>();
 
         private Optional<String> endsAt = Optional.empty();
 
         private Optional<Double> desiredCostPerResult = Optional.empty();
+
+        private Optional<AdGroupDeliverySchedule> deliverySchedule = Optional.empty();
 
         private Optional<PostAdCampaignUpdatedPayloadDataBudgetType> budgetType = Optional.empty();
 
@@ -717,11 +786,13 @@ public final class PostAdCampaignUpdatedPayloadData {
             budgetType(other.getBudgetType());
             campaignType(other.getCampaignType());
             createdAt(other.getCreatedAt());
+            deliverySchedule(other.getDeliverySchedule());
             deliveryStatus(other.getDeliveryStatus());
             desiredCostPerResult(other.getDesiredCostPerResult());
             endsAt(other.getEndsAt());
             id(other.getId());
             issues(other.getIssues());
+            nextScheduleChangeAt(other.getNextScheduleChangeAt());
             objective(other.getObjective());
             specialAdCategories(other.getSpecialAdCategories());
             startsAt(other.getStartsAt());
@@ -992,6 +1063,42 @@ public final class PostAdCampaignUpdatedPayloadData {
             return this;
         }
 
+        /**
+         * <p>When the campaign next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the campaign, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage nextScheduleChangeAt(Nullable<String> nextScheduleChangeAt) {
+            if (nextScheduleChangeAt.isNull()) {
+                this.nextScheduleChangeAt = null;
+            } else if (nextScheduleChangeAt.isEmpty()) {
+                this.nextScheduleChangeAt = Optional.empty();
+            } else {
+                this.nextScheduleChangeAt = Optional.of(nextScheduleChangeAt.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>When the campaign next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the campaign, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage nextScheduleChangeAt(String nextScheduleChangeAt) {
+            this.nextScheduleChangeAt = Optional.ofNullable(nextScheduleChangeAt);
+            return this;
+        }
+
+        /**
+         * <p>When the campaign next turns on or off for its <code>delivery_schedule</code>, as an ISO 8601 timestamp. While it's off, <code>delivery_status</code> is <code>off_schedule</code>: Whop pauses the campaign, and runners must not deliver it. <code>null</code> when it has no schedule.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "next_schedule_change_at", nulls = Nulls.SKIP)
+        public _FinalStage nextScheduleChangeAt(Optional<String> nextScheduleChangeAt) {
+            this.nextScheduleChangeAt = nextScheduleChangeAt;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage addAllIssues(List<AdPlatformIssue> issues) {
             if (issues != null) {
@@ -1085,6 +1192,42 @@ public final class PostAdCampaignUpdatedPayloadData {
         @JsonSetter(value = "desired_cost_per_result", nulls = Nulls.SKIP)
         public _FinalStage desiredCostPerResult(Optional<Double> desiredCostPerResult) {
             this.desiredCostPerResult = desiredCostPerResult;
+            return this;
+        }
+
+        /**
+         * <p>Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. <code>null</code> when it runs at every hour.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage deliverySchedule(Nullable<AdGroupDeliverySchedule> deliverySchedule) {
+            if (deliverySchedule.isNull()) {
+                this.deliverySchedule = null;
+            } else if (deliverySchedule.isEmpty()) {
+                this.deliverySchedule = Optional.empty();
+            } else {
+                this.deliverySchedule = Optional.of(deliverySchedule.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. <code>null</code> when it runs at every hour.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage deliverySchedule(AdGroupDeliverySchedule deliverySchedule) {
+            this.deliverySchedule = Optional.ofNullable(deliverySchedule);
+            return this;
+        }
+
+        /**
+         * <p>Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. <code>null</code> when it runs at every hour.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "delivery_schedule", nulls = Nulls.SKIP)
+        public _FinalStage deliverySchedule(Optional<AdGroupDeliverySchedule> deliverySchedule) {
+            this.deliverySchedule = deliverySchedule;
             return this;
         }
 
@@ -1306,11 +1449,13 @@ public final class PostAdCampaignUpdatedPayloadData {
                     budgetType,
                     campaignType,
                     createdAt,
+                    deliverySchedule,
                     deliveryStatus,
                     desiredCostPerResult,
                     endsAt,
                     id,
                     issues,
+                    nextScheduleChangeAt,
                     objective,
                     specialAdCategories,
                     startsAt,
@@ -1333,11 +1478,13 @@ public final class PostAdCampaignUpdatedPayloadData {
                     || key.equalsIgnoreCase("budget_type")
                     || key.equalsIgnoreCase("campaign_type")
                     || key.equalsIgnoreCase("created_at")
+                    || key.equalsIgnoreCase("delivery_schedule")
                     || key.equalsIgnoreCase("delivery_status")
                     || key.equalsIgnoreCase("desired_cost_per_result")
                     || key.equalsIgnoreCase("ends_at")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("issues")
+                    || key.equalsIgnoreCase("next_schedule_change_at")
                     || key.equalsIgnoreCase("objective")
                     || key.equalsIgnoreCase("special_ad_categories")
                     || key.equalsIgnoreCase("starts_at")

@@ -10,6 +10,9 @@ public final class PostAdUpdatedPayloadDataDeliveryStatus {
     public static final PostAdUpdatedPayloadDataDeliveryStatus REVISE_CONTENT =
             new PostAdUpdatedPayloadDataDeliveryStatus(Value.REVISE_CONTENT, "revise_content");
 
+    public static final PostAdUpdatedPayloadDataDeliveryStatus OFF_SCHEDULE =
+            new PostAdUpdatedPayloadDataDeliveryStatus(Value.OFF_SCHEDULE, "off_schedule");
+
     public static final PostAdUpdatedPayloadDataDeliveryStatus PROCESSING =
             new PostAdUpdatedPayloadDataDeliveryStatus(Value.PROCESSING, "processing");
 
@@ -72,6 +75,8 @@ public final class PostAdUpdatedPayloadDataDeliveryStatus {
         switch (value) {
             case REVISE_CONTENT:
                 return visitor.visitReviseContent();
+            case OFF_SCHEDULE:
+                return visitor.visitOffSchedule();
             case PROCESSING:
                 return visitor.visitProcessing();
             case PAUSED:
@@ -101,6 +106,8 @@ public final class PostAdUpdatedPayloadDataDeliveryStatus {
         switch (value) {
             case "revise_content":
                 return REVISE_CONTENT;
+            case "off_schedule":
+                return OFF_SCHEDULE;
             case "processing":
                 return PROCESSING;
             case "paused":
@@ -141,6 +148,8 @@ public final class PostAdUpdatedPayloadDataDeliveryStatus {
 
         SCHEDULED,
 
+        OFF_SCHEDULE,
+
         LEARNING,
 
         ACTIVE,
@@ -164,6 +173,8 @@ public final class PostAdUpdatedPayloadDataDeliveryStatus {
         T visitIssues();
 
         T visitScheduled();
+
+        T visitOffSchedule();
 
         T visitLearning();
 

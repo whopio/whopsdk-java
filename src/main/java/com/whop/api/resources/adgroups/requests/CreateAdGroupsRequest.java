@@ -176,7 +176,7 @@ public final class CreateAdGroupsRequest {
     }
 
     /**
-     * @return Hours the ad group delivers in each week, keyed by day. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. <code>null</code> delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+     * @return Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. <code>null</code> runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.
      */
     @JsonIgnore
     public Optional<CreateAdGroupsRequestDeliverySchedule> getDeliverySchedule() {
@@ -419,7 +419,7 @@ public final class CreateAdGroupsRequest {
         _FinalStage conversionEvent(Nullable<ConversionEvent> conversionEvent);
 
         /**
-         * <p>Hours the ad group delivers in each week, keyed by day. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. <code>null</code> delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.</p>
+         * <p>Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. <code>null</code> runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.</p>
          */
         _FinalStage deliverySchedule(Optional<CreateAdGroupsRequestDeliverySchedule> deliverySchedule);
 
@@ -823,7 +823,7 @@ public final class CreateAdGroupsRequest {
         }
 
         /**
-         * <p>Hours the ad group delivers in each week, keyed by day. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. <code>null</code> delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.</p>
+         * <p>Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. <code>null</code> runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -839,7 +839,7 @@ public final class CreateAdGroupsRequest {
         }
 
         /**
-         * <p>Hours the ad group delivers in each week, keyed by day. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. <code>null</code> delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.</p>
+         * <p>Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. <code>null</code> runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -849,7 +849,7 @@ public final class CreateAdGroupsRequest {
         }
 
         /**
-         * <p>Hours the ad group delivers in each week, keyed by day. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. <code>null</code> delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.</p>
+         * <p>Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. <code>null</code> runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "delivery_schedule", nulls = Nulls.SKIP)

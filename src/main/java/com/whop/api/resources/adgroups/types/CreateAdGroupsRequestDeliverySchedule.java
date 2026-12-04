@@ -57,7 +57,7 @@ public final class CreateAdGroupsRequestDeliverySchedule {
     }
 
     /**
-     * @return Windows the ad group delivers in on Friday.
+     * @return Windows the ad group runs in on Friday.
      */
     @JsonProperty("friday")
     public Optional<List<CreateAdGroupsRequestDeliveryScheduleFridayItem>> getFriday() {
@@ -65,7 +65,7 @@ public final class CreateAdGroupsRequestDeliverySchedule {
     }
 
     /**
-     * @return Windows the ad group delivers in on Monday.
+     * @return Windows the ad group runs in on Monday.
      */
     @JsonProperty("monday")
     public Optional<List<CreateAdGroupsRequestDeliveryScheduleMondayItem>> getMonday() {
@@ -73,7 +73,7 @@ public final class CreateAdGroupsRequestDeliverySchedule {
     }
 
     /**
-     * @return Windows the ad group delivers in on Saturday.
+     * @return Windows the ad group runs in on Saturday.
      */
     @JsonProperty("saturday")
     public Optional<List<CreateAdGroupsRequestDeliveryScheduleSaturdayItem>> getSaturday() {
@@ -81,7 +81,7 @@ public final class CreateAdGroupsRequestDeliverySchedule {
     }
 
     /**
-     * @return Windows the ad group delivers in on Sunday.
+     * @return Windows the ad group runs in on Sunday.
      */
     @JsonProperty("sunday")
     public Optional<List<CreateAdGroupsRequestDeliveryScheduleSundayItem>> getSunday() {
@@ -89,7 +89,7 @@ public final class CreateAdGroupsRequestDeliverySchedule {
     }
 
     /**
-     * @return Windows the ad group delivers in on Thursday.
+     * @return Windows the ad group runs in on Thursday.
      */
     @JsonProperty("thursday")
     public Optional<List<CreateAdGroupsRequestDeliveryScheduleThursdayItem>> getThursday() {
@@ -97,7 +97,7 @@ public final class CreateAdGroupsRequestDeliverySchedule {
     }
 
     /**
-     * @return Windows the ad group delivers in on Tuesday.
+     * @return Windows the ad group runs in on Tuesday.
      */
     @JsonProperty("tuesday")
     public Optional<List<CreateAdGroupsRequestDeliveryScheduleTuesdayItem>> getTuesday() {
@@ -105,7 +105,7 @@ public final class CreateAdGroupsRequestDeliverySchedule {
     }
 
     /**
-     * @return Windows the ad group delivers in on Wednesday.
+     * @return Windows the ad group runs in on Wednesday.
      */
     @JsonProperty("wednesday")
     public Optional<List<CreateAdGroupsRequestDeliveryScheduleWednesdayItem>> getWednesday() {
@@ -181,7 +181,7 @@ public final class CreateAdGroupsRequestDeliverySchedule {
         }
 
         /**
-         * <p>Windows the ad group delivers in on Friday.</p>
+         * <p>Windows the ad group runs in on Friday.</p>
          */
         @JsonSetter(value = "friday", nulls = Nulls.SKIP)
         public Builder friday(Optional<List<CreateAdGroupsRequestDeliveryScheduleFridayItem>> friday) {
@@ -195,7 +195,7 @@ public final class CreateAdGroupsRequestDeliverySchedule {
         }
 
         /**
-         * <p>Windows the ad group delivers in on Monday.</p>
+         * <p>Windows the ad group runs in on Monday.</p>
          */
         @JsonSetter(value = "monday", nulls = Nulls.SKIP)
         public Builder monday(Optional<List<CreateAdGroupsRequestDeliveryScheduleMondayItem>> monday) {
@@ -209,7 +209,7 @@ public final class CreateAdGroupsRequestDeliverySchedule {
         }
 
         /**
-         * <p>Windows the ad group delivers in on Saturday.</p>
+         * <p>Windows the ad group runs in on Saturday.</p>
          */
         @JsonSetter(value = "saturday", nulls = Nulls.SKIP)
         public Builder saturday(Optional<List<CreateAdGroupsRequestDeliveryScheduleSaturdayItem>> saturday) {
@@ -223,7 +223,7 @@ public final class CreateAdGroupsRequestDeliverySchedule {
         }
 
         /**
-         * <p>Windows the ad group delivers in on Sunday.</p>
+         * <p>Windows the ad group runs in on Sunday.</p>
          */
         @JsonSetter(value = "sunday", nulls = Nulls.SKIP)
         public Builder sunday(Optional<List<CreateAdGroupsRequestDeliveryScheduleSundayItem>> sunday) {
@@ -237,7 +237,7 @@ public final class CreateAdGroupsRequestDeliverySchedule {
         }
 
         /**
-         * <p>Windows the ad group delivers in on Thursday.</p>
+         * <p>Windows the ad group runs in on Thursday.</p>
          */
         @JsonSetter(value = "thursday", nulls = Nulls.SKIP)
         public Builder thursday(Optional<List<CreateAdGroupsRequestDeliveryScheduleThursdayItem>> thursday) {
@@ -251,7 +251,7 @@ public final class CreateAdGroupsRequestDeliverySchedule {
         }
 
         /**
-         * <p>Windows the ad group delivers in on Tuesday.</p>
+         * <p>Windows the ad group runs in on Tuesday.</p>
          */
         @JsonSetter(value = "tuesday", nulls = Nulls.SKIP)
         public Builder tuesday(Optional<List<CreateAdGroupsRequestDeliveryScheduleTuesdayItem>> tuesday) {
@@ -265,7 +265,7 @@ public final class CreateAdGroupsRequestDeliverySchedule {
         }
 
         /**
-         * <p>Windows the ad group delivers in on Wednesday.</p>
+         * <p>Windows the ad group runs in on Wednesday.</p>
          */
         @JsonSetter(value = "wednesday", nulls = Nulls.SKIP)
         public Builder wednesday(Optional<List<CreateAdGroupsRequestDeliveryScheduleWednesdayItem>> wednesday) {

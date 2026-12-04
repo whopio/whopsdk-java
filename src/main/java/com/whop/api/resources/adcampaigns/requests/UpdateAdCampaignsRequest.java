@@ -18,6 +18,7 @@ import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.adcampaigns.types.UpdateAdCampaignsRequestBudgetOptimization;
 import com.whop.api.resources.adcampaigns.types.UpdateAdCampaignsRequestBudgetType;
 import com.whop.api.resources.adcampaigns.types.UpdateAdCampaignsRequestCampaignType;
+import com.whop.api.resources.adcampaigns.types.UpdateAdCampaignsRequestDeliverySchedule;
 import com.whop.api.resources.adcampaigns.types.UpdateAdCampaignsRequestSpecialAdCategoriesItem;
 import com.whop.api.resources.adcampaigns.types.UpdateAdCampaignsRequestStatus;
 import java.util.HashMap;
@@ -39,6 +40,8 @@ public final class UpdateAdCampaignsRequest {
 
     private final Optional<UpdateAdCampaignsRequestCampaignType> campaignType;
 
+    private final Optional<UpdateAdCampaignsRequestDeliverySchedule> deliverySchedule;
+
     private final Optional<Double> desiredCostPerResult;
 
     private final Optional<String> endsAt;
@@ -59,6 +62,7 @@ public final class UpdateAdCampaignsRequest {
             Optional<UpdateAdCampaignsRequestBudgetOptimization> budgetOptimization,
             Optional<UpdateAdCampaignsRequestBudgetType> budgetType,
             Optional<UpdateAdCampaignsRequestCampaignType> campaignType,
+            Optional<UpdateAdCampaignsRequestDeliverySchedule> deliverySchedule,
             Optional<Double> desiredCostPerResult,
             Optional<String> endsAt,
             Optional<List<UpdateAdCampaignsRequestSpecialAdCategoriesItem>> specialAdCategories,
@@ -71,6 +75,7 @@ public final class UpdateAdCampaignsRequest {
         this.budgetOptimization = budgetOptimization;
         this.budgetType = budgetType;
         this.campaignType = campaignType;
+        this.deliverySchedule = deliverySchedule;
         this.desiredCostPerResult = desiredCostPerResult;
         this.endsAt = endsAt;
         this.specialAdCategories = specialAdCategories;
@@ -118,6 +123,17 @@ public final class UpdateAdCampaignsRequest {
     @JsonProperty("campaign_type")
     public Optional<UpdateAdCampaignsRequestCampaignType> getCampaignType() {
         return campaignType;
+    }
+
+    /**
+     * @return Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. <code>null</code> runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
+     */
+    @JsonIgnore
+    public Optional<UpdateAdCampaignsRequestDeliverySchedule> getDeliverySchedule() {
+        if (deliverySchedule == null) {
+            return Optional.empty();
+        }
+        return deliverySchedule;
     }
 
     /**
@@ -172,6 +188,12 @@ public final class UpdateAdCampaignsRequest {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("delivery_schedule")
+    private Optional<UpdateAdCampaignsRequestDeliverySchedule> _getDeliverySchedule() {
+        return deliverySchedule;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("desired_cost_per_result")
     private Optional<Double> _getDesiredCostPerResult() {
         return desiredCostPerResult;
@@ -194,6 +216,7 @@ public final class UpdateAdCampaignsRequest {
                 && budgetOptimization.equals(other.budgetOptimization)
                 && budgetType.equals(other.budgetType)
                 && campaignType.equals(other.campaignType)
+                && deliverySchedule.equals(other.deliverySchedule)
                 && desiredCostPerResult.equals(other.desiredCostPerResult)
                 && endsAt.equals(other.endsAt)
                 && specialAdCategories.equals(other.specialAdCategories)
@@ -210,6 +233,7 @@ public final class UpdateAdCampaignsRequest {
                 this.budgetOptimization,
                 this.budgetType,
                 this.campaignType,
+                this.deliverySchedule,
                 this.desiredCostPerResult,
                 this.endsAt,
                 this.specialAdCategories,
@@ -239,6 +263,8 @@ public final class UpdateAdCampaignsRequest {
 
         private Optional<UpdateAdCampaignsRequestCampaignType> campaignType = Optional.empty();
 
+        private Optional<UpdateAdCampaignsRequestDeliverySchedule> deliverySchedule = Optional.empty();
+
         private Optional<Double> desiredCostPerResult = Optional.empty();
 
         private Optional<String> endsAt = Optional.empty();
@@ -261,6 +287,7 @@ public final class UpdateAdCampaignsRequest {
             budgetOptimization(other.getBudgetOptimization());
             budgetType(other.getBudgetType());
             campaignType(other.getCampaignType());
+            deliverySchedule(other.getDeliverySchedule());
             desiredCostPerResult(other.getDesiredCostPerResult());
             endsAt(other.getEndsAt());
             specialAdCategories(other.getSpecialAdCategories());
@@ -337,6 +364,31 @@ public final class UpdateAdCampaignsRequest {
 
         public Builder campaignType(UpdateAdCampaignsRequestCampaignType campaignType) {
             this.campaignType = Optional.ofNullable(campaignType);
+            return this;
+        }
+
+        /**
+         * <p>Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. <code>null</code> runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.</p>
+         */
+        @JsonSetter(value = "delivery_schedule", nulls = Nulls.SKIP)
+        public Builder deliverySchedule(Optional<UpdateAdCampaignsRequestDeliverySchedule> deliverySchedule) {
+            this.deliverySchedule = deliverySchedule;
+            return this;
+        }
+
+        public Builder deliverySchedule(UpdateAdCampaignsRequestDeliverySchedule deliverySchedule) {
+            this.deliverySchedule = Optional.ofNullable(deliverySchedule);
+            return this;
+        }
+
+        public Builder deliverySchedule(Nullable<UpdateAdCampaignsRequestDeliverySchedule> deliverySchedule) {
+            if (deliverySchedule.isNull()) {
+                this.deliverySchedule = null;
+            } else if (deliverySchedule.isEmpty()) {
+                this.deliverySchedule = Optional.empty();
+            } else {
+                this.deliverySchedule = Optional.of(deliverySchedule.get());
+            }
             return this;
         }
 
@@ -443,6 +495,7 @@ public final class UpdateAdCampaignsRequest {
                     budgetOptimization,
                     budgetType,
                     campaignType,
+                    deliverySchedule,
                     desiredCostPerResult,
                     endsAt,
                     specialAdCategories,
@@ -459,6 +512,7 @@ public final class UpdateAdCampaignsRequest {
                     || key.equalsIgnoreCase("budget_optimization")
                     || key.equalsIgnoreCase("budget_type")
                     || key.equalsIgnoreCase("campaign_type")
+                    || key.equalsIgnoreCase("delivery_schedule")
                     || key.equalsIgnoreCase("desired_cost_per_result")
                     || key.equalsIgnoreCase("ends_at")
                     || key.equalsIgnoreCase("special_ad_categories")

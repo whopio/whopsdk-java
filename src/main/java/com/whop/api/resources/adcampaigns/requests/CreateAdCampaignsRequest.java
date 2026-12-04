@@ -18,6 +18,7 @@ import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.adcampaigns.types.CreateAdCampaignsRequestBudgetOptimization;
 import com.whop.api.resources.adcampaigns.types.CreateAdCampaignsRequestBudgetType;
 import com.whop.api.resources.adcampaigns.types.CreateAdCampaignsRequestCampaignType;
+import com.whop.api.resources.adcampaigns.types.CreateAdCampaignsRequestDeliverySchedule;
 import com.whop.api.resources.adcampaigns.types.CreateAdCampaignsRequestObjective;
 import com.whop.api.resources.adcampaigns.types.CreateAdCampaignsRequestSpecialAdCategoriesItem;
 import java.util.HashMap;
@@ -42,6 +43,8 @@ public final class CreateAdCampaignsRequest {
 
     private final Optional<CreateAdCampaignsRequestCampaignType> campaignType;
 
+    private final Optional<CreateAdCampaignsRequestDeliverySchedule> deliverySchedule;
+
     private final Optional<Double> desiredCostPerResult;
 
     private final Optional<String> endsAt;
@@ -63,6 +66,7 @@ public final class CreateAdCampaignsRequest {
             Optional<CreateAdCampaignsRequestBudgetOptimization> budgetOptimization,
             Optional<CreateAdCampaignsRequestBudgetType> budgetType,
             Optional<CreateAdCampaignsRequestCampaignType> campaignType,
+            Optional<CreateAdCampaignsRequestDeliverySchedule> deliverySchedule,
             Optional<Double> desiredCostPerResult,
             Optional<String> endsAt,
             CreateAdCampaignsRequestObjective objective,
@@ -76,6 +80,7 @@ public final class CreateAdCampaignsRequest {
         this.budgetOptimization = budgetOptimization;
         this.budgetType = budgetType;
         this.campaignType = campaignType;
+        this.deliverySchedule = deliverySchedule;
         this.desiredCostPerResult = desiredCostPerResult;
         this.endsAt = endsAt;
         this.objective = objective;
@@ -134,6 +139,17 @@ public final class CreateAdCampaignsRequest {
     }
 
     /**
+     * @return Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. <code>null</code> runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
+     */
+    @JsonIgnore
+    public Optional<CreateAdCampaignsRequestDeliverySchedule> getDeliverySchedule() {
+        if (deliverySchedule == null) {
+            return Optional.empty();
+        }
+        return deliverySchedule;
+    }
+
+    /**
      * @return The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. Omit or send <code>null</code> for no target.
      */
     @JsonIgnore
@@ -185,6 +201,12 @@ public final class CreateAdCampaignsRequest {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("delivery_schedule")
+    private Optional<CreateAdCampaignsRequestDeliverySchedule> _getDeliverySchedule() {
+        return deliverySchedule;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("desired_cost_per_result")
     private Optional<Double> _getDesiredCostPerResult() {
         return desiredCostPerResult;
@@ -208,6 +230,7 @@ public final class CreateAdCampaignsRequest {
                 && budgetOptimization.equals(other.budgetOptimization)
                 && budgetType.equals(other.budgetType)
                 && campaignType.equals(other.campaignType)
+                && deliverySchedule.equals(other.deliverySchedule)
                 && desiredCostPerResult.equals(other.desiredCostPerResult)
                 && endsAt.equals(other.endsAt)
                 && objective.equals(other.objective)
@@ -225,6 +248,7 @@ public final class CreateAdCampaignsRequest {
                 this.budgetOptimization,
                 this.budgetType,
                 this.campaignType,
+                this.deliverySchedule,
                 this.desiredCostPerResult,
                 this.endsAt,
                 this.objective,
@@ -308,6 +332,15 @@ public final class CreateAdCampaignsRequest {
         _FinalStage campaignType(CreateAdCampaignsRequestCampaignType campaignType);
 
         /**
+         * <p>Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. <code>null</code> runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.</p>
+         */
+        _FinalStage deliverySchedule(Optional<CreateAdCampaignsRequestDeliverySchedule> deliverySchedule);
+
+        _FinalStage deliverySchedule(CreateAdCampaignsRequestDeliverySchedule deliverySchedule);
+
+        _FinalStage deliverySchedule(Nullable<CreateAdCampaignsRequestDeliverySchedule> deliverySchedule);
+
+        /**
          * <p>The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. Omit or send <code>null</code> for no target.</p>
          */
         _FinalStage desiredCostPerResult(Optional<Double> desiredCostPerResult);
@@ -353,6 +386,8 @@ public final class CreateAdCampaignsRequest {
 
         private Optional<Double> desiredCostPerResult = Optional.empty();
 
+        private Optional<CreateAdCampaignsRequestDeliverySchedule> deliverySchedule = Optional.empty();
+
         private Optional<CreateAdCampaignsRequestCampaignType> campaignType = Optional.empty();
 
         private Optional<CreateAdCampaignsRequestBudgetType> budgetType = Optional.empty();
@@ -377,6 +412,7 @@ public final class CreateAdCampaignsRequest {
             budgetOptimization(other.getBudgetOptimization());
             budgetType(other.getBudgetType());
             campaignType(other.getCampaignType());
+            deliverySchedule(other.getDeliverySchedule());
             desiredCostPerResult(other.getDesiredCostPerResult());
             endsAt(other.getEndsAt());
             objective(other.getObjective());
@@ -503,6 +539,42 @@ public final class CreateAdCampaignsRequest {
         @JsonSetter(value = "desired_cost_per_result", nulls = Nulls.SKIP)
         public _FinalStage desiredCostPerResult(Optional<Double> desiredCostPerResult) {
             this.desiredCostPerResult = desiredCostPerResult;
+            return this;
+        }
+
+        /**
+         * <p>Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. <code>null</code> runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage deliverySchedule(Nullable<CreateAdCampaignsRequestDeliverySchedule> deliverySchedule) {
+            if (deliverySchedule.isNull()) {
+                this.deliverySchedule = null;
+            } else if (deliverySchedule.isEmpty()) {
+                this.deliverySchedule = Optional.empty();
+            } else {
+                this.deliverySchedule = Optional.of(deliverySchedule.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. <code>null</code> runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage deliverySchedule(CreateAdCampaignsRequestDeliverySchedule deliverySchedule) {
+            this.deliverySchedule = Optional.ofNullable(deliverySchedule);
+            return this;
+        }
+
+        /**
+         * <p>Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from <code>start</code> to <code>end</code> on the hour, with <code>24:00</code> for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. <code>null</code> runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "delivery_schedule", nulls = Nulls.SKIP)
+        public _FinalStage deliverySchedule(Optional<CreateAdCampaignsRequestDeliverySchedule> deliverySchedule) {
+            this.deliverySchedule = deliverySchedule;
             return this;
         }
 
@@ -635,6 +707,7 @@ public final class CreateAdCampaignsRequest {
                     budgetOptimization,
                     budgetType,
                     campaignType,
+                    deliverySchedule,
                     desiredCostPerResult,
                     endsAt,
                     objective,
@@ -652,6 +725,7 @@ public final class CreateAdCampaignsRequest {
                     || key.equalsIgnoreCase("budget_optimization")
                     || key.equalsIgnoreCase("budget_type")
                     || key.equalsIgnoreCase("campaign_type")
+                    || key.equalsIgnoreCase("delivery_schedule")
                     || key.equalsIgnoreCase("desired_cost_per_result")
                     || key.equalsIgnoreCase("ends_at")
                     || key.equalsIgnoreCase("objective")

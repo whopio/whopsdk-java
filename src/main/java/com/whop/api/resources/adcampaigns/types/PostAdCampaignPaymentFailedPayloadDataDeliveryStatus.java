@@ -7,8 +7,8 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class PostAdCampaignPaymentFailedPayloadDataDeliveryStatus {
-    public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus REVISE_CONTENT =
-            new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.REVISE_CONTENT, "revise_content");
+    public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus OFF_SCHEDULE =
+            new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.OFF_SCHEDULE, "off_schedule");
 
     public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus PROCESSING =
             new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.PROCESSING, "processing");
@@ -16,20 +16,8 @@ public final class PostAdCampaignPaymentFailedPayloadDataDeliveryStatus {
     public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus COMPLETED =
             new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.COMPLETED, "completed");
 
-    public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus PAUSED =
-            new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.PAUSED, "paused");
-
     public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus SCHEDULED =
             new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.SCHEDULED, "scheduled");
-
-    public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus PAYMENT_FAILED =
-            new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.PAYMENT_FAILED, "payment_failed");
-
-    public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus ISSUES =
-            new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.ISSUES, "issues");
-
-    public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus REJECTED =
-            new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.REJECTED, "rejected");
 
     public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus DRAFT =
             new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.DRAFT, "draft");
@@ -39,6 +27,21 @@ public final class PostAdCampaignPaymentFailedPayloadDataDeliveryStatus {
 
     public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus IN_REVIEW =
             new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.IN_REVIEW, "in_review");
+
+    public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus REVISE_CONTENT =
+            new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.REVISE_CONTENT, "revise_content");
+
+    public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus PAUSED =
+            new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.PAUSED, "paused");
+
+    public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus PAYMENT_FAILED =
+            new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.PAYMENT_FAILED, "payment_failed");
+
+    public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus ISSUES =
+            new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.ISSUES, "issues");
+
+    public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus REJECTED =
+            new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.REJECTED, "rejected");
 
     public static final PostAdCampaignPaymentFailedPayloadDataDeliveryStatus ACTIVE =
             new PostAdCampaignPaymentFailedPayloadDataDeliveryStatus(Value.ACTIVE, "active");
@@ -76,28 +79,30 @@ public final class PostAdCampaignPaymentFailedPayloadDataDeliveryStatus {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case REVISE_CONTENT:
-                return visitor.visitReviseContent();
+            case OFF_SCHEDULE:
+                return visitor.visitOffSchedule();
             case PROCESSING:
                 return visitor.visitProcessing();
             case COMPLETED:
                 return visitor.visitCompleted();
-            case PAUSED:
-                return visitor.visitPaused();
             case SCHEDULED:
                 return visitor.visitScheduled();
-            case PAYMENT_FAILED:
-                return visitor.visitPaymentFailed();
-            case ISSUES:
-                return visitor.visitIssues();
-            case REJECTED:
-                return visitor.visitRejected();
             case DRAFT:
                 return visitor.visitDraft();
             case LEARNING:
                 return visitor.visitLearning();
             case IN_REVIEW:
                 return visitor.visitInReview();
+            case REVISE_CONTENT:
+                return visitor.visitReviseContent();
+            case PAUSED:
+                return visitor.visitPaused();
+            case PAYMENT_FAILED:
+                return visitor.visitPaymentFailed();
+            case ISSUES:
+                return visitor.visitIssues();
+            case REJECTED:
+                return visitor.visitRejected();
             case ACTIVE:
                 return visitor.visitActive();
             case UNKNOWN:
@@ -109,28 +114,30 @@ public final class PostAdCampaignPaymentFailedPayloadDataDeliveryStatus {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static PostAdCampaignPaymentFailedPayloadDataDeliveryStatus valueOf(String value) {
         switch (value) {
-            case "revise_content":
-                return REVISE_CONTENT;
+            case "off_schedule":
+                return OFF_SCHEDULE;
             case "processing":
                 return PROCESSING;
             case "completed":
                 return COMPLETED;
-            case "paused":
-                return PAUSED;
             case "scheduled":
                 return SCHEDULED;
-            case "payment_failed":
-                return PAYMENT_FAILED;
-            case "issues":
-                return ISSUES;
-            case "rejected":
-                return REJECTED;
             case "draft":
                 return DRAFT;
             case "learning":
                 return LEARNING;
             case "in_review":
                 return IN_REVIEW;
+            case "revise_content":
+                return REVISE_CONTENT;
+            case "paused":
+                return PAUSED;
+            case "payment_failed":
+                return PAYMENT_FAILED;
+            case "issues":
+                return ISSUES;
+            case "rejected":
+                return REJECTED;
             case "active":
                 return ACTIVE;
             default:
@@ -161,6 +168,8 @@ public final class PostAdCampaignPaymentFailedPayloadDataDeliveryStatus {
 
         COMPLETED,
 
+        OFF_SCHEDULE,
+
         ACTIVE,
 
         UNKNOWN
@@ -188,6 +197,8 @@ public final class PostAdCampaignPaymentFailedPayloadDataDeliveryStatus {
         T visitScheduled();
 
         T visitCompleted();
+
+        T visitOffSchedule();
 
         T visitActive();
 
