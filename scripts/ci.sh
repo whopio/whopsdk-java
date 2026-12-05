@@ -4,5 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# Gradle downloads the build's dependencies without a word, so the times show which build a stall is in.
+echo "scripts/ci.sh: compiling at $(date -u +%T)"
 ./gradlew --no-daemon compileJava
+echo "scripts/ci.sh: testing at $(date -u +%T)"
 ./gradlew --no-daemon test
+echo "scripts/ci.sh: tested at $(date -u +%T)"
