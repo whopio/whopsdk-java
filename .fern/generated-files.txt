@@ -4714,8 +4714,7 @@ src/main/java/com/whop/api/types/RecommendedActionStat.java
 src/main/java/com/whop/api/types/RecommendedActionStatDirection.java
 src/main/java/com/whop/api/types/RecommendedActionStatus.java
 src/main/java/com/whop/api/types/RecommendedActionType.java
-src/main/java/com/whop/api/types/RecommendedActionWebsiteAbTestPreview.java
-src/main/java/com/whop/api/types/RecommendedActionWebsiteChangePreview.java
+src/main/java/com/whop/api/types/RecommendedActionWebsitePreview.java
 src/main/java/com/whop/api/types/RecommendedActionWorkflow.java
 src/main/java/com/whop/api/types/RecommendedActionWorkflowStep.java
 src/main/java/com/whop/api/types/RecommendedActionWorkflowStepStatus.java

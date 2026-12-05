@@ -24,8 +24,8 @@ import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
-@JsonDeserialize(builder = RecommendedActionWebsiteChangePreview.Builder.class)
-public final class RecommendedActionWebsiteChangePreview {
+@JsonDeserialize(builder = RecommendedActionWebsitePreview.Builder.class)
+public final class RecommendedActionWebsitePreview {
     private final String appId;
 
     private final Optional<String> baseBuildId;
@@ -36,20 +36,24 @@ public final class RecommendedActionWebsiteChangePreview {
 
     private final List<String> pagePaths;
 
+    private final Optional<Integer> trafficPercent;
+
     private final Map<String, Object> additionalProperties;
 
-    private RecommendedActionWebsiteChangePreview(
+    private RecommendedActionWebsitePreview(
             String appId,
             Optional<String> baseBuildId,
             List<RecommendedActionChangedResource> changedResources,
             String draftBuildId,
             List<String> pagePaths,
+            Optional<Integer> trafficPercent,
             Map<String, Object> additionalProperties) {
         this.appId = appId;
         this.baseBuildId = baseBuildId;
         this.changedResources = changedResources;
         this.draftBuildId = draftBuildId;
         this.pagePaths = pagePaths;
+        this.trafficPercent = trafficPercent;
         this.additionalProperties = additionalProperties;
     }
 
@@ -90,17 +94,33 @@ public final class RecommendedActionWebsiteChangePreview {
         return pagePaths;
     }
 
+    /**
+     * @return Percentage of visitors who see the drafted build during the test, such as <code>50</code>. <code>null</code> when running the action publishes the drafted build to every visitor.
+     */
+    @JsonIgnore
+    public Optional<Integer> getTrafficPercent() {
+        if (trafficPercent == null) {
+            return Optional.empty();
+        }
+        return trafficPercent;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("base_build_id")
     private Optional<String> _getBaseBuildId() {
         return baseBuildId;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("traffic_percent")
+    private Optional<Integer> _getTrafficPercent() {
+        return trafficPercent;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
-        return other instanceof RecommendedActionWebsiteChangePreview
-                && equalTo((RecommendedActionWebsiteChangePreview) other);
+        return other instanceof RecommendedActionWebsitePreview && equalTo((RecommendedActionWebsitePreview) other);
     }
 
     @JsonAnyGetter
@@ -108,17 +128,24 @@ public final class RecommendedActionWebsiteChangePreview {
         return this.additionalProperties;
     }
 
-    private boolean equalTo(RecommendedActionWebsiteChangePreview other) {
+    private boolean equalTo(RecommendedActionWebsitePreview other) {
         return appId.equals(other.appId)
                 && baseBuildId.equals(other.baseBuildId)
                 && changedResources.equals(other.changedResources)
                 && draftBuildId.equals(other.draftBuildId)
-                && pagePaths.equals(other.pagePaths);
+                && pagePaths.equals(other.pagePaths)
+                && trafficPercent.equals(other.trafficPercent);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.appId, this.baseBuildId, this.changedResources, this.draftBuildId, this.pagePaths);
+        return Objects.hash(
+                this.appId,
+                this.baseBuildId,
+                this.changedResources,
+                this.draftBuildId,
+                this.pagePaths,
+                this.trafficPercent);
     }
 
     @java.lang.Override
@@ -136,7 +163,7 @@ public final class RecommendedActionWebsiteChangePreview {
          */
         DraftBuildIdStage appId(@NotNull String appId);
 
-        Builder from(RecommendedActionWebsiteChangePreview other);
+        Builder from(RecommendedActionWebsitePreview other);
     }
 
     public interface DraftBuildIdStage {
@@ -147,7 +174,7 @@ public final class RecommendedActionWebsiteChangePreview {
     }
 
     public interface _FinalStage {
-        RecommendedActionWebsiteChangePreview build();
+        RecommendedActionWebsitePreview build();
 
         _FinalStage additionalProperty(String key, Object value);
 
@@ -173,6 +200,15 @@ public final class RecommendedActionWebsiteChangePreview {
         _FinalStage addPagePaths(String pagePaths);
 
         _FinalStage addAllPagePaths(List<String> pagePaths);
+
+        /**
+         * <p>Percentage of visitors who see the drafted build during the test, such as <code>50</code>. <code>null</code> when running the action publishes the drafted build to every visitor.</p>
+         */
+        _FinalStage trafficPercent(Optional<Integer> trafficPercent);
+
+        _FinalStage trafficPercent(Integer trafficPercent);
+
+        _FinalStage trafficPercent(Nullable<Integer> trafficPercent);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -180,6 +216,8 @@ public final class RecommendedActionWebsiteChangePreview {
         private String appId;
 
         private String draftBuildId;
+
+        private Optional<Integer> trafficPercent = Optional.empty();
 
         private List<String> pagePaths = new ArrayList<>();
 
@@ -192,12 +230,13 @@ public final class RecommendedActionWebsiteChangePreview {
         private Builder() {}
 
         @java.lang.Override
-        public Builder from(RecommendedActionWebsiteChangePreview other) {
+        public Builder from(RecommendedActionWebsitePreview other) {
             appId(other.getAppId());
             baseBuildId(other.getBaseBuildId());
             changedResources(other.getChangedResources());
             draftBuildId(other.getDraftBuildId());
             pagePaths(other.getPagePaths());
+            trafficPercent(other.getTrafficPercent());
             return this;
         }
 
@@ -220,6 +259,42 @@ public final class RecommendedActionWebsiteChangePreview {
         @JsonSetter("draft_build_id")
         public _FinalStage draftBuildId(@NotNull String draftBuildId) {
             this.draftBuildId = Objects.requireNonNull(draftBuildId, "draftBuildId must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Percentage of visitors who see the drafted build during the test, such as <code>50</code>. <code>null</code> when running the action publishes the drafted build to every visitor.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage trafficPercent(Nullable<Integer> trafficPercent) {
+            if (trafficPercent.isNull()) {
+                this.trafficPercent = null;
+            } else if (trafficPercent.isEmpty()) {
+                this.trafficPercent = Optional.empty();
+            } else {
+                this.trafficPercent = Optional.of(trafficPercent.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Percentage of visitors who see the drafted build during the test, such as <code>50</code>. <code>null</code> when running the action publishes the drafted build to every visitor.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage trafficPercent(Integer trafficPercent) {
+            this.trafficPercent = Optional.ofNullable(trafficPercent);
+            return this;
+        }
+
+        /**
+         * <p>Percentage of visitors who see the drafted build during the test, such as <code>50</code>. <code>null</code> when running the action publishes the drafted build to every visitor.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "traffic_percent", nulls = Nulls.SKIP)
+        public _FinalStage trafficPercent(Optional<Integer> trafficPercent) {
+            this.trafficPercent = trafficPercent;
             return this;
         }
 
@@ -308,9 +383,15 @@ public final class RecommendedActionWebsiteChangePreview {
         }
 
         @java.lang.Override
-        public RecommendedActionWebsiteChangePreview build() {
-            return new RecommendedActionWebsiteChangePreview(
-                    appId, baseBuildId, changedResources, draftBuildId, pagePaths, additionalProperties);
+        public RecommendedActionWebsitePreview build() {
+            return new RecommendedActionWebsitePreview(
+                    appId,
+                    baseBuildId,
+                    changedResources,
+                    draftBuildId,
+                    pagePaths,
+                    trafficPercent,
+                    additionalProperties);
         }
 
         @JsonAnySetter
@@ -319,7 +400,8 @@ public final class RecommendedActionWebsiteChangePreview {
                     || key.equalsIgnoreCase("base_build_id")
                     || key.equalsIgnoreCase("changed_resources")
                     || key.equalsIgnoreCase("draft_build_id")
-                    || key.equalsIgnoreCase("page_paths")) {
+                    || key.equalsIgnoreCase("page_paths")
+                    || key.equalsIgnoreCase("traffic_percent")) {
                 return;
             }
             this.additionalProperties.put(key, value);

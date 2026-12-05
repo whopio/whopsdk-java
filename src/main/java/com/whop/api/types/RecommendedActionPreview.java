@@ -3,280 +3,106 @@
  */
 package com.whop.api.types;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.fasterxml.jackson.annotation.JsonTypeName;
-import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
+import com.whop.api.core.ObjectMappers;
+import java.io.IOException;
+import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
 
+@JsonDeserialize(using = RecommendedActionPreview.Deserializer.class)
 public final class RecommendedActionPreview {
-    private final Value value;
+    private final Object value;
 
-    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-    private RecommendedActionPreview(Value value) {
+    private final int type;
+
+    private RecommendedActionPreview(Object value, int type) {
         this.value = value;
+        this.type = type;
     }
 
+    @JsonValue
+    public Object get() {
+        return this.value;
+    }
+
+    @SuppressWarnings("unchecked")
     public <T> T visit(Visitor<T> visitor) {
-        return value.visit(visitor);
-    }
-
-    public static RecommendedActionPreview checkoutChange(RecommendedActionCheckoutChangePreview value) {
-        return new RecommendedActionPreview(new CheckoutChangeValue(value));
-    }
-
-    public static RecommendedActionPreview websiteAbTest(RecommendedActionWebsiteAbTestPreview value) {
-        return new RecommendedActionPreview(new WebsiteAbTestValue(value));
-    }
-
-    public static RecommendedActionPreview websiteChange(RecommendedActionWebsiteChangePreview value) {
-        return new RecommendedActionPreview(new WebsiteChangeValue(value));
-    }
-
-    public boolean isCheckoutChange() {
-        return value instanceof CheckoutChangeValue;
-    }
-
-    public boolean isWebsiteAbTest() {
-        return value instanceof WebsiteAbTestValue;
-    }
-
-    public boolean isWebsiteChange() {
-        return value instanceof WebsiteChangeValue;
-    }
-
-    public boolean _isUnknown() {
-        return value instanceof _UnknownValue;
-    }
-
-    public Optional<RecommendedActionCheckoutChangePreview> getCheckoutChange() {
-        if (isCheckoutChange()) {
-            return Optional.of(((CheckoutChangeValue) value).value);
+        if (this.type == 0) {
+            return visitor.visit((RecommendedActionWebsitePreview) this.value);
+        } else if (this.type == 1) {
+            return visitor.visit((RecommendedActionCheckoutChangePreview) this.value);
         }
-        return Optional.empty();
-    }
-
-    public Optional<RecommendedActionWebsiteAbTestPreview> getWebsiteAbTest() {
-        if (isWebsiteAbTest()) {
-            return Optional.of(((WebsiteAbTestValue) value).value);
-        }
-        return Optional.empty();
-    }
-
-    public Optional<RecommendedActionWebsiteChangePreview> getWebsiteChange() {
-        if (isWebsiteChange()) {
-            return Optional.of(((WebsiteChangeValue) value).value);
-        }
-        return Optional.empty();
-    }
-
-    public Optional<Object> _getUnknown() {
-        if (_isUnknown()) {
-            return Optional.of(((_UnknownValue) value).value);
-        }
-        return Optional.empty();
+        throw new IllegalStateException("Failed to visit value. This should never happen.");
     }
 
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
-        return other instanceof RecommendedActionPreview && value.equals(((RecommendedActionPreview) other).value);
+        return other instanceof RecommendedActionPreview && equalTo((RecommendedActionPreview) other);
+    }
+
+    private boolean equalTo(RecommendedActionPreview other) {
+        return value.equals(other.value);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(value);
+        return Objects.hash(this.value);
     }
 
     @java.lang.Override
     public String toString() {
-        return value.toString();
+        return this.value.toString();
     }
 
-    @JsonValue
-    private Value getValue() {
-        return this.value;
+    public static RecommendedActionPreview of(RecommendedActionWebsitePreview value) {
+        return new RecommendedActionPreview(value, 0);
+    }
+
+    public static RecommendedActionPreview of(RecommendedActionCheckoutChangePreview value) {
+        return new RecommendedActionPreview(value, 1);
     }
 
     public interface Visitor<T> {
-        T visitCheckoutChange(RecommendedActionCheckoutChangePreview checkoutChange);
+        T visit(RecommendedActionWebsitePreview value);
 
-        T visitWebsiteAbTest(RecommendedActionWebsiteAbTestPreview websiteAbTest);
-
-        T visitWebsiteChange(RecommendedActionWebsiteChangePreview websiteChange);
-
-        T _visitUnknown(Object unknownType);
+        T visit(RecommendedActionCheckoutChangePreview value);
     }
 
-    @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", visible = true, defaultImpl = _UnknownValue.class)
-    @JsonSubTypes({
-        @JsonSubTypes.Type(CheckoutChangeValue.class),
-        @JsonSubTypes.Type(WebsiteAbTestValue.class),
-        @JsonSubTypes.Type(WebsiteChangeValue.class)
-    })
-    @JsonIgnoreProperties(ignoreUnknown = true)
-    private interface Value {
-        <T> T visit(Visitor<T> visitor);
-    }
-
-    @JsonTypeName("checkout_change")
-    @JsonIgnoreProperties("type")
-    private static final class CheckoutChangeValue implements Value {
-        @JsonUnwrapped
-        @JsonIgnoreProperties(value = "type", allowSetters = true)
-        private RecommendedActionCheckoutChangePreview value;
-
-        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
-        private CheckoutChangeValue() {}
-
-        private CheckoutChangeValue(RecommendedActionCheckoutChangePreview value) {
-            this.value = value;
+    static final class Deserializer extends StdDeserializer<RecommendedActionPreview> {
+        Deserializer() {
+            super(RecommendedActionPreview.class);
         }
 
         @java.lang.Override
-        public <T> T visit(Visitor<T> visitor) {
-            return visitor.visitCheckoutChange(value);
-        }
-
-        @java.lang.Override
-        public boolean equals(Object other) {
-            if (this == other) return true;
-            return other instanceof CheckoutChangeValue && equalTo((CheckoutChangeValue) other);
-        }
-
-        private boolean equalTo(CheckoutChangeValue other) {
-            return value.equals(other.value);
-        }
-
-        @java.lang.Override
-        public int hashCode() {
-            return Objects.hash(this.value);
-        }
-
-        @java.lang.Override
-        public String toString() {
-            return "RecommendedActionPreview{" + "value: " + value + "}";
-        }
-    }
-
-    @JsonTypeName("website_ab_test")
-    @JsonIgnoreProperties("type")
-    private static final class WebsiteAbTestValue implements Value {
-        @JsonUnwrapped
-        @JsonIgnoreProperties(value = "type", allowSetters = true)
-        private RecommendedActionWebsiteAbTestPreview value;
-
-        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
-        private WebsiteAbTestValue() {}
-
-        private WebsiteAbTestValue(RecommendedActionWebsiteAbTestPreview value) {
-            this.value = value;
-        }
-
-        @java.lang.Override
-        public <T> T visit(Visitor<T> visitor) {
-            return visitor.visitWebsiteAbTest(value);
-        }
-
-        @java.lang.Override
-        public boolean equals(Object other) {
-            if (this == other) return true;
-            return other instanceof WebsiteAbTestValue && equalTo((WebsiteAbTestValue) other);
-        }
-
-        private boolean equalTo(WebsiteAbTestValue other) {
-            return value.equals(other.value);
-        }
-
-        @java.lang.Override
-        public int hashCode() {
-            return Objects.hash(this.value);
-        }
-
-        @java.lang.Override
-        public String toString() {
-            return "RecommendedActionPreview{" + "value: " + value + "}";
-        }
-    }
-
-    @JsonTypeName("website_change")
-    @JsonIgnoreProperties("type")
-    private static final class WebsiteChangeValue implements Value {
-        @JsonUnwrapped
-        @JsonIgnoreProperties(value = "type", allowSetters = true)
-        private RecommendedActionWebsiteChangePreview value;
-
-        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
-        private WebsiteChangeValue() {}
-
-        private WebsiteChangeValue(RecommendedActionWebsiteChangePreview value) {
-            this.value = value;
-        }
-
-        @java.lang.Override
-        public <T> T visit(Visitor<T> visitor) {
-            return visitor.visitWebsiteChange(value);
-        }
-
-        @java.lang.Override
-        public boolean equals(Object other) {
-            if (this == other) return true;
-            return other instanceof WebsiteChangeValue && equalTo((WebsiteChangeValue) other);
-        }
-
-        private boolean equalTo(WebsiteChangeValue other) {
-            return value.equals(other.value);
-        }
-
-        @java.lang.Override
-        public int hashCode() {
-            return Objects.hash(this.value);
-        }
-
-        @java.lang.Override
-        public String toString() {
-            return "RecommendedActionPreview{" + "value: " + value + "}";
-        }
-    }
-
-    @JsonIgnoreProperties("type")
-    private static final class _UnknownValue implements Value {
-        private String type;
-
-        @JsonValue
-        private Object value;
-
-        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
-        private _UnknownValue(@JsonProperty("value") Object value) {}
-
-        @java.lang.Override
-        public <T> T visit(Visitor<T> visitor) {
-            return visitor._visitUnknown(value);
-        }
-
-        @java.lang.Override
-        public boolean equals(Object other) {
-            if (this == other) return true;
-            return other instanceof _UnknownValue && equalTo((_UnknownValue) other);
-        }
-
-        private boolean equalTo(_UnknownValue other) {
-            return type.equals(other.type) && value.equals(other.value);
-        }
-
-        @java.lang.Override
-        public int hashCode() {
-            return Objects.hash(this.type, this.value);
-        }
-
-        @java.lang.Override
-        public String toString() {
-            return "RecommendedActionPreview{" + "type: " + type + ", value: " + value + "}";
+        public RecommendedActionPreview deserialize(JsonParser p, DeserializationContext context) throws IOException {
+            Object value = p.readValueAs(Object.class);
+            if (value instanceof Map<?, ?>
+                    && ((Map<?, ?>) value).containsKey("app_id")
+                    && ((Map<?, ?>) value).containsKey("changed_resources")
+                    && ((Map<?, ?>) value).containsKey("draft_build_id")
+                    && ((Map<?, ?>) value).containsKey("page_paths")) {
+                try {
+                    return of(ObjectMappers.JSON_MAPPER.convertValue(value, RecommendedActionWebsitePreview.class));
+                } catch (RuntimeException e) {
+                }
+            }
+            if (value instanceof Map<?, ?>
+                    && ((Map<?, ?>) value).containsKey("control")
+                    && ((Map<?, ?>) value).containsKey("plan_id")
+                    && ((Map<?, ?>) value).containsKey("treatment")) {
+                try {
+                    return of(ObjectMappers.JSON_MAPPER.convertValue(
+                            value, RecommendedActionCheckoutChangePreview.class));
+                } catch (RuntimeException e) {
+                }
+            }
+            throw new JsonParseException(p, "Failed to deserialize");
         }
     }
 }
