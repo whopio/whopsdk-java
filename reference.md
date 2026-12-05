@@ -24022,6 +24022,348 @@ client.identityProfiles().listVerificationsIdentityProfile(
 </dl>
 </details>
 
+## Imports
+<details><summary><code>client.imports.list() -> SyncPagingIterable&amp;lt;Import&amp;gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the account's imports, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.imports().list(
+    ListImportsRequest
+        .builder()
+        .accountId("account_id")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `String` — Account ID, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Optional<Integer>` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `Optional<String>` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last:** `Optional<Integer>` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `Optional<String>` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `Optional<ListImportsRequestOrder>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `Optional<ListImportsRequestDirection>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.imports.create(request) -> Import</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an import and reads the source for a preview. Poll the import until `status` is `ready`, then confirm it. Imports never email or charge customers: quotes and invoices arrive as unsent drafts.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.imports().create(
+    CreateImportsRequest
+        .builder()
+        .accountId("biz_xxxxxxxxxxxxxx")
+        .source(CreateImportsRequestSource.JOBBER)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `String` — The account to import into, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fileIds:** `Optional<List<String>>` — The uploaded export files: the IDs of files uploaded through the files API. Required for file sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**productsVisible:** `Optional<Boolean>` — Whether imported products are visible on the storefront.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source:** `CreateImportsRequestSource` — Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**types:** `Optional<List<CreateImportsRequestTypesItem>>` — Which data types to preview. Defaults to all the source has.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**url:** `Optional<String>` — The store or creator page address. Required for store sources (every source except the file sources and `stripe`).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.imports.retrieve(id) -> Import</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns an import: its preview counts, its progress per data type and the first 100 records that failed. Poll it while `status` is `previewing` or `running`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.imports().retrieve(
+    "id",
+    RetrieveImportsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Import ID, prefixed `imp_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.imports.confirm(id, request) -> Import</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Starts writing a `ready` import. Only one import per source runs at a time for an account.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.imports().confirm(
+    "id",
+    ConfirmImportsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Import ID, prefixed `imp_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**productsVisible:** `Optional<Boolean>` — Whether imported products are visible on the storefront. Defaults to the value set when the import was created.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**types:** `Optional<List<ConfirmImportsRequestTypesItem>>` — Which of the import's data types to write. Defaults to all of them.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Invoices
 <details><summary><code>client.invoices.list() -> SyncPagingIterable&amp;lt;Invoice&amp;gt;</code></summary>
 <dl>

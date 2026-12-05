@@ -60,6 +60,7 @@ import com.whop.api.resources.financingapplications.AsyncFinancingApplicationsCl
 import com.whop.api.resources.forumposts.AsyncForumPostsClient;
 import com.whop.api.resources.forums.AsyncForumsClient;
 import com.whop.api.resources.identityprofiles.AsyncIdentityProfilesClient;
+import com.whop.api.resources.imports.AsyncImportsClient;
 import com.whop.api.resources.invoices.AsyncInvoicesClient;
 import com.whop.api.resources.ledgeraccounts.AsyncLedgerAccountsClient;
 import com.whop.api.resources.livestreams.AsyncLivestreamsClient;
@@ -221,6 +222,8 @@ public class AsyncWhopApiClient implements AutoCloseable {
 
     protected final Supplier<AsyncIdentityProfilesClient> identityProfilesClient;
 
+    protected final Supplier<AsyncImportsClient> importsClient;
+
     protected final Supplier<AsyncInvoicesClient> invoicesClient;
 
     protected final Supplier<AsyncLedgerAccountsClient> ledgerAccountsClient;
@@ -373,6 +376,7 @@ public class AsyncWhopApiClient implements AutoCloseable {
         this.forumPostsClient = Suppliers.memoize(() -> new AsyncForumPostsClient(clientOptions));
         this.forumsClient = Suppliers.memoize(() -> new AsyncForumsClient(clientOptions));
         this.identityProfilesClient = Suppliers.memoize(() -> new AsyncIdentityProfilesClient(clientOptions));
+        this.importsClient = Suppliers.memoize(() -> new AsyncImportsClient(clientOptions));
         this.invoicesClient = Suppliers.memoize(() -> new AsyncInvoicesClient(clientOptions));
         this.ledgerAccountsClient = Suppliers.memoize(() -> new AsyncLedgerAccountsClient(clientOptions));
         this.livestreamsClient = Suppliers.memoize(() -> new AsyncLivestreamsClient(clientOptions));
@@ -640,6 +644,10 @@ public class AsyncWhopApiClient implements AutoCloseable {
 
     public AsyncIdentityProfilesClient identityProfiles() {
         return this.identityProfilesClient.get();
+    }
+
+    public AsyncImportsClient imports() {
+        return this.importsClient.get();
     }
 
     public AsyncInvoicesClient invoices() {

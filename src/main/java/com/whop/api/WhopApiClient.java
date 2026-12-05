@@ -60,6 +60,7 @@ import com.whop.api.resources.financingapplications.FinancingApplicationsClient;
 import com.whop.api.resources.forumposts.ForumPostsClient;
 import com.whop.api.resources.forums.ForumsClient;
 import com.whop.api.resources.identityprofiles.IdentityProfilesClient;
+import com.whop.api.resources.imports.ImportsClient;
 import com.whop.api.resources.invoices.InvoicesClient;
 import com.whop.api.resources.ledgeraccounts.LedgerAccountsClient;
 import com.whop.api.resources.livestreams.LivestreamsClient;
@@ -221,6 +222,8 @@ public class WhopApiClient implements AutoCloseable {
 
     protected final Supplier<IdentityProfilesClient> identityProfilesClient;
 
+    protected final Supplier<ImportsClient> importsClient;
+
     protected final Supplier<InvoicesClient> invoicesClient;
 
     protected final Supplier<LedgerAccountsClient> ledgerAccountsClient;
@@ -372,6 +375,7 @@ public class WhopApiClient implements AutoCloseable {
         this.forumPostsClient = Suppliers.memoize(() -> new ForumPostsClient(clientOptions));
         this.forumsClient = Suppliers.memoize(() -> new ForumsClient(clientOptions));
         this.identityProfilesClient = Suppliers.memoize(() -> new IdentityProfilesClient(clientOptions));
+        this.importsClient = Suppliers.memoize(() -> new ImportsClient(clientOptions));
         this.invoicesClient = Suppliers.memoize(() -> new InvoicesClient(clientOptions));
         this.ledgerAccountsClient = Suppliers.memoize(() -> new LedgerAccountsClient(clientOptions));
         this.livestreamsClient = Suppliers.memoize(() -> new LivestreamsClient(clientOptions));
@@ -638,6 +642,10 @@ public class WhopApiClient implements AutoCloseable {
 
     public IdentityProfilesClient identityProfiles() {
         return this.identityProfilesClient.get();
+    }
+
+    public ImportsClient imports() {
+        return this.importsClient.get();
     }
 
     public InvoicesClient invoices() {
