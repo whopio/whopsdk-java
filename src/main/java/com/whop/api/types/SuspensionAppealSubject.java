@@ -207,7 +207,7 @@ public final class SuspensionAppealSubject {
     }
 
     /**
-     * @return Where the account holder's sanctioned location is, as an ISO 3166-1 alpha-2 code. <code>UA</code> means one of the sanctioned regions of Ukraine, not the whole country. Null unless the code is <code>sanctions</code> and that location is sanctioned.
+     * @return Always <code>null</code>. Whop no longer shares the location behind a suspension.
      */
     @JsonIgnore
     public Optional<String> getSuspensionCountry() {
@@ -491,7 +491,7 @@ public final class SuspensionAppealSubject {
         _FinalStage suspensionCode(Nullable<SuspensionAppealSubjectSuspensionCode> suspensionCode);
 
         /**
-         * <p>Where the account holder's sanctioned location is, as an ISO 3166-1 alpha-2 code. <code>UA</code> means one of the sanctioned regions of Ukraine, not the whole country. Null unless the code is <code>sanctions</code> and that location is sanctioned.</p>
+         * <p>Always <code>null</code>. Whop no longer shares the location behind a suspension.</p>
          */
         _FinalStage suspensionCountry(Optional<String> suspensionCountry);
 
@@ -714,7 +714,7 @@ public final class SuspensionAppealSubject {
         }
 
         /**
-         * <p>Where the account holder's sanctioned location is, as an ISO 3166-1 alpha-2 code. <code>UA</code> means one of the sanctioned regions of Ukraine, not the whole country. Null unless the code is <code>sanctions</code> and that location is sanctioned.</p>
+         * <p>Always <code>null</code>. Whop no longer shares the location behind a suspension.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -730,7 +730,7 @@ public final class SuspensionAppealSubject {
         }
 
         /**
-         * <p>Where the account holder's sanctioned location is, as an ISO 3166-1 alpha-2 code. <code>UA</code> means one of the sanctioned regions of Ukraine, not the whole country. Null unless the code is <code>sanctions</code> and that location is sanctioned.</p>
+         * <p>Always <code>null</code>. Whop no longer shares the location behind a suspension.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -740,7 +740,7 @@ public final class SuspensionAppealSubject {
         }
 
         /**
-         * <p>Where the account holder's sanctioned location is, as an ISO 3166-1 alpha-2 code. <code>UA</code> means one of the sanctioned regions of Ukraine, not the whole country. Null unless the code is <code>sanctions</code> and that location is sanctioned.</p>
+         * <p>Always <code>null</code>. Whop no longer shares the location behind a suspension.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "suspension_country", nulls = Nulls.SKIP)
