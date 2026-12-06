@@ -172,7 +172,7 @@ public final class UpdateProductsRequest {
     }
 
     /**
-     * @return Whether to send an automated welcome message via support chat when a user joins this product.
+     * @return Deprecated: use <code>/api/v1/automations</code> to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
      */
     @JsonIgnore
     public Optional<Boolean> getSendWelcomeMessage() {
@@ -568,7 +568,7 @@ public final class UpdateProductsRequest {
         }
 
         /**
-         * <p>Whether to send an automated welcome message via support chat when a user joins this product.</p>
+         * <p>Deprecated: use <code>/api/v1/automations</code> to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.</p>
          */
         @JsonSetter(value = "send_welcome_message", nulls = Nulls.SKIP)
         public Builder sendWelcomeMessage(Optional<Boolean> sendWelcomeMessage) {

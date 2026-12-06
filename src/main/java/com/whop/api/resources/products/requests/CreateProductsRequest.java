@@ -316,7 +316,7 @@ public final class CreateProductsRequest {
     }
 
     /**
-     * @return Whether to send an automated welcome message via support chat when a user joins this product. Defaults to true.
+     * @return Deprecated: use <code>/api/v1/automations</code> to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
      */
     @JsonIgnore
     public Optional<Boolean> getSendWelcomeMessage() {
@@ -700,7 +700,7 @@ public final class CreateProductsRequest {
         _FinalStage route(Nullable<String> route);
 
         /**
-         * <p>Whether to send an automated welcome message via support chat when a user joins this product. Defaults to true.</p>
+         * <p>Deprecated: use <code>/api/v1/automations</code> to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.</p>
          */
         _FinalStage sendWelcomeMessage(Optional<Boolean> sendWelcomeMessage);
 
@@ -870,7 +870,7 @@ public final class CreateProductsRequest {
         }
 
         /**
-         * <p>Whether to send an automated welcome message via support chat when a user joins this product. Defaults to true.</p>
+         * <p>Deprecated: use <code>/api/v1/automations</code> to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -886,7 +886,7 @@ public final class CreateProductsRequest {
         }
 
         /**
-         * <p>Whether to send an automated welcome message via support chat when a user joins this product. Defaults to true.</p>
+         * <p>Deprecated: use <code>/api/v1/automations</code> to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -896,7 +896,7 @@ public final class CreateProductsRequest {
         }
 
         /**
-         * <p>Whether to send an automated welcome message via support chat when a user joins this product. Defaults to true.</p>
+         * <p>Deprecated: use <code>/api/v1/automations</code> to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "send_welcome_message", nulls = Nulls.SKIP)

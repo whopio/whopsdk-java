@@ -36467,7 +36467,7 @@ client.products().create(
 <dl>
 <dd>
 
-**sendWelcomeMessage:** `Optional<Boolean>` — Whether to send an automated welcome message via support chat when a user joins this product. Defaults to true.
+**sendWelcomeMessage:** `Optional<Boolean>` — Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
     
 </dd>
 </dl>
@@ -36747,7 +36747,7 @@ client.products().update(
 <dl>
 <dd>
 
-**sendWelcomeMessage:** `Optional<Boolean>` — Whether to send an automated welcome message via support chat when a user joins this product.
+**sendWelcomeMessage:** `Optional<Boolean>` — Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
     
 </dd>
 </dl>
