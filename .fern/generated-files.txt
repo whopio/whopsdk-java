@@ -2282,6 +2282,8 @@ src/main/java/com/whop/api/resources/payouts/methods/types/ListMethodsResponseDa
 src/main/java/com/whop/api/resources/payouts/methods/types/ListMethodsResponseDataItemType.java
 src/main/java/com/whop/api/resources/payouts/methods/types/ListMethodsResponseDataItemUnavailableReason.java
 src/main/java/com/whop/api/resources/payouts/methods/types/ListMethodsResponseLimits.java
+src/main/java/com/whop/api/resources/payouts/methods/types/ListMethodsResponseLimitsCardDeposit.java
+src/main/java/com/whop/api/resources/payouts/methods/types/ListMethodsResponseLimitsCardDepositErrorCode.java
 src/main/java/com/whop/api/resources/payouts/methods/types/ListMethodsResponseLimitsInstant.java
 src/main/java/com/whop/api/resources/payouts/methods/types/ListMethodsResponseLimitsInstantErrorCode.java
 src/main/java/com/whop/api/resources/payouts/methods/types/ListMethodsResponseLimitsObject.java

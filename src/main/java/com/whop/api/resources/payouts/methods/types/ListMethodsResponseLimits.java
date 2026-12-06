@@ -5,20 +5,27 @@ package com.whop.api.resources.payouts.methods.types;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.whop.api.core.Nullable;
+import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ListMethodsResponseLimits.Builder.class)
 public final class ListMethodsResponseLimits {
+    private final Optional<ListMethodsResponseLimitsCardDeposit> cardDeposit;
+
     private final String currency;
 
     private final ListMethodsResponseLimitsInstant instant;
@@ -30,16 +37,29 @@ public final class ListMethodsResponseLimits {
     private final Map<String, Object> additionalProperties;
 
     private ListMethodsResponseLimits(
+            Optional<ListMethodsResponseLimitsCardDeposit> cardDeposit,
             String currency,
             ListMethodsResponseLimitsInstant instant,
             ListMethodsResponseLimitsObject object,
             ListMethodsResponseLimitsStandard standard,
             Map<String, Object> additionalProperties) {
+        this.cardDeposit = cardDeposit;
         this.currency = currency;
         this.instant = instant;
         this.object = object;
         this.standard = standard;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Caps for an instant deposit from this balance to the account's own Whop card. A card deposit has its own daily allowance and restrictions, separate from a payout that leaves Whop. Null when the account has no approved card.
+     */
+    @JsonIgnore
+    public Optional<ListMethodsResponseLimitsCardDeposit> getCardDeposit() {
+        if (cardDeposit == null) {
+            return Optional.empty();
+        }
+        return cardDeposit;
     }
 
     /**
@@ -71,6 +91,12 @@ public final class ListMethodsResponseLimits {
         return standard;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("card_deposit")
+    private Optional<ListMethodsResponseLimitsCardDeposit> _getCardDeposit() {
+        return cardDeposit;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -83,7 +109,8 @@ public final class ListMethodsResponseLimits {
     }
 
     private boolean equalTo(ListMethodsResponseLimits other) {
-        return currency.equals(other.currency)
+        return cardDeposit.equals(other.cardDeposit)
+                && currency.equals(other.currency)
                 && instant.equals(other.instant)
                 && object.equals(other.object)
                 && standard.equals(other.standard);
@@ -91,7 +118,7 @@ public final class ListMethodsResponseLimits {
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.currency, this.instant, this.object, this.standard);
+        return Objects.hash(this.cardDeposit, this.currency, this.instant, this.object, this.standard);
     }
 
     @java.lang.Override
@@ -136,6 +163,15 @@ public final class ListMethodsResponseLimits {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>Caps for an instant deposit from this balance to the account's own Whop card. A card deposit has its own daily allowance and restrictions, separate from a payout that leaves Whop. Null when the account has no approved card.</p>
+         */
+        _FinalStage cardDeposit(Optional<ListMethodsResponseLimitsCardDeposit> cardDeposit);
+
+        _FinalStage cardDeposit(ListMethodsResponseLimitsCardDeposit cardDeposit);
+
+        _FinalStage cardDeposit(Nullable<ListMethodsResponseLimitsCardDeposit> cardDeposit);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -148,12 +184,15 @@ public final class ListMethodsResponseLimits {
 
         private ListMethodsResponseLimitsStandard standard;
 
+        private Optional<ListMethodsResponseLimitsCardDeposit> cardDeposit = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(ListMethodsResponseLimits other) {
+            cardDeposit(other.getCardDeposit());
             currency(other.getCurrency());
             instant(other.getInstant());
             object(other.getObject());
@@ -201,14 +240,52 @@ public final class ListMethodsResponseLimits {
             return this;
         }
 
+        /**
+         * <p>Caps for an instant deposit from this balance to the account's own Whop card. A card deposit has its own daily allowance and restrictions, separate from a payout that leaves Whop. Null when the account has no approved card.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cardDeposit(Nullable<ListMethodsResponseLimitsCardDeposit> cardDeposit) {
+            if (cardDeposit.isNull()) {
+                this.cardDeposit = null;
+            } else if (cardDeposit.isEmpty()) {
+                this.cardDeposit = Optional.empty();
+            } else {
+                this.cardDeposit = Optional.of(cardDeposit.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Caps for an instant deposit from this balance to the account's own Whop card. A card deposit has its own daily allowance and restrictions, separate from a payout that leaves Whop. Null when the account has no approved card.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cardDeposit(ListMethodsResponseLimitsCardDeposit cardDeposit) {
+            this.cardDeposit = Optional.ofNullable(cardDeposit);
+            return this;
+        }
+
+        /**
+         * <p>Caps for an instant deposit from this balance to the account's own Whop card. A card deposit has its own daily allowance and restrictions, separate from a payout that leaves Whop. Null when the account has no approved card.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "card_deposit", nulls = Nulls.SKIP)
+        public _FinalStage cardDeposit(Optional<ListMethodsResponseLimitsCardDeposit> cardDeposit) {
+            this.cardDeposit = cardDeposit;
+            return this;
+        }
+
         @java.lang.Override
         public ListMethodsResponseLimits build() {
-            return new ListMethodsResponseLimits(currency, instant, object, standard, additionalProperties);
+            return new ListMethodsResponseLimits(
+                    cardDeposit, currency, instant, object, standard, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("currency")
+            if (key.equalsIgnoreCase("card_deposit")
+                    || key.equalsIgnoreCase("currency")
                     || key.equalsIgnoreCase("instant")
                     || key.equalsIgnoreCase("object")
                     || key.equalsIgnoreCase("standard")) {
