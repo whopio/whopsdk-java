@@ -718,6 +718,8 @@ src/main/java/com/whop/api/resources/automations/requests/RetrieveAutomationsReq
 src/main/java/com/whop/api/resources/automations/requests/TriggerAutomationsRequest.java
 src/main/java/com/whop/api/resources/automations/requests/UpdateAutomationsRequest.java
 src/main/java/com/whop/api/resources/automations/types/CreateAutomationsRequestTriggerEvent.java
+src/main/java/com/whop/api/resources/automations/types/CreateAutomationsRequestTriggerFilterValue.java
+src/main/java/com/whop/api/resources/automations/types/CreateAutomationsRequestTriggerFilterValueThreeItem.java
 src/main/java/com/whop/api/resources/automations/types/ListAutomationsRequestDirection.java
 src/main/java/com/whop/api/resources/automations/types/ListAutomationsRequestOrder.java
 src/main/java/com/whop/api/resources/automations/types/ListAutomationsRequestStatus.java
@@ -727,6 +729,8 @@ src/main/java/com/whop/api/resources/automations/types/ListAutomationsResponsePa
 src/main/java/com/whop/api/resources/automations/types/TriggerAutomationsRequestMembers.java
 src/main/java/com/whop/api/resources/automations/types/UpdateAutomationsRequestStatus.java
 src/main/java/com/whop/api/resources/automations/types/UpdateAutomationsRequestTriggerEvent.java
+src/main/java/com/whop/api/resources/automations/types/UpdateAutomationsRequestTriggerFilterValue.java
+src/main/java/com/whop/api/resources/automations/types/UpdateAutomationsRequestTriggerFilterValueThreeItem.java
 src/main/java/com/whop/api/resources/automationsteps/AsyncAutomationStepsClient.java
 src/main/java/com/whop/api/resources/automationsteps/AsyncRawAutomationStepsClient.java
 src/main/java/com/whop/api/resources/automationsteps/AutomationStepsClient.java

@@ -56,6 +56,8 @@ public final class Automation {
 
     private final Optional<AutomationTriggerEvent> triggerEvent;
 
+    private final Optional<Map<String, Object>> triggerFilter;
+
     private final String updatedAt;
 
     private final Map<String, Object> additionalProperties;
@@ -76,6 +78,7 @@ public final class Automation {
             AutomationStatus status,
             int totalEnrollmentsCount,
             Optional<AutomationTriggerEvent> triggerEvent,
+            Optional<Map<String, Object>> triggerFilter,
             String updatedAt,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
@@ -93,6 +96,7 @@ public final class Automation {
         this.status = status;
         this.totalEnrollmentsCount = totalEnrollmentsCount;
         this.triggerEvent = triggerEvent;
+        this.triggerFilter = triggerFilter;
         this.updatedAt = updatedAt;
         this.additionalProperties = additionalProperties;
     }
@@ -227,6 +231,17 @@ public final class Automation {
     }
 
     /**
+     * @return Webhook body fields the triggering event must match to enroll its member. <code>null</code> for every event.
+     */
+    @JsonIgnore
+    public Optional<Map<String, Object>> getTriggerFilter() {
+        if (triggerFilter == null) {
+            return Optional.empty();
+        }
+        return triggerFilter;
+    }
+
+    /**
      * @return When the automation was last updated, as an ISO 8601 timestamp.
      */
     @JsonProperty("updated_at")
@@ -258,6 +273,12 @@ public final class Automation {
         return triggerEvent;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("trigger_filter")
+    private Optional<Map<String, Object>> _getTriggerFilter() {
+        return triggerFilter;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -285,6 +306,7 @@ public final class Automation {
                 && status.equals(other.status)
                 && totalEnrollmentsCount == other.totalEnrollmentsCount
                 && triggerEvent.equals(other.triggerEvent)
+                && triggerFilter.equals(other.triggerFilter)
                 && updatedAt.equals(other.updatedAt);
     }
 
@@ -306,6 +328,7 @@ public final class Automation {
                 this.status,
                 this.totalEnrollmentsCount,
                 this.triggerEvent,
+                this.triggerFilter,
                 this.updatedAt);
     }
 
@@ -445,6 +468,15 @@ public final class Automation {
         _FinalStage triggerEvent(AutomationTriggerEvent triggerEvent);
 
         _FinalStage triggerEvent(Nullable<AutomationTriggerEvent> triggerEvent);
+
+        /**
+         * <p>Webhook body fields the triggering event must match to enroll its member. <code>null</code> for every event.</p>
+         */
+        _FinalStage triggerFilter(Optional<Map<String, Object>> triggerFilter);
+
+        _FinalStage triggerFilter(Map<String, Object> triggerFilter);
+
+        _FinalStage triggerFilter(Nullable<Map<String, Object>> triggerFilter);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -483,6 +515,8 @@ public final class Automation {
 
         private String updatedAt;
 
+        private Optional<Map<String, Object>> triggerFilter = Optional.empty();
+
         private Optional<AutomationTriggerEvent> triggerEvent = Optional.empty();
 
         private List<String> secretNames = new ArrayList<>();
@@ -514,6 +548,7 @@ public final class Automation {
             status(other.getStatus());
             totalEnrollmentsCount(other.getTotalEnrollmentsCount());
             triggerEvent(other.getTriggerEvent());
+            triggerFilter(other.getTriggerFilter());
             updatedAt(other.getUpdatedAt());
             return this;
         }
@@ -636,6 +671,42 @@ public final class Automation {
         @JsonSetter("updated_at")
         public _FinalStage updatedAt(@NotNull String updatedAt) {
             this.updatedAt = Objects.requireNonNull(updatedAt, "updatedAt must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Webhook body fields the triggering event must match to enroll its member. <code>null</code> for every event.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage triggerFilter(Nullable<Map<String, Object>> triggerFilter) {
+            if (triggerFilter.isNull()) {
+                this.triggerFilter = null;
+            } else if (triggerFilter.isEmpty()) {
+                this.triggerFilter = Optional.empty();
+            } else {
+                this.triggerFilter = Optional.of(triggerFilter.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Webhook body fields the triggering event must match to enroll its member. <code>null</code> for every event.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage triggerFilter(Map<String, Object> triggerFilter) {
+            this.triggerFilter = Optional.ofNullable(triggerFilter);
+            return this;
+        }
+
+        /**
+         * <p>Webhook body fields the triggering event must match to enroll its member. <code>null</code> for every event.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "trigger_filter", nulls = Nulls.SKIP)
+        public _FinalStage triggerFilter(Optional<Map<String, Object>> triggerFilter) {
+            this.triggerFilter = triggerFilter;
             return this;
         }
 
@@ -825,6 +896,7 @@ public final class Automation {
                     status,
                     totalEnrollmentsCount,
                     triggerEvent,
+                    triggerFilter,
                     updatedAt,
                     additionalProperties);
         }
@@ -846,6 +918,7 @@ public final class Automation {
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("total_enrollments_count")
                     || key.equalsIgnoreCase("trigger_event")
+                    || key.equalsIgnoreCase("trigger_filter")
                     || key.equalsIgnoreCase("updated_at")) {
                 return;
             }

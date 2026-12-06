@@ -17,6 +17,7 @@ import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.automations.types.UpdateAutomationsRequestStatus;
 import com.whop.api.resources.automations.types.UpdateAutomationsRequestTriggerEvent;
+import com.whop.api.resources.automations.types.UpdateAutomationsRequestTriggerFilterValue;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -33,6 +34,8 @@ public final class UpdateAutomationsRequest {
 
     private final Optional<UpdateAutomationsRequestTriggerEvent> triggerEvent;
 
+    private final Optional<Map<String, Optional<UpdateAutomationsRequestTriggerFilterValue>>> triggerFilter;
+
     private final Map<String, Object> additionalProperties;
 
     private UpdateAutomationsRequest(
@@ -40,11 +43,13 @@ public final class UpdateAutomationsRequest {
             Optional<Map<String, Optional<String>>> secrets,
             Optional<UpdateAutomationsRequestStatus> status,
             Optional<UpdateAutomationsRequestTriggerEvent> triggerEvent,
+            Optional<Map<String, Optional<UpdateAutomationsRequestTriggerFilterValue>>> triggerFilter,
             Map<String, Object> additionalProperties) {
         this.name = name;
         this.secrets = secrets;
         this.status = status;
         this.triggerEvent = triggerEvent;
+        this.triggerFilter = triggerFilter;
         this.additionalProperties = additionalProperties;
     }
 
@@ -83,10 +88,27 @@ public final class UpdateAutomationsRequest {
         return triggerEvent;
     }
 
+    /**
+     * @return Webhook body fields the triggering event must match to enroll its member. <code>null</code> for every event. Each key is a dotted path into the trigger event's webhook <code>data</code>, such as <code>product.id</code>, and takes a value or a list of values. An event must match one value of every path. For <code>events.created</code>, paths go into one entry of the webhook's <code>events</code>.
+     */
+    @JsonIgnore
+    public Optional<Map<String, Optional<UpdateAutomationsRequestTriggerFilterValue>>> getTriggerFilter() {
+        if (triggerFilter == null) {
+            return Optional.empty();
+        }
+        return triggerFilter;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("trigger_event")
     private Optional<UpdateAutomationsRequestTriggerEvent> _getTriggerEvent() {
         return triggerEvent;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("trigger_filter")
+    private Optional<Map<String, Optional<UpdateAutomationsRequestTriggerFilterValue>>> _getTriggerFilter() {
+        return triggerFilter;
     }
 
     @java.lang.Override
@@ -104,12 +126,13 @@ public final class UpdateAutomationsRequest {
         return name.equals(other.name)
                 && secrets.equals(other.secrets)
                 && status.equals(other.status)
-                && triggerEvent.equals(other.triggerEvent);
+                && triggerEvent.equals(other.triggerEvent)
+                && triggerFilter.equals(other.triggerFilter);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.name, this.secrets, this.status, this.triggerEvent);
+        return Objects.hash(this.name, this.secrets, this.status, this.triggerEvent, this.triggerFilter);
     }
 
     @java.lang.Override
@@ -131,6 +154,9 @@ public final class UpdateAutomationsRequest {
 
         private Optional<UpdateAutomationsRequestTriggerEvent> triggerEvent = Optional.empty();
 
+        private Optional<Map<String, Optional<UpdateAutomationsRequestTriggerFilterValue>>> triggerFilter =
+                Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -140,6 +166,7 @@ public final class UpdateAutomationsRequest {
             secrets(other.getSecrets());
             status(other.getStatus());
             triggerEvent(other.getTriggerEvent());
+            triggerFilter(other.getTriggerFilter());
             return this;
         }
 
@@ -210,8 +237,36 @@ public final class UpdateAutomationsRequest {
             return this;
         }
 
+        /**
+         * <p>Webhook body fields the triggering event must match to enroll its member. <code>null</code> for every event. Each key is a dotted path into the trigger event's webhook <code>data</code>, such as <code>product.id</code>, and takes a value or a list of values. An event must match one value of every path. For <code>events.created</code>, paths go into one entry of the webhook's <code>events</code>.</p>
+         */
+        @JsonSetter(value = "trigger_filter", nulls = Nulls.SKIP)
+        public Builder triggerFilter(
+                Optional<Map<String, Optional<UpdateAutomationsRequestTriggerFilterValue>>> triggerFilter) {
+            this.triggerFilter = triggerFilter;
+            return this;
+        }
+
+        public Builder triggerFilter(Map<String, Optional<UpdateAutomationsRequestTriggerFilterValue>> triggerFilter) {
+            this.triggerFilter = Optional.ofNullable(triggerFilter);
+            return this;
+        }
+
+        public Builder triggerFilter(
+                Nullable<Map<String, Optional<UpdateAutomationsRequestTriggerFilterValue>>> triggerFilter) {
+            if (triggerFilter.isNull()) {
+                this.triggerFilter = null;
+            } else if (triggerFilter.isEmpty()) {
+                this.triggerFilter = Optional.empty();
+            } else {
+                this.triggerFilter = Optional.of(triggerFilter.get());
+            }
+            return this;
+        }
+
         public UpdateAutomationsRequest build() {
-            return new UpdateAutomationsRequest(name, secrets, status, triggerEvent, additionalProperties);
+            return new UpdateAutomationsRequest(
+                    name, secrets, status, triggerEvent, triggerFilter, additionalProperties);
         }
 
         @JsonAnySetter
@@ -219,7 +274,8 @@ public final class UpdateAutomationsRequest {
             if (key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("secrets")
                     || key.equalsIgnoreCase("status")
-                    || key.equalsIgnoreCase("trigger_event")) {
+                    || key.equalsIgnoreCase("trigger_event")
+                    || key.equalsIgnoreCase("trigger_filter")) {
                 return;
             }
             this.additionalProperties.put(key, value);

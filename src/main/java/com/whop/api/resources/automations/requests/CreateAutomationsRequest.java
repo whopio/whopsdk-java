@@ -16,6 +16,7 @@ import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.automations.types.CreateAutomationsRequestTriggerEvent;
+import com.whop.api.resources.automations.types.CreateAutomationsRequestTriggerFilterValue;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -31,16 +32,20 @@ public final class CreateAutomationsRequest {
 
     private final Optional<CreateAutomationsRequestTriggerEvent> triggerEvent;
 
+    private final Optional<Map<String, Optional<CreateAutomationsRequestTriggerFilterValue>>> triggerFilter;
+
     private final Map<String, Object> additionalProperties;
 
     private CreateAutomationsRequest(
             Optional<String> accountId,
             String name,
             Optional<CreateAutomationsRequestTriggerEvent> triggerEvent,
+            Optional<Map<String, Optional<CreateAutomationsRequestTriggerFilterValue>>> triggerFilter,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
         this.name = name;
         this.triggerEvent = triggerEvent;
+        this.triggerFilter = triggerFilter;
         this.additionalProperties = additionalProperties;
     }
 
@@ -71,10 +76,27 @@ public final class CreateAutomationsRequest {
         return triggerEvent;
     }
 
+    /**
+     * @return Webhook body fields the triggering event must match to enroll its member. <code>null</code> for every event. Each key is a dotted path into the trigger event's webhook <code>data</code>, such as <code>product.id</code>, and takes a value or a list of values. An event must match one value of every path. For <code>events.created</code>, paths go into one entry of the webhook's <code>events</code>.
+     */
+    @JsonIgnore
+    public Optional<Map<String, Optional<CreateAutomationsRequestTriggerFilterValue>>> getTriggerFilter() {
+        if (triggerFilter == null) {
+            return Optional.empty();
+        }
+        return triggerFilter;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("trigger_event")
     private Optional<CreateAutomationsRequestTriggerEvent> _getTriggerEvent() {
         return triggerEvent;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("trigger_filter")
+    private Optional<Map<String, Optional<CreateAutomationsRequestTriggerFilterValue>>> _getTriggerFilter() {
+        return triggerFilter;
     }
 
     @java.lang.Override
@@ -89,12 +111,15 @@ public final class CreateAutomationsRequest {
     }
 
     private boolean equalTo(CreateAutomationsRequest other) {
-        return accountId.equals(other.accountId) && name.equals(other.name) && triggerEvent.equals(other.triggerEvent);
+        return accountId.equals(other.accountId)
+                && name.equals(other.name)
+                && triggerEvent.equals(other.triggerEvent)
+                && triggerFilter.equals(other.triggerFilter);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.accountId, this.name, this.triggerEvent);
+        return Objects.hash(this.accountId, this.name, this.triggerEvent, this.triggerFilter);
     }
 
     @java.lang.Override
@@ -137,11 +162,25 @@ public final class CreateAutomationsRequest {
         _FinalStage triggerEvent(CreateAutomationsRequestTriggerEvent triggerEvent);
 
         _FinalStage triggerEvent(Nullable<CreateAutomationsRequestTriggerEvent> triggerEvent);
+
+        /**
+         * <p>Webhook body fields the triggering event must match to enroll its member. <code>null</code> for every event. Each key is a dotted path into the trigger event's webhook <code>data</code>, such as <code>product.id</code>, and takes a value or a list of values. An event must match one value of every path. For <code>events.created</code>, paths go into one entry of the webhook's <code>events</code>.</p>
+         */
+        _FinalStage triggerFilter(
+                Optional<Map<String, Optional<CreateAutomationsRequestTriggerFilterValue>>> triggerFilter);
+
+        _FinalStage triggerFilter(Map<String, Optional<CreateAutomationsRequestTriggerFilterValue>> triggerFilter);
+
+        _FinalStage triggerFilter(
+                Nullable<Map<String, Optional<CreateAutomationsRequestTriggerFilterValue>>> triggerFilter);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements NameStage, _FinalStage {
         private String name;
+
+        private Optional<Map<String, Optional<CreateAutomationsRequestTriggerFilterValue>>> triggerFilter =
+                Optional.empty();
 
         private Optional<CreateAutomationsRequestTriggerEvent> triggerEvent = Optional.empty();
 
@@ -156,6 +195,7 @@ public final class CreateAutomationsRequest {
             accountId(other.getAccountId());
             name(other.getName());
             triggerEvent(other.getTriggerEvent());
+            triggerFilter(other.getTriggerFilter());
             return this;
         }
 
@@ -167,6 +207,45 @@ public final class CreateAutomationsRequest {
         @JsonSetter("name")
         public _FinalStage name(@NotNull String name) {
             this.name = Objects.requireNonNull(name, "name must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Webhook body fields the triggering event must match to enroll its member. <code>null</code> for every event. Each key is a dotted path into the trigger event's webhook <code>data</code>, such as <code>product.id</code>, and takes a value or a list of values. An event must match one value of every path. For <code>events.created</code>, paths go into one entry of the webhook's <code>events</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage triggerFilter(
+                Nullable<Map<String, Optional<CreateAutomationsRequestTriggerFilterValue>>> triggerFilter) {
+            if (triggerFilter.isNull()) {
+                this.triggerFilter = null;
+            } else if (triggerFilter.isEmpty()) {
+                this.triggerFilter = Optional.empty();
+            } else {
+                this.triggerFilter = Optional.of(triggerFilter.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Webhook body fields the triggering event must match to enroll its member. <code>null</code> for every event. Each key is a dotted path into the trigger event's webhook <code>data</code>, such as <code>product.id</code>, and takes a value or a list of values. An event must match one value of every path. For <code>events.created</code>, paths go into one entry of the webhook's <code>events</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage triggerFilter(
+                Map<String, Optional<CreateAutomationsRequestTriggerFilterValue>> triggerFilter) {
+            this.triggerFilter = Optional.ofNullable(triggerFilter);
+            return this;
+        }
+
+        /**
+         * <p>Webhook body fields the triggering event must match to enroll its member. <code>null</code> for every event. Each key is a dotted path into the trigger event's webhook <code>data</code>, such as <code>product.id</code>, and takes a value or a list of values. An event must match one value of every path. For <code>events.created</code>, paths go into one entry of the webhook's <code>events</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "trigger_filter", nulls = Nulls.SKIP)
+        public _FinalStage triggerFilter(
+                Optional<Map<String, Optional<CreateAutomationsRequestTriggerFilterValue>>> triggerFilter) {
+            this.triggerFilter = triggerFilter;
             return this;
         }
 
@@ -228,14 +307,15 @@ public final class CreateAutomationsRequest {
 
         @java.lang.Override
         public CreateAutomationsRequest build() {
-            return new CreateAutomationsRequest(accountId, name, triggerEvent, additionalProperties);
+            return new CreateAutomationsRequest(accountId, name, triggerEvent, triggerFilter, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("name")
-                    || key.equalsIgnoreCase("trigger_event")) {
+                    || key.equalsIgnoreCase("trigger_event")
+                    || key.equalsIgnoreCase("trigger_filter")) {
                 return;
             }
             this.additionalProperties.put(key, value);
