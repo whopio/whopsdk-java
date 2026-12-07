@@ -25,6 +25,9 @@ public final class RecommendedActionType {
     public static final RecommendedActionType FIX_BROKEN_WEBSITE =
             new RecommendedActionType(Value.FIX_BROKEN_WEBSITE, "fix_broken_website");
 
+    public static final RecommendedActionType CREATE_EMAIL_AUTOMATION =
+            new RecommendedActionType(Value.CREATE_EMAIL_AUTOMATION, "create_email_automation");
+
     private final Value value;
 
     private final String string;
@@ -70,6 +73,8 @@ public final class RecommendedActionType {
                 return visitor.visitCreateMessageAutomation();
             case FIX_BROKEN_WEBSITE:
                 return visitor.visitFixBrokenWebsite();
+            case CREATE_EMAIL_AUTOMATION:
+                return visitor.visitCreateEmailAutomation();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -91,6 +96,8 @@ public final class RecommendedActionType {
                 return CREATE_MESSAGE_AUTOMATION;
             case "fix_broken_website":
                 return FIX_BROKEN_WEBSITE;
+            case "create_email_automation":
+                return CREATE_EMAIL_AUTOMATION;
             default:
                 return new RecommendedActionType(Value.UNKNOWN, value);
         }
@@ -100,6 +107,8 @@ public final class RecommendedActionType {
         ADD_CANCEL_OFFER,
 
         CREATE_MESSAGE_AUTOMATION,
+
+        CREATE_EMAIL_AUTOMATION,
 
         IMPROVE_LANDING_PAGE,
 
@@ -116,6 +125,8 @@ public final class RecommendedActionType {
         T visitAddCancelOffer();
 
         T visitCreateMessageAutomation();
+
+        T visitCreateEmailAutomation();
 
         T visitImproveLandingPage();
 
