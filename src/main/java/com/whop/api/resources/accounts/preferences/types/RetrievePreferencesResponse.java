@@ -66,6 +66,8 @@ public final class RetrievePreferencesResponse {
 
     private final boolean disputeFighterEnabled;
 
+    private final Optional<RetrievePreferencesResponseDisputeInsuranceStatus> disputeInsuranceStatus;
+
     private final boolean economicIntelligence;
 
     private final boolean economicIntelligenceAutoRenew;
@@ -126,6 +128,7 @@ public final class RetrievePreferencesResponse {
             int disputeAlertAutoRefundMinimumUsd,
             int disputeAlertAutoRefundThresholdUsd,
             boolean disputeFighterEnabled,
+            Optional<RetrievePreferencesResponseDisputeInsuranceStatus> disputeInsuranceStatus,
             boolean economicIntelligence,
             boolean economicIntelligenceAutoRenew,
             Optional<String> economicIntelligenceEndsAt,
@@ -164,6 +167,7 @@ public final class RetrievePreferencesResponse {
         this.disputeAlertAutoRefundMinimumUsd = disputeAlertAutoRefundMinimumUsd;
         this.disputeAlertAutoRefundThresholdUsd = disputeAlertAutoRefundThresholdUsd;
         this.disputeFighterEnabled = disputeFighterEnabled;
+        this.disputeInsuranceStatus = disputeInsuranceStatus;
         this.economicIntelligence = economicIntelligence;
         this.economicIntelligenceAutoRenew = economicIntelligenceAutoRenew;
         this.economicIntelligenceEndsAt = economicIntelligenceEndsAt;
@@ -337,6 +341,17 @@ public final class RetrievePreferencesResponse {
     @JsonProperty("dispute_fighter_enabled")
     public boolean getDisputeFighterEnabled() {
         return disputeFighterEnabled;
+    }
+
+    /**
+     * @return Where the account's dispute insurance stands. <code>inactive</code>: the account is not enrolled. <code>training</code>: the account is enrolled and the insurer is learning its payments, so no dispute is covered yet. <code>active</code>: fraud disputes on payments the insurer approved are covered. Set it to <code>training</code> to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. It cannot be set back, and only Whop moves it to <code>active</code>. <code>null</code> when dispute insurance is not available to the account.
+     */
+    @JsonIgnore
+    public Optional<RetrievePreferencesResponseDisputeInsuranceStatus> getDisputeInsuranceStatus() {
+        if (disputeInsuranceStatus == null) {
+            return Optional.empty();
+        }
+        return disputeInsuranceStatus;
     }
 
     /**
@@ -538,6 +553,12 @@ public final class RetrievePreferencesResponse {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("dispute_insurance_status")
+    private Optional<RetrievePreferencesResponseDisputeInsuranceStatus> _getDisputeInsuranceStatus() {
+        return disputeInsuranceStatus;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("economic_intelligence_ends_at")
     private Optional<String> _getEconomicIntelligenceEndsAt() {
         return economicIntelligenceEndsAt;
@@ -622,6 +643,7 @@ public final class RetrievePreferencesResponse {
                 && disputeAlertAutoRefundMinimumUsd == other.disputeAlertAutoRefundMinimumUsd
                 && disputeAlertAutoRefundThresholdUsd == other.disputeAlertAutoRefundThresholdUsd
                 && disputeFighterEnabled == other.disputeFighterEnabled
+                && disputeInsuranceStatus.equals(other.disputeInsuranceStatus)
                 && economicIntelligence == other.economicIntelligence
                 && economicIntelligenceAutoRenew == other.economicIntelligenceAutoRenew
                 && economicIntelligenceEndsAt.equals(other.economicIntelligenceEndsAt)
@@ -664,6 +686,7 @@ public final class RetrievePreferencesResponse {
                 this.disputeAlertAutoRefundMinimumUsd,
                 this.disputeAlertAutoRefundThresholdUsd,
                 this.disputeFighterEnabled,
+                this.disputeInsuranceStatus,
                 this.economicIntelligence,
                 this.economicIntelligenceAutoRenew,
                 this.economicIntelligenceEndsAt,
@@ -896,6 +919,17 @@ public final class RetrievePreferencesResponse {
         _FinalStage customerTracking(Nullable<CustomerTrackingPreferences> customerTracking);
 
         /**
+         * <p>Where the account's dispute insurance stands. <code>inactive</code>: the account is not enrolled. <code>training</code>: the account is enrolled and the insurer is learning its payments, so no dispute is covered yet. <code>active</code>: fraud disputes on payments the insurer approved are covered. Set it to <code>training</code> to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. It cannot be set back, and only Whop moves it to <code>active</code>. <code>null</code> when dispute insurance is not available to the account.</p>
+         */
+        _FinalStage disputeInsuranceStatus(
+                Optional<RetrievePreferencesResponseDisputeInsuranceStatus> disputeInsuranceStatus);
+
+        _FinalStage disputeInsuranceStatus(RetrievePreferencesResponseDisputeInsuranceStatus disputeInsuranceStatus);
+
+        _FinalStage disputeInsuranceStatus(
+                Nullable<RetrievePreferencesResponseDisputeInsuranceStatus> disputeInsuranceStatus);
+
+        /**
          * <p>When Economic Intelligence turns off, as an ISO 8601 timestamp: the end of the current period once auto-renew is turned off. <code>null</code> when Economic Intelligence is off or renews automatically.</p>
          */
         _FinalStage economicIntelligenceEndsAt(Optional<String> economicIntelligenceEndsAt);
@@ -1100,6 +1134,8 @@ public final class RetrievePreferencesResponse {
 
         private Optional<String> economicIntelligenceEndsAt = Optional.empty();
 
+        private Optional<RetrievePreferencesResponseDisputeInsuranceStatus> disputeInsuranceStatus = Optional.empty();
+
         private Optional<CustomerTrackingPreferences> customerTracking = Optional.empty();
 
         private Optional<Boolean> coversSubaccountNegativeBalances = Optional.empty();
@@ -1132,6 +1168,7 @@ public final class RetrievePreferencesResponse {
             disputeAlertAutoRefundMinimumUsd(other.getDisputeAlertAutoRefundMinimumUsd());
             disputeAlertAutoRefundThresholdUsd(other.getDisputeAlertAutoRefundThresholdUsd());
             disputeFighterEnabled(other.getDisputeFighterEnabled());
+            disputeInsuranceStatus(other.getDisputeInsuranceStatus());
             economicIntelligence(other.getEconomicIntelligence());
             economicIntelligenceAutoRenew(other.getEconomicIntelligenceAutoRenew());
             economicIntelligenceEndsAt(other.getEconomicIntelligenceEndsAt());
@@ -1814,6 +1851,45 @@ public final class RetrievePreferencesResponse {
         }
 
         /**
+         * <p>Where the account's dispute insurance stands. <code>inactive</code>: the account is not enrolled. <code>training</code>: the account is enrolled and the insurer is learning its payments, so no dispute is covered yet. <code>active</code>: fraud disputes on payments the insurer approved are covered. Set it to <code>training</code> to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. It cannot be set back, and only Whop moves it to <code>active</code>. <code>null</code> when dispute insurance is not available to the account.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage disputeInsuranceStatus(
+                Nullable<RetrievePreferencesResponseDisputeInsuranceStatus> disputeInsuranceStatus) {
+            if (disputeInsuranceStatus.isNull()) {
+                this.disputeInsuranceStatus = null;
+            } else if (disputeInsuranceStatus.isEmpty()) {
+                this.disputeInsuranceStatus = Optional.empty();
+            } else {
+                this.disputeInsuranceStatus = Optional.of(disputeInsuranceStatus.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Where the account's dispute insurance stands. <code>inactive</code>: the account is not enrolled. <code>training</code>: the account is enrolled and the insurer is learning its payments, so no dispute is covered yet. <code>active</code>: fraud disputes on payments the insurer approved are covered. Set it to <code>training</code> to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. It cannot be set back, and only Whop moves it to <code>active</code>. <code>null</code> when dispute insurance is not available to the account.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage disputeInsuranceStatus(
+                RetrievePreferencesResponseDisputeInsuranceStatus disputeInsuranceStatus) {
+            this.disputeInsuranceStatus = Optional.ofNullable(disputeInsuranceStatus);
+            return this;
+        }
+
+        /**
+         * <p>Where the account's dispute insurance stands. <code>inactive</code>: the account is not enrolled. <code>training</code>: the account is enrolled and the insurer is learning its payments, so no dispute is covered yet. <code>active</code>: fraud disputes on payments the insurer approved are covered. Set it to <code>training</code> to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. It cannot be set back, and only Whop moves it to <code>active</code>. <code>null</code> when dispute insurance is not available to the account.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "dispute_insurance_status", nulls = Nulls.SKIP)
+        public _FinalStage disputeInsuranceStatus(
+                Optional<RetrievePreferencesResponseDisputeInsuranceStatus> disputeInsuranceStatus) {
+            this.disputeInsuranceStatus = disputeInsuranceStatus;
+            return this;
+        }
+
+        /**
          * <p>The saved customer tracking settings for the hosted tracking page and Element, with defaults applied. <code>null</code> until set; tracking is off unless <code>enabled</code> is <code>true</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -1978,6 +2054,7 @@ public final class RetrievePreferencesResponse {
                     disputeAlertAutoRefundMinimumUsd,
                     disputeAlertAutoRefundThresholdUsd,
                     disputeFighterEnabled,
+                    disputeInsuranceStatus,
                     economicIntelligence,
                     economicIntelligenceAutoRenew,
                     economicIntelligenceEndsAt,
@@ -2020,6 +2097,7 @@ public final class RetrievePreferencesResponse {
                     || key.equalsIgnoreCase("dispute_alert_auto_refund_minimum_usd")
                     || key.equalsIgnoreCase("dispute_alert_auto_refund_threshold_usd")
                     || key.equalsIgnoreCase("dispute_fighter_enabled")
+                    || key.equalsIgnoreCase("dispute_insurance_status")
                     || key.equalsIgnoreCase("economic_intelligence")
                     || key.equalsIgnoreCase("economic_intelligence_auto_renew")
                     || key.equalsIgnoreCase("economic_intelligence_ends_at")

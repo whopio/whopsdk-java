@@ -162,7 +162,7 @@ public class AsyncRawPreferencesClient {
      * <li><code>ad_campaign:create</code>: <code>ads_payment_methods</code>, <code>ads_reporting_currency</code>, <code>ads_scheduling_timezone</code>, <code>ads_triple_whale_integration</code>, <code>ads_certifications</code>.</li>
      * <li><code>payout:account:update</code>: <code>cards_auto_top_up</code>, <code>cards_notifications</code>, <code>covers_subaccount_negative_balances</code>, <code>merchant_of_record</code>.</li>
      * <li><code>payment:manage</code>: <code>off_session_payment_rules</code>.</li>
-     * <li><code>payment:dispute</code>: <code>dispute_fighter_enabled</code>.</li>
+     * <li><code>payment:dispute</code>: <code>dispute_fighter_enabled</code>, <code>dispute_insurance_status</code>.</li>
      * <li><code>company:update</code>: <code>economic_intelligence_duration_key</code>, <code>economic_intelligence_auto_renew</code>, <code>review_request_emails</code>, <code>cancellation_emails</code>, <code>renewal_reminder_emails</code>, <code>failed_payment_emails</code>, <code>subaccount_notifications</code>, <code>subaccount_team_view_only</code>, <code>card_surcharge</code>, <code>apple_iap_fee_payer</code>.</li>
      * <li><code>company:manage_checkout</code>: <code>feedback_options</code>, <code>customer_tracking</code>, <code>pos_receipt</code>.</li>
      * <li><code>affiliate:update</code>: <code>affiliate_program</code>.</li>
@@ -180,7 +180,7 @@ public class AsyncRawPreferencesClient {
      * <li><code>ad_campaign:create</code>: <code>ads_payment_methods</code>, <code>ads_reporting_currency</code>, <code>ads_scheduling_timezone</code>, <code>ads_triple_whale_integration</code>, <code>ads_certifications</code>.</li>
      * <li><code>payout:account:update</code>: <code>cards_auto_top_up</code>, <code>cards_notifications</code>, <code>covers_subaccount_negative_balances</code>, <code>merchant_of_record</code>.</li>
      * <li><code>payment:manage</code>: <code>off_session_payment_rules</code>.</li>
-     * <li><code>payment:dispute</code>: <code>dispute_fighter_enabled</code>.</li>
+     * <li><code>payment:dispute</code>: <code>dispute_fighter_enabled</code>, <code>dispute_insurance_status</code>.</li>
      * <li><code>company:update</code>: <code>economic_intelligence_duration_key</code>, <code>economic_intelligence_auto_renew</code>, <code>review_request_emails</code>, <code>cancellation_emails</code>, <code>renewal_reminder_emails</code>, <code>failed_payment_emails</code>, <code>subaccount_notifications</code>, <code>subaccount_team_view_only</code>, <code>card_surcharge</code>, <code>apple_iap_fee_payer</code>.</li>
      * <li><code>company:manage_checkout</code>: <code>feedback_options</code>, <code>customer_tracking</code>, <code>pos_receipt</code>.</li>
      * <li><code>affiliate:update</code>: <code>affiliate_program</code>.</li>
@@ -199,7 +199,7 @@ public class AsyncRawPreferencesClient {
      * <li><code>ad_campaign:create</code>: <code>ads_payment_methods</code>, <code>ads_reporting_currency</code>, <code>ads_scheduling_timezone</code>, <code>ads_triple_whale_integration</code>, <code>ads_certifications</code>.</li>
      * <li><code>payout:account:update</code>: <code>cards_auto_top_up</code>, <code>cards_notifications</code>, <code>covers_subaccount_negative_balances</code>, <code>merchant_of_record</code>.</li>
      * <li><code>payment:manage</code>: <code>off_session_payment_rules</code>.</li>
-     * <li><code>payment:dispute</code>: <code>dispute_fighter_enabled</code>.</li>
+     * <li><code>payment:dispute</code>: <code>dispute_fighter_enabled</code>, <code>dispute_insurance_status</code>.</li>
      * <li><code>company:update</code>: <code>economic_intelligence_duration_key</code>, <code>economic_intelligence_auto_renew</code>, <code>review_request_emails</code>, <code>cancellation_emails</code>, <code>renewal_reminder_emails</code>, <code>failed_payment_emails</code>, <code>subaccount_notifications</code>, <code>subaccount_team_view_only</code>, <code>card_surcharge</code>, <code>apple_iap_fee_payer</code>.</li>
      * <li><code>company:manage_checkout</code>: <code>feedback_options</code>, <code>customer_tracking</code>, <code>pos_receipt</code>.</li>
      * <li><code>affiliate:update</code>: <code>affiliate_program</code>.</li>
@@ -218,7 +218,7 @@ public class AsyncRawPreferencesClient {
      * <li><code>ad_campaign:create</code>: <code>ads_payment_methods</code>, <code>ads_reporting_currency</code>, <code>ads_scheduling_timezone</code>, <code>ads_triple_whale_integration</code>, <code>ads_certifications</code>.</li>
      * <li><code>payout:account:update</code>: <code>cards_auto_top_up</code>, <code>cards_notifications</code>, <code>covers_subaccount_negative_balances</code>, <code>merchant_of_record</code>.</li>
      * <li><code>payment:manage</code>: <code>off_session_payment_rules</code>.</li>
-     * <li><code>payment:dispute</code>: <code>dispute_fighter_enabled</code>.</li>
+     * <li><code>payment:dispute</code>: <code>dispute_fighter_enabled</code>, <code>dispute_insurance_status</code>.</li>
      * <li><code>company:update</code>: <code>economic_intelligence_duration_key</code>, <code>economic_intelligence_auto_renew</code>, <code>review_request_emails</code>, <code>cancellation_emails</code>, <code>renewal_reminder_emails</code>, <code>failed_payment_emails</code>, <code>subaccount_notifications</code>, <code>subaccount_team_view_only</code>, <code>card_surcharge</code>, <code>apple_iap_fee_payer</code>.</li>
      * <li><code>company:manage_checkout</code>: <code>feedback_options</code>, <code>customer_tracking</code>, <code>pos_receipt</code>.</li>
      * <li><code>affiliate:update</code>: <code>affiliate_program</code>.</li>

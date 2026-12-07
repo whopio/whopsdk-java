@@ -22,6 +22,7 @@ import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesReques
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestAppleIapFeePayer;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestCardSurcharge;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestCustomerTracking;
+import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestDisputeInsuranceStatus;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestEconomicIntelligenceDurationKey;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestFeedbackOptionsItem;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestMerchantOfRecord;
@@ -64,6 +65,8 @@ public final class UpdatePreferencesRequest {
     private final Optional<UpdatePreferencesRequestCustomerTracking> customerTracking;
 
     private final Optional<Boolean> disputeFighterEnabled;
+
+    private final Optional<UpdatePreferencesRequestDisputeInsuranceStatus> disputeInsuranceStatus;
 
     private final Optional<Boolean> economicIntelligenceAutoRenew;
 
@@ -108,6 +111,7 @@ public final class UpdatePreferencesRequest {
             Optional<Boolean> coversSubaccountNegativeBalances,
             Optional<UpdatePreferencesRequestCustomerTracking> customerTracking,
             Optional<Boolean> disputeFighterEnabled,
+            Optional<UpdatePreferencesRequestDisputeInsuranceStatus> disputeInsuranceStatus,
             Optional<Boolean> economicIntelligenceAutoRenew,
             Optional<UpdatePreferencesRequestEconomicIntelligenceDurationKey> economicIntelligenceDurationKey,
             Optional<Boolean> failedPaymentEmails,
@@ -136,6 +140,7 @@ public final class UpdatePreferencesRequest {
         this.coversSubaccountNegativeBalances = coversSubaccountNegativeBalances;
         this.customerTracking = customerTracking;
         this.disputeFighterEnabled = disputeFighterEnabled;
+        this.disputeInsuranceStatus = disputeInsuranceStatus;
         this.economicIntelligenceAutoRenew = economicIntelligenceAutoRenew;
         this.economicIntelligenceDurationKey = economicIntelligenceDurationKey;
         this.failedPaymentEmails = failedPaymentEmails;
@@ -265,6 +270,14 @@ public final class UpdatePreferencesRequest {
     @JsonProperty("dispute_fighter_enabled")
     public Optional<Boolean> getDisputeFighterEnabled() {
         return disputeFighterEnabled;
+    }
+
+    /**
+     * @return Set it to <code>training</code> to enroll the account in dispute insurance and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Any other value is rejected. Not available to all accounts yet. Whop describes the business to the insurer from what it already knows about it. Requires the <code>payment:dispute</code> scope on your API key.
+     */
+    @JsonProperty("dispute_insurance_status")
+    public Optional<UpdatePreferencesRequestDisputeInsuranceStatus> getDisputeInsuranceStatus() {
+        return disputeInsuranceStatus;
     }
 
     /**
@@ -412,6 +425,7 @@ public final class UpdatePreferencesRequest {
                 && coversSubaccountNegativeBalances.equals(other.coversSubaccountNegativeBalances)
                 && customerTracking.equals(other.customerTracking)
                 && disputeFighterEnabled.equals(other.disputeFighterEnabled)
+                && disputeInsuranceStatus.equals(other.disputeInsuranceStatus)
                 && economicIntelligenceAutoRenew.equals(other.economicIntelligenceAutoRenew)
                 && economicIntelligenceDurationKey.equals(other.economicIntelligenceDurationKey)
                 && failedPaymentEmails.equals(other.failedPaymentEmails)
@@ -444,6 +458,7 @@ public final class UpdatePreferencesRequest {
                 this.coversSubaccountNegativeBalances,
                 this.customerTracking,
                 this.disputeFighterEnabled,
+                this.disputeInsuranceStatus,
                 this.economicIntelligenceAutoRenew,
                 this.economicIntelligenceDurationKey,
                 this.failedPaymentEmails,
@@ -500,6 +515,8 @@ public final class UpdatePreferencesRequest {
 
         private Optional<Boolean> disputeFighterEnabled = Optional.empty();
 
+        private Optional<UpdatePreferencesRequestDisputeInsuranceStatus> disputeInsuranceStatus = Optional.empty();
+
         private Optional<Boolean> economicIntelligenceAutoRenew = Optional.empty();
 
         private Optional<UpdatePreferencesRequestEconomicIntelligenceDurationKey> economicIntelligenceDurationKey =
@@ -548,6 +565,7 @@ public final class UpdatePreferencesRequest {
             coversSubaccountNegativeBalances(other.getCoversSubaccountNegativeBalances());
             customerTracking(other.getCustomerTracking());
             disputeFighterEnabled(other.getDisputeFighterEnabled());
+            disputeInsuranceStatus(other.getDisputeInsuranceStatus());
             economicIntelligenceAutoRenew(other.getEconomicIntelligenceAutoRenew());
             economicIntelligenceDurationKey(other.getEconomicIntelligenceDurationKey());
             failedPaymentEmails(other.getFailedPaymentEmails());
@@ -776,6 +794,21 @@ public final class UpdatePreferencesRequest {
         }
 
         /**
+         * <p>Set it to <code>training</code> to enroll the account in dispute insurance and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Any other value is rejected. Not available to all accounts yet. Whop describes the business to the insurer from what it already knows about it. Requires the <code>payment:dispute</code> scope on your API key.</p>
+         */
+        @JsonSetter(value = "dispute_insurance_status", nulls = Nulls.SKIP)
+        public Builder disputeInsuranceStatus(
+                Optional<UpdatePreferencesRequestDisputeInsuranceStatus> disputeInsuranceStatus) {
+            this.disputeInsuranceStatus = disputeInsuranceStatus;
+            return this;
+        }
+
+        public Builder disputeInsuranceStatus(UpdatePreferencesRequestDisputeInsuranceStatus disputeInsuranceStatus) {
+            this.disputeInsuranceStatus = Optional.ofNullable(disputeInsuranceStatus);
+            return this;
+        }
+
+        /**
          * <p><code>false</code> stops renewing: Economic Intelligence stays on until the end of the current period, and the fee is charged until then. <code>true</code> keeps it renewing again before then, or turns it on like the <code>3_days</code> offer. Can't be combined with <code>economic_intelligence_duration_key</code>. Requires the <code>company:update</code> scope on your API key.</p>
          */
         @JsonSetter(value = "economic_intelligence_auto_renew", nulls = Nulls.SKIP)
@@ -991,6 +1024,7 @@ public final class UpdatePreferencesRequest {
                     coversSubaccountNegativeBalances,
                     customerTracking,
                     disputeFighterEnabled,
+                    disputeInsuranceStatus,
                     economicIntelligenceAutoRenew,
                     economicIntelligenceDurationKey,
                     failedPaymentEmails,
@@ -1023,6 +1057,7 @@ public final class UpdatePreferencesRequest {
                     || key.equalsIgnoreCase("covers_subaccount_negative_balances")
                     || key.equalsIgnoreCase("customer_tracking")
                     || key.equalsIgnoreCase("dispute_fighter_enabled")
+                    || key.equalsIgnoreCase("dispute_insurance_status")
                     || key.equalsIgnoreCase("economic_intelligence_auto_renew")
                     || key.equalsIgnoreCase("economic_intelligence_duration_key")
                     || key.equalsIgnoreCase("failed_payment_emails")
