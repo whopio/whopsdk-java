@@ -48,7 +48,7 @@ public final class PaymentMethodTypeSessionCardPresentReader {
     }
 
     /**
-     * @return The location the reader registers against. Pass it with <code>secret</code> when the reader connects.
+     * @return The location the reader registers against. Pass it with <code>secret</code> when the reader connects. Treat the value as opaque.
      */
     @JsonProperty("location_id")
     public String getLocationId() {
@@ -56,7 +56,7 @@ public final class PaymentMethodTypeSessionCardPresentReader {
     }
 
     /**
-     * @return The account the reader settles payments on. Pass it with <code>secret</code> when the reader connects. <code>null</code> when Whop settles the payment in the seller's country.
+     * @return The account the reader settles payments on. Pass it with <code>secret</code> when the reader connects. <code>null</code> when Whop settles the payment in the seller's country. Treat the value as opaque.
      */
     @JsonIgnore
     public Optional<String> getOnBehalfOfAccount() {
@@ -75,7 +75,7 @@ public final class PaymentMethodTypeSessionCardPresentReader {
     }
 
     /**
-     * @return The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection.
+     * @return The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection. Treat the value as opaque.
      */
     @JsonProperty("secret")
     public String getSecret() {
@@ -123,7 +123,7 @@ public final class PaymentMethodTypeSessionCardPresentReader {
 
     public interface LocationIdStage {
         /**
-         * <p>The location the reader registers against. Pass it with <code>secret</code> when the reader connects.</p>
+         * <p>The location the reader registers against. Pass it with <code>secret</code> when the reader connects. Treat the value as opaque.</p>
          */
         PlatformStage locationId(@NotNull String locationId);
 
@@ -139,7 +139,7 @@ public final class PaymentMethodTypeSessionCardPresentReader {
 
     public interface SecretStage {
         /**
-         * <p>The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection.</p>
+         * <p>The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection. Treat the value as opaque.</p>
          */
         _FinalStage secret(@NotNull String secret);
     }
@@ -152,7 +152,7 @@ public final class PaymentMethodTypeSessionCardPresentReader {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>The account the reader settles payments on. Pass it with <code>secret</code> when the reader connects. <code>null</code> when Whop settles the payment in the seller's country.</p>
+         * <p>The account the reader settles payments on. Pass it with <code>secret</code> when the reader connects. <code>null</code> when Whop settles the payment in the seller's country. Treat the value as opaque.</p>
          */
         _FinalStage onBehalfOfAccount(Optional<String> onBehalfOfAccount);
 
@@ -185,7 +185,7 @@ public final class PaymentMethodTypeSessionCardPresentReader {
         }
 
         /**
-         * <p>The location the reader registers against. Pass it with <code>secret</code> when the reader connects.</p>
+         * <p>The location the reader registers against. Pass it with <code>secret</code> when the reader connects. Treat the value as opaque.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -207,7 +207,7 @@ public final class PaymentMethodTypeSessionCardPresentReader {
         }
 
         /**
-         * <p>The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection.</p>
+         * <p>The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection. Treat the value as opaque.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -218,7 +218,7 @@ public final class PaymentMethodTypeSessionCardPresentReader {
         }
 
         /**
-         * <p>The account the reader settles payments on. Pass it with <code>secret</code> when the reader connects. <code>null</code> when Whop settles the payment in the seller's country.</p>
+         * <p>The account the reader settles payments on. Pass it with <code>secret</code> when the reader connects. <code>null</code> when Whop settles the payment in the seller's country. Treat the value as opaque.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -234,7 +234,7 @@ public final class PaymentMethodTypeSessionCardPresentReader {
         }
 
         /**
-         * <p>The account the reader settles payments on. Pass it with <code>secret</code> when the reader connects. <code>null</code> when Whop settles the payment in the seller's country.</p>
+         * <p>The account the reader settles payments on. Pass it with <code>secret</code> when the reader connects. <code>null</code> when Whop settles the payment in the seller's country. Treat the value as opaque.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -244,7 +244,7 @@ public final class PaymentMethodTypeSessionCardPresentReader {
         }
 
         /**
-         * <p>The account the reader settles payments on. Pass it with <code>secret</code> when the reader connects. <code>null</code> when Whop settles the payment in the seller's country.</p>
+         * <p>The account the reader settles payments on. Pass it with <code>secret</code> when the reader connects. <code>null</code> when Whop settles the payment in the seller's country. Treat the value as opaque.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "on_behalf_of_account", nulls = Nulls.SKIP)

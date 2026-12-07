@@ -29,7 +29,7 @@ public final class PaymentNextActionCollectCardPresentData {
     }
 
     /**
-     * @return The client secret the reader collects and confirms this payment with. Treat it as a secret.
+     * @return The client secret the reader collects and confirms this payment with. Treat it as a secret, and treat the value as opaque.
      */
     @JsonProperty("client_secret")
     public String getClientSecret() {
@@ -68,7 +68,7 @@ public final class PaymentNextActionCollectCardPresentData {
 
     public interface ClientSecretStage {
         /**
-         * <p>The client secret the reader collects and confirms this payment with. Treat it as a secret.</p>
+         * <p>The client secret the reader collects and confirms this payment with. Treat it as a secret, and treat the value as opaque.</p>
          */
         _FinalStage clientSecret(@NotNull String clientSecret);
 
@@ -98,7 +98,7 @@ public final class PaymentNextActionCollectCardPresentData {
         }
 
         /**
-         * <p>The client secret the reader collects and confirms this payment with. Treat it as a secret.</p>
+         * <p>The client secret the reader collects and confirms this payment with. Treat it as a secret, and treat the value as opaque.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
