@@ -107,7 +107,7 @@ public final class AdPixel {
     }
 
     /**
-     * @return The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID.
+     * @return The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak.
      */
     @JsonProperty("external_id")
     public String getExternalId() {
@@ -242,7 +242,7 @@ public final class AdPixel {
 
     public interface ExternalIdStage {
         /**
-         * <p>The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID.</p>
+         * <p>The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak.</p>
          */
         IdStage externalId(@NotNull String externalId);
     }
@@ -385,7 +385,7 @@ public final class AdPixel {
         }
 
         /**
-         * <p>The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID.</p>
+         * <p>The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

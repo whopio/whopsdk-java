@@ -226,6 +226,9 @@ public final class PermissionAction {
     public static final PermissionAction AI_PROMPT_CREATE =
             new PermissionAction(Value.AI_PROMPT_CREATE, "ai_prompt:create");
 
+    public static final PermissionAction PARTNER_REFERRAL_REQUEST_UPDATE =
+            new PermissionAction(Value.PARTNER_REFERRAL_REQUEST_UPDATE, "partner:referral_request:update");
+
     public static final PermissionAction PROMO_CODE_BASIC_EXPORT =
             new PermissionAction(Value.PROMO_CODE_BASIC_EXPORT, "promo_code:basic:export");
 
@@ -1056,6 +1059,8 @@ public final class PermissionAction {
                 return visitor.visitPlanWaitlistExport();
             case AI_PROMPT_CREATE:
                 return visitor.visitAiPromptCreate();
+            case PARTNER_REFERRAL_REQUEST_UPDATE:
+                return visitor.visitPartnerReferralRequestUpdate();
             case PROMO_CODE_BASIC_EXPORT:
                 return visitor.visitPromoCodeBasicExport();
             case COMPANY_LOG_READ:
@@ -1667,6 +1672,8 @@ public final class PermissionAction {
                 return PLAN_WAITLIST_EXPORT;
             case "ai_prompt:create":
                 return AI_PROMPT_CREATE;
+            case "partner:referral_request:update":
+                return PARTNER_REFERRAL_REQUEST_UPDATE;
             case "promo_code:basic:export":
                 return PROMO_CODE_BASIC_EXPORT;
             case "company:log:read":
@@ -2493,6 +2500,8 @@ public final class PermissionAction {
 
         PARTNER_REFERRAL_REQUEST_READ,
 
+        PARTNER_REFERRAL_REQUEST_UPDATE,
+
         PAYMENT_BASIC_EXPORT,
 
         PAYMENT_BASIC_READ,
@@ -3098,6 +3107,8 @@ public final class PermissionAction {
         T visitPartnerReferralRequestDecline();
 
         T visitPartnerReferralRequestRead();
+
+        T visitPartnerReferralRequestUpdate();
 
         T visitPaymentBasicExport();
 

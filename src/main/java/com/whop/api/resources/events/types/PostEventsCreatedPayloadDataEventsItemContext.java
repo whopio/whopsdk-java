@@ -29,6 +29,10 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
 
     private final Optional<String> adSetId;
 
+    private final Optional<String> alart;
+
+    private final Optional<String> aleid;
+
     private final Optional<String> fbclid;
 
     private final Optional<String> gbraid;
@@ -41,9 +45,13 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
 
     private final Optional<String> msclkid;
 
+    private final Optional<String> newsbreakCid;
+
     private final Optional<String> rdtCid;
 
     private final Optional<String> sccid;
+
+    private final Optional<String> tblci;
 
     private final Optional<String> ttclid;
 
@@ -69,14 +77,18 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
             Optional<String> adCampaignId,
             Optional<String> adId,
             Optional<String> adSetId,
+            Optional<String> alart,
+            Optional<String> aleid,
             Optional<String> fbclid,
             Optional<String> gbraid,
             Optional<String> gclid,
             Optional<String> igSid,
             Optional<String> liFatId,
             Optional<String> msclkid,
+            Optional<String> newsbreakCid,
             Optional<String> rdtCid,
             Optional<String> sccid,
+            Optional<String> tblci,
             Optional<String> ttclid,
             Optional<String> twclid,
             Optional<String> utmCampaign,
@@ -90,14 +102,18 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
         this.adCampaignId = adCampaignId;
         this.adId = adId;
         this.adSetId = adSetId;
+        this.alart = alart;
+        this.aleid = aleid;
         this.fbclid = fbclid;
         this.gbraid = gbraid;
         this.gclid = gclid;
         this.igSid = igSid;
         this.liFatId = liFatId;
         this.msclkid = msclkid;
+        this.newsbreakCid = newsbreakCid;
         this.rdtCid = rdtCid;
         this.sccid = sccid;
+        this.tblci = tblci;
         this.ttclid = ttclid;
         this.twclid = twclid;
         this.utmCampaign = utmCampaign;
@@ -132,6 +148,22 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
             return Optional.empty();
         }
         return adSetId;
+    }
+
+    @JsonIgnore
+    public Optional<String> getAlart() {
+        if (alart == null) {
+            return Optional.empty();
+        }
+        return alart;
+    }
+
+    @JsonIgnore
+    public Optional<String> getAleid() {
+        if (aleid == null) {
+            return Optional.empty();
+        }
+        return aleid;
     }
 
     @JsonIgnore
@@ -183,6 +215,14 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
     }
 
     @JsonIgnore
+    public Optional<String> getNewsbreakCid() {
+        if (newsbreakCid == null) {
+            return Optional.empty();
+        }
+        return newsbreakCid;
+    }
+
+    @JsonIgnore
     public Optional<String> getRdtCid() {
         if (rdtCid == null) {
             return Optional.empty();
@@ -196,6 +236,14 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
             return Optional.empty();
         }
         return sccid;
+    }
+
+    @JsonIgnore
+    public Optional<String> getTblci() {
+        if (tblci == null) {
+            return Optional.empty();
+        }
+        return tblci;
     }
 
     @JsonIgnore
@@ -289,6 +337,18 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("alart")
+    private Optional<String> _getAlart() {
+        return alart;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("aleid")
+    private Optional<String> _getAleid() {
+        return aleid;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("fbclid")
     private Optional<String> _getFbclid() {
         return fbclid;
@@ -325,6 +385,12 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("newsbreak_cid")
+    private Optional<String> _getNewsbreakCid() {
+        return newsbreakCid;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("rdt_cid")
     private Optional<String> _getRdtCid() {
         return rdtCid;
@@ -334,6 +400,12 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
     @JsonProperty("sccid")
     private Optional<String> _getSccid() {
         return sccid;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("tblci")
+    private Optional<String> _getTblci() {
+        return tblci;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -406,14 +478,18 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
         return adCampaignId.equals(other.adCampaignId)
                 && adId.equals(other.adId)
                 && adSetId.equals(other.adSetId)
+                && alart.equals(other.alart)
+                && aleid.equals(other.aleid)
                 && fbclid.equals(other.fbclid)
                 && gbraid.equals(other.gbraid)
                 && gclid.equals(other.gclid)
                 && igSid.equals(other.igSid)
                 && liFatId.equals(other.liFatId)
                 && msclkid.equals(other.msclkid)
+                && newsbreakCid.equals(other.newsbreakCid)
                 && rdtCid.equals(other.rdtCid)
                 && sccid.equals(other.sccid)
+                && tblci.equals(other.tblci)
                 && ttclid.equals(other.ttclid)
                 && twclid.equals(other.twclid)
                 && utmCampaign.equals(other.utmCampaign)
@@ -431,14 +507,18 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
                 this.adCampaignId,
                 this.adId,
                 this.adSetId,
+                this.alart,
+                this.aleid,
                 this.fbclid,
                 this.gbraid,
                 this.gclid,
                 this.igSid,
                 this.liFatId,
                 this.msclkid,
+                this.newsbreakCid,
                 this.rdtCid,
                 this.sccid,
+                this.tblci,
                 this.ttclid,
                 this.twclid,
                 this.utmCampaign,
@@ -467,6 +547,10 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
 
         private Optional<String> adSetId = Optional.empty();
 
+        private Optional<String> alart = Optional.empty();
+
+        private Optional<String> aleid = Optional.empty();
+
         private Optional<String> fbclid = Optional.empty();
 
         private Optional<String> gbraid = Optional.empty();
@@ -479,9 +563,13 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
 
         private Optional<String> msclkid = Optional.empty();
 
+        private Optional<String> newsbreakCid = Optional.empty();
+
         private Optional<String> rdtCid = Optional.empty();
 
         private Optional<String> sccid = Optional.empty();
+
+        private Optional<String> tblci = Optional.empty();
 
         private Optional<String> ttclid = Optional.empty();
 
@@ -509,14 +597,18 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
             adCampaignId(other.getAdCampaignId());
             adId(other.getAdId());
             adSetId(other.getAdSetId());
+            alart(other.getAlart());
+            aleid(other.getAleid());
             fbclid(other.getFbclid());
             gbraid(other.getGbraid());
             gclid(other.getGclid());
             igSid(other.getIgSid());
             liFatId(other.getLiFatId());
             msclkid(other.getMsclkid());
+            newsbreakCid(other.getNewsbreakCid());
             rdtCid(other.getRdtCid());
             sccid(other.getSccid());
+            tblci(other.getTblci());
             ttclid(other.getTtclid());
             twclid(other.getTwclid());
             utmCampaign(other.getUtmCampaign());
@@ -591,6 +683,50 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
                 this.adSetId = Optional.empty();
             } else {
                 this.adSetId = Optional.of(adSetId.get());
+            }
+            return this;
+        }
+
+        @JsonSetter(value = "alart", nulls = Nulls.SKIP)
+        public Builder alart(Optional<String> alart) {
+            this.alart = alart;
+            return this;
+        }
+
+        public Builder alart(String alart) {
+            this.alart = Optional.ofNullable(alart);
+            return this;
+        }
+
+        public Builder alart(Nullable<String> alart) {
+            if (alart.isNull()) {
+                this.alart = null;
+            } else if (alart.isEmpty()) {
+                this.alart = Optional.empty();
+            } else {
+                this.alart = Optional.of(alart.get());
+            }
+            return this;
+        }
+
+        @JsonSetter(value = "aleid", nulls = Nulls.SKIP)
+        public Builder aleid(Optional<String> aleid) {
+            this.aleid = aleid;
+            return this;
+        }
+
+        public Builder aleid(String aleid) {
+            this.aleid = Optional.ofNullable(aleid);
+            return this;
+        }
+
+        public Builder aleid(Nullable<String> aleid) {
+            if (aleid.isNull()) {
+                this.aleid = null;
+            } else if (aleid.isEmpty()) {
+                this.aleid = Optional.empty();
+            } else {
+                this.aleid = Optional.of(aleid.get());
             }
             return this;
         }
@@ -727,6 +863,28 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
             return this;
         }
 
+        @JsonSetter(value = "newsbreak_cid", nulls = Nulls.SKIP)
+        public Builder newsbreakCid(Optional<String> newsbreakCid) {
+            this.newsbreakCid = newsbreakCid;
+            return this;
+        }
+
+        public Builder newsbreakCid(String newsbreakCid) {
+            this.newsbreakCid = Optional.ofNullable(newsbreakCid);
+            return this;
+        }
+
+        public Builder newsbreakCid(Nullable<String> newsbreakCid) {
+            if (newsbreakCid.isNull()) {
+                this.newsbreakCid = null;
+            } else if (newsbreakCid.isEmpty()) {
+                this.newsbreakCid = Optional.empty();
+            } else {
+                this.newsbreakCid = Optional.of(newsbreakCid.get());
+            }
+            return this;
+        }
+
         @JsonSetter(value = "rdt_cid", nulls = Nulls.SKIP)
         public Builder rdtCid(Optional<String> rdtCid) {
             this.rdtCid = rdtCid;
@@ -767,6 +925,28 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
                 this.sccid = Optional.empty();
             } else {
                 this.sccid = Optional.of(sccid.get());
+            }
+            return this;
+        }
+
+        @JsonSetter(value = "tblci", nulls = Nulls.SKIP)
+        public Builder tblci(Optional<String> tblci) {
+            this.tblci = tblci;
+            return this;
+        }
+
+        public Builder tblci(String tblci) {
+            this.tblci = Optional.ofNullable(tblci);
+            return this;
+        }
+
+        public Builder tblci(Nullable<String> tblci) {
+            if (tblci.isNull()) {
+                this.tblci = null;
+            } else if (tblci.isEmpty()) {
+                this.tblci = Optional.empty();
+            } else {
+                this.tblci = Optional.of(tblci.get());
             }
             return this;
         }
@@ -974,14 +1154,18 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
                     adCampaignId,
                     adId,
                     adSetId,
+                    alart,
+                    aleid,
                     fbclid,
                     gbraid,
                     gclid,
                     igSid,
                     liFatId,
                     msclkid,
+                    newsbreakCid,
                     rdtCid,
                     sccid,
+                    tblci,
                     ttclid,
                     twclid,
                     utmCampaign,
@@ -999,14 +1183,18 @@ public final class PostEventsCreatedPayloadDataEventsItemContext {
             if (key.equalsIgnoreCase("ad_campaign_id")
                     || key.equalsIgnoreCase("ad_id")
                     || key.equalsIgnoreCase("ad_set_id")
+                    || key.equalsIgnoreCase("alart")
+                    || key.equalsIgnoreCase("aleid")
                     || key.equalsIgnoreCase("fbclid")
                     || key.equalsIgnoreCase("gbraid")
                     || key.equalsIgnoreCase("gclid")
                     || key.equalsIgnoreCase("ig_sid")
                     || key.equalsIgnoreCase("li_fat_id")
                     || key.equalsIgnoreCase("msclkid")
+                    || key.equalsIgnoreCase("newsbreak_cid")
                     || key.equalsIgnoreCase("rdt_cid")
                     || key.equalsIgnoreCase("sccid")
+                    || key.equalsIgnoreCase("tblci")
                     || key.equalsIgnoreCase("ttclid")
                     || key.equalsIgnoreCase("twclid")
                     || key.equalsIgnoreCase("utm_campaign")

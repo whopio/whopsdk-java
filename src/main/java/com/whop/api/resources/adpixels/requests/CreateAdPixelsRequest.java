@@ -44,7 +44,7 @@ public final class CreateAdPixelsRequest {
     }
 
     /**
-     * @return A credential that can send events to the pixel on the ad platform. For <code>meta</code>, a Conversions API access token. For <code>tiktok</code>, an Events API access token. For <code>thrad</code>, an API key with <code>events:write</code> for the tag. For <code>google</code>, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.
+     * @return A credential that can send events to the pixel on the ad platform. For <code>meta</code>, a Conversions API access token. For <code>tiktok</code>, an Events API access token. For <code>thrad</code>, an API key with <code>events:write</code> for the tag. For <code>applovin</code>, a Conversion API key. For <code>taboola</code>, paste the account ID again to confirm. For <code>newsbreak</code>, an Access-Token for the ad account. For <code>google</code>, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.
      */
     @JsonProperty("access_token")
     public String getAccessToken() {
@@ -60,7 +60,7 @@ public final class CreateAdPixelsRequest {
     }
 
     /**
-     * @return The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID.
+     * @return The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak.
      */
     @JsonProperty("external_id")
     public String getExternalId() {
@@ -109,7 +109,7 @@ public final class CreateAdPixelsRequest {
 
     public interface AccessTokenStage {
         /**
-         * <p>A credential that can send events to the pixel on the ad platform. For <code>meta</code>, a Conversions API access token. For <code>tiktok</code>, an Events API access token. For <code>thrad</code>, an API key with <code>events:write</code> for the tag. For <code>google</code>, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.</p>
+         * <p>A credential that can send events to the pixel on the ad platform. For <code>meta</code>, a Conversions API access token. For <code>tiktok</code>, an Events API access token. For <code>thrad</code>, an API key with <code>events:write</code> for the tag. For <code>applovin</code>, a Conversion API key. For <code>taboola</code>, paste the account ID again to confirm. For <code>newsbreak</code>, an Access-Token for the ad account. For <code>google</code>, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.</p>
          */
         AccountIdStage accessToken(@NotNull String accessToken);
 
@@ -125,7 +125,7 @@ public final class CreateAdPixelsRequest {
 
     public interface ExternalIdStage {
         /**
-         * <p>The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID.</p>
+         * <p>The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak.</p>
          */
         PlatformStage externalId(@NotNull String externalId);
     }
@@ -170,7 +170,7 @@ public final class CreateAdPixelsRequest {
         }
 
         /**
-         * <p>A credential that can send events to the pixel on the ad platform. For <code>meta</code>, a Conversions API access token. For <code>tiktok</code>, an Events API access token. For <code>thrad</code>, an API key with <code>events:write</code> for the tag. For <code>google</code>, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.</p>
+         * <p>A credential that can send events to the pixel on the ad platform. For <code>meta</code>, a Conversions API access token. For <code>tiktok</code>, an Events API access token. For <code>thrad</code>, an API key with <code>events:write</code> for the tag. For <code>applovin</code>, a Conversion API key. For <code>taboola</code>, paste the account ID again to confirm. For <code>newsbreak</code>, an Access-Token for the ad account. For <code>google</code>, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -192,7 +192,7 @@ public final class CreateAdPixelsRequest {
         }
 
         /**
-         * <p>The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID.</p>
+         * <p>The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

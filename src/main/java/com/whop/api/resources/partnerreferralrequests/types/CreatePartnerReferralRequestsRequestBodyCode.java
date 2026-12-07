@@ -32,6 +32,8 @@ public final class CreatePartnerReferralRequestsRequestBodyCode {
 
     private final Optional<String> memberId;
 
+    private final Optional<String> name;
+
     private final Optional<String> partnerId;
 
     private final CreatePartnerReferralRequestsRequestBodyCodeRequestType requestType;
@@ -43,6 +45,7 @@ public final class CreatePartnerReferralRequestsRequestBodyCode {
             Optional<String> code,
             Optional<Integer> maxRedemptions,
             Optional<String> memberId,
+            Optional<String> name,
             Optional<String> partnerId,
             CreatePartnerReferralRequestsRequestBodyCodeRequestType requestType,
             Map<String, Object> additionalProperties) {
@@ -50,6 +53,7 @@ public final class CreatePartnerReferralRequestsRequestBodyCode {
         this.code = code;
         this.maxRedemptions = maxRedemptions;
         this.memberId = memberId;
+        this.name = name;
         this.partnerId = partnerId;
         this.requestType = requestType;
         this.additionalProperties = additionalProperties;
@@ -91,7 +95,18 @@ public final class CreatePartnerReferralRequestsRequestBodyCode {
     }
 
     /**
-     * @return Optional. Your own partner ID, prefixed <code>user_</code>; you cannot create a link for another partner.
+     * @return Name of the referral link, up to 255 characters. Spaces at the start and end are removed. A name creates a new link instead of returning a saved one.
+     */
+    @JsonIgnore
+    public Optional<String> getName() {
+        if (name == null) {
+            return Optional.empty();
+        }
+        return name;
+    }
+
+    /**
+     * @return Optional. Your own partner ID, prefixed <code>user_</code>. You cannot create a link for another partner.
      */
     @JsonProperty("partner_id")
     public Optional<String> getPartnerId() {
@@ -112,6 +127,12 @@ public final class CreatePartnerReferralRequestsRequestBodyCode {
         return maxRedemptions;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("name")
+    private Optional<String> _getName() {
+        return name;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -129,6 +150,7 @@ public final class CreatePartnerReferralRequestsRequestBodyCode {
                 && code.equals(other.code)
                 && maxRedemptions.equals(other.maxRedemptions)
                 && memberId.equals(other.memberId)
+                && name.equals(other.name)
                 && partnerId.equals(other.partnerId)
                 && requestType.equals(other.requestType);
     }
@@ -136,7 +158,13 @@ public final class CreatePartnerReferralRequestsRequestBodyCode {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.authorizedUserId, this.code, this.maxRedemptions, this.memberId, this.partnerId, this.requestType);
+                this.authorizedUserId,
+                this.code,
+                this.maxRedemptions,
+                this.memberId,
+                this.name,
+                this.partnerId,
+                this.requestType);
     }
 
     @java.lang.Override
@@ -195,7 +223,16 @@ public final class CreatePartnerReferralRequestsRequestBodyCode {
         _FinalStage memberId(String memberId);
 
         /**
-         * <p>Optional. Your own partner ID, prefixed <code>user_</code>; you cannot create a link for another partner.</p>
+         * <p>Name of the referral link, up to 255 characters. Spaces at the start and end are removed. A name creates a new link instead of returning a saved one.</p>
+         */
+        _FinalStage name(Optional<String> name);
+
+        _FinalStage name(String name);
+
+        _FinalStage name(Nullable<String> name);
+
+        /**
+         * <p>Optional. Your own partner ID, prefixed <code>user_</code>. You cannot create a link for another partner.</p>
          */
         _FinalStage partnerId(Optional<String> partnerId);
 
@@ -207,6 +244,8 @@ public final class CreatePartnerReferralRequestsRequestBodyCode {
         private CreatePartnerReferralRequestsRequestBodyCodeRequestType requestType;
 
         private Optional<String> partnerId = Optional.empty();
+
+        private Optional<String> name = Optional.empty();
 
         private Optional<String> memberId = Optional.empty();
 
@@ -226,6 +265,7 @@ public final class CreatePartnerReferralRequestsRequestBodyCode {
             code(other.getCode());
             maxRedemptions(other.getMaxRedemptions());
             memberId(other.getMemberId());
+            name(other.getName());
             partnerId(other.getPartnerId());
             requestType(other.getRequestType());
             return this;
@@ -243,7 +283,7 @@ public final class CreatePartnerReferralRequestsRequestBodyCode {
         }
 
         /**
-         * <p>Optional. Your own partner ID, prefixed <code>user_</code>; you cannot create a link for another partner.</p>
+         * <p>Optional. Your own partner ID, prefixed <code>user_</code>. You cannot create a link for another partner.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -253,12 +293,48 @@ public final class CreatePartnerReferralRequestsRequestBodyCode {
         }
 
         /**
-         * <p>Optional. Your own partner ID, prefixed <code>user_</code>; you cannot create a link for another partner.</p>
+         * <p>Optional. Your own partner ID, prefixed <code>user_</code>. You cannot create a link for another partner.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "partner_id", nulls = Nulls.SKIP)
         public _FinalStage partnerId(Optional<String> partnerId) {
             this.partnerId = partnerId;
+            return this;
+        }
+
+        /**
+         * <p>Name of the referral link, up to 255 characters. Spaces at the start and end are removed. A name creates a new link instead of returning a saved one.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage name(Nullable<String> name) {
+            if (name.isNull()) {
+                this.name = null;
+            } else if (name.isEmpty()) {
+                this.name = Optional.empty();
+            } else {
+                this.name = Optional.of(name.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Name of the referral link, up to 255 characters. Spaces at the start and end are removed. A name creates a new link instead of returning a saved one.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage name(String name) {
+            this.name = Optional.ofNullable(name);
+            return this;
+        }
+
+        /**
+         * <p>Name of the referral link, up to 255 characters. Spaces at the start and end are removed. A name creates a new link instead of returning a saved one.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "name", nulls = Nulls.SKIP)
+        public _FinalStage name(Optional<String> name) {
+            this.name = name;
             return this;
         }
 
@@ -361,7 +437,14 @@ public final class CreatePartnerReferralRequestsRequestBodyCode {
         @java.lang.Override
         public CreatePartnerReferralRequestsRequestBodyCode build() {
             return new CreatePartnerReferralRequestsRequestBodyCode(
-                    authorizedUserId, code, maxRedemptions, memberId, partnerId, requestType, additionalProperties);
+                    authorizedUserId,
+                    code,
+                    maxRedemptions,
+                    memberId,
+                    name,
+                    partnerId,
+                    requestType,
+                    additionalProperties);
         }
 
         @JsonAnySetter
@@ -370,6 +453,7 @@ public final class CreatePartnerReferralRequestsRequestBodyCode {
                     || key.equalsIgnoreCase("code")
                     || key.equalsIgnoreCase("max_redemptions")
                     || key.equalsIgnoreCase("member_id")
+                    || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("partner_id")
                     || key.equalsIgnoreCase("request_type")) {
                 return;

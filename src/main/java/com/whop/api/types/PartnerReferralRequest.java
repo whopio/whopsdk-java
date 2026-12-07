@@ -44,6 +44,8 @@ public final class PartnerReferralRequest {
 
     private final Optional<String> memberId;
 
+    private final Optional<String> name;
+
     private final UserSummary partner;
 
     private final Optional<AccountSummary> referringAccount;
@@ -72,6 +74,7 @@ public final class PartnerReferralRequest {
             Optional<PartnerReferralRequestLead> lead,
             Optional<Integer> maxRedemptions,
             Optional<String> memberId,
+            Optional<String> name,
             UserSummary partner,
             Optional<AccountSummary> referringAccount,
             PartnerReferralRequestRequestType requestType,
@@ -90,6 +93,7 @@ public final class PartnerReferralRequest {
         this.lead = lead;
         this.maxRedemptions = maxRedemptions;
         this.memberId = memberId;
+        this.name = name;
         this.partner = partner;
         this.referringAccount = referringAccount;
         this.requestType = requestType;
@@ -192,6 +196,17 @@ public final class PartnerReferralRequest {
             return Optional.empty();
         }
         return memberId;
+    }
+
+    /**
+     * @return Name of the referral link, up to 255 characters. <code>null</code> when the link has no name or the request is not a link.
+     */
+    @JsonIgnore
+    public Optional<String> getName() {
+        if (name == null) {
+            return Optional.empty();
+        }
+        return name;
     }
 
     /**
@@ -311,6 +326,12 @@ public final class PartnerReferralRequest {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("name")
+    private Optional<String> _getName() {
+        return name;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("referring_account")
     private Optional<AccountSummary> _getReferringAccount() {
         return referringAccount;
@@ -355,6 +376,7 @@ public final class PartnerReferralRequest {
                 && lead.equals(other.lead)
                 && maxRedemptions.equals(other.maxRedemptions)
                 && memberId.equals(other.memberId)
+                && name.equals(other.name)
                 && partner.equals(other.partner)
                 && referringAccount.equals(other.referringAccount)
                 && requestType.equals(other.requestType)
@@ -377,6 +399,7 @@ public final class PartnerReferralRequest {
                 this.lead,
                 this.maxRedemptions,
                 this.memberId,
+                this.name,
                 this.partner,
                 this.referringAccount,
                 this.requestType,
@@ -504,6 +527,15 @@ public final class PartnerReferralRequest {
         _FinalStage memberId(Nullable<String> memberId);
 
         /**
+         * <p>Name of the referral link, up to 255 characters. <code>null</code> when the link has no name or the request is not a link.</p>
+         */
+        _FinalStage name(Optional<String> name);
+
+        _FinalStage name(String name);
+
+        _FinalStage name(Nullable<String> name);
+
+        /**
          * <p>The partner's team account that this referral counts toward. <code>null</code> for a personal referral. A lead offer counts toward the partner-mode team where the partner earned the most in the last 30 days, or the newest on a tie. It is set when the offer is made.</p>
          */
         _FinalStage referringAccount(Optional<AccountSummary> referringAccount);
@@ -570,6 +602,8 @@ public final class PartnerReferralRequest {
 
         private Optional<AccountSummary> referringAccount = Optional.empty();
 
+        private Optional<String> name = Optional.empty();
+
         private Optional<String> memberId = Optional.empty();
 
         private Optional<Integer> maxRedemptions = Optional.empty();
@@ -599,6 +633,7 @@ public final class PartnerReferralRequest {
             lead(other.getLead());
             maxRedemptions(other.getMaxRedemptions());
             memberId(other.getMemberId());
+            name(other.getName());
             partner(other.getPartner());
             referringAccount(other.getReferringAccount());
             requestType(other.getRequestType());
@@ -833,6 +868,42 @@ public final class PartnerReferralRequest {
         @JsonSetter(value = "referring_account", nulls = Nulls.SKIP)
         public _FinalStage referringAccount(Optional<AccountSummary> referringAccount) {
             this.referringAccount = referringAccount;
+            return this;
+        }
+
+        /**
+         * <p>Name of the referral link, up to 255 characters. <code>null</code> when the link has no name or the request is not a link.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage name(Nullable<String> name) {
+            if (name.isNull()) {
+                this.name = null;
+            } else if (name.isEmpty()) {
+                this.name = Optional.empty();
+            } else {
+                this.name = Optional.of(name.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Name of the referral link, up to 255 characters. <code>null</code> when the link has no name or the request is not a link.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage name(String name) {
+            this.name = Optional.ofNullable(name);
+            return this;
+        }
+
+        /**
+         * <p>Name of the referral link, up to 255 characters. <code>null</code> when the link has no name or the request is not a link.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "name", nulls = Nulls.SKIP)
+        public _FinalStage name(Optional<String> name) {
+            this.name = name;
             return this;
         }
 
@@ -1100,6 +1171,7 @@ public final class PartnerReferralRequest {
                     lead,
                     maxRedemptions,
                     memberId,
+                    name,
                     partner,
                     referringAccount,
                     requestType,
@@ -1122,6 +1194,7 @@ public final class PartnerReferralRequest {
                     || key.equalsIgnoreCase("lead")
                     || key.equalsIgnoreCase("max_redemptions")
                     || key.equalsIgnoreCase("member_id")
+                    || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("partner")
                     || key.equalsIgnoreCase("referring_account")
                     || key.equalsIgnoreCase("request_type")

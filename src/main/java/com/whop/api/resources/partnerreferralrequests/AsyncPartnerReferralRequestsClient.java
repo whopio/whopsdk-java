@@ -12,6 +12,7 @@ import com.whop.api.resources.partnerreferralrequests.requests.CancelPartnerRefe
 import com.whop.api.resources.partnerreferralrequests.requests.DeclinePartnerReferralRequestsRequest;
 import com.whop.api.resources.partnerreferralrequests.requests.ListPartnerReferralRequestsRequest;
 import com.whop.api.resources.partnerreferralrequests.requests.RetrievePartnerReferralRequestsRequest;
+import com.whop.api.resources.partnerreferralrequests.requests.UpdatePartnerReferralRequestsRequest;
 import com.whop.api.resources.partnerreferralrequests.types.CreatePartnerReferralRequestsRequestBody;
 import com.whop.api.types.PartnerReferralRequest;
 import java.util.concurrent.CompletableFuture;
@@ -180,6 +181,65 @@ public class AsyncPartnerReferralRequestsClient {
             String id, RetrievePartnerReferralRequestsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<PartnerReferralRequest>> rawFuture =
                 this.rawClient.retrieve(id, request, requestOptions);
+        CompletableFuture<PartnerReferralRequest> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a <code>400</code>.
+     */
+    public CompletableFuture<PartnerReferralRequest> update(String id) {
+        CompletableFuture<WhopApiHttpResponse<PartnerReferralRequest>> rawFuture = this.rawClient.update(id);
+        CompletableFuture<PartnerReferralRequest> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a <code>400</code>.
+     */
+    public CompletableFuture<PartnerReferralRequest> update(String id, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<PartnerReferralRequest>> rawFuture =
+                this.rawClient.update(id, requestOptions);
+        CompletableFuture<PartnerReferralRequest> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a <code>400</code>.
+     */
+    public CompletableFuture<PartnerReferralRequest> update(String id, UpdatePartnerReferralRequestsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<PartnerReferralRequest>> rawFuture = this.rawClient.update(id, request);
+        CompletableFuture<PartnerReferralRequest> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a <code>400</code>.
+     */
+    public CompletableFuture<PartnerReferralRequest> update(
+            String id, UpdatePartnerReferralRequestsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<PartnerReferralRequest>> rawFuture =
+                this.rawClient.update(id, request, requestOptions);
         CompletableFuture<PartnerReferralRequest> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {

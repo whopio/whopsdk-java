@@ -26,6 +26,7 @@ import com.whop.api.resources.partnerreferralrequests.requests.CancelPartnerRefe
 import com.whop.api.resources.partnerreferralrequests.requests.DeclinePartnerReferralRequestsRequest;
 import com.whop.api.resources.partnerreferralrequests.requests.ListPartnerReferralRequestsRequest;
 import com.whop.api.resources.partnerreferralrequests.requests.RetrievePartnerReferralRequestsRequest;
+import com.whop.api.resources.partnerreferralrequests.requests.UpdatePartnerReferralRequestsRequest;
 import com.whop.api.resources.partnerreferralrequests.types.CreatePartnerReferralRequestsRequestBody;
 import com.whop.api.resources.partnerreferralrequests.types.ListPartnerReferralRequestsResponse;
 import com.whop.api.types.PartnerReferralRequest;
@@ -363,6 +364,106 @@ public class RawPartnerReferralRequestsClient {
             }
             try {
                 switch (response.code()) {
+                    case 401:
+                        throw new UnauthorizedError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 403:
+                        throw new ForbiddenError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 404:
+                        throw new NotFoundError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new WhopApiApiException(
+                    "Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new WhopApiException("Network error executing HTTP request", e);
+        }
+    }
+
+    /**
+     * Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a <code>400</code>.
+     */
+    public WhopApiHttpResponse<PartnerReferralRequest> update(String id) {
+        return update(id, UpdatePartnerReferralRequestsRequest.builder().build());
+    }
+
+    /**
+     * Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a <code>400</code>.
+     */
+    public WhopApiHttpResponse<PartnerReferralRequest> update(String id, RequestOptions requestOptions) {
+        return update(id, UpdatePartnerReferralRequestsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a <code>400</code>.
+     */
+    public WhopApiHttpResponse<PartnerReferralRequest> update(String id, UpdatePartnerReferralRequestsRequest request) {
+        return update(id, request, null);
+    }
+
+    /**
+     * Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a <code>400</code>.
+     */
+    public WhopApiHttpResponse<PartnerReferralRequest> update(
+            String id, UpdatePartnerReferralRequestsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("partner_referral_requests")
+                .addPathSegment(PathSegments.validate(id));
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(BodyProperties.merge(
+                            request, requestOptions != null ? requestOptions.getBodyProperties() : null)),
+                    MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("PATCH", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new WhopApiHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PartnerReferralRequest.class),
+                        response);
+            }
+            try {
+                switch (response.code()) {
+                    case 400:
+                        throw new BadRequestError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                     case 401:
                         throw new UnauthorizedError(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);

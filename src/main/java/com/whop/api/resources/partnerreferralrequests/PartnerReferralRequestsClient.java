@@ -11,6 +11,7 @@ import com.whop.api.resources.partnerreferralrequests.requests.CancelPartnerRefe
 import com.whop.api.resources.partnerreferralrequests.requests.DeclinePartnerReferralRequestsRequest;
 import com.whop.api.resources.partnerreferralrequests.requests.ListPartnerReferralRequestsRequest;
 import com.whop.api.resources.partnerreferralrequests.requests.RetrievePartnerReferralRequestsRequest;
+import com.whop.api.resources.partnerreferralrequests.requests.UpdatePartnerReferralRequestsRequest;
 import com.whop.api.resources.partnerreferralrequests.types.CreatePartnerReferralRequestsRequestBody;
 import com.whop.api.types.PartnerReferralRequest;
 
@@ -102,6 +103,35 @@ public class PartnerReferralRequestsClient {
     public PartnerReferralRequest retrieve(
             String id, RetrievePartnerReferralRequestsRequest request, RequestOptions requestOptions) {
         return this.rawClient.retrieve(id, request, requestOptions).body();
+    }
+
+    /**
+     * Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a <code>400</code>.
+     */
+    public PartnerReferralRequest update(String id) {
+        return this.rawClient.update(id).body();
+    }
+
+    /**
+     * Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a <code>400</code>.
+     */
+    public PartnerReferralRequest update(String id, RequestOptions requestOptions) {
+        return this.rawClient.update(id, requestOptions).body();
+    }
+
+    /**
+     * Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a <code>400</code>.
+     */
+    public PartnerReferralRequest update(String id, UpdatePartnerReferralRequestsRequest request) {
+        return this.rawClient.update(id, request).body();
+    }
+
+    /**
+     * Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a <code>400</code>.
+     */
+    public PartnerReferralRequest update(
+            String id, UpdatePartnerReferralRequestsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.update(id, request, requestOptions).body();
     }
 
     /**

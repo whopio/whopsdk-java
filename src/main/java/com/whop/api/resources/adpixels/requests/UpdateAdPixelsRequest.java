@@ -29,7 +29,7 @@ public final class UpdateAdPixelsRequest {
     }
 
     /**
-     * @return A credential that can send events to the pixel on the ad platform. For <code>meta</code>, a Conversions API access token. For <code>tiktok</code>, an Events API access token. For <code>thrad</code>, an API key with <code>events:write</code> for the tag. For <code>google</code>, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.
+     * @return A credential that can send events to the pixel on the ad platform. For <code>meta</code>, a Conversions API access token. For <code>tiktok</code>, an Events API access token. For <code>thrad</code>, an API key with <code>events:write</code> for the tag. For <code>applovin</code>, a Conversion API key. For <code>taboola</code>, paste the account ID again to confirm. For <code>newsbreak</code>, an Access-Token for the ad account. For <code>google</code>, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.
      */
     @JsonProperty("access_token")
     public String getAccessToken() {
@@ -67,7 +67,7 @@ public final class UpdateAdPixelsRequest {
 
     public interface AccessTokenStage {
         /**
-         * <p>A credential that can send events to the pixel on the ad platform. For <code>meta</code>, a Conversions API access token. For <code>tiktok</code>, an Events API access token. For <code>thrad</code>, an API key with <code>events:write</code> for the tag. For <code>google</code>, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.</p>
+         * <p>A credential that can send events to the pixel on the ad platform. For <code>meta</code>, a Conversions API access token. For <code>tiktok</code>, an Events API access token. For <code>thrad</code>, an API key with <code>events:write</code> for the tag. For <code>applovin</code>, a Conversion API key. For <code>taboola</code>, paste the account ID again to confirm. For <code>newsbreak</code>, an Access-Token for the ad account. For <code>google</code>, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.</p>
          */
         _FinalStage accessToken(@NotNull String accessToken);
 
@@ -97,7 +97,7 @@ public final class UpdateAdPixelsRequest {
         }
 
         /**
-         * <p>A credential that can send events to the pixel on the ad platform. For <code>meta</code>, a Conversions API access token. For <code>tiktok</code>, an Events API access token. For <code>thrad</code>, an API key with <code>events:write</code> for the tag. For <code>google</code>, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.</p>
+         * <p>A credential that can send events to the pixel on the ad platform. For <code>meta</code>, a Conversions API access token. For <code>tiktok</code>, an Events API access token. For <code>thrad</code>, an API key with <code>events:write</code> for the tag. For <code>applovin</code>, a Conversion API key. For <code>taboola</code>, paste the account ID again to confirm. For <code>newsbreak</code>, an Access-Token for the ad account. For <code>google</code>, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

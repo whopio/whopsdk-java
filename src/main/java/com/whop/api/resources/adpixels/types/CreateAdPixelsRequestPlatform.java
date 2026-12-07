@@ -14,8 +14,17 @@ public final class CreateAdPixelsRequestPlatform {
 
     public static final CreateAdPixelsRequestPlatform META = new CreateAdPixelsRequestPlatform(Value.META, "meta");
 
+    public static final CreateAdPixelsRequestPlatform TABOOLA =
+            new CreateAdPixelsRequestPlatform(Value.TABOOLA, "taboola");
+
+    public static final CreateAdPixelsRequestPlatform NEWSBREAK =
+            new CreateAdPixelsRequestPlatform(Value.NEWSBREAK, "newsbreak");
+
     public static final CreateAdPixelsRequestPlatform TIKTOK =
             new CreateAdPixelsRequestPlatform(Value.TIKTOK, "tiktok");
+
+    public static final CreateAdPixelsRequestPlatform APPLOVIN =
+            new CreateAdPixelsRequestPlatform(Value.APPLOVIN, "applovin");
 
     private final Value value;
 
@@ -56,8 +65,14 @@ public final class CreateAdPixelsRequestPlatform {
                 return visitor.visitThrad();
             case META:
                 return visitor.visitMeta();
+            case TABOOLA:
+                return visitor.visitTaboola();
+            case NEWSBREAK:
+                return visitor.visitNewsbreak();
             case TIKTOK:
                 return visitor.visitTiktok();
+            case APPLOVIN:
+                return visitor.visitApplovin();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -73,8 +88,14 @@ public final class CreateAdPixelsRequestPlatform {
                 return THRAD;
             case "meta":
                 return META;
+            case "taboola":
+                return TABOOLA;
+            case "newsbreak":
+                return NEWSBREAK;
             case "tiktok":
                 return TIKTOK;
+            case "applovin":
+                return APPLOVIN;
             default:
                 return new CreateAdPixelsRequestPlatform(Value.UNKNOWN, value);
         }
@@ -89,6 +110,12 @@ public final class CreateAdPixelsRequestPlatform {
 
         THRAD,
 
+        APPLOVIN,
+
+        TABOOLA,
+
+        NEWSBREAK,
+
         UNKNOWN
     }
 
@@ -100,6 +127,12 @@ public final class CreateAdPixelsRequestPlatform {
         T visitGoogle();
 
         T visitThrad();
+
+        T visitApplovin();
+
+        T visitTaboola();
+
+        T visitNewsbreak();
 
         T visitUnknown(String unknownType);
     }

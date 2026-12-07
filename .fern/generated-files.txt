@@ -1878,6 +1878,7 @@ src/main/java/com/whop/api/resources/partnerreferralrequests/requests/CancelPart
 src/main/java/com/whop/api/resources/partnerreferralrequests/requests/DeclinePartnerReferralRequestsRequest.java
 src/main/java/com/whop/api/resources/partnerreferralrequests/requests/ListPartnerReferralRequestsRequest.java
 src/main/java/com/whop/api/resources/partnerreferralrequests/requests/RetrievePartnerReferralRequestsRequest.java
+src/main/java/com/whop/api/resources/partnerreferralrequests/requests/UpdatePartnerReferralRequestsRequest.java
 src/main/java/com/whop/api/resources/partnerreferralrequests/types/CreatePartnerReferralRequestsRequestBody.java
 src/main/java/com/whop/api/resources/partnerreferralrequests/types/CreatePartnerReferralRequestsRequestBodyAccountId.java
 src/main/java/com/whop/api/resources/partnerreferralrequests/types/CreatePartnerReferralRequestsRequestBodyAccountUrl.java

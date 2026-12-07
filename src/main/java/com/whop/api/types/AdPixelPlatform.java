@@ -13,7 +13,13 @@ public final class AdPixelPlatform {
 
     public static final AdPixelPlatform META = new AdPixelPlatform(Value.META, "meta");
 
+    public static final AdPixelPlatform TABOOLA = new AdPixelPlatform(Value.TABOOLA, "taboola");
+
+    public static final AdPixelPlatform NEWSBREAK = new AdPixelPlatform(Value.NEWSBREAK, "newsbreak");
+
     public static final AdPixelPlatform TIKTOK = new AdPixelPlatform(Value.TIKTOK, "tiktok");
+
+    public static final AdPixelPlatform APPLOVIN = new AdPixelPlatform(Value.APPLOVIN, "applovin");
 
     private final Value value;
 
@@ -53,8 +59,14 @@ public final class AdPixelPlatform {
                 return visitor.visitThrad();
             case META:
                 return visitor.visitMeta();
+            case TABOOLA:
+                return visitor.visitTaboola();
+            case NEWSBREAK:
+                return visitor.visitNewsbreak();
             case TIKTOK:
                 return visitor.visitTiktok();
+            case APPLOVIN:
+                return visitor.visitApplovin();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -70,8 +82,14 @@ public final class AdPixelPlatform {
                 return THRAD;
             case "meta":
                 return META;
+            case "taboola":
+                return TABOOLA;
+            case "newsbreak":
+                return NEWSBREAK;
             case "tiktok":
                 return TIKTOK;
+            case "applovin":
+                return APPLOVIN;
             default:
                 return new AdPixelPlatform(Value.UNKNOWN, value);
         }
@@ -86,6 +104,12 @@ public final class AdPixelPlatform {
 
         THRAD,
 
+        APPLOVIN,
+
+        TABOOLA,
+
+        NEWSBREAK,
+
         UNKNOWN
     }
 
@@ -97,6 +121,12 @@ public final class AdPixelPlatform {
         T visitGoogle();
 
         T visitThrad();
+
+        T visitApplovin();
+
+        T visitTaboola();
+
+        T visitNewsbreak();
 
         T visitUnknown(String unknownType);
     }
