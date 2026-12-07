@@ -2814,6 +2814,7 @@ src/main/java/com/whop/api/resources/shipments/requests/ListShipmentsRequest.jav
 src/main/java/com/whop/api/resources/shipments/requests/LookupShipmentsRequest.java
 src/main/java/com/whop/api/resources/shipments/requests/RetrieveShipmentsRequest.java
 src/main/java/com/whop/api/resources/shipments/requests/UpdateShipmentsRequest.java
+src/main/java/com/whop/api/resources/shipments/types/CreateShipmentsRequestLineItemsItem.java
 src/main/java/com/whop/api/resources/shipments/types/ListShipmentsRequestDirection.java
 src/main/java/com/whop/api/resources/shipments/types/ListShipmentsRequestOrder.java
 src/main/java/com/whop/api/resources/shipments/types/ListShipmentsRequestStatus.java
@@ -2825,6 +2826,7 @@ src/main/java/com/whop/api/resources/shipments/types/PostShipmentCreatedPayloadT
 src/main/java/com/whop/api/resources/shipments/types/PostShipmentUpdatedPayload.java
 src/main/java/com/whop/api/resources/shipments/types/PostShipmentUpdatedPayloadApiVersion.java
 src/main/java/com/whop/api/resources/shipments/types/PostShipmentUpdatedPayloadType.java
+src/main/java/com/whop/api/resources/shipments/types/UpdateShipmentsRequestLineItemsItem.java
 src/main/java/com/whop/api/resources/socialaccounts/AsyncRawSocialAccountsClient.java
 src/main/java/com/whop/api/resources/socialaccounts/AsyncSocialAccountsClient.java
 src/main/java/com/whop/api/resources/socialaccounts/RawSocialAccountsClient.java
@@ -4837,6 +4839,7 @@ src/main/java/com/whop/api/types/ShipmentCheckpoint.java
 src/main/java/com/whop/api/types/ShipmentCheckpointStatus.java
 src/main/java/com/whop/api/types/ShipmentLegacy.java
 src/main/java/com/whop/api/types/ShipmentLegacyPayment.java
+src/main/java/com/whop/api/types/ShipmentLineItem.java
 src/main/java/com/whop/api/types/ShipmentListItem.java
 src/main/java/com/whop/api/types/ShipmentListItemPayment.java
 src/main/java/com/whop/api/types/ShipmentLookup.java
