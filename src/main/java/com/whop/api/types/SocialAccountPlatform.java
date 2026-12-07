@@ -27,6 +27,8 @@ public final class SocialAccountPlatform {
 
     public static final SocialAccountPlatform QUICKBOOKS = new SocialAccountPlatform(Value.QUICKBOOKS, "quickbooks");
 
+    public static final SocialAccountPlatform SHOPIFY = new SocialAccountPlatform(Value.SHOPIFY, "shopify");
+
     public static final SocialAccountPlatform LINKEDIN = new SocialAccountPlatform(Value.LINKEDIN, "linkedin");
 
     public static final SocialAccountPlatform TIKTOK = new SocialAccountPlatform(Value.TIKTOK, "tiktok");
@@ -86,6 +88,8 @@ public final class SocialAccountPlatform {
                 return visitor.visitAimerce();
             case QUICKBOOKS:
                 return visitor.visitQuickbooks();
+            case SHOPIFY:
+                return visitor.visitShopify();
             case LINKEDIN:
                 return visitor.visitLinkedin();
             case TIKTOK:
@@ -121,6 +125,8 @@ public final class SocialAccountPlatform {
                 return AIMERCE;
             case "quickbooks":
                 return QUICKBOOKS;
+            case "shopify":
+                return SHOPIFY;
             case "linkedin":
                 return LINKEDIN;
             case "tiktok":
@@ -159,6 +165,8 @@ public final class SocialAccountPlatform {
 
         STRIPE,
 
+        SHOPIFY,
+
         UNKNOWN
     }
 
@@ -188,6 +196,8 @@ public final class SocialAccountPlatform {
         T visitAimerce();
 
         T visitStripe();
+
+        T visitShopify();
 
         T visitUnknown(String unknownType);
     }

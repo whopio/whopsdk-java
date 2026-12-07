@@ -3868,6 +3868,7 @@ src/main/java/com/whop/api/types/CoursesAssessmentQuestionTypes.java
 src/main/java/com/whop/api/types/CreateAimerceExternalAccount.java
 src/main/java/com/whop/api/types/CreateFacebookExternalAccount.java
 src/main/java/com/whop/api/types/CreateKlaviyoExternalAccount.java
+src/main/java/com/whop/api/types/CreateShopifyExternalAccount.java
 src/main/java/com/whop/api/types/CreateTiktokExternalAccount.java
 src/main/java/com/whop/api/types/Currencies.java
 src/main/java/com/whop/api/types/CustomCtas.java

@@ -14,6 +14,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import com.whop.api.types.CreateAimerceExternalAccount;
 import com.whop.api.types.CreateFacebookExternalAccount;
 import com.whop.api.types.CreateKlaviyoExternalAccount;
+import com.whop.api.types.CreateShopifyExternalAccount;
 import com.whop.api.types.CreateTiktokExternalAccount;
 import java.util.Objects;
 import java.util.Optional;
@@ -42,6 +43,10 @@ public final class CreateSocialAccountsRequestBody {
         return new CreateSocialAccountsRequestBody(new KlaviyoValue(value));
     }
 
+    public static CreateSocialAccountsRequestBody shopify(CreateShopifyExternalAccount value) {
+        return new CreateSocialAccountsRequestBody(new ShopifyValue(value));
+    }
+
     public static CreateSocialAccountsRequestBody tiktok(CreateTiktokExternalAccount value) {
         return new CreateSocialAccountsRequestBody(new TiktokValue(value));
     }
@@ -56,6 +61,10 @@ public final class CreateSocialAccountsRequestBody {
 
     public boolean isKlaviyo() {
         return value instanceof KlaviyoValue;
+    }
+
+    public boolean isShopify() {
+        return value instanceof ShopifyValue;
     }
 
     public boolean isTiktok() {
@@ -83,6 +92,13 @@ public final class CreateSocialAccountsRequestBody {
     public Optional<CreateKlaviyoExternalAccount> getKlaviyo() {
         if (isKlaviyo()) {
             return Optional.of(((KlaviyoValue) value).value);
+        }
+        return Optional.empty();
+    }
+
+    public Optional<CreateShopifyExternalAccount> getShopify() {
+        if (isShopify()) {
+            return Optional.of(((ShopifyValue) value).value);
         }
         return Optional.empty();
     }
@@ -130,6 +146,8 @@ public final class CreateSocialAccountsRequestBody {
 
         T visitKlaviyo(CreateKlaviyoExternalAccount klaviyo);
 
+        T visitShopify(CreateShopifyExternalAccount shopify);
+
         T visitTiktok(CreateTiktokExternalAccount tiktok);
 
         T _visitUnknown(Object unknownType);
@@ -140,6 +158,7 @@ public final class CreateSocialAccountsRequestBody {
         @JsonSubTypes.Type(AimerceValue.class),
         @JsonSubTypes.Type(FacebookValue.class),
         @JsonSubTypes.Type(KlaviyoValue.class),
+        @JsonSubTypes.Type(ShopifyValue.class),
         @JsonSubTypes.Type(TiktokValue.class)
     })
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -253,6 +272,46 @@ public final class CreateSocialAccountsRequestBody {
         }
 
         private boolean equalTo(KlaviyoValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "CreateSocialAccountsRequestBody{" + "value: " + value + "}";
+        }
+    }
+
+    @JsonTypeName("shopify")
+    @JsonIgnoreProperties("platform")
+    private static final class ShopifyValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "platform", allowSetters = true)
+        private CreateShopifyExternalAccount value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private ShopifyValue() {}
+
+        private ShopifyValue(CreateShopifyExternalAccount value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitShopify(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof ShopifyValue && equalTo((ShopifyValue) other);
+        }
+
+        private boolean equalTo(ShopifyValue other) {
             return value.equals(other.value);
         }
 

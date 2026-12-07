@@ -36,6 +36,9 @@ public final class ListExternalAccountsRequestPlatform {
     public static final ListExternalAccountsRequestPlatform QUICKBOOKS =
             new ListExternalAccountsRequestPlatform(Value.QUICKBOOKS, "quickbooks");
 
+    public static final ListExternalAccountsRequestPlatform SHOPIFY =
+            new ListExternalAccountsRequestPlatform(Value.SHOPIFY, "shopify");
+
     public static final ListExternalAccountsRequestPlatform LINKEDIN =
             new ListExternalAccountsRequestPlatform(Value.LINKEDIN, "linkedin");
 
@@ -98,6 +101,8 @@ public final class ListExternalAccountsRequestPlatform {
                 return visitor.visitAimerce();
             case QUICKBOOKS:
                 return visitor.visitQuickbooks();
+            case SHOPIFY:
+                return visitor.visitShopify();
             case LINKEDIN:
                 return visitor.visitLinkedin();
             case TIKTOK:
@@ -133,6 +138,8 @@ public final class ListExternalAccountsRequestPlatform {
                 return AIMERCE;
             case "quickbooks":
                 return QUICKBOOKS;
+            case "shopify":
+                return SHOPIFY;
             case "linkedin":
                 return LINKEDIN;
             case "tiktok":
@@ -171,6 +178,8 @@ public final class ListExternalAccountsRequestPlatform {
 
         STRIPE,
 
+        SHOPIFY,
+
         UNKNOWN
     }
 
@@ -200,6 +209,8 @@ public final class ListExternalAccountsRequestPlatform {
         T visitAimerce();
 
         T visitStripe();
+
+        T visitShopify();
 
         T visitUnknown(String unknownType);
     }
