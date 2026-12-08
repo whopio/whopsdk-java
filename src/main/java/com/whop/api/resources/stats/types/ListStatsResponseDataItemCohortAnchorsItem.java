@@ -26,18 +26,30 @@ public final class ListStatsResponseDataItemCohortAnchorsItem {
 
     private final List<String> intervals;
 
+    private final boolean isOverlapping;
+
     private final ListStatsResponseDataItemCohortAnchorsItemMode mode;
+
+    private final List<String> oneValueProperties;
+
+    private final List<String> properties;
 
     private final Map<String, Object> additionalProperties;
 
     private ListStatsResponseDataItemCohortAnchorsItem(
             String anchor,
             List<String> intervals,
+            boolean isOverlapping,
             ListStatsResponseDataItemCohortAnchorsItemMode mode,
+            List<String> oneValueProperties,
+            List<String> properties,
             Map<String, Object> additionalProperties) {
         this.anchor = anchor;
         this.intervals = intervals;
+        this.isOverlapping = isOverlapping;
         this.mode = mode;
+        this.oneValueProperties = oneValueProperties;
+        this.properties = properties;
         this.additionalProperties = additionalProperties;
     }
 
@@ -58,11 +70,35 @@ public final class ListStatsResponseDataItemCohortAnchorsItem {
     }
 
     /**
+     * @return Whether an owner can be in more than one cohort, such as each interval it is active in. When true, the values of different cohorts must not be added up.
+     */
+    @JsonProperty("is_overlapping")
+    public boolean getIsOverlapping() {
+        return isOverlapping;
+    }
+
+    /**
      * @return Value of <code>mode</code> that the cohorts take.
      */
     @JsonProperty("mode")
     public ListStatsResponseDataItemCohortAnchorsItemMode getMode() {
         return mode;
+    }
+
+    /**
+     * @return Keys in <code>properties</code> that a filter must name one value of. Filtered by one of them, the cohorts start an owner at its own time in that value. For <code>source</code>, that is its first network volume from that source. Without the filter, they start an owner at its time in any value.
+     */
+    @JsonProperty("one_value_properties")
+    public List<String> getOneValueProperties() {
+        return oneValueProperties;
+    }
+
+    /**
+     * @return Keys of the properties that filter the cohorts. A cohort read that filters by another property returns a 400 error. Empty when the cohorts take no filter.
+     */
+    @JsonProperty("properties")
+    public List<String> getProperties() {
+        return properties;
     }
 
     @java.lang.Override
@@ -78,12 +114,18 @@ public final class ListStatsResponseDataItemCohortAnchorsItem {
     }
 
     private boolean equalTo(ListStatsResponseDataItemCohortAnchorsItem other) {
-        return anchor.equals(other.anchor) && intervals.equals(other.intervals) && mode.equals(other.mode);
+        return anchor.equals(other.anchor)
+                && intervals.equals(other.intervals)
+                && isOverlapping == other.isOverlapping
+                && mode.equals(other.mode)
+                && oneValueProperties.equals(other.oneValueProperties)
+                && properties.equals(other.properties);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.anchor, this.intervals, this.mode);
+        return Objects.hash(
+                this.anchor, this.intervals, this.isOverlapping, this.mode, this.oneValueProperties, this.properties);
     }
 
     @java.lang.Override
@@ -99,9 +141,16 @@ public final class ListStatsResponseDataItemCohortAnchorsItem {
         /**
          * <p>Value of <code>anchor</code>: the event that puts an owner in a cohort.</p>
          */
-        ModeStage anchor(@NotNull String anchor);
+        IsOverlappingStage anchor(@NotNull String anchor);
 
         Builder from(ListStatsResponseDataItemCohortAnchorsItem other);
+    }
+
+    public interface IsOverlappingStage {
+        /**
+         * <p>Whether an owner can be in more than one cohort, such as each interval it is active in. When true, the values of different cohorts must not be added up.</p>
+         */
+        ModeStage isOverlapping(boolean isOverlapping);
     }
 
     public interface ModeStage {
@@ -126,13 +175,37 @@ public final class ListStatsResponseDataItemCohortAnchorsItem {
         _FinalStage addIntervals(String intervals);
 
         _FinalStage addAllIntervals(List<String> intervals);
+
+        /**
+         * <p>Keys in <code>properties</code> that a filter must name one value of. Filtered by one of them, the cohorts start an owner at its own time in that value. For <code>source</code>, that is its first network volume from that source. Without the filter, they start an owner at its time in any value.</p>
+         */
+        _FinalStage oneValueProperties(List<String> oneValueProperties);
+
+        _FinalStage addOneValueProperties(String oneValueProperties);
+
+        _FinalStage addAllOneValueProperties(List<String> oneValueProperties);
+
+        /**
+         * <p>Keys of the properties that filter the cohorts. A cohort read that filters by another property returns a 400 error. Empty when the cohorts take no filter.</p>
+         */
+        _FinalStage properties(List<String> properties);
+
+        _FinalStage addProperties(String properties);
+
+        _FinalStage addAllProperties(List<String> properties);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements AnchorStage, ModeStage, _FinalStage {
+    public static final class Builder implements AnchorStage, IsOverlappingStage, ModeStage, _FinalStage {
         private String anchor;
 
+        private boolean isOverlapping;
+
         private ListStatsResponseDataItemCohortAnchorsItemMode mode;
+
+        private List<String> properties = new ArrayList<>();
+
+        private List<String> oneValueProperties = new ArrayList<>();
 
         private List<String> intervals = new ArrayList<>();
 
@@ -144,7 +217,10 @@ public final class ListStatsResponseDataItemCohortAnchorsItem {
         public Builder from(ListStatsResponseDataItemCohortAnchorsItem other) {
             anchor(other.getAnchor());
             intervals(other.getIntervals());
+            isOverlapping(other.getIsOverlapping());
             mode(other.getMode());
+            oneValueProperties(other.getOneValueProperties());
+            properties(other.getProperties());
             return this;
         }
 
@@ -154,8 +230,19 @@ public final class ListStatsResponseDataItemCohortAnchorsItem {
          */
         @java.lang.Override
         @JsonSetter("anchor")
-        public ModeStage anchor(@NotNull String anchor) {
+        public IsOverlappingStage anchor(@NotNull String anchor) {
             this.anchor = Objects.requireNonNull(anchor, "anchor must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether an owner can be in more than one cohort, such as each interval it is active in. When true, the values of different cohorts must not be added up.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("is_overlapping")
+        public ModeStage isOverlapping(boolean isOverlapping) {
+            this.isOverlapping = isOverlapping;
             return this;
         }
 
@@ -167,6 +254,76 @@ public final class ListStatsResponseDataItemCohortAnchorsItem {
         @JsonSetter("mode")
         public _FinalStage mode(@NotNull ListStatsResponseDataItemCohortAnchorsItemMode mode) {
             this.mode = Objects.requireNonNull(mode, "mode must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Keys of the properties that filter the cohorts. A cohort read that filters by another property returns a 400 error. Empty when the cohorts take no filter.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllProperties(List<String> properties) {
+            if (properties != null) {
+                this.properties.addAll(properties);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Keys of the properties that filter the cohorts. A cohort read that filters by another property returns a 400 error. Empty when the cohorts take no filter.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addProperties(String properties) {
+            this.properties.add(properties);
+            return this;
+        }
+
+        /**
+         * <p>Keys of the properties that filter the cohorts. A cohort read that filters by another property returns a 400 error. Empty when the cohorts take no filter.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "properties", nulls = Nulls.SKIP)
+        public _FinalStage properties(List<String> properties) {
+            this.properties.clear();
+            if (properties != null) {
+                this.properties.addAll(properties);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Keys in <code>properties</code> that a filter must name one value of. Filtered by one of them, the cohorts start an owner at its own time in that value. For <code>source</code>, that is its first network volume from that source. Without the filter, they start an owner at its time in any value.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addAllOneValueProperties(List<String> oneValueProperties) {
+            if (oneValueProperties != null) {
+                this.oneValueProperties.addAll(oneValueProperties);
+            }
+            return this;
+        }
+
+        /**
+         * <p>Keys in <code>properties</code> that a filter must name one value of. Filtered by one of them, the cohorts start an owner at its own time in that value. For <code>source</code>, that is its first network volume from that source. Without the filter, they start an owner at its time in any value.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage addOneValueProperties(String oneValueProperties) {
+            this.oneValueProperties.add(oneValueProperties);
+            return this;
+        }
+
+        /**
+         * <p>Keys in <code>properties</code> that a filter must name one value of. Filtered by one of them, the cohorts start an owner at its own time in that value. For <code>source</code>, that is its first network volume from that source. Without the filter, they start an owner at its time in any value.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "one_value_properties", nulls = Nulls.SKIP)
+        public _FinalStage oneValueProperties(List<String> oneValueProperties) {
+            this.oneValueProperties.clear();
+            if (oneValueProperties != null) {
+                this.oneValueProperties.addAll(oneValueProperties);
+            }
             return this;
         }
 
@@ -207,12 +364,18 @@ public final class ListStatsResponseDataItemCohortAnchorsItem {
 
         @java.lang.Override
         public ListStatsResponseDataItemCohortAnchorsItem build() {
-            return new ListStatsResponseDataItemCohortAnchorsItem(anchor, intervals, mode, additionalProperties);
+            return new ListStatsResponseDataItemCohortAnchorsItem(
+                    anchor, intervals, isOverlapping, mode, oneValueProperties, properties, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("anchor") || key.equalsIgnoreCase("intervals") || key.equalsIgnoreCase("mode")) {
+            if (key.equalsIgnoreCase("anchor")
+                    || key.equalsIgnoreCase("intervals")
+                    || key.equalsIgnoreCase("is_overlapping")
+                    || key.equalsIgnoreCase("mode")
+                    || key.equalsIgnoreCase("one_value_properties")
+                    || key.equalsIgnoreCase("properties")) {
                 return;
             }
             this.additionalProperties.put(key, value);
