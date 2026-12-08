@@ -33,9 +33,9 @@ public final class StatsReportValue {
     @SuppressWarnings("unchecked")
     public <T> T visit(Visitor<T> visitor) {
         if (this.type == 0) {
-            return visitor.visit((StatsPropertyValue) this.value);
-        } else if (this.type == 1) {
             return visitor.visit((Money) this.value);
+        } else if (this.type == 1) {
+            return visitor.visit((StatsPropertyValue) this.value);
         } else if (this.type == 2) {
             return visitor.visit((double) this.value);
         }
@@ -62,11 +62,11 @@ public final class StatsReportValue {
         return this.value.toString();
     }
 
-    public static StatsReportValue of(StatsPropertyValue value) {
+    public static StatsReportValue of(Money value) {
         return new StatsReportValue(value, 0);
     }
 
-    public static StatsReportValue of(Money value) {
+    public static StatsReportValue of(StatsPropertyValue value) {
         return new StatsReportValue(value, 1);
     }
 
@@ -75,9 +75,9 @@ public final class StatsReportValue {
     }
 
     public interface Visitor<T> {
-        T visit(StatsPropertyValue value);
-
         T visit(Money value);
+
+        T visit(StatsPropertyValue value);
 
         T visit(double value);
     }
@@ -93,12 +93,6 @@ public final class StatsReportValue {
             if (value instanceof Double) {
                 return of((Double) value);
             }
-            if (value instanceof Map<?, ?> && ((Map<?, ?>) value).containsKey("id")) {
-                try {
-                    return of(ObjectMappers.JSON_MAPPER.convertValue(value, StatsPropertyValue.class));
-                } catch (RuntimeException e) {
-                }
-            }
             if (value instanceof Map<?, ?>
                     && ((Map<?, ?>) value).containsKey("amount")
                     && ((Map<?, ?>) value).containsKey("currency")
@@ -108,6 +102,10 @@ public final class StatsReportValue {
                     return of(ObjectMappers.JSON_MAPPER.convertValue(value, Money.class));
                 } catch (RuntimeException e) {
                 }
+            }
+            try {
+                return of(ObjectMappers.JSON_MAPPER.convertValue(value, StatsPropertyValue.class));
+            } catch (RuntimeException e) {
             }
             throw new JsonParseException(p, "Failed to deserialize");
         }

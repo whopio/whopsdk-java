@@ -356,6 +356,9 @@ public final class ListDeliveriesWebhooksRequestEventsItem {
     public static final ListDeliveriesWebhooksRequestEventsItem EXPORT_FAILED =
             new ListDeliveriesWebhooksRequestEventsItem(Value.EXPORT_FAILED, "export.failed");
 
+    public static final ListDeliveriesWebhooksRequestEventsItem AD_CAMPAIGN_CLAIM_ENDING =
+            new ListDeliveriesWebhooksRequestEventsItem(Value.AD_CAMPAIGN_CLAIM_ENDING, "ad_campaign.claim_ending");
+
     public static final ListDeliveriesWebhooksRequestEventsItem CHAT_REACTION_CREATED =
             new ListDeliveriesWebhooksRequestEventsItem(Value.CHAT_REACTION_CREATED, "chat.reaction.created");
 
@@ -649,6 +652,8 @@ public final class ListDeliveriesWebhooksRequestEventsItem {
                 return visitor.visitResolutionUpdated();
             case EXPORT_FAILED:
                 return visitor.visitExportFailed();
+            case AD_CAMPAIGN_CLAIM_ENDING:
+                return visitor.visitAdCampaignClaimEnding();
             case CHAT_REACTION_CREATED:
                 return visitor.visitChatReactionCreated();
             case PAYMENT_SUCCEEDED:
@@ -904,6 +909,8 @@ public final class ListDeliveriesWebhooksRequestEventsItem {
                 return RESOLUTION_UPDATED;
             case "export.failed":
                 return EXPORT_FAILED;
+            case "ad_campaign.claim_ending":
+                return AD_CAMPAIGN_CLAIM_ENDING;
             case "chat.reaction.created":
                 return CHAT_REACTION_CREATED;
             case "payment.succeeded":
@@ -1101,6 +1108,8 @@ public final class ListDeliveriesWebhooksRequestEventsItem {
         AD_CAMPAIGN_DELETED,
 
         AD_CAMPAIGN_CLAIM_ENDED,
+
+        AD_CAMPAIGN_CLAIM_ENDING,
 
         AD_GROUP_CREATED,
 
@@ -1351,6 +1360,8 @@ public final class ListDeliveriesWebhooksRequestEventsItem {
         T visitAdCampaignDeleted();
 
         T visitAdCampaignClaimEnded();
+
+        T visitAdCampaignClaimEnding();
 
         T visitAdGroupCreated();
 

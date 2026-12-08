@@ -5,18 +5,22 @@ package com.whop.api.types;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.whop.api.core.Nullable;
+import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
@@ -26,12 +30,18 @@ public final class StatsCohortsCohortsItem {
 
     private final List<StatsCohortsCohortsItemPointsItem> points;
 
+    private final Optional<Integer> size;
+
     private final Map<String, Object> additionalProperties;
 
     private StatsCohortsCohortsItem(
-            String cohort, List<StatsCohortsCohortsItemPointsItem> points, Map<String, Object> additionalProperties) {
+            String cohort,
+            List<StatsCohortsCohortsItemPointsItem> points,
+            Optional<Integer> size,
+            Map<String, Object> additionalProperties) {
         this.cohort = cohort;
         this.points = points;
+        this.size = size;
         this.additionalProperties = additionalProperties;
     }
 
@@ -51,6 +61,23 @@ public final class StatsCohortsCohortsItem {
         return points;
     }
 
+    /**
+     * @return How many accounts the cohort holds: those whose anchor falls in it and, with filters, that have rows of the metric in the values named. <code>null</code> across Whop (<code>mode=global</code>), for an anchor whose cohorts overlap, and for a read with filters that names several metrics. A live read does not update it.
+     */
+    @JsonIgnore
+    public Optional<Integer> getSize() {
+        if (size == null) {
+            return Optional.empty();
+        }
+        return size;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("size")
+    private Optional<Integer> _getSize() {
+        return size;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -63,12 +90,12 @@ public final class StatsCohortsCohortsItem {
     }
 
     private boolean equalTo(StatsCohortsCohortsItem other) {
-        return cohort.equals(other.cohort) && points.equals(other.points);
+        return cohort.equals(other.cohort) && points.equals(other.points) && size.equals(other.size);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.cohort, this.points);
+        return Objects.hash(this.cohort, this.points, this.size);
     }
 
     @java.lang.Override
@@ -104,11 +131,22 @@ public final class StatsCohortsCohortsItem {
         _FinalStage addPoints(StatsCohortsCohortsItemPointsItem points);
 
         _FinalStage addAllPoints(List<StatsCohortsCohortsItemPointsItem> points);
+
+        /**
+         * <p>How many accounts the cohort holds: those whose anchor falls in it and, with filters, that have rows of the metric in the values named. <code>null</code> across Whop (<code>mode=global</code>), for an anchor whose cohorts overlap, and for a read with filters that names several metrics. A live read does not update it.</p>
+         */
+        _FinalStage size(Optional<Integer> size);
+
+        _FinalStage size(Integer size);
+
+        _FinalStage size(Nullable<Integer> size);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements CohortStage, _FinalStage {
         private String cohort;
+
+        private Optional<Integer> size = Optional.empty();
 
         private List<StatsCohortsCohortsItemPointsItem> points = new ArrayList<>();
 
@@ -120,6 +158,7 @@ public final class StatsCohortsCohortsItem {
         public Builder from(StatsCohortsCohortsItem other) {
             cohort(other.getCohort());
             points(other.getPoints());
+            size(other.getSize());
             return this;
         }
 
@@ -131,6 +170,42 @@ public final class StatsCohortsCohortsItem {
         @JsonSetter("cohort")
         public _FinalStage cohort(@NotNull String cohort) {
             this.cohort = Objects.requireNonNull(cohort, "cohort must not be null");
+            return this;
+        }
+
+        /**
+         * <p>How many accounts the cohort holds: those whose anchor falls in it and, with filters, that have rows of the metric in the values named. <code>null</code> across Whop (<code>mode=global</code>), for an anchor whose cohorts overlap, and for a read with filters that names several metrics. A live read does not update it.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage size(Nullable<Integer> size) {
+            if (size.isNull()) {
+                this.size = null;
+            } else if (size.isEmpty()) {
+                this.size = Optional.empty();
+            } else {
+                this.size = Optional.of(size.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>How many accounts the cohort holds: those whose anchor falls in it and, with filters, that have rows of the metric in the values named. <code>null</code> across Whop (<code>mode=global</code>), for an anchor whose cohorts overlap, and for a read with filters that names several metrics. A live read does not update it.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage size(Integer size) {
+            this.size = Optional.ofNullable(size);
+            return this;
+        }
+
+        /**
+         * <p>How many accounts the cohort holds: those whose anchor falls in it and, with filters, that have rows of the metric in the values named. <code>null</code> across Whop (<code>mode=global</code>), for an anchor whose cohorts overlap, and for a read with filters that names several metrics. A live read does not update it.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "size", nulls = Nulls.SKIP)
+        public _FinalStage size(Optional<Integer> size) {
+            this.size = size;
             return this;
         }
 
@@ -171,12 +246,12 @@ public final class StatsCohortsCohortsItem {
 
         @java.lang.Override
         public StatsCohortsCohortsItem build() {
-            return new StatsCohortsCohortsItem(cohort, points, additionalProperties);
+            return new StatsCohortsCohortsItem(cohort, points, size, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("cohort") || key.equalsIgnoreCase("points")) {
+            if (key.equalsIgnoreCase("cohort") || key.equalsIgnoreCase("points") || key.equalsIgnoreCase("size")) {
                 return;
             }
             this.additionalProperties.put(key, value);

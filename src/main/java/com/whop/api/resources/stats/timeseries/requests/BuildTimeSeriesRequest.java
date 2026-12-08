@@ -44,6 +44,8 @@ public final class BuildTimeSeriesRequest {
 
     private final Optional<String> breakdownBy;
 
+    private final Optional<Integer> breakdownLimit;
+
     private final Optional<String> window;
 
     private final BuildTimeSeriesRequestInterval interval;
@@ -61,6 +63,7 @@ public final class BuildTimeSeriesRequest {
             Optional<String> to,
             Optional<BuildTimeSeriesRequestCompareTo> compareTo,
             Optional<String> breakdownBy,
+            Optional<Integer> breakdownLimit,
             Optional<String> window,
             BuildTimeSeriesRequestInterval interval,
             Map<String, Object> additionalProperties) {
@@ -74,6 +77,7 @@ public final class BuildTimeSeriesRequest {
         this.to = to;
         this.compareTo = compareTo;
         this.breakdownBy = breakdownBy;
+        this.breakdownLimit = breakdownLimit;
         this.window = window;
         this.interval = interval;
         this.additionalProperties = additionalProperties;
@@ -184,6 +188,14 @@ public final class BuildTimeSeriesRequest {
     }
 
     /**
+     * @return With <code>breakdown_by</code>, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a <code>null</code> <code>id</code>. Takes one metric and no <code>compare_to</code>.
+     */
+    @JsonProperty("breakdown_limit")
+    public Optional<Integer> getBreakdownLimit() {
+        return breakdownLimit;
+    }
+
+    /**
      * @return Trailing span that each value includes, such as <code>30d</code>. Each metric must have the window.
      */
     @JsonProperty("window")
@@ -221,6 +233,7 @@ public final class BuildTimeSeriesRequest {
                 && to.equals(other.to)
                 && compareTo.equals(other.compareTo)
                 && breakdownBy.equals(other.breakdownBy)
+                && breakdownLimit.equals(other.breakdownLimit)
                 && window.equals(other.window)
                 && interval.equals(other.interval);
     }
@@ -238,6 +251,7 @@ public final class BuildTimeSeriesRequest {
                 this.to,
                 this.compareTo,
                 this.breakdownBy,
+                this.breakdownLimit,
                 this.window,
                 this.interval);
     }
@@ -362,6 +376,13 @@ public final class BuildTimeSeriesRequest {
         _FinalStage breakdownBy(String breakdownBy);
 
         /**
+         * <p>With <code>breakdown_by</code>, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a <code>null</code> <code>id</code>. Takes one metric and no <code>compare_to</code>.</p>
+         */
+        _FinalStage breakdownLimit(Optional<Integer> breakdownLimit);
+
+        _FinalStage breakdownLimit(Integer breakdownLimit);
+
+        /**
          * <p>Trailing span that each value includes, such as <code>30d</code>. Each metric must have the window.</p>
          */
         _FinalStage window(Optional<String> window);
@@ -376,6 +397,8 @@ public final class BuildTimeSeriesRequest {
         private BuildTimeSeriesRequestInterval interval;
 
         private Optional<String> window = Optional.empty();
+
+        private Optional<Integer> breakdownLimit = Optional.empty();
 
         private Optional<String> breakdownBy = Optional.empty();
 
@@ -411,6 +434,7 @@ public final class BuildTimeSeriesRequest {
             to(other.getTo());
             compareTo(other.getCompareTo());
             breakdownBy(other.getBreakdownBy());
+            breakdownLimit(other.getBreakdownLimit());
             window(other.getWindow());
             interval(other.getInterval());
             return this;
@@ -464,6 +488,26 @@ public final class BuildTimeSeriesRequest {
         @JsonSetter(value = "window", nulls = Nulls.SKIP)
         public _FinalStage window(Optional<String> window) {
             this.window = window;
+            return this;
+        }
+
+        /**
+         * <p>With <code>breakdown_by</code>, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a <code>null</code> <code>id</code>. Takes one metric and no <code>compare_to</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage breakdownLimit(Integer breakdownLimit) {
+            this.breakdownLimit = Optional.ofNullable(breakdownLimit);
+            return this;
+        }
+
+        /**
+         * <p>With <code>breakdown_by</code>, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a <code>null</code> <code>id</code>. Takes one metric and no <code>compare_to</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "breakdown_limit", nulls = Nulls.SKIP)
+        public _FinalStage breakdownLimit(Optional<Integer> breakdownLimit) {
+            this.breakdownLimit = breakdownLimit;
             return this;
         }
 
@@ -690,6 +734,7 @@ public final class BuildTimeSeriesRequest {
                     to,
                     compareTo,
                     breakdownBy,
+                    breakdownLimit,
                     window,
                     interval,
                     additionalProperties);
@@ -707,6 +752,7 @@ public final class BuildTimeSeriesRequest {
                     || key.equalsIgnoreCase("to")
                     || key.equalsIgnoreCase("compare_to")
                     || key.equalsIgnoreCase("breakdown_by")
+                    || key.equalsIgnoreCase("breakdown_limit")
                     || key.equalsIgnoreCase("window")
                     || key.equalsIgnoreCase("interval")) {
                 return;

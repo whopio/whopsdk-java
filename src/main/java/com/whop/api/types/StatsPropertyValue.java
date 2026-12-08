@@ -19,28 +19,30 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = StatsPropertyValue.Builder.class)
 public final class StatsPropertyValue {
-    private final String id;
+    private final Optional<String> id;
 
     private final Optional<String> name;
 
     private final Map<String, Object> additionalProperties;
 
-    private StatsPropertyValue(String id, Optional<String> name, Map<String, Object> additionalProperties) {
+    private StatsPropertyValue(Optional<String> id, Optional<String> name, Map<String, Object> additionalProperties) {
         this.id = id;
         this.name = name;
         this.additionalProperties = additionalProperties;
     }
 
     /**
-     * @return Value of the property, such as <code>payments</code> for <code>source</code>.
+     * @return Value of the property, such as <code>payments</code> for <code>source</code>. <code>null</code> for the row that <code>breakdown_limit</code> sums the rest into.
      */
-    @JsonProperty("id")
-    public String getId() {
+    @JsonIgnore
+    public Optional<String> getId() {
+        if (id == null) {
+            return Optional.empty();
+        }
         return id;
     }
 
@@ -53,6 +55,12 @@ public final class StatsPropertyValue {
             return Optional.empty();
         }
         return name;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("id")
+    private Optional<String> _getId() {
+        return id;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -86,39 +94,13 @@ public final class StatsPropertyValue {
         return ObjectMappers.stringify(this);
     }
 
-    public static IdStage builder() {
+    public static Builder builder() {
         return new Builder();
     }
 
-    public interface IdStage {
-        /**
-         * <p>Value of the property, such as <code>payments</code> for <code>source</code>.</p>
-         */
-        _FinalStage id(@NotNull String id);
-
-        Builder from(StatsPropertyValue other);
-    }
-
-    public interface _FinalStage {
-        StatsPropertyValue build();
-
-        _FinalStage additionalProperty(String key, Object value);
-
-        _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-
-        /**
-         * <p>Name of the value.</p>
-         */
-        _FinalStage name(Optional<String> name);
-
-        _FinalStage name(String name);
-
-        _FinalStage name(Nullable<String> name);
-    }
-
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements IdStage, _FinalStage {
-        private String id;
+    public static final class Builder {
+        private Optional<String> id = Optional.empty();
 
         private Optional<String> name = Optional.empty();
 
@@ -126,7 +108,6 @@ public final class StatsPropertyValue {
 
         private Builder() {}
 
-        @java.lang.Override
         public Builder from(StatsPropertyValue other) {
             id(other.getId());
             name(other.getName());
@@ -134,22 +115,45 @@ public final class StatsPropertyValue {
         }
 
         /**
-         * <p>Value of the property, such as <code>payments</code> for <code>source</code>.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
+         * <p>Value of the property, such as <code>payments</code> for <code>source</code>. <code>null</code> for the row that <code>breakdown_limit</code> sums the rest into.</p>
          */
-        @java.lang.Override
-        @JsonSetter("id")
-        public _FinalStage id(@NotNull String id) {
-            this.id = Objects.requireNonNull(id, "id must not be null");
+        @JsonSetter(value = "id", nulls = Nulls.SKIP)
+        public Builder id(Optional<String> id) {
+            this.id = id;
+            return this;
+        }
+
+        public Builder id(String id) {
+            this.id = Optional.ofNullable(id);
+            return this;
+        }
+
+        public Builder id(Nullable<String> id) {
+            if (id.isNull()) {
+                this.id = null;
+            } else if (id.isEmpty()) {
+                this.id = Optional.empty();
+            } else {
+                this.id = Optional.of(id.get());
+            }
             return this;
         }
 
         /**
          * <p>Name of the value.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
          */
-        @java.lang.Override
-        public _FinalStage name(Nullable<String> name) {
+        @JsonSetter(value = "name", nulls = Nulls.SKIP)
+        public Builder name(Optional<String> name) {
+            this.name = name;
+            return this;
+        }
+
+        public Builder name(String name) {
+            this.name = Optional.ofNullable(name);
+            return this;
+        }
+
+        public Builder name(Nullable<String> name) {
             if (name.isNull()) {
                 this.name = null;
             } else if (name.isEmpty()) {
@@ -160,27 +164,6 @@ public final class StatsPropertyValue {
             return this;
         }
 
-        /**
-         * <p>Name of the value.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage name(String name) {
-            this.name = Optional.ofNullable(name);
-            return this;
-        }
-
-        /**
-         * <p>Name of the value.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "name", nulls = Nulls.SKIP)
-        public _FinalStage name(Optional<String> name) {
-            this.name = name;
-            return this;
-        }
-
-        @java.lang.Override
         public StatsPropertyValue build() {
             return new StatsPropertyValue(id, name, additionalProperties);
         }
@@ -193,13 +176,11 @@ public final class StatsPropertyValue {
             this.additionalProperties.put(key, value);
         }
 
-        @java.lang.Override
         public Builder additionalProperty(String key, Object value) {
             this.additionalProperties.put(key, value);
             return this;
         }
 
-        @java.lang.Override
         public Builder additionalProperties(Map<String, Object> additionalProperties) {
             this.additionalProperties.putAll(additionalProperties);
             return this;

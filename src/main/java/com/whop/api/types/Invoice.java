@@ -83,6 +83,8 @@ public final class Invoice {
 
     private final Optional<String> paymentMethodId;
 
+    private final Optional<String> pdfDownloadUrl;
+
     private final Optional<InvoiceQuote> quote;
 
     private final List<String> recipientEmails;
@@ -142,6 +144,7 @@ public final class Invoice {
             Optional<String> paidAt,
             Optional<CheckoutSessionPaymentMethodConfiguration> paymentMethodConfiguration,
             Optional<String> paymentMethodId,
+            Optional<String> pdfDownloadUrl,
             Optional<InvoiceQuote> quote,
             List<String> recipientEmails,
             Optional<String> scheduledChargeAt,
@@ -185,6 +188,7 @@ public final class Invoice {
         this.paidAt = paidAt;
         this.paymentMethodConfiguration = paymentMethodConfiguration;
         this.paymentMethodId = paymentMethodId;
+        this.pdfDownloadUrl = pdfDownloadUrl;
         this.quote = quote;
         this.recipientEmails = recipientEmails;
         this.scheduledChargeAt = scheduledChargeAt;
@@ -412,6 +416,17 @@ public final class Invoice {
     }
 
     /**
+     * @return A durable link that downloads this invoice as a PDF. Unlike a checkout link it keeps working after the invoice is paid, so you can share it with the customer for their records. The PDF shows the customer's name, email, and billing address, so anyone with the link can see them. Present once the invoice is issued, to team members who can read the customer's details. <code>null</code> while the invoice is a draft or when you cannot read those details. Also <code>null</code> on an unauthenticated read with the invoice or quote token.
+     */
+    @JsonIgnore
+    public Optional<String> getPdfDownloadUrl() {
+        if (pdfDownloadUrl == null) {
+            return Optional.empty();
+        }
+        return pdfDownloadUrl;
+    }
+
+    /**
      * @return The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. <code>null</code> until the draft is first sent with <code>send_as</code> set to <code>quote</code>. That send also sets the deposit, so an invoice without a quote has no deposit.
      */
     @JsonIgnore
@@ -608,6 +623,12 @@ public final class Invoice {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("pdf_download_url")
+    private Optional<String> _getPdfDownloadUrl() {
+        return pdfDownloadUrl;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("quote")
     private Optional<InvoiceQuote> _getQuote() {
         return quote;
@@ -683,6 +704,7 @@ public final class Invoice {
                 && paidAt.equals(other.paidAt)
                 && paymentMethodConfiguration.equals(other.paymentMethodConfiguration)
                 && paymentMethodId.equals(other.paymentMethodId)
+                && pdfDownloadUrl.equals(other.pdfDownloadUrl)
                 && quote.equals(other.quote)
                 && recipientEmails.equals(other.recipientEmails)
                 && scheduledChargeAt.equals(other.scheduledChargeAt)
@@ -730,6 +752,7 @@ public final class Invoice {
                 this.paidAt,
                 this.paymentMethodConfiguration,
                 this.paymentMethodId,
+                this.pdfDownloadUrl,
                 this.quote,
                 this.recipientEmails,
                 this.scheduledChargeAt,
@@ -975,6 +998,15 @@ public final class Invoice {
         _FinalStage paymentMethodId(Nullable<String> paymentMethodId);
 
         /**
+         * <p>A durable link that downloads this invoice as a PDF. Unlike a checkout link it keeps working after the invoice is paid, so you can share it with the customer for their records. The PDF shows the customer's name, email, and billing address, so anyone with the link can see them. Present once the invoice is issued, to team members who can read the customer's details. <code>null</code> while the invoice is a draft or when you cannot read those details. Also <code>null</code> on an unauthenticated read with the invoice or quote token.</p>
+         */
+        _FinalStage pdfDownloadUrl(Optional<String> pdfDownloadUrl);
+
+        _FinalStage pdfDownloadUrl(String pdfDownloadUrl);
+
+        _FinalStage pdfDownloadUrl(Nullable<String> pdfDownloadUrl);
+
+        /**
          * <p>The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. <code>null</code> until the draft is first sent with <code>send_as</code> set to <code>quote</code>. That send also sets the deposit, so an invoice without a quote has no deposit.</p>
          */
         _FinalStage quote(Optional<InvoiceQuote> quote);
@@ -1106,6 +1138,8 @@ public final class Invoice {
 
         private Optional<InvoiceQuote> quote = Optional.empty();
 
+        private Optional<String> pdfDownloadUrl = Optional.empty();
+
         private Optional<String> paymentMethodId = Optional.empty();
 
         private Optional<CheckoutSessionPaymentMethodConfiguration> paymentMethodConfiguration = Optional.empty();
@@ -1172,6 +1206,7 @@ public final class Invoice {
             paidAt(other.getPaidAt());
             paymentMethodConfiguration(other.getPaymentMethodConfiguration());
             paymentMethodId(other.getPaymentMethodId());
+            pdfDownloadUrl(other.getPdfDownloadUrl());
             quote(other.getQuote());
             recipientEmails(other.getRecipientEmails());
             scheduledChargeAt(other.getScheduledChargeAt());
@@ -1574,6 +1609,42 @@ public final class Invoice {
         @JsonSetter(value = "quote", nulls = Nulls.SKIP)
         public _FinalStage quote(Optional<InvoiceQuote> quote) {
             this.quote = quote;
+            return this;
+        }
+
+        /**
+         * <p>A durable link that downloads this invoice as a PDF. Unlike a checkout link it keeps working after the invoice is paid, so you can share it with the customer for their records. The PDF shows the customer's name, email, and billing address, so anyone with the link can see them. Present once the invoice is issued, to team members who can read the customer's details. <code>null</code> while the invoice is a draft or when you cannot read those details. Also <code>null</code> on an unauthenticated read with the invoice or quote token.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage pdfDownloadUrl(Nullable<String> pdfDownloadUrl) {
+            if (pdfDownloadUrl.isNull()) {
+                this.pdfDownloadUrl = null;
+            } else if (pdfDownloadUrl.isEmpty()) {
+                this.pdfDownloadUrl = Optional.empty();
+            } else {
+                this.pdfDownloadUrl = Optional.of(pdfDownloadUrl.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>A durable link that downloads this invoice as a PDF. Unlike a checkout link it keeps working after the invoice is paid, so you can share it with the customer for their records. The PDF shows the customer's name, email, and billing address, so anyone with the link can see them. Present once the invoice is issued, to team members who can read the customer's details. <code>null</code> while the invoice is a draft or when you cannot read those details. Also <code>null</code> on an unauthenticated read with the invoice or quote token.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage pdfDownloadUrl(String pdfDownloadUrl) {
+            this.pdfDownloadUrl = Optional.ofNullable(pdfDownloadUrl);
+            return this;
+        }
+
+        /**
+         * <p>A durable link that downloads this invoice as a PDF. Unlike a checkout link it keeps working after the invoice is paid, so you can share it with the customer for their records. The PDF shows the customer's name, email, and billing address, so anyone with the link can see them. Present once the invoice is issued, to team members who can read the customer's details. <code>null</code> while the invoice is a draft or when you cannot read those details. Also <code>null</code> on an unauthenticated read with the invoice or quote token.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "pdf_download_url", nulls = Nulls.SKIP)
+        public _FinalStage pdfDownloadUrl(Optional<String> pdfDownloadUrl) {
+            this.pdfDownloadUrl = pdfDownloadUrl;
             return this;
         }
 
@@ -2075,6 +2146,7 @@ public final class Invoice {
                     paidAt,
                     paymentMethodConfiguration,
                     paymentMethodId,
+                    pdfDownloadUrl,
                     quote,
                     recipientEmails,
                     scheduledChargeAt,
@@ -2122,6 +2194,7 @@ public final class Invoice {
                     || key.equalsIgnoreCase("paid_at")
                     || key.equalsIgnoreCase("payment_method_configuration")
                     || key.equalsIgnoreCase("payment_method_id")
+                    || key.equalsIgnoreCase("pdf_download_url")
                     || key.equalsIgnoreCase("quote")
                     || key.equalsIgnoreCase("recipient_emails")
                     || key.equalsIgnoreCase("scheduled_charge_at")

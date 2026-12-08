@@ -51887,6 +51887,14 @@ Property that splits the answer into one row for each value, such as `source`. E
 <dl>
 <dd>
 
+**breakdownLimit:** `Optional<Integer>` — With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **window:** `Optional<String>` — Trailing span that each value includes, such as `30d`. Each metric must have the window.
     
 </dd>
@@ -52432,6 +52440,14 @@ Property that splits the answer into one row for each value, such as `source`. E
 | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
 | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
 | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**breakdownLimit:** `Optional<Integer>` — With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
     
 </dd>
 </dl>

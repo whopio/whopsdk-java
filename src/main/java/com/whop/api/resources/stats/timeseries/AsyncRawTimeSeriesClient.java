@@ -91,6 +91,10 @@ public class AsyncRawTimeSeriesClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "breakdown_by", request.getBreakdownBy().get(), false);
         }
+        if (request.getBreakdownLimit().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "breakdown_limit", request.getBreakdownLimit().get(), false);
+        }
         if (request.getWindow().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "window", request.getWindow().get(), false);
