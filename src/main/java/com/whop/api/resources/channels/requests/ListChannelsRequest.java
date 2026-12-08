@@ -63,6 +63,8 @@ public final class ListChannelsRequest {
 
     private final Optional<Boolean> requested;
 
+    private final Optional<Boolean> hasMessages;
+
     private final Optional<ListChannelsRequestOrder> order;
 
     private final Optional<ListChannelsRequestIncludeMembers> includeMembers;
@@ -98,6 +100,7 @@ public final class ListChannelsRequest {
             Optional<Boolean> pinned,
             Optional<Boolean> viewed,
             Optional<Boolean> requested,
+            Optional<Boolean> hasMessages,
             Optional<ListChannelsRequestOrder> order,
             Optional<ListChannelsRequestIncludeMembers> includeMembers,
             Optional<Boolean> includeLastMessage,
@@ -123,6 +126,7 @@ public final class ListChannelsRequest {
         this.pinned = pinned;
         this.viewed = viewed;
         this.requested = requested;
+        this.hasMessages = hasMessages;
         this.order = order;
         this.includeMembers = includeMembers;
         this.includeLastMessage = includeLastMessage;
@@ -263,6 +267,14 @@ public final class ListChannelsRequest {
     }
 
     /**
+     * @return <code>true</code> returns channels with a cached <code>last_message_at</code> timestamp. <code>false</code> returns channels without one. Omit to return both. Deleted or moderated messages may leave a timestamp. Pending messages may not set one.
+     */
+    @JsonProperty("has_messages")
+    public Optional<Boolean> getHasMessages() {
+        return hasMessages;
+    }
+
+    /**
      * @return The field to sort by. Defaults to <code>last_viewed_at</code> for community channels and <code>last_message_at</code> for private and support channels. Ties sort in a stable order. Cannot be supplied with updated_after.
      */
     @JsonProperty("order")
@@ -306,7 +318,7 @@ public final class ListChannelsRequest {
     }
 
     /**
-     * @return Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, created_before, or created_after.
+     * @return Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
      */
     @JsonProperty("updated_after")
     public Optional<String> getUpdatedAfter() {
@@ -363,6 +375,7 @@ public final class ListChannelsRequest {
                 && pinned.equals(other.pinned)
                 && viewed.equals(other.viewed)
                 && requested.equals(other.requested)
+                && hasMessages.equals(other.hasMessages)
                 && order.equals(other.order)
                 && includeMembers.equals(other.includeMembers)
                 && includeLastMessage.equals(other.includeLastMessage)
@@ -392,6 +405,7 @@ public final class ListChannelsRequest {
                 this.pinned,
                 this.viewed,
                 this.requested,
+                this.hasMessages,
                 this.order,
                 this.includeMembers,
                 this.includeLastMessage,
@@ -445,6 +459,8 @@ public final class ListChannelsRequest {
 
         private Optional<Boolean> requested = Optional.empty();
 
+        private Optional<Boolean> hasMessages = Optional.empty();
+
         private Optional<ListChannelsRequestOrder> order = Optional.empty();
 
         private Optional<ListChannelsRequestIncludeMembers> includeMembers = Optional.empty();
@@ -482,6 +498,7 @@ public final class ListChannelsRequest {
             pinned(other.getPinned());
             viewed(other.getViewed());
             requested(other.getRequested());
+            hasMessages(other.getHasMessages());
             order(other.getOrder());
             includeMembers(other.getIncludeMembers());
             includeLastMessage(other.getIncludeLastMessage());
@@ -723,6 +740,20 @@ public final class ListChannelsRequest {
         }
 
         /**
+         * <p><code>true</code> returns channels with a cached <code>last_message_at</code> timestamp. <code>false</code> returns channels without one. Omit to return both. Deleted or moderated messages may leave a timestamp. Pending messages may not set one.</p>
+         */
+        @JsonSetter(value = "has_messages", nulls = Nulls.SKIP)
+        public Builder hasMessages(Optional<Boolean> hasMessages) {
+            this.hasMessages = hasMessages;
+            return this;
+        }
+
+        public Builder hasMessages(Boolean hasMessages) {
+            this.hasMessages = Optional.ofNullable(hasMessages);
+            return this;
+        }
+
+        /**
          * <p>The field to sort by. Defaults to <code>last_viewed_at</code> for community channels and <code>last_message_at</code> for private and support channels. Ties sort in a stable order. Cannot be supplied with updated_after.</p>
          */
         @JsonSetter(value = "order", nulls = Nulls.SKIP)
@@ -804,7 +835,7 @@ public final class ListChannelsRequest {
         }
 
         /**
-         * <p>Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, created_before, or created_after.</p>
+         * <p>Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.</p>
          */
         @JsonSetter(value = "updated_after", nulls = Nulls.SKIP)
         public Builder updatedAfter(Optional<String> updatedAfter) {
@@ -863,6 +894,7 @@ public final class ListChannelsRequest {
                     pinned,
                     viewed,
                     requested,
+                    hasMessages,
                     order,
                     includeMembers,
                     includeLastMessage,
@@ -892,6 +924,7 @@ public final class ListChannelsRequest {
                     || key.equalsIgnoreCase("pinned")
                     || key.equalsIgnoreCase("viewed")
                     || key.equalsIgnoreCase("requested")
+                    || key.equalsIgnoreCase("has_messages")
                     || key.equalsIgnoreCase("order")
                     || key.equalsIgnoreCase("include_members")
                     || key.equalsIgnoreCase("include_last_message")

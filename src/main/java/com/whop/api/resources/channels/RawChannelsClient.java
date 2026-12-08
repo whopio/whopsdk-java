@@ -148,6 +148,10 @@ public class RawChannelsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "requested", request.getRequested().get(), false);
         }
+        if (request.getHasMessages().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "has_messages", request.getHasMessages().get(), false);
+        }
         if (request.getOrder().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "order", request.getOrder().get(), false);
