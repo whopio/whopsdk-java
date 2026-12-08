@@ -507,6 +507,10 @@ src/main/java/com/whop/api/resources/ads/types/ReportIssuesAdsRequestIssuesItem.
 src/main/java/com/whop/api/resources/ads/types/ReportIssuesAdsRequestIssuesItemPolicy.java
 src/main/java/com/whop/api/resources/ads/types/ReportIssuesAdsRequestIssuesItemReason.java
 src/main/java/com/whop/api/resources/ads/types/ReportIssuesAdsResponse.java
+src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestBreakdownsItem.java
+src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestBreakdownsItemDimension.java
+src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestBreakdownsItemImpressions.java
+src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestBreakdownsItemSpend.java
 src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestImpressions.java
 src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestSpend.java
 src/main/java/com/whop/api/resources/ads/types/RetrieveAdsRequestAttributionModel.java
@@ -3616,6 +3620,8 @@ src/main/java/com/whop/api/types/AdPlatformIssueCategory.java
 src/main/java/com/whop/api/types/AdPlatformIssueResourceType.java
 src/main/java/com/whop/api/types/AdResultEvent.java
 src/main/java/com/whop/api/types/AdStat.java
+src/main/java/com/whop/api/types/AdStatBreakdown.java
+src/main/java/com/whop/api/types/AdStatBreakdownDimension.java
 src/main/java/com/whop/api/types/AdStatus.java
 src/main/java/com/whop/api/types/AdText.java
 src/main/java/com/whop/api/types/AdsCertification.java

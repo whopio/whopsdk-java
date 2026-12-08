@@ -9,9 +9,12 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import org.jetbrains.annotations.NotNull;
@@ -24,6 +27,8 @@ public final class AdStat {
     private final String adGroupId;
 
     private final String adId;
+
+    private final List<AdStatBreakdown> breakdowns;
 
     private final int clicks;
 
@@ -39,6 +44,7 @@ public final class AdStat {
             String adCampaignId,
             String adGroupId,
             String adId,
+            List<AdStatBreakdown> breakdowns,
             int clicks,
             String hourStartedAt,
             int impressions,
@@ -47,6 +53,7 @@ public final class AdStat {
         this.adCampaignId = adCampaignId;
         this.adGroupId = adGroupId;
         this.adId = adId;
+        this.breakdowns = breakdowns;
         this.clicks = clicks;
         this.hourStartedAt = hourStartedAt;
         this.impressions = impressions;
@@ -76,6 +83,11 @@ public final class AdStat {
     @JsonProperty("ad_id")
     public String getAdId() {
         return adId;
+    }
+
+    @JsonProperty("breakdowns")
+    public List<AdStatBreakdown> getBreakdowns() {
+        return breakdowns;
     }
 
     /**
@@ -125,6 +137,7 @@ public final class AdStat {
         return adCampaignId.equals(other.adCampaignId)
                 && adGroupId.equals(other.adGroupId)
                 && adId.equals(other.adId)
+                && breakdowns.equals(other.breakdowns)
                 && clicks == other.clicks
                 && hourStartedAt.equals(other.hourStartedAt)
                 && impressions == other.impressions
@@ -137,6 +150,7 @@ public final class AdStat {
                 this.adCampaignId,
                 this.adGroupId,
                 this.adId,
+                this.breakdowns,
                 this.clicks,
                 this.hourStartedAt,
                 this.impressions,
@@ -209,6 +223,12 @@ public final class AdStat {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        _FinalStage breakdowns(List<AdStatBreakdown> breakdowns);
+
+        _FinalStage addBreakdowns(AdStatBreakdown breakdowns);
+
+        _FinalStage addAllBreakdowns(List<AdStatBreakdown> breakdowns);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -235,6 +255,8 @@ public final class AdStat {
 
         private Money spend;
 
+        private List<AdStatBreakdown> breakdowns = new ArrayList<>();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -244,6 +266,7 @@ public final class AdStat {
             adCampaignId(other.getAdCampaignId());
             adGroupId(other.getAdGroupId());
             adId(other.getAdId());
+            breakdowns(other.getBreakdowns());
             clicks(other.getClicks());
             hourStartedAt(other.getHourStartedAt());
             impressions(other.getImpressions());
@@ -329,9 +352,41 @@ public final class AdStat {
         }
 
         @java.lang.Override
+        public _FinalStage addAllBreakdowns(List<AdStatBreakdown> breakdowns) {
+            if (breakdowns != null) {
+                this.breakdowns.addAll(breakdowns);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addBreakdowns(AdStatBreakdown breakdowns) {
+            this.breakdowns.add(breakdowns);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "breakdowns", nulls = Nulls.SKIP)
+        public _FinalStage breakdowns(List<AdStatBreakdown> breakdowns) {
+            this.breakdowns.clear();
+            if (breakdowns != null) {
+                this.breakdowns.addAll(breakdowns);
+            }
+            return this;
+        }
+
+        @java.lang.Override
         public AdStat build() {
             return new AdStat(
-                    adCampaignId, adGroupId, adId, clicks, hourStartedAt, impressions, spend, additionalProperties);
+                    adCampaignId,
+                    adGroupId,
+                    adId,
+                    breakdowns,
+                    clicks,
+                    hourStartedAt,
+                    impressions,
+                    spend,
+                    additionalProperties);
         }
 
         @JsonAnySetter
@@ -339,6 +394,7 @@ public final class AdStat {
             if (key.equalsIgnoreCase("ad_campaign_id")
                     || key.equalsIgnoreCase("ad_group_id")
                     || key.equalsIgnoreCase("ad_id")
+                    || key.equalsIgnoreCase("breakdowns")
                     || key.equalsIgnoreCase("clicks")
                     || key.equalsIgnoreCase("hour_started_at")
                     || key.equalsIgnoreCase("impressions")

@@ -12,10 +12,12 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.resources.ads.types.ReportStatsAdsRequestBreakdownsItem;
 import com.whop.api.resources.ads.types.ReportStatsAdsRequestImpressions;
 import com.whop.api.resources.ads.types.ReportStatsAdsRequestSpend;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -25,6 +27,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonDeserialize(builder = ReportStatsAdsRequest.Builder.class)
 public final class ReportStatsAdsRequest {
     private final String adId;
+
+    private final Optional<List<ReportStatsAdsRequestBreakdownsItem>> breakdowns;
 
     private final OffsetDateTime hourStartedAt;
 
@@ -36,11 +40,13 @@ public final class ReportStatsAdsRequest {
 
     private ReportStatsAdsRequest(
             String adId,
+            Optional<List<ReportStatsAdsRequestBreakdownsItem>> breakdowns,
             OffsetDateTime hourStartedAt,
             Optional<ReportStatsAdsRequestImpressions> impressions,
             ReportStatsAdsRequestSpend spend,
             Map<String, Object> additionalProperties) {
         this.adId = adId;
+        this.breakdowns = breakdowns;
         this.hourStartedAt = hourStartedAt;
         this.impressions = impressions;
         this.spend = spend;
@@ -53,6 +59,14 @@ public final class ReportStatsAdsRequest {
     @JsonProperty("ad_id")
     public String getAdId() {
         return adId;
+    }
+
+    /**
+     * @return The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.
+     */
+    @JsonProperty("breakdowns")
+    public Optional<List<ReportStatsAdsRequestBreakdownsItem>> getBreakdowns() {
+        return breakdowns;
     }
 
     /**
@@ -92,6 +106,7 @@ public final class ReportStatsAdsRequest {
 
     private boolean equalTo(ReportStatsAdsRequest other) {
         return adId.equals(other.adId)
+                && breakdowns.equals(other.breakdowns)
                 && hourStartedAt.equals(other.hourStartedAt)
                 && impressions.equals(other.impressions)
                 && spend.equals(other.spend);
@@ -99,7 +114,7 @@ public final class ReportStatsAdsRequest {
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.adId, this.hourStartedAt, this.impressions, this.spend);
+        return Objects.hash(this.adId, this.breakdowns, this.hourStartedAt, this.impressions, this.spend);
     }
 
     @java.lang.Override
@@ -142,6 +157,13 @@ public final class ReportStatsAdsRequest {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.</p>
+         */
+        _FinalStage breakdowns(Optional<List<ReportStatsAdsRequestBreakdownsItem>> breakdowns);
+
+        _FinalStage breakdowns(List<ReportStatsAdsRequestBreakdownsItem> breakdowns);
+
+        /**
          * <p>The ad's impressions in the hour so far. Zero when left out.</p>
          */
         _FinalStage impressions(Optional<ReportStatsAdsRequestImpressions> impressions);
@@ -159,6 +181,8 @@ public final class ReportStatsAdsRequest {
 
         private Optional<ReportStatsAdsRequestImpressions> impressions = Optional.empty();
 
+        private Optional<List<ReportStatsAdsRequestBreakdownsItem>> breakdowns = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -166,6 +190,7 @@ public final class ReportStatsAdsRequest {
         @java.lang.Override
         public Builder from(ReportStatsAdsRequest other) {
             adId(other.getAdId());
+            breakdowns(other.getBreakdowns());
             hourStartedAt(other.getHourStartedAt());
             impressions(other.getImpressions());
             spend(other.getSpend());
@@ -225,14 +250,35 @@ public final class ReportStatsAdsRequest {
             return this;
         }
 
+        /**
+         * <p>The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage breakdowns(List<ReportStatsAdsRequestBreakdownsItem> breakdowns) {
+            this.breakdowns = Optional.ofNullable(breakdowns);
+            return this;
+        }
+
+        /**
+         * <p>The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "breakdowns", nulls = Nulls.SKIP)
+        public _FinalStage breakdowns(Optional<List<ReportStatsAdsRequestBreakdownsItem>> breakdowns) {
+            this.breakdowns = breakdowns;
+            return this;
+        }
+
         @java.lang.Override
         public ReportStatsAdsRequest build() {
-            return new ReportStatsAdsRequest(adId, hourStartedAt, impressions, spend, additionalProperties);
+            return new ReportStatsAdsRequest(adId, breakdowns, hourStartedAt, impressions, spend, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("ad_id")
+                    || key.equalsIgnoreCase("breakdowns")
                     || key.equalsIgnoreCase("hour_started_at")
                     || key.equalsIgnoreCase("impressions")
                     || key.equalsIgnoreCase("spend")) {
