@@ -164,6 +164,7 @@ public final class BuildTimeSeriesRequest {
      * @return Property that splits the answer into one row for each value, such as <code>source</code>. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
      * <p>| Property | Description |
      * | --- | --- |
+     * | <code>account</code> | Business that the figures came from, prefixed <code>biz_</code>. Figures of users, and figures that came from no business, have no account. |
      * | <code>account_country</code> | Country of the account. |
      * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
      * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
@@ -342,6 +343,7 @@ public final class BuildTimeSeriesRequest {
          * <p>Property that splits the answer into one row for each value, such as <code>source</code>. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.</p>
          * <p>| Property | Description |
          * | --- | --- |
+         * | <code>account</code> | Business that the figures came from, prefixed <code>biz_</code>. Figures of users, and figures that came from no business, have no account. |
          * | <code>account_country</code> | Country of the account. |
          * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
          * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
@@ -469,6 +471,7 @@ public final class BuildTimeSeriesRequest {
          * <p>Property that splits the answer into one row for each value, such as <code>source</code>. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.</p>
          * <p>| Property | Description |
          * | --- | --- |
+         * | <code>account</code> | Business that the figures came from, prefixed <code>biz_</code>. Figures of users, and figures that came from no business, have no account. |
          * | <code>account_country</code> | Country of the account. |
          * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
          * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
@@ -493,6 +496,7 @@ public final class BuildTimeSeriesRequest {
          * <p>Property that splits the answer into one row for each value, such as <code>source</code>. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.</p>
          * <p>| Property | Description |
          * | --- | --- |
+         * | <code>account</code> | Business that the figures came from, prefixed <code>biz_</code>. Figures of users, and figures that came from no business, have no account. |
          * | <code>account_country</code> | Country of the account. |
          * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
          * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
