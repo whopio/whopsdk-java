@@ -93,7 +93,7 @@ public class AsyncShipmentsClient {
     }
 
     /**
-     * Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
+     * Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in <code>payment_ids</code>. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without <code>quantity</code> adds the units left to ship. A request with <code>quantity</code> leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose <code>id</code> is <code>null</code> can't be shipped.
      */
     public CompletableFuture<Shipment> create(CreateShipmentsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Shipment>> rawFuture = this.rawClient.create(request);
@@ -107,7 +107,7 @@ public class AsyncShipmentsClient {
     }
 
     /**
-     * Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
+     * Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in <code>payment_ids</code>. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without <code>quantity</code> adds the units left to ship. A request with <code>quantity</code> leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose <code>id</code> is <code>null</code> can't be shipped.
      */
     public CompletableFuture<Shipment> create(CreateShipmentsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Shipment>> rawFuture = this.rawClient.create(request, requestOptions);
@@ -208,7 +208,35 @@ public class AsyncShipmentsClient {
     }
 
     /**
-     * Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
+     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
+     */
+    public CompletableFuture<Shipment> update(String id) {
+        CompletableFuture<WhopApiHttpResponse<Shipment>> rawFuture = this.rawClient.update(id);
+        CompletableFuture<Shipment> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
+     */
+    public CompletableFuture<Shipment> update(String id, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Shipment>> rawFuture = this.rawClient.update(id, requestOptions);
+        CompletableFuture<Shipment> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
      */
     public CompletableFuture<Shipment> update(String id, UpdateShipmentsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Shipment>> rawFuture = this.rawClient.update(id, request);
@@ -222,7 +250,7 @@ public class AsyncShipmentsClient {
     }
 
     /**
-     * Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
+     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
      */
     public CompletableFuture<Shipment> update(
             String id, UpdateShipmentsRequest request, RequestOptions requestOptions) {

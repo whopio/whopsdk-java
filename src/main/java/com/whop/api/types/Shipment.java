@@ -36,7 +36,11 @@ public final class Shipment {
 
     private final String id;
 
-    private final String paymentId;
+    private final List<ShipmentLineItem> lineItems;
+
+    private final Optional<String> membershipId;
+
+    private final List<String> paymentIds;
 
     private final Optional<ShipmentProduct> product;
 
@@ -56,7 +60,9 @@ public final class Shipment {
             List<ShipmentCheckpoint> checkpoints,
             String createdAt,
             String id,
-            String paymentId,
+            List<ShipmentLineItem> lineItems,
+            Optional<String> membershipId,
+            List<String> paymentIds,
             Optional<ShipmentProduct> product,
             ShipmentStatus status,
             String trackingNumber,
@@ -68,7 +74,9 @@ public final class Shipment {
         this.checkpoints = checkpoints;
         this.createdAt = createdAt;
         this.id = id;
-        this.paymentId = paymentId;
+        this.lineItems = lineItems;
+        this.membershipId = membershipId;
+        this.paymentIds = paymentIds;
         this.product = product;
         this.status = status;
         this.trackingNumber = trackingNumber;
@@ -117,12 +125,25 @@ public final class Shipment {
         return id;
     }
 
+    @JsonProperty("line_items")
+    public List<ShipmentLineItem> getLineItems() {
+        return lineItems;
+    }
+
     /**
-     * @return The payment this shipment fulfills, prefixed <code>pay_</code>.
+     * @return The membership of the order this parcel ships, prefixed <code>mem_</code>. <code>null</code> when the payment has no membership.
      */
-    @JsonProperty("payment_id")
-    public String getPaymentId() {
-        return paymentId;
+    @JsonIgnore
+    public Optional<String> getMembershipId() {
+        if (membershipId == null) {
+            return Optional.empty();
+        }
+        return membershipId;
+    }
+
+    @JsonProperty("payment_ids")
+    public List<String> getPaymentIds() {
+        return paymentIds;
     }
 
     /**
@@ -175,6 +196,12 @@ public final class Shipment {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("membership_id")
+    private Optional<String> _getMembershipId() {
+        return membershipId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("product")
     private Optional<ShipmentProduct> _getProduct() {
         return product;
@@ -197,7 +224,9 @@ public final class Shipment {
                 && checkpoints.equals(other.checkpoints)
                 && createdAt.equals(other.createdAt)
                 && id.equals(other.id)
-                && paymentId.equals(other.paymentId)
+                && lineItems.equals(other.lineItems)
+                && membershipId.equals(other.membershipId)
+                && paymentIds.equals(other.paymentIds)
                 && product.equals(other.product)
                 && status.equals(other.status)
                 && trackingNumber.equals(other.trackingNumber)
@@ -213,7 +242,9 @@ public final class Shipment {
                 this.checkpoints,
                 this.createdAt,
                 this.id,
-                this.paymentId,
+                this.lineItems,
+                this.membershipId,
+                this.paymentIds,
                 this.product,
                 this.status,
                 this.trackingNumber,
@@ -250,14 +281,7 @@ public final class Shipment {
         /**
          * <p>Shipment ID, prefixed <code>ship_</code>.</p>
          */
-        PaymentIdStage id(@NotNull String id);
-    }
-
-    public interface PaymentIdStage {
-        /**
-         * <p>The payment this shipment fulfills, prefixed <code>pay_</code>.</p>
-         */
-        StatusStage paymentId(@NotNull String paymentId);
+        StatusStage id(@NotNull String id);
     }
 
     public interface StatusStage {
@@ -310,6 +334,27 @@ public final class Shipment {
 
         _FinalStage addAllCheckpoints(List<ShipmentCheckpoint> checkpoints);
 
+        _FinalStage lineItems(List<ShipmentLineItem> lineItems);
+
+        _FinalStage addLineItems(ShipmentLineItem lineItems);
+
+        _FinalStage addAllLineItems(List<ShipmentLineItem> lineItems);
+
+        /**
+         * <p>The membership of the order this parcel ships, prefixed <code>mem_</code>. <code>null</code> when the payment has no membership.</p>
+         */
+        _FinalStage membershipId(Optional<String> membershipId);
+
+        _FinalStage membershipId(String membershipId);
+
+        _FinalStage membershipId(Nullable<String> membershipId);
+
+        _FinalStage paymentIds(List<String> paymentIds);
+
+        _FinalStage addPaymentIds(String paymentIds);
+
+        _FinalStage addAllPaymentIds(List<String> paymentIds);
+
         /**
          * <p>The product bought with the payment this shipment fulfills. <code>null</code> when the payment has no product.</p>
          */
@@ -325,7 +370,6 @@ public final class Shipment {
             implements AccountIdStage,
                     CreatedAtStage,
                     IdStage,
-                    PaymentIdStage,
                     StatusStage,
                     TrackingNumberStage,
                     TrackingUrlStage,
@@ -337,8 +381,6 @@ public final class Shipment {
 
         private String id;
 
-        private String paymentId;
-
         private ShipmentStatus status;
 
         private String trackingNumber;
@@ -348,6 +390,12 @@ public final class Shipment {
         private String updatedAt;
 
         private Optional<ShipmentProduct> product = Optional.empty();
+
+        private List<String> paymentIds = new ArrayList<>();
+
+        private Optional<String> membershipId = Optional.empty();
+
+        private List<ShipmentLineItem> lineItems = new ArrayList<>();
 
         private List<ShipmentCheckpoint> checkpoints = new ArrayList<>();
 
@@ -364,7 +412,9 @@ public final class Shipment {
             checkpoints(other.getCheckpoints());
             createdAt(other.getCreatedAt());
             id(other.getId());
-            paymentId(other.getPaymentId());
+            lineItems(other.getLineItems());
+            membershipId(other.getMembershipId());
+            paymentIds(other.getPaymentIds());
             product(other.getProduct());
             status(other.getStatus());
             trackingNumber(other.getTrackingNumber());
@@ -401,19 +451,8 @@ public final class Shipment {
          */
         @java.lang.Override
         @JsonSetter("id")
-        public PaymentIdStage id(@NotNull String id) {
+        public StatusStage id(@NotNull String id) {
             this.id = Objects.requireNonNull(id, "id must not be null");
-            return this;
-        }
-
-        /**
-         * <p>The payment this shipment fulfills, prefixed <code>pay_</code>.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("payment_id")
-        public StatusStage paymentId(@NotNull String paymentId) {
-            this.paymentId = Objects.requireNonNull(paymentId, "paymentId must not be null");
             return this;
         }
 
@@ -498,6 +537,90 @@ public final class Shipment {
         }
 
         @java.lang.Override
+        public _FinalStage addAllPaymentIds(List<String> paymentIds) {
+            if (paymentIds != null) {
+                this.paymentIds.addAll(paymentIds);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addPaymentIds(String paymentIds) {
+            this.paymentIds.add(paymentIds);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "payment_ids", nulls = Nulls.SKIP)
+        public _FinalStage paymentIds(List<String> paymentIds) {
+            this.paymentIds.clear();
+            if (paymentIds != null) {
+                this.paymentIds.addAll(paymentIds);
+            }
+            return this;
+        }
+
+        /**
+         * <p>The membership of the order this parcel ships, prefixed <code>mem_</code>. <code>null</code> when the payment has no membership.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage membershipId(Nullable<String> membershipId) {
+            if (membershipId.isNull()) {
+                this.membershipId = null;
+            } else if (membershipId.isEmpty()) {
+                this.membershipId = Optional.empty();
+            } else {
+                this.membershipId = Optional.of(membershipId.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The membership of the order this parcel ships, prefixed <code>mem_</code>. <code>null</code> when the payment has no membership.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage membershipId(String membershipId) {
+            this.membershipId = Optional.ofNullable(membershipId);
+            return this;
+        }
+
+        /**
+         * <p>The membership of the order this parcel ships, prefixed <code>mem_</code>. <code>null</code> when the payment has no membership.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "membership_id", nulls = Nulls.SKIP)
+        public _FinalStage membershipId(Optional<String> membershipId) {
+            this.membershipId = membershipId;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addAllLineItems(List<ShipmentLineItem> lineItems) {
+            if (lineItems != null) {
+                this.lineItems.addAll(lineItems);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addLineItems(ShipmentLineItem lineItems) {
+            this.lineItems.add(lineItems);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "line_items", nulls = Nulls.SKIP)
+        public _FinalStage lineItems(List<ShipmentLineItem> lineItems) {
+            this.lineItems.clear();
+            if (lineItems != null) {
+                this.lineItems.addAll(lineItems);
+            }
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage addAllCheckpoints(List<ShipmentCheckpoint> checkpoints) {
             if (checkpoints != null) {
                 this.checkpoints.addAll(checkpoints);
@@ -565,7 +688,9 @@ public final class Shipment {
                     checkpoints,
                     createdAt,
                     id,
-                    paymentId,
+                    lineItems,
+                    membershipId,
+                    paymentIds,
                     product,
                     status,
                     trackingNumber,
@@ -581,7 +706,9 @@ public final class Shipment {
                     || key.equalsIgnoreCase("checkpoints")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("id")
-                    || key.equalsIgnoreCase("payment_id")
+                    || key.equalsIgnoreCase("line_items")
+                    || key.equalsIgnoreCase("membership_id")
+                    || key.equalsIgnoreCase("payment_ids")
                     || key.equalsIgnoreCase("product")
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("tracking_number")

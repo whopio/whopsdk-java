@@ -226,6 +226,9 @@ public final class ApiKeyApiVersionDate {
     public static final ApiKeyApiVersionDate TWO_THOUSAND_TWENTY_SIX1204 =
             new ApiKeyApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX1204, "2026-12-04");
 
+    public static final ApiKeyApiVersionDate TWO_THOUSAND_TWENTY_SIX12081 =
+            new ApiKeyApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX12081, "2026-12-08-1");
+
     public static final ApiKeyApiVersionDate TWO_THOUSAND_TWENTY_SIX0906 =
             new ApiKeyApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX0906, "2026-09-06");
 
@@ -584,6 +587,8 @@ public final class ApiKeyApiVersionDate {
                 return visitor.visitTwoThousandTwentySix11041();
             case TWO_THOUSAND_TWENTY_SIX1204:
                 return visitor.visitTwoThousandTwentySix1204();
+            case TWO_THOUSAND_TWENTY_SIX12081:
+                return visitor.visitTwoThousandTwentySix12081();
             case TWO_THOUSAND_TWENTY_SIX0906:
                 return visitor.visitTwoThousandTwentySix0906();
             case TWO_THOUSAND_TWENTY_SIX1113:
@@ -859,6 +864,8 @@ public final class ApiKeyApiVersionDate {
                 return TWO_THOUSAND_TWENTY_SIX11041;
             case "2026-12-04":
                 return TWO_THOUSAND_TWENTY_SIX1204;
+            case "2026-12-08-1":
+                return TWO_THOUSAND_TWENTY_SIX12081;
             case "2026-09-06":
                 return TWO_THOUSAND_TWENTY_SIX0906;
             case "2026-11-13":
@@ -1251,6 +1258,8 @@ public final class ApiKeyApiVersionDate {
 
         TWO_THOUSAND_TWENTY_SIX1208,
 
+        TWO_THOUSAND_TWENTY_SIX12081,
+
         UNKNOWN
     }
 
@@ -1520,6 +1529,8 @@ public final class ApiKeyApiVersionDate {
         T visitTwoThousandTwentySix1207();
 
         T visitTwoThousandTwentySix1208();
+
+        T visitTwoThousandTwentySix12081();
 
         T visitUnknown(String unknownType);
     }

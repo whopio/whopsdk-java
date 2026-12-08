@@ -226,6 +226,9 @@ public final class CreateApiKeysRequestApiVersionDate {
     public static final CreateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX1204 =
             new CreateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX1204, "2026-12-04");
 
+    public static final CreateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX12081 =
+            new CreateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX12081, "2026-12-08-1");
+
     public static final CreateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX0906 =
             new CreateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX0906, "2026-09-06");
 
@@ -585,6 +588,8 @@ public final class CreateApiKeysRequestApiVersionDate {
                 return visitor.visitTwoThousandTwentySix11041();
             case TWO_THOUSAND_TWENTY_SIX1204:
                 return visitor.visitTwoThousandTwentySix1204();
+            case TWO_THOUSAND_TWENTY_SIX12081:
+                return visitor.visitTwoThousandTwentySix12081();
             case TWO_THOUSAND_TWENTY_SIX0906:
                 return visitor.visitTwoThousandTwentySix0906();
             case TWO_THOUSAND_TWENTY_SIX1113:
@@ -860,6 +865,8 @@ public final class CreateApiKeysRequestApiVersionDate {
                 return TWO_THOUSAND_TWENTY_SIX11041;
             case "2026-12-04":
                 return TWO_THOUSAND_TWENTY_SIX1204;
+            case "2026-12-08-1":
+                return TWO_THOUSAND_TWENTY_SIX12081;
             case "2026-09-06":
                 return TWO_THOUSAND_TWENTY_SIX0906;
             case "2026-11-13":
@@ -1252,6 +1259,8 @@ public final class CreateApiKeysRequestApiVersionDate {
 
         TWO_THOUSAND_TWENTY_SIX1208,
 
+        TWO_THOUSAND_TWENTY_SIX12081,
+
         UNKNOWN
     }
 
@@ -1521,6 +1530,8 @@ public final class CreateApiKeysRequestApiVersionDate {
         T visitTwoThousandTwentySix1207();
 
         T visitTwoThousandTwentySix1208();
+
+        T visitTwoThousandTwentySix12081();
 
         T visitUnknown(String unknownType);
     }

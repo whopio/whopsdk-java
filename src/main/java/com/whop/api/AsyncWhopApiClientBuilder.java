@@ -37,7 +37,7 @@ public class AsyncWhopApiClientBuilder {
 
     private String token = null;
 
-    private String apiVersionDate = "2026-12-08";
+    private String apiVersionDate = "2026-12-08-1";
 
     private String idempotencyKey = null;
 
