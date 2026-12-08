@@ -40,6 +40,8 @@ public final class Membership {
 
     private final Optional<String> cancellationReason;
 
+    private final Optional<String> cancelsAt;
+
     private final Optional<MembershipCollectionMethod> collectionMethod;
 
     private final String createdAt;
@@ -104,6 +106,7 @@ public final class Membership {
             Optional<MembershipCancelOption> cancelOption,
             Optional<String> canceledAt,
             Optional<String> cancellationReason,
+            Optional<String> cancelsAt,
             Optional<MembershipCollectionMethod> collectionMethod,
             String createdAt,
             Optional<String> currentPeriodEnd,
@@ -139,6 +142,7 @@ public final class Membership {
         this.cancelOption = cancelOption;
         this.canceledAt = canceledAt;
         this.cancellationReason = cancellationReason;
+        this.cancelsAt = cancelsAt;
         this.collectionMethod = collectionMethod;
         this.createdAt = createdAt;
         this.currentPeriodEnd = currentPeriodEnd;
@@ -238,6 +242,17 @@ public final class Membership {
             return Optional.empty();
         }
         return cancellationReason;
+    }
+
+    /**
+     * @return The date after which the membership stops renewing, as an ISO 8601 timestamp. Renewals due before it still charge, and the membership cancels at the first renewal on or after it. A membership that also has <code>cancel_at_period_end</code> set ends at the end of the current period instead, and the date applies again if that cancellation is reversed. <code>null</code> when no date is set.
+     */
+    @JsonIgnore
+    public Optional<String> getCancelsAt() {
+        if (cancelsAt == null) {
+            return Optional.empty();
+        }
+        return cancelsAt;
     }
 
     /**
@@ -538,6 +553,12 @@ public final class Membership {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("cancels_at")
+    private Optional<String> _getCancelsAt() {
+        return cancelsAt;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("collection_method")
     private Optional<MembershipCollectionMethod> _getCollectionMethod() {
         return collectionMethod;
@@ -664,6 +685,7 @@ public final class Membership {
                 && cancelOption.equals(other.cancelOption)
                 && canceledAt.equals(other.canceledAt)
                 && cancellationReason.equals(other.cancellationReason)
+                && cancelsAt.equals(other.cancelsAt)
                 && collectionMethod.equals(other.collectionMethod)
                 && createdAt.equals(other.createdAt)
                 && currentPeriodEnd.equals(other.currentPeriodEnd)
@@ -703,6 +725,7 @@ public final class Membership {
                 this.cancelOption,
                 this.canceledAt,
                 this.cancellationReason,
+                this.cancelsAt,
                 this.collectionMethod,
                 this.createdAt,
                 this.currentPeriodEnd,
@@ -864,6 +887,15 @@ public final class Membership {
         _FinalStage cancellationReason(String cancellationReason);
 
         _FinalStage cancellationReason(Nullable<String> cancellationReason);
+
+        /**
+         * <p>The date after which the membership stops renewing, as an ISO 8601 timestamp. Renewals due before it still charge, and the membership cancels at the first renewal on or after it. A membership that also has <code>cancel_at_period_end</code> set ends at the end of the current period instead, and the date applies again if that cancellation is reversed. <code>null</code> when no date is set.</p>
+         */
+        _FinalStage cancelsAt(Optional<String> cancelsAt);
+
+        _FinalStage cancelsAt(String cancelsAt);
+
+        _FinalStage cancelsAt(Nullable<String> cancelsAt);
 
         /**
          * <p>How renewals are collected. <code>charge_automatically</code> charges the saved payment method each period; <code>send_invoice</code> emails the buyer an invoice each period. <code>null</code> when not set.</p>
@@ -1105,6 +1137,8 @@ public final class Membership {
 
         private Optional<MembershipCollectionMethod> collectionMethod = Optional.empty();
 
+        private Optional<String> cancelsAt = Optional.empty();
+
         private Optional<String> cancellationReason = Optional.empty();
 
         private Optional<String> canceledAt = Optional.empty();
@@ -1128,6 +1162,7 @@ public final class Membership {
             cancelOption(other.getCancelOption());
             canceledAt(other.getCanceledAt());
             cancellationReason(other.getCancellationReason());
+            cancelsAt(other.getCancelsAt());
             collectionMethod(other.getCollectionMethod());
             createdAt(other.getCreatedAt());
             currentPeriodEnd(other.getCurrentPeriodEnd());
@@ -1941,6 +1976,42 @@ public final class Membership {
         }
 
         /**
+         * <p>The date after which the membership stops renewing, as an ISO 8601 timestamp. Renewals due before it still charge, and the membership cancels at the first renewal on or after it. A membership that also has <code>cancel_at_period_end</code> set ends at the end of the current period instead, and the date applies again if that cancellation is reversed. <code>null</code> when no date is set.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cancelsAt(Nullable<String> cancelsAt) {
+            if (cancelsAt.isNull()) {
+                this.cancelsAt = null;
+            } else if (cancelsAt.isEmpty()) {
+                this.cancelsAt = Optional.empty();
+            } else {
+                this.cancelsAt = Optional.of(cancelsAt.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The date after which the membership stops renewing, as an ISO 8601 timestamp. Renewals due before it still charge, and the membership cancels at the first renewal on or after it. A membership that also has <code>cancel_at_period_end</code> set ends at the end of the current period instead, and the date applies again if that cancellation is reversed. <code>null</code> when no date is set.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cancelsAt(String cancelsAt) {
+            this.cancelsAt = Optional.ofNullable(cancelsAt);
+            return this;
+        }
+
+        /**
+         * <p>The date after which the membership stops renewing, as an ISO 8601 timestamp. Renewals due before it still charge, and the membership cancels at the first renewal on or after it. A membership that also has <code>cancel_at_period_end</code> set ends at the end of the current period instead, and the date applies again if that cancellation is reversed. <code>null</code> when no date is set.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "cancels_at", nulls = Nulls.SKIP)
+        public _FinalStage cancelsAt(Optional<String> cancelsAt) {
+            this.cancelsAt = cancelsAt;
+            return this;
+        }
+
+        /**
          * <p>Free-text explanation provided when canceling. <code>null</code> when no reason was provided.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -2130,6 +2201,7 @@ public final class Membership {
                     cancelOption,
                     canceledAt,
                     cancellationReason,
+                    cancelsAt,
                     collectionMethod,
                     createdAt,
                     currentPeriodEnd,
@@ -2169,6 +2241,7 @@ public final class Membership {
                     || key.equalsIgnoreCase("cancel_option")
                     || key.equalsIgnoreCase("canceled_at")
                     || key.equalsIgnoreCase("cancellation_reason")
+                    || key.equalsIgnoreCase("cancels_at")
                     || key.equalsIgnoreCase("collection_method")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("current_period_end")

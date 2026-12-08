@@ -5,12 +5,15 @@ package com.whop.api.resources.memberships.requests;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.whop.api.core.Nullable;
+import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -25,6 +28,8 @@ public final class UpdateMembershipsRequest {
 
     private final Optional<Boolean> cancelAtPeriodEnd;
 
+    private final Optional<OffsetDateTime> cancelsAt;
+
     private final Optional<OffsetDateTime> currentPeriodEnd;
 
     private final Optional<Map<String, Object>> metadata;
@@ -38,6 +43,7 @@ public final class UpdateMembershipsRequest {
     private UpdateMembershipsRequest(
             Optional<Integer> billingPeriodDays,
             Optional<Boolean> cancelAtPeriodEnd,
+            Optional<OffsetDateTime> cancelsAt,
             Optional<OffsetDateTime> currentPeriodEnd,
             Optional<Map<String, Object>> metadata,
             Optional<String> paymentMethodId,
@@ -45,6 +51,7 @@ public final class UpdateMembershipsRequest {
             Map<String, Object> additionalProperties) {
         this.billingPeriodDays = billingPeriodDays;
         this.cancelAtPeriodEnd = cancelAtPeriodEnd;
+        this.cancelsAt = cancelsAt;
         this.currentPeriodEnd = currentPeriodEnd;
         this.metadata = metadata;
         this.paymentMethodId = paymentMethodId;
@@ -66,6 +73,17 @@ public final class UpdateMembershipsRequest {
     @JsonProperty("cancel_at_period_end")
     public Optional<Boolean> getCancelAtPeriodEnd() {
         return cancelAtPeriodEnd;
+    }
+
+    /**
+     * @return The date after which the membership stops renewing, as an ISO 8601 timestamp. Renewals due before it still charge, and the membership cancels at the first renewal on or after it. It must be in the future. Pass <code>null</code> to remove the date. Only for active, trialing, or past-due renewing memberships billed by Whop that are not already canceling at period end. Canceling at period end later ends the membership sooner and keeps the date, which applies again if that cancellation is reversed. Requires the <code>member:manage</code> permission. Cannot be combined with <code>cancel_at_period_end</code>.
+     */
+    @JsonIgnore
+    public Optional<OffsetDateTime> getCancelsAt() {
+        if (cancelsAt == null) {
+            return Optional.empty();
+        }
+        return cancelsAt;
     }
 
     /**
@@ -100,6 +118,12 @@ public final class UpdateMembershipsRequest {
         return renewalPrice;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("cancels_at")
+    private Optional<OffsetDateTime> _getCancelsAt() {
+        return cancelsAt;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -114,6 +138,7 @@ public final class UpdateMembershipsRequest {
     private boolean equalTo(UpdateMembershipsRequest other) {
         return billingPeriodDays.equals(other.billingPeriodDays)
                 && cancelAtPeriodEnd.equals(other.cancelAtPeriodEnd)
+                && cancelsAt.equals(other.cancelsAt)
                 && currentPeriodEnd.equals(other.currentPeriodEnd)
                 && metadata.equals(other.metadata)
                 && paymentMethodId.equals(other.paymentMethodId)
@@ -125,6 +150,7 @@ public final class UpdateMembershipsRequest {
         return Objects.hash(
                 this.billingPeriodDays,
                 this.cancelAtPeriodEnd,
+                this.cancelsAt,
                 this.currentPeriodEnd,
                 this.metadata,
                 this.paymentMethodId,
@@ -146,6 +172,8 @@ public final class UpdateMembershipsRequest {
 
         private Optional<Boolean> cancelAtPeriodEnd = Optional.empty();
 
+        private Optional<OffsetDateTime> cancelsAt = Optional.empty();
+
         private Optional<OffsetDateTime> currentPeriodEnd = Optional.empty();
 
         private Optional<Map<String, Object>> metadata = Optional.empty();
@@ -161,6 +189,7 @@ public final class UpdateMembershipsRequest {
         public Builder from(UpdateMembershipsRequest other) {
             billingPeriodDays(other.getBillingPeriodDays());
             cancelAtPeriodEnd(other.getCancelAtPeriodEnd());
+            cancelsAt(other.getCancelsAt());
             currentPeriodEnd(other.getCurrentPeriodEnd());
             metadata(other.getMetadata());
             paymentMethodId(other.getPaymentMethodId());
@@ -193,6 +222,31 @@ public final class UpdateMembershipsRequest {
 
         public Builder cancelAtPeriodEnd(Boolean cancelAtPeriodEnd) {
             this.cancelAtPeriodEnd = Optional.ofNullable(cancelAtPeriodEnd);
+            return this;
+        }
+
+        /**
+         * <p>The date after which the membership stops renewing, as an ISO 8601 timestamp. Renewals due before it still charge, and the membership cancels at the first renewal on or after it. It must be in the future. Pass <code>null</code> to remove the date. Only for active, trialing, or past-due renewing memberships billed by Whop that are not already canceling at period end. Canceling at period end later ends the membership sooner and keeps the date, which applies again if that cancellation is reversed. Requires the <code>member:manage</code> permission. Cannot be combined with <code>cancel_at_period_end</code>.</p>
+         */
+        @JsonSetter(value = "cancels_at", nulls = Nulls.SKIP)
+        public Builder cancelsAt(Optional<OffsetDateTime> cancelsAt) {
+            this.cancelsAt = cancelsAt;
+            return this;
+        }
+
+        public Builder cancelsAt(OffsetDateTime cancelsAt) {
+            this.cancelsAt = Optional.ofNullable(cancelsAt);
+            return this;
+        }
+
+        public Builder cancelsAt(Nullable<OffsetDateTime> cancelsAt) {
+            if (cancelsAt.isNull()) {
+                this.cancelsAt = null;
+            } else if (cancelsAt.isEmpty()) {
+                this.cancelsAt = Optional.empty();
+            } else {
+                this.cancelsAt = Optional.of(cancelsAt.get());
+            }
             return this;
         }
 
@@ -256,6 +310,7 @@ public final class UpdateMembershipsRequest {
             return new UpdateMembershipsRequest(
                     billingPeriodDays,
                     cancelAtPeriodEnd,
+                    cancelsAt,
                     currentPeriodEnd,
                     metadata,
                     paymentMethodId,
@@ -267,6 +322,7 @@ public final class UpdateMembershipsRequest {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("billing_period_days")
                     || key.equalsIgnoreCase("cancel_at_period_end")
+                    || key.equalsIgnoreCase("cancels_at")
                     || key.equalsIgnoreCase("current_period_end")
                     || key.equalsIgnoreCase("metadata")
                     || key.equalsIgnoreCase("payment_method_id")
