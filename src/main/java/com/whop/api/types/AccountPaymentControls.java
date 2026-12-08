@@ -30,6 +30,8 @@ public final class AccountPaymentControls {
 
     private final Optional<Double> disputeAlertFeeUsd;
 
+    private final Optional<AccountDisputeInsurance> disputeInsurance;
+
     private final boolean enforce3Ds;
 
     private final boolean financingDisabled;
@@ -57,6 +59,7 @@ public final class AccountPaymentControls {
     private AccountPaymentControls(
             AccountDisputeAlertAutoRefundControl disputeAlertAutoRefund,
             Optional<Double> disputeAlertFeeUsd,
+            Optional<AccountDisputeInsurance> disputeInsurance,
             boolean enforce3Ds,
             boolean financingDisabled,
             double highRiskProcessingFeePercentage,
@@ -71,6 +74,7 @@ public final class AccountPaymentControls {
             Map<String, Object> additionalProperties) {
         this.disputeAlertAutoRefund = disputeAlertAutoRefund;
         this.disputeAlertFeeUsd = disputeAlertFeeUsd;
+        this.disputeInsurance = disputeInsurance;
         this.enforce3Ds = enforce3Ds;
         this.financingDisabled = financingDisabled;
         this.highRiskProcessingFeePercentage = highRiskProcessingFeePercentage;
@@ -102,6 +106,17 @@ public final class AccountPaymentControls {
             return Optional.empty();
         }
         return disputeAlertFeeUsd;
+    }
+
+    /**
+     * @return The account's dispute insurance. Enroll or leave with <code>dispute_insurance</code> on <code>PATCH /accounts/{id}/preferences</code>. <code>null</code> when dispute insurance is not available to the account.
+     */
+    @JsonIgnore
+    public Optional<AccountDisputeInsurance> getDisputeInsurance() {
+        if (disputeInsurance == null) {
+            return Optional.empty();
+        }
+        return disputeInsurance;
     }
 
     /**
@@ -196,6 +211,12 @@ public final class AccountPaymentControls {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("dispute_insurance")
+    private Optional<AccountDisputeInsurance> _getDisputeInsurance() {
+        return disputeInsurance;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("undated_pending_reason")
     private Optional<AccountPaymentControlsUndatedPendingReason> _getUndatedPendingReason() {
         return undatedPendingReason;
@@ -215,6 +236,7 @@ public final class AccountPaymentControls {
     private boolean equalTo(AccountPaymentControls other) {
         return disputeAlertAutoRefund.equals(other.disputeAlertAutoRefund)
                 && disputeAlertFeeUsd.equals(other.disputeAlertFeeUsd)
+                && disputeInsurance.equals(other.disputeInsurance)
                 && enforce3Ds == other.enforce3Ds
                 && financingDisabled == other.financingDisabled
                 && highRiskProcessingFeePercentage == other.highRiskProcessingFeePercentage
@@ -233,6 +255,7 @@ public final class AccountPaymentControls {
         return Objects.hash(
                 this.disputeAlertAutoRefund,
                 this.disputeAlertFeeUsd,
+                this.disputeInsurance,
                 this.enforce3Ds,
                 this.financingDisabled,
                 this.highRiskProcessingFeePercentage,
@@ -337,6 +360,15 @@ public final class AccountPaymentControls {
 
         _FinalStage disputeAlertFeeUsd(Nullable<Double> disputeAlertFeeUsd);
 
+        /**
+         * <p>The account's dispute insurance. Enroll or leave with <code>dispute_insurance</code> on <code>PATCH /accounts/{id}/preferences</code>. <code>null</code> when dispute insurance is not available to the account.</p>
+         */
+        _FinalStage disputeInsurance(Optional<AccountDisputeInsurance> disputeInsurance);
+
+        _FinalStage disputeInsurance(AccountDisputeInsurance disputeInsurance);
+
+        _FinalStage disputeInsurance(Nullable<AccountDisputeInsurance> disputeInsurance);
+
         _FinalStage paymentMethodWarnings(List<Map<String, Object>> paymentMethodWarnings);
 
         _FinalStage addPaymentMethodWarnings(Map<String, Object> paymentMethodWarnings);
@@ -398,6 +430,8 @@ public final class AccountPaymentControls {
 
         private List<Map<String, Object>> paymentMethodWarnings = new ArrayList<>();
 
+        private Optional<AccountDisputeInsurance> disputeInsurance = Optional.empty();
+
         private Optional<Double> disputeAlertFeeUsd = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -408,6 +442,7 @@ public final class AccountPaymentControls {
         public Builder from(AccountPaymentControls other) {
             disputeAlertAutoRefund(other.getDisputeAlertAutoRefund());
             disputeAlertFeeUsd(other.getDisputeAlertFeeUsd());
+            disputeInsurance(other.getDisputeInsurance());
             enforce3Ds(other.getEnforce3Ds());
             financingDisabled(other.getFinancingDisabled());
             highRiskProcessingFeePercentage(other.getHighRiskProcessingFeePercentage());
@@ -616,6 +651,42 @@ public final class AccountPaymentControls {
         }
 
         /**
+         * <p>The account's dispute insurance. Enroll or leave with <code>dispute_insurance</code> on <code>PATCH /accounts/{id}/preferences</code>. <code>null</code> when dispute insurance is not available to the account.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage disputeInsurance(Nullable<AccountDisputeInsurance> disputeInsurance) {
+            if (disputeInsurance.isNull()) {
+                this.disputeInsurance = null;
+            } else if (disputeInsurance.isEmpty()) {
+                this.disputeInsurance = Optional.empty();
+            } else {
+                this.disputeInsurance = Optional.of(disputeInsurance.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The account's dispute insurance. Enroll or leave with <code>dispute_insurance</code> on <code>PATCH /accounts/{id}/preferences</code>. <code>null</code> when dispute insurance is not available to the account.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage disputeInsurance(AccountDisputeInsurance disputeInsurance) {
+            this.disputeInsurance = Optional.ofNullable(disputeInsurance);
+            return this;
+        }
+
+        /**
+         * <p>The account's dispute insurance. Enroll or leave with <code>dispute_insurance</code> on <code>PATCH /accounts/{id}/preferences</code>. <code>null</code> when dispute insurance is not available to the account.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "dispute_insurance", nulls = Nulls.SKIP)
+        public _FinalStage disputeInsurance(Optional<AccountDisputeInsurance> disputeInsurance) {
+            this.disputeInsurance = disputeInsurance;
+            return this;
+        }
+
+        /**
          * <p>Fee charged for each dispute alert in USD. <code>null</code> when unavailable.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -656,6 +727,7 @@ public final class AccountPaymentControls {
             return new AccountPaymentControls(
                     disputeAlertAutoRefund,
                     disputeAlertFeeUsd,
+                    disputeInsurance,
                     enforce3Ds,
                     financingDisabled,
                     highRiskProcessingFeePercentage,
@@ -674,6 +746,7 @@ public final class AccountPaymentControls {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("dispute_alert_auto_refund")
                     || key.equalsIgnoreCase("dispute_alert_fee_usd")
+                    || key.equalsIgnoreCase("dispute_insurance")
                     || key.equalsIgnoreCase("enforce_3ds")
                     || key.equalsIgnoreCase("financing_disabled")
                     || key.equalsIgnoreCase("high_risk_processing_fee_percentage")

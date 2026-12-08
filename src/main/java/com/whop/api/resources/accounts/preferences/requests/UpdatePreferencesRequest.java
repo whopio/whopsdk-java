@@ -22,7 +22,7 @@ import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesReques
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestAppleIapFeePayer;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestCardSurcharge;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestCustomerTracking;
-import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestDisputeInsuranceStatus;
+import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestDisputeInsurance;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestEconomicIntelligenceDurationKey;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestFeedbackOptionsItem;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestMerchantOfRecord;
@@ -66,7 +66,7 @@ public final class UpdatePreferencesRequest {
 
     private final Optional<Boolean> disputeFighterEnabled;
 
-    private final Optional<UpdatePreferencesRequestDisputeInsuranceStatus> disputeInsuranceStatus;
+    private final Optional<UpdatePreferencesRequestDisputeInsurance> disputeInsurance;
 
     private final Optional<Boolean> economicIntelligenceAutoRenew;
 
@@ -111,7 +111,7 @@ public final class UpdatePreferencesRequest {
             Optional<Boolean> coversSubaccountNegativeBalances,
             Optional<UpdatePreferencesRequestCustomerTracking> customerTracking,
             Optional<Boolean> disputeFighterEnabled,
-            Optional<UpdatePreferencesRequestDisputeInsuranceStatus> disputeInsuranceStatus,
+            Optional<UpdatePreferencesRequestDisputeInsurance> disputeInsurance,
             Optional<Boolean> economicIntelligenceAutoRenew,
             Optional<UpdatePreferencesRequestEconomicIntelligenceDurationKey> economicIntelligenceDurationKey,
             Optional<Boolean> failedPaymentEmails,
@@ -140,7 +140,7 @@ public final class UpdatePreferencesRequest {
         this.coversSubaccountNegativeBalances = coversSubaccountNegativeBalances;
         this.customerTracking = customerTracking;
         this.disputeFighterEnabled = disputeFighterEnabled;
-        this.disputeInsuranceStatus = disputeInsuranceStatus;
+        this.disputeInsurance = disputeInsurance;
         this.economicIntelligenceAutoRenew = economicIntelligenceAutoRenew;
         this.economicIntelligenceDurationKey = economicIntelligenceDurationKey;
         this.failedPaymentEmails = failedPaymentEmails;
@@ -273,11 +273,11 @@ public final class UpdatePreferencesRequest {
     }
 
     /**
-     * @return Set it to <code>training</code> to enroll the account in dispute insurance and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Any other value is rejected. Not available to all accounts yet. Whop describes the business to the insurer from what it already knows about it. Requires the <code>payment:dispute</code> scope on your API key.
+     * @return The account's dispute insurance. Not available to all accounts yet. Requires the <code>payment:dispute</code> scope on your API key.
      */
-    @JsonProperty("dispute_insurance_status")
-    public Optional<UpdatePreferencesRequestDisputeInsuranceStatus> getDisputeInsuranceStatus() {
-        return disputeInsuranceStatus;
+    @JsonProperty("dispute_insurance")
+    public Optional<UpdatePreferencesRequestDisputeInsurance> getDisputeInsurance() {
+        return disputeInsurance;
     }
 
     /**
@@ -425,7 +425,7 @@ public final class UpdatePreferencesRequest {
                 && coversSubaccountNegativeBalances.equals(other.coversSubaccountNegativeBalances)
                 && customerTracking.equals(other.customerTracking)
                 && disputeFighterEnabled.equals(other.disputeFighterEnabled)
-                && disputeInsuranceStatus.equals(other.disputeInsuranceStatus)
+                && disputeInsurance.equals(other.disputeInsurance)
                 && economicIntelligenceAutoRenew.equals(other.economicIntelligenceAutoRenew)
                 && economicIntelligenceDurationKey.equals(other.economicIntelligenceDurationKey)
                 && failedPaymentEmails.equals(other.failedPaymentEmails)
@@ -458,7 +458,7 @@ public final class UpdatePreferencesRequest {
                 this.coversSubaccountNegativeBalances,
                 this.customerTracking,
                 this.disputeFighterEnabled,
-                this.disputeInsuranceStatus,
+                this.disputeInsurance,
                 this.economicIntelligenceAutoRenew,
                 this.economicIntelligenceDurationKey,
                 this.failedPaymentEmails,
@@ -515,7 +515,7 @@ public final class UpdatePreferencesRequest {
 
         private Optional<Boolean> disputeFighterEnabled = Optional.empty();
 
-        private Optional<UpdatePreferencesRequestDisputeInsuranceStatus> disputeInsuranceStatus = Optional.empty();
+        private Optional<UpdatePreferencesRequestDisputeInsurance> disputeInsurance = Optional.empty();
 
         private Optional<Boolean> economicIntelligenceAutoRenew = Optional.empty();
 
@@ -565,7 +565,7 @@ public final class UpdatePreferencesRequest {
             coversSubaccountNegativeBalances(other.getCoversSubaccountNegativeBalances());
             customerTracking(other.getCustomerTracking());
             disputeFighterEnabled(other.getDisputeFighterEnabled());
-            disputeInsuranceStatus(other.getDisputeInsuranceStatus());
+            disputeInsurance(other.getDisputeInsurance());
             economicIntelligenceAutoRenew(other.getEconomicIntelligenceAutoRenew());
             economicIntelligenceDurationKey(other.getEconomicIntelligenceDurationKey());
             failedPaymentEmails(other.getFailedPaymentEmails());
@@ -794,17 +794,16 @@ public final class UpdatePreferencesRequest {
         }
 
         /**
-         * <p>Set it to <code>training</code> to enroll the account in dispute insurance and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Any other value is rejected. Not available to all accounts yet. Whop describes the business to the insurer from what it already knows about it. Requires the <code>payment:dispute</code> scope on your API key.</p>
+         * <p>The account's dispute insurance. Not available to all accounts yet. Requires the <code>payment:dispute</code> scope on your API key.</p>
          */
-        @JsonSetter(value = "dispute_insurance_status", nulls = Nulls.SKIP)
-        public Builder disputeInsuranceStatus(
-                Optional<UpdatePreferencesRequestDisputeInsuranceStatus> disputeInsuranceStatus) {
-            this.disputeInsuranceStatus = disputeInsuranceStatus;
+        @JsonSetter(value = "dispute_insurance", nulls = Nulls.SKIP)
+        public Builder disputeInsurance(Optional<UpdatePreferencesRequestDisputeInsurance> disputeInsurance) {
+            this.disputeInsurance = disputeInsurance;
             return this;
         }
 
-        public Builder disputeInsuranceStatus(UpdatePreferencesRequestDisputeInsuranceStatus disputeInsuranceStatus) {
-            this.disputeInsuranceStatus = Optional.ofNullable(disputeInsuranceStatus);
+        public Builder disputeInsurance(UpdatePreferencesRequestDisputeInsurance disputeInsurance) {
+            this.disputeInsurance = Optional.ofNullable(disputeInsurance);
             return this;
         }
 
@@ -1024,7 +1023,7 @@ public final class UpdatePreferencesRequest {
                     coversSubaccountNegativeBalances,
                     customerTracking,
                     disputeFighterEnabled,
-                    disputeInsuranceStatus,
+                    disputeInsurance,
                     economicIntelligenceAutoRenew,
                     economicIntelligenceDurationKey,
                     failedPaymentEmails,
@@ -1057,7 +1056,7 @@ public final class UpdatePreferencesRequest {
                     || key.equalsIgnoreCase("covers_subaccount_negative_balances")
                     || key.equalsIgnoreCase("customer_tracking")
                     || key.equalsIgnoreCase("dispute_fighter_enabled")
-                    || key.equalsIgnoreCase("dispute_insurance_status")
+                    || key.equalsIgnoreCase("dispute_insurance")
                     || key.equalsIgnoreCase("economic_intelligence_auto_renew")
                     || key.equalsIgnoreCase("economic_intelligence_duration_key")
                     || key.equalsIgnoreCase("failed_payment_emails")

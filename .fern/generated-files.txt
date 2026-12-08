@@ -192,7 +192,6 @@ src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferen
 src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseAdsTripleWhaleIntegration.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseAdsTripleWhaleIntegrationStatus.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseAppleIapFeePayer.java
-src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseDisputeInsuranceStatus.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseEconomicIntelligenceOffersItem.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseEconomicIntelligenceOffersItemDurationUnit.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/RetrievePreferencesResponseEconomicIntelligenceOffersItemKey.java
@@ -216,7 +215,7 @@ src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreference
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestAppleIapFeePayer.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestCardSurcharge.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestCustomerTracking.java
-src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestDisputeInsuranceStatus.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestDisputeInsurance.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestEconomicIntelligenceDurationKey.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestFeedbackOptionsItem.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestFeedbackOptionsItemCategory.java
@@ -245,7 +244,6 @@ src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreference
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseAdsTripleWhaleIntegration.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseAdsTripleWhaleIntegrationStatus.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseAppleIapFeePayer.java
-src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseDisputeInsuranceStatus.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseEconomicIntelligenceOffersItem.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseEconomicIntelligenceOffersItemDurationUnit.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesResponseEconomicIntelligenceOffersItemKey.java
@@ -3476,6 +3474,8 @@ src/main/java/com/whop/api/types/AccountCoveredPayoutFees.java
 src/main/java/com/whop/api/types/AccountCustomerTracking.java
 src/main/java/com/whop/api/types/AccountCustomerTrackingButtonTextColor.java
 src/main/java/com/whop/api/types/AccountDisputeAlertAutoRefundControl.java
+src/main/java/com/whop/api/types/AccountDisputeInsurance.java
+src/main/java/com/whop/api/types/AccountDisputeInsuranceStatus.java
 src/main/java/com/whop/api/types/AccountEconomicIntelligenceOffer.java
 src/main/java/com/whop/api/types/AccountEconomicIntelligenceOfferDurationUnit.java
 src/main/java/com/whop/api/types/AccountEconomicIntelligenceOfferKey.java
@@ -3513,7 +3513,6 @@ src/main/java/com/whop/api/types/AccountPaymentControlsRestrictedPaymentMethodsI
 src/main/java/com/whop/api/types/AccountPaymentControlsUndatedPendingReason.java
 src/main/java/com/whop/api/types/AccountPreferences.java
 src/main/java/com/whop/api/types/AccountPreferencesAppleIapFeePayer.java
-src/main/java/com/whop/api/types/AccountPreferencesDisputeInsuranceStatus.java
 src/main/java/com/whop/api/types/AccountPreferencesMerchantOfRecord.java
 src/main/java/com/whop/api/types/AccountPreferencesPreferredSettlementCurrency.java
 src/main/java/com/whop/api/types/AccountPreferencesSubscriptionFailureBehavior.java
