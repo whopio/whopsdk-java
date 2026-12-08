@@ -45,6 +45,8 @@ public final class AccountPreferences {
 
     private final boolean cancellationEmails;
 
+    private final boolean cardPresentEnabled;
+
     private final CardSurchargePreferences cardSurcharge;
 
     private final boolean cardsAutoTopUp;
@@ -115,6 +117,7 @@ public final class AccountPreferences {
             AccountAffiliateProgram affiliateProgram,
             AccountPreferencesAppleIapFeePayer appleIapFeePayer,
             boolean cancellationEmails,
+            boolean cardPresentEnabled,
             CardSurchargePreferences cardSurcharge,
             boolean cardsAutoTopUp,
             boolean cardsNotifications,
@@ -154,6 +157,7 @@ public final class AccountPreferences {
         this.affiliateProgram = affiliateProgram;
         this.appleIapFeePayer = appleIapFeePayer;
         this.cancellationEmails = cancellationEmails;
+        this.cardPresentEnabled = cardPresentEnabled;
         this.cardSurcharge = cardSurcharge;
         this.cardsAutoTopUp = cardsAutoTopUp;
         this.cardsNotifications = cardsNotifications;
@@ -256,6 +260,14 @@ public final class AccountPreferences {
     @JsonProperty("cancellation_emails")
     public boolean getCancellationEmails() {
         return cancellationEmails;
+    }
+
+    /**
+     * @return Whether Tap to Pay is on for the account. Set it to <code>true</code> to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay <code>false</code> when Whop does not offer Tap to Pay to the account. Setting it to <code>false</code> is not supported and returns a <code>400</code>. Read <code>capabilities.accept_card_present_payments</code> on the account for the status of in-person payments.
+     */
+    @JsonProperty("card_present_enabled")
+    public boolean getCardPresentEnabled() {
+        return cardPresentEnabled;
     }
 
     /**
@@ -619,6 +631,7 @@ public final class AccountPreferences {
                 && affiliateProgram.equals(other.affiliateProgram)
                 && appleIapFeePayer.equals(other.appleIapFeePayer)
                 && cancellationEmails == other.cancellationEmails
+                && cardPresentEnabled == other.cardPresentEnabled
                 && cardSurcharge.equals(other.cardSurcharge)
                 && cardsAutoTopUp == other.cardsAutoTopUp
                 && cardsNotifications == other.cardsNotifications
@@ -662,6 +675,7 @@ public final class AccountPreferences {
                 this.affiliateProgram,
                 this.appleIapFeePayer,
                 this.cancellationEmails,
+                this.cardPresentEnabled,
                 this.cardSurcharge,
                 this.cardsAutoTopUp,
                 this.cardsNotifications,
@@ -736,7 +750,14 @@ public final class AccountPreferences {
         /**
          * <p>Whether Whop emails members when their membership is canceled or terminated. <code>true</code> by default. Set it to <code>false</code> to stop these emails while keeping the account's other customer emails. They also stop while the account's <code>send_customer_emails</code> is <code>false</code>.</p>
          */
-        CardSurchargeStage cancellationEmails(boolean cancellationEmails);
+        CardPresentEnabledStage cancellationEmails(boolean cancellationEmails);
+    }
+
+    public interface CardPresentEnabledStage {
+        /**
+         * <p>Whether Tap to Pay is on for the account. Set it to <code>true</code> to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay <code>false</code> when Whop does not offer Tap to Pay to the account. Setting it to <code>false</code> is not supported and returns a <code>400</code>. Read <code>capabilities.accept_card_present_payments</code> on the account for the status of in-person payments.</p>
+         */
+        CardSurchargeStage cardPresentEnabled(boolean cardPresentEnabled);
     }
 
     public interface CardSurchargeStage {
@@ -1019,6 +1040,7 @@ public final class AccountPreferences {
                     AffiliateProgramStage,
                     AppleIapFeePayerStage,
                     CancellationEmailsStage,
+                    CardPresentEnabledStage,
                     CardSurchargeStage,
                     CardsAutoTopUpStage,
                     CardsNotificationsStage,
@@ -1044,6 +1066,8 @@ public final class AccountPreferences {
         private AccountPreferencesAppleIapFeePayer appleIapFeePayer;
 
         private boolean cancellationEmails;
+
+        private boolean cardPresentEnabled;
 
         private CardSurchargePreferences cardSurcharge;
 
@@ -1127,6 +1151,7 @@ public final class AccountPreferences {
             affiliateProgram(other.getAffiliateProgram());
             appleIapFeePayer(other.getAppleIapFeePayer());
             cancellationEmails(other.getCancellationEmails());
+            cardPresentEnabled(other.getCardPresentEnabled());
             cardSurcharge(other.getCardSurcharge());
             cardsAutoTopUp(other.getCardsAutoTopUp());
             cardsNotifications(other.getCardsNotifications());
@@ -1211,8 +1236,19 @@ public final class AccountPreferences {
          */
         @java.lang.Override
         @JsonSetter("cancellation_emails")
-        public CardSurchargeStage cancellationEmails(boolean cancellationEmails) {
+        public CardPresentEnabledStage cancellationEmails(boolean cancellationEmails) {
             this.cancellationEmails = cancellationEmails;
+            return this;
+        }
+
+        /**
+         * <p>Whether Tap to Pay is on for the account. Set it to <code>true</code> to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay <code>false</code> when Whop does not offer Tap to Pay to the account. Setting it to <code>false</code> is not supported and returns a <code>400</code>. Read <code>capabilities.accept_card_present_payments</code> on the account for the status of in-person payments.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("card_present_enabled")
+        public CardSurchargeStage cardPresentEnabled(boolean cardPresentEnabled) {
+            this.cardPresentEnabled = cardPresentEnabled;
             return this;
         }
 
@@ -2018,6 +2054,7 @@ public final class AccountPreferences {
                     affiliateProgram,
                     appleIapFeePayer,
                     cancellationEmails,
+                    cardPresentEnabled,
                     cardSurcharge,
                     cardsAutoTopUp,
                     cardsNotifications,
@@ -2061,6 +2098,7 @@ public final class AccountPreferences {
                     || key.equalsIgnoreCase("affiliate_program")
                     || key.equalsIgnoreCase("apple_iap_fee_payer")
                     || key.equalsIgnoreCase("cancellation_emails")
+                    || key.equalsIgnoreCase("card_present_enabled")
                     || key.equalsIgnoreCase("card_surcharge")
                     || key.equalsIgnoreCase("cards_auto_top_up")
                     || key.equalsIgnoreCase("cards_notifications")

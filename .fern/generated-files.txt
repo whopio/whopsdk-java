@@ -3451,6 +3451,7 @@ src/main/java/com/whop/api/types/AccountCapabilities.java
 src/main/java/com/whop/api/types/AccountCapabilitiesAcceptBankPayments.java
 src/main/java/com/whop/api/types/AccountCapabilitiesAcceptBnplPayments.java
 src/main/java/com/whop/api/types/AccountCapabilitiesAcceptCardPayments.java
+src/main/java/com/whop/api/types/AccountCapabilitiesAcceptCardPresentPayments.java
 src/main/java/com/whop/api/types/AccountCapabilitiesBankDeposit.java
 src/main/java/com/whop/api/types/AccountCapabilitiesCardDeposit.java
 src/main/java/com/whop/api/types/AccountCapabilitiesCardIssuing.java

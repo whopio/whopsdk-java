@@ -25,6 +25,8 @@ public final class AccountCapabilities {
 
     private final AccountCapabilitiesAcceptCardPayments acceptCardPayments;
 
+    private final AccountCapabilitiesAcceptCardPresentPayments acceptCardPresentPayments;
+
     private final AccountCapabilitiesBankDeposit bankDeposit;
 
     private final AccountCapabilitiesCardDeposit cardDeposit;
@@ -49,6 +51,7 @@ public final class AccountCapabilities {
             AccountCapabilitiesAcceptBankPayments acceptBankPayments,
             AccountCapabilitiesAcceptBnplPayments acceptBnplPayments,
             AccountCapabilitiesAcceptCardPayments acceptCardPayments,
+            AccountCapabilitiesAcceptCardPresentPayments acceptCardPresentPayments,
             AccountCapabilitiesBankDeposit bankDeposit,
             AccountCapabilitiesCardDeposit cardDeposit,
             AccountCapabilitiesCardIssuing cardIssuing,
@@ -62,6 +65,7 @@ public final class AccountCapabilities {
         this.acceptBankPayments = acceptBankPayments;
         this.acceptBnplPayments = acceptBnplPayments;
         this.acceptCardPayments = acceptCardPayments;
+        this.acceptCardPresentPayments = acceptCardPresentPayments;
         this.bankDeposit = bankDeposit;
         this.cardDeposit = cardDeposit;
         this.cardIssuing = cardIssuing;
@@ -96,6 +100,14 @@ public final class AccountCapabilities {
     @JsonProperty("accept_card_payments")
     public AccountCapabilitiesAcceptCardPayments getAcceptCardPayments() {
         return acceptCardPayments;
+    }
+
+    /**
+     * @return In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.
+     */
+    @JsonProperty("accept_card_present_payments")
+    public AccountCapabilitiesAcceptCardPresentPayments getAcceptCardPresentPayments() {
+        return acceptCardPresentPayments;
     }
 
     /**
@@ -185,6 +197,7 @@ public final class AccountCapabilities {
         return acceptBankPayments.equals(other.acceptBankPayments)
                 && acceptBnplPayments.equals(other.acceptBnplPayments)
                 && acceptCardPayments.equals(other.acceptCardPayments)
+                && acceptCardPresentPayments.equals(other.acceptCardPresentPayments)
                 && bankDeposit.equals(other.bankDeposit)
                 && cardDeposit.equals(other.cardDeposit)
                 && cardIssuing.equals(other.cardIssuing)
@@ -202,6 +215,7 @@ public final class AccountCapabilities {
                 this.acceptBankPayments,
                 this.acceptBnplPayments,
                 this.acceptCardPayments,
+                this.acceptCardPresentPayments,
                 this.bankDeposit,
                 this.cardDeposit,
                 this.cardIssuing,
@@ -242,7 +256,16 @@ public final class AccountCapabilities {
         /**
          * <p>Card payins, including Apple Pay and Google Pay</p>
          */
-        BankDepositStage acceptCardPayments(@NotNull AccountCapabilitiesAcceptCardPayments acceptCardPayments);
+        AcceptCardPresentPaymentsStage acceptCardPayments(
+                @NotNull AccountCapabilitiesAcceptCardPayments acceptCardPayments);
+    }
+
+    public interface AcceptCardPresentPaymentsStage {
+        /**
+         * <p>In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.</p>
+         */
+        BankDepositStage acceptCardPresentPayments(
+                @NotNull AccountCapabilitiesAcceptCardPresentPayments acceptCardPresentPayments);
     }
 
     public interface BankDepositStage {
@@ -321,6 +344,7 @@ public final class AccountCapabilities {
             implements AcceptBankPaymentsStage,
                     AcceptBnplPaymentsStage,
                     AcceptCardPaymentsStage,
+                    AcceptCardPresentPaymentsStage,
                     BankDepositStage,
                     CardDepositStage,
                     CardIssuingStage,
@@ -336,6 +360,8 @@ public final class AccountCapabilities {
         private AccountCapabilitiesAcceptBnplPayments acceptBnplPayments;
 
         private AccountCapabilitiesAcceptCardPayments acceptCardPayments;
+
+        private AccountCapabilitiesAcceptCardPresentPayments acceptCardPresentPayments;
 
         private AccountCapabilitiesBankDeposit bankDeposit;
 
@@ -364,6 +390,7 @@ public final class AccountCapabilities {
             acceptBankPayments(other.getAcceptBankPayments());
             acceptBnplPayments(other.getAcceptBnplPayments());
             acceptCardPayments(other.getAcceptCardPayments());
+            acceptCardPresentPayments(other.getAcceptCardPresentPayments());
             bankDeposit(other.getBankDeposit());
             cardDeposit(other.getCardDeposit());
             cardIssuing(other.getCardIssuing());
@@ -406,8 +433,22 @@ public final class AccountCapabilities {
          */
         @java.lang.Override
         @JsonSetter("accept_card_payments")
-        public BankDepositStage acceptCardPayments(@NotNull AccountCapabilitiesAcceptCardPayments acceptCardPayments) {
+        public AcceptCardPresentPaymentsStage acceptCardPayments(
+                @NotNull AccountCapabilitiesAcceptCardPayments acceptCardPayments) {
             this.acceptCardPayments = Objects.requireNonNull(acceptCardPayments, "acceptCardPayments must not be null");
+            return this;
+        }
+
+        /**
+         * <p>In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("accept_card_present_payments")
+        public BankDepositStage acceptCardPresentPayments(
+                @NotNull AccountCapabilitiesAcceptCardPresentPayments acceptCardPresentPayments) {
+            this.acceptCardPresentPayments =
+                    Objects.requireNonNull(acceptCardPresentPayments, "acceptCardPresentPayments must not be null");
             return this;
         }
 
@@ -516,6 +557,7 @@ public final class AccountCapabilities {
                     acceptBankPayments,
                     acceptBnplPayments,
                     acceptCardPayments,
+                    acceptCardPresentPayments,
                     bankDeposit,
                     cardDeposit,
                     cardIssuing,
@@ -533,6 +575,7 @@ public final class AccountCapabilities {
             if (key.equalsIgnoreCase("accept_bank_payments")
                     || key.equalsIgnoreCase("accept_bnpl_payments")
                     || key.equalsIgnoreCase("accept_card_payments")
+                    || key.equalsIgnoreCase("accept_card_present_payments")
                     || key.equalsIgnoreCase("bank_deposit")
                     || key.equalsIgnoreCase("card_deposit")
                     || key.equalsIgnoreCase("card_issuing")

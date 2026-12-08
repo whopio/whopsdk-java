@@ -54,6 +54,8 @@ public final class UpdatePreferencesRequest {
 
     private final Optional<Boolean> cancellationEmails;
 
+    private final Optional<Boolean> cardPresentEnabled;
+
     private final Optional<UpdatePreferencesRequestCardSurcharge> cardSurcharge;
 
     private final Optional<Boolean> cardsAutoTopUp;
@@ -105,6 +107,7 @@ public final class UpdatePreferencesRequest {
             Optional<UpdatePreferencesRequestAffiliateProgram> affiliateProgram,
             Optional<UpdatePreferencesRequestAppleIapFeePayer> appleIapFeePayer,
             Optional<Boolean> cancellationEmails,
+            Optional<Boolean> cardPresentEnabled,
             Optional<UpdatePreferencesRequestCardSurcharge> cardSurcharge,
             Optional<Boolean> cardsAutoTopUp,
             Optional<Boolean> cardsNotifications,
@@ -134,6 +137,7 @@ public final class UpdatePreferencesRequest {
         this.affiliateProgram = affiliateProgram;
         this.appleIapFeePayer = appleIapFeePayer;
         this.cancellationEmails = cancellationEmails;
+        this.cardPresentEnabled = cardPresentEnabled;
         this.cardSurcharge = cardSurcharge;
         this.cardsAutoTopUp = cardsAutoTopUp;
         this.cardsNotifications = cardsNotifications;
@@ -219,6 +223,14 @@ public final class UpdatePreferencesRequest {
     @JsonProperty("cancellation_emails")
     public Optional<Boolean> getCancellationEmails() {
         return cancellationEmails;
+    }
+
+    /**
+     * @return Set it to <code>true</code> to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Setting it to <code>false</code> is not supported and returns a <code>400</code>. Requires the <code>payout:account:update</code> scope on your API key.
+     */
+    @JsonProperty("card_present_enabled")
+    public Optional<Boolean> getCardPresentEnabled() {
+        return cardPresentEnabled;
     }
 
     /**
@@ -419,6 +431,7 @@ public final class UpdatePreferencesRequest {
                 && affiliateProgram.equals(other.affiliateProgram)
                 && appleIapFeePayer.equals(other.appleIapFeePayer)
                 && cancellationEmails.equals(other.cancellationEmails)
+                && cardPresentEnabled.equals(other.cardPresentEnabled)
                 && cardSurcharge.equals(other.cardSurcharge)
                 && cardsAutoTopUp.equals(other.cardsAutoTopUp)
                 && cardsNotifications.equals(other.cardsNotifications)
@@ -452,6 +465,7 @@ public final class UpdatePreferencesRequest {
                 this.affiliateProgram,
                 this.appleIapFeePayer,
                 this.cancellationEmails,
+                this.cardPresentEnabled,
                 this.cardSurcharge,
                 this.cardsAutoTopUp,
                 this.cardsNotifications,
@@ -502,6 +516,8 @@ public final class UpdatePreferencesRequest {
         private Optional<UpdatePreferencesRequestAppleIapFeePayer> appleIapFeePayer = Optional.empty();
 
         private Optional<Boolean> cancellationEmails = Optional.empty();
+
+        private Optional<Boolean> cardPresentEnabled = Optional.empty();
 
         private Optional<UpdatePreferencesRequestCardSurcharge> cardSurcharge = Optional.empty();
 
@@ -559,6 +575,7 @@ public final class UpdatePreferencesRequest {
             affiliateProgram(other.getAffiliateProgram());
             appleIapFeePayer(other.getAppleIapFeePayer());
             cancellationEmails(other.getCancellationEmails());
+            cardPresentEnabled(other.getCardPresentEnabled());
             cardSurcharge(other.getCardSurcharge());
             cardsAutoTopUp(other.getCardsAutoTopUp());
             cardsNotifications(other.getCardsNotifications());
@@ -695,6 +712,20 @@ public final class UpdatePreferencesRequest {
 
         public Builder cancellationEmails(Boolean cancellationEmails) {
             this.cancellationEmails = Optional.ofNullable(cancellationEmails);
+            return this;
+        }
+
+        /**
+         * <p>Set it to <code>true</code> to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Setting it to <code>false</code> is not supported and returns a <code>400</code>. Requires the <code>payout:account:update</code> scope on your API key.</p>
+         */
+        @JsonSetter(value = "card_present_enabled", nulls = Nulls.SKIP)
+        public Builder cardPresentEnabled(Optional<Boolean> cardPresentEnabled) {
+            this.cardPresentEnabled = cardPresentEnabled;
+            return this;
+        }
+
+        public Builder cardPresentEnabled(Boolean cardPresentEnabled) {
+            this.cardPresentEnabled = Optional.ofNullable(cardPresentEnabled);
             return this;
         }
 
@@ -1017,6 +1048,7 @@ public final class UpdatePreferencesRequest {
                     affiliateProgram,
                     appleIapFeePayer,
                     cancellationEmails,
+                    cardPresentEnabled,
                     cardSurcharge,
                     cardsAutoTopUp,
                     cardsNotifications,
@@ -1050,6 +1082,7 @@ public final class UpdatePreferencesRequest {
                     || key.equalsIgnoreCase("affiliate_program")
                     || key.equalsIgnoreCase("apple_iap_fee_payer")
                     || key.equalsIgnoreCase("cancellation_emails")
+                    || key.equalsIgnoreCase("card_present_enabled")
                     || key.equalsIgnoreCase("card_surcharge")
                     || key.equalsIgnoreCase("cards_auto_top_up")
                     || key.equalsIgnoreCase("cards_notifications")
