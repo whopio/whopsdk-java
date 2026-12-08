@@ -499,7 +499,7 @@ public final class UpdateAccountsRequest {
     }
 
     /**
-     * @return ID of the tax classification code applied by default to the account's products. See the available <a href="https://docs.numeral.com/essentials/product-categories">product categories</a>.
+     * @return Tax code ID, prefixed <code>ptc_</code>, or a tax code such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. Send <code>null</code> to remove the code. See <a href="/api-reference/products/tax-codes">Product Tax Codes</a>.
      */
     @JsonIgnore
     public Optional<String> getProductTaxCodeId() {
@@ -1712,7 +1712,7 @@ public final class UpdateAccountsRequest {
         }
 
         /**
-         * <p>ID of the tax classification code applied by default to the account's products. See the available <a href="https://docs.numeral.com/essentials/product-categories">product categories</a>.</p>
+         * <p>Tax code ID, prefixed <code>ptc_</code>, or a tax code such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. Send <code>null</code> to remove the code. See <a href="/api-reference/products/tax-codes">Product Tax Codes</a>.</p>
          */
         @JsonSetter(value = "product_tax_code_id", nulls = Nulls.SKIP)
         public Builder productTaxCodeId(Optional<String> productTaxCodeId) {

@@ -421,7 +421,7 @@ public final class Product {
     }
 
     /**
-     * @return Tax classification code for this product, or <code>null</code> if no tax code is set. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. See <a href="/api-reference/products/tax-categories">Tax Categories</a>.
+     * @return Tax code for this product. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. <code>null</code> when the product has no tax code.
      */
     @JsonIgnore
     public Optional<Map<String, Object>> getProductTaxCode() {
@@ -448,7 +448,7 @@ public final class Product {
     }
 
     /**
-     * @return What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. <code>null</code> until a category is set.
+     * @return Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>, a tax code on the product or the account takes priority. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for the meaning of each value. <code>null</code> when the product has no category.
      */
     @JsonIgnore
     public Optional<ProductTaxCategory> getTaxCategory() {
@@ -459,7 +459,7 @@ public final class Product {
     }
 
     /**
-     * @return Who set <code>tax_category</code>. <code>self</code> means the account set it and can change it. <code>whop</code> means Whop set it, and an update that sends a different category returns a <code>409</code>. <code>null</code> when <code>tax_category</code> is <code>null</code>.
+     * @return Who set <code>tax_category</code>. <code>self</code> means that the account set it. The account can change it. <code>whop</code> means that Whop set it. An update that sends a different category returns a <code>409</code>. <code>null</code> when <code>tax_category</code> is <code>null</code>.
      */
     @JsonIgnore
     public Optional<ProductTaxCategorySetBy> getTaxCategorySetBy() {
@@ -1023,7 +1023,7 @@ public final class Product {
         _FinalStage ownerUser(Nullable<Map<String, Object>> ownerUser);
 
         /**
-         * <p>Tax classification code for this product, or <code>null</code> if no tax code is set. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. See <a href="/api-reference/products/tax-categories">Tax Categories</a>.</p>
+         * <p>Tax code for this product. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. <code>null</code> when the product has no tax code.</p>
          */
         _FinalStage productTaxCode(Optional<Map<String, Object>> productTaxCode);
 
@@ -1032,7 +1032,7 @@ public final class Product {
         _FinalStage productTaxCode(Nullable<Map<String, Object>> productTaxCode);
 
         /**
-         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. <code>null</code> until a category is set.</p>
+         * <p>Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>, a tax code on the product or the account takes priority. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for the meaning of each value. <code>null</code> when the product has no category.</p>
          */
         _FinalStage taxCategory(Optional<ProductTaxCategory> taxCategory);
 
@@ -1041,7 +1041,7 @@ public final class Product {
         _FinalStage taxCategory(Nullable<ProductTaxCategory> taxCategory);
 
         /**
-         * <p>Who set <code>tax_category</code>. <code>self</code> means the account set it and can change it. <code>whop</code> means Whop set it, and an update that sends a different category returns a <code>409</code>. <code>null</code> when <code>tax_category</code> is <code>null</code>.</p>
+         * <p>Who set <code>tax_category</code>. <code>self</code> means that the account set it. The account can change it. <code>whop</code> means that Whop set it. An update that sends a different category returns a <code>409</code>. <code>null</code> when <code>tax_category</code> is <code>null</code>.</p>
          */
         _FinalStage taxCategorySetBy(Optional<ProductTaxCategorySetBy> taxCategorySetBy);
 
@@ -1472,7 +1472,7 @@ public final class Product {
         }
 
         /**
-         * <p>Who set <code>tax_category</code>. <code>self</code> means the account set it and can change it. <code>whop</code> means Whop set it, and an update that sends a different category returns a <code>409</code>. <code>null</code> when <code>tax_category</code> is <code>null</code>.</p>
+         * <p>Who set <code>tax_category</code>. <code>self</code> means that the account set it. The account can change it. <code>whop</code> means that Whop set it. An update that sends a different category returns a <code>409</code>. <code>null</code> when <code>tax_category</code> is <code>null</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1488,7 +1488,7 @@ public final class Product {
         }
 
         /**
-         * <p>Who set <code>tax_category</code>. <code>self</code> means the account set it and can change it. <code>whop</code> means Whop set it, and an update that sends a different category returns a <code>409</code>. <code>null</code> when <code>tax_category</code> is <code>null</code>.</p>
+         * <p>Who set <code>tax_category</code>. <code>self</code> means that the account set it. The account can change it. <code>whop</code> means that Whop set it. An update that sends a different category returns a <code>409</code>. <code>null</code> when <code>tax_category</code> is <code>null</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1498,7 +1498,7 @@ public final class Product {
         }
 
         /**
-         * <p>Who set <code>tax_category</code>. <code>self</code> means the account set it and can change it. <code>whop</code> means Whop set it, and an update that sends a different category returns a <code>409</code>. <code>null</code> when <code>tax_category</code> is <code>null</code>.</p>
+         * <p>Who set <code>tax_category</code>. <code>self</code> means that the account set it. The account can change it. <code>whop</code> means that Whop set it. An update that sends a different category returns a <code>409</code>. <code>null</code> when <code>tax_category</code> is <code>null</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "tax_category_set_by", nulls = Nulls.SKIP)
@@ -1508,7 +1508,7 @@ public final class Product {
         }
 
         /**
-         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. <code>null</code> until a category is set.</p>
+         * <p>Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>, a tax code on the product or the account takes priority. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for the meaning of each value. <code>null</code> when the product has no category.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1524,7 +1524,7 @@ public final class Product {
         }
 
         /**
-         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. <code>null</code> until a category is set.</p>
+         * <p>Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>, a tax code on the product or the account takes priority. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for the meaning of each value. <code>null</code> when the product has no category.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1534,7 +1534,7 @@ public final class Product {
         }
 
         /**
-         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. <code>null</code> until a category is set.</p>
+         * <p>Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>, a tax code on the product or the account takes priority. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for the meaning of each value. <code>null</code> when the product has no category.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "tax_category", nulls = Nulls.SKIP)
@@ -1544,7 +1544,7 @@ public final class Product {
         }
 
         /**
-         * <p>Tax classification code for this product, or <code>null</code> if no tax code is set. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. See <a href="/api-reference/products/tax-categories">Tax Categories</a>.</p>
+         * <p>Tax code for this product. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. <code>null</code> when the product has no tax code.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1560,7 +1560,7 @@ public final class Product {
         }
 
         /**
-         * <p>Tax classification code for this product, or <code>null</code> if no tax code is set. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. See <a href="/api-reference/products/tax-categories">Tax Categories</a>.</p>
+         * <p>Tax code for this product. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. <code>null</code> when the product has no tax code.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1570,7 +1570,7 @@ public final class Product {
         }
 
         /**
-         * <p>Tax classification code for this product, or <code>null</code> if no tax code is set. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. See <a href="/api-reference/products/tax-categories">Tax Categories</a>.</p>
+         * <p>Tax code for this product. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. <code>null</code> when the product has no tax code.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "product_tax_code", nulls = Nulls.SKIP)

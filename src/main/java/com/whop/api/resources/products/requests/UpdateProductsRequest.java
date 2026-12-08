@@ -166,7 +166,7 @@ public final class UpdateProductsRequest {
     }
 
     /**
-     * @return The tax code ID (<code>ptc_</code>), or the tax code itself, such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>.
+     * @return Tax code ID, prefixed <code>ptc_</code>, or a tax code such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. Send <code>null</code> to remove the code. See <a href="/api-reference/products/tax-codes">Product Tax Codes</a>.
      */
     @JsonIgnore
     public Optional<String> getProductTaxCodeId() {
@@ -188,7 +188,7 @@ public final class UpdateProductsRequest {
     }
 
     /**
-     * @return What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so <code>null</code> returns a <code>400</code>. Returns a <code>409</code> (<code>tax_category_set_by_whop</code>) when Whop set a different category.
+     * @return Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>, a tax code on the product or the account takes priority. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for the meaning of each value. You cannot remove a category after you set it. A <code>null</code> value returns a <code>400</code>. If Whop set the category, an update that sends a different category returns a <code>409</code> with the code <code>tax_category_set_by_whop</code>.
      */
     @JsonProperty("tax_category")
     public Optional<UpdateProductsRequestTaxCategory> getTaxCategory() {
@@ -561,7 +561,7 @@ public final class UpdateProductsRequest {
         }
 
         /**
-         * <p>The tax code ID (<code>ptc_</code>), or the tax code itself, such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>.</p>
+         * <p>Tax code ID, prefixed <code>ptc_</code>, or a tax code such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. Send <code>null</code> to remove the code. See <a href="/api-reference/products/tax-codes">Product Tax Codes</a>.</p>
          */
         @JsonSetter(value = "product_tax_code_id", nulls = Nulls.SKIP)
         public Builder productTaxCodeId(Optional<String> productTaxCodeId) {
@@ -611,7 +611,7 @@ public final class UpdateProductsRequest {
         }
 
         /**
-         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so <code>null</code> returns a <code>400</code>. Returns a <code>409</code> (<code>tax_category_set_by_whop</code>) when Whop set a different category.</p>
+         * <p>Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>, a tax code on the product or the account takes priority. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for the meaning of each value. You cannot remove a category after you set it. A <code>null</code> value returns a <code>400</code>. If Whop set the category, an update that sends a different category returns a <code>409</code> with the code <code>tax_category_set_by_whop</code>.</p>
          */
         @JsonSetter(value = "tax_category", nulls = Nulls.SKIP)
         public Builder taxCategory(Optional<UpdateProductsRequestTaxCategory> taxCategory) {

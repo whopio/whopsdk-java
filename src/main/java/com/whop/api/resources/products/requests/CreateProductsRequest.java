@@ -288,7 +288,7 @@ public final class CreateProductsRequest {
     }
 
     /**
-     * @return The tax code ID (<code>ptc_</code>), or the tax code itself, such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>.
+     * @return Tax code ID, prefixed <code>ptc_</code>, or a tax code such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. Send <code>null</code> to remove the code. See <a href="/api-reference/products/tax-codes">Product Tax Codes</a>.
      */
     @JsonIgnore
     public Optional<String> getProductTaxCodeId() {
@@ -332,7 +332,7 @@ public final class CreateProductsRequest {
     }
 
     /**
-     * @return What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. Omit to leave it unset. <code>null</code> returns a <code>400</code>.
+     * @return Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>, a tax code on the product or the account takes priority. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for the meaning of each value. If you omit it, the product has no category. A <code>null</code> value returns a <code>400</code>.
      */
     @JsonProperty("tax_category")
     public Optional<CreateProductsRequestTaxCategory> getTaxCategory() {
@@ -688,7 +688,7 @@ public final class CreateProductsRequest {
         _FinalStage metadata(Nullable<Map<String, Object>> metadata);
 
         /**
-         * <p>The tax code ID (<code>ptc_</code>), or the tax code itself, such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>.</p>
+         * <p>Tax code ID, prefixed <code>ptc_</code>, or a tax code such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. Send <code>null</code> to remove the code. See <a href="/api-reference/products/tax-codes">Product Tax Codes</a>.</p>
          */
         _FinalStage productTaxCodeId(Optional<String> productTaxCodeId);
 
@@ -724,7 +724,7 @@ public final class CreateProductsRequest {
         _FinalStage sendWelcomeMessage(Nullable<Boolean> sendWelcomeMessage);
 
         /**
-         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. Omit to leave it unset. <code>null</code> returns a <code>400</code>.</p>
+         * <p>Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>, a tax code on the product or the account takes priority. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for the meaning of each value. If you omit it, the product has no category. A <code>null</code> value returns a <code>400</code>.</p>
          */
         _FinalStage taxCategory(Optional<CreateProductsRequestTaxCategory> taxCategory);
 
@@ -895,7 +895,7 @@ public final class CreateProductsRequest {
         }
 
         /**
-         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. Omit to leave it unset. <code>null</code> returns a <code>400</code>.</p>
+         * <p>Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>, a tax code on the product or the account takes priority. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for the meaning of each value. If you omit it, the product has no category. A <code>null</code> value returns a <code>400</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -905,7 +905,7 @@ public final class CreateProductsRequest {
         }
 
         /**
-         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. Omit to leave it unset. <code>null</code> returns a <code>400</code>.</p>
+         * <p>Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>, a tax code on the product or the account takes priority. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for the meaning of each value. If you omit it, the product has no category. A <code>null</code> value returns a <code>400</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "tax_category", nulls = Nulls.SKIP)
@@ -1023,7 +1023,7 @@ public final class CreateProductsRequest {
         }
 
         /**
-         * <p>The tax code ID (<code>ptc_</code>), or the tax code itself, such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>.</p>
+         * <p>Tax code ID, prefixed <code>ptc_</code>, or a tax code such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. Send <code>null</code> to remove the code. See <a href="/api-reference/products/tax-codes">Product Tax Codes</a>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1039,7 +1039,7 @@ public final class CreateProductsRequest {
         }
 
         /**
-         * <p>The tax code ID (<code>ptc_</code>), or the tax code itself, such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>.</p>
+         * <p>Tax code ID, prefixed <code>ptc_</code>, or a tax code such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. Send <code>null</code> to remove the code. See <a href="/api-reference/products/tax-codes">Product Tax Codes</a>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1049,7 +1049,7 @@ public final class CreateProductsRequest {
         }
 
         /**
-         * <p>The tax code ID (<code>ptc_</code>), or the tax code itself, such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>.</p>
+         * <p>Tax code ID, prefixed <code>ptc_</code>, or a tax code such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. Send <code>null</code> to remove the code. See <a href="/api-reference/products/tax-codes">Product Tax Codes</a>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "product_tax_code_id", nulls = Nulls.SKIP)

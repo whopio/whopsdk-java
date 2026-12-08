@@ -833,7 +833,7 @@ public final class Account {
     }
 
     /**
-     * @return Tax classification code applied by default to the account's products, with <code>id</code>, <code>name</code>, and <code>product_type</code>. <code>null</code> when no default is set.
+     * @return Default tax code for the account's products. <code>null</code> when the account has no default tax code.
      */
     @JsonIgnore
     public Optional<Map<String, Object>> getProductTaxCode() {
@@ -2160,7 +2160,7 @@ public final class Account {
         _FinalStage privacyPolicy(Nullable<File> privacyPolicy);
 
         /**
-         * <p>Tax classification code applied by default to the account's products, with <code>id</code>, <code>name</code>, and <code>product_type</code>. <code>null</code> when no default is set.</p>
+         * <p>Default tax code for the account's products. <code>null</code> when the account has no default tax code.</p>
          */
         _FinalStage productTaxCode(Optional<Map<String, Object>> productTaxCode);
 
@@ -3711,7 +3711,7 @@ public final class Account {
         }
 
         /**
-         * <p>Tax classification code applied by default to the account's products, with <code>id</code>, <code>name</code>, and <code>product_type</code>. <code>null</code> when no default is set.</p>
+         * <p>Default tax code for the account's products. <code>null</code> when the account has no default tax code.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3727,7 +3727,7 @@ public final class Account {
         }
 
         /**
-         * <p>Tax classification code applied by default to the account's products, with <code>id</code>, <code>name</code>, and <code>product_type</code>. <code>null</code> when no default is set.</p>
+         * <p>Default tax code for the account's products. <code>null</code> when the account has no default tax code.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3737,7 +3737,7 @@ public final class Account {
         }
 
         /**
-         * <p>Tax classification code applied by default to the account's products, with <code>id</code>, <code>name</code>, and <code>product_type</code>. <code>null</code> when no default is set.</p>
+         * <p>Default tax code for the account's products. <code>null</code> when the account has no default tax code.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "product_tax_code", nulls = Nulls.SKIP)
