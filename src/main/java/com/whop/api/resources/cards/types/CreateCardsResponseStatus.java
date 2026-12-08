@@ -7,9 +7,14 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class CreateCardsResponseStatus {
+    public static final CreateCardsResponseStatus MANUAL_REVIEW =
+            new CreateCardsResponseStatus(Value.MANUAL_REVIEW, "manual_review");
+
     public static final CreateCardsResponseStatus INVITED = new CreateCardsResponseStatus(Value.INVITED, "invited");
 
     public static final CreateCardsResponseStatus CANCELED = new CreateCardsResponseStatus(Value.CANCELED, "canceled");
+
+    public static final CreateCardsResponseStatus PENDING = new CreateCardsResponseStatus(Value.PENDING, "pending");
 
     public static final CreateCardsResponseStatus DENIED = new CreateCardsResponseStatus(Value.DENIED, "denied");
 
@@ -50,10 +55,14 @@ public final class CreateCardsResponseStatus {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case MANUAL_REVIEW:
+                return visitor.visitManualReview();
             case INVITED:
                 return visitor.visitInvited();
             case CANCELED:
                 return visitor.visitCanceled();
+            case PENDING:
+                return visitor.visitPending();
             case DENIED:
                 return visitor.visitDenied();
             case FROZEN:
@@ -69,10 +78,14 @@ public final class CreateCardsResponseStatus {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static CreateCardsResponseStatus valueOf(String value) {
         switch (value) {
+            case "manual_review":
+                return MANUAL_REVIEW;
             case "invited":
                 return INVITED;
             case "canceled":
                 return CANCELED;
+            case "pending":
+                return PENDING;
             case "denied":
                 return DENIED;
             case "frozen":
@@ -93,6 +106,10 @@ public final class CreateCardsResponseStatus {
 
         INVITED,
 
+        PENDING,
+
+        MANUAL_REVIEW,
+
         DENIED,
 
         UNKNOWN
@@ -106,6 +123,10 @@ public final class CreateCardsResponseStatus {
         T visitCanceled();
 
         T visitInvited();
+
+        T visitPending();
+
+        T visitManualReview();
 
         T visitDenied();
 

@@ -7,11 +7,17 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class PostCardCreatedPayloadDataStatus {
+    public static final PostCardCreatedPayloadDataStatus MANUAL_REVIEW =
+            new PostCardCreatedPayloadDataStatus(Value.MANUAL_REVIEW, "manual_review");
+
     public static final PostCardCreatedPayloadDataStatus INVITED =
             new PostCardCreatedPayloadDataStatus(Value.INVITED, "invited");
 
     public static final PostCardCreatedPayloadDataStatus CANCELED =
             new PostCardCreatedPayloadDataStatus(Value.CANCELED, "canceled");
+
+    public static final PostCardCreatedPayloadDataStatus PENDING =
+            new PostCardCreatedPayloadDataStatus(Value.PENDING, "pending");
 
     public static final PostCardCreatedPayloadDataStatus DENIED =
             new PostCardCreatedPayloadDataStatus(Value.DENIED, "denied");
@@ -55,10 +61,14 @@ public final class PostCardCreatedPayloadDataStatus {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case MANUAL_REVIEW:
+                return visitor.visitManualReview();
             case INVITED:
                 return visitor.visitInvited();
             case CANCELED:
                 return visitor.visitCanceled();
+            case PENDING:
+                return visitor.visitPending();
             case DENIED:
                 return visitor.visitDenied();
             case FROZEN:
@@ -74,10 +84,14 @@ public final class PostCardCreatedPayloadDataStatus {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static PostCardCreatedPayloadDataStatus valueOf(String value) {
         switch (value) {
+            case "manual_review":
+                return MANUAL_REVIEW;
             case "invited":
                 return INVITED;
             case "canceled":
                 return CANCELED;
+            case "pending":
+                return PENDING;
             case "denied":
                 return DENIED;
             case "frozen":
@@ -98,6 +112,10 @@ public final class PostCardCreatedPayloadDataStatus {
 
         INVITED,
 
+        PENDING,
+
+        MANUAL_REVIEW,
+
         DENIED,
 
         UNKNOWN
@@ -111,6 +129,10 @@ public final class PostCardCreatedPayloadDataStatus {
         T visitCanceled();
 
         T visitInvited();
+
+        T visitPending();
+
+        T visitManualReview();
 
         T visitDenied();
 

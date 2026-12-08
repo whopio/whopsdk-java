@@ -244,7 +244,7 @@ public final class PostCardCreatedPayloadData {
     }
 
     /**
-     * @return The card status. <code>denied</code> means the issuer declined the cardholder, so the card will never be issued.
+     * @return The card status. <code>frozen</code> cards decline every purchase until unfrozen. <code>invited</code>, <code>pending</code> and <code>manual_review</code> mean the card is waiting for the cardholder to finish onboarding or review. <code>denied</code> means the issuer declined the cardholder, so the card will never be issued.
      */
     @JsonIgnore
     public Optional<PostCardCreatedPayloadDataStatus> getStatus() {
@@ -549,7 +549,7 @@ public final class PostCardCreatedPayloadData {
         _FinalStage spentLastMonth(Nullable<Integer> spentLastMonth);
 
         /**
-         * <p>The card status. <code>denied</code> means the issuer declined the cardholder, so the card will never be issued.</p>
+         * <p>The card status. <code>frozen</code> cards decline every purchase until unfrozen. <code>invited</code>, <code>pending</code> and <code>manual_review</code> mean the card is waiting for the cardholder to finish onboarding or review. <code>denied</code> means the issuer declined the cardholder, so the card will never be issued.</p>
          */
         _FinalStage status(Optional<PostCardCreatedPayloadDataStatus> status);
 
@@ -740,7 +740,7 @@ public final class PostCardCreatedPayloadData {
         }
 
         /**
-         * <p>The card status. <code>denied</code> means the issuer declined the cardholder, so the card will never be issued.</p>
+         * <p>The card status. <code>frozen</code> cards decline every purchase until unfrozen. <code>invited</code>, <code>pending</code> and <code>manual_review</code> mean the card is waiting for the cardholder to finish onboarding or review. <code>denied</code> means the issuer declined the cardholder, so the card will never be issued.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -756,7 +756,7 @@ public final class PostCardCreatedPayloadData {
         }
 
         /**
-         * <p>The card status. <code>denied</code> means the issuer declined the cardholder, so the card will never be issued.</p>
+         * <p>The card status. <code>frozen</code> cards decline every purchase until unfrozen. <code>invited</code>, <code>pending</code> and <code>manual_review</code> mean the card is waiting for the cardholder to finish onboarding or review. <code>denied</code> means the issuer declined the cardholder, so the card will never be issued.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -766,7 +766,7 @@ public final class PostCardCreatedPayloadData {
         }
 
         /**
-         * <p>The card status. <code>denied</code> means the issuer declined the cardholder, so the card will never be issued.</p>
+         * <p>The card status. <code>frozen</code> cards decline every purchase until unfrozen. <code>invited</code>, <code>pending</code> and <code>manual_review</code> mean the card is waiting for the cardholder to finish onboarding or review. <code>denied</code> means the issuer declined the cardholder, so the card will never be issued.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "status", nulls = Nulls.SKIP)

@@ -7,10 +7,15 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class RetrieveCardsResponseStatus {
+    public static final RetrieveCardsResponseStatus MANUAL_REVIEW =
+            new RetrieveCardsResponseStatus(Value.MANUAL_REVIEW, "manual_review");
+
     public static final RetrieveCardsResponseStatus INVITED = new RetrieveCardsResponseStatus(Value.INVITED, "invited");
 
     public static final RetrieveCardsResponseStatus CANCELED =
             new RetrieveCardsResponseStatus(Value.CANCELED, "canceled");
+
+    public static final RetrieveCardsResponseStatus PENDING = new RetrieveCardsResponseStatus(Value.PENDING, "pending");
 
     public static final RetrieveCardsResponseStatus DENIED = new RetrieveCardsResponseStatus(Value.DENIED, "denied");
 
@@ -51,10 +56,14 @@ public final class RetrieveCardsResponseStatus {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case MANUAL_REVIEW:
+                return visitor.visitManualReview();
             case INVITED:
                 return visitor.visitInvited();
             case CANCELED:
                 return visitor.visitCanceled();
+            case PENDING:
+                return visitor.visitPending();
             case DENIED:
                 return visitor.visitDenied();
             case FROZEN:
@@ -70,10 +79,14 @@ public final class RetrieveCardsResponseStatus {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static RetrieveCardsResponseStatus valueOf(String value) {
         switch (value) {
+            case "manual_review":
+                return MANUAL_REVIEW;
             case "invited":
                 return INVITED;
             case "canceled":
                 return CANCELED;
+            case "pending":
+                return PENDING;
             case "denied":
                 return DENIED;
             case "frozen":
@@ -94,6 +107,10 @@ public final class RetrieveCardsResponseStatus {
 
         INVITED,
 
+        PENDING,
+
+        MANUAL_REVIEW,
+
         DENIED,
 
         UNKNOWN
@@ -107,6 +124,10 @@ public final class RetrieveCardsResponseStatus {
         T visitCanceled();
 
         T visitInvited();
+
+        T visitPending();
+
+        T visitManualReview();
 
         T visitDenied();
 
