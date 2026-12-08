@@ -126,7 +126,7 @@ public class AsyncExperimentsClient {
     }
 
     /**
-     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or <code>flag_keys</code> to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
      */
     public CompletableFuture<ExposuresExperimentsResponse> exposures() {
         CompletableFuture<WhopApiHttpResponse<ExposuresExperimentsResponse>> rawFuture = this.rawClient.exposures();
@@ -140,7 +140,7 @@ public class AsyncExperimentsClient {
     }
 
     /**
-     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or <code>flag_keys</code> to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
      */
     public CompletableFuture<ExposuresExperimentsResponse> exposures(RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<ExposuresExperimentsResponse>> rawFuture =
@@ -155,7 +155,7 @@ public class AsyncExperimentsClient {
     }
 
     /**
-     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or <code>flag_keys</code> to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
      */
     public CompletableFuture<ExposuresExperimentsResponse> exposures(ExposuresExperimentsRequest request) {
         CompletableFuture<WhopApiHttpResponse<ExposuresExperimentsResponse>> rawFuture =
@@ -170,7 +170,7 @@ public class AsyncExperimentsClient {
     }
 
     /**
-     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or <code>flag_keys</code> to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
      */
     public CompletableFuture<ExposuresExperimentsResponse> exposures(
             ExposuresExperimentsRequest request, RequestOptions requestOptions) {

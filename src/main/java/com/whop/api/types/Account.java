@@ -45,6 +45,8 @@ public final class Account {
 
     private final Optional<AccountCapabilities> capabilities;
 
+    private final Optional<List<AccountCardPresentReadiness>> cardPresentReadiness;
+
     private final Optional<AccountCards> cards;
 
     private final boolean collectVatId;
@@ -203,6 +205,7 @@ public final class Account {
             boolean canTransferPendingBalanceToChildren,
             Optional<File> cancellationPolicy,
             Optional<AccountCapabilities> capabilities,
+            Optional<List<AccountCardPresentReadiness>> cardPresentReadiness,
             Optional<AccountCards> cards,
             boolean collectVatId,
             AccountCompanyFormation companyFormation,
@@ -286,6 +289,7 @@ public final class Account {
         this.canTransferPendingBalanceToChildren = canTransferPendingBalanceToChildren;
         this.cancellationPolicy = cancellationPolicy;
         this.capabilities = capabilities;
+        this.cardPresentReadiness = cardPresentReadiness;
         this.cards = cards;
         this.collectVatId = collectVatId;
         this.companyFormation = companyFormation;
@@ -450,6 +454,14 @@ public final class Account {
             return Optional.empty();
         }
         return capabilities;
+    }
+
+    @JsonIgnore
+    public Optional<List<AccountCardPresentReadiness>> getCardPresentReadiness() {
+        if (cardPresentReadiness == null) {
+            return Optional.empty();
+        }
+        return cardPresentReadiness;
     }
 
     /**
@@ -1199,6 +1211,12 @@ public final class Account {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("card_present_readiness")
+    private Optional<List<AccountCardPresentReadiness>> _getCardPresentReadiness() {
+        return cardPresentReadiness;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("cards")
     private Optional<AccountCards> _getCards() {
         return cards;
@@ -1501,6 +1519,7 @@ public final class Account {
                 && canTransferPendingBalanceToChildren == other.canTransferPendingBalanceToChildren
                 && cancellationPolicy.equals(other.cancellationPolicy)
                 && capabilities.equals(other.capabilities)
+                && cardPresentReadiness.equals(other.cardPresentReadiness)
                 && cards.equals(other.cards)
                 && collectVatId == other.collectVatId
                 && companyFormation.equals(other.companyFormation)
@@ -1588,6 +1607,7 @@ public final class Account {
                 this.canTransferPendingBalanceToChildren,
                 this.cancellationPolicy,
                 this.capabilities,
+                this.cardPresentReadiness,
                 this.cards,
                 this.collectVatId,
                 this.companyFormation,
@@ -1875,6 +1895,12 @@ public final class Account {
         _FinalStage capabilities(AccountCapabilities capabilities);
 
         _FinalStage capabilities(Nullable<AccountCapabilities> capabilities);
+
+        _FinalStage cardPresentReadiness(Optional<List<AccountCardPresentReadiness>> cardPresentReadiness);
+
+        _FinalStage cardPresentReadiness(List<AccountCardPresentReadiness> cardPresentReadiness);
+
+        _FinalStage cardPresentReadiness(Nullable<List<AccountCardPresentReadiness>> cardPresentReadiness);
 
         /**
          * <p>Whop Cards application details for the account. Returned on <code>list</code>, <code>retrieve</code>, and <code>me</code> for callers with <code>company:balance:read</code> scope; <code>null</code> otherwise, or when the account has no card application or blocking application review.</p>
@@ -2527,6 +2553,8 @@ public final class Account {
 
         private Optional<AccountCards> cards = Optional.empty();
 
+        private Optional<List<AccountCardPresentReadiness>> cardPresentReadiness = Optional.empty();
+
         private Optional<AccountCapabilities> capabilities = Optional.empty();
 
         private Optional<File> cancellationPolicy = Optional.empty();
@@ -2558,6 +2586,7 @@ public final class Account {
             canTransferPendingBalanceToChildren(other.getCanTransferPendingBalanceToChildren());
             cancellationPolicy(other.getCancellationPolicy());
             capabilities(other.getCapabilities());
+            cardPresentReadiness(other.getCardPresentReadiness());
             cards(other.getCards());
             collectVatId(other.getCollectVatId());
             companyFormation(other.getCompanyFormation());
@@ -4739,6 +4768,31 @@ public final class Account {
             return this;
         }
 
+        @java.lang.Override
+        public _FinalStage cardPresentReadiness(Nullable<List<AccountCardPresentReadiness>> cardPresentReadiness) {
+            if (cardPresentReadiness.isNull()) {
+                this.cardPresentReadiness = null;
+            } else if (cardPresentReadiness.isEmpty()) {
+                this.cardPresentReadiness = Optional.empty();
+            } else {
+                this.cardPresentReadiness = Optional.of(cardPresentReadiness.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage cardPresentReadiness(List<AccountCardPresentReadiness> cardPresentReadiness) {
+            this.cardPresentReadiness = Optional.ofNullable(cardPresentReadiness);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "card_present_readiness", nulls = Nulls.SKIP)
+        public _FinalStage cardPresentReadiness(Optional<List<AccountCardPresentReadiness>> cardPresentReadiness) {
+            this.cardPresentReadiness = cardPresentReadiness;
+            return this;
+        }
+
         /**
          * <p>Payment rails enabled for this account, each <code>active</code>, <code>inactive</code>, or <code>pending</code> (onboarding or review in progress). Computed only on <code>retrieve</code> and <code>me</code> for callers with <code>company:balance:read</code> scope; <code>null</code> otherwise.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
@@ -5027,6 +5081,7 @@ public final class Account {
                     canTransferPendingBalanceToChildren,
                     cancellationPolicy,
                     capabilities,
+                    cardPresentReadiness,
                     cards,
                     collectVatId,
                     companyFormation,
@@ -5114,6 +5169,7 @@ public final class Account {
                     || key.equalsIgnoreCase("can_transfer_pending_balance_to_children")
                     || key.equalsIgnoreCase("cancellation_policy")
                     || key.equalsIgnoreCase("capabilities")
+                    || key.equalsIgnoreCase("card_present_readiness")
                     || key.equalsIgnoreCase("cards")
                     || key.equalsIgnoreCase("collect_vat_id")
                     || key.equalsIgnoreCase("company_formation")

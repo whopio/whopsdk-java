@@ -390,6 +390,13 @@ public class AsyncRawAdsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "before", request.getBefore().get(), false);
         }
+        if (request.getIncludeTotalCount().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl,
+                    "include_total_count",
+                    request.getIncludeTotalCount().get(),
+                    false);
+        }
         if (request.getAdCampaignIds().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "ad_campaign_ids", request.getAdCampaignIds().get(), true);

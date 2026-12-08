@@ -676,28 +676,28 @@ public class RawPaymentsClient {
     }
 
     /**
-     * Updates a payment's <code>shipping_address</code> or <code>return_url</code>.
+     * Updates a payment's <code>shipping_address</code>, <code>return_url</code> or <code>line_items</code>. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment.
      */
     public WhopApiHttpResponse<Payment> update(String id) {
         return update(id, UpdatePaymentsRequest.builder().build());
     }
 
     /**
-     * Updates a payment's <code>shipping_address</code> or <code>return_url</code>.
+     * Updates a payment's <code>shipping_address</code>, <code>return_url</code> or <code>line_items</code>. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment.
      */
     public WhopApiHttpResponse<Payment> update(String id, RequestOptions requestOptions) {
         return update(id, UpdatePaymentsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Updates a payment's <code>shipping_address</code> or <code>return_url</code>.
+     * Updates a payment's <code>shipping_address</code>, <code>return_url</code> or <code>line_items</code>. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment.
      */
     public WhopApiHttpResponse<Payment> update(String id, UpdatePaymentsRequest request) {
         return update(id, request, null);
     }
 
     /**
-     * Updates a payment's <code>shipping_address</code> or <code>return_url</code>.
+     * Updates a payment's <code>shipping_address</code>, <code>return_url</code> or <code>line_items</code>. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment.
      */
     public WhopApiHttpResponse<Payment> update(
             String id, UpdatePaymentsRequest request, RequestOptions requestOptions) {

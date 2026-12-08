@@ -24,14 +24,18 @@ public final class UpdatePaymentsRequestLineItemsItem {
 
     private final Optional<UpdatePaymentsRequestLineItemsItemVariant> variant;
 
+    private final Optional<String> variantId;
+
     private final Map<String, Object> additionalProperties;
 
     private UpdatePaymentsRequestLineItemsItem(
             Optional<String> id,
             Optional<UpdatePaymentsRequestLineItemsItemVariant> variant,
+            Optional<String> variantId,
             Map<String, Object> additionalProperties) {
         this.id = id;
         this.variant = variant;
+        this.variantId = variantId;
         this.additionalProperties = additionalProperties;
     }
 
@@ -51,6 +55,14 @@ public final class UpdatePaymentsRequestLineItemsItem {
         return variant;
     }
 
+    /**
+     * @return Variant ID, prefixed <code>plan_</code>, to move the line with this <code>id</code> to. Only on a paid payment that isn't <code>card_present</code>.
+     */
+    @JsonProperty("variant_id")
+    public Optional<String> getVariantId() {
+        return variantId;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -64,12 +76,12 @@ public final class UpdatePaymentsRequestLineItemsItem {
     }
 
     private boolean equalTo(UpdatePaymentsRequestLineItemsItem other) {
-        return id.equals(other.id) && variant.equals(other.variant);
+        return id.equals(other.id) && variant.equals(other.variant) && variantId.equals(other.variantId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.id, this.variant);
+        return Objects.hash(this.id, this.variant, this.variantId);
     }
 
     @java.lang.Override
@@ -87,6 +99,8 @@ public final class UpdatePaymentsRequestLineItemsItem {
 
         private Optional<UpdatePaymentsRequestLineItemsItemVariant> variant = Optional.empty();
 
+        private Optional<String> variantId = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -94,6 +108,7 @@ public final class UpdatePaymentsRequestLineItemsItem {
         public Builder from(UpdatePaymentsRequestLineItemsItem other) {
             id(other.getId());
             variant(other.getVariant());
+            variantId(other.getVariantId());
             return this;
         }
 
@@ -125,13 +140,27 @@ public final class UpdatePaymentsRequestLineItemsItem {
             return this;
         }
 
+        /**
+         * <p>Variant ID, prefixed <code>plan_</code>, to move the line with this <code>id</code> to. Only on a paid payment that isn't <code>card_present</code>.</p>
+         */
+        @JsonSetter(value = "variant_id", nulls = Nulls.SKIP)
+        public Builder variantId(Optional<String> variantId) {
+            this.variantId = variantId;
+            return this;
+        }
+
+        public Builder variantId(String variantId) {
+            this.variantId = Optional.ofNullable(variantId);
+            return this;
+        }
+
         public UpdatePaymentsRequestLineItemsItem build() {
-            return new UpdatePaymentsRequestLineItemsItem(id, variant, additionalProperties);
+            return new UpdatePaymentsRequestLineItemsItem(id, variant, variantId, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("id") || key.equalsIgnoreCase("variant")) {
+            if (key.equalsIgnoreCase("id") || key.equalsIgnoreCase("variant") || key.equalsIgnoreCase("variant_id")) {
                 return;
             }
             this.additionalProperties.put(key, value);

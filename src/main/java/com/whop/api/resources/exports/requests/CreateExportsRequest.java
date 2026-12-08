@@ -31,6 +31,8 @@ public final class CreateExportsRequest {
 
     private final CreateExportsRequestResource resource;
 
+    private final Optional<Boolean> sendEmail;
+
     private final Optional<String> timezone;
 
     private final Map<String, Object> additionalProperties;
@@ -40,12 +42,14 @@ public final class CreateExportsRequest {
             Optional<List<String>> columns,
             Optional<Map<String, Object>> filters,
             CreateExportsRequestResource resource,
+            Optional<Boolean> sendEmail,
             Optional<String> timezone,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
         this.columns = columns;
         this.filters = filters;
         this.resource = resource;
+        this.sendEmail = sendEmail;
         this.timezone = timezone;
         this.additionalProperties = additionalProperties;
     }
@@ -83,6 +87,14 @@ public final class CreateExportsRequest {
     }
 
     /**
+     * @return Whether to send an email when the export is ready. Defaults to <code>true</code>.
+     */
+    @JsonProperty("send_email")
+    public Optional<Boolean> getSendEmail() {
+        return sendEmail;
+    }
+
+    /**
      * @return IANA timezone for date columns, e.g. <code>America/New_York</code>. Defaults to <code>UTC</code>.
      */
     @JsonProperty("timezone")
@@ -106,12 +118,13 @@ public final class CreateExportsRequest {
                 && columns.equals(other.columns)
                 && filters.equals(other.filters)
                 && resource.equals(other.resource)
+                && sendEmail.equals(other.sendEmail)
                 && timezone.equals(other.timezone);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.accountId, this.columns, this.filters, this.resource, this.timezone);
+        return Objects.hash(this.accountId, this.columns, this.filters, this.resource, this.sendEmail, this.timezone);
     }
 
     @java.lang.Override
@@ -161,6 +174,13 @@ public final class CreateExportsRequest {
         _FinalStage filters(Map<String, Object> filters);
 
         /**
+         * <p>Whether to send an email when the export is ready. Defaults to <code>true</code>.</p>
+         */
+        _FinalStage sendEmail(Optional<Boolean> sendEmail);
+
+        _FinalStage sendEmail(Boolean sendEmail);
+
+        /**
          * <p>IANA timezone for date columns, e.g. <code>America/New_York</code>. Defaults to <code>UTC</code>.</p>
          */
         _FinalStage timezone(Optional<String> timezone);
@@ -173,6 +193,8 @@ public final class CreateExportsRequest {
         private CreateExportsRequestResource resource;
 
         private Optional<String> timezone = Optional.empty();
+
+        private Optional<Boolean> sendEmail = Optional.empty();
 
         private Optional<Map<String, Object>> filters = Optional.empty();
 
@@ -190,6 +212,7 @@ public final class CreateExportsRequest {
             columns(other.getColumns());
             filters(other.getFilters());
             resource(other.getResource());
+            sendEmail(other.getSendEmail());
             timezone(other.getTimezone());
             return this;
         }
@@ -222,6 +245,26 @@ public final class CreateExportsRequest {
         @JsonSetter(value = "timezone", nulls = Nulls.SKIP)
         public _FinalStage timezone(Optional<String> timezone) {
             this.timezone = timezone;
+            return this;
+        }
+
+        /**
+         * <p>Whether to send an email when the export is ready. Defaults to <code>true</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage sendEmail(Boolean sendEmail) {
+            this.sendEmail = Optional.ofNullable(sendEmail);
+            return this;
+        }
+
+        /**
+         * <p>Whether to send an email when the export is ready. Defaults to <code>true</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "send_email", nulls = Nulls.SKIP)
+        public _FinalStage sendEmail(Optional<Boolean> sendEmail) {
+            this.sendEmail = sendEmail;
             return this;
         }
 
@@ -287,7 +330,8 @@ public final class CreateExportsRequest {
 
         @java.lang.Override
         public CreateExportsRequest build() {
-            return new CreateExportsRequest(accountId, columns, filters, resource, timezone, additionalProperties);
+            return new CreateExportsRequest(
+                    accountId, columns, filters, resource, sendEmail, timezone, additionalProperties);
         }
 
         @JsonAnySetter
@@ -296,6 +340,7 @@ public final class CreateExportsRequest {
                     || key.equalsIgnoreCase("columns")
                     || key.equalsIgnoreCase("filters")
                     || key.equalsIgnoreCase("resource")
+                    || key.equalsIgnoreCase("send_email")
                     || key.equalsIgnoreCase("timezone")) {
                 return;
             }

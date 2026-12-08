@@ -6,47 +6,50 @@ package com.whop.api.resources.partners.businesses.earnings.types;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
-public final class ListEarningsResponseDataItemResourceCreatedAtIncomeSource {
-    public static final ListEarningsResponseDataItemResourceCreatedAtIncomeSource BUSINESS_REFERRAL =
-            new ListEarningsResponseDataItemResourceCreatedAtIncomeSource(Value.BUSINESS_REFERRAL, "business_referral");
+public final class ListEarningsResponseDataItemResourceIncomeSourceIncomeSource {
+    public static final ListEarningsResponseDataItemResourceIncomeSourceIncomeSource BUSINESS_REFERRAL =
+            new ListEarningsResponseDataItemResourceIncomeSourceIncomeSource(
+                    Value.BUSINESS_REFERRAL, "business_referral");
 
-    public static final ListEarningsResponseDataItemResourceCreatedAtIncomeSource CARD_INTERCHANGE =
-            new ListEarningsResponseDataItemResourceCreatedAtIncomeSource(Value.CARD_INTERCHANGE, "card_interchange");
+    public static final ListEarningsResponseDataItemResourceIncomeSourceIncomeSource CARD_INTERCHANGE =
+            new ListEarningsResponseDataItemResourceIncomeSourceIncomeSource(
+                    Value.CARD_INTERCHANGE, "card_interchange");
 
-    public static final ListEarningsResponseDataItemResourceCreatedAtIncomeSource SALES =
-            new ListEarningsResponseDataItemResourceCreatedAtIncomeSource(Value.SALES, "sales");
+    public static final ListEarningsResponseDataItemResourceIncomeSourceIncomeSource SALES =
+            new ListEarningsResponseDataItemResourceIncomeSourceIncomeSource(Value.SALES, "sales");
 
-    public static final ListEarningsResponseDataItemResourceCreatedAtIncomeSource TRANSFER =
-            new ListEarningsResponseDataItemResourceCreatedAtIncomeSource(Value.TRANSFER, "transfer");
+    public static final ListEarningsResponseDataItemResourceIncomeSourceIncomeSource TRANSFER =
+            new ListEarningsResponseDataItemResourceIncomeSourceIncomeSource(Value.TRANSFER, "transfer");
 
-    public static final ListEarningsResponseDataItemResourceCreatedAtIncomeSource WITHDRAWAL =
-            new ListEarningsResponseDataItemResourceCreatedAtIncomeSource(Value.WITHDRAWAL, "withdrawal");
+    public static final ListEarningsResponseDataItemResourceIncomeSourceIncomeSource WITHDRAWAL =
+            new ListEarningsResponseDataItemResourceIncomeSourceIncomeSource(Value.WITHDRAWAL, "withdrawal");
 
-    public static final ListEarningsResponseDataItemResourceCreatedAtIncomeSource VERIFIED_PARTNER_REFERRAL_PAYBACK =
-            new ListEarningsResponseDataItemResourceCreatedAtIncomeSource(
+    public static final ListEarningsResponseDataItemResourceIncomeSourceIncomeSource VERIFIED_PARTNER_REFERRAL_PAYBACK =
+            new ListEarningsResponseDataItemResourceIncomeSourceIncomeSource(
                     Value.VERIFIED_PARTNER_REFERRAL_PAYBACK, "verified_partner_referral_payback");
 
-    public static final ListEarningsResponseDataItemResourceCreatedAtIncomeSource AD_SPEND =
-            new ListEarningsResponseDataItemResourceCreatedAtIncomeSource(Value.AD_SPEND, "ad_spend");
+    public static final ListEarningsResponseDataItemResourceIncomeSourceIncomeSource AD_SPEND =
+            new ListEarningsResponseDataItemResourceIncomeSourceIncomeSource(Value.AD_SPEND, "ad_spend");
 
-    public static final ListEarningsResponseDataItemResourceCreatedAtIncomeSource PARTNER_REWARD =
-            new ListEarningsResponseDataItemResourceCreatedAtIncomeSource(Value.PARTNER_REWARD, "partner_reward");
+    public static final ListEarningsResponseDataItemResourceIncomeSourceIncomeSource PARTNER_REWARD =
+            new ListEarningsResponseDataItemResourceIncomeSourceIncomeSource(Value.PARTNER_REWARD, "partner_reward");
 
-    public static final ListEarningsResponseDataItemResourceCreatedAtIncomeSource INVEST =
-            new ListEarningsResponseDataItemResourceCreatedAtIncomeSource(Value.INVEST, "invest");
+    public static final ListEarningsResponseDataItemResourceIncomeSourceIncomeSource INVEST =
+            new ListEarningsResponseDataItemResourceIncomeSourceIncomeSource(Value.INVEST, "invest");
 
-    public static final ListEarningsResponseDataItemResourceCreatedAtIncomeSource COMMISSION_ADVANCE =
-            new ListEarningsResponseDataItemResourceCreatedAtIncomeSource(
+    public static final ListEarningsResponseDataItemResourceIncomeSourceIncomeSource COMMISSION_ADVANCE =
+            new ListEarningsResponseDataItemResourceIncomeSourceIncomeSource(
                     Value.COMMISSION_ADVANCE, "commission_advance");
 
-    public static final ListEarningsResponseDataItemResourceCreatedAtIncomeSource ONBOARDING_REWARD =
-            new ListEarningsResponseDataItemResourceCreatedAtIncomeSource(Value.ONBOARDING_REWARD, "onboarding_reward");
+    public static final ListEarningsResponseDataItemResourceIncomeSourceIncomeSource ONBOARDING_REWARD =
+            new ListEarningsResponseDataItemResourceIncomeSourceIncomeSource(
+                    Value.ONBOARDING_REWARD, "onboarding_reward");
 
     private final Value value;
 
     private final String string;
 
-    ListEarningsResponseDataItemResourceCreatedAtIncomeSource(Value value, String string) {
+    ListEarningsResponseDataItemResourceIncomeSourceIncomeSource(Value value, String string) {
         this.value = value;
         this.string = string;
     }
@@ -64,9 +67,9 @@ public final class ListEarningsResponseDataItemResourceCreatedAtIncomeSource {
     @java.lang.Override
     public boolean equals(Object other) {
         return (this == other)
-                || (other instanceof ListEarningsResponseDataItemResourceCreatedAtIncomeSource
+                || (other instanceof ListEarningsResponseDataItemResourceIncomeSourceIncomeSource
                         && this.string.equals(
-                                ((ListEarningsResponseDataItemResourceCreatedAtIncomeSource) other).string));
+                                ((ListEarningsResponseDataItemResourceIncomeSourceIncomeSource) other).string));
     }
 
     @java.lang.Override
@@ -105,7 +108,7 @@ public final class ListEarningsResponseDataItemResourceCreatedAtIncomeSource {
     }
 
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-    public static ListEarningsResponseDataItemResourceCreatedAtIncomeSource valueOf(String value) {
+    public static ListEarningsResponseDataItemResourceIncomeSourceIncomeSource valueOf(String value) {
         switch (value) {
             case "business_referral":
                 return BUSINESS_REFERRAL;
@@ -130,7 +133,7 @@ public final class ListEarningsResponseDataItemResourceCreatedAtIncomeSource {
             case "onboarding_reward":
                 return ONBOARDING_REWARD;
             default:
-                return new ListEarningsResponseDataItemResourceCreatedAtIncomeSource(Value.UNKNOWN, value);
+                return new ListEarningsResponseDataItemResourceIncomeSourceIncomeSource(Value.UNKNOWN, value);
         }
     }
 

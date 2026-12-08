@@ -271,7 +271,7 @@ public final class UpdatePreferencesResponse {
     }
 
     /**
-     * @return Whether Tap to Pay is on for the account. Set it to <code>true</code> to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay <code>false</code> when Whop does not offer Tap to Pay to the account. Setting it to <code>false</code> is not supported and returns a <code>400</code>. Read <code>capabilities.accept_card_present_payments</code> on the account for the status of in-person payments.
+     * @return Whether Tap to Pay is on for the account. Set it to <code>true</code> to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay <code>false</code> when Whop does not offer Tap to Pay to the account. Setting it to <code>false</code> is not supported and returns a <code>400</code>. Read <code>card_present_readiness</code> on the account for the status on each platform.
      */
     @JsonProperty("card_present_enabled")
     public boolean getCardPresentEnabled() {
@@ -786,7 +786,7 @@ public final class UpdatePreferencesResponse {
 
     public interface CardPresentEnabledStage {
         /**
-         * <p>Whether Tap to Pay is on for the account. Set it to <code>true</code> to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay <code>false</code> when Whop does not offer Tap to Pay to the account. Setting it to <code>false</code> is not supported and returns a <code>400</code>. Read <code>capabilities.accept_card_present_payments</code> on the account for the status of in-person payments.</p>
+         * <p>Whether Tap to Pay is on for the account. Set it to <code>true</code> to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay <code>false</code> when Whop does not offer Tap to Pay to the account. Setting it to <code>false</code> is not supported and returns a <code>400</code>. Read <code>card_present_readiness</code> on the account for the status on each platform.</p>
          */
         CardSurchargeStage cardPresentEnabled(boolean cardPresentEnabled);
     }
@@ -1298,7 +1298,7 @@ public final class UpdatePreferencesResponse {
         }
 
         /**
-         * <p>Whether Tap to Pay is on for the account. Set it to <code>true</code> to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay <code>false</code> when Whop does not offer Tap to Pay to the account. Setting it to <code>false</code> is not supported and returns a <code>400</code>. Read <code>capabilities.accept_card_present_payments</code> on the account for the status of in-person payments.</p>
+         * <p>Whether Tap to Pay is on for the account. Set it to <code>true</code> to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay <code>false</code> when Whop does not offer Tap to Pay to the account. Setting it to <code>false</code> is not supported and returns a <code>400</code>. Read <code>card_present_readiness</code> on the account for the status on each platform.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

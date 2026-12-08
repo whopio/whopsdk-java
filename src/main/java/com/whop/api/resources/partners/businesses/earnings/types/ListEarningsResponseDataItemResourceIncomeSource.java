@@ -18,23 +18,23 @@ import java.util.Objects;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
-@JsonDeserialize(builder = ListEarningsResponseDataItemResourceCreatedAt.Builder.class)
-public final class ListEarningsResponseDataItemResourceCreatedAt {
+@JsonDeserialize(builder = ListEarningsResponseDataItemResourceIncomeSource.Builder.class)
+public final class ListEarningsResponseDataItemResourceIncomeSource {
     private final OffsetDateTime createdAt;
 
     private final String id;
 
-    private final ListEarningsResponseDataItemResourceCreatedAtIncomeSource incomeSource;
+    private final ListEarningsResponseDataItemResourceIncomeSourceIncomeSource incomeSource;
 
-    private final ListEarningsResponseDataItemResourceCreatedAtObject object;
+    private final ListEarningsResponseDataItemResourceIncomeSourceObject object;
 
     private final Map<String, Object> additionalProperties;
 
-    private ListEarningsResponseDataItemResourceCreatedAt(
+    private ListEarningsResponseDataItemResourceIncomeSource(
             OffsetDateTime createdAt,
             String id,
-            ListEarningsResponseDataItemResourceCreatedAtIncomeSource incomeSource,
-            ListEarningsResponseDataItemResourceCreatedAtObject object,
+            ListEarningsResponseDataItemResourceIncomeSourceIncomeSource incomeSource,
+            ListEarningsResponseDataItemResourceIncomeSourceObject object,
             Map<String, Object> additionalProperties) {
         this.createdAt = createdAt;
         this.id = id;
@@ -60,20 +60,20 @@ public final class ListEarningsResponseDataItemResourceCreatedAt {
      * @return Which income source that commission is on.
      */
     @JsonProperty("income_source")
-    public ListEarningsResponseDataItemResourceCreatedAtIncomeSource getIncomeSource() {
+    public ListEarningsResponseDataItemResourceIncomeSourceIncomeSource getIncomeSource() {
         return incomeSource;
     }
 
     @JsonProperty("object")
-    public ListEarningsResponseDataItemResourceCreatedAtObject getObject() {
+    public ListEarningsResponseDataItemResourceIncomeSourceObject getObject() {
         return object;
     }
 
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
-        return other instanceof ListEarningsResponseDataItemResourceCreatedAt
-                && equalTo((ListEarningsResponseDataItemResourceCreatedAt) other);
+        return other instanceof ListEarningsResponseDataItemResourceIncomeSource
+                && equalTo((ListEarningsResponseDataItemResourceIncomeSource) other);
     }
 
     @JsonAnyGetter
@@ -81,7 +81,7 @@ public final class ListEarningsResponseDataItemResourceCreatedAt {
         return this.additionalProperties;
     }
 
-    private boolean equalTo(ListEarningsResponseDataItemResourceCreatedAt other) {
+    private boolean equalTo(ListEarningsResponseDataItemResourceIncomeSource other) {
         return createdAt.equals(other.createdAt)
                 && id.equals(other.id)
                 && incomeSource.equals(other.incomeSource)
@@ -105,7 +105,7 @@ public final class ListEarningsResponseDataItemResourceCreatedAt {
     public interface CreatedAtStage {
         IdStage createdAt(@NotNull OffsetDateTime createdAt);
 
-        Builder from(ListEarningsResponseDataItemResourceCreatedAt other);
+        Builder from(ListEarningsResponseDataItemResourceIncomeSource other);
     }
 
     public interface IdStage {
@@ -119,15 +119,15 @@ public final class ListEarningsResponseDataItemResourceCreatedAt {
         /**
          * <p>Which income source that commission is on.</p>
          */
-        ObjectStage incomeSource(@NotNull ListEarningsResponseDataItemResourceCreatedAtIncomeSource incomeSource);
+        ObjectStage incomeSource(@NotNull ListEarningsResponseDataItemResourceIncomeSourceIncomeSource incomeSource);
     }
 
     public interface ObjectStage {
-        _FinalStage object(@NotNull ListEarningsResponseDataItemResourceCreatedAtObject object);
+        _FinalStage object(@NotNull ListEarningsResponseDataItemResourceIncomeSourceObject object);
     }
 
     public interface _FinalStage {
-        ListEarningsResponseDataItemResourceCreatedAt build();
+        ListEarningsResponseDataItemResourceIncomeSource build();
 
         _FinalStage additionalProperty(String key, Object value);
 
@@ -140,16 +140,16 @@ public final class ListEarningsResponseDataItemResourceCreatedAt {
 
         private String id;
 
-        private ListEarningsResponseDataItemResourceCreatedAtIncomeSource incomeSource;
+        private ListEarningsResponseDataItemResourceIncomeSourceIncomeSource incomeSource;
 
-        private ListEarningsResponseDataItemResourceCreatedAtObject object;
+        private ListEarningsResponseDataItemResourceIncomeSourceObject object;
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
-        public Builder from(ListEarningsResponseDataItemResourceCreatedAt other) {
+        public Builder from(ListEarningsResponseDataItemResourceIncomeSource other) {
             createdAt(other.getCreatedAt());
             id(other.getId());
             incomeSource(other.getIncomeSource());
@@ -182,21 +182,21 @@ public final class ListEarningsResponseDataItemResourceCreatedAt {
         @java.lang.Override
         @JsonSetter("income_source")
         public ObjectStage incomeSource(
-                @NotNull ListEarningsResponseDataItemResourceCreatedAtIncomeSource incomeSource) {
+                @NotNull ListEarningsResponseDataItemResourceIncomeSourceIncomeSource incomeSource) {
             this.incomeSource = Objects.requireNonNull(incomeSource, "incomeSource must not be null");
             return this;
         }
 
         @java.lang.Override
         @JsonSetter("object")
-        public _FinalStage object(@NotNull ListEarningsResponseDataItemResourceCreatedAtObject object) {
+        public _FinalStage object(@NotNull ListEarningsResponseDataItemResourceIncomeSourceObject object) {
             this.object = Objects.requireNonNull(object, "object must not be null");
             return this;
         }
 
         @java.lang.Override
-        public ListEarningsResponseDataItemResourceCreatedAt build() {
-            return new ListEarningsResponseDataItemResourceCreatedAt(
+        public ListEarningsResponseDataItemResourceIncomeSource build() {
+            return new ListEarningsResponseDataItemResourceIncomeSource(
                     createdAt, id, incomeSource, object, additionalProperties);
         }
 

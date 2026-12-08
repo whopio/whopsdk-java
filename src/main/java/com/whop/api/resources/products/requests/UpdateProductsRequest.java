@@ -18,6 +18,7 @@ import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.products.types.UpdateProductsRequestBannerImage;
 import com.whop.api.resources.products.types.UpdateProductsRequestDimensions;
 import com.whop.api.resources.products.types.UpdateProductsRequestGalleryImagesItem;
+import com.whop.api.resources.products.types.UpdateProductsRequestTaxCategory;
 import com.whop.api.resources.products.types.UpdateProductsRequestWeight;
 import java.util.HashMap;
 import java.util.List;
@@ -46,6 +47,8 @@ public final class UpdateProductsRequest {
 
     private final Optional<Boolean> sendWelcomeMessage;
 
+    private final Optional<UpdateProductsRequestTaxCategory> taxCategory;
+
     private final Optional<String> title;
 
     private final Optional<String> visibility;
@@ -64,6 +67,7 @@ public final class UpdateProductsRequest {
             Optional<Map<String, Object>> metadata,
             Optional<String> productTaxCodeId,
             Optional<Boolean> sendWelcomeMessage,
+            Optional<UpdateProductsRequestTaxCategory> taxCategory,
             Optional<String> title,
             Optional<String> visibility,
             Optional<UpdateProductsRequestWeight> weight,
@@ -77,6 +81,7 @@ public final class UpdateProductsRequest {
         this.metadata = metadata;
         this.productTaxCodeId = productTaxCodeId;
         this.sendWelcomeMessage = sendWelcomeMessage;
+        this.taxCategory = taxCategory;
         this.title = title;
         this.visibility = visibility;
         this.weight = weight;
@@ -161,7 +166,7 @@ public final class UpdateProductsRequest {
     }
 
     /**
-     * @return The unique identifier of the tax classification code. See the available <a href="https://docs.numeral.com/essentials/product-categories">product categories</a>.
+     * @return The tax code ID (<code>ptc_</code>), or the tax code itself, such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>.
      */
     @JsonIgnore
     public Optional<String> getProductTaxCodeId() {
@@ -180,6 +185,14 @@ public final class UpdateProductsRequest {
             return Optional.empty();
         }
         return sendWelcomeMessage;
+    }
+
+    /**
+     * @return What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so <code>null</code> returns a <code>400</code>. Returns a <code>409</code> (<code>tax_category_set_by_whop</code>) when Whop set a different category.
+     */
+    @JsonProperty("tax_category")
+    public Optional<UpdateProductsRequestTaxCategory> getTaxCategory() {
+        return taxCategory;
     }
 
     /**
@@ -290,6 +303,7 @@ public final class UpdateProductsRequest {
                 && metadata.equals(other.metadata)
                 && productTaxCodeId.equals(other.productTaxCodeId)
                 && sendWelcomeMessage.equals(other.sendWelcomeMessage)
+                && taxCategory.equals(other.taxCategory)
                 && title.equals(other.title)
                 && visibility.equals(other.visibility)
                 && weight.equals(other.weight);
@@ -307,6 +321,7 @@ public final class UpdateProductsRequest {
                 this.metadata,
                 this.productTaxCodeId,
                 this.sendWelcomeMessage,
+                this.taxCategory,
                 this.title,
                 this.visibility,
                 this.weight);
@@ -341,6 +356,8 @@ public final class UpdateProductsRequest {
 
         private Optional<Boolean> sendWelcomeMessage = Optional.empty();
 
+        private Optional<UpdateProductsRequestTaxCategory> taxCategory = Optional.empty();
+
         private Optional<String> title = Optional.empty();
 
         private Optional<String> visibility = Optional.empty();
@@ -361,6 +378,7 @@ public final class UpdateProductsRequest {
             metadata(other.getMetadata());
             productTaxCodeId(other.getProductTaxCodeId());
             sendWelcomeMessage(other.getSendWelcomeMessage());
+            taxCategory(other.getTaxCategory());
             title(other.getTitle());
             visibility(other.getVisibility());
             weight(other.getWeight());
@@ -543,7 +561,7 @@ public final class UpdateProductsRequest {
         }
 
         /**
-         * <p>The unique identifier of the tax classification code. See the available <a href="https://docs.numeral.com/essentials/product-categories">product categories</a>.</p>
+         * <p>The tax code ID (<code>ptc_</code>), or the tax code itself, such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>.</p>
          */
         @JsonSetter(value = "product_tax_code_id", nulls = Nulls.SKIP)
         public Builder productTaxCodeId(Optional<String> productTaxCodeId) {
@@ -589,6 +607,20 @@ public final class UpdateProductsRequest {
             } else {
                 this.sendWelcomeMessage = Optional.of(sendWelcomeMessage.get());
             }
+            return this;
+        }
+
+        /**
+         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so <code>null</code> returns a <code>400</code>. Returns a <code>409</code> (<code>tax_category_set_by_whop</code>) when Whop set a different category.</p>
+         */
+        @JsonSetter(value = "tax_category", nulls = Nulls.SKIP)
+        public Builder taxCategory(Optional<UpdateProductsRequestTaxCategory> taxCategory) {
+            this.taxCategory = taxCategory;
+            return this;
+        }
+
+        public Builder taxCategory(UpdateProductsRequestTaxCategory taxCategory) {
+            this.taxCategory = Optional.ofNullable(taxCategory);
             return this;
         }
 
@@ -656,6 +688,7 @@ public final class UpdateProductsRequest {
                     metadata,
                     productTaxCodeId,
                     sendWelcomeMessage,
+                    taxCategory,
                     title,
                     visibility,
                     weight,
@@ -673,6 +706,7 @@ public final class UpdateProductsRequest {
                     || key.equalsIgnoreCase("metadata")
                     || key.equalsIgnoreCase("product_tax_code_id")
                     || key.equalsIgnoreCase("send_welcome_message")
+                    || key.equalsIgnoreCase("tax_category")
                     || key.equalsIgnoreCase("title")
                     || key.equalsIgnoreCase("visibility")
                     || key.equalsIgnoreCase("weight")) {

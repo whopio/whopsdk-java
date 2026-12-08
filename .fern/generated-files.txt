@@ -1929,15 +1929,17 @@ src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarn
 src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceAlternativePaymentMethod.java
 src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceAlternativePaymentMethodAlternativePaymentMethod.java
 src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceAlternativePaymentMethodObject.java
-src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceCreatedAt.java
-src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceCreatedAtIncomeSource.java
-src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceCreatedAtObject.java
-src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceFive.java
-src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceFiveObject.java
+src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceFour.java
+src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceFourObject.java
+src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceIncomeSource.java
+src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceIncomeSourceIncomeSource.java
+src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceIncomeSourceObject.java
 src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceMerchantName.java
 src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceMerchantNameObject.java
 src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceOne.java
 src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceOneObject.java
+src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceSix.java
+src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceSixObject.java
 src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceSlug.java
 src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceSlugObject.java
 src/main/java/com/whop/api/resources/partners/businesses/earnings/types/ListEarningsResponseDataItemResourceTwo.java
@@ -2591,6 +2593,7 @@ src/main/java/com/whop/api/resources/products/types/CreateProductsRequestDimensi
 src/main/java/com/whop/api/resources/products/types/CreateProductsRequestGalleryImagesItem.java
 src/main/java/com/whop/api/resources/products/types/CreateProductsRequestGlobalAffiliateStatus.java
 src/main/java/com/whop/api/resources/products/types/CreateProductsRequestMemberAffiliateStatus.java
+src/main/java/com/whop/api/resources/products/types/CreateProductsRequestTaxCategory.java
 src/main/java/com/whop/api/resources/products/types/CreateProductsRequestWeight.java
 src/main/java/com/whop/api/resources/products/types/CreateProductsRequestWeightUnit.java
 src/main/java/com/whop/api/resources/products/types/DeleteProductsResponse.java
@@ -2618,6 +2621,7 @@ src/main/java/com/whop/api/resources/products/types/UpdateProductsRequestBannerI
 src/main/java/com/whop/api/resources/products/types/UpdateProductsRequestDimensions.java
 src/main/java/com/whop/api/resources/products/types/UpdateProductsRequestDimensionsUnit.java
 src/main/java/com/whop/api/resources/products/types/UpdateProductsRequestGalleryImagesItem.java
+src/main/java/com/whop/api/resources/products/types/UpdateProductsRequestTaxCategory.java
 src/main/java/com/whop/api/resources/products/types/UpdateProductsRequestWeight.java
 src/main/java/com/whop/api/resources/products/types/UpdateProductsRequestWeightUnit.java
 src/main/java/com/whop/api/resources/promocodes/AsyncPromoCodesClient.java
@@ -3463,6 +3467,9 @@ src/main/java/com/whop/api/types/AccountCapabilitiesInstantPayout.java
 src/main/java/com/whop/api/types/AccountCapabilitiesRunAds.java
 src/main/java/com/whop/api/types/AccountCapabilitiesStandardPayout.java
 src/main/java/com/whop/api/types/AccountCapabilitiesTransfer.java
+src/main/java/com/whop/api/types/AccountCardPresentReadiness.java
+src/main/java/com/whop/api/types/AccountCardPresentReadinessPlatform.java
+src/main/java/com/whop/api/types/AccountCardPresentReadinessStatus.java
 src/main/java/com/whop/api/types/AccountCards.java
 src/main/java/com/whop/api/types/AccountCardsDeclineReason.java
 src/main/java/com/whop/api/types/AccountCardsKind.java
@@ -4697,6 +4704,8 @@ src/main/java/com/whop/api/types/ProductMemberAffiliateStatus.java
 src/main/java/com/whop/api/types/ProductPublicVariant.java
 src/main/java/com/whop/api/types/ProductPublicVariantBillingType.java
 src/main/java/com/whop/api/types/ProductPublicVariantVisibility.java
+src/main/java/com/whop/api/types/ProductTaxCategory.java
+src/main/java/com/whop/api/types/ProductTaxCategorySetBy.java
 src/main/java/com/whop/api/types/ProductTaxCodeProductTypes.java
 src/main/java/com/whop/api/types/ProductWeight.java
 src/main/java/com/whop/api/types/ProductWeightUnit.java

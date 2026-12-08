@@ -6,15 +6,15 @@ package com.whop.api.resources.partners.businesses.earnings.types;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
-public final class ListEarningsResponseDataItemResourceCreatedAtObject {
-    public static final ListEarningsResponseDataItemResourceCreatedAtObject COMMISSION =
-            new ListEarningsResponseDataItemResourceCreatedAtObject(Value.COMMISSION, "commission");
+public final class ListEarningsResponseDataItemResourceIncomeSourceObject {
+    public static final ListEarningsResponseDataItemResourceIncomeSourceObject COMMISSION =
+            new ListEarningsResponseDataItemResourceIncomeSourceObject(Value.COMMISSION, "commission");
 
     private final Value value;
 
     private final String string;
 
-    ListEarningsResponseDataItemResourceCreatedAtObject(Value value, String string) {
+    ListEarningsResponseDataItemResourceIncomeSourceObject(Value value, String string) {
         this.value = value;
         this.string = string;
     }
@@ -32,8 +32,8 @@ public final class ListEarningsResponseDataItemResourceCreatedAtObject {
     @java.lang.Override
     public boolean equals(Object other) {
         return (this == other)
-                || (other instanceof ListEarningsResponseDataItemResourceCreatedAtObject
-                        && this.string.equals(((ListEarningsResponseDataItemResourceCreatedAtObject) other).string));
+                || (other instanceof ListEarningsResponseDataItemResourceIncomeSourceObject
+                        && this.string.equals(((ListEarningsResponseDataItemResourceIncomeSourceObject) other).string));
     }
 
     @java.lang.Override
@@ -52,12 +52,12 @@ public final class ListEarningsResponseDataItemResourceCreatedAtObject {
     }
 
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-    public static ListEarningsResponseDataItemResourceCreatedAtObject valueOf(String value) {
+    public static ListEarningsResponseDataItemResourceIncomeSourceObject valueOf(String value) {
         switch (value) {
             case "commission":
                 return COMMISSION;
             default:
-                return new ListEarningsResponseDataItemResourceCreatedAtObject(Value.UNKNOWN, value);
+                return new ListEarningsResponseDataItemResourceIncomeSourceObject(Value.UNKNOWN, value);
         }
     }
 

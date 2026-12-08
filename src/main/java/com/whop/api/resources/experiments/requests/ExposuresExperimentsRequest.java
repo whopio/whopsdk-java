@@ -14,7 +14,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.types.ExperimentResourceReference;
 import com.whop.api.types.ExposuresExperimentsRequestSubject;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -22,6 +24,8 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ExposuresExperimentsRequest.Builder.class)
 public final class ExposuresExperimentsRequest {
+    private final Optional<List<String>> flagKeys;
+
     private final Optional<ExposuresExperimentsRequestSubject> subject;
 
     private final Optional<ExperimentResourceReference> relatedResource;
@@ -37,6 +41,7 @@ public final class ExposuresExperimentsRequest {
     private final Map<String, Object> additionalProperties;
 
     private ExposuresExperimentsRequest(
+            Optional<List<String>> flagKeys,
             Optional<ExposuresExperimentsRequestSubject> subject,
             Optional<ExperimentResourceReference> relatedResource,
             Optional<String> flagKey,
@@ -44,6 +49,7 @@ public final class ExposuresExperimentsRequest {
             Optional<String> properties,
             Optional<Boolean> logExposure,
             Map<String, Object> additionalProperties) {
+        this.flagKeys = flagKeys;
         this.subject = subject;
         this.relatedResource = relatedResource;
         this.flagKey = flagKey;
@@ -51,6 +57,14 @@ public final class ExposuresExperimentsRequest {
         this.properties = properties;
         this.logExposure = logExposure;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Flags or experiments to evaluate in one request, as flag_key handles or <code>expt_</code> IDs. Each key gets the same evaluation and exposure as <code>flag_key</code>. The response leaves out a key it cannot assign to the subject. Do not send it with <code>flag_key</code>.
+     */
+    @JsonProperty("flag_keys")
+    public Optional<List<String>> getFlagKeys() {
+        return flagKeys;
     }
 
     /**
@@ -113,7 +127,8 @@ public final class ExposuresExperimentsRequest {
     }
 
     private boolean equalTo(ExposuresExperimentsRequest other) {
-        return subject.equals(other.subject)
+        return flagKeys.equals(other.flagKeys)
+                && subject.equals(other.subject)
                 && relatedResource.equals(other.relatedResource)
                 && flagKey.equals(other.flagKey)
                 && accountId.equals(other.accountId)
@@ -124,7 +139,13 @@ public final class ExposuresExperimentsRequest {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.subject, this.relatedResource, this.flagKey, this.accountId, this.properties, this.logExposure);
+                this.flagKeys,
+                this.subject,
+                this.relatedResource,
+                this.flagKey,
+                this.accountId,
+                this.properties,
+                this.logExposure);
     }
 
     @java.lang.Override
@@ -138,6 +159,8 @@ public final class ExposuresExperimentsRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<List<String>> flagKeys = Optional.empty();
+
         private Optional<ExposuresExperimentsRequestSubject> subject = Optional.empty();
 
         private Optional<ExperimentResourceReference> relatedResource = Optional.empty();
@@ -155,12 +178,32 @@ public final class ExposuresExperimentsRequest {
         private Builder() {}
 
         public Builder from(ExposuresExperimentsRequest other) {
+            flagKeys(other.getFlagKeys());
             subject(other.getSubject());
             relatedResource(other.getRelatedResource());
             flagKey(other.getFlagKey());
             accountId(other.getAccountId());
             properties(other.getProperties());
             logExposure(other.getLogExposure());
+            return this;
+        }
+
+        /**
+         * <p>Flags or experiments to evaluate in one request, as flag_key handles or <code>expt_</code> IDs. Each key gets the same evaluation and exposure as <code>flag_key</code>. The response leaves out a key it cannot assign to the subject. Do not send it with <code>flag_key</code>.</p>
+         */
+        @JsonSetter(value = "flag_keys", nulls = Nulls.SKIP)
+        public Builder flagKeys(Optional<List<String>> flagKeys) {
+            this.flagKeys = flagKeys;
+            return this;
+        }
+
+        public Builder flagKeys(List<String> flagKeys) {
+            this.flagKeys = Optional.ofNullable(flagKeys);
+            return this;
+        }
+
+        public Builder flagKeys(String flagKeys) {
+            this.flagKeys = Optional.of(Collections.singletonList(flagKeys));
             return this;
         }
 
@@ -250,12 +293,20 @@ public final class ExposuresExperimentsRequest {
 
         public ExposuresExperimentsRequest build() {
             return new ExposuresExperimentsRequest(
-                    subject, relatedResource, flagKey, accountId, properties, logExposure, additionalProperties);
+                    flagKeys,
+                    subject,
+                    relatedResource,
+                    flagKey,
+                    accountId,
+                    properties,
+                    logExposure,
+                    additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("subject")
+            if (key.equalsIgnoreCase("flag_keys")
+                    || key.equalsIgnoreCase("subject")
                     || key.equalsIgnoreCase("related_resource")
                     || key.equalsIgnoreCase("flag_key")
                     || key.equalsIgnoreCase("account_id")

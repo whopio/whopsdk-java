@@ -64,6 +64,8 @@ public final class ListAdsRequest {
 
     private final Optional<String> before;
 
+    private final Optional<Boolean> includeTotalCount;
+
     private final Map<String, Object> additionalProperties;
 
     private ListAdsRequest(
@@ -86,6 +88,7 @@ public final class ListAdsRequest {
             Optional<String> after,
             Optional<Integer> last,
             Optional<String> before,
+            Optional<Boolean> includeTotalCount,
             Map<String, Object> additionalProperties) {
         this.adCampaignIds = adCampaignIds;
         this.adGroupIds = adGroupIds;
@@ -106,6 +109,7 @@ public final class ListAdsRequest {
         this.after = after;
         this.last = last;
         this.before = before;
+        this.includeTotalCount = includeTotalCount;
         this.additionalProperties = additionalProperties;
     }
 
@@ -261,6 +265,14 @@ public final class ListAdsRequest {
         return before;
     }
 
+    /**
+     * @return Set to <code>true</code> to return the number of matching results in <code>page_info.total_count</code>. Send <code>first=0</code> as well to return the count without any results.
+     */
+    @JsonProperty("include_total_count")
+    public Optional<Boolean> getIncludeTotalCount() {
+        return includeTotalCount;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -291,7 +303,8 @@ public final class ListAdsRequest {
                 && first.equals(other.first)
                 && after.equals(other.after)
                 && last.equals(other.last)
-                && before.equals(other.before);
+                && before.equals(other.before)
+                && includeTotalCount.equals(other.includeTotalCount);
     }
 
     @java.lang.Override
@@ -315,7 +328,8 @@ public final class ListAdsRequest {
                 this.first,
                 this.after,
                 this.last,
-                this.before);
+                this.before,
+                this.includeTotalCount);
     }
 
     @java.lang.Override
@@ -367,6 +381,8 @@ public final class ListAdsRequest {
 
         private Optional<String> before = Optional.empty();
 
+        private Optional<Boolean> includeTotalCount = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -391,6 +407,7 @@ public final class ListAdsRequest {
             after(other.getAfter());
             last(other.getLast());
             before(other.getBefore());
+            includeTotalCount(other.getIncludeTotalCount());
             return this;
         }
 
@@ -670,6 +687,20 @@ public final class ListAdsRequest {
             return this;
         }
 
+        /**
+         * <p>Set to <code>true</code> to return the number of matching results in <code>page_info.total_count</code>. Send <code>first=0</code> as well to return the count without any results.</p>
+         */
+        @JsonSetter(value = "include_total_count", nulls = Nulls.SKIP)
+        public Builder includeTotalCount(Optional<Boolean> includeTotalCount) {
+            this.includeTotalCount = includeTotalCount;
+            return this;
+        }
+
+        public Builder includeTotalCount(Boolean includeTotalCount) {
+            this.includeTotalCount = Optional.ofNullable(includeTotalCount);
+            return this;
+        }
+
         public ListAdsRequest build() {
             return new ListAdsRequest(
                     adCampaignIds,
@@ -691,6 +722,7 @@ public final class ListAdsRequest {
                     after,
                     last,
                     before,
+                    includeTotalCount,
                     additionalProperties);
         }
 
@@ -714,7 +746,8 @@ public final class ListAdsRequest {
                     || key.equalsIgnoreCase("first")
                     || key.equalsIgnoreCase("after")
                     || key.equalsIgnoreCase("last")
-                    || key.equalsIgnoreCase("before")) {
+                    || key.equalsIgnoreCase("before")
+                    || key.equalsIgnoreCase("include_total_count")) {
                 return;
             }
             this.additionalProperties.put(key, value);

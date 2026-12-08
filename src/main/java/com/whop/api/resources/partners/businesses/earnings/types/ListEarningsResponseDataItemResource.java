@@ -43,11 +43,13 @@ public final class ListEarningsResponseDataItemResource {
         } else if (this.type == 3) {
             return visitor.visit((ListEarningsResponseDataItemResourceMerchantName) this.value);
         } else if (this.type == 4) {
-            return visitor.visit((ListEarningsResponseDataItemResourceSlug) this.value);
+            return visitor.visit((ListEarningsResponseDataItemResourceFour) this.value);
         } else if (this.type == 5) {
-            return visitor.visit((ListEarningsResponseDataItemResourceFive) this.value);
+            return visitor.visit((ListEarningsResponseDataItemResourceSlug) this.value);
         } else if (this.type == 6) {
-            return visitor.visit((ListEarningsResponseDataItemResourceCreatedAt) this.value);
+            return visitor.visit((ListEarningsResponseDataItemResourceSix) this.value);
+        } else if (this.type == 7) {
+            return visitor.visit((ListEarningsResponseDataItemResourceIncomeSource) this.value);
         }
         throw new IllegalStateException("Failed to visit value. This should never happen.");
     }
@@ -90,16 +92,20 @@ public final class ListEarningsResponseDataItemResource {
         return new ListEarningsResponseDataItemResource(value, 3);
     }
 
-    public static ListEarningsResponseDataItemResource of(ListEarningsResponseDataItemResourceSlug value) {
+    public static ListEarningsResponseDataItemResource of(ListEarningsResponseDataItemResourceFour value) {
         return new ListEarningsResponseDataItemResource(value, 4);
     }
 
-    public static ListEarningsResponseDataItemResource of(ListEarningsResponseDataItemResourceFive value) {
+    public static ListEarningsResponseDataItemResource of(ListEarningsResponseDataItemResourceSlug value) {
         return new ListEarningsResponseDataItemResource(value, 5);
     }
 
-    public static ListEarningsResponseDataItemResource of(ListEarningsResponseDataItemResourceCreatedAt value) {
+    public static ListEarningsResponseDataItemResource of(ListEarningsResponseDataItemResourceSix value) {
         return new ListEarningsResponseDataItemResource(value, 6);
+    }
+
+    public static ListEarningsResponseDataItemResource of(ListEarningsResponseDataItemResourceIncomeSource value) {
+        return new ListEarningsResponseDataItemResource(value, 7);
     }
 
     public interface Visitor<T> {
@@ -111,11 +117,13 @@ public final class ListEarningsResponseDataItemResource {
 
         T visit(ListEarningsResponseDataItemResourceMerchantName value);
 
+        T visit(ListEarningsResponseDataItemResourceFour value);
+
         T visit(ListEarningsResponseDataItemResourceSlug value);
 
-        T visit(ListEarningsResponseDataItemResourceFive value);
+        T visit(ListEarningsResponseDataItemResourceSix value);
 
-        T visit(ListEarningsResponseDataItemResourceCreatedAt value);
+        T visit(ListEarningsResponseDataItemResourceIncomeSource value);
     }
 
     static final class Deserializer extends StdDeserializer<ListEarningsResponseDataItemResource> {
@@ -160,6 +168,16 @@ public final class ListEarningsResponseDataItemResource {
                 }
             }
             if (value instanceof Map<?, ?>
+                    && ((Map<?, ?>) value).containsKey("created_at")
+                    && ((Map<?, ?>) value).containsKey("id")
+                    && ((Map<?, ?>) value).containsKey("object")) {
+                try {
+                    return of(ObjectMappers.JSON_MAPPER.convertValue(
+                            value, ListEarningsResponseDataItemResourceFour.class));
+                } catch (RuntimeException e) {
+                }
+            }
+            if (value instanceof Map<?, ?>
                     && ((Map<?, ?>) value).containsKey("business_id")
                     && ((Map<?, ?>) value).containsKey("created_at")
                     && ((Map<?, ?>) value).containsKey("object")) {
@@ -176,7 +194,7 @@ public final class ListEarningsResponseDataItemResource {
                     && ((Map<?, ?>) value).containsKey("object")) {
                 try {
                     return of(ObjectMappers.JSON_MAPPER.convertValue(
-                            value, ListEarningsResponseDataItemResourceFive.class));
+                            value, ListEarningsResponseDataItemResourceSix.class));
                 } catch (RuntimeException e) {
                 }
             }
@@ -187,7 +205,7 @@ public final class ListEarningsResponseDataItemResource {
                     && ((Map<?, ?>) value).containsKey("object")) {
                 try {
                     return of(ObjectMappers.JSON_MAPPER.convertValue(
-                            value, ListEarningsResponseDataItemResourceCreatedAt.class));
+                            value, ListEarningsResponseDataItemResourceIncomeSource.class));
                 } catch (RuntimeException e) {
                 }
             }

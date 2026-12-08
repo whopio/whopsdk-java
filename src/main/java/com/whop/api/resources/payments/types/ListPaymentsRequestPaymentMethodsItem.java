@@ -37,6 +37,9 @@ public final class ListPaymentsRequestPaymentMethodsItem {
     public static final ListPaymentsRequestPaymentMethodsItem UZCARD =
             new ListPaymentsRequestPaymentMethodsItem(Value.UZCARD, "uzcard");
 
+    public static final ListPaymentsRequestPaymentMethodsItem KLARNA_PAY_LATER =
+            new ListPaymentsRequestPaymentMethodsItem(Value.KLARNA_PAY_LATER, "klarna_pay_later");
+
     public static final ListPaymentsRequestPaymentMethodsItem CASHAPP =
             new ListPaymentsRequestPaymentMethodsItem(Value.CASHAPP, "cashapp");
 
@@ -624,6 +627,8 @@ public final class ListPaymentsRequestPaymentMethodsItem {
                 return visitor.visitSouthKoreaMarket();
             case UZCARD:
                 return visitor.visitUzcard();
+            case KLARNA_PAY_LATER:
+                return visitor.visitKlarnaPayLater();
             case CASHAPP:
                 return visitor.visitCashapp();
             case SODEXO:
@@ -1009,6 +1014,8 @@ public final class ListPaymentsRequestPaymentMethodsItem {
                 return SOUTH_KOREA_MARKET;
             case "uzcard":
                 return UZCARD;
+            case "klarna_pay_later":
+                return KLARNA_PAY_LATER;
             case "cashapp":
                 return CASHAPP;
             case "sodexo":
@@ -1579,6 +1586,8 @@ public final class ListPaymentsRequestPaymentMethodsItem {
 
         KLARNA,
 
+        KLARNA_PAY_LATER,
+
         KLARNA_PAY_NOW,
 
         KONBINI,
@@ -1958,6 +1967,8 @@ public final class ListPaymentsRequestPaymentMethodsItem {
         T visitKakaoPay();
 
         T visitKlarna();
+
+        T visitKlarnaPayLater();
 
         T visitKlarnaPayNow();
 

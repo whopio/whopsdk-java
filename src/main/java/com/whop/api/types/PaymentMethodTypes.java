@@ -24,6 +24,9 @@ public final class PaymentMethodTypes {
     public static final PaymentMethodTypes SOUTH_KOREA_MARKET =
             new PaymentMethodTypes(Value.SOUTH_KOREA_MARKET, "south_korea_market");
 
+    public static final PaymentMethodTypes KLARNA_PAY_LATER =
+            new PaymentMethodTypes(Value.KLARNA_PAY_LATER, "klarna_pay_later");
+
     public static final PaymentMethodTypes CASHAPP = new PaymentMethodTypes(Value.CASHAPP, "cashapp");
 
     public static final PaymentMethodTypes GRABPAY = new PaymentMethodTypes(Value.GRABPAY, "grabpay");
@@ -357,6 +360,8 @@ public final class PaymentMethodTypes {
                 return visitor.visitSpei();
             case SOUTH_KOREA_MARKET:
                 return visitor.visitSouthKoreaMarket();
+            case KLARNA_PAY_LATER:
+                return visitor.visitKlarnaPayLater();
             case CASHAPP:
                 return visitor.visitCashapp();
             case GRABPAY:
@@ -646,6 +651,8 @@ public final class PaymentMethodTypes {
                 return SPEI;
             case "south_korea_market":
                 return SOUTH_KOREA_MARKET;
+            case "klarna_pay_later":
+                return KLARNA_PAY_LATER;
             case "cashapp":
                 return CASHAPP;
             case "grabpay":
@@ -1026,6 +1033,8 @@ public final class PaymentMethodTypes {
 
         KLARNA,
 
+        KLARNA_PAY_LATER,
+
         KLARNA_PAY_NOW,
 
         KONBINI,
@@ -1309,6 +1318,8 @@ public final class PaymentMethodTypes {
         T visitKakaoPay();
 
         T visitKlarna();
+
+        T visitKlarnaPayLater();
 
         T visitKlarnaPayNow();
 

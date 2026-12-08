@@ -82,6 +82,10 @@ public final class Product {
 
     private final String route;
 
+    private final Optional<ProductTaxCategory> taxCategory;
+
+    private final Optional<ProductTaxCategorySetBy> taxCategorySetBy;
+
     private final String title;
 
     private final String updatedAt;
@@ -127,6 +131,8 @@ public final class Product {
             Optional<Map<String, Object>> productTaxCode,
             double publishedReviewsCount,
             String route,
+            Optional<ProductTaxCategory> taxCategory,
+            Optional<ProductTaxCategorySetBy> taxCategorySetBy,
             String title,
             String updatedAt,
             Optional<Map<String, Object>> variantAttributes,
@@ -163,6 +169,8 @@ public final class Product {
         this.productTaxCode = productTaxCode;
         this.publishedReviewsCount = publishedReviewsCount;
         this.route = route;
+        this.taxCategory = taxCategory;
+        this.taxCategorySetBy = taxCategorySetBy;
         this.title = title;
         this.updatedAt = updatedAt;
         this.variantAttributes = variantAttributes;
@@ -413,7 +421,7 @@ public final class Product {
     }
 
     /**
-     * @return Tax classification code for this product, or <code>null</code> if no tax code is set.
+     * @return Tax classification code for this product, or <code>null</code> if no tax code is set. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. See <a href="/api-reference/products/tax-categories">Tax Categories</a>.
      */
     @JsonIgnore
     public Optional<Map<String, Object>> getProductTaxCode() {
@@ -437,6 +445,28 @@ public final class Product {
     @JsonProperty("route")
     public String getRoute() {
         return route;
+    }
+
+    /**
+     * @return What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. <code>null</code> until a category is set.
+     */
+    @JsonIgnore
+    public Optional<ProductTaxCategory> getTaxCategory() {
+        if (taxCategory == null) {
+            return Optional.empty();
+        }
+        return taxCategory;
+    }
+
+    /**
+     * @return Who set <code>tax_category</code>. <code>self</code> means the account set it and can change it. <code>whop</code> means Whop set it, and an update that sends a different category returns a <code>409</code>. <code>null</code> when <code>tax_category</code> is <code>null</code>.
+     */
+    @JsonIgnore
+    public Optional<ProductTaxCategorySetBy> getTaxCategorySetBy() {
+        if (taxCategorySetBy == null) {
+            return Optional.empty();
+        }
+        return taxCategorySetBy;
     }
 
     /**
@@ -607,6 +637,18 @@ public final class Product {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("tax_category")
+    private Optional<ProductTaxCategory> _getTaxCategory() {
+        return taxCategory;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("tax_category_set_by")
+    private Optional<ProductTaxCategorySetBy> _getTaxCategorySetBy() {
+        return taxCategorySetBy;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("variant_attributes")
     private Optional<Map<String, Object>> _getVariantAttributes() {
         return variantAttributes;
@@ -670,6 +712,8 @@ public final class Product {
                 && productTaxCode.equals(other.productTaxCode)
                 && publishedReviewsCount == other.publishedReviewsCount
                 && route.equals(other.route)
+                && taxCategory.equals(other.taxCategory)
+                && taxCategorySetBy.equals(other.taxCategorySetBy)
                 && title.equals(other.title)
                 && updatedAt.equals(other.updatedAt)
                 && variantAttributes.equals(other.variantAttributes)
@@ -710,6 +754,8 @@ public final class Product {
                 this.productTaxCode,
                 this.publishedReviewsCount,
                 this.route,
+                this.taxCategory,
+                this.taxCategorySetBy,
                 this.title,
                 this.updatedAt,
                 this.variantAttributes,
@@ -977,13 +1023,31 @@ public final class Product {
         _FinalStage ownerUser(Nullable<Map<String, Object>> ownerUser);
 
         /**
-         * <p>Tax classification code for this product, or <code>null</code> if no tax code is set.</p>
+         * <p>Tax classification code for this product, or <code>null</code> if no tax code is set. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. See <a href="/api-reference/products/tax-categories">Tax Categories</a>.</p>
          */
         _FinalStage productTaxCode(Optional<Map<String, Object>> productTaxCode);
 
         _FinalStage productTaxCode(Map<String, Object> productTaxCode);
 
         _FinalStage productTaxCode(Nullable<Map<String, Object>> productTaxCode);
+
+        /**
+         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. <code>null</code> until a category is set.</p>
+         */
+        _FinalStage taxCategory(Optional<ProductTaxCategory> taxCategory);
+
+        _FinalStage taxCategory(ProductTaxCategory taxCategory);
+
+        _FinalStage taxCategory(Nullable<ProductTaxCategory> taxCategory);
+
+        /**
+         * <p>Who set <code>tax_category</code>. <code>self</code> means the account set it and can change it. <code>whop</code> means Whop set it, and an update that sends a different category returns a <code>409</code>. <code>null</code> when <code>tax_category</code> is <code>null</code>.</p>
+         */
+        _FinalStage taxCategorySetBy(Optional<ProductTaxCategorySetBy> taxCategorySetBy);
+
+        _FinalStage taxCategorySetBy(ProductTaxCategorySetBy taxCategorySetBy);
+
+        _FinalStage taxCategorySetBy(Nullable<ProductTaxCategorySetBy> taxCategorySetBy);
 
         /**
          * <p>The option set the product's variants span, as a map of attribute name to the values in use, e.g. <code>{&quot;color&quot;: [&quot;Blue&quot;, &quot;Red&quot;], &quot;size&quot;: [&quot;S&quot;, &quot;M&quot;, &quot;L&quot;]}</code>. Derived from the visible, non-invoice variants that carry <code>attributes</code>: keys alphabetical, values in the order the variants were created. Read-only. <code>null</code> when the product has no variants.</p>
@@ -1063,6 +1127,10 @@ public final class Product {
 
         private Optional<Map<String, Object>> variantAttributes = Optional.empty();
 
+        private Optional<ProductTaxCategorySetBy> taxCategorySetBy = Optional.empty();
+
+        private Optional<ProductTaxCategory> taxCategory = Optional.empty();
+
         private Optional<Map<String, Object>> productTaxCode = Optional.empty();
 
         private Optional<Map<String, Object>> ownerUser = Optional.empty();
@@ -1137,6 +1205,8 @@ public final class Product {
             productTaxCode(other.getProductTaxCode());
             publishedReviewsCount(other.getPublishedReviewsCount());
             route(other.getRoute());
+            taxCategory(other.getTaxCategory());
+            taxCategorySetBy(other.getTaxCategorySetBy());
             title(other.getTitle());
             updatedAt(other.getUpdatedAt());
             variantAttributes(other.getVariantAttributes());
@@ -1402,7 +1472,79 @@ public final class Product {
         }
 
         /**
-         * <p>Tax classification code for this product, or <code>null</code> if no tax code is set.</p>
+         * <p>Who set <code>tax_category</code>. <code>self</code> means the account set it and can change it. <code>whop</code> means Whop set it, and an update that sends a different category returns a <code>409</code>. <code>null</code> when <code>tax_category</code> is <code>null</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage taxCategorySetBy(Nullable<ProductTaxCategorySetBy> taxCategorySetBy) {
+            if (taxCategorySetBy.isNull()) {
+                this.taxCategorySetBy = null;
+            } else if (taxCategorySetBy.isEmpty()) {
+                this.taxCategorySetBy = Optional.empty();
+            } else {
+                this.taxCategorySetBy = Optional.of(taxCategorySetBy.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Who set <code>tax_category</code>. <code>self</code> means the account set it and can change it. <code>whop</code> means Whop set it, and an update that sends a different category returns a <code>409</code>. <code>null</code> when <code>tax_category</code> is <code>null</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage taxCategorySetBy(ProductTaxCategorySetBy taxCategorySetBy) {
+            this.taxCategorySetBy = Optional.ofNullable(taxCategorySetBy);
+            return this;
+        }
+
+        /**
+         * <p>Who set <code>tax_category</code>. <code>self</code> means the account set it and can change it. <code>whop</code> means Whop set it, and an update that sends a different category returns a <code>409</code>. <code>null</code> when <code>tax_category</code> is <code>null</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "tax_category_set_by", nulls = Nulls.SKIP)
+        public _FinalStage taxCategorySetBy(Optional<ProductTaxCategorySetBy> taxCategorySetBy) {
+            this.taxCategorySetBy = taxCategorySetBy;
+            return this;
+        }
+
+        /**
+         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. <code>null</code> until a category is set.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage taxCategory(Nullable<ProductTaxCategory> taxCategory) {
+            if (taxCategory.isNull()) {
+                this.taxCategory = null;
+            } else if (taxCategory.isEmpty()) {
+                this.taxCategory = Optional.empty();
+            } else {
+                this.taxCategory = Optional.of(taxCategory.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. <code>null</code> until a category is set.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage taxCategory(ProductTaxCategory taxCategory) {
+            this.taxCategory = Optional.ofNullable(taxCategory);
+            return this;
+        }
+
+        /**
+         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. <code>null</code> until a category is set.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "tax_category", nulls = Nulls.SKIP)
+        public _FinalStage taxCategory(Optional<ProductTaxCategory> taxCategory) {
+            this.taxCategory = taxCategory;
+            return this;
+        }
+
+        /**
+         * <p>Tax classification code for this product, or <code>null</code> if no tax code is set. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. See <a href="/api-reference/products/tax-categories">Tax Categories</a>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1418,7 +1560,7 @@ public final class Product {
         }
 
         /**
-         * <p>Tax classification code for this product, or <code>null</code> if no tax code is set.</p>
+         * <p>Tax classification code for this product, or <code>null</code> if no tax code is set. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. See <a href="/api-reference/products/tax-categories">Tax Categories</a>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1428,7 +1570,7 @@ public final class Product {
         }
 
         /**
-         * <p>Tax classification code for this product, or <code>null</code> if no tax code is set.</p>
+         * <p>Tax classification code for this product, or <code>null</code> if no tax code is set. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>. See <a href="/api-reference/products/tax-categories">Tax Categories</a>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "product_tax_code", nulls = Nulls.SKIP)
@@ -2116,6 +2258,8 @@ public final class Product {
                     productTaxCode,
                     publishedReviewsCount,
                     route,
+                    taxCategory,
+                    taxCategorySetBy,
                     title,
                     updatedAt,
                     variantAttributes,
@@ -2156,6 +2300,8 @@ public final class Product {
                     || key.equalsIgnoreCase("product_tax_code")
                     || key.equalsIgnoreCase("published_reviews_count")
                     || key.equalsIgnoreCase("route")
+                    || key.equalsIgnoreCase("tax_category")
+                    || key.equalsIgnoreCase("tax_category_set_by")
                     || key.equalsIgnoreCase("title")
                     || key.equalsIgnoreCase("updated_at")
                     || key.equalsIgnoreCase("variant_attributes")

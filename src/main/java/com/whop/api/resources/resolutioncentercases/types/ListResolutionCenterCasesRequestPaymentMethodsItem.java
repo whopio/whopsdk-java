@@ -37,6 +37,9 @@ public final class ListResolutionCenterCasesRequestPaymentMethodsItem {
     public static final ListResolutionCenterCasesRequestPaymentMethodsItem UZCARD =
             new ListResolutionCenterCasesRequestPaymentMethodsItem(Value.UZCARD, "uzcard");
 
+    public static final ListResolutionCenterCasesRequestPaymentMethodsItem KLARNA_PAY_LATER =
+            new ListResolutionCenterCasesRequestPaymentMethodsItem(Value.KLARNA_PAY_LATER, "klarna_pay_later");
+
     public static final ListResolutionCenterCasesRequestPaymentMethodsItem CASHAPP =
             new ListResolutionCenterCasesRequestPaymentMethodsItem(Value.CASHAPP, "cashapp");
 
@@ -629,6 +632,8 @@ public final class ListResolutionCenterCasesRequestPaymentMethodsItem {
                 return visitor.visitSouthKoreaMarket();
             case UZCARD:
                 return visitor.visitUzcard();
+            case KLARNA_PAY_LATER:
+                return visitor.visitKlarnaPayLater();
             case CASHAPP:
                 return visitor.visitCashapp();
             case SODEXO:
@@ -1014,6 +1019,8 @@ public final class ListResolutionCenterCasesRequestPaymentMethodsItem {
                 return SOUTH_KOREA_MARKET;
             case "uzcard":
                 return UZCARD;
+            case "klarna_pay_later":
+                return KLARNA_PAY_LATER;
             case "cashapp":
                 return CASHAPP;
             case "sodexo":
@@ -1584,6 +1591,8 @@ public final class ListResolutionCenterCasesRequestPaymentMethodsItem {
 
         KLARNA,
 
+        KLARNA_PAY_LATER,
+
         KLARNA_PAY_NOW,
 
         KONBINI,
@@ -1963,6 +1972,8 @@ public final class ListResolutionCenterCasesRequestPaymentMethodsItem {
         T visitKakaoPay();
 
         T visitKlarna();
+
+        T visitKlarnaPayLater();
 
         T visitKlarnaPayNow();
 

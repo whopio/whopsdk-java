@@ -103,7 +103,7 @@ public final class AccountCapabilities {
     }
 
     /**
-     * @return In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.
+     * @return In-person card payments with Tap to Pay. Read <code>card_present_readiness</code> on the account for the status on each platform.
      */
     @JsonProperty("accept_card_present_payments")
     public AccountCapabilitiesAcceptCardPresentPayments getAcceptCardPresentPayments() {
@@ -262,7 +262,7 @@ public final class AccountCapabilities {
 
     public interface AcceptCardPresentPaymentsStage {
         /**
-         * <p>In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.</p>
+         * <p>In-person card payments with Tap to Pay. Read <code>card_present_readiness</code> on the account for the status on each platform.</p>
          */
         BankDepositStage acceptCardPresentPayments(
                 @NotNull AccountCapabilitiesAcceptCardPresentPayments acceptCardPresentPayments);
@@ -440,7 +440,7 @@ public final class AccountCapabilities {
         }
 
         /**
-         * <p>In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.</p>
+         * <p>In-person card payments with Tap to Pay. Read <code>card_present_readiness</code> on the account for the status on each platform.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

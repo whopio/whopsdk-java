@@ -46,6 +46,9 @@ public final class FinancingAccessChangeDisabledPaymentMethodsItem {
     public static final FinancingAccessChangeDisabledPaymentMethodsItem SCALAPAY =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.SCALAPAY, "scalapay");
 
+    public static final FinancingAccessChangeDisabledPaymentMethodsItem KLARNA_PAY_LATER =
+            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.KLARNA_PAY_LATER, "klarna_pay_later");
+
     public static final FinancingAccessChangeDisabledPaymentMethodsItem ONEY3X =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.ONEY3X, "oney_3x");
 
@@ -135,6 +138,8 @@ public final class FinancingAccessChangeDisabledPaymentMethodsItem {
                 return visitor.visitSezzle();
             case SCALAPAY:
                 return visitor.visitScalapay();
+            case KLARNA_PAY_LATER:
+                return visitor.visitKlarnaPayLater();
             case ONEY3X:
                 return visitor.visitOney3X();
             case TABBY:
@@ -190,6 +195,8 @@ public final class FinancingAccessChangeDisabledPaymentMethodsItem {
                 return SEZZLE;
             case "scalapay":
                 return SCALAPAY;
+            case "klarna_pay_later":
+                return KLARNA_PAY_LATER;
             case "oney_3x":
                 return ONEY3X;
             case "tabby":
@@ -233,6 +240,8 @@ public final class FinancingAccessChangeDisabledPaymentMethodsItem {
         FLEX_PAY,
 
         KLARNA,
+
+        KLARNA_PAY_LATER,
 
         KRIYA,
 
@@ -283,6 +292,8 @@ public final class FinancingAccessChangeDisabledPaymentMethodsItem {
         T visitFlexPay();
 
         T visitKlarna();
+
+        T visitKlarnaPayLater();
 
         T visitKriya();
 

@@ -79,28 +79,28 @@ public class ExperimentsClient {
     }
 
     /**
-     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or <code>flag_keys</code> to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
      */
     public ExposuresExperimentsResponse exposures() {
         return this.rawClient.exposures().body();
     }
 
     /**
-     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or <code>flag_keys</code> to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
      */
     public ExposuresExperimentsResponse exposures(RequestOptions requestOptions) {
         return this.rawClient.exposures(requestOptions).body();
     }
 
     /**
-     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or <code>flag_keys</code> to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
      */
     public ExposuresExperimentsResponse exposures(ExposuresExperimentsRequest request) {
         return this.rawClient.exposures(request).body();
     }
 
     /**
-     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or <code>flag_keys</code> to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
      */
     public ExposuresExperimentsResponse exposures(ExposuresExperimentsRequest request, RequestOptions requestOptions) {
         return this.rawClient.exposures(request, requestOptions).body();

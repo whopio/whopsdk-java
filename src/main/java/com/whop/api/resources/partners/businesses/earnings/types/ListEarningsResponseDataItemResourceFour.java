@@ -18,37 +18,25 @@ import java.util.Objects;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
-@JsonDeserialize(builder = ListEarningsResponseDataItemResourceFive.Builder.class)
-public final class ListEarningsResponseDataItemResourceFive {
-    private final String businessId;
-
+@JsonDeserialize(builder = ListEarningsResponseDataItemResourceFour.Builder.class)
+public final class ListEarningsResponseDataItemResourceFour {
     private final OffsetDateTime createdAt;
 
     private final String id;
 
-    private final ListEarningsResponseDataItemResourceFiveObject object;
+    private final ListEarningsResponseDataItemResourceFourObject object;
 
     private final Map<String, Object> additionalProperties;
 
-    private ListEarningsResponseDataItemResourceFive(
-            String businessId,
+    private ListEarningsResponseDataItemResourceFour(
             OffsetDateTime createdAt,
             String id,
-            ListEarningsResponseDataItemResourceFiveObject object,
+            ListEarningsResponseDataItemResourceFourObject object,
             Map<String, Object> additionalProperties) {
-        this.businessId = businessId;
         this.createdAt = createdAt;
         this.id = id;
         this.object = object;
         this.additionalProperties = additionalProperties;
-    }
-
-    /**
-     * @return The referred business that qualified.
-     */
-    @JsonProperty("business_id")
-    public String getBusinessId() {
-        return businessId;
     }
 
     @JsonProperty("created_at")
@@ -57,7 +45,7 @@ public final class ListEarningsResponseDataItemResourceFive {
     }
 
     /**
-     * @return The referral link reward the business qualified for, prefixed <code>prwd_</code>.
+     * @return The trade the fee was charged on, prefixed <code>tint_</code>.
      */
     @JsonProperty("id")
     public String getId() {
@@ -65,15 +53,15 @@ public final class ListEarningsResponseDataItemResourceFive {
     }
 
     @JsonProperty("object")
-    public ListEarningsResponseDataItemResourceFiveObject getObject() {
+    public ListEarningsResponseDataItemResourceFourObject getObject() {
         return object;
     }
 
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
-        return other instanceof ListEarningsResponseDataItemResourceFive
-                && equalTo((ListEarningsResponseDataItemResourceFive) other);
+        return other instanceof ListEarningsResponseDataItemResourceFour
+                && equalTo((ListEarningsResponseDataItemResourceFour) other);
     }
 
     @JsonAnyGetter
@@ -81,16 +69,13 @@ public final class ListEarningsResponseDataItemResourceFive {
         return this.additionalProperties;
     }
 
-    private boolean equalTo(ListEarningsResponseDataItemResourceFive other) {
-        return businessId.equals(other.businessId)
-                && createdAt.equals(other.createdAt)
-                && id.equals(other.id)
-                && object.equals(other.object);
+    private boolean equalTo(ListEarningsResponseDataItemResourceFour other) {
+        return createdAt.equals(other.createdAt) && id.equals(other.id) && object.equals(other.object);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.businessId, this.createdAt, this.id, this.object);
+        return Objects.hash(this.createdAt, this.id, this.object);
     }
 
     @java.lang.Override
@@ -98,36 +83,29 @@ public final class ListEarningsResponseDataItemResourceFive {
         return ObjectMappers.stringify(this);
     }
 
-    public static BusinessIdStage builder() {
+    public static CreatedAtStage builder() {
         return new Builder();
-    }
-
-    public interface BusinessIdStage {
-        /**
-         * <p>The referred business that qualified.</p>
-         */
-        CreatedAtStage businessId(@NotNull String businessId);
-
-        Builder from(ListEarningsResponseDataItemResourceFive other);
     }
 
     public interface CreatedAtStage {
         IdStage createdAt(@NotNull OffsetDateTime createdAt);
+
+        Builder from(ListEarningsResponseDataItemResourceFour other);
     }
 
     public interface IdStage {
         /**
-         * <p>The referral link reward the business qualified for, prefixed <code>prwd_</code>.</p>
+         * <p>The trade the fee was charged on, prefixed <code>tint_</code>.</p>
          */
         ObjectStage id(@NotNull String id);
     }
 
     public interface ObjectStage {
-        _FinalStage object(@NotNull ListEarningsResponseDataItemResourceFiveObject object);
+        _FinalStage object(@NotNull ListEarningsResponseDataItemResourceFourObject object);
     }
 
     public interface _FinalStage {
-        ListEarningsResponseDataItemResourceFive build();
+        ListEarningsResponseDataItemResourceFour build();
 
         _FinalStage additionalProperty(String key, Object value);
 
@@ -135,36 +113,22 @@ public final class ListEarningsResponseDataItemResourceFive {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements BusinessIdStage, CreatedAtStage, IdStage, ObjectStage, _FinalStage {
-        private String businessId;
-
+    public static final class Builder implements CreatedAtStage, IdStage, ObjectStage, _FinalStage {
         private OffsetDateTime createdAt;
 
         private String id;
 
-        private ListEarningsResponseDataItemResourceFiveObject object;
+        private ListEarningsResponseDataItemResourceFourObject object;
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
-        public Builder from(ListEarningsResponseDataItemResourceFive other) {
-            businessId(other.getBusinessId());
+        public Builder from(ListEarningsResponseDataItemResourceFour other) {
             createdAt(other.getCreatedAt());
             id(other.getId());
             object(other.getObject());
-            return this;
-        }
-
-        /**
-         * <p>The referred business that qualified.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("business_id")
-        public CreatedAtStage businessId(@NotNull String businessId) {
-            this.businessId = Objects.requireNonNull(businessId, "businessId must not be null");
             return this;
         }
 
@@ -176,7 +140,7 @@ public final class ListEarningsResponseDataItemResourceFive {
         }
 
         /**
-         * <p>The referral link reward the business qualified for, prefixed <code>prwd_</code>.</p>
+         * <p>The trade the fee was charged on, prefixed <code>tint_</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -188,23 +152,19 @@ public final class ListEarningsResponseDataItemResourceFive {
 
         @java.lang.Override
         @JsonSetter("object")
-        public _FinalStage object(@NotNull ListEarningsResponseDataItemResourceFiveObject object) {
+        public _FinalStage object(@NotNull ListEarningsResponseDataItemResourceFourObject object) {
             this.object = Objects.requireNonNull(object, "object must not be null");
             return this;
         }
 
         @java.lang.Override
-        public ListEarningsResponseDataItemResourceFive build() {
-            return new ListEarningsResponseDataItemResourceFive(
-                    businessId, createdAt, id, object, additionalProperties);
+        public ListEarningsResponseDataItemResourceFour build() {
+            return new ListEarningsResponseDataItemResourceFour(createdAt, id, object, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("business_id")
-                    || key.equalsIgnoreCase("created_at")
-                    || key.equalsIgnoreCase("id")
-                    || key.equalsIgnoreCase("object")) {
+            if (key.equalsIgnoreCase("created_at") || key.equalsIgnoreCase("id") || key.equalsIgnoreCase("object")) {
                 return;
             }
             this.additionalProperties.put(key, value);

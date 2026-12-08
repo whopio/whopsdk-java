@@ -46,7 +46,7 @@ public final class UpdatePaymentsRequest {
     }
 
     /**
-     * @return Only for a <code>card_present</code> payment taken in the US in USD. Replaces an in-person payment's line items after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a <code>capture: false</code> payment, update before you capture it for the new <code>total</code>. Send every purchased line back by <code>id</code>. Added lines can be kept by <code>id</code>, added with <code>variant</code>, or removed by leaving them out. Added lines aren't taxed.
+     * @return The payment's line items. Send every line already on the payment back by <code>id</code>. On a paid payment that isn't <code>card_present</code>, <code>variant_id</code> moves a line to another variant of the same product. The payment must have a <code>shipping_address</code>. Lines can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. The new variant must be one-time. It must have the same <code>initial_price</code>, <code>currency</code>, <code>application_fee_amount</code>, <code>tax_type</code> and <code>expiration_days</code> as the line's variant. When the payment has a promo code, the promo code must apply to both variants or to neither of them. The line keeps the amounts it was charged. The new variant gives up stock for the line's quantity, and the old variant gets that stock back. The membership's items move to the new variant too. A paid payment can't add or remove lines. A paid payment with a refund, a dispute or a shipment can't change its lines. A <code>card_present</code> payment taken in the US in USD adds lines with <code>variant</code> after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a <code>capture: false</code> payment, update before you capture it for the new <code>total</code>. Added lines can be kept by <code>id</code>, added with <code>variant</code>, or removed by leaving them out. Added lines aren't taxed.
      */
     @JsonProperty("line_items")
     public Optional<List<UpdatePaymentsRequestLineItemsItem>> getLineItems() {
@@ -62,7 +62,7 @@ public final class UpdatePaymentsRequest {
     }
 
     /**
-     * @return The complete new shipping address. It replaces the current address as a whole and is never merged with it, so send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only <code>city</code> leaves an address with nothing but a city. Pass null to remove the address, or omit <code>shipping_address</code> to leave it unchanged. It cannot change once a shipment exists for the payment.
+     * @return The complete new shipping address. It replaces the current address as a whole and is never merged with it. Send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only <code>city</code> leaves an address with nothing but a city. Pass null to remove the address, or omit <code>shipping_address</code> to leave it unchanged. It cannot change once a shipment exists for the payment. It can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership.
      */
     @JsonIgnore
     public Optional<UpdatePaymentsRequestShippingAddress> getShippingAddress() {
@@ -129,7 +129,7 @@ public final class UpdatePaymentsRequest {
         }
 
         /**
-         * <p>Only for a <code>card_present</code> payment taken in the US in USD. Replaces an in-person payment's line items after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a <code>capture: false</code> payment, update before you capture it for the new <code>total</code>. Send every purchased line back by <code>id</code>. Added lines can be kept by <code>id</code>, added with <code>variant</code>, or removed by leaving them out. Added lines aren't taxed.</p>
+         * <p>The payment's line items. Send every line already on the payment back by <code>id</code>. On a paid payment that isn't <code>card_present</code>, <code>variant_id</code> moves a line to another variant of the same product. The payment must have a <code>shipping_address</code>. Lines can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. The new variant must be one-time. It must have the same <code>initial_price</code>, <code>currency</code>, <code>application_fee_amount</code>, <code>tax_type</code> and <code>expiration_days</code> as the line's variant. When the payment has a promo code, the promo code must apply to both variants or to neither of them. The line keeps the amounts it was charged. The new variant gives up stock for the line's quantity, and the old variant gets that stock back. The membership's items move to the new variant too. A paid payment can't add or remove lines. A paid payment with a refund, a dispute or a shipment can't change its lines. A <code>card_present</code> payment taken in the US in USD adds lines with <code>variant</code> after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a <code>capture: false</code> payment, update before you capture it for the new <code>total</code>. Added lines can be kept by <code>id</code>, added with <code>variant</code>, or removed by leaving them out. Added lines aren't taxed.</p>
          */
         @JsonSetter(value = "line_items", nulls = Nulls.SKIP)
         public Builder lineItems(Optional<List<UpdatePaymentsRequestLineItemsItem>> lineItems) {
@@ -157,7 +157,7 @@ public final class UpdatePaymentsRequest {
         }
 
         /**
-         * <p>The complete new shipping address. It replaces the current address as a whole and is never merged with it, so send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only <code>city</code> leaves an address with nothing but a city. Pass null to remove the address, or omit <code>shipping_address</code> to leave it unchanged. It cannot change once a shipment exists for the payment.</p>
+         * <p>The complete new shipping address. It replaces the current address as a whole and is never merged with it. Send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only <code>city</code> leaves an address with nothing but a city. Pass null to remove the address, or omit <code>shipping_address</code> to leave it unchanged. It cannot change once a shipment exists for the payment. It can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership.</p>
          */
         @JsonSetter(value = "shipping_address", nulls = Nulls.SKIP)
         public Builder shippingAddress(Optional<UpdatePaymentsRequestShippingAddress> shippingAddress) {

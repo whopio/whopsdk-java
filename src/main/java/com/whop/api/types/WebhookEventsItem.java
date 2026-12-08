@@ -298,6 +298,9 @@ public final class WebhookEventsItem {
     public static final WebhookEventsItem LEDGER_ACCOUNT_FUNDS_AVAILABLE =
             new WebhookEventsItem(Value.LEDGER_ACCOUNT_FUNDS_AVAILABLE, "ledger_account.funds_available");
 
+    public static final WebhookEventsItem AD_CAMPAIGN_CHANGES_SUGGESTED =
+            new WebhookEventsItem(Value.AD_CAMPAIGN_CHANGES_SUGGESTED, "ad_campaign.changes_suggested");
+
     public static final WebhookEventsItem AD_CREATED = new WebhookEventsItem(Value.AD_CREATED, "ad.created");
 
     public static final WebhookEventsItem PAYMENT_PENDING =
@@ -598,6 +601,8 @@ public final class WebhookEventsItem {
                 return visitor.visitDomainDeleted();
             case LEDGER_ACCOUNT_FUNDS_AVAILABLE:
                 return visitor.visitLedgerAccountFundsAvailable();
+            case AD_CAMPAIGN_CHANGES_SUGGESTED:
+                return visitor.visitAdCampaignChangesSuggested();
             case AD_CREATED:
                 return visitor.visitAdCreated();
             case PAYMENT_PENDING:
@@ -855,6 +860,8 @@ public final class WebhookEventsItem {
                 return DOMAIN_DELETED;
             case "ledger_account.funds_available":
                 return LEDGER_ACCOUNT_FUNDS_AVAILABLE;
+            case "ad_campaign.changes_suggested":
+                return AD_CAMPAIGN_CHANGES_SUGGESTED;
             case "ad.created":
                 return AD_CREATED;
             case "payment.pending":
@@ -1076,6 +1083,8 @@ public final class WebhookEventsItem {
         AD_CAMPAIGN_CLAIM_ENDED,
 
         AD_CAMPAIGN_CLAIM_ENDING,
+
+        AD_CAMPAIGN_CHANGES_SUGGESTED,
 
         AD_GROUP_CREATED,
 
@@ -1328,6 +1337,8 @@ public final class WebhookEventsItem {
         T visitAdCampaignClaimEnded();
 
         T visitAdCampaignClaimEnding();
+
+        T visitAdCampaignChangesSuggested();
 
         T visitAdGroupCreated();
 

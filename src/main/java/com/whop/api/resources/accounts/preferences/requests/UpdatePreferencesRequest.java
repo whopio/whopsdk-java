@@ -226,7 +226,7 @@ public final class UpdatePreferencesRequest {
     }
 
     /**
-     * @return Set it to <code>true</code> to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Setting it to <code>false</code> is not supported and returns a <code>400</code>. Requires the <code>payout:account:update</code> scope on your API key.
+     * @return Set it to <code>true</code> to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Sending <code>true</code> again refreshes a <code>pending</code> account. Setting it to <code>false</code> is not supported and returns a <code>400</code>. Requires the <code>payout:account:update</code> scope on your API key.
      */
     @JsonProperty("card_present_enabled")
     public Optional<Boolean> getCardPresentEnabled() {
@@ -716,7 +716,7 @@ public final class UpdatePreferencesRequest {
         }
 
         /**
-         * <p>Set it to <code>true</code> to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Setting it to <code>false</code> is not supported and returns a <code>400</code>. Requires the <code>payout:account:update</code> scope on your API key.</p>
+         * <p>Set it to <code>true</code> to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Sending <code>true</code> again refreshes a <code>pending</code> account. Setting it to <code>false</code> is not supported and returns a <code>400</code>. Requires the <code>payout:account:update</code> scope on your API key.</p>
          */
         @JsonSetter(value = "card_present_enabled", nulls = Nulls.SKIP)
         public Builder cardPresentEnabled(Optional<Boolean> cardPresentEnabled) {

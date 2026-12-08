@@ -20,6 +20,7 @@ import com.whop.api.resources.products.types.CreateProductsRequestDimensions;
 import com.whop.api.resources.products.types.CreateProductsRequestGalleryImagesItem;
 import com.whop.api.resources.products.types.CreateProductsRequestGlobalAffiliateStatus;
 import com.whop.api.resources.products.types.CreateProductsRequestMemberAffiliateStatus;
+import com.whop.api.resources.products.types.CreateProductsRequestTaxCategory;
 import com.whop.api.resources.products.types.CreateProductsRequestWeight;
 import java.util.HashMap;
 import java.util.List;
@@ -69,6 +70,8 @@ public final class CreateProductsRequest {
 
     private final Optional<Boolean> sendWelcomeMessage;
 
+    private final Optional<CreateProductsRequestTaxCategory> taxCategory;
+
     private final String title;
 
     private final Optional<String> visibility;
@@ -97,6 +100,7 @@ public final class CreateProductsRequest {
             Optional<String> redirectPurchaseUrl,
             Optional<String> route,
             Optional<Boolean> sendWelcomeMessage,
+            Optional<CreateProductsRequestTaxCategory> taxCategory,
             String title,
             Optional<String> visibility,
             Optional<CreateProductsRequestWeight> weight,
@@ -120,6 +124,7 @@ public final class CreateProductsRequest {
         this.redirectPurchaseUrl = redirectPurchaseUrl;
         this.route = route;
         this.sendWelcomeMessage = sendWelcomeMessage;
+        this.taxCategory = taxCategory;
         this.title = title;
         this.visibility = visibility;
         this.weight = weight;
@@ -283,7 +288,7 @@ public final class CreateProductsRequest {
     }
 
     /**
-     * @return The unique identifier of the tax classification code. See the available <a href="https://docs.numeral.com/essentials/product-categories">product categories</a>.
+     * @return The tax code ID (<code>ptc_</code>), or the tax code itself, such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>.
      */
     @JsonIgnore
     public Optional<String> getProductTaxCodeId() {
@@ -324,6 +329,14 @@ public final class CreateProductsRequest {
             return Optional.empty();
         }
         return sendWelcomeMessage;
+    }
+
+    /**
+     * @return What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. Omit to leave it unset. <code>null</code> returns a <code>400</code>.
+     */
+    @JsonProperty("tax_category")
+    public Optional<CreateProductsRequestTaxCategory> getTaxCategory() {
+        return taxCategory;
     }
 
     /**
@@ -486,6 +499,7 @@ public final class CreateProductsRequest {
                 && redirectPurchaseUrl.equals(other.redirectPurchaseUrl)
                 && route.equals(other.route)
                 && sendWelcomeMessage.equals(other.sendWelcomeMessage)
+                && taxCategory.equals(other.taxCategory)
                 && title.equals(other.title)
                 && visibility.equals(other.visibility)
                 && weight.equals(other.weight);
@@ -513,6 +527,7 @@ public final class CreateProductsRequest {
                 this.redirectPurchaseUrl,
                 this.route,
                 this.sendWelcomeMessage,
+                this.taxCategory,
                 this.title,
                 this.visibility,
                 this.weight);
@@ -673,7 +688,7 @@ public final class CreateProductsRequest {
         _FinalStage metadata(Nullable<Map<String, Object>> metadata);
 
         /**
-         * <p>The unique identifier of the tax classification code. See the available <a href="https://docs.numeral.com/essentials/product-categories">product categories</a>.</p>
+         * <p>The tax code ID (<code>ptc_</code>), or the tax code itself, such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>.</p>
          */
         _FinalStage productTaxCodeId(Optional<String> productTaxCodeId);
 
@@ -709,6 +724,13 @@ public final class CreateProductsRequest {
         _FinalStage sendWelcomeMessage(Nullable<Boolean> sendWelcomeMessage);
 
         /**
+         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. Omit to leave it unset. <code>null</code> returns a <code>400</code>.</p>
+         */
+        _FinalStage taxCategory(Optional<CreateProductsRequestTaxCategory> taxCategory);
+
+        _FinalStage taxCategory(CreateProductsRequestTaxCategory taxCategory);
+
+        /**
          * <p>Whether the product is visible to customers.</p>
          */
         _FinalStage visibility(Optional<String> visibility);
@@ -732,6 +754,8 @@ public final class CreateProductsRequest {
         private Optional<CreateProductsRequestWeight> weight = Optional.empty();
 
         private Optional<String> visibility = Optional.empty();
+
+        private Optional<CreateProductsRequestTaxCategory> taxCategory = Optional.empty();
 
         private Optional<Boolean> sendWelcomeMessage = Optional.empty();
 
@@ -796,6 +820,7 @@ public final class CreateProductsRequest {
             redirectPurchaseUrl(other.getRedirectPurchaseUrl());
             route(other.getRoute());
             sendWelcomeMessage(other.getSendWelcomeMessage());
+            taxCategory(other.getTaxCategory());
             title(other.getTitle());
             visibility(other.getVisibility());
             weight(other.getWeight());
@@ -866,6 +891,26 @@ public final class CreateProductsRequest {
         @JsonSetter(value = "visibility", nulls = Nulls.SKIP)
         public _FinalStage visibility(Optional<String> visibility) {
             this.visibility = visibility;
+            return this;
+        }
+
+        /**
+         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. Omit to leave it unset. <code>null</code> returns a <code>400</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage taxCategory(CreateProductsRequestTaxCategory taxCategory) {
+            this.taxCategory = Optional.ofNullable(taxCategory);
+            return this;
+        }
+
+        /**
+         * <p>What the product sells, which Whop uses to choose its tax code. See <a href="/api-reference/products/tax-categories">Tax Categories</a> for what each value means. Omit to leave it unset. <code>null</code> returns a <code>400</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "tax_category", nulls = Nulls.SKIP)
+        public _FinalStage taxCategory(Optional<CreateProductsRequestTaxCategory> taxCategory) {
+            this.taxCategory = taxCategory;
             return this;
         }
 
@@ -978,7 +1023,7 @@ public final class CreateProductsRequest {
         }
 
         /**
-         * <p>The unique identifier of the tax classification code. See the available <a href="https://docs.numeral.com/essentials/product-categories">product categories</a>.</p>
+         * <p>The tax code ID (<code>ptc_</code>), or the tax code itself, such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -994,7 +1039,7 @@ public final class CreateProductsRequest {
         }
 
         /**
-         * <p>The unique identifier of the tax classification code. See the available <a href="https://docs.numeral.com/essentials/product-categories">product categories</a>.</p>
+         * <p>The tax code ID (<code>ptc_</code>), or the tax code itself, such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1004,7 +1049,7 @@ public final class CreateProductsRequest {
         }
 
         /**
-         * <p>The unique identifier of the tax classification code. See the available <a href="https://docs.numeral.com/essentials/product-categories">product categories</a>.</p>
+         * <p>The tax code ID (<code>ptc_</code>), or the tax code itself, such as <code>SOFTWARE_B2B</code>. Whop uses it only on direct sales when the account's <code>tax_remitted_by</code> is <code>self</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "product_tax_code_id", nulls = Nulls.SKIP)
@@ -1529,6 +1574,7 @@ public final class CreateProductsRequest {
                     redirectPurchaseUrl,
                     route,
                     sendWelcomeMessage,
+                    taxCategory,
                     title,
                     visibility,
                     weight,
@@ -1556,6 +1602,7 @@ public final class CreateProductsRequest {
                     || key.equalsIgnoreCase("redirect_purchase_url")
                     || key.equalsIgnoreCase("route")
                     || key.equalsIgnoreCase("send_welcome_message")
+                    || key.equalsIgnoreCase("tax_category")
                     || key.equalsIgnoreCase("title")
                     || key.equalsIgnoreCase("visibility")
                     || key.equalsIgnoreCase("weight")) {

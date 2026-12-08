@@ -252,28 +252,28 @@ public class RawExperimentsClient {
     }
 
     /**
-     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or <code>flag_keys</code> to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
      */
     public WhopApiHttpResponse<ExposuresExperimentsResponse> exposures() {
         return exposures(ExposuresExperimentsRequest.builder().build());
     }
 
     /**
-     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or <code>flag_keys</code> to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
      */
     public WhopApiHttpResponse<ExposuresExperimentsResponse> exposures(RequestOptions requestOptions) {
         return exposures(ExposuresExperimentsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or <code>flag_keys</code> to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
      */
     public WhopApiHttpResponse<ExposuresExperimentsResponse> exposures(ExposuresExperimentsRequest request) {
         return exposures(request, null);
     }
 
     /**
-     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+     * Evaluates experiments and feature flags for a subject and records an exposure. Pass <code>flag_key</code> to evaluate one flag, or <code>flag_keys</code> to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
      */
     public WhopApiHttpResponse<ExposuresExperimentsResponse> exposures(
             ExposuresExperimentsRequest request, RequestOptions requestOptions) {
@@ -303,6 +303,10 @@ public class RawExperimentsClient {
         if (request.getLogExposure().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "log_exposure", request.getLogExposure().get(), false);
+        }
+        if (request.getFlagKeys().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "flag_keys", request.getFlagKeys().get(), true);
         }
         if (requestOptions != null) {
             requestOptions.getQueryParameters().forEach((_key, _value) -> {
