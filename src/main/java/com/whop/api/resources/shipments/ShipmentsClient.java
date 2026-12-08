@@ -60,14 +60,14 @@ public class ShipmentsClient {
     }
 
     /**
-     * Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in <code>payment_ids</code>. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without <code>quantity</code> adds the units left to ship. A request with <code>quantity</code> leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose <code>id</code> is <code>null</code> can't be shipped.
+     * Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
      */
     public Shipment create(CreateShipmentsRequest request) {
         return this.rawClient.create(request).body();
     }
 
     /**
-     * Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in <code>payment_ids</code>. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without <code>quantity</code> adds the units left to ship. A request with <code>quantity</code> leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose <code>id</code> is <code>null</code> can't be shipped.
+     * Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
      */
     public Shipment create(CreateShipmentsRequest request, RequestOptions requestOptions) {
         return this.rawClient.create(request, requestOptions).body();
@@ -116,28 +116,14 @@ public class ShipmentsClient {
     }
 
     /**
-     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
-     */
-    public Shipment update(String id) {
-        return this.rawClient.update(id).body();
-    }
-
-    /**
-     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
-     */
-    public Shipment update(String id, RequestOptions requestOptions) {
-        return this.rawClient.update(id, requestOptions).body();
-    }
-
-    /**
-     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
+     * Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
      */
     public Shipment update(String id, UpdateShipmentsRequest request) {
         return this.rawClient.update(id, request).body();
     }
 
     /**
-     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
+     * Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
      */
     public Shipment update(String id, UpdateShipmentsRequest request, RequestOptions requestOptions) {
         return this.rawClient.update(id, request, requestOptions).body();

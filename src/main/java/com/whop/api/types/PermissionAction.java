@@ -535,6 +535,9 @@ public final class PermissionAction {
     public static final PermissionAction USER_EMAIL_READ =
             new PermissionAction(Value.USER_EMAIL_READ, "user:email:read");
 
+    public static final PermissionAction PARTNER_DEAL_PARTICIPANTS_UPDATE =
+            new PermissionAction(Value.PARTNER_DEAL_PARTICIPANTS_UPDATE, "partner:deal_participants:update");
+
     public static final PermissionAction COMPANY_BASIC_READ =
             new PermissionAction(Value.COMPANY_BASIC_READ, "company:basic:read");
 
@@ -1275,6 +1278,8 @@ public final class PermissionAction {
                 return visitor.visitPayoutTransferExport();
             case USER_EMAIL_READ:
                 return visitor.visitUserEmailRead();
+            case PARTNER_DEAL_PARTICIPANTS_UPDATE:
+                return visitor.visitPartnerDealParticipantsUpdate();
             case COMPANY_BASIC_READ:
                 return visitor.visitCompanyBasicRead();
             case LEAD_BASIC_EXPORT:
@@ -1888,6 +1893,8 @@ public final class PermissionAction {
                 return PAYOUT_TRANSFER_EXPORT;
             case "user:email:read":
                 return USER_EMAIL_READ;
+            case "partner:deal_participants:update":
+                return PARTNER_DEAL_PARTICIPANTS_UPDATE;
             case "company:basic:read":
                 return COMPANY_BASIC_READ;
             case "lead:basic:export":
@@ -2481,6 +2488,8 @@ public final class PermissionAction {
         PARTNER_COMMISSION_ADVANCE_UPDATE,
 
         PARTNER_CREATE,
+
+        PARTNER_DEAL_PARTICIPANTS_UPDATE,
 
         PARTNER_EMAIL_READ,
 
@@ -3089,6 +3098,8 @@ public final class PermissionAction {
         T visitPartnerCommissionAdvanceUpdate();
 
         T visitPartnerCreate();
+
+        T visitPartnerDealParticipantsUpdate();
 
         T visitPartnerEmailRead();
 

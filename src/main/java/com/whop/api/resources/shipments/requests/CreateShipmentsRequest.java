@@ -12,10 +12,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
-import com.whop.api.resources.shipments.types.CreateShipmentsRequestLineItemsItem;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -26,7 +23,7 @@ import org.jetbrains.annotations.NotNull;
 public final class CreateShipmentsRequest {
     private final Optional<String> accountId;
 
-    private final List<CreateShipmentsRequestLineItemsItem> lineItems;
+    private final String paymentId;
 
     private final String trackingNumber;
 
@@ -34,11 +31,11 @@ public final class CreateShipmentsRequest {
 
     private CreateShipmentsRequest(
             Optional<String> accountId,
-            List<CreateShipmentsRequestLineItemsItem> lineItems,
+            String paymentId,
             String trackingNumber,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
-        this.lineItems = lineItems;
+        this.paymentId = paymentId;
         this.trackingNumber = trackingNumber;
         this.additionalProperties = additionalProperties;
     }
@@ -52,11 +49,11 @@ public final class CreateShipmentsRequest {
     }
 
     /**
-     * @return The payment lines this box carries. The payments come from these lines.
+     * @return The payment to attach the shipment to, prefixed <code>pay_</code>.
      */
-    @JsonProperty("line_items")
-    public List<CreateShipmentsRequestLineItemsItem> getLineItems() {
-        return lineItems;
+    @JsonProperty("payment_id")
+    public String getPaymentId() {
+        return paymentId;
     }
 
     /**
@@ -80,13 +77,13 @@ public final class CreateShipmentsRequest {
 
     private boolean equalTo(CreateShipmentsRequest other) {
         return accountId.equals(other.accountId)
-                && lineItems.equals(other.lineItems)
+                && paymentId.equals(other.paymentId)
                 && trackingNumber.equals(other.trackingNumber);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.accountId, this.lineItems, this.trackingNumber);
+        return Objects.hash(this.accountId, this.paymentId, this.trackingNumber);
     }
 
     @java.lang.Override
@@ -94,8 +91,17 @@ public final class CreateShipmentsRequest {
         return ObjectMappers.stringify(this);
     }
 
-    public static TrackingNumberStage builder() {
+    public static PaymentIdStage builder() {
         return new Builder();
+    }
+
+    public interface PaymentIdStage {
+        /**
+         * <p>The payment to attach the shipment to, prefixed <code>pay_</code>.</p>
+         */
+        TrackingNumberStage paymentId(@NotNull String paymentId);
+
+        Builder from(CreateShipmentsRequest other);
     }
 
     public interface TrackingNumberStage {
@@ -103,8 +109,6 @@ public final class CreateShipmentsRequest {
          * <p>The carrier-assigned tracking number.</p>
          */
         _FinalStage trackingNumber(@NotNull String trackingNumber);
-
-        Builder from(CreateShipmentsRequest other);
     }
 
     public interface _FinalStage {
@@ -120,22 +124,13 @@ public final class CreateShipmentsRequest {
         _FinalStage accountId(Optional<String> accountId);
 
         _FinalStage accountId(String accountId);
-
-        /**
-         * <p>The payment lines this box carries. The payments come from these lines.</p>
-         */
-        _FinalStage lineItems(List<CreateShipmentsRequestLineItemsItem> lineItems);
-
-        _FinalStage addLineItems(CreateShipmentsRequestLineItemsItem lineItems);
-
-        _FinalStage addAllLineItems(List<CreateShipmentsRequestLineItemsItem> lineItems);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements TrackingNumberStage, _FinalStage {
-        private String trackingNumber;
+    public static final class Builder implements PaymentIdStage, TrackingNumberStage, _FinalStage {
+        private String paymentId;
 
-        private List<CreateShipmentsRequestLineItemsItem> lineItems = new ArrayList<>();
+        private String trackingNumber;
 
         private Optional<String> accountId = Optional.empty();
 
@@ -146,8 +141,19 @@ public final class CreateShipmentsRequest {
         @java.lang.Override
         public Builder from(CreateShipmentsRequest other) {
             accountId(other.getAccountId());
-            lineItems(other.getLineItems());
+            paymentId(other.getPaymentId());
             trackingNumber(other.getTrackingNumber());
+            return this;
+        }
+
+        /**
+         * <p>The payment to attach the shipment to, prefixed <code>pay_</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("payment_id")
+        public TrackingNumberStage paymentId(@NotNull String paymentId) {
+            this.paymentId = Objects.requireNonNull(paymentId, "paymentId must not be null");
             return this;
         }
 
@@ -159,41 +165,6 @@ public final class CreateShipmentsRequest {
         @JsonSetter("tracking_number")
         public _FinalStage trackingNumber(@NotNull String trackingNumber) {
             this.trackingNumber = Objects.requireNonNull(trackingNumber, "trackingNumber must not be null");
-            return this;
-        }
-
-        /**
-         * <p>The payment lines this box carries. The payments come from these lines.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage addAllLineItems(List<CreateShipmentsRequestLineItemsItem> lineItems) {
-            if (lineItems != null) {
-                this.lineItems.addAll(lineItems);
-            }
-            return this;
-        }
-
-        /**
-         * <p>The payment lines this box carries. The payments come from these lines.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage addLineItems(CreateShipmentsRequestLineItemsItem lineItems) {
-            this.lineItems.add(lineItems);
-            return this;
-        }
-
-        /**
-         * <p>The payment lines this box carries. The payments come from these lines.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "line_items", nulls = Nulls.SKIP)
-        public _FinalStage lineItems(List<CreateShipmentsRequestLineItemsItem> lineItems) {
-            this.lineItems.clear();
-            if (lineItems != null) {
-                this.lineItems.addAll(lineItems);
-            }
             return this;
         }
 
@@ -219,13 +190,13 @@ public final class CreateShipmentsRequest {
 
         @java.lang.Override
         public CreateShipmentsRequest build() {
-            return new CreateShipmentsRequest(accountId, lineItems, trackingNumber, additionalProperties);
+            return new CreateShipmentsRequest(accountId, paymentId, trackingNumber, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_id")
-                    || key.equalsIgnoreCase("line_items")
+                    || key.equalsIgnoreCase("payment_id")
                     || key.equalsIgnoreCase("tracking_number")) {
                 return;
             }

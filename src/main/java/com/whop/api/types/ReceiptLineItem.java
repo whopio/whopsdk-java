@@ -35,12 +35,6 @@ public final class ReceiptLineItem {
 
     private final double quantity;
 
-    private final double refundedQuantity;
-
-    private final double shippableQuantity;
-
-    private final double shippedQuantity;
-
     private final Optional<String> sku;
 
     private final Optional<Money> subtotal;
@@ -58,9 +52,6 @@ public final class ReceiptLineItem {
             Optional<String> productId,
             Optional<String> productTitle,
             double quantity,
-            double refundedQuantity,
-            double shippableQuantity,
-            double shippedQuantity,
             Optional<String> sku,
             Optional<Money> subtotal,
             Optional<String> variantId,
@@ -72,9 +63,6 @@ public final class ReceiptLineItem {
         this.productId = productId;
         this.productTitle = productTitle;
         this.quantity = quantity;
-        this.refundedQuantity = refundedQuantity;
-        this.shippableQuantity = shippableQuantity;
-        this.shippedQuantity = shippedQuantity;
         this.sku = sku;
         this.subtotal = subtotal;
         this.variantId = variantId;
@@ -94,7 +82,7 @@ public final class ReceiptLineItem {
     }
 
     /**
-     * @return Line item ID, prefixed <code>li_</code>. <code>null</code> on an older payment whose line is read from the payment's variant. A line item whose <code>id</code> is <code>null</code> can't be shipped.
+     * @return Line item ID, prefixed <code>li_</code>. Null when the payment predates item snapshots and the item is read from the payment's variant.
      */
     @JsonIgnore
     public Optional<String> getId() {
@@ -116,7 +104,7 @@ public final class ReceiptLineItem {
     }
 
     /**
-     * @return The product the variant belongs to, prefixed <code>prod_</code>. When the line item's <code>id</code> is <code>null</code>, this falls back to the variant's product, so it can be set where the parent's own <code>product_id</code> is null. Null for a variant with no product.
+     * @return The product the variant belongs to, prefixed <code>prod_</code>. On a payment that predates item snapshots this falls back to the variant's product, so it can be set where the parent's own <code>product_id</code> is null. Null for a variant with no product.
      */
     @JsonIgnore
     public Optional<String> getProductId() {
@@ -146,31 +134,7 @@ public final class ReceiptLineItem {
     }
 
     /**
-     * @return How many units of this item were paid back by this payment's pending or succeeded refunds. A refund of an amount, not of items, adds nothing.
-     */
-    @JsonProperty("refunded_quantity")
-    public double getRefundedQuantity() {
-        return refundedQuantity;
-    }
-
-    /**
-     * @return How many units of this item are left to ship: the units that no shipment carries and no refund paid back. A shipment counts as soon as it has tracking, before the carrier reports on it. This is the default <code>quantity</code> when you create a shipment. 0 when the line item's <code>id</code> is <code>null</code>.
-     */
-    @JsonProperty("shippable_quantity")
-    public double getShippableQuantity() {
-        return shippableQuantity;
-    }
-
-    /**
-     * @return How many units of this item have shipped. Only units on shipments that the carrier has reported on count.
-     */
-    @JsonProperty("shipped_quantity")
-    public double getShippedQuantity() {
-        return shippedQuantity;
-    }
-
-    /**
-     * @return The variant's stock keeping unit, such as <code>TSHIRT-LARGE-BLUE</code>. The seller sets it as free text. An account with billing-reason SKU suffixes gets a suffix that tells why the charge happened. <code>-S</code> is a first subscription charge, <code>-R</code> is a renewal, and <code>-C</code> is a one-time purchase. <code>-U</code> means the payment's own metadata has <code>upsell: true</code>, and <code>-F</code> means nothing was charged. Other billing reasons get the bare SKU. <code>null</code> when the variant has no SKU or was deleted.
+     * @return The variant's stock keeping unit, free text set by the seller (e.g. <code>TSHIRT-LARGE-BLUE</code>). Accounts with billing-reason SKU suffixes enabled receive it stamped with why the charge happened: <code>-S</code> for a first subscription charge, <code>-R</code> for a renewal, <code>-C</code> for a one-time purchase, <code>-U</code> when the payment's own metadata carries <code>upsell: true</code>, <code>-F</code> when nothing was charged. Other billing reasons carry the bare SKU. <code>null</code> when the variant has no SKU or has been deleted.
      */
     @JsonIgnore
     public Optional<String> getSku() {
@@ -285,9 +249,6 @@ public final class ReceiptLineItem {
                 && productId.equals(other.productId)
                 && productTitle.equals(other.productTitle)
                 && quantity == other.quantity
-                && refundedQuantity == other.refundedQuantity
-                && shippableQuantity == other.shippableQuantity
-                && shippedQuantity == other.shippedQuantity
                 && sku.equals(other.sku)
                 && subtotal.equals(other.subtotal)
                 && variantId.equals(other.variantId)
@@ -303,9 +264,6 @@ public final class ReceiptLineItem {
                 this.productId,
                 this.productTitle,
                 this.quantity,
-                this.refundedQuantity,
-                this.shippableQuantity,
-                this.shippedQuantity,
                 this.sku,
                 this.subtotal,
                 this.variantId,
@@ -325,30 +283,9 @@ public final class ReceiptLineItem {
         /**
          * <p>How many units were bought.</p>
          */
-        RefundedQuantityStage quantity(double quantity);
+        _FinalStage quantity(double quantity);
 
         Builder from(ReceiptLineItem other);
-    }
-
-    public interface RefundedQuantityStage {
-        /**
-         * <p>How many units of this item were paid back by this payment's pending or succeeded refunds. A refund of an amount, not of items, adds nothing.</p>
-         */
-        ShippableQuantityStage refundedQuantity(double refundedQuantity);
-    }
-
-    public interface ShippableQuantityStage {
-        /**
-         * <p>How many units of this item are left to ship: the units that no shipment carries and no refund paid back. A shipment counts as soon as it has tracking, before the carrier reports on it. This is the default <code>quantity</code> when you create a shipment. 0 when the line item's <code>id</code> is <code>null</code>.</p>
-         */
-        ShippedQuantityStage shippableQuantity(double shippableQuantity);
-    }
-
-    public interface ShippedQuantityStage {
-        /**
-         * <p>How many units of this item have shipped. Only units on shipments that the carrier has reported on count.</p>
-         */
-        _FinalStage shippedQuantity(double shippedQuantity);
     }
 
     public interface _FinalStage {
@@ -368,7 +305,7 @@ public final class ReceiptLineItem {
         _FinalStage discountAmount(Nullable<Money> discountAmount);
 
         /**
-         * <p>Line item ID, prefixed <code>li_</code>. <code>null</code> on an older payment whose line is read from the payment's variant. A line item whose <code>id</code> is <code>null</code> can't be shipped.</p>
+         * <p>Line item ID, prefixed <code>li_</code>. Null when the payment predates item snapshots and the item is read from the payment's variant.</p>
          */
         _FinalStage id(Optional<String> id);
 
@@ -386,7 +323,7 @@ public final class ReceiptLineItem {
         _FinalStage label(Nullable<String> label);
 
         /**
-         * <p>The product the variant belongs to, prefixed <code>prod_</code>. When the line item's <code>id</code> is <code>null</code>, this falls back to the variant's product, so it can be set where the parent's own <code>product_id</code> is null. Null for a variant with no product.</p>
+         * <p>The product the variant belongs to, prefixed <code>prod_</code>. On a payment that predates item snapshots this falls back to the variant's product, so it can be set where the parent's own <code>product_id</code> is null. Null for a variant with no product.</p>
          */
         _FinalStage productId(Optional<String> productId);
 
@@ -404,7 +341,7 @@ public final class ReceiptLineItem {
         _FinalStage productTitle(Nullable<String> productTitle);
 
         /**
-         * <p>The variant's stock keeping unit, such as <code>TSHIRT-LARGE-BLUE</code>. The seller sets it as free text. An account with billing-reason SKU suffixes gets a suffix that tells why the charge happened. <code>-S</code> is a first subscription charge, <code>-R</code> is a renewal, and <code>-C</code> is a one-time purchase. <code>-U</code> means the payment's own metadata has <code>upsell: true</code>, and <code>-F</code> means nothing was charged. Other billing reasons get the bare SKU. <code>null</code> when the variant has no SKU or was deleted.</p>
+         * <p>The variant's stock keeping unit, free text set by the seller (e.g. <code>TSHIRT-LARGE-BLUE</code>). Accounts with billing-reason SKU suffixes enabled receive it stamped with why the charge happened: <code>-S</code> for a first subscription charge, <code>-R</code> for a renewal, <code>-C</code> for a one-time purchase, <code>-U</code> when the payment's own metadata carries <code>upsell: true</code>, <code>-F</code> when nothing was charged. Other billing reasons carry the bare SKU. <code>null</code> when the variant has no SKU or has been deleted.</p>
          */
         _FinalStage sku(Optional<String> sku);
 
@@ -441,15 +378,8 @@ public final class ReceiptLineItem {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder
-            implements QuantityStage, RefundedQuantityStage, ShippableQuantityStage, ShippedQuantityStage, _FinalStage {
+    public static final class Builder implements QuantityStage, _FinalStage {
         private double quantity;
-
-        private double refundedQuantity;
-
-        private double shippableQuantity;
-
-        private double shippedQuantity;
 
         private Optional<String> variantTitle = Optional.empty();
 
@@ -481,9 +411,6 @@ public final class ReceiptLineItem {
             productId(other.getProductId());
             productTitle(other.getProductTitle());
             quantity(other.getQuantity());
-            refundedQuantity(other.getRefundedQuantity());
-            shippableQuantity(other.getShippableQuantity());
-            shippedQuantity(other.getShippedQuantity());
             sku(other.getSku());
             subtotal(other.getSubtotal());
             variantId(other.getVariantId());
@@ -497,41 +424,8 @@ public final class ReceiptLineItem {
          */
         @java.lang.Override
         @JsonSetter("quantity")
-        public RefundedQuantityStage quantity(double quantity) {
+        public _FinalStage quantity(double quantity) {
             this.quantity = quantity;
-            return this;
-        }
-
-        /**
-         * <p>How many units of this item were paid back by this payment's pending or succeeded refunds. A refund of an amount, not of items, adds nothing.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("refunded_quantity")
-        public ShippableQuantityStage refundedQuantity(double refundedQuantity) {
-            this.refundedQuantity = refundedQuantity;
-            return this;
-        }
-
-        /**
-         * <p>How many units of this item are left to ship: the units that no shipment carries and no refund paid back. A shipment counts as soon as it has tracking, before the carrier reports on it. This is the default <code>quantity</code> when you create a shipment. 0 when the line item's <code>id</code> is <code>null</code>.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("shippable_quantity")
-        public ShippedQuantityStage shippableQuantity(double shippableQuantity) {
-            this.shippableQuantity = shippableQuantity;
-            return this;
-        }
-
-        /**
-         * <p>How many units of this item have shipped. Only units on shipments that the carrier has reported on count.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("shipped_quantity")
-        public _FinalStage shippedQuantity(double shippedQuantity) {
-            this.shippedQuantity = shippedQuantity;
             return this;
         }
 
@@ -644,7 +538,7 @@ public final class ReceiptLineItem {
         }
 
         /**
-         * <p>The variant's stock keeping unit, such as <code>TSHIRT-LARGE-BLUE</code>. The seller sets it as free text. An account with billing-reason SKU suffixes gets a suffix that tells why the charge happened. <code>-S</code> is a first subscription charge, <code>-R</code> is a renewal, and <code>-C</code> is a one-time purchase. <code>-U</code> means the payment's own metadata has <code>upsell: true</code>, and <code>-F</code> means nothing was charged. Other billing reasons get the bare SKU. <code>null</code> when the variant has no SKU or was deleted.</p>
+         * <p>The variant's stock keeping unit, free text set by the seller (e.g. <code>TSHIRT-LARGE-BLUE</code>). Accounts with billing-reason SKU suffixes enabled receive it stamped with why the charge happened: <code>-S</code> for a first subscription charge, <code>-R</code> for a renewal, <code>-C</code> for a one-time purchase, <code>-U</code> when the payment's own metadata carries <code>upsell: true</code>, <code>-F</code> when nothing was charged. Other billing reasons carry the bare SKU. <code>null</code> when the variant has no SKU or has been deleted.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -660,7 +554,7 @@ public final class ReceiptLineItem {
         }
 
         /**
-         * <p>The variant's stock keeping unit, such as <code>TSHIRT-LARGE-BLUE</code>. The seller sets it as free text. An account with billing-reason SKU suffixes gets a suffix that tells why the charge happened. <code>-S</code> is a first subscription charge, <code>-R</code> is a renewal, and <code>-C</code> is a one-time purchase. <code>-U</code> means the payment's own metadata has <code>upsell: true</code>, and <code>-F</code> means nothing was charged. Other billing reasons get the bare SKU. <code>null</code> when the variant has no SKU or was deleted.</p>
+         * <p>The variant's stock keeping unit, free text set by the seller (e.g. <code>TSHIRT-LARGE-BLUE</code>). Accounts with billing-reason SKU suffixes enabled receive it stamped with why the charge happened: <code>-S</code> for a first subscription charge, <code>-R</code> for a renewal, <code>-C</code> for a one-time purchase, <code>-U</code> when the payment's own metadata carries <code>upsell: true</code>, <code>-F</code> when nothing was charged. Other billing reasons carry the bare SKU. <code>null</code> when the variant has no SKU or has been deleted.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -670,7 +564,7 @@ public final class ReceiptLineItem {
         }
 
         /**
-         * <p>The variant's stock keeping unit, such as <code>TSHIRT-LARGE-BLUE</code>. The seller sets it as free text. An account with billing-reason SKU suffixes gets a suffix that tells why the charge happened. <code>-S</code> is a first subscription charge, <code>-R</code> is a renewal, and <code>-C</code> is a one-time purchase. <code>-U</code> means the payment's own metadata has <code>upsell: true</code>, and <code>-F</code> means nothing was charged. Other billing reasons get the bare SKU. <code>null</code> when the variant has no SKU or was deleted.</p>
+         * <p>The variant's stock keeping unit, free text set by the seller (e.g. <code>TSHIRT-LARGE-BLUE</code>). Accounts with billing-reason SKU suffixes enabled receive it stamped with why the charge happened: <code>-S</code> for a first subscription charge, <code>-R</code> for a renewal, <code>-C</code> for a one-time purchase, <code>-U</code> when the payment's own metadata carries <code>upsell: true</code>, <code>-F</code> when nothing was charged. Other billing reasons carry the bare SKU. <code>null</code> when the variant has no SKU or has been deleted.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "sku", nulls = Nulls.SKIP)
@@ -716,7 +610,7 @@ public final class ReceiptLineItem {
         }
 
         /**
-         * <p>The product the variant belongs to, prefixed <code>prod_</code>. When the line item's <code>id</code> is <code>null</code>, this falls back to the variant's product, so it can be set where the parent's own <code>product_id</code> is null. Null for a variant with no product.</p>
+         * <p>The product the variant belongs to, prefixed <code>prod_</code>. On a payment that predates item snapshots this falls back to the variant's product, so it can be set where the parent's own <code>product_id</code> is null. Null for a variant with no product.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -732,7 +626,7 @@ public final class ReceiptLineItem {
         }
 
         /**
-         * <p>The product the variant belongs to, prefixed <code>prod_</code>. When the line item's <code>id</code> is <code>null</code>, this falls back to the variant's product, so it can be set where the parent's own <code>product_id</code> is null. Null for a variant with no product.</p>
+         * <p>The product the variant belongs to, prefixed <code>prod_</code>. On a payment that predates item snapshots this falls back to the variant's product, so it can be set where the parent's own <code>product_id</code> is null. Null for a variant with no product.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -742,7 +636,7 @@ public final class ReceiptLineItem {
         }
 
         /**
-         * <p>The product the variant belongs to, prefixed <code>prod_</code>. When the line item's <code>id</code> is <code>null</code>, this falls back to the variant's product, so it can be set where the parent's own <code>product_id</code> is null. Null for a variant with no product.</p>
+         * <p>The product the variant belongs to, prefixed <code>prod_</code>. On a payment that predates item snapshots this falls back to the variant's product, so it can be set where the parent's own <code>product_id</code> is null. Null for a variant with no product.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "product_id", nulls = Nulls.SKIP)
@@ -788,7 +682,7 @@ public final class ReceiptLineItem {
         }
 
         /**
-         * <p>Line item ID, prefixed <code>li_</code>. <code>null</code> on an older payment whose line is read from the payment's variant. A line item whose <code>id</code> is <code>null</code> can't be shipped.</p>
+         * <p>Line item ID, prefixed <code>li_</code>. Null when the payment predates item snapshots and the item is read from the payment's variant.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -804,7 +698,7 @@ public final class ReceiptLineItem {
         }
 
         /**
-         * <p>Line item ID, prefixed <code>li_</code>. <code>null</code> on an older payment whose line is read from the payment's variant. A line item whose <code>id</code> is <code>null</code> can't be shipped.</p>
+         * <p>Line item ID, prefixed <code>li_</code>. Null when the payment predates item snapshots and the item is read from the payment's variant.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -814,7 +708,7 @@ public final class ReceiptLineItem {
         }
 
         /**
-         * <p>Line item ID, prefixed <code>li_</code>. <code>null</code> on an older payment whose line is read from the payment's variant. A line item whose <code>id</code> is <code>null</code> can't be shipped.</p>
+         * <p>Line item ID, prefixed <code>li_</code>. Null when the payment predates item snapshots and the item is read from the payment's variant.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "id", nulls = Nulls.SKIP)
@@ -868,9 +762,6 @@ public final class ReceiptLineItem {
                     productId,
                     productTitle,
                     quantity,
-                    refundedQuantity,
-                    shippableQuantity,
-                    shippedQuantity,
                     sku,
                     subtotal,
                     variantId,
@@ -886,9 +777,6 @@ public final class ReceiptLineItem {
                     || key.equalsIgnoreCase("product_id")
                     || key.equalsIgnoreCase("product_title")
                     || key.equalsIgnoreCase("quantity")
-                    || key.equalsIgnoreCase("refunded_quantity")
-                    || key.equalsIgnoreCase("shippable_quantity")
-                    || key.equalsIgnoreCase("shipped_quantity")
                     || key.equalsIgnoreCase("sku")
                     || key.equalsIgnoreCase("subtotal")
                     || key.equalsIgnoreCase("variant_id")

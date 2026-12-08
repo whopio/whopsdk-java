@@ -31,8 +31,6 @@ public final class ListShipmentsRequest {
 
     private final Optional<ListShipmentsRequestStatus> status;
 
-    private final Optional<String> membershipId;
-
     private final Optional<String> userId;
 
     private final Optional<String> createdBefore;
@@ -57,7 +55,6 @@ public final class ListShipmentsRequest {
             Optional<List<String>> paymentId,
             Optional<String> accountId,
             Optional<ListShipmentsRequestStatus> status,
-            Optional<String> membershipId,
             Optional<String> userId,
             Optional<String> createdBefore,
             Optional<String> createdAfter,
@@ -71,7 +68,6 @@ public final class ListShipmentsRequest {
         this.paymentId = paymentId;
         this.accountId = accountId;
         this.status = status;
-        this.membershipId = membershipId;
         this.userId = userId;
         this.createdBefore = createdBefore;
         this.createdAfter = createdAfter;
@@ -106,14 +102,6 @@ public final class ListShipmentsRequest {
     @JsonProperty("status")
     public Optional<ListShipmentsRequestStatus> getStatus() {
         return status;
-    }
-
-    /**
-     * @return Only shipments for this membership's order, prefixed <code>mem_</code>.
-     */
-    @JsonProperty("membership_id")
-    public Optional<String> getMembershipId() {
-        return membershipId;
     }
 
     /**
@@ -203,7 +191,6 @@ public final class ListShipmentsRequest {
         return paymentId.equals(other.paymentId)
                 && accountId.equals(other.accountId)
                 && status.equals(other.status)
-                && membershipId.equals(other.membershipId)
                 && userId.equals(other.userId)
                 && createdBefore.equals(other.createdBefore)
                 && createdAfter.equals(other.createdAfter)
@@ -221,7 +208,6 @@ public final class ListShipmentsRequest {
                 this.paymentId,
                 this.accountId,
                 this.status,
-                this.membershipId,
                 this.userId,
                 this.createdBefore,
                 this.createdAfter,
@@ -250,8 +236,6 @@ public final class ListShipmentsRequest {
 
         private Optional<ListShipmentsRequestStatus> status = Optional.empty();
 
-        private Optional<String> membershipId = Optional.empty();
-
         private Optional<String> userId = Optional.empty();
 
         private Optional<String> createdBefore = Optional.empty();
@@ -278,7 +262,6 @@ public final class ListShipmentsRequest {
             paymentId(other.getPaymentId());
             accountId(other.getAccountId());
             status(other.getStatus());
-            membershipId(other.getMembershipId());
             userId(other.getUserId());
             createdBefore(other.getCreatedBefore());
             createdAfter(other.getCreatedAfter());
@@ -335,20 +318,6 @@ public final class ListShipmentsRequest {
 
         public Builder status(ListShipmentsRequestStatus status) {
             this.status = Optional.ofNullable(status);
-            return this;
-        }
-
-        /**
-         * <p>Only shipments for this membership's order, prefixed <code>mem_</code>.</p>
-         */
-        @JsonSetter(value = "membership_id", nulls = Nulls.SKIP)
-        public Builder membershipId(Optional<String> membershipId) {
-            this.membershipId = membershipId;
-            return this;
-        }
-
-        public Builder membershipId(String membershipId) {
-            this.membershipId = Optional.ofNullable(membershipId);
             return this;
         }
 
@@ -483,7 +452,6 @@ public final class ListShipmentsRequest {
                     paymentId,
                     accountId,
                     status,
-                    membershipId,
                     userId,
                     createdBefore,
                     createdAfter,
@@ -501,7 +469,6 @@ public final class ListShipmentsRequest {
             if (key.equalsIgnoreCase("payment_id")
                     || key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("status")
-                    || key.equalsIgnoreCase("membership_id")
                     || key.equalsIgnoreCase("user_id")
                     || key.equalsIgnoreCase("created_before")
                     || key.equalsIgnoreCase("created_after")

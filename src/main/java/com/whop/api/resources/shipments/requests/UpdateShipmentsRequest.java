@@ -9,47 +9,30 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
-import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
-import com.whop.api.resources.shipments.types.UpdateShipmentsRequestLineItemsItem;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
+import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = UpdateShipmentsRequest.Builder.class)
 public final class UpdateShipmentsRequest {
-    private final Optional<List<UpdateShipmentsRequestLineItemsItem>> lineItems;
-
-    private final Optional<String> trackingNumber;
+    private final String trackingNumber;
 
     private final Map<String, Object> additionalProperties;
 
-    private UpdateShipmentsRequest(
-            Optional<List<UpdateShipmentsRequestLineItemsItem>> lineItems,
-            Optional<String> trackingNumber,
-            Map<String, Object> additionalProperties) {
-        this.lineItems = lineItems;
+    private UpdateShipmentsRequest(String trackingNumber, Map<String, Object> additionalProperties) {
         this.trackingNumber = trackingNumber;
         this.additionalProperties = additionalProperties;
-    }
-
-    /**
-     * @return The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order.
-     */
-    @JsonProperty("line_items")
-    public Optional<List<UpdateShipmentsRequestLineItemsItem>> getLineItems() {
-        return lineItems;
     }
 
     /**
      * @return The new carrier-assigned tracking number.
      */
     @JsonProperty("tracking_number")
-    public Optional<String> getTrackingNumber() {
+    public String getTrackingNumber() {
         return trackingNumber;
     }
 
@@ -65,12 +48,12 @@ public final class UpdateShipmentsRequest {
     }
 
     private boolean equalTo(UpdateShipmentsRequest other) {
-        return lineItems.equals(other.lineItems) && trackingNumber.equals(other.trackingNumber);
+        return trackingNumber.equals(other.trackingNumber);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.lineItems, this.trackingNumber);
+        return Objects.hash(this.trackingNumber);
     }
 
     @java.lang.Override
@@ -78,71 +61,72 @@ public final class UpdateShipmentsRequest {
         return ObjectMappers.stringify(this);
     }
 
-    public static Builder builder() {
+    public static TrackingNumberStage builder() {
         return new Builder();
     }
 
-    @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder {
-        private Optional<List<UpdateShipmentsRequestLineItemsItem>> lineItems = Optional.empty();
+    public interface TrackingNumberStage {
+        /**
+         * <p>The new carrier-assigned tracking number.</p>
+         */
+        _FinalStage trackingNumber(@NotNull String trackingNumber);
 
-        private Optional<String> trackingNumber = Optional.empty();
+        Builder from(UpdateShipmentsRequest other);
+    }
+
+    public interface _FinalStage {
+        UpdateShipmentsRequest build();
+
+        _FinalStage additionalProperty(String key, Object value);
+
+        _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static final class Builder implements TrackingNumberStage, _FinalStage {
+        private String trackingNumber;
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
+        @java.lang.Override
         public Builder from(UpdateShipmentsRequest other) {
-            lineItems(other.getLineItems());
             trackingNumber(other.getTrackingNumber());
             return this;
         }
 
         /**
-         * <p>The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order.</p>
-         */
-        @JsonSetter(value = "line_items", nulls = Nulls.SKIP)
-        public Builder lineItems(Optional<List<UpdateShipmentsRequestLineItemsItem>> lineItems) {
-            this.lineItems = lineItems;
-            return this;
-        }
-
-        public Builder lineItems(List<UpdateShipmentsRequestLineItemsItem> lineItems) {
-            this.lineItems = Optional.ofNullable(lineItems);
-            return this;
-        }
-
-        /**
          * <p>The new carrier-assigned tracking number.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
          */
-        @JsonSetter(value = "tracking_number", nulls = Nulls.SKIP)
-        public Builder trackingNumber(Optional<String> trackingNumber) {
-            this.trackingNumber = trackingNumber;
+        @java.lang.Override
+        @JsonSetter("tracking_number")
+        public _FinalStage trackingNumber(@NotNull String trackingNumber) {
+            this.trackingNumber = Objects.requireNonNull(trackingNumber, "trackingNumber must not be null");
             return this;
         }
 
-        public Builder trackingNumber(String trackingNumber) {
-            this.trackingNumber = Optional.ofNullable(trackingNumber);
-            return this;
-        }
-
+        @java.lang.Override
         public UpdateShipmentsRequest build() {
-            return new UpdateShipmentsRequest(lineItems, trackingNumber, additionalProperties);
+            return new UpdateShipmentsRequest(trackingNumber, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("line_items") || key.equalsIgnoreCase("tracking_number")) {
+            if (key.equalsIgnoreCase("tracking_number")) {
                 return;
             }
             this.additionalProperties.put(key, value);
         }
 
+        @java.lang.Override
         public Builder additionalProperty(String key, Object value) {
             this.additionalProperties.put(key, value);
             return this;
         }
 
+        @java.lang.Override
         public Builder additionalProperties(Map<String, Object> additionalProperties) {
             this.additionalProperties.putAll(additionalProperties);
             return this;

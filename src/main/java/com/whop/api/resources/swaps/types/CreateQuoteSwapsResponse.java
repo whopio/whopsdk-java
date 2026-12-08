@@ -174,7 +174,7 @@ public final class CreateQuoteSwapsResponse {
     }
 
     /**
-     * @return Mid-market exchange rate for a fiat pair, before the FX charge, as a decimal string. <code>rate</code> is after the FX charge. <code>null</code> for a crypto pair.
+     * @return Mid-market exchange rate for a fiat pair, as a decimal string: the midpoint of the latest market bid and ask, or Whop's reference rate when no recent market quote is available. <code>rate</code> is the rate the swap fills at, after the FX charge. <code>null</code> for a crypto pair.
      */
     @JsonIgnore
     public Optional<String> getMidMarketRate() {
@@ -415,7 +415,7 @@ public final class CreateQuoteSwapsResponse {
         _FinalStage metadata(String key, Object value);
 
         /**
-         * <p>Mid-market exchange rate for a fiat pair, before the FX charge, as a decimal string. <code>rate</code> is after the FX charge. <code>null</code> for a crypto pair.</p>
+         * <p>Mid-market exchange rate for a fiat pair, as a decimal string: the midpoint of the latest market bid and ask, or Whop's reference rate when no recent market quote is available. <code>rate</code> is the rate the swap fills at, after the FX charge. <code>null</code> for a crypto pair.</p>
          */
         _FinalStage midMarketRate(Optional<String> midMarketRate);
 
@@ -667,7 +667,7 @@ public final class CreateQuoteSwapsResponse {
         }
 
         /**
-         * <p>Mid-market exchange rate for a fiat pair, before the FX charge, as a decimal string. <code>rate</code> is after the FX charge. <code>null</code> for a crypto pair.</p>
+         * <p>Mid-market exchange rate for a fiat pair, as a decimal string: the midpoint of the latest market bid and ask, or Whop's reference rate when no recent market quote is available. <code>rate</code> is the rate the swap fills at, after the FX charge. <code>null</code> for a crypto pair.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -683,7 +683,7 @@ public final class CreateQuoteSwapsResponse {
         }
 
         /**
-         * <p>Mid-market exchange rate for a fiat pair, before the FX charge, as a decimal string. <code>rate</code> is after the FX charge. <code>null</code> for a crypto pair.</p>
+         * <p>Mid-market exchange rate for a fiat pair, as a decimal string: the midpoint of the latest market bid and ask, or Whop's reference rate when no recent market quote is available. <code>rate</code> is the rate the swap fills at, after the FX charge. <code>null</code> for a crypto pair.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -693,7 +693,7 @@ public final class CreateQuoteSwapsResponse {
         }
 
         /**
-         * <p>Mid-market exchange rate for a fiat pair, before the FX charge, as a decimal string. <code>rate</code> is after the FX charge. <code>null</code> for a crypto pair.</p>
+         * <p>Mid-market exchange rate for a fiat pair, as a decimal string: the midpoint of the latest market bid and ask, or Whop's reference rate when no recent market quote is available. <code>rate</code> is the rate the swap fills at, after the FX charge. <code>null</code> for a crypto pair.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "mid_market_rate", nulls = Nulls.SKIP)
