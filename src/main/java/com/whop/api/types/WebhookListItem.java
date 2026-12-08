@@ -152,7 +152,7 @@ public final class WebhookListItem {
     }
 
     /**
-     * @return Why Whop disabled this webhook. <code>delivery_failures</code> means every delivery failed for 3 days straight. <code>null</code> when <code>disabled_at</code> is <code>null</code>.
+     * @return Why Whop disabled this webhook. <code>delivery_failures</code> means every delivery failed for 3 days straight. <code>blocked_destination</code> means the URL resolved to a private or internal network address, which Whop never delivers to. <code>null</code> when <code>disabled_at</code> is <code>null</code>.
      */
     @JsonIgnore
     public Optional<WebhookListItemDisabledReason> getDisabledReason() {
@@ -429,7 +429,7 @@ public final class WebhookListItem {
         _FinalStage disabledAt(Nullable<String> disabledAt);
 
         /**
-         * <p>Why Whop disabled this webhook. <code>delivery_failures</code> means every delivery failed for 3 days straight. <code>null</code> when <code>disabled_at</code> is <code>null</code>.</p>
+         * <p>Why Whop disabled this webhook. <code>delivery_failures</code> means every delivery failed for 3 days straight. <code>blocked_destination</code> means the URL resolved to a private or internal network address, which Whop never delivers to. <code>null</code> when <code>disabled_at</code> is <code>null</code>.</p>
          */
         _FinalStage disabledReason(Optional<WebhookListItemDisabledReason> disabledReason);
 
@@ -805,7 +805,7 @@ public final class WebhookListItem {
         }
 
         /**
-         * <p>Why Whop disabled this webhook. <code>delivery_failures</code> means every delivery failed for 3 days straight. <code>null</code> when <code>disabled_at</code> is <code>null</code>.</p>
+         * <p>Why Whop disabled this webhook. <code>delivery_failures</code> means every delivery failed for 3 days straight. <code>blocked_destination</code> means the URL resolved to a private or internal network address, which Whop never delivers to. <code>null</code> when <code>disabled_at</code> is <code>null</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -821,7 +821,7 @@ public final class WebhookListItem {
         }
 
         /**
-         * <p>Why Whop disabled this webhook. <code>delivery_failures</code> means every delivery failed for 3 days straight. <code>null</code> when <code>disabled_at</code> is <code>null</code>.</p>
+         * <p>Why Whop disabled this webhook. <code>delivery_failures</code> means every delivery failed for 3 days straight. <code>blocked_destination</code> means the URL resolved to a private or internal network address, which Whop never delivers to. <code>null</code> when <code>disabled_at</code> is <code>null</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -831,7 +831,7 @@ public final class WebhookListItem {
         }
 
         /**
-         * <p>Why Whop disabled this webhook. <code>delivery_failures</code> means every delivery failed for 3 days straight. <code>null</code> when <code>disabled_at</code> is <code>null</code>.</p>
+         * <p>Why Whop disabled this webhook. <code>delivery_failures</code> means every delivery failed for 3 days straight. <code>blocked_destination</code> means the URL resolved to a private or internal network address, which Whop never delivers to. <code>null</code> when <code>disabled_at</code> is <code>null</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "disabled_reason", nulls = Nulls.SKIP)

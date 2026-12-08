@@ -7,6 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class WebhookListItemDisabledReason {
+    public static final WebhookListItemDisabledReason BLOCKED_DESTINATION =
+            new WebhookListItemDisabledReason(Value.BLOCKED_DESTINATION, "blocked_destination");
+
     public static final WebhookListItemDisabledReason DELIVERY_FAILURES =
             new WebhookListItemDisabledReason(Value.DELIVERY_FAILURES, "delivery_failures");
 
@@ -43,6 +46,8 @@ public final class WebhookListItemDisabledReason {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case BLOCKED_DESTINATION:
+                return visitor.visitBlockedDestination();
             case DELIVERY_FAILURES:
                 return visitor.visitDeliveryFailures();
             case UNKNOWN:
@@ -54,6 +59,8 @@ public final class WebhookListItemDisabledReason {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static WebhookListItemDisabledReason valueOf(String value) {
         switch (value) {
+            case "blocked_destination":
+                return BLOCKED_DESTINATION;
             case "delivery_failures":
                 return DELIVERY_FAILURES;
             default:
@@ -64,11 +71,15 @@ public final class WebhookListItemDisabledReason {
     public enum Value {
         DELIVERY_FAILURES,
 
+        BLOCKED_DESTINATION,
+
         UNKNOWN
     }
 
     public interface Visitor<T> {
         T visitDeliveryFailures();
+
+        T visitBlockedDestination();
 
         T visitUnknown(String unknownType);
     }
