@@ -27,6 +27,8 @@ import org.jetbrains.annotations.NotNull;
 public final class ClaimClaimLinksResponse {
     private final String amount;
 
+    private final ClaimClaimLinksResponseClaimStatus claimStatus;
+
     private final Optional<String> claimUrl;
 
     private final boolean claimable;
@@ -59,6 +61,7 @@ public final class ClaimClaimLinksResponse {
 
     private ClaimClaimLinksResponse(
             String amount,
+            ClaimClaimLinksResponseClaimStatus claimStatus,
             Optional<String> claimUrl,
             boolean claimable,
             Optional<String> code,
@@ -75,6 +78,7 @@ public final class ClaimClaimLinksResponse {
             ClaimClaimLinksResponseStatus status,
             Map<String, Object> additionalProperties) {
         this.amount = amount;
+        this.claimStatus = claimStatus;
         this.claimUrl = claimUrl;
         this.claimable = claimable;
         this.code = code;
@@ -98,6 +102,14 @@ public final class ClaimClaimLinksResponse {
     @JsonProperty("amount")
     public String getAmount() {
         return amount;
+    }
+
+    /**
+     * @return Your claim of this link. <code>succeeded</code> means the money is in your balance. <code>pending</code> means an on-chain send is still finishing. <code>in_review</code> means Whop is checking the payment. After the check, the money reaches your balance, or the claim fails and the money goes back to the sender.
+     */
+    @JsonProperty("claim_status")
+    public ClaimClaimLinksResponseClaimStatus getClaimStatus() {
+        return claimStatus;
     }
 
     /**
@@ -237,6 +249,7 @@ public final class ClaimClaimLinksResponse {
 
     private boolean equalTo(ClaimClaimLinksResponse other) {
         return amount.equals(other.amount)
+                && claimStatus.equals(other.claimStatus)
                 && claimUrl.equals(other.claimUrl)
                 && claimable == other.claimable
                 && code.equals(other.code)
@@ -257,6 +270,7 @@ public final class ClaimClaimLinksResponse {
     public int hashCode() {
         return Objects.hash(
                 this.amount,
+                this.claimStatus,
                 this.claimUrl,
                 this.claimable,
                 this.code,
@@ -286,9 +300,16 @@ public final class ClaimClaimLinksResponse {
         /**
          * <p>Amount each claim receives.</p>
          */
-        ClaimableStage amount(@NotNull String amount);
+        ClaimStatusStage amount(@NotNull String amount);
 
         Builder from(ClaimClaimLinksResponse other);
+    }
+
+    public interface ClaimStatusStage {
+        /**
+         * <p>Your claim of this link. <code>succeeded</code> means the money is in your balance. <code>pending</code> means an on-chain send is still finishing. <code>in_review</code> means Whop is checking the payment. After the check, the money reaches your balance, or the claim fails and the money goes back to the sender.</p>
+         */
+        ClaimableStage claimStatus(@NotNull ClaimClaimLinksResponseClaimStatus claimStatus);
     }
 
     public interface ClaimableStage {
@@ -391,6 +412,7 @@ public final class ClaimClaimLinksResponse {
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
             implements AmountStage,
+                    ClaimStatusStage,
                     ClaimableStage,
                     CreatedAtStage,
                     CurrencyStage,
@@ -404,6 +426,8 @@ public final class ClaimClaimLinksResponse {
                     StatusStage,
                     _FinalStage {
         private String amount;
+
+        private ClaimClaimLinksResponseClaimStatus claimStatus;
 
         private boolean claimable;
 
@@ -440,6 +464,7 @@ public final class ClaimClaimLinksResponse {
         @java.lang.Override
         public Builder from(ClaimClaimLinksResponse other) {
             amount(other.getAmount());
+            claimStatus(other.getClaimStatus());
             claimUrl(other.getClaimUrl());
             claimable(other.getClaimable());
             code(other.getCode());
@@ -463,8 +488,19 @@ public final class ClaimClaimLinksResponse {
          */
         @java.lang.Override
         @JsonSetter("amount")
-        public ClaimableStage amount(@NotNull String amount) {
+        public ClaimStatusStage amount(@NotNull String amount) {
             this.amount = Objects.requireNonNull(amount, "amount must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Your claim of this link. <code>succeeded</code> means the money is in your balance. <code>pending</code> means an on-chain send is still finishing. <code>in_review</code> means Whop is checking the payment. After the check, the money reaches your balance, or the claim fails and the money goes back to the sender.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("claim_status")
+        public ClaimableStage claimStatus(@NotNull ClaimClaimLinksResponseClaimStatus claimStatus) {
+            this.claimStatus = Objects.requireNonNull(claimStatus, "claimStatus must not be null");
             return this;
         }
 
@@ -674,6 +710,7 @@ public final class ClaimClaimLinksResponse {
         public ClaimClaimLinksResponse build() {
             return new ClaimClaimLinksResponse(
                     amount,
+                    claimStatus,
                     claimUrl,
                     claimable,
                     code,
@@ -694,6 +731,7 @@ public final class ClaimClaimLinksResponse {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("amount")
+                    || key.equalsIgnoreCase("claim_status")
                     || key.equalsIgnoreCase("claim_url")
                     || key.equalsIgnoreCase("claimable")
                     || key.equalsIgnoreCase("code")

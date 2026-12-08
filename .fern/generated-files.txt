@@ -1072,6 +1072,7 @@ src/main/java/com/whop/api/resources/claimlinks/RawClaimLinksClient.java
 src/main/java/com/whop/api/resources/claimlinks/requests/ClaimClaimLinksRequest.java
 src/main/java/com/whop/api/resources/claimlinks/requests/RetrieveClaimLinksRequest.java
 src/main/java/com/whop/api/resources/claimlinks/types/ClaimClaimLinksResponse.java
+src/main/java/com/whop/api/resources/claimlinks/types/ClaimClaimLinksResponseClaimStatus.java
 src/main/java/com/whop/api/resources/claimlinks/types/ClaimClaimLinksResponseObject.java
 src/main/java/com/whop/api/resources/claimlinks/types/ClaimClaimLinksResponseSender.java
 src/main/java/com/whop/api/resources/claimlinks/types/ClaimClaimLinksResponseSenderAccount.java

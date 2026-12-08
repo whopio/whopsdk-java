@@ -109,7 +109,8 @@ public final class BuildReportsRequest {
      * | <code>gross_profit_usd</code> | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
      * | <code>income_usd</code> | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
      * | <code>member_count</code> | Number of members of the account, without drafted members. By <code>metadata_key</code>, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by <code>metadata_key</code>, the number of those newest members that have at least one of the keys. |
-     * | <code>network_volume_usd</code> | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |</p>
+     * | <code>network_volume_usd</code> | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+     * | <code>partners_payouts_usd</code> | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |</p>
      */
     @JsonProperty("metrics")
     public String getMetrics() {
@@ -193,7 +194,9 @@ public final class BuildReportsRequest {
      * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
      * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
      * | <code>product_category</code> | Category of the product that was sold. |
-     * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |</p>
+     * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
+     * | <code>status</code> | Status of the records a metric counts, such as <code>pending</code> or <code>completed</code>. |
+     * | <code>tier</code> | Partner tier of a payout: <code>first</code>, <code>second</code>, <code>blueprint</code> or <code>deal_participants</code>. |</p>
      */
     @JsonProperty("breakdown_by")
     public Optional<String> getBreakdownBy() {
@@ -328,7 +331,8 @@ public final class BuildReportsRequest {
          * | <code>gross_profit_usd</code> | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
          * | <code>income_usd</code> | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
          * | <code>member_count</code> | Number of members of the account, without drafted members. By <code>metadata_key</code>, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by <code>metadata_key</code>, the number of those newest members that have at least one of the keys. |
-         * | <code>network_volume_usd</code> | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |</p>
+         * | <code>network_volume_usd</code> | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+         * | <code>partners_payouts_usd</code> | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |</p>
          */
         _FinalStage metrics(@NotNull String metrics);
 
@@ -411,7 +415,9 @@ public final class BuildReportsRequest {
          * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
          * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
          * | <code>product_category</code> | Category of the product that was sold. |
-         * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |</p>
+         * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
+         * | <code>status</code> | Status of the records a metric counts, such as <code>pending</code> or <code>completed</code>. |
+         * | <code>tier</code> | Partner tier of a payout: <code>first</code>, <code>second</code>, <code>blueprint</code> or <code>deal_participants</code>. |</p>
          */
         _FinalStage breakdownBy(Optional<String> breakdownBy);
 
@@ -538,7 +544,8 @@ public final class BuildReportsRequest {
          * | <code>gross_profit_usd</code> | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
          * | <code>income_usd</code> | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
          * | <code>member_count</code> | Number of members of the account, without drafted members. By <code>metadata_key</code>, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by <code>metadata_key</code>, the number of those newest members that have at least one of the keys. |
-         * | <code>network_volume_usd</code> | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |</p>
+         * | <code>network_volume_usd</code> | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+         * | <code>partners_payouts_usd</code> | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -701,7 +708,9 @@ public final class BuildReportsRequest {
          * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
          * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
          * | <code>product_category</code> | Category of the product that was sold. |
-         * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |</p>
+         * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
+         * | <code>status</code> | Status of the records a metric counts, such as <code>pending</code> or <code>completed</code>. |
+         * | <code>tier</code> | Partner tier of a payout: <code>first</code>, <code>second</code>, <code>blueprint</code> or <code>deal_participants</code>. |</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -723,7 +732,9 @@ public final class BuildReportsRequest {
          * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
          * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
          * | <code>product_category</code> | Category of the product that was sold. |
-         * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |</p>
+         * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
+         * | <code>status</code> | Status of the records a metric counts, such as <code>pending</code> or <code>completed</code>. |
+         * | <code>tier</code> | Partner tier of a payout: <code>first</code>, <code>second</code>, <code>blueprint</code> or <code>deal_participants</code>. |</p>
          */
         @java.lang.Override
         @JsonSetter(value = "breakdown_by", nulls = Nulls.SKIP)
