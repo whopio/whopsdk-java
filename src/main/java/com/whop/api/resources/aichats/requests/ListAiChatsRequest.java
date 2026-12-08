@@ -21,13 +21,13 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ListAiChatsRequest.Builder.class)
 public final class ListAiChatsRequest {
-    private final Optional<String> after;
-
-    private final Optional<String> before;
-
     private final Optional<Integer> first;
 
+    private final Optional<String> after;
+
     private final Optional<Integer> last;
+
+    private final Optional<String> before;
 
     private final Optional<AiChatAgentIdentifiers> agentIdentifier;
 
@@ -38,18 +38,18 @@ public final class ListAiChatsRequest {
     private final Map<String, Object> additionalProperties;
 
     private ListAiChatsRequest(
-            Optional<String> after,
-            Optional<String> before,
             Optional<Integer> first,
+            Optional<String> after,
             Optional<Integer> last,
+            Optional<String> before,
             Optional<AiChatAgentIdentifiers> agentIdentifier,
             Optional<String> accountId,
             Optional<Boolean> onlyActiveCrons,
             Map<String, Object> additionalProperties) {
-        this.after = after;
-        this.before = before;
         this.first = first;
+        this.after = after;
         this.last = last;
+        this.before = before;
         this.agentIdentifier = agentIdentifier;
         this.accountId = accountId;
         this.onlyActiveCrons = onlyActiveCrons;
@@ -57,23 +57,7 @@ public final class ListAiChatsRequest {
     }
 
     /**
-     * @return <p>the elements in the list that come after the specified cursor.</p>
-     */
-    @JsonProperty("after")
-    public Optional<String> getAfter() {
-        return after;
-    }
-
-    /**
-     * @return <p>the elements in the list that come before the specified cursor.</p>
-     */
-    @JsonProperty("before")
-    public Optional<String> getBefore() {
-        return before;
-    }
-
-    /**
-     * @return <p>the first <em>n</em> elements from the list.</p>
+     * @return Number of results to return from the start of the range.
      */
     @JsonProperty("first")
     public Optional<Integer> getFirst() {
@@ -81,13 +65,32 @@ public final class ListAiChatsRequest {
     }
 
     /**
-     * @return <p>the last <em>n</em> elements from the list.</p>
+     * @return Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.
+     */
+    @JsonProperty("after")
+    public Optional<String> getAfter() {
+        return after;
+    }
+
+    /**
+     * @return Number of results to return from the end of the range.
      */
     @JsonProperty("last")
     public Optional<Integer> getLast() {
         return last;
     }
 
+    /**
+     * @return Return results before this cursor. Use <code>page_info.start_cursor</code> from the previous response to fetch the previous page.
+     */
+    @JsonProperty("before")
+    public Optional<String> getBefore() {
+        return before;
+    }
+
+    /**
+     * @return Only return chats handled by this agent.
+     */
     @JsonProperty("agent_identifier")
     public Optional<AiChatAgentIdentifiers> getAgentIdentifier() {
         return agentIdentifier;
@@ -121,10 +124,10 @@ public final class ListAiChatsRequest {
     }
 
     private boolean equalTo(ListAiChatsRequest other) {
-        return after.equals(other.after)
-                && before.equals(other.before)
-                && first.equals(other.first)
+        return first.equals(other.first)
+                && after.equals(other.after)
                 && last.equals(other.last)
+                && before.equals(other.before)
                 && agentIdentifier.equals(other.agentIdentifier)
                 && accountId.equals(other.accountId)
                 && onlyActiveCrons.equals(other.onlyActiveCrons);
@@ -133,10 +136,10 @@ public final class ListAiChatsRequest {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.after,
-                this.before,
                 this.first,
+                this.after,
                 this.last,
+                this.before,
                 this.agentIdentifier,
                 this.accountId,
                 this.onlyActiveCrons);
@@ -153,13 +156,13 @@ public final class ListAiChatsRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
-        private Optional<String> after = Optional.empty();
-
-        private Optional<String> before = Optional.empty();
-
         private Optional<Integer> first = Optional.empty();
 
+        private Optional<String> after = Optional.empty();
+
         private Optional<Integer> last = Optional.empty();
+
+        private Optional<String> before = Optional.empty();
 
         private Optional<AiChatAgentIdentifiers> agentIdentifier = Optional.empty();
 
@@ -172,10 +175,10 @@ public final class ListAiChatsRequest {
         private Builder() {}
 
         public Builder from(ListAiChatsRequest other) {
-            after(other.getAfter());
-            before(other.getBefore());
             first(other.getFirst());
+            after(other.getAfter());
             last(other.getLast());
+            before(other.getBefore());
             agentIdentifier(other.getAgentIdentifier());
             accountId(other.getAccountId());
             onlyActiveCrons(other.getOnlyActiveCrons());
@@ -183,35 +186,7 @@ public final class ListAiChatsRequest {
         }
 
         /**
-         * <p>Returns the elements in the list that come after the specified cursor.</p>
-         */
-        @JsonSetter(value = "after", nulls = Nulls.SKIP)
-        public Builder after(Optional<String> after) {
-            this.after = after;
-            return this;
-        }
-
-        public Builder after(String after) {
-            this.after = Optional.ofNullable(after);
-            return this;
-        }
-
-        /**
-         * <p>Returns the elements in the list that come before the specified cursor.</p>
-         */
-        @JsonSetter(value = "before", nulls = Nulls.SKIP)
-        public Builder before(Optional<String> before) {
-            this.before = before;
-            return this;
-        }
-
-        public Builder before(String before) {
-            this.before = Optional.ofNullable(before);
-            return this;
-        }
-
-        /**
-         * <p>Returns the first <em>n</em> elements from the list.</p>
+         * <p>Number of results to return from the start of the range.</p>
          */
         @JsonSetter(value = "first", nulls = Nulls.SKIP)
         public Builder first(Optional<Integer> first) {
@@ -225,7 +200,21 @@ public final class ListAiChatsRequest {
         }
 
         /**
-         * <p>Returns the last <em>n</em> elements from the list.</p>
+         * <p>Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.</p>
+         */
+        @JsonSetter(value = "after", nulls = Nulls.SKIP)
+        public Builder after(Optional<String> after) {
+            this.after = after;
+            return this;
+        }
+
+        public Builder after(String after) {
+            this.after = Optional.ofNullable(after);
+            return this;
+        }
+
+        /**
+         * <p>Number of results to return from the end of the range.</p>
          */
         @JsonSetter(value = "last", nulls = Nulls.SKIP)
         public Builder last(Optional<Integer> last) {
@@ -238,6 +227,23 @@ public final class ListAiChatsRequest {
             return this;
         }
 
+        /**
+         * <p>Return results before this cursor. Use <code>page_info.start_cursor</code> from the previous response to fetch the previous page.</p>
+         */
+        @JsonSetter(value = "before", nulls = Nulls.SKIP)
+        public Builder before(Optional<String> before) {
+            this.before = before;
+            return this;
+        }
+
+        public Builder before(String before) {
+            this.before = Optional.ofNullable(before);
+            return this;
+        }
+
+        /**
+         * <p>Only return chats handled by this agent.</p>
+         */
         @JsonSetter(value = "agent_identifier", nulls = Nulls.SKIP)
         public Builder agentIdentifier(Optional<AiChatAgentIdentifiers> agentIdentifier) {
             this.agentIdentifier = agentIdentifier;
@@ -279,15 +285,15 @@ public final class ListAiChatsRequest {
 
         public ListAiChatsRequest build() {
             return new ListAiChatsRequest(
-                    after, before, first, last, agentIdentifier, accountId, onlyActiveCrons, additionalProperties);
+                    first, after, last, before, agentIdentifier, accountId, onlyActiveCrons, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("after")
-                    || key.equalsIgnoreCase("before")
-                    || key.equalsIgnoreCase("first")
+            if (key.equalsIgnoreCase("first")
+                    || key.equalsIgnoreCase("after")
                     || key.equalsIgnoreCase("last")
+                    || key.equalsIgnoreCase("before")
                     || key.equalsIgnoreCase("agent_identifier")
                     || key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("only_active_crons")) {

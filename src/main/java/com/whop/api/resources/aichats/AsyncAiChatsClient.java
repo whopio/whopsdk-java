@@ -35,10 +35,6 @@ public class AsyncAiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public CompletableFuture<SyncPagingIterable<AiChatListItem>> list() {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<AiChatListItem>>> rawFuture = this.rawClient.list();
@@ -53,10 +49,6 @@ public class AsyncAiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public CompletableFuture<SyncPagingIterable<AiChatListItem>> list(RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<AiChatListItem>>> rawFuture =
@@ -72,10 +64,6 @@ public class AsyncAiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public CompletableFuture<SyncPagingIterable<AiChatListItem>> list(ListAiChatsRequest request) {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<AiChatListItem>>> rawFuture =
@@ -91,10 +79,6 @@ public class AsyncAiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public CompletableFuture<SyncPagingIterable<AiChatListItem>> list(
             ListAiChatsRequest request, RequestOptions requestOptions) {

@@ -58,10 +58,6 @@ public class AsyncRawAiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<AiChatListItem>>> list() {
         return list(ListAiChatsRequest.builder().build());
@@ -69,10 +65,6 @@ public class AsyncRawAiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<AiChatListItem>>> list(
             RequestOptions requestOptions) {
@@ -81,10 +73,6 @@ public class AsyncRawAiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<AiChatListItem>>> list(ListAiChatsRequest request) {
         return list(request, null);
@@ -92,31 +80,27 @@ public class AsyncRawAiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<AiChatListItem>>> list(
             ListAiChatsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
                 .newBuilder()
                 .addPathSegments("ai_chats");
-        if (request.getAfter().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "after", request.getAfter().get(), false);
-        }
-        if (request.getBefore().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "before", request.getBefore().get(), false);
-        }
         if (request.getFirst().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "first", request.getFirst().get(), false);
         }
+        if (request.getAfter().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "after", request.getAfter().get(), false);
+        }
         if (request.getLast().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "last", request.getLast().get(), false);
+        }
+        if (request.getBefore().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "before", request.getBefore().get(), false);
         }
         if (request.getAgentIdentifier().isPresent()) {
             QueryStringMapper.addQueryParameter(
@@ -204,28 +188,6 @@ public class AsyncRawAiChatsClient {
                             case 403:
                                 future.completeExceptionally(new ForbiddenError(
                                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 404:
-                                future.completeExceptionally(new NotFoundError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 422:
-                                future.completeExceptionally(new UnprocessableEntityError(
-                                        ObjectMappers.JSON_MAPPER.readValue(
-                                                responseBodyString, UnprocessableEntityErrorBody.class),
-                                        response));
-                                return;
-                            case 429:
-                                future.completeExceptionally(new TooManyRequestsError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 500:
-                                future.completeExceptionally(new InternalServerError(
-                                        ObjectMappers.JSON_MAPPER.readValue(
-                                                responseBodyString, InternalServerErrorBody.class),
                                         response));
                                 return;
                         }

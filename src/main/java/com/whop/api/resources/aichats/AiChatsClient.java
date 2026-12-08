@@ -33,10 +33,6 @@ public class AiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public SyncPagingIterable<AiChatListItem> list() {
         return this.rawClient.list().body();
@@ -44,10 +40,6 @@ public class AiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public SyncPagingIterable<AiChatListItem> list(RequestOptions requestOptions) {
         return this.rawClient.list(requestOptions).body();
@@ -55,10 +47,6 @@ public class AiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public SyncPagingIterable<AiChatListItem> list(ListAiChatsRequest request) {
         return this.rawClient.list(request).body();
@@ -66,10 +54,6 @@ public class AiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public SyncPagingIterable<AiChatListItem> list(ListAiChatsRequest request, RequestOptions requestOptions) {
         return this.rawClient.list(request, requestOptions).body();

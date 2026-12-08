@@ -53,10 +53,6 @@ public class RawAiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public WhopApiHttpResponse<SyncPagingIterable<AiChatListItem>> list() {
         return list(ListAiChatsRequest.builder().build());
@@ -64,10 +60,6 @@ public class RawAiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public WhopApiHttpResponse<SyncPagingIterable<AiChatListItem>> list(RequestOptions requestOptions) {
         return list(ListAiChatsRequest.builder().build(), requestOptions);
@@ -75,10 +67,6 @@ public class RawAiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public WhopApiHttpResponse<SyncPagingIterable<AiChatListItem>> list(ListAiChatsRequest request) {
         return list(request, null);
@@ -86,31 +74,27 @@ public class RawAiChatsClient {
 
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>ai_chat:read</code></li>
-     * </ul>
      */
     public WhopApiHttpResponse<SyncPagingIterable<AiChatListItem>> list(
             ListAiChatsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
                 .newBuilder()
                 .addPathSegments("ai_chats");
-        if (request.getAfter().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "after", request.getAfter().get(), false);
-        }
-        if (request.getBefore().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "before", request.getBefore().get(), false);
-        }
         if (request.getFirst().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "first", request.getFirst().get(), false);
         }
+        if (request.getAfter().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "after", request.getAfter().get(), false);
+        }
         if (request.getLast().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "last", request.getLast().get(), false);
+        }
+        if (request.getBefore().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "before", request.getBefore().get(), false);
         }
         if (request.getAgentIdentifier().isPresent()) {
             QueryStringMapper.addQueryParameter(
@@ -180,21 +164,6 @@ public class RawAiChatsClient {
                     case 403:
                         throw new ForbiddenError(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 404:
-                        throw new NotFoundError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 422:
-                        throw new UnprocessableEntityError(
-                                ObjectMappers.JSON_MAPPER.readValue(
-                                        responseBodyString, UnprocessableEntityErrorBody.class),
-                                response);
-                    case 429:
-                        throw new TooManyRequestsError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 500:
-                        throw new InternalServerError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, InternalServerErrorBody.class),
-                                response);
                 }
             } catch (JsonProcessingException ignored) {
                 // unable to map error response, throwing generic error

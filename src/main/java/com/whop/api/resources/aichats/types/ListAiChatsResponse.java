@@ -13,7 +13,6 @@ import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.types.AiChatListItem;
-import com.whop.api.types.PageInfo;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -26,30 +25,24 @@ import org.jetbrains.annotations.NotNull;
 public final class ListAiChatsResponse {
     private final List<AiChatListItem> data;
 
-    private final PageInfo pageInfo;
+    private final ListAiChatsResponsePageInfo pageInfo;
 
     private final Map<String, Object> additionalProperties;
 
     private ListAiChatsResponse(
-            List<AiChatListItem> data, PageInfo pageInfo, Map<String, Object> additionalProperties) {
+            List<AiChatListItem> data, ListAiChatsResponsePageInfo pageInfo, Map<String, Object> additionalProperties) {
         this.data = data;
         this.pageInfo = pageInfo;
         this.additionalProperties = additionalProperties;
     }
 
-    /**
-     * @return A list of nodes.
-     */
     @JsonProperty("data")
     public List<AiChatListItem> getData() {
         return data;
     }
 
-    /**
-     * @return Information to aid in pagination.
-     */
     @JsonProperty("page_info")
-    public PageInfo getPageInfo() {
+    public ListAiChatsResponsePageInfo getPageInfo() {
         return pageInfo;
     }
 
@@ -83,10 +76,7 @@ public final class ListAiChatsResponse {
     }
 
     public interface PageInfoStage {
-        /**
-         * <p>Information to aid in pagination.</p>
-         */
-        _FinalStage pageInfo(@NotNull PageInfo pageInfo);
+        _FinalStage pageInfo(@NotNull ListAiChatsResponsePageInfo pageInfo);
 
         Builder from(ListAiChatsResponse other);
     }
@@ -98,9 +88,6 @@ public final class ListAiChatsResponse {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
-        /**
-         * <p>A list of nodes.</p>
-         */
         _FinalStage data(List<AiChatListItem> data);
 
         _FinalStage addData(AiChatListItem data);
@@ -110,7 +97,7 @@ public final class ListAiChatsResponse {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements PageInfoStage, _FinalStage {
-        private PageInfo pageInfo;
+        private ListAiChatsResponsePageInfo pageInfo;
 
         private List<AiChatListItem> data = new ArrayList<>();
 
@@ -125,21 +112,13 @@ public final class ListAiChatsResponse {
             return this;
         }
 
-        /**
-         * <p>Information to aid in pagination.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
         @java.lang.Override
         @JsonSetter("page_info")
-        public _FinalStage pageInfo(@NotNull PageInfo pageInfo) {
+        public _FinalStage pageInfo(@NotNull ListAiChatsResponsePageInfo pageInfo) {
             this.pageInfo = Objects.requireNonNull(pageInfo, "pageInfo must not be null");
             return this;
         }
 
-        /**
-         * <p>A list of nodes.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
         @java.lang.Override
         public _FinalStage addAllData(List<AiChatListItem> data) {
             if (data != null) {
@@ -148,19 +127,12 @@ public final class ListAiChatsResponse {
             return this;
         }
 
-        /**
-         * <p>A list of nodes.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
         @java.lang.Override
         public _FinalStage addData(AiChatListItem data) {
             this.data.add(data);
             return this;
         }
 
-        /**
-         * <p>A list of nodes.</p>
-         */
         @java.lang.Override
         @JsonSetter(value = "data", nulls = Nulls.SKIP)
         public _FinalStage data(List<AiChatListItem> data) {
