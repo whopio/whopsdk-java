@@ -30667,7 +30667,7 @@ client.paymentMethodDomains().verify(
 </dl>
 </details>
 
-## Payment Method Types
+## PaymentMethodTypes
 <details><summary><code>client.paymentMethodTypes.retrieveCardPresentOnboarding() -> CardPresentOnboarding</code></summary>
 <dl>
 <dd>
