@@ -35,6 +35,8 @@ public final class AdCampaign {
 
     private final double addedToCarts;
 
+    private final boolean allowsOptimizations;
+
     private final Optional<Double> budgetAmount;
 
     private final Optional<Double> budgetAmountLocal;
@@ -172,6 +174,7 @@ public final class AdCampaign {
             List<AdsCertification> accountAdsCertifications,
             double addedToCartValue,
             double addedToCarts,
+            boolean allowsOptimizations,
             Optional<Double> budgetAmount,
             Optional<Double> budgetAmountLocal,
             String budgetCurrency,
@@ -242,6 +245,7 @@ public final class AdCampaign {
         this.accountAdsCertifications = accountAdsCertifications;
         this.addedToCartValue = addedToCartValue;
         this.addedToCarts = addedToCarts;
+        this.allowsOptimizations = allowsOptimizations;
         this.budgetAmount = budgetAmount;
         this.budgetAmountLocal = budgetAmountLocal;
         this.budgetCurrency = budgetCurrency;
@@ -340,6 +344,14 @@ public final class AdCampaign {
     @JsonProperty("added_to_carts")
     public double getAddedToCarts() {
         return addedToCarts;
+    }
+
+    /**
+     * @return Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+     */
+    @JsonProperty("allows_optimizations")
+    public boolean getAllowsOptimizations() {
+        return allowsOptimizations;
     }
 
     /**
@@ -1130,6 +1142,7 @@ public final class AdCampaign {
                 && accountAdsCertifications.equals(other.accountAdsCertifications)
                 && addedToCartValue == other.addedToCartValue
                 && addedToCarts == other.addedToCarts
+                && allowsOptimizations == other.allowsOptimizations
                 && budgetAmount.equals(other.budgetAmount)
                 && budgetAmountLocal.equals(other.budgetAmountLocal)
                 && budgetCurrency.equals(other.budgetCurrency)
@@ -1204,6 +1217,7 @@ public final class AdCampaign {
                 this.accountAdsCertifications,
                 this.addedToCartValue,
                 this.addedToCarts,
+                this.allowsOptimizations,
                 this.budgetAmount,
                 this.budgetAmountLocal,
                 this.budgetCurrency,
@@ -1293,7 +1307,14 @@ public final class AdCampaign {
         /**
          * <p>Whop pixel-attributed add-to-cart events, last-click.</p>
          */
-        BudgetCurrencyStage addedToCarts(double addedToCarts);
+        AllowsOptimizationsStage addedToCarts(double addedToCarts);
+    }
+
+    public interface AllowsOptimizationsStage {
+        /**
+         * <p>Whether Whop's ads engine can add creatives and adjust targeting on this campaign.</p>
+         */
+        BudgetCurrencyStage allowsOptimizations(boolean allowsOptimizations);
     }
 
     public interface BudgetCurrencyStage {
@@ -1836,6 +1857,7 @@ public final class AdCampaign {
     public static final class Builder
             implements AddedToCartValueStage,
                     AddedToCartsStage,
+                    AllowsOptimizationsStage,
                     BudgetCurrencyStage,
                     CampaignTypeStage,
                     ClickThroughRateStage,
@@ -1873,6 +1895,8 @@ public final class AdCampaign {
         private double addedToCartValue;
 
         private double addedToCarts;
+
+        private boolean allowsOptimizations;
 
         private String budgetCurrency;
 
@@ -2018,6 +2042,7 @@ public final class AdCampaign {
             accountAdsCertifications(other.getAccountAdsCertifications());
             addedToCartValue(other.getAddedToCartValue());
             addedToCarts(other.getAddedToCarts());
+            allowsOptimizations(other.getAllowsOptimizations());
             budgetAmount(other.getBudgetAmount());
             budgetAmountLocal(other.getBudgetAmountLocal());
             budgetCurrency(other.getBudgetCurrency());
@@ -2103,8 +2128,19 @@ public final class AdCampaign {
          */
         @java.lang.Override
         @JsonSetter("added_to_carts")
-        public BudgetCurrencyStage addedToCarts(double addedToCarts) {
+        public AllowsOptimizationsStage addedToCarts(double addedToCarts) {
             this.addedToCarts = addedToCarts;
+            return this;
+        }
+
+        /**
+         * <p>Whether Whop's ads engine can add creatives and adjust targeting on this campaign.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("allows_optimizations")
+        public BudgetCurrencyStage allowsOptimizations(boolean allowsOptimizations) {
+            this.allowsOptimizations = allowsOptimizations;
             return this;
         }
 
@@ -3664,6 +3700,7 @@ public final class AdCampaign {
                     accountAdsCertifications,
                     addedToCartValue,
                     addedToCarts,
+                    allowsOptimizations,
                     budgetAmount,
                     budgetAmountLocal,
                     budgetCurrency,
@@ -3738,6 +3775,7 @@ public final class AdCampaign {
                     || key.equalsIgnoreCase("account_ads_certifications")
                     || key.equalsIgnoreCase("added_to_cart_value")
                     || key.equalsIgnoreCase("added_to_carts")
+                    || key.equalsIgnoreCase("allows_optimizations")
                     || key.equalsIgnoreCase("budget_amount")
                     || key.equalsIgnoreCase("budget_amount_local")
                     || key.equalsIgnoreCase("budget_currency")

@@ -30,6 +30,8 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = UpdateAdCampaignsRequest.Builder.class)
 public final class UpdateAdCampaignsRequest {
+    private final Optional<Boolean> allowsOptimizations;
+
     private final Optional<Double> budgetAmount;
 
     private final Optional<Double> budgetAmountLocal;
@@ -57,6 +59,7 @@ public final class UpdateAdCampaignsRequest {
     private final Map<String, Object> additionalProperties;
 
     private UpdateAdCampaignsRequest(
+            Optional<Boolean> allowsOptimizations,
             Optional<Double> budgetAmount,
             Optional<Double> budgetAmountLocal,
             Optional<UpdateAdCampaignsRequestBudgetOptimization> budgetOptimization,
@@ -70,6 +73,7 @@ public final class UpdateAdCampaignsRequest {
             Optional<UpdateAdCampaignsRequestStatus> status,
             Optional<String> title,
             Map<String, Object> additionalProperties) {
+        this.allowsOptimizations = allowsOptimizations;
         this.budgetAmount = budgetAmount;
         this.budgetAmountLocal = budgetAmountLocal;
         this.budgetOptimization = budgetOptimization;
@@ -83,6 +87,14 @@ public final class UpdateAdCampaignsRequest {
         this.status = status;
         this.title = title;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to <code>false</code> to run only your own ads.
+     */
+    @JsonProperty("allows_optimizations")
+    public Optional<Boolean> getAllowsOptimizations() {
+        return allowsOptimizations;
     }
 
     /**
@@ -211,7 +223,8 @@ public final class UpdateAdCampaignsRequest {
     }
 
     private boolean equalTo(UpdateAdCampaignsRequest other) {
-        return budgetAmount.equals(other.budgetAmount)
+        return allowsOptimizations.equals(other.allowsOptimizations)
+                && budgetAmount.equals(other.budgetAmount)
                 && budgetAmountLocal.equals(other.budgetAmountLocal)
                 && budgetOptimization.equals(other.budgetOptimization)
                 && budgetType.equals(other.budgetType)
@@ -228,6 +241,7 @@ public final class UpdateAdCampaignsRequest {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.allowsOptimizations,
                 this.budgetAmount,
                 this.budgetAmountLocal,
                 this.budgetOptimization,
@@ -253,6 +267,8 @@ public final class UpdateAdCampaignsRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<Boolean> allowsOptimizations = Optional.empty();
+
         private Optional<Double> budgetAmount = Optional.empty();
 
         private Optional<Double> budgetAmountLocal = Optional.empty();
@@ -282,6 +298,7 @@ public final class UpdateAdCampaignsRequest {
         private Builder() {}
 
         public Builder from(UpdateAdCampaignsRequest other) {
+            allowsOptimizations(other.getAllowsOptimizations());
             budgetAmount(other.getBudgetAmount());
             budgetAmountLocal(other.getBudgetAmountLocal());
             budgetOptimization(other.getBudgetOptimization());
@@ -294,6 +311,20 @@ public final class UpdateAdCampaignsRequest {
             startsAt(other.getStartsAt());
             status(other.getStatus());
             title(other.getTitle());
+            return this;
+        }
+
+        /**
+         * <p>Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to <code>false</code> to run only your own ads.</p>
+         */
+        @JsonSetter(value = "allows_optimizations", nulls = Nulls.SKIP)
+        public Builder allowsOptimizations(Optional<Boolean> allowsOptimizations) {
+            this.allowsOptimizations = allowsOptimizations;
+            return this;
+        }
+
+        public Builder allowsOptimizations(Boolean allowsOptimizations) {
+            this.allowsOptimizations = Optional.ofNullable(allowsOptimizations);
             return this;
         }
 
@@ -490,6 +521,7 @@ public final class UpdateAdCampaignsRequest {
 
         public UpdateAdCampaignsRequest build() {
             return new UpdateAdCampaignsRequest(
+                    allowsOptimizations,
                     budgetAmount,
                     budgetAmountLocal,
                     budgetOptimization,
@@ -507,7 +539,8 @@ public final class UpdateAdCampaignsRequest {
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("budget_amount")
+            if (key.equalsIgnoreCase("allows_optimizations")
+                    || key.equalsIgnoreCase("budget_amount")
                     || key.equalsIgnoreCase("budget_amount_local")
                     || key.equalsIgnoreCase("budget_optimization")
                     || key.equalsIgnoreCase("budget_type")

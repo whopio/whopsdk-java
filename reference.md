@@ -1952,6 +1952,14 @@ client.adCampaigns().create(
 <dl>
 <dd>
 
+**allowsOptimizations:** `Optional<Boolean>` — Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to `true`. Set to `false` to run only your own ads.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **budgetAmount:** `Optional<Double>` — The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget.
     
 </dd>
@@ -2250,6 +2258,14 @@ client.adCampaigns().update(
 <dd>
 
 **id:** `String` — The ad campaign ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**allowsOptimizations:** `Optional<Boolean>` — Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to `false` to run only your own ads.
     
 </dd>
 </dl>

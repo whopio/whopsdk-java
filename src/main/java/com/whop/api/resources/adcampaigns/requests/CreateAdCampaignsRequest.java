@@ -33,6 +33,8 @@ import org.jetbrains.annotations.NotNull;
 public final class CreateAdCampaignsRequest {
     private final Optional<String> accountId;
 
+    private final Optional<Boolean> allowsOptimizations;
+
     private final Optional<Double> budgetAmount;
 
     private final Optional<Double> budgetAmountLocal;
@@ -61,6 +63,7 @@ public final class CreateAdCampaignsRequest {
 
     private CreateAdCampaignsRequest(
             Optional<String> accountId,
+            Optional<Boolean> allowsOptimizations,
             Optional<Double> budgetAmount,
             Optional<Double> budgetAmountLocal,
             Optional<CreateAdCampaignsRequestBudgetOptimization> budgetOptimization,
@@ -75,6 +78,7 @@ public final class CreateAdCampaignsRequest {
             String title,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
+        this.allowsOptimizations = allowsOptimizations;
         this.budgetAmount = budgetAmount;
         this.budgetAmountLocal = budgetAmountLocal;
         this.budgetOptimization = budgetOptimization;
@@ -96,6 +100,14 @@ public final class CreateAdCampaignsRequest {
     @JsonProperty("account_id")
     public Optional<String> getAccountId() {
         return accountId;
+    }
+
+    /**
+     * @return Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to <code>true</code>. Set to <code>false</code> to run only your own ads.
+     */
+    @JsonProperty("allows_optimizations")
+    public Optional<Boolean> getAllowsOptimizations() {
+        return allowsOptimizations;
     }
 
     /**
@@ -225,6 +237,7 @@ public final class CreateAdCampaignsRequest {
 
     private boolean equalTo(CreateAdCampaignsRequest other) {
         return accountId.equals(other.accountId)
+                && allowsOptimizations.equals(other.allowsOptimizations)
                 && budgetAmount.equals(other.budgetAmount)
                 && budgetAmountLocal.equals(other.budgetAmountLocal)
                 && budgetOptimization.equals(other.budgetOptimization)
@@ -243,6 +256,7 @@ public final class CreateAdCampaignsRequest {
     public int hashCode() {
         return Objects.hash(
                 this.accountId,
+                this.allowsOptimizations,
                 this.budgetAmount,
                 this.budgetAmountLocal,
                 this.budgetOptimization,
@@ -295,6 +309,13 @@ public final class CreateAdCampaignsRequest {
         _FinalStage accountId(Optional<String> accountId);
 
         _FinalStage accountId(String accountId);
+
+        /**
+         * <p>Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to <code>true</code>. Set to <code>false</code> to run only your own ads.</p>
+         */
+        _FinalStage allowsOptimizations(Optional<Boolean> allowsOptimizations);
+
+        _FinalStage allowsOptimizations(Boolean allowsOptimizations);
 
         /**
          * <p>The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is <code>ad_campaign</code> (or send budget_amount_local instead); omit when each ad group sets its own budget.</p>
@@ -398,6 +419,8 @@ public final class CreateAdCampaignsRequest {
 
         private Optional<Double> budgetAmount = Optional.empty();
 
+        private Optional<Boolean> allowsOptimizations = Optional.empty();
+
         private Optional<String> accountId = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -407,6 +430,7 @@ public final class CreateAdCampaignsRequest {
         @java.lang.Override
         public Builder from(CreateAdCampaignsRequest other) {
             accountId(other.getAccountId());
+            allowsOptimizations(other.getAllowsOptimizations());
             budgetAmount(other.getBudgetAmount());
             budgetAmountLocal(other.getBudgetAmountLocal());
             budgetOptimization(other.getBudgetOptimization());
@@ -679,6 +703,26 @@ public final class CreateAdCampaignsRequest {
         }
 
         /**
+         * <p>Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to <code>true</code>. Set to <code>false</code> to run only your own ads.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage allowsOptimizations(Boolean allowsOptimizations) {
+            this.allowsOptimizations = Optional.ofNullable(allowsOptimizations);
+            return this;
+        }
+
+        /**
+         * <p>Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to <code>true</code>. Set to <code>false</code> to run only your own ads.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "allows_optimizations", nulls = Nulls.SKIP)
+        public _FinalStage allowsOptimizations(Optional<Boolean> allowsOptimizations) {
+            this.allowsOptimizations = allowsOptimizations;
+            return this;
+        }
+
+        /**
          * <p>The account to create the campaign under. Defaults to the account-scoped key's own account.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -702,6 +746,7 @@ public final class CreateAdCampaignsRequest {
         public CreateAdCampaignsRequest build() {
             return new CreateAdCampaignsRequest(
                     accountId,
+                    allowsOptimizations,
                     budgetAmount,
                     budgetAmountLocal,
                     budgetOptimization,
@@ -720,6 +765,7 @@ public final class CreateAdCampaignsRequest {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_id")
+                    || key.equalsIgnoreCase("allows_optimizations")
                     || key.equalsIgnoreCase("budget_amount")
                     || key.equalsIgnoreCase("budget_amount_local")
                     || key.equalsIgnoreCase("budget_optimization")

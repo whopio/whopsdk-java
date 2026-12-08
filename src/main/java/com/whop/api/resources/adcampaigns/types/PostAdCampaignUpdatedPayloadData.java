@@ -34,6 +34,8 @@ public final class PostAdCampaignUpdatedPayloadData {
 
     private final List<AdsCertification> accountAdsCertifications;
 
+    private final boolean allowsOptimizations;
+
     private final Optional<Double> budgetAmount;
 
     private final Optional<Double> budgetAmountLocal;
@@ -83,6 +85,7 @@ public final class PostAdCampaignUpdatedPayloadData {
     private PostAdCampaignUpdatedPayloadData(
             Optional<StorefrontAccount> account,
             List<AdsCertification> accountAdsCertifications,
+            boolean allowsOptimizations,
             Optional<Double> budgetAmount,
             Optional<Double> budgetAmountLocal,
             String budgetCurrency,
@@ -108,6 +111,7 @@ public final class PostAdCampaignUpdatedPayloadData {
             Map<String, Object> additionalProperties) {
         this.account = account;
         this.accountAdsCertifications = accountAdsCertifications;
+        this.allowsOptimizations = allowsOptimizations;
         this.budgetAmount = budgetAmount;
         this.budgetAmountLocal = budgetAmountLocal;
         this.budgetCurrency = budgetCurrency;
@@ -147,6 +151,14 @@ public final class PostAdCampaignUpdatedPayloadData {
     @JsonProperty("account_ads_certifications")
     public List<AdsCertification> getAccountAdsCertifications() {
         return accountAdsCertifications;
+    }
+
+    /**
+     * @return Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+     */
+    @JsonProperty("allows_optimizations")
+    public boolean getAllowsOptimizations() {
+        return allowsOptimizations;
     }
 
     /**
@@ -447,6 +459,7 @@ public final class PostAdCampaignUpdatedPayloadData {
     private boolean equalTo(PostAdCampaignUpdatedPayloadData other) {
         return account.equals(other.account)
                 && accountAdsCertifications.equals(other.accountAdsCertifications)
+                && allowsOptimizations == other.allowsOptimizations
                 && budgetAmount.equals(other.budgetAmount)
                 && budgetAmountLocal.equals(other.budgetAmountLocal)
                 && budgetCurrency.equals(other.budgetCurrency)
@@ -476,6 +489,7 @@ public final class PostAdCampaignUpdatedPayloadData {
         return Objects.hash(
                 this.account,
                 this.accountAdsCertifications,
+                this.allowsOptimizations,
                 this.budgetAmount,
                 this.budgetAmountLocal,
                 this.budgetCurrency,
@@ -505,8 +519,17 @@ public final class PostAdCampaignUpdatedPayloadData {
         return ObjectMappers.stringify(this);
     }
 
-    public static BudgetCurrencyStage builder() {
+    public static AllowsOptimizationsStage builder() {
         return new Builder();
+    }
+
+    public interface AllowsOptimizationsStage {
+        /**
+         * <p>Whether Whop's ads engine can add creatives and adjust targeting on this campaign.</p>
+         */
+        BudgetCurrencyStage allowsOptimizations(boolean allowsOptimizations);
+
+        Builder from(PostAdCampaignUpdatedPayloadData other);
     }
 
     public interface BudgetCurrencyStage {
@@ -514,8 +537,6 @@ public final class PostAdCampaignUpdatedPayloadData {
          * <p>The ISO 4217 code <code>budget_amount_local</code> is in: the account's <code>ads_reporting_currency</code> preference. <code>usd</code> unless the account changed it.</p>
          */
         CampaignTypeStage budgetCurrency(@NotNull String budgetCurrency);
-
-        Builder from(PostAdCampaignUpdatedPayloadData other);
     }
 
     public interface CampaignTypeStage {
@@ -714,7 +735,8 @@ public final class PostAdCampaignUpdatedPayloadData {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
-            implements BudgetCurrencyStage,
+            implements AllowsOptimizationsStage,
+                    BudgetCurrencyStage,
                     CampaignTypeStage,
                     CreatedAtStage,
                     DeliveryStatusStage,
@@ -723,6 +745,8 @@ public final class PostAdCampaignUpdatedPayloadData {
                     TitleStage,
                     UpdatedAtStage,
                     _FinalStage {
+        private boolean allowsOptimizations;
+
         private String budgetCurrency;
 
         private PostAdCampaignUpdatedPayloadDataCampaignType campaignType;
@@ -779,6 +803,7 @@ public final class PostAdCampaignUpdatedPayloadData {
         public Builder from(PostAdCampaignUpdatedPayloadData other) {
             account(other.getAccount());
             accountAdsCertifications(other.getAccountAdsCertifications());
+            allowsOptimizations(other.getAllowsOptimizations());
             budgetAmount(other.getBudgetAmount());
             budgetAmountLocal(other.getBudgetAmountLocal());
             budgetCurrency(other.getBudgetCurrency());
@@ -801,6 +826,17 @@ public final class PostAdCampaignUpdatedPayloadData {
             targetResultEvent(other.getTargetResultEvent());
             title(other.getTitle());
             updatedAt(other.getUpdatedAt());
+            return this;
+        }
+
+        /**
+         * <p>Whether Whop's ads engine can add creatives and adjust targeting on this campaign.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("allows_optimizations")
+        public BudgetCurrencyStage allowsOptimizations(boolean allowsOptimizations) {
+            this.allowsOptimizations = allowsOptimizations;
             return this;
         }
 
@@ -1442,6 +1478,7 @@ public final class PostAdCampaignUpdatedPayloadData {
             return new PostAdCampaignUpdatedPayloadData(
                     account,
                     accountAdsCertifications,
+                    allowsOptimizations,
                     budgetAmount,
                     budgetAmountLocal,
                     budgetCurrency,
@@ -1471,6 +1508,7 @@ public final class PostAdCampaignUpdatedPayloadData {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account")
                     || key.equalsIgnoreCase("account_ads_certifications")
+                    || key.equalsIgnoreCase("allows_optimizations")
                     || key.equalsIgnoreCase("budget_amount")
                     || key.equalsIgnoreCase("budget_amount_local")
                     || key.equalsIgnoreCase("budget_currency")
