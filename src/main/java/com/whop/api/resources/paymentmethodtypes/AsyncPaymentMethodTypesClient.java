@@ -7,7 +7,6 @@ import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.resources.paymentmethodtypes.requests.CreateCardPresentSessionPaymentMethodTypesRequest;
-import com.whop.api.resources.paymentmethodtypes.requests.RequestCardPresentOnboardingPaymentMethodTypesRequest;
 import com.whop.api.resources.paymentmethodtypes.requests.RetrieveCardPresentOnboardingPaymentMethodTypesRequest;
 import com.whop.api.resources.paymentmethodtypes.types.CreateCardPresentSessionPaymentMethodTypesResponse;
 import com.whop.api.types.CardPresentOnboarding;
@@ -53,38 +52,6 @@ public class AsyncPaymentMethodTypesClient {
             RetrieveCardPresentOnboardingPaymentMethodTypesRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<CardPresentOnboarding>> rawFuture =
                 this.rawClient.retrieveCardPresentOnboarding(request, requestOptions);
-        CompletableFuture<CardPresentOnboarding> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Deprecated. Set <code>card_present_enabled</code> to <code>true</code> with <code>PATCH /accounts/{account_id}/preferences</code> instead. Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past <code>needs_onboarding</code>. A repeated request returns the current state. Requires the <code>payout:account:update</code> scope, because the request changes how the account takes money. A retry with the same <code>Idempotency-Key</code> returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.
-     */
-    public CompletableFuture<CardPresentOnboarding> requestCardPresentOnboarding(
-            RequestCardPresentOnboardingPaymentMethodTypesRequest request) {
-        CompletableFuture<WhopApiHttpResponse<CardPresentOnboarding>> rawFuture =
-                this.rawClient.requestCardPresentOnboarding(request);
-        CompletableFuture<CardPresentOnboarding> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Deprecated. Set <code>card_present_enabled</code> to <code>true</code> with <code>PATCH /accounts/{account_id}/preferences</code> instead. Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past <code>needs_onboarding</code>. A repeated request returns the current state. Requires the <code>payout:account:update</code> scope, because the request changes how the account takes money. A retry with the same <code>Idempotency-Key</code> returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.
-     */
-    public CompletableFuture<CardPresentOnboarding> requestCardPresentOnboarding(
-            RequestCardPresentOnboardingPaymentMethodTypesRequest request, RequestOptions requestOptions) {
-        CompletableFuture<WhopApiHttpResponse<CardPresentOnboarding>> rawFuture =
-                this.rawClient.requestCardPresentOnboarding(request, requestOptions);
         CompletableFuture<CardPresentOnboarding> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
