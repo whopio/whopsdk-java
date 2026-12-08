@@ -229,6 +229,9 @@ public final class LedgerActivityLineType {
     public static final LedgerActivityLineType INTERNAL_BALANCE_TRANSFER_OUTGOING =
             new LedgerActivityLineType(Value.INTERNAL_BALANCE_TRANSFER_OUTGOING, "internal_balance_transfer_outgoing");
 
+    public static final LedgerActivityLineType ECONOMIC_INTELLIGENCE_INCOME_RECEIPT = new LedgerActivityLineType(
+            Value.ECONOMIC_INTELLIGENCE_INCOME_RECEIPT, "economic_intelligence_income_receipt");
+
     public static final LedgerActivityLineType PSP_GATEWAY_FEE =
             new LedgerActivityLineType(Value.PSP_GATEWAY_FEE, "psp_gateway_fee");
 
@@ -980,6 +983,9 @@ public final class LedgerActivityLineType {
     public static final LedgerActivityLineType DISPUTE_HOLD_ADJUSTMENT =
             new LedgerActivityLineType(Value.DISPUTE_HOLD_ADJUSTMENT, "dispute_hold_adjustment");
 
+    public static final LedgerActivityLineType ECONOMIC_INTELLIGENCE_INCOME_EXPENSE = new LedgerActivityLineType(
+            Value.ECONOMIC_INTELLIGENCE_INCOME_EXPENSE, "economic_intelligence_income_expense");
+
     public static final LedgerActivityLineType PLATFORM_BALANCE_TRANSFER_OUTGOING_REVERSAL = new LedgerActivityLineType(
             Value.PLATFORM_BALANCE_TRANSFER_OUTGOING_REVERSAL, "platform_balance_transfer_outgoing_reversal");
 
@@ -1258,6 +1264,8 @@ public final class LedgerActivityLineType {
                 return visitor.visitClawbackReceivable();
             case INTERNAL_BALANCE_TRANSFER_OUTGOING:
                 return visitor.visitInternalBalanceTransferOutgoing();
+            case ECONOMIC_INTELLIGENCE_INCOME_RECEIPT:
+                return visitor.visitEconomicIntelligenceIncomeReceipt();
             case PSP_GATEWAY_FEE:
                 return visitor.visitPspGatewayFee();
             case BALANCE_RESERVATION_REVERSAL:
@@ -1760,6 +1768,8 @@ public final class LedgerActivityLineType {
                 return visitor.visitPaymentGross();
             case DISPUTE_HOLD_ADJUSTMENT:
                 return visitor.visitDisputeHoldAdjustment();
+            case ECONOMIC_INTELLIGENCE_INCOME_EXPENSE:
+                return visitor.visitEconomicIntelligenceIncomeExpense();
             case PLATFORM_BALANCE_TRANSFER_OUTGOING_REVERSAL:
                 return visitor.visitPlatformBalanceTransferOutgoingReversal();
             case PSP_TRANSFER_SETTLEMENT_REVERSAL:
@@ -1983,6 +1993,8 @@ public final class LedgerActivityLineType {
                 return CLAWBACK_RECEIVABLE;
             case "internal_balance_transfer_outgoing":
                 return INTERNAL_BALANCE_TRANSFER_OUTGOING;
+            case "economic_intelligence_income_receipt":
+                return ECONOMIC_INTELLIGENCE_INCOME_RECEIPT;
             case "psp_gateway_fee":
                 return PSP_GATEWAY_FEE;
             case "balance_reservation_reversal":
@@ -2485,6 +2497,8 @@ public final class LedgerActivityLineType {
                 return PAYMENT_GROSS;
             case "dispute_hold_adjustment":
                 return DISPUTE_HOLD_ADJUSTMENT;
+            case "economic_intelligence_income_expense":
+                return ECONOMIC_INTELLIGENCE_INCOME_EXPENSE;
             case "platform_balance_transfer_outgoing_reversal":
                 return PLATFORM_BALANCE_TRANSFER_OUTGOING_REVERSAL;
             case "psp_transfer_settlement_reversal":
@@ -2612,6 +2626,10 @@ public final class LedgerActivityLineType {
         WHOP_PROCESSING_FEE,
 
         ECONOMIC_INTELLIGENCE_PERCENTAGE_FEE,
+
+        ECONOMIC_INTELLIGENCE_INCOME_EXPENSE,
+
+        ECONOMIC_INTELLIGENCE_INCOME_RECEIPT,
 
         HIGH_RISK_MERCHANT_FEE,
 
@@ -3332,6 +3350,10 @@ public final class LedgerActivityLineType {
         T visitWhopProcessingFee();
 
         T visitEconomicIntelligencePercentageFee();
+
+        T visitEconomicIntelligenceIncomeExpense();
+
+        T visitEconomicIntelligenceIncomeReceipt();
 
         T visitHighRiskMerchantFee();
 

@@ -276,6 +276,10 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
                     Value.INTERNAL_BALANCE_TRANSFER_OUTGOING, "internal_balance_transfer_outgoing");
 
+    public static final RetrieveFinancialReportsResponseRowsItemLineCategory ECONOMIC_INTELLIGENCE_INCOME_RECEIPT =
+            new RetrieveFinancialReportsResponseRowsItemLineCategory(
+                    Value.ECONOMIC_INTELLIGENCE_INCOME_RECEIPT, "economic_intelligence_income_receipt");
+
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory PSP_GATEWAY_FEE =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(Value.PSP_GATEWAY_FEE, "psp_gateway_fee");
 
@@ -1180,6 +1184,10 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory PAYMENT_GROSS =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(Value.PAYMENT_GROSS, "payment_gross");
 
+    public static final RetrieveFinancialReportsResponseRowsItemLineCategory ECONOMIC_INTELLIGENCE_INCOME_EXPENSE =
+            new RetrieveFinancialReportsResponseRowsItemLineCategory(
+                    Value.ECONOMIC_INTELLIGENCE_INCOME_EXPENSE, "economic_intelligence_income_expense");
+
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory
             PLATFORM_BALANCE_TRANSFER_OUTGOING_REVERSAL = new RetrieveFinancialReportsResponseRowsItemLineCategory(
                     Value.PLATFORM_BALANCE_TRANSFER_OUTGOING_REVERSAL, "platform_balance_transfer_outgoing_reversal");
@@ -1478,6 +1486,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return visitor.visitClawbackReceivable();
             case INTERNAL_BALANCE_TRANSFER_OUTGOING:
                 return visitor.visitInternalBalanceTransferOutgoing();
+            case ECONOMIC_INTELLIGENCE_INCOME_RECEIPT:
+                return visitor.visitEconomicIntelligenceIncomeReceipt();
             case PSP_GATEWAY_FEE:
                 return visitor.visitPspGatewayFee();
             case BALANCE_RESERVATION_REVERSAL:
@@ -1980,6 +1990,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return visitor.visitDisputeHoldAdjustment();
             case PAYMENT_GROSS:
                 return visitor.visitPaymentGross();
+            case ECONOMIC_INTELLIGENCE_INCOME_EXPENSE:
+                return visitor.visitEconomicIntelligenceIncomeExpense();
             case PLATFORM_BALANCE_TRANSFER_OUTGOING_REVERSAL:
                 return visitor.visitPlatformBalanceTransferOutgoingReversal();
             case PSP_TRANSFER_SETTLEMENT_REVERSAL:
@@ -2203,6 +2215,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return CLAWBACK_RECEIVABLE;
             case "internal_balance_transfer_outgoing":
                 return INTERNAL_BALANCE_TRANSFER_OUTGOING;
+            case "economic_intelligence_income_receipt":
+                return ECONOMIC_INTELLIGENCE_INCOME_RECEIPT;
             case "psp_gateway_fee":
                 return PSP_GATEWAY_FEE;
             case "balance_reservation_reversal":
@@ -2705,6 +2719,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return DISPUTE_HOLD_ADJUSTMENT;
             case "payment_gross":
                 return PAYMENT_GROSS;
+            case "economic_intelligence_income_expense":
+                return ECONOMIC_INTELLIGENCE_INCOME_EXPENSE;
             case "platform_balance_transfer_outgoing_reversal":
                 return PLATFORM_BALANCE_TRANSFER_OUTGOING_REVERSAL;
             case "psp_transfer_settlement_reversal":
@@ -2964,6 +2980,10 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
         DISPUTE_UNRECONCILED_CLEARING,
 
         DISPUTE_UNRECONCILED_REVERSAL,
+
+        ECONOMIC_INTELLIGENCE_INCOME_EXPENSE,
+
+        ECONOMIC_INTELLIGENCE_INCOME_RECEIPT,
 
         ECONOMIC_INTELLIGENCE_PERCENTAGE_FEE,
 
@@ -3684,6 +3704,10 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
         T visitDisputeUnreconciledClearing();
 
         T visitDisputeUnreconciledReversal();
+
+        T visitEconomicIntelligenceIncomeExpense();
+
+        T visitEconomicIntelligenceIncomeReceipt();
 
         T visitEconomicIntelligencePercentageFee();
 
