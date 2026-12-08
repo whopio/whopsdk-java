@@ -7,11 +7,13 @@ import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.verifications.requests.CreateVerificationsRequest;
+import com.whop.api.resources.verifications.requests.DeleteVerificationsRequest;
 import com.whop.api.resources.verifications.requests.ListVerificationsRequest;
 import com.whop.api.resources.verifications.requests.RetrieveVerificationsRequest;
 import com.whop.api.resources.verifications.requests.UpdateVerificationsRequest;
 import com.whop.api.resources.verifications.types.CreateVerificationsRequestBody;
 import com.whop.api.resources.verifications.types.CreateVerificationsResponse;
+import com.whop.api.resources.verifications.types.DeleteVerificationsResponse;
 import com.whop.api.resources.verifications.types.ListVerificationsResponseDataItem;
 import com.whop.api.resources.verifications.types.RetrieveVerificationsResponse;
 import com.whop.api.resources.verifications.types.UpdateVerificationsResponse;
@@ -117,6 +119,35 @@ public class VerificationsClient {
     public RetrieveVerificationsResponse retrieve(
             String id, RetrieveVerificationsRequest request, RequestOptions requestOptions) {
         return this.rawClient.retrieve(id, request, requestOptions).body();
+    }
+
+    /**
+     * Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its <code>available_actions</code> include <code>unlink</code>.
+     */
+    public DeleteVerificationsResponse delete(String id) {
+        return this.rawClient.delete(id).body();
+    }
+
+    /**
+     * Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its <code>available_actions</code> include <code>unlink</code>.
+     */
+    public DeleteVerificationsResponse delete(String id, RequestOptions requestOptions) {
+        return this.rawClient.delete(id, requestOptions).body();
+    }
+
+    /**
+     * Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its <code>available_actions</code> include <code>unlink</code>.
+     */
+    public DeleteVerificationsResponse delete(String id, DeleteVerificationsRequest request) {
+        return this.rawClient.delete(id, request).body();
+    }
+
+    /**
+     * Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its <code>available_actions</code> include <code>unlink</code>.
+     */
+    public DeleteVerificationsResponse delete(
+            String id, DeleteVerificationsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.delete(id, request, requestOptions).body();
     }
 
     /**

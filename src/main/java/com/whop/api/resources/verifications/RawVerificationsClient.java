@@ -22,11 +22,13 @@ import com.whop.api.errors.ForbiddenError;
 import com.whop.api.errors.NotFoundError;
 import com.whop.api.errors.UnauthorizedError;
 import com.whop.api.resources.verifications.requests.CreateVerificationsRequest;
+import com.whop.api.resources.verifications.requests.DeleteVerificationsRequest;
 import com.whop.api.resources.verifications.requests.ListVerificationsRequest;
 import com.whop.api.resources.verifications.requests.RetrieveVerificationsRequest;
 import com.whop.api.resources.verifications.requests.UpdateVerificationsRequest;
 import com.whop.api.resources.verifications.types.CreateVerificationsRequestBody;
 import com.whop.api.resources.verifications.types.CreateVerificationsResponse;
+import com.whop.api.resources.verifications.types.DeleteVerificationsResponse;
 import com.whop.api.resources.verifications.types.ListVerificationsResponse;
 import com.whop.api.resources.verifications.types.ListVerificationsResponseDataItem;
 import com.whop.api.resources.verifications.types.RetrieveVerificationsResponse;
@@ -367,6 +369,103 @@ public class RawVerificationsClient {
                 switch (response.code()) {
                     case 401:
                         throw new UnauthorizedError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 404:
+                        throw new NotFoundError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new WhopApiApiException(
+                    "Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new WhopApiException("Network error executing HTTP request", e);
+        }
+    }
+
+    /**
+     * Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its <code>available_actions</code> include <code>unlink</code>.
+     */
+    public WhopApiHttpResponse<DeleteVerificationsResponse> delete(String id) {
+        return delete(id, DeleteVerificationsRequest.builder().build());
+    }
+
+    /**
+     * Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its <code>available_actions</code> include <code>unlink</code>.
+     */
+    public WhopApiHttpResponse<DeleteVerificationsResponse> delete(String id, RequestOptions requestOptions) {
+        return delete(id, DeleteVerificationsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its <code>available_actions</code> include <code>unlink</code>.
+     */
+    public WhopApiHttpResponse<DeleteVerificationsResponse> delete(String id, DeleteVerificationsRequest request) {
+        return delete(id, request, null);
+    }
+
+    /**
+     * Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its <code>available_actions</code> include <code>unlink</code>.
+     */
+    public WhopApiHttpResponse<DeleteVerificationsResponse> delete(
+            String id, DeleteVerificationsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("verifications")
+                .addPathSegment(PathSegments.validate(id));
+        if (request.getAccountId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "account_id", request.getAccountId().get(), false);
+        }
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method(
+                        "DELETE",
+                        BodyProperties.toRequestBody(
+                                requestOptions != null ? requestOptions.getBodyProperties() : null, null))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new WhopApiHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, DeleteVerificationsResponse.class),
+                        response);
+            }
+            try {
+                switch (response.code()) {
+                    case 400:
+                        throw new BadRequestError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 401:
+                        throw new UnauthorizedError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 403:
+                        throw new ForbiddenError(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                     case 404:
                         throw new NotFoundError(

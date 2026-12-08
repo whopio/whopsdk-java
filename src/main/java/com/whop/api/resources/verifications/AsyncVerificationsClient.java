@@ -8,11 +8,13 @@ import com.whop.api.core.RequestOptions;
 import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.verifications.requests.CreateVerificationsRequest;
+import com.whop.api.resources.verifications.requests.DeleteVerificationsRequest;
 import com.whop.api.resources.verifications.requests.ListVerificationsRequest;
 import com.whop.api.resources.verifications.requests.RetrieveVerificationsRequest;
 import com.whop.api.resources.verifications.requests.UpdateVerificationsRequest;
 import com.whop.api.resources.verifications.types.CreateVerificationsRequestBody;
 import com.whop.api.resources.verifications.types.CreateVerificationsResponse;
+import com.whop.api.resources.verifications.types.DeleteVerificationsResponse;
 import com.whop.api.resources.verifications.types.ListVerificationsResponseDataItem;
 import com.whop.api.resources.verifications.types.RetrieveVerificationsResponse;
 import com.whop.api.resources.verifications.types.UpdateVerificationsResponse;
@@ -214,6 +216,66 @@ public class AsyncVerificationsClient {
         CompletableFuture<WhopApiHttpResponse<RetrieveVerificationsResponse>> rawFuture =
                 this.rawClient.retrieve(id, request, requestOptions);
         CompletableFuture<RetrieveVerificationsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its <code>available_actions</code> include <code>unlink</code>.
+     */
+    public CompletableFuture<DeleteVerificationsResponse> delete(String id) {
+        CompletableFuture<WhopApiHttpResponse<DeleteVerificationsResponse>> rawFuture = this.rawClient.delete(id);
+        CompletableFuture<DeleteVerificationsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its <code>available_actions</code> include <code>unlink</code>.
+     */
+    public CompletableFuture<DeleteVerificationsResponse> delete(String id, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<DeleteVerificationsResponse>> rawFuture =
+                this.rawClient.delete(id, requestOptions);
+        CompletableFuture<DeleteVerificationsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its <code>available_actions</code> include <code>unlink</code>.
+     */
+    public CompletableFuture<DeleteVerificationsResponse> delete(String id, DeleteVerificationsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<DeleteVerificationsResponse>> rawFuture =
+                this.rawClient.delete(id, request);
+        CompletableFuture<DeleteVerificationsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its <code>available_actions</code> include <code>unlink</code>.
+     */
+    public CompletableFuture<DeleteVerificationsResponse> delete(
+            String id, DeleteVerificationsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<DeleteVerificationsResponse>> rawFuture =
+                this.rawClient.delete(id, request, requestOptions);
+        CompletableFuture<DeleteVerificationsResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

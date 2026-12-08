@@ -3255,6 +3255,7 @@ src/main/java/com/whop/api/resources/verifications/AsyncVerificationsClient.java
 src/main/java/com/whop/api/resources/verifications/RawVerificationsClient.java
 src/main/java/com/whop/api/resources/verifications/VerificationsClient.java
 src/main/java/com/whop/api/resources/verifications/requests/CreateVerificationsRequest.java
+src/main/java/com/whop/api/resources/verifications/requests/DeleteVerificationsRequest.java
 src/main/java/com/whop/api/resources/verifications/requests/ListVerificationsRequest.java
 src/main/java/com/whop/api/resources/verifications/requests/RetrieveVerificationsRequest.java
 src/main/java/com/whop/api/resources/verifications/requests/UpdateVerificationsRequest.java
@@ -3273,6 +3274,7 @@ src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsRequ
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsRequestBodyIndividualDocuments.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponse.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseAddress.java
+src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseAvailableActionsItem.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseIdentityDocument.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseIdentityDocumentStatus.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseIdentityDocumentType.java
@@ -3295,11 +3297,13 @@ src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResp
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseSelfieCapture.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseSelfieStatus.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseStatus.java
+src/main/java/com/whop/api/resources/verifications/types/DeleteVerificationsResponse.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsRequestDirection.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsRequestOrder.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponse.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItem.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemAddress.java
+src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemAvailableActionsItem.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemIdentityDocument.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemIdentityDocumentStatus.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemIdentityDocumentType.java
@@ -3332,6 +3336,7 @@ src/main/java/com/whop/api/resources/verifications/types/PostVerificationSucceed
 src/main/java/com/whop/api/resources/verifications/types/PostVerificationSucceededPayloadType.java
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponse.java
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseAddress.java
+src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseAvailableActionsItem.java
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseIdentityDocument.java
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseIdentityDocumentStatus.java
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseIdentityDocumentType.java
@@ -3375,6 +3380,7 @@ src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsRequ
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItemValueType.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponse.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseAddress.java
+src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseAvailableActionsItem.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseIdentityDocument.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseIdentityDocumentStatus.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseIdentityDocumentType.java

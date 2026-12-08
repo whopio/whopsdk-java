@@ -29,6 +29,8 @@ public final class RetrieveVerificationsResponse {
 
     private final Optional<RetrieveVerificationsResponseAddress> address;
 
+    private final List<RetrieveVerificationsResponseAvailableActionsItem> availableActions;
+
     private final Optional<String> businessName;
 
     private final Optional<String> businessStructure;
@@ -78,6 +80,7 @@ public final class RetrieveVerificationsResponse {
     private RetrieveVerificationsResponse(
             List<String> accountIds,
             Optional<RetrieveVerificationsResponseAddress> address,
+            List<RetrieveVerificationsResponseAvailableActionsItem> availableActions,
             Optional<String> businessName,
             Optional<String> businessStructure,
             Optional<String> country,
@@ -103,6 +106,7 @@ public final class RetrieveVerificationsResponse {
             Map<String, Object> additionalProperties) {
         this.accountIds = accountIds;
         this.address = address;
+        this.availableActions = availableActions;
         this.businessName = businessName;
         this.businessStructure = businessStructure;
         this.country = country;
@@ -145,6 +149,14 @@ public final class RetrieveVerificationsResponse {
             return Optional.empty();
         }
         return address;
+    }
+
+    /**
+     * @return Actions you can take on this verification. Use <code>DELETE</code> to unlink it when the list includes <code>unlink</code>. Use <code>PATCH</code> to edit approved details when the list includes <code>update_details</code>.
+     */
+    @JsonProperty("available_actions")
+    public List<RetrieveVerificationsResponseAvailableActionsItem> getAvailableActions() {
+        return availableActions;
     }
 
     /**
@@ -460,6 +472,7 @@ public final class RetrieveVerificationsResponse {
     private boolean equalTo(RetrieveVerificationsResponse other) {
         return accountIds.equals(other.accountIds)
                 && address.equals(other.address)
+                && availableActions.equals(other.availableActions)
                 && businessName.equals(other.businessName)
                 && businessStructure.equals(other.businessStructure)
                 && country.equals(other.country)
@@ -489,6 +502,7 @@ public final class RetrieveVerificationsResponse {
         return Objects.hash(
                 this.accountIds,
                 this.address,
+                this.availableActions,
                 this.businessName,
                 this.businessStructure,
                 this.country,
@@ -527,6 +541,8 @@ public final class RetrieveVerificationsResponse {
         private List<String> accountIds = new ArrayList<>();
 
         private Optional<RetrieveVerificationsResponseAddress> address = Optional.empty();
+
+        private List<RetrieveVerificationsResponseAvailableActionsItem> availableActions = new ArrayList<>();
 
         private Optional<String> businessName = Optional.empty();
 
@@ -580,6 +596,7 @@ public final class RetrieveVerificationsResponse {
         public Builder from(RetrieveVerificationsResponse other) {
             accountIds(other.getAccountIds());
             address(other.getAddress());
+            availableActions(other.getAvailableActions());
             businessName(other.getBusinessName());
             businessStructure(other.getBusinessStructure());
             country(other.getCountry());
@@ -650,6 +667,31 @@ public final class RetrieveVerificationsResponse {
                 this.address = Optional.empty();
             } else {
                 this.address = Optional.of(address.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Actions you can take on this verification. Use <code>DELETE</code> to unlink it when the list includes <code>unlink</code>. Use <code>PATCH</code> to edit approved details when the list includes <code>update_details</code>.</p>
+         */
+        @JsonSetter(value = "available_actions", nulls = Nulls.SKIP)
+        public Builder availableActions(List<RetrieveVerificationsResponseAvailableActionsItem> availableActions) {
+            this.availableActions.clear();
+            if (availableActions != null) {
+                this.availableActions.addAll(availableActions);
+            }
+            return this;
+        }
+
+        public Builder addAvailableActions(RetrieveVerificationsResponseAvailableActionsItem availableActions) {
+            this.availableActions.add(availableActions);
+            return this;
+        }
+
+        public Builder addAllAvailableActions(
+                List<RetrieveVerificationsResponseAvailableActionsItem> availableActions) {
+            if (availableActions != null) {
+                this.availableActions.addAll(availableActions);
             }
             return this;
         }
@@ -1124,6 +1166,7 @@ public final class RetrieveVerificationsResponse {
             return new RetrieveVerificationsResponse(
                     accountIds,
                     address,
+                    availableActions,
                     businessName,
                     businessStructure,
                     country,
@@ -1153,6 +1196,7 @@ public final class RetrieveVerificationsResponse {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_ids")
                     || key.equalsIgnoreCase("address")
+                    || key.equalsIgnoreCase("available_actions")
                     || key.equalsIgnoreCase("business_name")
                     || key.equalsIgnoreCase("business_structure")
                     || key.equalsIgnoreCase("country")
