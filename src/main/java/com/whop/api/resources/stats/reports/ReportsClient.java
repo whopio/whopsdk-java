@@ -74,28 +74,28 @@ public class ReportsClient {
     }
 
     /**
-     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. Filtering by one cohort, as <code>{anchor}_{interval}={start date}</code>, and breaking down by <code>account</code> lists that cohort's members. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
      */
     public BuildReportsResponse build(String metric) {
         return this.rawClient.build(metric).body();
     }
 
     /**
-     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. Filtering by one cohort, as <code>{anchor}_{interval}={start date}</code>, and breaking down by <code>account</code> lists that cohort's members. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
      */
     public BuildReportsResponse build(String metric, RequestOptions requestOptions) {
         return this.rawClient.build(metric, requestOptions).body();
     }
 
     /**
-     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. Filtering by one cohort, as <code>{anchor}_{interval}={start date}</code>, and breaking down by <code>account</code> lists that cohort's members. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
      */
     public BuildReportsResponse build(String metric, BuildReportsRequest request) {
         return this.rawClient.build(metric, request).body();
     }
 
     /**
-     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. Filtering by one cohort, as <code>{anchor}_{interval}={start date}</code>, and breaking down by <code>account</code> lists that cohort's members. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
      */
     public BuildReportsResponse build(String metric, BuildReportsRequest request, RequestOptions requestOptions) {
         return this.rawClient.build(metric, request, requestOptions).body();

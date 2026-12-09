@@ -125,7 +125,7 @@ public class AsyncReportsClient {
     }
 
     /**
-     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. Filtering by one cohort, as <code>{anchor}_{interval}={start date}</code>, and breaking down by <code>account</code> lists that cohort's members. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
      */
     public CompletableFuture<BuildReportsResponse> build(String metric) {
         CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> rawFuture = this.rawClient.build(metric);
@@ -139,7 +139,7 @@ public class AsyncReportsClient {
     }
 
     /**
-     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. Filtering by one cohort, as <code>{anchor}_{interval}={start date}</code>, and breaking down by <code>account</code> lists that cohort's members. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
      */
     public CompletableFuture<BuildReportsResponse> build(String metric, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> rawFuture =
@@ -154,7 +154,7 @@ public class AsyncReportsClient {
     }
 
     /**
-     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. Filtering by one cohort, as <code>{anchor}_{interval}={start date}</code>, and breaking down by <code>account</code> lists that cohort's members. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
      */
     public CompletableFuture<BuildReportsResponse> build(String metric, BuildReportsRequest request) {
         CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> rawFuture = this.rawClient.build(metric, request);
@@ -168,7 +168,7 @@ public class AsyncReportsClient {
     }
 
     /**
-     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. Filtering by one cohort, as <code>{anchor}_{interval}={start date}</code>, and breaking down by <code>account</code> lists that cohort's members. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
      */
     public CompletableFuture<BuildReportsResponse> build(
             String metric, BuildReportsRequest request, RequestOptions requestOptions) {
