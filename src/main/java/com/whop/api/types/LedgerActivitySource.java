@@ -414,7 +414,7 @@ public final class LedgerActivitySource {
     }
 
     /**
-     * @return Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read); null while the payout is progressing normally.
+     * @return Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. A capital_transfer reason marks Capital funding, whose counterparty resource is null. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read), and it is null while the payout is progressing normally.
      */
     @JsonIgnore
     public Optional<String> getReason() {
@@ -1000,7 +1000,7 @@ public final class LedgerActivitySource {
         _FinalStage payoutTokenNickname(Nullable<String> payoutTokenNickname);
 
         /**
-         * <p>Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read); null while the payout is progressing normally.</p>
+         * <p>Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. A capital_transfer reason marks Capital funding, whose counterparty resource is null. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read), and it is null while the payout is progressing normally.</p>
          */
         _FinalStage reason(Optional<String> reason);
 
@@ -1494,7 +1494,7 @@ public final class LedgerActivitySource {
         }
 
         /**
-         * <p>Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read); null while the payout is progressing normally.</p>
+         * <p>Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. A capital_transfer reason marks Capital funding, whose counterparty resource is null. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read), and it is null while the payout is progressing normally.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1510,7 +1510,7 @@ public final class LedgerActivitySource {
         }
 
         /**
-         * <p>Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read); null while the payout is progressing normally.</p>
+         * <p>Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. A capital_transfer reason marks Capital funding, whose counterparty resource is null. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read), and it is null while the payout is progressing normally.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1520,7 +1520,7 @@ public final class LedgerActivitySource {
         }
 
         /**
-         * <p>Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read); null while the payout is progressing normally.</p>
+         * <p>Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. A capital_transfer reason marks Capital funding, whose counterparty resource is null. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read), and it is null while the payout is progressing normally.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "reason", nulls = Nulls.SKIP)

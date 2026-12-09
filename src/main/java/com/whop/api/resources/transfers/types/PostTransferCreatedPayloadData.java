@@ -118,7 +118,7 @@ public final class PostTransferCreatedPayloadData {
     }
 
     /**
-     * @return Business account or user receiving the transfer.
+     * @return Business account or user receiving the transfer. Null on Capital funding transfers.
      */
     @JsonIgnore
     public Optional<PostTransferCreatedPayloadDataDestination> getDestination() {
@@ -208,7 +208,7 @@ public final class PostTransferCreatedPayloadData {
     }
 
     /**
-     * @return Business account or user sending the transfer.
+     * @return Business account or user sending the transfer. Null on Capital funding transfers.
      */
     @JsonIgnore
     public Optional<PostTransferCreatedPayloadDataOrigin> getOrigin() {
@@ -430,7 +430,7 @@ public final class PostTransferCreatedPayloadData {
         _FinalStage amount(Nullable<Money> amount);
 
         /**
-         * <p>Business account or user receiving the transfer.</p>
+         * <p>Business account or user receiving the transfer. Null on Capital funding transfers.</p>
          */
         _FinalStage destination(Optional<PostTransferCreatedPayloadDataDestination> destination);
 
@@ -493,7 +493,7 @@ public final class PostTransferCreatedPayloadData {
         _FinalStage notes(Nullable<String> notes);
 
         /**
-         * <p>Business account or user sending the transfer.</p>
+         * <p>Business account or user sending the transfer. Null on Capital funding transfers.</p>
          */
         _FinalStage origin(Optional<PostTransferCreatedPayloadDataOrigin> origin);
 
@@ -708,7 +708,7 @@ public final class PostTransferCreatedPayloadData {
         }
 
         /**
-         * <p>Business account or user sending the transfer.</p>
+         * <p>Business account or user sending the transfer. Null on Capital funding transfers.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -724,7 +724,7 @@ public final class PostTransferCreatedPayloadData {
         }
 
         /**
-         * <p>Business account or user sending the transfer.</p>
+         * <p>Business account or user sending the transfer. Null on Capital funding transfers.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -734,7 +734,7 @@ public final class PostTransferCreatedPayloadData {
         }
 
         /**
-         * <p>Business account or user sending the transfer.</p>
+         * <p>Business account or user sending the transfer. Null on Capital funding transfers.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "origin", nulls = Nulls.SKIP)
@@ -959,7 +959,7 @@ public final class PostTransferCreatedPayloadData {
         }
 
         /**
-         * <p>Business account or user receiving the transfer.</p>
+         * <p>Business account or user receiving the transfer. Null on Capital funding transfers.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -975,7 +975,7 @@ public final class PostTransferCreatedPayloadData {
         }
 
         /**
-         * <p>Business account or user receiving the transfer.</p>
+         * <p>Business account or user receiving the transfer. Null on Capital funding transfers.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -985,7 +985,7 @@ public final class PostTransferCreatedPayloadData {
         }
 
         /**
-         * <p>Business account or user receiving the transfer.</p>
+         * <p>Business account or user receiving the transfer. Null on Capital funding transfers.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "destination", nulls = Nulls.SKIP)
