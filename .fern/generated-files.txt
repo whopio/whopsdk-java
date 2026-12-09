@@ -3673,9 +3673,7 @@ src/main/java/com/whop/api/types/AppApiKey.java
 src/main/java/com/whop/api/types/AppAppType.java
 src/main/java/com/whop/api/types/AppBannerImage.java
 src/main/java/com/whop/api/types/AppBuild.java
-src/main/java/com/whop/api/types/AppBuildListItem.java
 src/main/java/com/whop/api/types/AppBuildPlatform.java
-src/main/java/com/whop/api/types/AppBuildPlatforms.java
 src/main/java/com/whop/api/types/AppBuildStatus.java
 src/main/java/com/whop/api/types/AppBuildStatuses.java
 src/main/java/com/whop/api/types/AppBuildSupportedAppViewTypesItem.java

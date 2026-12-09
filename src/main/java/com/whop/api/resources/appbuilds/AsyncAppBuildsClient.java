@@ -148,7 +148,7 @@ public class AsyncAppBuildsClient {
     }
 
     /**
-     * Promotes a draft or approved app build to production so it becomes the active version served to users. Draft builds enter review first.
+     * Promotes a draft or approved app build to production so it becomes the active version served to users. Draft builds enter review first. The response is 200 when the build is in production. The response is 202 when the files of a hosted build are still being stored. The build then goes to production by itself, even when another build was promoted in the meantime. To control the order, wait for <code>is_production</code> before you promote another build. Read <code>GET /app_builds/{id}</code> to follow it: <code>is_production</code> is true when the build is live. The status is <code>rejected</code>, with a <code>review_message</code>, when the build cannot be served.
      */
     public CompletableFuture<AppBuild> promote(String id) {
         CompletableFuture<WhopApiHttpResponse<AppBuild>> rawFuture = this.rawClient.promote(id);
@@ -162,7 +162,7 @@ public class AsyncAppBuildsClient {
     }
 
     /**
-     * Promotes a draft or approved app build to production so it becomes the active version served to users. Draft builds enter review first.
+     * Promotes a draft or approved app build to production so it becomes the active version served to users. Draft builds enter review first. The response is 200 when the build is in production. The response is 202 when the files of a hosted build are still being stored. The build then goes to production by itself, even when another build was promoted in the meantime. To control the order, wait for <code>is_production</code> before you promote another build. Read <code>GET /app_builds/{id}</code> to follow it: <code>is_production</code> is true when the build is live. The status is <code>rejected</code>, with a <code>review_message</code>, when the build cannot be served.
      */
     public CompletableFuture<AppBuild> promote(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<AppBuild>> rawFuture = this.rawClient.promote(id, requestOptions);
@@ -176,7 +176,7 @@ public class AsyncAppBuildsClient {
     }
 
     /**
-     * Promotes a draft or approved app build to production so it becomes the active version served to users. Draft builds enter review first.
+     * Promotes a draft or approved app build to production so it becomes the active version served to users. Draft builds enter review first. The response is 200 when the build is in production. The response is 202 when the files of a hosted build are still being stored. The build then goes to production by itself, even when another build was promoted in the meantime. To control the order, wait for <code>is_production</code> before you promote another build. Read <code>GET /app_builds/{id}</code> to follow it: <code>is_production</code> is true when the build is live. The status is <code>rejected</code>, with a <code>review_message</code>, when the build cannot be served.
      */
     public CompletableFuture<AppBuild> promote(String id, PromoteAppBuildsRequest request) {
         CompletableFuture<WhopApiHttpResponse<AppBuild>> rawFuture = this.rawClient.promote(id, request);
@@ -190,7 +190,7 @@ public class AsyncAppBuildsClient {
     }
 
     /**
-     * Promotes a draft or approved app build to production so it becomes the active version served to users. Draft builds enter review first.
+     * Promotes a draft or approved app build to production so it becomes the active version served to users. Draft builds enter review first. The response is 200 when the build is in production. The response is 202 when the files of a hosted build are still being stored. The build then goes to production by itself, even when another build was promoted in the meantime. To control the order, wait for <code>is_production</code> before you promote another build. Read <code>GET /app_builds/{id}</code> to follow it: <code>is_production</code> is true when the build is live. The status is <code>rejected</code>, with a <code>review_message</code>, when the build cannot be served.
      */
     public CompletableFuture<AppBuild> promote(
             String id, PromoteAppBuildsRequest request, RequestOptions requestOptions) {
