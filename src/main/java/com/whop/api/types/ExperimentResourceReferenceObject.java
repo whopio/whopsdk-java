@@ -18,6 +18,9 @@ public final class ExperimentResourceReferenceObject {
     public static final ExperimentResourceReferenceObject CHECKOUT_CONFIGURATION =
             new ExperimentResourceReferenceObject(Value.CHECKOUT_CONFIGURATION, "checkout_configuration");
 
+    public static final ExperimentResourceReferenceObject AUTOMATION =
+            new ExperimentResourceReferenceObject(Value.AUTOMATION, "automation");
+
     public static final ExperimentResourceReferenceObject APP_BUILD =
             new ExperimentResourceReferenceObject(Value.APP_BUILD, "app_build");
 
@@ -65,6 +68,8 @@ public final class ExperimentResourceReferenceObject {
                 return visitor.visitPlan();
             case CHECKOUT_CONFIGURATION:
                 return visitor.visitCheckoutConfiguration();
+            case AUTOMATION:
+                return visitor.visitAutomation();
             case APP_BUILD:
                 return visitor.visitAppBuild();
             case PRODUCT:
@@ -86,6 +91,8 @@ public final class ExperimentResourceReferenceObject {
                 return PLAN;
             case "checkout_configuration":
                 return CHECKOUT_CONFIGURATION;
+            case "automation":
+                return AUTOMATION;
             case "app_build":
                 return APP_BUILD;
             case "product":
@@ -108,6 +115,8 @@ public final class ExperimentResourceReferenceObject {
 
         CHECKOUT_CONFIGURATION,
 
+        AUTOMATION,
+
         UNKNOWN
     }
 
@@ -123,6 +132,8 @@ public final class ExperimentResourceReferenceObject {
         T visitAccount();
 
         T visitCheckoutConfiguration();
+
+        T visitAutomation();
 
         T visitUnknown(String unknownType);
     }
