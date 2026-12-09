@@ -5,34 +5,70 @@ package com.whop.api.types;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.whop.api.core.Nullable;
+import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import org.jetbrains.annotations.NotNull;
+import java.util.Optional;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = DomainPixel.Builder.class)
 public final class DomainPixel {
-    private final DomainPixelState state;
+    private final Optional<DomainPixelAudit> audit;
+
+    private final Optional<DomainPixelState> state;
 
     private final Map<String, Object> additionalProperties;
 
-    private DomainPixel(DomainPixelState state, Map<String, Object> additionalProperties) {
+    private DomainPixel(
+            Optional<DomainPixelAudit> audit,
+            Optional<DomainPixelState> state,
+            Map<String, Object> additionalProperties) {
+        this.audit = audit;
         this.state = state;
         this.additionalProperties = additionalProperties;
     }
 
     /**
-     * @return <code>ready</code> while the Whop pixel recorded a page view on the domain in the last 7 days. <code>pending</code> until a pixel you asked for records its first one, and <code>action_required</code> once it goes 7 days without one; its issue says what to do.
+     * @return The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain starts a new one. <code>null</code> when the site has no audit, or in a list of domains.
      */
+    @JsonIgnore
+    public Optional<DomainPixelAudit> getAudit() {
+        if (audit == null) {
+            return Optional.empty();
+        }
+        return audit;
+    }
+
+    /**
+     * @return <code>ready</code> while the Whop pixel recorded a page view on the domain in the last 7 days. <code>pending</code> until a pixel you asked for records its first one, and <code>action_required</code> once it goes 7 days without one. Its issue says what to do. <code>null</code> when the domain keeps an audit but isn't tracked with the pixel.
+     */
+    @JsonIgnore
+    public Optional<DomainPixelState> getState() {
+        if (state == null) {
+            return Optional.empty();
+        }
+        return state;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("audit")
+    private Optional<DomainPixelAudit> _getAudit() {
+        return audit;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("state")
-    public DomainPixelState getState() {
+    private Optional<DomainPixelState> _getState() {
         return state;
     }
 
@@ -48,12 +84,12 @@ public final class DomainPixel {
     }
 
     private boolean equalTo(DomainPixel other) {
-        return state.equals(other.state);
+        return audit.equals(other.audit) && state.equals(other.state);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.state);
+        return Objects.hash(this.audit, this.state);
     }
 
     @java.lang.Override
@@ -61,72 +97,93 @@ public final class DomainPixel {
         return ObjectMappers.stringify(this);
     }
 
-    public static StateStage builder() {
+    public static Builder builder() {
         return new Builder();
     }
 
-    public interface StateStage {
-        /**
-         * <p><code>ready</code> while the Whop pixel recorded a page view on the domain in the last 7 days. <code>pending</code> until a pixel you asked for records its first one, and <code>action_required</code> once it goes 7 days without one; its issue says what to do.</p>
-         */
-        _FinalStage state(@NotNull DomainPixelState state);
-
-        Builder from(DomainPixel other);
-    }
-
-    public interface _FinalStage {
-        DomainPixel build();
-
-        _FinalStage additionalProperty(String key, Object value);
-
-        _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-    }
-
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements StateStage, _FinalStage {
-        private DomainPixelState state;
+    public static final class Builder {
+        private Optional<DomainPixelAudit> audit = Optional.empty();
+
+        private Optional<DomainPixelState> state = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
-        @java.lang.Override
         public Builder from(DomainPixel other) {
+            audit(other.getAudit());
             state(other.getState());
             return this;
         }
 
         /**
-         * <p><code>ready</code> while the Whop pixel recorded a page view on the domain in the last 7 days. <code>pending</code> until a pixel you asked for records its first one, and <code>action_required</code> once it goes 7 days without one; its issue says what to do.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
+         * <p>The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain starts a new one. <code>null</code> when the site has no audit, or in a list of domains.</p>
          */
-        @java.lang.Override
-        @JsonSetter("state")
-        public _FinalStage state(@NotNull DomainPixelState state) {
-            this.state = Objects.requireNonNull(state, "state must not be null");
+        @JsonSetter(value = "audit", nulls = Nulls.SKIP)
+        public Builder audit(Optional<DomainPixelAudit> audit) {
+            this.audit = audit;
             return this;
         }
 
-        @java.lang.Override
+        public Builder audit(DomainPixelAudit audit) {
+            this.audit = Optional.ofNullable(audit);
+            return this;
+        }
+
+        public Builder audit(Nullable<DomainPixelAudit> audit) {
+            if (audit.isNull()) {
+                this.audit = null;
+            } else if (audit.isEmpty()) {
+                this.audit = Optional.empty();
+            } else {
+                this.audit = Optional.of(audit.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p><code>ready</code> while the Whop pixel recorded a page view on the domain in the last 7 days. <code>pending</code> until a pixel you asked for records its first one, and <code>action_required</code> once it goes 7 days without one. Its issue says what to do. <code>null</code> when the domain keeps an audit but isn't tracked with the pixel.</p>
+         */
+        @JsonSetter(value = "state", nulls = Nulls.SKIP)
+        public Builder state(Optional<DomainPixelState> state) {
+            this.state = state;
+            return this;
+        }
+
+        public Builder state(DomainPixelState state) {
+            this.state = Optional.ofNullable(state);
+            return this;
+        }
+
+        public Builder state(Nullable<DomainPixelState> state) {
+            if (state.isNull()) {
+                this.state = null;
+            } else if (state.isEmpty()) {
+                this.state = Optional.empty();
+            } else {
+                this.state = Optional.of(state.get());
+            }
+            return this;
+        }
+
         public DomainPixel build() {
-            return new DomainPixel(state, additionalProperties);
+            return new DomainPixel(audit, state, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("state")) {
+            if (key.equalsIgnoreCase("audit") || key.equalsIgnoreCase("state")) {
                 return;
             }
             this.additionalProperties.put(key, value);
         }
 
-        @java.lang.Override
         public Builder additionalProperty(String key, Object value) {
             this.additionalProperties.put(key, value);
             return this;
         }
 
-        @java.lang.Override
         public Builder additionalProperties(Map<String, Object> additionalProperties) {
             this.additionalProperties.putAll(additionalProperties);
             return this;

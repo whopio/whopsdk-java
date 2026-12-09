@@ -13,6 +13,7 @@ import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.domains.types.ListDomainsRequestApplePay;
+import com.whop.api.resources.domains.types.ListDomainsRequestAuditType;
 import com.whop.api.resources.domains.types.ListDomainsRequestDirection;
 import com.whop.api.resources.domains.types.ListDomainsRequestEmail;
 import com.whop.api.resources.domains.types.ListDomainsRequestOrder;
@@ -76,6 +77,8 @@ public final class ListDomainsRequest {
 
     private final Optional<ListDomainsRequestTransfer> transfer;
 
+    private final Optional<ListDomainsRequestAuditType> auditType;
+
     private final Map<String, Object> additionalProperties;
 
     private ListDomainsRequest(
@@ -100,6 +103,7 @@ public final class ListDomainsRequest {
             Optional<ListDomainsRequestPixel> pixel,
             Optional<ListDomainsRequestEmail> email,
             Optional<ListDomainsRequestTransfer> transfer,
+            Optional<ListDomainsRequestAuditType> auditType,
             Map<String, Object> additionalProperties) {
         this.tlds = tlds;
         this.accountId = accountId;
@@ -122,6 +126,7 @@ public final class ListDomainsRequest {
         this.pixel = pixel;
         this.email = email;
         this.transfer = transfer;
+        this.auditType = auditType;
         this.additionalProperties = additionalProperties;
     }
 
@@ -293,6 +298,14 @@ public final class ListDomainsRequest {
         return transfer;
     }
 
+    /**
+     * @return Only domains with a finished audit of this kind, such as <code>pixel</code>.
+     */
+    @JsonProperty("audit_type")
+    public Optional<ListDomainsRequestAuditType> getAuditType() {
+        return auditType;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -325,7 +338,8 @@ public final class ListDomainsRequest {
                 && applePay.equals(other.applePay)
                 && pixel.equals(other.pixel)
                 && email.equals(other.email)
-                && transfer.equals(other.transfer);
+                && transfer.equals(other.transfer)
+                && auditType.equals(other.auditType);
     }
 
     @java.lang.Override
@@ -351,7 +365,8 @@ public final class ListDomainsRequest {
                 this.applePay,
                 this.pixel,
                 this.email,
-                this.transfer);
+                this.transfer,
+                this.auditType);
     }
 
     @java.lang.Override
@@ -407,6 +422,8 @@ public final class ListDomainsRequest {
 
         private Optional<ListDomainsRequestTransfer> transfer = Optional.empty();
 
+        private Optional<ListDomainsRequestAuditType> auditType = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -433,6 +450,7 @@ public final class ListDomainsRequest {
             pixel(other.getPixel());
             email(other.getEmail());
             transfer(other.getTransfer());
+            auditType(other.getAuditType());
             return this;
         }
 
@@ -735,6 +753,20 @@ public final class ListDomainsRequest {
             return this;
         }
 
+        /**
+         * <p>Only domains with a finished audit of this kind, such as <code>pixel</code>.</p>
+         */
+        @JsonSetter(value = "audit_type", nulls = Nulls.SKIP)
+        public Builder auditType(Optional<ListDomainsRequestAuditType> auditType) {
+            this.auditType = auditType;
+            return this;
+        }
+
+        public Builder auditType(ListDomainsRequestAuditType auditType) {
+            this.auditType = Optional.ofNullable(auditType);
+            return this;
+        }
+
         public ListDomainsRequest build() {
             return new ListDomainsRequest(
                     tlds,
@@ -758,6 +790,7 @@ public final class ListDomainsRequest {
                     pixel,
                     email,
                     transfer,
+                    auditType,
                     additionalProperties);
         }
 
@@ -783,7 +816,8 @@ public final class ListDomainsRequest {
                     || key.equalsIgnoreCase("apple_pay")
                     || key.equalsIgnoreCase("pixel")
                     || key.equalsIgnoreCase("email")
-                    || key.equalsIgnoreCase("transfer")) {
+                    || key.equalsIgnoreCase("transfer")
+                    || key.equalsIgnoreCase("audit_type")) {
                 return;
             }
             this.additionalProperties.put(key, value);

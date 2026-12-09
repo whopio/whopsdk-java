@@ -1259,6 +1259,7 @@ src/main/java/com/whop/api/resources/domains/types/CreateDomainsRequestTransferD
 src/main/java/com/whop/api/resources/domains/types/CreateDomainsRequestVerification.java
 src/main/java/com/whop/api/resources/domains/types/CreateDomainsRequestWebsite.java
 src/main/java/com/whop/api/resources/domains/types/ListDomainsRequestApplePay.java
+src/main/java/com/whop/api/resources/domains/types/ListDomainsRequestAuditType.java
 src/main/java/com/whop/api/resources/domains/types/ListDomainsRequestDirection.java
 src/main/java/com/whop/api/resources/domains/types/ListDomainsRequestEmail.java
 src/main/java/com/whop/api/resources/domains/types/ListDomainsRequestOrder.java
@@ -3973,6 +3974,11 @@ src/main/java/com/whop/api/types/DomainListItem.java
 src/main/java/com/whop/api/types/DomainListItemStatus.java
 src/main/java/com/whop/api/types/DomainOwner.java
 src/main/java/com/whop/api/types/DomainPixel.java
+src/main/java/com/whop/api/types/DomainPixelAudit.java
+src/main/java/com/whop/api/types/DomainPixelAuditFix.java
+src/main/java/com/whop/api/types/DomainPixelAuditRecording.java
+src/main/java/com/whop/api/types/DomainPixelAuditStatus.java
+src/main/java/com/whop/api/types/DomainPixelAuditVerdict.java
 src/main/java/com/whop/api/types/DomainPixelState.java
 src/main/java/com/whop/api/types/DomainPlatform.java
 src/main/java/com/whop/api/types/DomainPlatformState.java

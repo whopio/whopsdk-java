@@ -213,7 +213,7 @@ public final class DomainListItem {
     }
 
     /**
-     * @return Tracking page views on the domain with the Whop pixel. <code>null</code> when not tracked or not visible to you.
+     * @return Tracking page views on the domain with the Whop pixel, and its latest audit. <code>null</code> when neither is on the domain or not visible to you.
      */
     @JsonIgnore
     public Optional<DomainPixel> getPixel() {
@@ -587,7 +587,7 @@ public final class DomainListItem {
         _FinalStage ownedBy(Nullable<DomainOwner> ownedBy);
 
         /**
-         * <p>Tracking page views on the domain with the Whop pixel. <code>null</code> when not tracked or not visible to you.</p>
+         * <p>Tracking page views on the domain with the Whop pixel, and its latest audit. <code>null</code> when neither is on the domain or not visible to you.</p>
          */
         _FinalStage pixel(Optional<DomainPixel> pixel);
 
@@ -1084,7 +1084,7 @@ public final class DomainListItem {
         }
 
         /**
-         * <p>Tracking page views on the domain with the Whop pixel. <code>null</code> when not tracked or not visible to you.</p>
+         * <p>Tracking page views on the domain with the Whop pixel, and its latest audit. <code>null</code> when neither is on the domain or not visible to you.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1100,7 +1100,7 @@ public final class DomainListItem {
         }
 
         /**
-         * <p>Tracking page views on the domain with the Whop pixel. <code>null</code> when not tracked or not visible to you.</p>
+         * <p>Tracking page views on the domain with the Whop pixel, and its latest audit. <code>null</code> when neither is on the domain or not visible to you.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1110,7 +1110,7 @@ public final class DomainListItem {
         }
 
         /**
-         * <p>Tracking page views on the domain with the Whop pixel. <code>null</code> when not tracked or not visible to you.</p>
+         * <p>Tracking page views on the domain with the Whop pixel, and its latest audit. <code>null</code> when neither is on the domain or not visible to you.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "pixel", nulls = Nulls.SKIP)

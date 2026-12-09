@@ -167,6 +167,10 @@ public class AsyncRawDomainsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "transfer", request.getTransfer().get(), false);
         }
+        if (request.getAuditType().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "audit_type", request.getAuditType().get(), false);
+        }
         if (request.getTlds().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "tlds", request.getTlds().get(), true);
@@ -711,28 +715,28 @@ public class AsyncRawDomainsClient {
     }
 
     /**
-     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. Returns the domain as saved; retrieve it again to see the result.
+     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as <code>pixel.audit.next_check_at</code> shows. Returns the domain as saved. Retrieve it again to see the result. With <code>domain:read</code> instead of <code>domain:manage</code>, it only starts the pixel audit.
      */
     public CompletableFuture<WhopApiHttpResponse<Domain>> check(String id) {
         return check(id, CheckDomainsRequest.builder().build());
     }
 
     /**
-     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. Returns the domain as saved; retrieve it again to see the result.
+     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as <code>pixel.audit.next_check_at</code> shows. Returns the domain as saved. Retrieve it again to see the result. With <code>domain:read</code> instead of <code>domain:manage</code>, it only starts the pixel audit.
      */
     public CompletableFuture<WhopApiHttpResponse<Domain>> check(String id, RequestOptions requestOptions) {
         return check(id, CheckDomainsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. Returns the domain as saved; retrieve it again to see the result.
+     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as <code>pixel.audit.next_check_at</code> shows. Returns the domain as saved. Retrieve it again to see the result. With <code>domain:read</code> instead of <code>domain:manage</code>, it only starts the pixel audit.
      */
     public CompletableFuture<WhopApiHttpResponse<Domain>> check(String id, CheckDomainsRequest request) {
         return check(id, request, null);
     }
 
     /**
-     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. Returns the domain as saved; retrieve it again to see the result.
+     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as <code>pixel.audit.next_check_at</code> shows. Returns the domain as saved. Retrieve it again to see the result. With <code>domain:read</code> instead of <code>domain:manage</code>, it only starts the pixel audit.
      */
     public CompletableFuture<WhopApiHttpResponse<Domain>> check(
             String id, CheckDomainsRequest request, RequestOptions requestOptions) {
