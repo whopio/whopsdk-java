@@ -40,6 +40,8 @@ public final class PaymentBankTransfer {
 
     private final Optional<String> bankName;
 
+    private final Optional<String> beneficiaryAddress;
+
     private final Optional<String> beneficiaryDocument;
 
     private final Optional<String> beneficiaryDocumentType;
@@ -75,6 +77,7 @@ public final class PaymentBankTransfer {
             Optional<String> bankCode,
             Optional<String> bankCodeLabel,
             Optional<String> bankName,
+            Optional<String> beneficiaryAddress,
             Optional<String> beneficiaryDocument,
             Optional<String> beneficiaryDocumentType,
             Optional<String> beneficiaryName,
@@ -97,6 +100,7 @@ public final class PaymentBankTransfer {
         this.bankCode = bankCode;
         this.bankCodeLabel = bankCodeLabel;
         this.bankName = bankName;
+        this.beneficiaryAddress = beneficiaryAddress;
         this.beneficiaryDocument = beneficiaryDocument;
         this.beneficiaryDocumentType = beneficiaryDocumentType;
         this.beneficiaryName = beneficiaryName;
@@ -189,6 +193,14 @@ public final class PaymentBankTransfer {
     @JsonProperty("bank_name")
     public Optional<String> getBankName() {
         return bankName;
+    }
+
+    /**
+     * @return The account holder's address, which the buyer's bank may ask for alongside <code>beneficiary_name</code>.
+     */
+    @JsonProperty("beneficiary_address")
+    public Optional<String> getBeneficiaryAddress() {
+        return beneficiaryAddress;
     }
 
     /**
@@ -301,6 +313,7 @@ public final class PaymentBankTransfer {
                 && bankCode.equals(other.bankCode)
                 && bankCodeLabel.equals(other.bankCodeLabel)
                 && bankName.equals(other.bankName)
+                && beneficiaryAddress.equals(other.beneficiaryAddress)
                 && beneficiaryDocument.equals(other.beneficiaryDocument)
                 && beneficiaryDocumentType.equals(other.beneficiaryDocumentType)
                 && beneficiaryName.equals(other.beneficiaryName)
@@ -327,6 +340,7 @@ public final class PaymentBankTransfer {
                 this.bankCode,
                 this.bankCodeLabel,
                 this.bankName,
+                this.beneficiaryAddress,
                 this.beneficiaryDocument,
                 this.beneficiaryDocumentType,
                 this.beneficiaryName,
@@ -371,6 +385,8 @@ public final class PaymentBankTransfer {
 
         private Optional<String> bankName = Optional.empty();
 
+        private Optional<String> beneficiaryAddress = Optional.empty();
+
         private Optional<String> beneficiaryDocument = Optional.empty();
 
         private Optional<String> beneficiaryDocumentType = Optional.empty();
@@ -408,6 +424,7 @@ public final class PaymentBankTransfer {
             bankCode(other.getBankCode());
             bankCodeLabel(other.getBankCodeLabel());
             bankName(other.getBankName());
+            beneficiaryAddress(other.getBeneficiaryAddress());
             beneficiaryDocument(other.getBeneficiaryDocument());
             beneficiaryDocumentType(other.getBeneficiaryDocumentType());
             beneficiaryName(other.getBeneficiaryName());
@@ -559,6 +576,20 @@ public final class PaymentBankTransfer {
 
         public Builder bankName(String bankName) {
             this.bankName = Optional.ofNullable(bankName);
+            return this;
+        }
+
+        /**
+         * <p>The account holder's address, which the buyer's bank may ask for alongside <code>beneficiary_name</code>.</p>
+         */
+        @JsonSetter(value = "beneficiary_address", nulls = Nulls.SKIP)
+        public Builder beneficiaryAddress(Optional<String> beneficiaryAddress) {
+            this.beneficiaryAddress = beneficiaryAddress;
+            return this;
+        }
+
+        public Builder beneficiaryAddress(String beneficiaryAddress) {
+            this.beneficiaryAddress = Optional.ofNullable(beneficiaryAddress);
             return this;
         }
 
@@ -728,6 +759,7 @@ public final class PaymentBankTransfer {
                     bankCode,
                     bankCodeLabel,
                     bankName,
+                    beneficiaryAddress,
                     beneficiaryDocument,
                     beneficiaryDocumentType,
                     beneficiaryName,
@@ -754,6 +786,7 @@ public final class PaymentBankTransfer {
                     || key.equalsIgnoreCase("bank_code")
                     || key.equalsIgnoreCase("bank_code_label")
                     || key.equalsIgnoreCase("bank_name")
+                    || key.equalsIgnoreCase("beneficiary_address")
                     || key.equalsIgnoreCase("beneficiary_document")
                     || key.equalsIgnoreCase("beneficiary_document_type")
                     || key.equalsIgnoreCase("beneficiary_name")
