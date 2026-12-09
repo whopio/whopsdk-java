@@ -7,10 +7,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class FinancingProviderProvider {
-    public static final FinancingProviderProvider SPLITIT = new FinancingProviderProvider(Value.SPLITIT, "splitit");
-
-    public static final FinancingProviderProvider SEZZLE = new FinancingProviderProvider(Value.SEZZLE, "sezzle");
-
     public static final FinancingProviderProvider ADDI = new FinancingProviderProvider(Value.ADDI, "addi");
 
     public static final FinancingProviderProvider AFTERPAY_CLEARPAY =
@@ -18,12 +14,18 @@ public final class FinancingProviderProvider {
 
     public static final FinancingProviderProvider FLEX_PAY = new FinancingProviderProvider(Value.FLEX_PAY, "flex_pay");
 
-    public static final FinancingProviderProvider TABBY = new FinancingProviderProvider(Value.TABBY, "tabby");
-
     public static final FinancingProviderProvider CLARITYPAY =
             new FinancingProviderProvider(Value.CLARITYPAY, "claritypay");
 
     public static final FinancingProviderProvider ZIP = new FinancingProviderProvider(Value.ZIP, "zip");
+
+    public static final FinancingProviderProvider ALMA = new FinancingProviderProvider(Value.ALMA, "alma");
+
+    public static final FinancingProviderProvider SPLITIT = new FinancingProviderProvider(Value.SPLITIT, "splitit");
+
+    public static final FinancingProviderProvider SEZZLE = new FinancingProviderProvider(Value.SEZZLE, "sezzle");
+
+    public static final FinancingProviderProvider TABBY = new FinancingProviderProvider(Value.TABBY, "tabby");
 
     public static final FinancingProviderProvider ONEY = new FinancingProviderProvider(Value.ONEY, "oney");
 
@@ -66,22 +68,24 @@ public final class FinancingProviderProvider {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case SPLITIT:
-                return visitor.visitSplitit();
-            case SEZZLE:
-                return visitor.visitSezzle();
             case ADDI:
                 return visitor.visitAddi();
             case AFTERPAY_CLEARPAY:
                 return visitor.visitAfterpayClearpay();
             case FLEX_PAY:
                 return visitor.visitFlexPay();
-            case TABBY:
-                return visitor.visitTabby();
             case CLARITYPAY:
                 return visitor.visitClaritypay();
             case ZIP:
                 return visitor.visitZip();
+            case ALMA:
+                return visitor.visitAlma();
+            case SPLITIT:
+                return visitor.visitSplitit();
+            case SEZZLE:
+                return visitor.visitSezzle();
+            case TABBY:
+                return visitor.visitTabby();
             case ONEY:
                 return visitor.visitOney();
             case KLARNA:
@@ -99,22 +103,24 @@ public final class FinancingProviderProvider {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static FinancingProviderProvider valueOf(String value) {
         switch (value) {
-            case "splitit":
-                return SPLITIT;
-            case "sezzle":
-                return SEZZLE;
             case "addi":
                 return ADDI;
             case "afterpay_clearpay":
                 return AFTERPAY_CLEARPAY;
             case "flex_pay":
                 return FLEX_PAY;
-            case "tabby":
-                return TABBY;
             case "claritypay":
                 return CLARITYPAY;
             case "zip":
                 return ZIP;
+            case "alma":
+                return ALMA;
+            case "splitit":
+                return SPLITIT;
+            case "sezzle":
+                return SEZZLE;
+            case "tabby":
+                return TABBY;
             case "oney":
                 return ONEY;
             case "klarna":
@@ -147,6 +153,8 @@ public final class FinancingProviderProvider {
 
         ONEY,
 
+        ALMA,
+
         SPLITIT,
 
         CLARITYPAY,
@@ -174,6 +182,8 @@ public final class FinancingProviderProvider {
         T visitKlarna();
 
         T visitOney();
+
+        T visitAlma();
 
         T visitSplitit();
 

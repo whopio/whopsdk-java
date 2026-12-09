@@ -32,6 +32,9 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem PAYTO =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PAYTO, "payto");
 
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ALMA4X =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ALMA4X, "alma_4x");
+
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem ALMA =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ALMA, "alma");
 
@@ -109,6 +112,9 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
 
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem SEZZLE =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SEZZLE, "sezzle");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ALMA3X =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ALMA3X, "alma_3x");
 
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem AU_BECS_DEBIT =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.AU_BECS_DEBIT, "au_becs_debit");
@@ -193,6 +199,8 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
                 return visitor.visitSunbit();
             case PAYTO:
                 return visitor.visitPayto();
+            case ALMA4X:
+                return visitor.visitAlma4X();
             case ALMA:
                 return visitor.visitAlma();
             case US_BANK_ACCOUNT:
@@ -243,6 +251,8 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
                 return visitor.visitSplitit();
             case SEZZLE:
                 return visitor.visitSezzle();
+            case ALMA3X:
+                return visitor.visitAlma3X();
             case AU_BECS_DEBIT:
                 return visitor.visitAuBecsDebit();
             case SCALAPAY:
@@ -290,6 +300,8 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
                 return SUNBIT;
             case "payto":
                 return PAYTO;
+            case "alma_4x":
+                return ALMA4X;
             case "alma":
                 return ALMA;
             case "us_bank_account":
@@ -340,6 +352,8 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
                 return SPLITIT;
             case "sezzle":
                 return SEZZLE;
+            case "alma_3x":
+                return ALMA3X;
             case "au_becs_debit":
                 return AU_BECS_DEBIT;
             case "scalapay":
@@ -427,6 +441,10 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
         ONEY3X,
 
         ONEY4X,
+
+        ALMA3X,
+
+        ALMA4X,
 
         KLARNA_PAY_NOW,
 
@@ -519,6 +537,10 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
         T visitOney3X();
 
         T visitOney4X();
+
+        T visitAlma3X();
+
+        T visitAlma4X();
 
         T visitKlarnaPayNow();
 

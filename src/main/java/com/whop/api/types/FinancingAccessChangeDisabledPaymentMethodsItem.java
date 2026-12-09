@@ -10,23 +10,17 @@ public final class FinancingAccessChangeDisabledPaymentMethodsItem {
     public static final FinancingAccessChangeDisabledPaymentMethodsItem MONDU =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.MONDU, "mondu");
 
-    public static final FinancingAccessChangeDisabledPaymentMethodsItem ADDI =
-            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.ADDI, "addi");
-
     public static final FinancingAccessChangeDisabledPaymentMethodsItem AFTERPAY_CLEARPAY =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.AFTERPAY_CLEARPAY, "afterpay_clearpay");
 
     public static final FinancingAccessChangeDisabledPaymentMethodsItem FLEX_PAY =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.FLEX_PAY, "flex_pay");
 
-    public static final FinancingAccessChangeDisabledPaymentMethodsItem CLARITYPAY =
-            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.CLARITYPAY, "claritypay");
-
-    public static final FinancingAccessChangeDisabledPaymentMethodsItem ZIP =
-            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.ZIP, "zip");
-
     public static final FinancingAccessChangeDisabledPaymentMethodsItem SUNBIT =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.SUNBIT, "sunbit");
+
+    public static final FinancingAccessChangeDisabledPaymentMethodsItem ALMA4X =
+            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.ALMA4X, "alma_4x");
 
     public static final FinancingAccessChangeDisabledPaymentMethodsItem ALMA =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.ALMA, "alma");
@@ -34,20 +28,44 @@ public final class FinancingAccessChangeDisabledPaymentMethodsItem {
     public static final FinancingAccessChangeDisabledPaymentMethodsItem AFFIRM =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.AFFIRM, "affirm");
 
+    public static final FinancingAccessChangeDisabledPaymentMethodsItem ONEY4X =
+            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.ONEY4X, "oney_4x");
+
+    public static final FinancingAccessChangeDisabledPaymentMethodsItem KLARNA_PAY_LATER =
+            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.KLARNA_PAY_LATER, "klarna_pay_later");
+
+    public static final FinancingAccessChangeDisabledPaymentMethodsItem BILLIE =
+            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.BILLIE, "billie");
+
+    public static final FinancingAccessChangeDisabledPaymentMethodsItem KRIYA =
+            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.KRIYA, "kriya");
+
+    public static final FinancingAccessChangeDisabledPaymentMethodsItem SEQURA =
+            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.SEQURA, "sequra");
+
+    public static final FinancingAccessChangeDisabledPaymentMethodsItem TAMARA =
+            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.TAMARA, "tamara");
+
+    public static final FinancingAccessChangeDisabledPaymentMethodsItem ADDI =
+            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.ADDI, "addi");
+
+    public static final FinancingAccessChangeDisabledPaymentMethodsItem CLARITYPAY =
+            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.CLARITYPAY, "claritypay");
+
+    public static final FinancingAccessChangeDisabledPaymentMethodsItem ZIP =
+            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.ZIP, "zip");
+
     public static final FinancingAccessChangeDisabledPaymentMethodsItem SPLITIT =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.SPLITIT, "splitit");
 
-    public static final FinancingAccessChangeDisabledPaymentMethodsItem ONEY4X =
-            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.ONEY4X, "oney_4x");
+    public static final FinancingAccessChangeDisabledPaymentMethodsItem ALMA3X =
+            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.ALMA3X, "alma_3x");
 
     public static final FinancingAccessChangeDisabledPaymentMethodsItem SEZZLE =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.SEZZLE, "sezzle");
 
     public static final FinancingAccessChangeDisabledPaymentMethodsItem SCALAPAY =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.SCALAPAY, "scalapay");
-
-    public static final FinancingAccessChangeDisabledPaymentMethodsItem KLARNA_PAY_LATER =
-            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.KLARNA_PAY_LATER, "klarna_pay_later");
 
     public static final FinancingAccessChangeDisabledPaymentMethodsItem ONEY3X =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.ONEY3X, "oney_3x");
@@ -58,23 +76,11 @@ public final class FinancingAccessChangeDisabledPaymentMethodsItem {
     public static final FinancingAccessChangeDisabledPaymentMethodsItem ONEY =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.ONEY, "oney");
 
-    public static final FinancingAccessChangeDisabledPaymentMethodsItem BILLIE =
-            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.BILLIE, "billie");
-
     public static final FinancingAccessChangeDisabledPaymentMethodsItem KLARNA =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.KLARNA, "klarna");
 
-    public static final FinancingAccessChangeDisabledPaymentMethodsItem KRIYA =
-            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.KRIYA, "kriya");
-
-    public static final FinancingAccessChangeDisabledPaymentMethodsItem SEQURA =
-            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.SEQURA, "sequra");
-
     public static final FinancingAccessChangeDisabledPaymentMethodsItem KUESKI =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.KUESKI, "kueski");
-
-    public static final FinancingAccessChangeDisabledPaymentMethodsItem TAMARA =
-            new FinancingAccessChangeDisabledPaymentMethodsItem(Value.TAMARA, "tamara");
 
     public static final FinancingAccessChangeDisabledPaymentMethodsItem CAPCHASE_PAY =
             new FinancingAccessChangeDisabledPaymentMethodsItem(Value.CAPCHASE_PAY, "capchase_pay");
@@ -114,50 +120,54 @@ public final class FinancingAccessChangeDisabledPaymentMethodsItem {
         switch (value) {
             case MONDU:
                 return visitor.visitMondu();
-            case ADDI:
-                return visitor.visitAddi();
             case AFTERPAY_CLEARPAY:
                 return visitor.visitAfterpayClearpay();
             case FLEX_PAY:
                 return visitor.visitFlexPay();
-            case CLARITYPAY:
-                return visitor.visitClaritypay();
-            case ZIP:
-                return visitor.visitZip();
             case SUNBIT:
                 return visitor.visitSunbit();
+            case ALMA4X:
+                return visitor.visitAlma4X();
             case ALMA:
                 return visitor.visitAlma();
             case AFFIRM:
                 return visitor.visitAffirm();
-            case SPLITIT:
-                return visitor.visitSplitit();
             case ONEY4X:
                 return visitor.visitOney4X();
+            case KLARNA_PAY_LATER:
+                return visitor.visitKlarnaPayLater();
+            case BILLIE:
+                return visitor.visitBillie();
+            case KRIYA:
+                return visitor.visitKriya();
+            case SEQURA:
+                return visitor.visitSequra();
+            case TAMARA:
+                return visitor.visitTamara();
+            case ADDI:
+                return visitor.visitAddi();
+            case CLARITYPAY:
+                return visitor.visitClaritypay();
+            case ZIP:
+                return visitor.visitZip();
+            case SPLITIT:
+                return visitor.visitSplitit();
+            case ALMA3X:
+                return visitor.visitAlma3X();
             case SEZZLE:
                 return visitor.visitSezzle();
             case SCALAPAY:
                 return visitor.visitScalapay();
-            case KLARNA_PAY_LATER:
-                return visitor.visitKlarnaPayLater();
             case ONEY3X:
                 return visitor.visitOney3X();
             case TABBY:
                 return visitor.visitTabby();
             case ONEY:
                 return visitor.visitOney();
-            case BILLIE:
-                return visitor.visitBillie();
             case KLARNA:
                 return visitor.visitKlarna();
-            case KRIYA:
-                return visitor.visitKriya();
-            case SEQURA:
-                return visitor.visitSequra();
             case KUESKI:
                 return visitor.visitKueski();
-            case TAMARA:
-                return visitor.visitTamara();
             case CAPCHASE_PAY:
                 return visitor.visitCapchasePay();
             case UNKNOWN:
@@ -171,50 +181,54 @@ public final class FinancingAccessChangeDisabledPaymentMethodsItem {
         switch (value) {
             case "mondu":
                 return MONDU;
-            case "addi":
-                return ADDI;
             case "afterpay_clearpay":
                 return AFTERPAY_CLEARPAY;
             case "flex_pay":
                 return FLEX_PAY;
-            case "claritypay":
-                return CLARITYPAY;
-            case "zip":
-                return ZIP;
             case "sunbit":
                 return SUNBIT;
+            case "alma_4x":
+                return ALMA4X;
             case "alma":
                 return ALMA;
             case "affirm":
                 return AFFIRM;
-            case "splitit":
-                return SPLITIT;
             case "oney_4x":
                 return ONEY4X;
+            case "klarna_pay_later":
+                return KLARNA_PAY_LATER;
+            case "billie":
+                return BILLIE;
+            case "kriya":
+                return KRIYA;
+            case "sequra":
+                return SEQURA;
+            case "tamara":
+                return TAMARA;
+            case "addi":
+                return ADDI;
+            case "claritypay":
+                return CLARITYPAY;
+            case "zip":
+                return ZIP;
+            case "splitit":
+                return SPLITIT;
+            case "alma_3x":
+                return ALMA3X;
             case "sezzle":
                 return SEZZLE;
             case "scalapay":
                 return SCALAPAY;
-            case "klarna_pay_later":
-                return KLARNA_PAY_LATER;
             case "oney_3x":
                 return ONEY3X;
             case "tabby":
                 return TABBY;
             case "oney":
                 return ONEY;
-            case "billie":
-                return BILLIE;
             case "klarna":
                 return KLARNA;
-            case "kriya":
-                return KRIYA;
-            case "sequra":
-                return SEQURA;
             case "kueski":
                 return KUESKI;
-            case "tamara":
-                return TAMARA;
             case "capchase_pay":
                 return CAPCHASE_PAY;
             default:
@@ -230,6 +244,10 @@ public final class FinancingAccessChangeDisabledPaymentMethodsItem {
         AFTERPAY_CLEARPAY,
 
         ALMA,
+
+        ALMA3X,
+
+        ALMA4X,
 
         BILLIE,
 
@@ -282,6 +300,10 @@ public final class FinancingAccessChangeDisabledPaymentMethodsItem {
         T visitAfterpayClearpay();
 
         T visitAlma();
+
+        T visitAlma3X();
+
+        T visitAlma4X();
 
         T visitBillie();
 

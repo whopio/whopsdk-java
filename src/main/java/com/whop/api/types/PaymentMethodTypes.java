@@ -150,6 +150,8 @@ public final class PaymentMethodTypes {
 
     public static final PaymentMethodTypes SUNBIT = new PaymentMethodTypes(Value.SUNBIT, "sunbit");
 
+    public static final PaymentMethodTypes ALMA4X = new PaymentMethodTypes(Value.ALMA4X, "alma_4x");
+
     public static final PaymentMethodTypes AFFIRM = new PaymentMethodTypes(Value.AFFIRM, "affirm");
 
     public static final PaymentMethodTypes CA_BANK_TRANSFER =
@@ -296,6 +298,8 @@ public final class PaymentMethodTypes {
     public static final PaymentMethodTypes DEMO_PAY = new PaymentMethodTypes(Value.DEMO_PAY, "demo_pay");
 
     public static final PaymentMethodTypes NEQUI = new PaymentMethodTypes(Value.NEQUI, "nequi");
+
+    public static final PaymentMethodTypes ALMA3X = new PaymentMethodTypes(Value.ALMA3X, "alma_3x");
 
     public static final PaymentMethodTypes SATISPAY = new PaymentMethodTypes(Value.SATISPAY, "satispay");
 
@@ -476,6 +480,8 @@ public final class PaymentMethodTypes {
                 return visitor.visitUnknown();
             case SUNBIT:
                 return visitor.visitSunbit();
+            case ALMA4X:
+                return visitor.visitAlma4X();
             case AFFIRM:
                 return visitor.visitAffirm();
             case CA_BANK_TRANSFER:
@@ -612,6 +618,8 @@ public final class PaymentMethodTypes {
                 return visitor.visitDemoPay();
             case NEQUI:
                 return visitor.visitNequi();
+            case ALMA3X:
+                return visitor.visitAlma3X();
             case SATISPAY:
                 return visitor.visitSatispay();
             case GOOGLE_PAY:
@@ -767,6 +775,8 @@ public final class PaymentMethodTypes {
                 return UNKNOWN;
             case "sunbit":
                 return SUNBIT;
+            case "alma_4x":
+                return ALMA4X;
             case "affirm":
                 return AFFIRM;
             case "ca_bank_transfer":
@@ -903,6 +913,8 @@ public final class PaymentMethodTypes {
                 return DEMO_PAY;
             case "nequi":
                 return NEQUI;
+            case "alma_3x":
+                return ALMA3X;
             case "satispay":
                 return SATISPAY;
             case "google_pay":
@@ -938,6 +950,10 @@ public final class PaymentMethodTypes {
         ALIPAYHK,
 
         ALMA,
+
+        ALMA3X,
+
+        ALMA4X,
 
         AMAZON_PAY,
 
@@ -1224,6 +1240,10 @@ public final class PaymentMethodTypes {
         T visitAlipayhk();
 
         T visitAlma();
+
+        T visitAlma3X();
+
+        T visitAlma4X();
 
         T visitAmazonPay();
 

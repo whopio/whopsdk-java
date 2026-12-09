@@ -274,6 +274,9 @@ public final class SummaryPaymentsRequestPaymentMethodsItem {
     public static final SummaryPaymentsRequestPaymentMethodsItem SUNBIT =
             new SummaryPaymentsRequestPaymentMethodsItem(Value.SUNBIT, "sunbit");
 
+    public static final SummaryPaymentsRequestPaymentMethodsItem ALMA4X =
+            new SummaryPaymentsRequestPaymentMethodsItem(Value.ALMA4X, "alma_4x");
+
     public static final SummaryPaymentsRequestPaymentMethodsItem AFFIRM =
             new SummaryPaymentsRequestPaymentMethodsItem(Value.AFFIRM, "affirm");
 
@@ -541,6 +544,9 @@ public final class SummaryPaymentsRequestPaymentMethodsItem {
     public static final SummaryPaymentsRequestPaymentMethodsItem CODENSA =
             new SummaryPaymentsRequestPaymentMethodsItem(Value.CODENSA, "codensa");
 
+    public static final SummaryPaymentsRequestPaymentMethodsItem ALMA3X =
+            new SummaryPaymentsRequestPaymentMethodsItem(Value.ALMA3X, "alma_3x");
+
     public static final SummaryPaymentsRequestPaymentMethodsItem SATISPAY =
             new SummaryPaymentsRequestPaymentMethodsItem(Value.SATISPAY, "satispay");
 
@@ -785,6 +791,8 @@ public final class SummaryPaymentsRequestPaymentMethodsItem {
                 return visitor.visitHrgStoreCard();
             case SUNBIT:
                 return visitor.visitSunbit();
+            case ALMA4X:
+                return visitor.visitAlma4X();
             case AFFIRM:
                 return visitor.visitAffirm();
             case CA_BANK_TRANSFER:
@@ -963,6 +971,8 @@ public final class SummaryPaymentsRequestPaymentMethodsItem {
                 return visitor.visitNequi();
             case CODENSA:
                 return visitor.visitCodensa();
+            case ALMA3X:
+                return visitor.visitAlma3X();
             case SATISPAY:
                 return visitor.visitSatispay();
             case GOOGLE_PAY:
@@ -1172,6 +1182,8 @@ public final class SummaryPaymentsRequestPaymentMethodsItem {
                 return HRG_STORE_CARD;
             case "sunbit":
                 return SUNBIT;
+            case "alma_4x":
+                return ALMA4X;
             case "affirm":
                 return AFFIRM;
             case "ca_bank_transfer":
@@ -1350,6 +1362,8 @@ public final class SummaryPaymentsRequestPaymentMethodsItem {
                 return NEQUI;
             case "codensa":
                 return CODENSA;
+            case "alma_3x":
+                return ALMA3X;
             case "satispay":
                 return SATISPAY;
             case "google_pay":
@@ -1491,6 +1505,10 @@ public final class SummaryPaymentsRequestPaymentMethodsItem {
         ALIPAYHK,
 
         ALMA,
+
+        ALMA3X,
+
+        ALMA4X,
 
         AMAZON_PAY,
 
@@ -1873,6 +1891,10 @@ public final class SummaryPaymentsRequestPaymentMethodsItem {
         T visitAlipayhk();
 
         T visitAlma();
+
+        T visitAlma3X();
+
+        T visitAlma4X();
 
         T visitAmazonPay();
 
