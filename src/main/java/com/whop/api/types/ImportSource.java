@@ -41,8 +41,6 @@ public final class ImportSource {
 
     public static final ImportSource KAJABI = new ImportSource(Value.KAJABI, "kajabi");
 
-    public static final ImportSource STRIPE = new ImportSource(Value.STRIPE, "stripe");
-
     public static final ImportSource SKOOL = new ImportSource(Value.SKOOL, "skool");
 
     private final Value value;
@@ -110,8 +108,6 @@ public final class ImportSource {
                 return visitor.visitShopify();
             case KAJABI:
                 return visitor.visitKajabi();
-            case STRIPE:
-                return visitor.visitStripe();
             case SKOOL:
                 return visitor.visitSkool();
             case UNKNOWN:
@@ -157,8 +153,6 @@ public final class ImportSource {
                 return SHOPIFY;
             case "kajabi":
                 return KAJABI;
-            case "stripe":
-                return STRIPE;
             case "skool":
                 return SKOOL;
             default:
@@ -174,8 +168,6 @@ public final class ImportSource {
         SERVICETITAN,
 
         CSV_CUSTOMERS,
-
-        STRIPE,
 
         SHOPIFY,
 
@@ -216,8 +208,6 @@ public final class ImportSource {
         T visitServicetitan();
 
         T visitCsvCustomers();
-
-        T visitStripe();
 
         T visitShopify();
 

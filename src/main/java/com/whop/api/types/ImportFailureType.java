@@ -17,9 +17,6 @@ public final class ImportFailureType {
 
     public static final ImportFailureType SUBSCRIPTIONS = new ImportFailureType(Value.SUBSCRIPTIONS, "subscriptions");
 
-    public static final ImportFailureType PAYMENT_METHODS =
-            new ImportFailureType(Value.PAYMENT_METHODS, "payment_methods");
-
     private final Value value;
 
     private final String string;
@@ -62,8 +59,6 @@ public final class ImportFailureType {
                 return visitor.visitQuotes();
             case SUBSCRIPTIONS:
                 return visitor.visitSubscriptions();
-            case PAYMENT_METHODS:
-                return visitor.visitPaymentMethods();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -83,8 +78,6 @@ public final class ImportFailureType {
                 return QUOTES;
             case "subscriptions":
                 return SUBSCRIPTIONS;
-            case "payment_methods":
-                return PAYMENT_METHODS;
             default:
                 return new ImportFailureType(Value.UNKNOWN, value);
         }
@@ -101,8 +94,6 @@ public final class ImportFailureType {
 
         SUBSCRIPTIONS,
 
-        PAYMENT_METHODS,
-
         UNKNOWN
     }
 
@@ -116,8 +107,6 @@ public final class ImportFailureType {
         T visitInvoices();
 
         T visitSubscriptions();
-
-        T visitPaymentMethods();
 
         T visitUnknown(String unknownType);
     }

@@ -80,7 +80,7 @@ public final class CreateImportsRequest {
     }
 
     /**
-     * @return Where to import from. File sources (<code>jobber</code>, <code>housecall_pro</code>, <code>servicetitan</code>, <code>csv_customers</code>) take <code>file_ids</code>, store sources like <code>shopify</code> take <code>url</code>, and <code>stripe</code> takes neither.
+     * @return Where to import from. File sources (<code>jobber</code>, <code>housecall_pro</code>, <code>servicetitan</code>, <code>csv_customers</code>) take <code>file_ids</code>, and store sources like <code>shopify</code> take <code>url</code>.
      */
     @JsonProperty("source")
     public CreateImportsRequestSource getSource() {
@@ -96,7 +96,7 @@ public final class CreateImportsRequest {
     }
 
     /**
-     * @return The store or creator page address. Required for store sources (every source except the file sources and <code>stripe</code>).
+     * @return The store or creator page address. Required for store sources (every source except the file sources).
      */
     @JsonProperty("url")
     public Optional<String> getUrl() {
@@ -148,7 +148,7 @@ public final class CreateImportsRequest {
 
     public interface SourceStage {
         /**
-         * <p>Where to import from. File sources (<code>jobber</code>, <code>housecall_pro</code>, <code>servicetitan</code>, <code>csv_customers</code>) take <code>file_ids</code>, store sources like <code>shopify</code> take <code>url</code>, and <code>stripe</code> takes neither.</p>
+         * <p>Where to import from. File sources (<code>jobber</code>, <code>housecall_pro</code>, <code>servicetitan</code>, <code>csv_customers</code>) take <code>file_ids</code>, and store sources like <code>shopify</code> take <code>url</code>.</p>
          */
         _FinalStage source(@NotNull CreateImportsRequestSource source);
     }
@@ -182,7 +182,7 @@ public final class CreateImportsRequest {
         _FinalStage types(List<CreateImportsRequestTypesItem> types);
 
         /**
-         * <p>The store or creator page address. Required for store sources (every source except the file sources and <code>stripe</code>).</p>
+         * <p>The store or creator page address. Required for store sources (every source except the file sources).</p>
          */
         _FinalStage url(Optional<String> url);
 
@@ -230,7 +230,7 @@ public final class CreateImportsRequest {
         }
 
         /**
-         * <p>Where to import from. File sources (<code>jobber</code>, <code>housecall_pro</code>, <code>servicetitan</code>, <code>csv_customers</code>) take <code>file_ids</code>, store sources like <code>shopify</code> take <code>url</code>, and <code>stripe</code> takes neither.</p>
+         * <p>Where to import from. File sources (<code>jobber</code>, <code>housecall_pro</code>, <code>servicetitan</code>, <code>csv_customers</code>) take <code>file_ids</code>, and store sources like <code>shopify</code> take <code>url</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -241,7 +241,7 @@ public final class CreateImportsRequest {
         }
 
         /**
-         * <p>The store or creator page address. Required for store sources (every source except the file sources and <code>stripe</code>).</p>
+         * <p>The store or creator page address. Required for store sources (every source except the file sources).</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -251,7 +251,7 @@ public final class CreateImportsRequest {
         }
 
         /**
-         * <p>The store or creator page address. Required for store sources (every source except the file sources and <code>stripe</code>).</p>
+         * <p>The store or creator page address. Required for store sources (every source except the file sources).</p>
          */
         @java.lang.Override
         @JsonSetter(value = "url", nulls = Nulls.SKIP)

@@ -17,9 +17,6 @@ public final class ImportPreviewType {
 
     public static final ImportPreviewType SUBSCRIPTIONS = new ImportPreviewType(Value.SUBSCRIPTIONS, "subscriptions");
 
-    public static final ImportPreviewType PAYMENT_METHODS =
-            new ImportPreviewType(Value.PAYMENT_METHODS, "payment_methods");
-
     private final Value value;
 
     private final String string;
@@ -62,8 +59,6 @@ public final class ImportPreviewType {
                 return visitor.visitQuotes();
             case SUBSCRIPTIONS:
                 return visitor.visitSubscriptions();
-            case PAYMENT_METHODS:
-                return visitor.visitPaymentMethods();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -83,8 +78,6 @@ public final class ImportPreviewType {
                 return QUOTES;
             case "subscriptions":
                 return SUBSCRIPTIONS;
-            case "payment_methods":
-                return PAYMENT_METHODS;
             default:
                 return new ImportPreviewType(Value.UNKNOWN, value);
         }
@@ -101,8 +94,6 @@ public final class ImportPreviewType {
 
         SUBSCRIPTIONS,
 
-        PAYMENT_METHODS,
-
         UNKNOWN
     }
 
@@ -116,8 +107,6 @@ public final class ImportPreviewType {
         T visitInvoices();
 
         T visitSubscriptions();
-
-        T visitPaymentMethods();
 
         T visitUnknown(String unknownType);
     }

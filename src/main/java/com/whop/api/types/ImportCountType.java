@@ -17,8 +17,6 @@ public final class ImportCountType {
 
     public static final ImportCountType SUBSCRIPTIONS = new ImportCountType(Value.SUBSCRIPTIONS, "subscriptions");
 
-    public static final ImportCountType PAYMENT_METHODS = new ImportCountType(Value.PAYMENT_METHODS, "payment_methods");
-
     private final Value value;
 
     private final String string;
@@ -61,8 +59,6 @@ public final class ImportCountType {
                 return visitor.visitQuotes();
             case SUBSCRIPTIONS:
                 return visitor.visitSubscriptions();
-            case PAYMENT_METHODS:
-                return visitor.visitPaymentMethods();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -82,8 +78,6 @@ public final class ImportCountType {
                 return QUOTES;
             case "subscriptions":
                 return SUBSCRIPTIONS;
-            case "payment_methods":
-                return PAYMENT_METHODS;
             default:
                 return new ImportCountType(Value.UNKNOWN, value);
         }
@@ -100,8 +94,6 @@ public final class ImportCountType {
 
         SUBSCRIPTIONS,
 
-        PAYMENT_METHODS,
-
         UNKNOWN
     }
 
@@ -115,8 +107,6 @@ public final class ImportCountType {
         T visitInvoices();
 
         T visitSubscriptions();
-
-        T visitPaymentMethods();
 
         T visitUnknown(String unknownType);
     }

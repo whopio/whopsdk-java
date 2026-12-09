@@ -22,9 +22,6 @@ public final class CreateImportsRequestTypesItem {
     public static final CreateImportsRequestTypesItem SUBSCRIPTIONS =
             new CreateImportsRequestTypesItem(Value.SUBSCRIPTIONS, "subscriptions");
 
-    public static final CreateImportsRequestTypesItem PAYMENT_METHODS =
-            new CreateImportsRequestTypesItem(Value.PAYMENT_METHODS, "payment_methods");
-
     private final Value value;
 
     private final String string;
@@ -68,8 +65,6 @@ public final class CreateImportsRequestTypesItem {
                 return visitor.visitQuotes();
             case SUBSCRIPTIONS:
                 return visitor.visitSubscriptions();
-            case PAYMENT_METHODS:
-                return visitor.visitPaymentMethods();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -89,8 +84,6 @@ public final class CreateImportsRequestTypesItem {
                 return QUOTES;
             case "subscriptions":
                 return SUBSCRIPTIONS;
-            case "payment_methods":
-                return PAYMENT_METHODS;
             default:
                 return new CreateImportsRequestTypesItem(Value.UNKNOWN, value);
         }
@@ -107,8 +100,6 @@ public final class CreateImportsRequestTypesItem {
 
         SUBSCRIPTIONS,
 
-        PAYMENT_METHODS,
-
         UNKNOWN
     }
 
@@ -122,8 +113,6 @@ public final class CreateImportsRequestTypesItem {
         T visitInvoices();
 
         T visitSubscriptions();
-
-        T visitPaymentMethods();
 
         T visitUnknown(String unknownType);
     }

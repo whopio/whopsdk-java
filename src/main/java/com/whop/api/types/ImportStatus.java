@@ -17,8 +17,6 @@ public final class ImportStatus {
 
     public static final ImportStatus RUNNING = new ImportStatus(Value.RUNNING, "running");
 
-    public static final ImportStatus AWAITING_TRANSFER = new ImportStatus(Value.AWAITING_TRANSFER, "awaiting_transfer");
-
     private final Value value;
 
     private final String string;
@@ -60,8 +58,6 @@ public final class ImportStatus {
                 return visitor.visitReady();
             case RUNNING:
                 return visitor.visitRunning();
-            case AWAITING_TRANSFER:
-                return visitor.visitAwaitingTransfer();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -81,8 +77,6 @@ public final class ImportStatus {
                 return READY;
             case "running":
                 return RUNNING;
-            case "awaiting_transfer":
-                return AWAITING_TRANSFER;
             default:
                 return new ImportStatus(Value.UNKNOWN, value);
         }
@@ -94,8 +88,6 @@ public final class ImportStatus {
         READY,
 
         RUNNING,
-
-        AWAITING_TRANSFER,
 
         COMPLETED,
 
@@ -110,8 +102,6 @@ public final class ImportStatus {
         T visitReady();
 
         T visitRunning();
-
-        T visitAwaitingTransfer();
 
         T visitCompleted();
 

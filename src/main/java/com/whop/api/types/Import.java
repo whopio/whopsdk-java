@@ -182,7 +182,7 @@ public final class Import {
     }
 
     /**
-     * @return <code>previewing</code> reads the source. <code>ready</code> has a preview and waits for you to start it. <code>running</code> writes the data. <code>awaiting_transfer</code> is a Stripe import that wrote everything it could and waits for Stripe to send the saved cards, which subscriptions and payment methods need. <code>completed</code> and <code>failed</code> are final.
+     * @return <code>previewing</code> reads the source. <code>ready</code> has a preview and waits for you to start it. <code>running</code> writes the data. <code>completed</code> and <code>failed</code> are final.
      */
     @JsonProperty("status")
     public ImportStatus getStatus() {
@@ -203,7 +203,7 @@ public final class Import {
     }
 
     /**
-     * @return The store or creator page address. Null for file and Stripe sources.
+     * @return The store or creator page address. Null for file sources.
      */
     @JsonIgnore
     public Optional<String> getUrl() {
@@ -334,7 +334,7 @@ public final class Import {
 
     public interface StatusStage {
         /**
-         * <p><code>previewing</code> reads the source. <code>ready</code> has a preview and waits for you to start it. <code>running</code> writes the data. <code>awaiting_transfer</code> is a Stripe import that wrote everything it could and waits for Stripe to send the saved cards, which subscriptions and payment methods need. <code>completed</code> and <code>failed</code> are final.</p>
+         * <p><code>previewing</code> reads the source. <code>ready</code> has a preview and waits for you to start it. <code>running</code> writes the data. <code>completed</code> and <code>failed</code> are final.</p>
          */
         UpdatedAtStage status(@NotNull ImportStatus status);
     }
@@ -405,7 +405,7 @@ public final class Import {
         _FinalStage addAllTypes(List<ImportTypesItem> types);
 
         /**
-         * <p>The store or creator page address. Null for file and Stripe sources.</p>
+         * <p>The store or creator page address. Null for file sources.</p>
          */
         _FinalStage url(Optional<String> url);
 
@@ -534,7 +534,7 @@ public final class Import {
         }
 
         /**
-         * <p><code>previewing</code> reads the source. <code>ready</code> has a preview and waits for you to start it. <code>running</code> writes the data. <code>awaiting_transfer</code> is a Stripe import that wrote everything it could and waits for Stripe to send the saved cards, which subscriptions and payment methods need. <code>completed</code> and <code>failed</code> are final.</p>
+         * <p><code>previewing</code> reads the source. <code>ready</code> has a preview and waits for you to start it. <code>running</code> writes the data. <code>completed</code> and <code>failed</code> are final.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -556,7 +556,7 @@ public final class Import {
         }
 
         /**
-         * <p>The store or creator page address. Null for file and Stripe sources.</p>
+         * <p>The store or creator page address. Null for file sources.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -572,7 +572,7 @@ public final class Import {
         }
 
         /**
-         * <p>The store or creator page address. Null for file and Stripe sources.</p>
+         * <p>The store or creator page address. Null for file sources.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -582,7 +582,7 @@ public final class Import {
         }
 
         /**
-         * <p>The store or creator page address. Null for file and Stripe sources.</p>
+         * <p>The store or creator page address. Null for file sources.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "url", nulls = Nulls.SKIP)

@@ -48,8 +48,6 @@ public final class CreateImportsRequestSource {
 
     public static final CreateImportsRequestSource KAJABI = new CreateImportsRequestSource(Value.KAJABI, "kajabi");
 
-    public static final CreateImportsRequestSource STRIPE = new CreateImportsRequestSource(Value.STRIPE, "stripe");
-
     public static final CreateImportsRequestSource SKOOL = new CreateImportsRequestSource(Value.SKOOL, "skool");
 
     private final Value value;
@@ -119,8 +117,6 @@ public final class CreateImportsRequestSource {
                 return visitor.visitShopify();
             case KAJABI:
                 return visitor.visitKajabi();
-            case STRIPE:
-                return visitor.visitStripe();
             case SKOOL:
                 return visitor.visitSkool();
             case UNKNOWN:
@@ -166,8 +162,6 @@ public final class CreateImportsRequestSource {
                 return SHOPIFY;
             case "kajabi":
                 return KAJABI;
-            case "stripe":
-                return STRIPE;
             case "skool":
                 return SKOOL;
             default:
@@ -183,8 +177,6 @@ public final class CreateImportsRequestSource {
         SERVICETITAN,
 
         CSV_CUSTOMERS,
-
-        STRIPE,
 
         SHOPIFY,
 
@@ -225,8 +217,6 @@ public final class CreateImportsRequestSource {
         T visitServicetitan();
 
         T visitCsvCustomers();
-
-        T visitStripe();
 
         T visitShopify();
 
