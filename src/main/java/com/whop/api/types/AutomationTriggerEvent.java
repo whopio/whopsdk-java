@@ -16,8 +16,14 @@ public final class AutomationTriggerEvent {
     public static final AutomationTriggerEvent MEMBER_CREATED =
             new AutomationTriggerEvent(Value.MEMBER_CREATED, "member.created");
 
+    public static final AutomationTriggerEvent SHIPMENT_CREATED =
+            new AutomationTriggerEvent(Value.SHIPMENT_CREATED, "shipment.created");
+
     public static final AutomationTriggerEvent PAYMENT_SUCCEEDED =
             new AutomationTriggerEvent(Value.PAYMENT_SUCCEEDED, "payment.succeeded");
+
+    public static final AutomationTriggerEvent SHIPMENT_UPDATED =
+            new AutomationTriggerEvent(Value.SHIPMENT_UPDATED, "shipment.updated");
 
     public static final AutomationTriggerEvent DISPUTE_CREATED =
             new AutomationTriggerEvent(Value.DISPUTE_CREATED, "dispute.created");
@@ -91,8 +97,12 @@ public final class AutomationTriggerEvent {
                 return visitor.visitEventsCreated();
             case MEMBER_CREATED:
                 return visitor.visitMemberCreated();
+            case SHIPMENT_CREATED:
+                return visitor.visitShipmentCreated();
             case PAYMENT_SUCCEEDED:
                 return visitor.visitPaymentSucceeded();
+            case SHIPMENT_UPDATED:
+                return visitor.visitShipmentUpdated();
             case DISPUTE_CREATED:
                 return visitor.visitDisputeCreated();
             case INVOICE_CREATED:
@@ -130,8 +140,12 @@ public final class AutomationTriggerEvent {
                 return EVENTS_CREATED;
             case "member.created":
                 return MEMBER_CREATED;
+            case "shipment.created":
+                return SHIPMENT_CREATED;
             case "payment.succeeded":
                 return PAYMENT_SUCCEEDED;
+            case "shipment.updated":
+                return SHIPMENT_UPDATED;
             case "dispute.created":
                 return DISPUTE_CREATED;
             case "invoice.created":
@@ -190,6 +204,10 @@ public final class AutomationTriggerEvent {
 
         EVENTS_CREATED,
 
+        SHIPMENT_CREATED,
+
+        SHIPMENT_UPDATED,
+
         UNKNOWN
     }
 
@@ -223,6 +241,10 @@ public final class AutomationTriggerEvent {
         T visitCourseLessonInteractionCompleted();
 
         T visitEventsCreated();
+
+        T visitShipmentCreated();
+
+        T visitShipmentUpdated();
 
         T visitUnknown(String unknownType);
     }

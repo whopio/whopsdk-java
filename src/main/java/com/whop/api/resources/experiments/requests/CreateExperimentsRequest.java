@@ -144,7 +144,7 @@ public final class CreateExperimentsRequest {
     }
 
     /**
-     * @return <code>experiment</code> assigns its subjects to arms and takes <code>variants</code>. <code>beforeafter</code> compares a change with the period before it: it assigns nobody and needs <code>target_stats</code>. Defaults to <code>experiment</code>.
+     * @return <code>experiment</code> assigns its subjects to arms and takes <code>variants</code>. <code>beforeafter</code> compares a change with the period before it: it assigns nobody and reads <code>target_stats</code>, or its <code>related_resource</code>'s primary stats when left out. Defaults to <code>experiment</code>.
      */
     @JsonProperty("kind")
     public Optional<CreateExperimentsRequestKind> getKind() {
@@ -318,7 +318,7 @@ public final class CreateExperimentsRequest {
         _FinalStage hypothesis(Nullable<String> hypothesis);
 
         /**
-         * <p><code>experiment</code> assigns its subjects to arms and takes <code>variants</code>. <code>beforeafter</code> compares a change with the period before it: it assigns nobody and needs <code>target_stats</code>. Defaults to <code>experiment</code>.</p>
+         * <p><code>experiment</code> assigns its subjects to arms and takes <code>variants</code>. <code>beforeafter</code> compares a change with the period before it: it assigns nobody and reads <code>target_stats</code>, or its <code>related_resource</code>'s primary stats when left out. Defaults to <code>experiment</code>.</p>
          */
         _FinalStage kind(Optional<CreateExperimentsRequestKind> kind);
 
@@ -560,7 +560,7 @@ public final class CreateExperimentsRequest {
         }
 
         /**
-         * <p><code>experiment</code> assigns its subjects to arms and takes <code>variants</code>. <code>beforeafter</code> compares a change with the period before it: it assigns nobody and needs <code>target_stats</code>. Defaults to <code>experiment</code>.</p>
+         * <p><code>experiment</code> assigns its subjects to arms and takes <code>variants</code>. <code>beforeafter</code> compares a change with the period before it: it assigns nobody and reads <code>target_stats</code>, or its <code>related_resource</code>'s primary stats when left out. Defaults to <code>experiment</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -570,7 +570,7 @@ public final class CreateExperimentsRequest {
         }
 
         /**
-         * <p><code>experiment</code> assigns its subjects to arms and takes <code>variants</code>. <code>beforeafter</code> compares a change with the period before it: it assigns nobody and needs <code>target_stats</code>. Defaults to <code>experiment</code>.</p>
+         * <p><code>experiment</code> assigns its subjects to arms and takes <code>variants</code>. <code>beforeafter</code> compares a change with the period before it: it assigns nobody and reads <code>target_stats</code>, or its <code>related_resource</code>'s primary stats when left out. Defaults to <code>experiment</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "kind", nulls = Nulls.SKIP)

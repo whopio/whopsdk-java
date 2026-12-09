@@ -17,8 +17,14 @@ public final class AutomationEnrollmentTriggerEvent {
     public static final AutomationEnrollmentTriggerEvent MEMBER_CREATED =
             new AutomationEnrollmentTriggerEvent(Value.MEMBER_CREATED, "member.created");
 
+    public static final AutomationEnrollmentTriggerEvent SHIPMENT_CREATED =
+            new AutomationEnrollmentTriggerEvent(Value.SHIPMENT_CREATED, "shipment.created");
+
     public static final AutomationEnrollmentTriggerEvent PAYMENT_SUCCEEDED =
             new AutomationEnrollmentTriggerEvent(Value.PAYMENT_SUCCEEDED, "payment.succeeded");
+
+    public static final AutomationEnrollmentTriggerEvent SHIPMENT_UPDATED =
+            new AutomationEnrollmentTriggerEvent(Value.SHIPMENT_UPDATED, "shipment.updated");
 
     public static final AutomationEnrollmentTriggerEvent DISPUTE_CREATED =
             new AutomationEnrollmentTriggerEvent(Value.DISPUTE_CREATED, "dispute.created");
@@ -95,8 +101,12 @@ public final class AutomationEnrollmentTriggerEvent {
                 return visitor.visitEventsCreated();
             case MEMBER_CREATED:
                 return visitor.visitMemberCreated();
+            case SHIPMENT_CREATED:
+                return visitor.visitShipmentCreated();
             case PAYMENT_SUCCEEDED:
                 return visitor.visitPaymentSucceeded();
+            case SHIPMENT_UPDATED:
+                return visitor.visitShipmentUpdated();
             case DISPUTE_CREATED:
                 return visitor.visitDisputeCreated();
             case INVOICE_CREATED:
@@ -134,8 +144,12 @@ public final class AutomationEnrollmentTriggerEvent {
                 return EVENTS_CREATED;
             case "member.created":
                 return MEMBER_CREATED;
+            case "shipment.created":
+                return SHIPMENT_CREATED;
             case "payment.succeeded":
                 return PAYMENT_SUCCEEDED;
+            case "shipment.updated":
+                return SHIPMENT_UPDATED;
             case "dispute.created":
                 return DISPUTE_CREATED;
             case "invoice.created":
@@ -194,6 +208,10 @@ public final class AutomationEnrollmentTriggerEvent {
 
         EVENTS_CREATED,
 
+        SHIPMENT_CREATED,
+
+        SHIPMENT_UPDATED,
+
         UNKNOWN
     }
 
@@ -227,6 +245,10 @@ public final class AutomationEnrollmentTriggerEvent {
         T visitCourseLessonInteractionCompleted();
 
         T visitEventsCreated();
+
+        T visitShipmentCreated();
+
+        T visitShipmentUpdated();
 
         T visitUnknown(String unknownType);
     }

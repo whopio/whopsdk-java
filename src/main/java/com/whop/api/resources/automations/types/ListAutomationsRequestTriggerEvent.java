@@ -17,8 +17,14 @@ public final class ListAutomationsRequestTriggerEvent {
     public static final ListAutomationsRequestTriggerEvent MEMBER_CREATED =
             new ListAutomationsRequestTriggerEvent(Value.MEMBER_CREATED, "member.created");
 
+    public static final ListAutomationsRequestTriggerEvent SHIPMENT_CREATED =
+            new ListAutomationsRequestTriggerEvent(Value.SHIPMENT_CREATED, "shipment.created");
+
     public static final ListAutomationsRequestTriggerEvent PAYMENT_SUCCEEDED =
             new ListAutomationsRequestTriggerEvent(Value.PAYMENT_SUCCEEDED, "payment.succeeded");
+
+    public static final ListAutomationsRequestTriggerEvent SHIPMENT_UPDATED =
+            new ListAutomationsRequestTriggerEvent(Value.SHIPMENT_UPDATED, "shipment.updated");
 
     public static final ListAutomationsRequestTriggerEvent DISPUTE_CREATED =
             new ListAutomationsRequestTriggerEvent(Value.DISPUTE_CREATED, "dispute.created");
@@ -95,8 +101,12 @@ public final class ListAutomationsRequestTriggerEvent {
                 return visitor.visitEventsCreated();
             case MEMBER_CREATED:
                 return visitor.visitMemberCreated();
+            case SHIPMENT_CREATED:
+                return visitor.visitShipmentCreated();
             case PAYMENT_SUCCEEDED:
                 return visitor.visitPaymentSucceeded();
+            case SHIPMENT_UPDATED:
+                return visitor.visitShipmentUpdated();
             case DISPUTE_CREATED:
                 return visitor.visitDisputeCreated();
             case INVOICE_CREATED:
@@ -134,8 +144,12 @@ public final class ListAutomationsRequestTriggerEvent {
                 return EVENTS_CREATED;
             case "member.created":
                 return MEMBER_CREATED;
+            case "shipment.created":
+                return SHIPMENT_CREATED;
             case "payment.succeeded":
                 return PAYMENT_SUCCEEDED;
+            case "shipment.updated":
+                return SHIPMENT_UPDATED;
             case "dispute.created":
                 return DISPUTE_CREATED;
             case "invoice.created":
@@ -194,6 +208,10 @@ public final class ListAutomationsRequestTriggerEvent {
 
         EVENTS_CREATED,
 
+        SHIPMENT_CREATED,
+
+        SHIPMENT_UPDATED,
+
         UNKNOWN
     }
 
@@ -227,6 +245,10 @@ public final class ListAutomationsRequestTriggerEvent {
         T visitCourseLessonInteractionCompleted();
 
         T visitEventsCreated();
+
+        T visitShipmentCreated();
+
+        T visitShipmentUpdated();
 
         T visitUnknown(String unknownType);
     }
