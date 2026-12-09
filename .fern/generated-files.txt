@@ -4643,6 +4643,9 @@ src/main/java/com/whop/api/types/PaymentRuleMatchAction.java
 src/main/java/com/whop/api/types/PaymentRuleStatus.java
 src/main/java/com/whop/api/types/PaymentStatus.java
 src/main/java/com/whop/api/types/PaymentStatusStatus.java
+src/main/java/com/whop/api/types/PaymentTax.java
+src/main/java/com/whop/api/types/PaymentTaxJurisdiction.java
+src/main/java/com/whop/api/types/PaymentTaxJurisdictionLevel.java
 src/main/java/com/whop/api/types/PaymentTransactionStatuses.java
 src/main/java/com/whop/api/types/PaymentTransactionTypes.java
 src/main/java/com/whop/api/types/PaymentVerificationChecks.java

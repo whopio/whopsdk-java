@@ -205,7 +205,7 @@ public final class SummaryPaymentsRequest {
     }
 
     /**
-     * @return Only payments charged at least this amount: what the buyer was charged after discounts and including tax, in the currency each payment was presented in. Where tax is added on top of the price (<code>tax_behavior</code> is <code>exclusive</code>), that is the price plus the tax. A failed payment that charged nothing counts as 0. Inclusive and compared to the cent.
+     * @return Only payments charged at least this amount, after discounts and including tax, in the payment's presentment currency. Where tax is added on top (<code>tax.behavior</code> is <code>exclusive</code>), that includes the tax. A failed payment that charged nothing counts as 0. Inclusive and compared to the cent.
      */
     @JsonProperty("min_amount")
     public Optional<Double> getMinAmount() {
@@ -634,7 +634,7 @@ public final class SummaryPaymentsRequest {
         }
 
         /**
-         * <p>Only payments charged at least this amount: what the buyer was charged after discounts and including tax, in the currency each payment was presented in. Where tax is added on top of the price (<code>tax_behavior</code> is <code>exclusive</code>), that is the price plus the tax. A failed payment that charged nothing counts as 0. Inclusive and compared to the cent.</p>
+         * <p>Only payments charged at least this amount, after discounts and including tax, in the payment's presentment currency. Where tax is added on top (<code>tax.behavior</code> is <code>exclusive</code>), that includes the tax. A failed payment that charged nothing counts as 0. Inclusive and compared to the cent.</p>
          */
         @JsonSetter(value = "min_amount", nulls = Nulls.SKIP)
         public Builder minAmount(Optional<Double> minAmount) {

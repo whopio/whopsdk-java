@@ -378,7 +378,7 @@ public final class ListPaymentsRequest {
     }
 
     /**
-     * @return Only payments charged at least this amount: what the buyer was charged after discounts and including tax, in the currency each payment was presented in, the same amount <code>order=amount</code> sorts by. Where tax is added on top of the price (<code>tax_behavior</code> is <code>exclusive</code>), that is the price plus the tax, so a 995 price with tax added does not match <code>995</code>: match a range instead. A failed payment that charged nothing matches 0, not its price. Inclusive and compared to the cent. Pair it with <code>currencies</code> when the account sells in several. Send the same value as <code>max_amount</code> to match one exact amount.
+     * @return Only payments charged at least this amount, after discounts and including tax, in the payment's presentment currency. This is the same amount <code>order=amount</code> sorts by. Where tax is added on top (<code>tax.behavior</code> is <code>exclusive</code>), that includes the tax. A 995 price with tax added does not match <code>995</code>, so match a range instead. A failed payment that charged nothing matches 0, not its price. Inclusive and compared to the cent. Pair it with <code>currencies</code> when the account sells in several. Send the same value as <code>max_amount</code> to match one exact amount.
      */
     @JsonProperty("min_amount")
     public Optional<Double> getMinAmount() {
@@ -1088,7 +1088,7 @@ public final class ListPaymentsRequest {
         }
 
         /**
-         * <p>Only payments charged at least this amount: what the buyer was charged after discounts and including tax, in the currency each payment was presented in, the same amount <code>order=amount</code> sorts by. Where tax is added on top of the price (<code>tax_behavior</code> is <code>exclusive</code>), that is the price plus the tax, so a 995 price with tax added does not match <code>995</code>: match a range instead. A failed payment that charged nothing matches 0, not its price. Inclusive and compared to the cent. Pair it with <code>currencies</code> when the account sells in several. Send the same value as <code>max_amount</code> to match one exact amount.</p>
+         * <p>Only payments charged at least this amount, after discounts and including tax, in the payment's presentment currency. This is the same amount <code>order=amount</code> sorts by. Where tax is added on top (<code>tax.behavior</code> is <code>exclusive</code>), that includes the tax. A 995 price with tax added does not match <code>995</code>, so match a range instead. A failed payment that charged nothing matches 0, not its price. Inclusive and compared to the cent. Pair it with <code>currencies</code> when the account sells in several. Send the same value as <code>max_amount</code> to match one exact amount.</p>
          */
         @JsonSetter(value = "min_amount", nulls = Nulls.SKIP)
         public Builder minAmount(Optional<Double> minAmount) {

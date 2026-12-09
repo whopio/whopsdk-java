@@ -108,8 +108,6 @@ public final class Payment {
 
     private final Optional<Money> presentmentRefundedAmount;
 
-    private final Optional<Money> presentmentTaxAmount;
-
     private final Optional<Money> presentmentTotal;
 
     private final Optional<String> productId;
@@ -152,11 +150,7 @@ public final class Payment {
 
     private final Optional<Money> surcharge;
 
-    private final Optional<Money> taxAmount;
-
-    private final Optional<ReceiptTaxBehaviors> taxBehavior;
-
-    private final Money taxRefundedAmount;
+    private final PaymentTax tax;
 
     private final boolean threeDsVerified;
 
@@ -222,7 +216,6 @@ public final class Payment {
             List<PaymentRuleMatch> paymentRuleMatches,
             double paymentsFailed,
             Optional<Money> presentmentRefundedAmount,
-            Optional<Money> presentmentTaxAmount,
             Optional<Money> presentmentTotal,
             Optional<String> productId,
             Optional<String> promoCodeId,
@@ -244,9 +237,7 @@ public final class Payment {
             FriendlyReceiptStatus substatus,
             Optional<Money> subtotal,
             Optional<Money> surcharge,
-            Optional<Money> taxAmount,
-            Optional<ReceiptTaxBehaviors> taxBehavior,
-            Money taxRefundedAmount,
+            PaymentTax tax,
             boolean threeDsVerified,
             Optional<Money> total,
             String updatedAt,
@@ -299,7 +290,6 @@ public final class Payment {
         this.paymentRuleMatches = paymentRuleMatches;
         this.paymentsFailed = paymentsFailed;
         this.presentmentRefundedAmount = presentmentRefundedAmount;
-        this.presentmentTaxAmount = presentmentTaxAmount;
         this.presentmentTotal = presentmentTotal;
         this.productId = productId;
         this.promoCodeId = promoCodeId;
@@ -321,9 +311,7 @@ public final class Payment {
         this.substatus = substatus;
         this.subtotal = subtotal;
         this.surcharge = surcharge;
-        this.taxAmount = taxAmount;
-        this.taxBehavior = taxBehavior;
-        this.taxRefundedAmount = taxRefundedAmount;
+        this.tax = tax;
         this.threeDsVerified = threeDsVerified;
         this.total = total;
         this.updatedAt = updatedAt;
@@ -753,17 +741,6 @@ public final class Payment {
     }
 
     /**
-     * @return The sales tax or VAT collected, in the currency presented to the buyer. Null when no tax applied.
-     */
-    @JsonIgnore
-    public Optional<Money> getPresentmentTaxAmount() {
-        if (presentmentTaxAmount == null) {
-            return Optional.empty();
-        }
-        return presentmentTaxAmount;
-    }
-
-    /**
      * @return The account-facing total in the currency presented to the buyer, before conversion into the settlement currency. Excludes buyer fees.
      */
     @JsonIgnore
@@ -797,7 +774,7 @@ public final class Payment {
     }
 
     /**
-     * @return The payment quote this payment charged, prefixed <code>pq_</code>: its purchase, promo code and <code>tax_amount</code> are the quote's. Null when the payment named no quote and tax was calculated at charge time.
+     * @return The payment quote this payment charged, prefixed <code>pq_</code>: its purchase, promo code and <code>tax.amount</code> are the quote's. Null when the payment named no quote and tax was calculated at charge time.
      */
     @JsonIgnore
     public Optional<String> getQuoteId() {
@@ -984,33 +961,11 @@ public final class Payment {
     }
 
     /**
-     * @return The sales tax or VAT collected. Null when no tax applied.
+     * @return Tax details for the payment, including collected amounts, refunded tax, behavior, and jurisdiction breakdown.
      */
-    @JsonIgnore
-    public Optional<Money> getTaxAmount() {
-        if (taxAmount == null) {
-            return Optional.empty();
-        }
-        return taxAmount;
-    }
-
-    /**
-     * @return Whether <code>tax_amount</code> was added on top of the price (<code>exclusive</code>) or was already inside it (<code>inclusive</code>).
-     */
-    @JsonIgnore
-    public Optional<ReceiptTaxBehaviors> getTaxBehavior() {
-        if (taxBehavior == null) {
-            return Optional.empty();
-        }
-        return taxBehavior;
-    }
-
-    /**
-     * @return How much of the collected tax has been returned to the buyer so far. Zero when the payment carried no tax, or when nothing has been refunded.
-     */
-    @JsonProperty("tax_refunded_amount")
-    public Money getTaxRefundedAmount() {
-        return taxRefundedAmount;
+    @JsonProperty("tax")
+    public PaymentTax getTax() {
+        return tax;
     }
 
     /**
@@ -1307,12 +1262,6 @@ public final class Payment {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("presentment_tax_amount")
-    private Optional<Money> _getPresentmentTaxAmount() {
-        return presentmentTaxAmount;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("presentment_total")
     private Optional<Money> _getPresentmentTotal() {
         return presentmentTotal;
@@ -1415,18 +1364,6 @@ public final class Payment {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("tax_amount")
-    private Optional<Money> _getTaxAmount() {
-        return taxAmount;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("tax_behavior")
-    private Optional<ReceiptTaxBehaviors> _getTaxBehavior() {
-        return taxBehavior;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("total")
     private Optional<Money> _getTotal() {
         return total;
@@ -1521,7 +1458,6 @@ public final class Payment {
                 && paymentRuleMatches.equals(other.paymentRuleMatches)
                 && paymentsFailed == other.paymentsFailed
                 && presentmentRefundedAmount.equals(other.presentmentRefundedAmount)
-                && presentmentTaxAmount.equals(other.presentmentTaxAmount)
                 && presentmentTotal.equals(other.presentmentTotal)
                 && productId.equals(other.productId)
                 && promoCodeId.equals(other.promoCodeId)
@@ -1543,9 +1479,7 @@ public final class Payment {
                 && substatus.equals(other.substatus)
                 && subtotal.equals(other.subtotal)
                 && surcharge.equals(other.surcharge)
-                && taxAmount.equals(other.taxAmount)
-                && taxBehavior.equals(other.taxBehavior)
-                && taxRefundedAmount.equals(other.taxRefundedAmount)
+                && tax.equals(other.tax)
                 && threeDsVerified == other.threeDsVerified
                 && total.equals(other.total)
                 && updatedAt.equals(other.updatedAt)
@@ -1602,7 +1536,6 @@ public final class Payment {
                 this.paymentRuleMatches,
                 this.paymentsFailed,
                 this.presentmentRefundedAmount,
-                this.presentmentTaxAmount,
                 this.presentmentTotal,
                 this.productId,
                 this.promoCodeId,
@@ -1624,9 +1557,7 @@ public final class Payment {
                 this.substatus,
                 this.subtotal,
                 this.surcharge,
-                this.taxAmount,
-                this.taxBehavior,
-                this.taxRefundedAmount,
+                this.tax,
                 this.threeDsVerified,
                 this.total,
                 this.updatedAt,
@@ -1717,14 +1648,14 @@ public final class Payment {
         /**
          * <p>The dashboard's finer-grained reading of the payment, folding in refunds, disputes and Resolution Center cases.</p>
          */
-        TaxRefundedAmountStage substatus(@NotNull FriendlyReceiptStatus substatus);
+        TaxStage substatus(@NotNull FriendlyReceiptStatus substatus);
     }
 
-    public interface TaxRefundedAmountStage {
+    public interface TaxStage {
         /**
-         * <p>How much of the collected tax has been returned to the buyer so far. Zero when the payment carried no tax, or when nothing has been refunded.</p>
+         * <p>Tax details for the payment, including collected amounts, refunded tax, behavior, and jurisdiction breakdown.</p>
          */
-        ThreeDsVerifiedStage taxRefundedAmount(@NotNull Money taxRefundedAmount);
+        ThreeDsVerifiedStage tax(@NotNull PaymentTax tax);
     }
 
     public interface ThreeDsVerifiedStage {
@@ -2062,15 +1993,6 @@ public final class Payment {
         _FinalStage presentmentRefundedAmount(Nullable<Money> presentmentRefundedAmount);
 
         /**
-         * <p>The sales tax or VAT collected, in the currency presented to the buyer. Null when no tax applied.</p>
-         */
-        _FinalStage presentmentTaxAmount(Optional<Money> presentmentTaxAmount);
-
-        _FinalStage presentmentTaxAmount(Money presentmentTaxAmount);
-
-        _FinalStage presentmentTaxAmount(Nullable<Money> presentmentTaxAmount);
-
-        /**
          * <p>The account-facing total in the currency presented to the buyer, before conversion into the settlement currency. Excludes buyer fees.</p>
          */
         _FinalStage presentmentTotal(Optional<Money> presentmentTotal);
@@ -2098,7 +2020,7 @@ public final class Payment {
         _FinalStage promoCodeId(Nullable<String> promoCodeId);
 
         /**
-         * <p>The payment quote this payment charged, prefixed <code>pq_</code>: its purchase, promo code and <code>tax_amount</code> are the quote's. Null when the payment named no quote and tax was calculated at charge time.</p>
+         * <p>The payment quote this payment charged, prefixed <code>pq_</code>: its purchase, promo code and <code>tax.amount</code> are the quote's. Null when the payment named no quote and tax was calculated at charge time.</p>
          */
         _FinalStage quoteId(Optional<String> quoteId);
 
@@ -2228,24 +2150,6 @@ public final class Payment {
         _FinalStage surcharge(Nullable<Money> surcharge);
 
         /**
-         * <p>The sales tax or VAT collected. Null when no tax applied.</p>
-         */
-        _FinalStage taxAmount(Optional<Money> taxAmount);
-
-        _FinalStage taxAmount(Money taxAmount);
-
-        _FinalStage taxAmount(Nullable<Money> taxAmount);
-
-        /**
-         * <p>Whether <code>tax_amount</code> was added on top of the price (<code>exclusive</code>) or was already inside it (<code>inclusive</code>).</p>
-         */
-        _FinalStage taxBehavior(Optional<ReceiptTaxBehaviors> taxBehavior);
-
-        _FinalStage taxBehavior(ReceiptTaxBehaviors taxBehavior);
-
-        _FinalStage taxBehavior(Nullable<ReceiptTaxBehaviors> taxBehavior);
-
-        /**
          * <p>The account-facing total: the price after discounts, plus any tax added on top. Excludes buyer fees, which the buyer pays above this amount — so this is not necessarily what the buyer's statement shows; <code>amount_charged</code> is what the buyer is charged.</p>
          */
         _FinalStage total(Optional<Money> total);
@@ -2321,7 +2225,7 @@ public final class Payment {
                     RetryableStage,
                     StatusStage,
                     SubstatusStage,
-                    TaxRefundedAmountStage,
+                    TaxStage,
                     ThreeDsVerifiedStage,
                     UpdatedAtStage,
                     VoidableStage,
@@ -2346,7 +2250,7 @@ public final class Payment {
 
         private FriendlyReceiptStatus substatus;
 
-        private Money taxRefundedAmount;
+        private PaymentTax tax;
 
         private boolean threeDsVerified;
 
@@ -2367,10 +2271,6 @@ public final class Payment {
         private Optional<Money> usdTotal = Optional.empty();
 
         private Optional<Money> total = Optional.empty();
-
-        private Optional<ReceiptTaxBehaviors> taxBehavior = Optional.empty();
-
-        private Optional<Money> taxAmount = Optional.empty();
 
         private Optional<Money> surcharge = Optional.empty();
 
@@ -2405,8 +2305,6 @@ public final class Payment {
         private Optional<String> productId = Optional.empty();
 
         private Optional<Money> presentmentTotal = Optional.empty();
-
-        private Optional<Money> presentmentTaxAmount = Optional.empty();
 
         private Optional<Money> presentmentRefundedAmount = Optional.empty();
 
@@ -2525,7 +2423,6 @@ public final class Payment {
             paymentRuleMatches(other.getPaymentRuleMatches());
             paymentsFailed(other.getPaymentsFailed());
             presentmentRefundedAmount(other.getPresentmentRefundedAmount());
-            presentmentTaxAmount(other.getPresentmentTaxAmount());
             presentmentTotal(other.getPresentmentTotal());
             productId(other.getProductId());
             promoCodeId(other.getPromoCodeId());
@@ -2547,9 +2444,7 @@ public final class Payment {
             substatus(other.getSubstatus());
             subtotal(other.getSubtotal());
             surcharge(other.getSurcharge());
-            taxAmount(other.getTaxAmount());
-            taxBehavior(other.getTaxBehavior());
-            taxRefundedAmount(other.getTaxRefundedAmount());
+            tax(other.getTax());
             threeDsVerified(other.getThreeDsVerified());
             total(other.getTotal());
             updatedAt(other.getUpdatedAt());
@@ -2668,19 +2563,19 @@ public final class Payment {
          */
         @java.lang.Override
         @JsonSetter("substatus")
-        public TaxRefundedAmountStage substatus(@NotNull FriendlyReceiptStatus substatus) {
+        public TaxStage substatus(@NotNull FriendlyReceiptStatus substatus) {
             this.substatus = Objects.requireNonNull(substatus, "substatus must not be null");
             return this;
         }
 
         /**
-         * <p>How much of the collected tax has been returned to the buyer so far. Zero when the payment carried no tax, or when nothing has been refunded.</p>
+         * <p>Tax details for the payment, including collected amounts, refunded tax, behavior, and jurisdiction breakdown.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        @JsonSetter("tax_refunded_amount")
-        public ThreeDsVerifiedStage taxRefundedAmount(@NotNull Money taxRefundedAmount) {
-            this.taxRefundedAmount = Objects.requireNonNull(taxRefundedAmount, "taxRefundedAmount must not be null");
+        @JsonSetter("tax")
+        public ThreeDsVerifiedStage tax(@NotNull PaymentTax tax) {
+            this.tax = Objects.requireNonNull(tax, "tax must not be null");
             return this;
         }
 
@@ -2966,78 +2861,6 @@ public final class Payment {
         @JsonSetter(value = "total", nulls = Nulls.SKIP)
         public _FinalStage total(Optional<Money> total) {
             this.total = total;
-            return this;
-        }
-
-        /**
-         * <p>Whether <code>tax_amount</code> was added on top of the price (<code>exclusive</code>) or was already inside it (<code>inclusive</code>).</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage taxBehavior(Nullable<ReceiptTaxBehaviors> taxBehavior) {
-            if (taxBehavior.isNull()) {
-                this.taxBehavior = null;
-            } else if (taxBehavior.isEmpty()) {
-                this.taxBehavior = Optional.empty();
-            } else {
-                this.taxBehavior = Optional.of(taxBehavior.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>Whether <code>tax_amount</code> was added on top of the price (<code>exclusive</code>) or was already inside it (<code>inclusive</code>).</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage taxBehavior(ReceiptTaxBehaviors taxBehavior) {
-            this.taxBehavior = Optional.ofNullable(taxBehavior);
-            return this;
-        }
-
-        /**
-         * <p>Whether <code>tax_amount</code> was added on top of the price (<code>exclusive</code>) or was already inside it (<code>inclusive</code>).</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "tax_behavior", nulls = Nulls.SKIP)
-        public _FinalStage taxBehavior(Optional<ReceiptTaxBehaviors> taxBehavior) {
-            this.taxBehavior = taxBehavior;
-            return this;
-        }
-
-        /**
-         * <p>The sales tax or VAT collected. Null when no tax applied.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage taxAmount(Nullable<Money> taxAmount) {
-            if (taxAmount.isNull()) {
-                this.taxAmount = null;
-            } else if (taxAmount.isEmpty()) {
-                this.taxAmount = Optional.empty();
-            } else {
-                this.taxAmount = Optional.of(taxAmount.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>The sales tax or VAT collected. Null when no tax applied.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage taxAmount(Money taxAmount) {
-            this.taxAmount = Optional.ofNullable(taxAmount);
-            return this;
-        }
-
-        /**
-         * <p>The sales tax or VAT collected. Null when no tax applied.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "tax_amount", nulls = Nulls.SKIP)
-        public _FinalStage taxAmount(Optional<Money> taxAmount) {
-            this.taxAmount = taxAmount;
             return this;
         }
 
@@ -3516,7 +3339,7 @@ public final class Payment {
         }
 
         /**
-         * <p>The payment quote this payment charged, prefixed <code>pq_</code>: its purchase, promo code and <code>tax_amount</code> are the quote's. Null when the payment named no quote and tax was calculated at charge time.</p>
+         * <p>The payment quote this payment charged, prefixed <code>pq_</code>: its purchase, promo code and <code>tax.amount</code> are the quote's. Null when the payment named no quote and tax was calculated at charge time.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3532,7 +3355,7 @@ public final class Payment {
         }
 
         /**
-         * <p>The payment quote this payment charged, prefixed <code>pq_</code>: its purchase, promo code and <code>tax_amount</code> are the quote's. Null when the payment named no quote and tax was calculated at charge time.</p>
+         * <p>The payment quote this payment charged, prefixed <code>pq_</code>: its purchase, promo code and <code>tax.amount</code> are the quote's. Null when the payment named no quote and tax was calculated at charge time.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3542,7 +3365,7 @@ public final class Payment {
         }
 
         /**
-         * <p>The payment quote this payment charged, prefixed <code>pq_</code>: its purchase, promo code and <code>tax_amount</code> are the quote's. Null when the payment named no quote and tax was calculated at charge time.</p>
+         * <p>The payment quote this payment charged, prefixed <code>pq_</code>: its purchase, promo code and <code>tax.amount</code> are the quote's. Null when the payment named no quote and tax was calculated at charge time.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "quote_id", nulls = Nulls.SKIP)
@@ -3656,42 +3479,6 @@ public final class Payment {
         @JsonSetter(value = "presentment_total", nulls = Nulls.SKIP)
         public _FinalStage presentmentTotal(Optional<Money> presentmentTotal) {
             this.presentmentTotal = presentmentTotal;
-            return this;
-        }
-
-        /**
-         * <p>The sales tax or VAT collected, in the currency presented to the buyer. Null when no tax applied.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage presentmentTaxAmount(Nullable<Money> presentmentTaxAmount) {
-            if (presentmentTaxAmount.isNull()) {
-                this.presentmentTaxAmount = null;
-            } else if (presentmentTaxAmount.isEmpty()) {
-                this.presentmentTaxAmount = Optional.empty();
-            } else {
-                this.presentmentTaxAmount = Optional.of(presentmentTaxAmount.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>The sales tax or VAT collected, in the currency presented to the buyer. Null when no tax applied.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage presentmentTaxAmount(Money presentmentTaxAmount) {
-            this.presentmentTaxAmount = Optional.ofNullable(presentmentTaxAmount);
-            return this;
-        }
-
-        /**
-         * <p>The sales tax or VAT collected, in the currency presented to the buyer. Null when no tax applied.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "presentment_tax_amount", nulls = Nulls.SKIP)
-        public _FinalStage presentmentTaxAmount(Optional<Money> presentmentTaxAmount) {
-            this.presentmentTaxAmount = presentmentTaxAmount;
             return this;
         }
 
@@ -4963,7 +4750,6 @@ public final class Payment {
                     paymentRuleMatches,
                     paymentsFailed,
                     presentmentRefundedAmount,
-                    presentmentTaxAmount,
                     presentmentTotal,
                     productId,
                     promoCodeId,
@@ -4985,9 +4771,7 @@ public final class Payment {
                     substatus,
                     subtotal,
                     surcharge,
-                    taxAmount,
-                    taxBehavior,
-                    taxRefundedAmount,
+                    tax,
                     threeDsVerified,
                     total,
                     updatedAt,
@@ -5044,7 +4828,6 @@ public final class Payment {
                     || key.equalsIgnoreCase("payment_rule_matches")
                     || key.equalsIgnoreCase("payments_failed")
                     || key.equalsIgnoreCase("presentment_refunded_amount")
-                    || key.equalsIgnoreCase("presentment_tax_amount")
                     || key.equalsIgnoreCase("presentment_total")
                     || key.equalsIgnoreCase("product_id")
                     || key.equalsIgnoreCase("promo_code_id")
@@ -5066,9 +4849,7 @@ public final class Payment {
                     || key.equalsIgnoreCase("substatus")
                     || key.equalsIgnoreCase("subtotal")
                     || key.equalsIgnoreCase("surcharge")
-                    || key.equalsIgnoreCase("tax_amount")
-                    || key.equalsIgnoreCase("tax_behavior")
-                    || key.equalsIgnoreCase("tax_refunded_amount")
+                    || key.equalsIgnoreCase("tax")
                     || key.equalsIgnoreCase("three_ds_verified")
                     || key.equalsIgnoreCase("total")
                     || key.equalsIgnoreCase("updated_at")
