@@ -89,7 +89,7 @@ public final class Partner {
     }
 
     /**
-     * @return Whether the user finished the partner certification course: every visible quiz and knowledge check has a passing result, or, when the course has none, every visible lesson is marked completed.
+     * @return Whether the user has access to the partner certification course. A Verified Partner application requires this access. The course quizzes are optional.
      */
     @JsonProperty("certification_complete")
     public boolean getCertificationComplete() {
@@ -251,7 +251,7 @@ public final class Partner {
 
     public interface CertificationCompleteStage {
         /**
-         * <p>Whether the user finished the partner certification course: every visible quiz and knowledge check has a passing result, or, when the course has none, every visible lesson is marked completed.</p>
+         * <p>Whether the user has access to the partner certification course. A Verified Partner application requires this access. The course quizzes are optional.</p>
          */
         LeadSlotLimitStage certificationComplete(boolean certificationComplete);
 
@@ -396,7 +396,7 @@ public final class Partner {
         }
 
         /**
-         * <p>Whether the user finished the partner certification course: every visible quiz and knowledge check has a passing result, or, when the course has none, every visible lesson is marked completed.</p>
+         * <p>Whether the user has access to the partner certification course. A Verified Partner application requires this access. The course quizzes are optional.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
