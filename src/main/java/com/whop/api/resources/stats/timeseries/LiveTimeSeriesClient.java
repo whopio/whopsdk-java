@@ -21,13 +21,14 @@ public class LiveTimeSeriesClient extends TimeSeriesClient {
     }
 
     /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
-    public LiveStream<BuildTimeSeriesResponse> watchBuild(BuildTimeSeriesRequest request) {
-        return watchBuild(request, LiveOptions.defaults());
+    public LiveStream<BuildTimeSeriesResponse> watchBuild(String metric, BuildTimeSeriesRequest request) {
+        return watchBuild(metric, request, LiveOptions.defaults());
     }
 
     /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
-    public LiveStream<BuildTimeSeriesResponse> watchBuild(BuildTimeSeriesRequest request, LiveOptions options) {
-        return Live.watch(clientOptions, through -> new TimeSeriesClient(through).build(request), options);
+    public LiveStream<BuildTimeSeriesResponse> watchBuild(
+            String metric, BuildTimeSeriesRequest request, LiveOptions options) {
+        return Live.watch(clientOptions, through -> new TimeSeriesClient(through).build(metric, request), options);
     }
 
     /**
@@ -35,11 +36,12 @@ public class LiveTimeSeriesClient extends TimeSeriesClient {
      * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
      */
     public BuildTimeSeriesResponse waitForBuild(
+            String metric,
             BuildTimeSeriesRequest request,
             Predicate<? super BuildTimeSeriesResponse> until,
             Predicate<? super BuildTimeSeriesResponse> failWhen,
             Duration timeout) {
-        return waitForBuild(request, until, failWhen, timeout, LiveOptions.defaults());
+        return waitForBuild(metric, request, until, failWhen, timeout, LiveOptions.defaults());
     }
 
     /**
@@ -47,6 +49,7 @@ public class LiveTimeSeriesClient extends TimeSeriesClient {
      * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
      */
     public BuildTimeSeriesResponse waitForBuild(
+            String metric,
             BuildTimeSeriesRequest request,
             Predicate<? super BuildTimeSeriesResponse> until,
             Predicate<? super BuildTimeSeriesResponse> failWhen,
@@ -54,7 +57,7 @@ public class LiveTimeSeriesClient extends TimeSeriesClient {
             LiveOptions options) {
         return Live.waitFor(
                 clientOptions,
-                through -> new TimeSeriesClient(through).build(request),
+                through -> new TimeSeriesClient(through).build(metric, request),
                 until,
                 failWhen,
                 timeout,
@@ -63,15 +66,17 @@ public class LiveTimeSeriesClient extends TimeSeriesClient {
 
     /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
     public LiveStream<BuildTimeSeriesResponse> watchBuild(
-            BuildTimeSeriesRequest request, RequestOptions requestOptions) {
-        return watchBuild(request, requestOptions, LiveOptions.defaults());
+            String metric, BuildTimeSeriesRequest request, RequestOptions requestOptions) {
+        return watchBuild(metric, request, requestOptions, LiveOptions.defaults());
     }
 
     /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
     public LiveStream<BuildTimeSeriesResponse> watchBuild(
-            BuildTimeSeriesRequest request, RequestOptions requestOptions, LiveOptions options) {
+            String metric, BuildTimeSeriesRequest request, RequestOptions requestOptions, LiveOptions options) {
         return Live.watch(
-                clientOptions, through -> new TimeSeriesClient(through).build(request, requestOptions), options);
+                clientOptions,
+                through -> new TimeSeriesClient(through).build(metric, request, requestOptions),
+                options);
     }
 
     /**
@@ -79,12 +84,13 @@ public class LiveTimeSeriesClient extends TimeSeriesClient {
      * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
      */
     public BuildTimeSeriesResponse waitForBuild(
+            String metric,
             BuildTimeSeriesRequest request,
             RequestOptions requestOptions,
             Predicate<? super BuildTimeSeriesResponse> until,
             Predicate<? super BuildTimeSeriesResponse> failWhen,
             Duration timeout) {
-        return waitForBuild(request, requestOptions, until, failWhen, timeout, LiveOptions.defaults());
+        return waitForBuild(metric, request, requestOptions, until, failWhen, timeout, LiveOptions.defaults());
     }
 
     /**
@@ -92,6 +98,7 @@ public class LiveTimeSeriesClient extends TimeSeriesClient {
      * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
      */
     public BuildTimeSeriesResponse waitForBuild(
+            String metric,
             BuildTimeSeriesRequest request,
             RequestOptions requestOptions,
             Predicate<? super BuildTimeSeriesResponse> until,
@@ -100,7 +107,7 @@ public class LiveTimeSeriesClient extends TimeSeriesClient {
             LiveOptions options) {
         return Live.waitFor(
                 clientOptions,
-                through -> new TimeSeriesClient(through).build(request, requestOptions),
+                through -> new TimeSeriesClient(through).build(metric, request, requestOptions),
                 until,
                 failWhen,
                 timeout,

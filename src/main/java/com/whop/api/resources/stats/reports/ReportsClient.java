@@ -30,20 +30,6 @@ public class ReportsClient {
     }
 
     /**
-     * Builds a report of the metrics you name, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/time_series</code>.
-     */
-    public BuildReportsResponse build(BuildReportsRequest request) {
-        return this.rawClient.build(request).body();
-    }
-
-    /**
-     * Builds a report of the metrics you name, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/time_series</code>.
-     */
-    public BuildReportsResponse build(BuildReportsRequest request, RequestOptions requestOptions) {
-        return this.rawClient.build(request, requestOptions).body();
-    }
-
-    /**
      * The revenue lines charged to the businesses that the team of a partner business referred. Each row shows the commission paid to the partner business on that line. Lines that share an income source show the whole commission of that source. A team member who is not an owner sees only the referrals of their own team. While a day of the window is still being read, <code>commission</code> and <code>paid</code> are <code>null</code> on every row. A line may be missing. The days fill within minutes, so read the report again.
      */
     public PartnerRevenueLinesReportsResponse partnerRevenueLines(PartnerRevenueLinesReportsRequest request) {
@@ -85,5 +71,33 @@ public class ReportsClient {
     public PlatformTrendsReportsResponse platformTrends(
             PlatformTrendsReportsRequest request, RequestOptions requestOptions) {
         return this.rawClient.platformTrends(request, requestOptions).body();
+    }
+
+    /**
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     */
+    public BuildReportsResponse build(String metric) {
+        return this.rawClient.build(metric).body();
+    }
+
+    /**
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     */
+    public BuildReportsResponse build(String metric, RequestOptions requestOptions) {
+        return this.rawClient.build(metric, requestOptions).body();
+    }
+
+    /**
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     */
+    public BuildReportsResponse build(String metric, BuildReportsRequest request) {
+        return this.rawClient.build(metric, request).body();
+    }
+
+    /**
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     */
+    public BuildReportsResponse build(String metric, BuildReportsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.build(metric, request, requestOptions).body();
     }
 }

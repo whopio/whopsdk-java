@@ -83,12 +83,11 @@ import com.whop.api.resources.stats.cohorts.types.BuildCohortsResponse;
 
 Whop whop = Whop.of(WhopApiClient.builder().token(apiKey).build());
 BuildCohortsRequest request = BuildCohortsRequest.builder()
-        .metrics("<metrics>")
         .anchor("<anchor>")
         .interval(BuildCohortsRequestInterval.DAY)
         .build();
 
-try (LiveStream<BuildCohortsResponse> answers = whop.stats().cohorts().watchBuild(request)) {
+try (LiveStream<BuildCohortsResponse> answers = whop.stats().cohorts().watchBuild("<metric>", request)) {
     for (BuildCohortsResponse answer : answers) {
         System.out.println(answer);
     }

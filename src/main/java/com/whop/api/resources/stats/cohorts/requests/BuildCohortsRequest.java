@@ -23,7 +23,7 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = BuildCohortsRequest.Builder.class)
 public final class BuildCohortsRequest {
-    private final String metrics;
+    private final Optional<String> additionalMetrics;
 
     private final Optional<BuildCohortsRequestMode> mode;
 
@@ -46,7 +46,7 @@ public final class BuildCohortsRequest {
     private final Map<String, Object> additionalProperties;
 
     private BuildCohortsRequest(
-            String metrics,
+            Optional<String> additionalMetrics,
             Optional<BuildCohortsRequestMode> mode,
             Optional<String> accountId,
             Optional<String> userId,
@@ -57,7 +57,7 @@ public final class BuildCohortsRequest {
             BuildCohortsRequestInterval interval,
             Optional<String> ages,
             Map<String, Object> additionalProperties) {
-        this.metrics = metrics;
+        this.additionalMetrics = additionalMetrics;
         this.mode = mode;
         this.accountId = accountId;
         this.userId = userId;
@@ -71,20 +71,11 @@ public final class BuildCohortsRequest {
     }
 
     /**
-     * @return Comma-separated keys of 1 to 10 metrics. List the metrics with <code>GET /stats</code>.
-     * <p>| Metric | Description |
-     * | --- | --- |
-     * | <code>ad_spend_usd</code> | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
-     * | <code>gmv_usd</code> | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
-     * | <code>gross_profit_usd</code> | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-     * | <code>income_usd</code> | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-     * | <code>member_count</code> | Number of members of the account, without drafted members. By <code>metadata_key</code>, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by <code>metadata_key</code>, the number of those newest members that have at least one of the keys. |
-     * | <code>network_volume_usd</code> | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
-     * | <code>partners_payouts_usd</code> | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |</p>
+     * @return Comma-separated keys of additional metrics to read alongside <code>metric</code>. A request can read at most 10 metrics in total, including <code>metric</code>.
      */
-    @JsonProperty("metrics")
-    public String getMetrics() {
-        return metrics;
+    @JsonProperty("additional_metrics")
+    public Optional<String> getAdditionalMetrics() {
+        return additionalMetrics;
     }
 
     /**
@@ -171,7 +162,7 @@ public final class BuildCohortsRequest {
     }
 
     private boolean equalTo(BuildCohortsRequest other) {
-        return metrics.equals(other.metrics)
+        return additionalMetrics.equals(other.additionalMetrics)
                 && mode.equals(other.mode)
                 && accountId.equals(other.accountId)
                 && userId.equals(other.userId)
@@ -186,7 +177,7 @@ public final class BuildCohortsRequest {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.metrics,
+                this.additionalMetrics,
                 this.mode,
                 this.accountId,
                 this.userId,
@@ -203,26 +194,8 @@ public final class BuildCohortsRequest {
         return ObjectMappers.stringify(this);
     }
 
-    public static MetricsStage builder() {
+    public static AnchorStage builder() {
         return new Builder();
-    }
-
-    public interface MetricsStage {
-        /**
-         * <p>Comma-separated keys of 1 to 10 metrics. List the metrics with <code>GET /stats</code>.</p>
-         * <p>| Metric | Description |
-         * | --- | --- |
-         * | <code>ad_spend_usd</code> | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
-         * | <code>gmv_usd</code> | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
-         * | <code>gross_profit_usd</code> | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-         * | <code>income_usd</code> | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-         * | <code>member_count</code> | Number of members of the account, without drafted members. By <code>metadata_key</code>, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by <code>metadata_key</code>, the number of those newest members that have at least one of the keys. |
-         * | <code>network_volume_usd</code> | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
-         * | <code>partners_payouts_usd</code> | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |</p>
-         */
-        AnchorStage metrics(@NotNull String metrics);
-
-        Builder from(BuildCohortsRequest other);
     }
 
     public interface AnchorStage {
@@ -230,6 +203,8 @@ public final class BuildCohortsRequest {
          * <p>Event that puts an owner in a cohort, such as <code>first_network_volume_usd</code>. Each metric must have the anchor in <code>cohort_anchors</code>.</p>
          */
         IntervalStage anchor(@NotNull String anchor);
+
+        Builder from(BuildCohortsRequest other);
     }
 
     public interface IntervalStage {
@@ -245,6 +220,13 @@ public final class BuildCohortsRequest {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>Comma-separated keys of additional metrics to read alongside <code>metric</code>. A request can read at most 10 metrics in total, including <code>metric</code>.</p>
+         */
+        _FinalStage additionalMetrics(Optional<String> additionalMetrics);
+
+        _FinalStage additionalMetrics(String additionalMetrics);
 
         /**
          * <p>Whose figures to read. Each metric must have the mode. Defaults to <code>owner</code>, the account or user named.</p>
@@ -297,9 +279,7 @@ public final class BuildCohortsRequest {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements MetricsStage, AnchorStage, IntervalStage, _FinalStage {
-        private String metrics;
-
+    public static final class Builder implements AnchorStage, IntervalStage, _FinalStage {
         private String anchor;
 
         private BuildCohortsRequestInterval interval;
@@ -318,13 +298,15 @@ public final class BuildCohortsRequest {
 
         private Optional<BuildCohortsRequestMode> mode = Optional.empty();
 
+        private Optional<String> additionalMetrics = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(BuildCohortsRequest other) {
-            metrics(other.getMetrics());
+            additionalMetrics(other.getAdditionalMetrics());
             mode(other.getMode());
             accountId(other.getAccountId());
             userId(other.getUserId());
@@ -334,26 +316,6 @@ public final class BuildCohortsRequest {
             anchor(other.getAnchor());
             interval(other.getInterval());
             ages(other.getAges());
-            return this;
-        }
-
-        /**
-         * <p>Comma-separated keys of 1 to 10 metrics. List the metrics with <code>GET /stats</code>.</p>
-         * <p>| Metric | Description |
-         * | --- | --- |
-         * | <code>ad_spend_usd</code> | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
-         * | <code>gmv_usd</code> | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
-         * | <code>gross_profit_usd</code> | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-         * | <code>income_usd</code> | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-         * | <code>member_count</code> | Number of members of the account, without drafted members. By <code>metadata_key</code>, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by <code>metadata_key</code>, the number of those newest members that have at least one of the keys. |
-         * | <code>network_volume_usd</code> | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
-         * | <code>partners_payouts_usd</code> | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("metrics")
-        public AnchorStage metrics(@NotNull String metrics) {
-            this.metrics = Objects.requireNonNull(metrics, "metrics must not be null");
             return this;
         }
 
@@ -519,15 +481,45 @@ public final class BuildCohortsRequest {
             return this;
         }
 
+        /**
+         * <p>Comma-separated keys of additional metrics to read alongside <code>metric</code>. A request can read at most 10 metrics in total, including <code>metric</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage additionalMetrics(String additionalMetrics) {
+            this.additionalMetrics = Optional.ofNullable(additionalMetrics);
+            return this;
+        }
+
+        /**
+         * <p>Comma-separated keys of additional metrics to read alongside <code>metric</code>. A request can read at most 10 metrics in total, including <code>metric</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "additional_metrics", nulls = Nulls.SKIP)
+        public _FinalStage additionalMetrics(Optional<String> additionalMetrics) {
+            this.additionalMetrics = additionalMetrics;
+            return this;
+        }
+
         @java.lang.Override
         public BuildCohortsRequest build() {
             return new BuildCohortsRequest(
-                    metrics, mode, accountId, userId, period, from, to, anchor, interval, ages, additionalProperties);
+                    additionalMetrics,
+                    mode,
+                    accountId,
+                    userId,
+                    period,
+                    from,
+                    to,
+                    anchor,
+                    interval,
+                    ages,
+                    additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("metrics")
+            if (key.equalsIgnoreCase("additional_metrics")
                     || key.equalsIgnoreCase("mode")
                     || key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("user_id")

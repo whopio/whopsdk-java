@@ -6,6 +6,7 @@ package com.whop.api.resources.stats.reports;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.whop.api.core.ClientOptions;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.core.PathSegments;
 import com.whop.api.core.QueryStringMapper;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.RetryInterceptor;
@@ -38,172 +39,6 @@ public class AsyncRawReportsClient {
 
     public AsyncRawReportsClient(ClientOptions clientOptions) {
         this.clientOptions = clientOptions;
-    }
-
-    /**
-     * Builds a report of the metrics you name, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/time_series</code>.
-     */
-    public CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> build(BuildReportsRequest request) {
-        return build(request, null);
-    }
-
-    /**
-     * Builds a report of the metrics you name, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/time_series</code>.
-     */
-    public CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> build(
-            BuildReportsRequest request, RequestOptions requestOptions) {
-        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
-                .newBuilder()
-                .addPathSegments("stats/reports");
-        QueryStringMapper.addQueryParameter(httpUrl, "metrics", request.getMetrics(), false);
-        if (request.getMode().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "mode", request.getMode().get(), false);
-        }
-        if (request.getAccountId().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "account_id", request.getAccountId().get(), false);
-        }
-        if (request.getAccountIds().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "account_ids", request.getAccountIds().get(), false);
-        }
-        if (request.getUserId().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "user_id", request.getUserId().get(), false);
-        }
-        if (request.getPeriod().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "period", request.getPeriod().get(), false);
-        }
-        if (request.getFrom().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "from", request.getFrom().get(), false);
-        }
-        if (request.getTo().isPresent()) {
-            QueryStringMapper.addQueryParameter(httpUrl, "to", request.getTo().get(), false);
-        }
-        if (request.getCompareTo().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "compare_to", request.getCompareTo().get(), false);
-        }
-        if (request.getBreakdownBy().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "breakdown_by", request.getBreakdownBy().get(), false);
-        }
-        if (request.getBreakdownLimit().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "breakdown_limit", request.getBreakdownLimit().get(), false);
-        }
-        if (request.getWindow().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "window", request.getWindow().get(), false);
-        }
-        if (request.getAggregation().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "aggregation", request.getAggregation().get(), false);
-        }
-        if (request.getInterval().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "interval", request.getInterval().get(), false);
-        }
-        if (request.getOrder().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "order", request.getOrder().get(), false);
-        }
-        if (request.getDirection().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "direction", request.getDirection().get(), false);
-        }
-        if (request.getFirst().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "first", request.getFirst().get(), false);
-        }
-        if (request.getAfter().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "after", request.getAfter().get(), false);
-        }
-        if (requestOptions != null) {
-            requestOptions.getQueryParameters().forEach((_key, _value) -> {
-                httpUrl.addQueryParameter(_key, _value);
-            });
-        }
-        Request.Builder _requestBuilder = new Request.Builder()
-                .url(httpUrl.build())
-                .method("GET", null)
-                .headers(Headers.of(clientOptions.headers(requestOptions)))
-                .addHeader("Accept", "application/json");
-        Request okhttpRequest = _requestBuilder.build();
-        OkHttpClient client = clientOptions.httpClient();
-        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
-            client = clientOptions.httpClientWithTimeout(requestOptions);
-        }
-        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
-            okhttpRequest = okhttpRequest
-                    .newBuilder()
-                    .tag(
-                            RetryInterceptor.MaxRetriesOverride.class,
-                            new RetryInterceptor.MaxRetriesOverride(
-                                    requestOptions.getMaxRetries().get()))
-                    .build();
-        }
-        CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> future = new CompletableFuture<>();
-        RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
-        okhttpCall.enqueue(new Callback() {
-            @Override
-            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
-                try (ResponseBody responseBody = response.body()) {
-                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
-                    if (response.isSuccessful()) {
-                        future.complete(new WhopApiHttpResponse<>(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BuildReportsResponse.class),
-                                response));
-                        return;
-                    }
-                    try {
-                        switch (response.code()) {
-                            case 400:
-                                future.completeExceptionally(new BadRequestError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 401:
-                                future.completeExceptionally(new UnauthorizedError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 403:
-                                future.completeExceptionally(new ForbiddenError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                        }
-                    } catch (JsonProcessingException ignored) {
-                        // unable to map error response, throwing generic error
-                    }
-                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
-                    future.completeExceptionally(new WhopApiApiException(
-                            "Error with status code " + response.code(), response.code(), errorBody, response));
-                    return;
-                } catch (JsonProcessingException e) {
-                    future.completeExceptionally(
-                            new WhopApiException("Failed to deserialize response: " + e.getMessage(), e));
-                } catch (IOException e) {
-                    future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
-                }
-            }
-
-            @Override
-            public void onFailure(@NotNull Call call, @NotNull IOException e) {
-                future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
-            }
-        });
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                okhttpCall.cancel();
-            }
-        });
-        return future;
     }
 
     /**
@@ -488,6 +323,196 @@ public class AsyncRawReportsClient {
                             future.completeExceptionally(new BadRequestError(
                                     ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response));
                             return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new WhopApiApiException(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new WhopApiException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+            }
+        });
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                okhttpCall.cancel();
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     */
+    public CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> build(String metric) {
+        return build(metric, BuildReportsRequest.builder().build());
+    }
+
+    /**
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     */
+    public CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> build(
+            String metric, RequestOptions requestOptions) {
+        return build(metric, BuildReportsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     */
+    public CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> build(
+            String metric, BuildReportsRequest request) {
+        return build(metric, request, null);
+    }
+
+    /**
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     */
+    public CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> build(
+            String metric, BuildReportsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("stats")
+                .addPathSegment(PathSegments.validate(metric))
+                .addPathSegments("reports");
+        if (request.getAdditionalMetrics().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl,
+                    "additional_metrics",
+                    request.getAdditionalMetrics().get(),
+                    false);
+        }
+        if (request.getMode().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "mode", request.getMode().get(), false);
+        }
+        if (request.getAccountId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "account_id", request.getAccountId().get(), false);
+        }
+        if (request.getAccountIds().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "account_ids", request.getAccountIds().get(), false);
+        }
+        if (request.getUserId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "user_id", request.getUserId().get(), false);
+        }
+        if (request.getPeriod().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "period", request.getPeriod().get(), false);
+        }
+        if (request.getFrom().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "from", request.getFrom().get(), false);
+        }
+        if (request.getTo().isPresent()) {
+            QueryStringMapper.addQueryParameter(httpUrl, "to", request.getTo().get(), false);
+        }
+        if (request.getCompareTo().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "compare_to", request.getCompareTo().get(), false);
+        }
+        if (request.getBreakdownBy().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "breakdown_by", request.getBreakdownBy().get(), false);
+        }
+        if (request.getBreakdownLimit().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "breakdown_limit", request.getBreakdownLimit().get(), false);
+        }
+        if (request.getWindow().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "window", request.getWindow().get(), false);
+        }
+        if (request.getAggregation().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "aggregation", request.getAggregation().get(), false);
+        }
+        if (request.getInterval().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "interval", request.getInterval().get(), false);
+        }
+        if (request.getOrder().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "order", request.getOrder().get(), false);
+        }
+        if (request.getDirection().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "direction", request.getDirection().get(), false);
+        }
+        if (request.getFirst().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "first", request.getFirst().get(), false);
+        }
+        if (request.getAfter().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "after", request.getAfter().get(), false);
+        }
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> future = new CompletableFuture<>();
+        RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
+        okhttpCall.enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new WhopApiHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BuildReportsResponse.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 401:
+                                future.completeExceptionally(new UnauthorizedError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 403:
+                                future.completeExceptionally(new ForbiddenError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
                         }
                     } catch (JsonProcessingException ignored) {
                         // unable to map error response, throwing generic error

@@ -6,6 +6,7 @@ package com.whop.api.resources.stats.cohorts;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.whop.api.core.ClientOptions;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.core.PathSegments;
 import com.whop.api.core.QueryStringMapper;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.RetryInterceptor;
@@ -33,20 +34,29 @@ public class RawCohortsClient {
     }
 
     /**
-     * Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with <code>GET /stats</code>.
+     * Builds cohorts of the metric in the path and any <code>additional_metrics</code>. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with <code>GET /stats</code>.
      */
-    public WhopApiHttpResponse<BuildCohortsResponse> build(BuildCohortsRequest request) {
-        return build(request, null);
+    public WhopApiHttpResponse<BuildCohortsResponse> build(String metric, BuildCohortsRequest request) {
+        return build(metric, request, null);
     }
 
     /**
-     * Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with <code>GET /stats</code>.
+     * Builds cohorts of the metric in the path and any <code>additional_metrics</code>. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with <code>GET /stats</code>.
      */
-    public WhopApiHttpResponse<BuildCohortsResponse> build(BuildCohortsRequest request, RequestOptions requestOptions) {
+    public WhopApiHttpResponse<BuildCohortsResponse> build(
+            String metric, BuildCohortsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
                 .newBuilder()
-                .addPathSegments("stats/cohorts");
-        QueryStringMapper.addQueryParameter(httpUrl, "metrics", request.getMetrics(), false);
+                .addPathSegments("stats")
+                .addPathSegment(PathSegments.validate(metric))
+                .addPathSegments("cohorts");
+        if (request.getAdditionalMetrics().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl,
+                    "additional_metrics",
+                    request.getAdditionalMetrics().get(),
+                    false);
+        }
         if (request.getMode().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "mode", request.getMode().get(), false);

@@ -86,7 +86,7 @@ public final class ListStatsResponseDataItem {
     }
 
     /**
-     * @return Cohorts that <code>GET /stats/cohorts</code> builds from the metric. Empty when it builds none.
+     * @return Cohorts that <code>GET /stats/{metric}/cohorts</code> builds from the metric. Empty when it builds none.
      */
     @JsonProperty("cohort_anchors")
     public List<ListStatsResponseDataItemCohortAnchorsItem> getCohortAnchors() {
@@ -129,7 +129,7 @@ public final class ListStatsResponseDataItem {
     }
 
     /**
-     * @return Key of the metric. Pass it in <code>metrics</code>.
+     * @return Key of the metric. Pass it as <code>metric</code> in the path, or in <code>additional_metrics</code>.
      */
     @JsonProperty("key")
     public String getKey() {
@@ -235,7 +235,7 @@ public final class ListStatsResponseDataItem {
 
     public interface KeyStage {
         /**
-         * <p>Key of the metric. Pass it in <code>metrics</code>.</p>
+         * <p>Key of the metric. Pass it as <code>metric</code> in the path, or in <code>additional_metrics</code>.</p>
          */
         UnitStage key(@NotNull String key);
     }
@@ -264,7 +264,7 @@ public final class ListStatsResponseDataItem {
         _FinalStage addAllAggregations(List<ListStatsResponseDataItemAggregationsItem> aggregations);
 
         /**
-         * <p>Cohorts that <code>GET /stats/cohorts</code> builds from the metric. Empty when it builds none.</p>
+         * <p>Cohorts that <code>GET /stats/{metric}/cohorts</code> builds from the metric. Empty when it builds none.</p>
          */
         _FinalStage cohortAnchors(List<ListStatsResponseDataItemCohortAnchorsItem> cohortAnchors);
 
@@ -383,7 +383,7 @@ public final class ListStatsResponseDataItem {
         }
 
         /**
-         * <p>Key of the metric. Pass it in <code>metrics</code>.</p>
+         * <p>Key of the metric. Pass it as <code>metric</code> in the path, or in <code>additional_metrics</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -616,7 +616,7 @@ public final class ListStatsResponseDataItem {
         }
 
         /**
-         * <p>Cohorts that <code>GET /stats/cohorts</code> builds from the metric. Empty when it builds none.</p>
+         * <p>Cohorts that <code>GET /stats/{metric}/cohorts</code> builds from the metric. Empty when it builds none.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -628,7 +628,7 @@ public final class ListStatsResponseDataItem {
         }
 
         /**
-         * <p>Cohorts that <code>GET /stats/cohorts</code> builds from the metric. Empty when it builds none.</p>
+         * <p>Cohorts that <code>GET /stats/{metric}/cohorts</code> builds from the metric. Empty when it builds none.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -638,7 +638,7 @@ public final class ListStatsResponseDataItem {
         }
 
         /**
-         * <p>Cohorts that <code>GET /stats/cohorts</code> builds from the metric. Empty when it builds none.</p>
+         * <p>Cohorts that <code>GET /stats/{metric}/cohorts</code> builds from the metric. Empty when it builds none.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "cohort_anchors", nulls = Nulls.SKIP)

@@ -32,35 +32,6 @@ public class AsyncReportsClient {
     }
 
     /**
-     * Builds a report of the metrics you name, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/time_series</code>.
-     */
-    public CompletableFuture<BuildReportsResponse> build(BuildReportsRequest request) {
-        CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> rawFuture = this.rawClient.build(request);
-        CompletableFuture<BuildReportsResponse> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Builds a report of the metrics you name, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/time_series</code>.
-     */
-    public CompletableFuture<BuildReportsResponse> build(BuildReportsRequest request, RequestOptions requestOptions) {
-        CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> rawFuture =
-                this.rawClient.build(request, requestOptions);
-        CompletableFuture<BuildReportsResponse> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
      * The revenue lines charged to the businesses that the team of a partner business referred. Each row shows the commission paid to the partner business on that line. Lines that share an income source show the whole commission of that source. A team member who is not an owner sees only the referrals of their own team. While a day of the window is still being read, <code>commission</code> and <code>paid</code> are <code>null</code> on every row. A line may be missing. The days fill within minutes, so read the report again.
      */
     public CompletableFuture<PartnerRevenueLinesReportsResponse> partnerRevenueLines(
@@ -145,6 +116,65 @@ public class AsyncReportsClient {
         CompletableFuture<WhopApiHttpResponse<PlatformTrendsReportsResponse>> rawFuture =
                 this.rawClient.platformTrends(request, requestOptions);
         CompletableFuture<PlatformTrendsReportsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     */
+    public CompletableFuture<BuildReportsResponse> build(String metric) {
+        CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> rawFuture = this.rawClient.build(metric);
+        CompletableFuture<BuildReportsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     */
+    public CompletableFuture<BuildReportsResponse> build(String metric, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> rawFuture =
+                this.rawClient.build(metric, requestOptions);
+        CompletableFuture<BuildReportsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     */
+    public CompletableFuture<BuildReportsResponse> build(String metric, BuildReportsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> rawFuture = this.rawClient.build(metric, request);
+        CompletableFuture<BuildReportsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Builds a report of the metric in the path and any <code>additional_metrics</code>, with one value for each metric over the period. With <code>breakdown_by</code>, each period has one row for each value of the property, ranked by <code>order</code>. To get a value for each interval, use <code>GET /stats/{metric}/time_series</code>.
+     */
+    public CompletableFuture<BuildReportsResponse> build(
+            String metric, BuildReportsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<BuildReportsResponse>> rawFuture =
+                this.rawClient.build(metric, request, requestOptions);
+        CompletableFuture<BuildReportsResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

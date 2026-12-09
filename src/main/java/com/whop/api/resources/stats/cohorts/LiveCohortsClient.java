@@ -19,13 +19,14 @@ public class LiveCohortsClient extends CohortsClient {
     }
 
     /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
-    public LiveStream<BuildCohortsResponse> watchBuild(BuildCohortsRequest request) {
-        return watchBuild(request, LiveOptions.defaults());
+    public LiveStream<BuildCohortsResponse> watchBuild(String metric, BuildCohortsRequest request) {
+        return watchBuild(metric, request, LiveOptions.defaults());
     }
 
     /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
-    public LiveStream<BuildCohortsResponse> watchBuild(BuildCohortsRequest request, LiveOptions options) {
-        return Live.watch(clientOptions, through -> new CohortsClient(through).build(request), options);
+    public LiveStream<BuildCohortsResponse> watchBuild(
+            String metric, BuildCohortsRequest request, LiveOptions options) {
+        return Live.watch(clientOptions, through -> new CohortsClient(through).build(metric, request), options);
     }
 
     /**
@@ -33,11 +34,12 @@ public class LiveCohortsClient extends CohortsClient {
      * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
      */
     public BuildCohortsResponse waitForBuild(
+            String metric,
             BuildCohortsRequest request,
             Predicate<? super BuildCohortsResponse> until,
             Predicate<? super BuildCohortsResponse> failWhen,
             Duration timeout) {
-        return waitForBuild(request, until, failWhen, timeout, LiveOptions.defaults());
+        return waitForBuild(metric, request, until, failWhen, timeout, LiveOptions.defaults());
     }
 
     /**
@@ -45,24 +47,32 @@ public class LiveCohortsClient extends CohortsClient {
      * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
      */
     public BuildCohortsResponse waitForBuild(
+            String metric,
             BuildCohortsRequest request,
             Predicate<? super BuildCohortsResponse> until,
             Predicate<? super BuildCohortsResponse> failWhen,
             Duration timeout,
             LiveOptions options) {
         return Live.waitFor(
-                clientOptions, through -> new CohortsClient(through).build(request), until, failWhen, timeout, options);
-    }
-
-    /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
-    public LiveStream<BuildCohortsResponse> watchBuild(BuildCohortsRequest request, RequestOptions requestOptions) {
-        return watchBuild(request, requestOptions, LiveOptions.defaults());
+                clientOptions,
+                through -> new CohortsClient(through).build(metric, request),
+                until,
+                failWhen,
+                timeout,
+                options);
     }
 
     /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
     public LiveStream<BuildCohortsResponse> watchBuild(
-            BuildCohortsRequest request, RequestOptions requestOptions, LiveOptions options) {
-        return Live.watch(clientOptions, through -> new CohortsClient(through).build(request, requestOptions), options);
+            String metric, BuildCohortsRequest request, RequestOptions requestOptions) {
+        return watchBuild(metric, request, requestOptions, LiveOptions.defaults());
+    }
+
+    /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
+    public LiveStream<BuildCohortsResponse> watchBuild(
+            String metric, BuildCohortsRequest request, RequestOptions requestOptions, LiveOptions options) {
+        return Live.watch(
+                clientOptions, through -> new CohortsClient(through).build(metric, request, requestOptions), options);
     }
 
     /**
@@ -70,12 +80,13 @@ public class LiveCohortsClient extends CohortsClient {
      * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
      */
     public BuildCohortsResponse waitForBuild(
+            String metric,
             BuildCohortsRequest request,
             RequestOptions requestOptions,
             Predicate<? super BuildCohortsResponse> until,
             Predicate<? super BuildCohortsResponse> failWhen,
             Duration timeout) {
-        return waitForBuild(request, requestOptions, until, failWhen, timeout, LiveOptions.defaults());
+        return waitForBuild(metric, request, requestOptions, until, failWhen, timeout, LiveOptions.defaults());
     }
 
     /**
@@ -83,6 +94,7 @@ public class LiveCohortsClient extends CohortsClient {
      * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
      */
     public BuildCohortsResponse waitForBuild(
+            String metric,
             BuildCohortsRequest request,
             RequestOptions requestOptions,
             Predicate<? super BuildCohortsResponse> until,
@@ -91,7 +103,7 @@ public class LiveCohortsClient extends CohortsClient {
             LiveOptions options) {
         return Live.waitFor(
                 clientOptions,
-                through -> new CohortsClient(through).build(request, requestOptions),
+                through -> new CohortsClient(through).build(metric, request, requestOptions),
                 until,
                 failWhen,
                 timeout,

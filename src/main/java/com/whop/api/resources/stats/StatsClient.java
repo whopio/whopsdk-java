@@ -19,18 +19,18 @@ public class StatsClient {
 
     private final RawStatsClient rawClient;
 
-    protected final Supplier<CohortsClient> cohortsClient;
-
     protected final Supplier<ReportsClient> reportsClient;
 
     protected final Supplier<TimeSeriesClient> timeSeriesClient;
 
+    protected final Supplier<CohortsClient> cohortsClient;
+
     public StatsClient(ClientOptions clientOptions) {
         this.clientOptions = clientOptions;
         this.rawClient = new RawStatsClient(clientOptions);
-        this.cohortsClient = Suppliers.memoize(() -> new CohortsClient(clientOptions));
         this.reportsClient = Suppliers.memoize(() -> new ReportsClient(clientOptions));
         this.timeSeriesClient = Suppliers.memoize(() -> new TimeSeriesClient(clientOptions));
+        this.cohortsClient = Suppliers.memoize(() -> new CohortsClient(clientOptions));
     }
 
     /**
@@ -41,14 +41,14 @@ public class StatsClient {
     }
 
     /**
-     * Lists the metrics that <code>GET /stats/time_series</code>, <code>GET /stats/reports</code> and <code>GET /stats/cohorts</code> read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
+     * Lists the metrics that <code>GET /stats/{metric}/time_series</code>, <code>GET /stats/{metric}/reports</code> and <code>GET /stats/{metric}/cohorts</code> read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
      */
     public ListStatsResponse list() {
         return this.rawClient.list().body();
     }
 
     /**
-     * Lists the metrics that <code>GET /stats/time_series</code>, <code>GET /stats/reports</code> and <code>GET /stats/cohorts</code> read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
+     * Lists the metrics that <code>GET /stats/{metric}/time_series</code>, <code>GET /stats/{metric}/reports</code> and <code>GET /stats/{metric}/cohorts</code> read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
      */
     public ListStatsResponse list(RequestOptions requestOptions) {
         return this.rawClient.list(requestOptions).body();
@@ -68,15 +68,15 @@ public class StatsClient {
         return this.rawClient.retrieve(metric, request, requestOptions).body();
     }
 
-    public CohortsClient cohorts() {
-        return this.cohortsClient.get();
-    }
-
     public ReportsClient reports() {
         return this.reportsClient.get();
     }
 
     public TimeSeriesClient timeSeries() {
         return this.timeSeriesClient.get();
+    }
+
+    public CohortsClient cohorts() {
+        return this.cohortsClient.get();
     }
 }

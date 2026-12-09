@@ -21,13 +21,13 @@ public class LiveReportsClient extends ReportsClient {
     }
 
     /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
-    public LiveStream<BuildReportsResponse> watchBuild(BuildReportsRequest request) {
-        return watchBuild(request, LiveOptions.defaults());
+    public LiveStream<BuildReportsResponse> watchBuild(String metric) {
+        return watchBuild(metric, LiveOptions.defaults());
     }
 
     /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
-    public LiveStream<BuildReportsResponse> watchBuild(BuildReportsRequest request, LiveOptions options) {
-        return Live.watch(clientOptions, through -> new ReportsClient(through).build(request), options);
+    public LiveStream<BuildReportsResponse> watchBuild(String metric, LiveOptions options) {
+        return Live.watch(clientOptions, through -> new ReportsClient(through).build(metric), options);
     }
 
     /**
@@ -35,11 +35,93 @@ public class LiveReportsClient extends ReportsClient {
      * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
      */
     public BuildReportsResponse waitForBuild(
+            String metric,
+            Predicate<? super BuildReportsResponse> until,
+            Predicate<? super BuildReportsResponse> failWhen,
+            Duration timeout) {
+        return waitForBuild(metric, until, failWhen, timeout, LiveOptions.defaults());
+    }
+
+    /**
+     * The first of {@code build}'s answers that {@code until} accepts, the current one included. {@code
+     * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
+     */
+    public BuildReportsResponse waitForBuild(
+            String metric,
+            Predicate<? super BuildReportsResponse> until,
+            Predicate<? super BuildReportsResponse> failWhen,
+            Duration timeout,
+            LiveOptions options) {
+        return Live.waitFor(
+                clientOptions, through -> new ReportsClient(through).build(metric), until, failWhen, timeout, options);
+    }
+
+    /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
+    public LiveStream<BuildReportsResponse> watchBuild(String metric, RequestOptions requestOptions) {
+        return watchBuild(metric, requestOptions, LiveOptions.defaults());
+    }
+
+    /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
+    public LiveStream<BuildReportsResponse> watchBuild(
+            String metric, RequestOptions requestOptions, LiveOptions options) {
+        return Live.watch(clientOptions, through -> new ReportsClient(through).build(metric, requestOptions), options);
+    }
+
+    /**
+     * The first of {@code build}'s answers that {@code until} accepts, the current one included. {@code
+     * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
+     */
+    public BuildReportsResponse waitForBuild(
+            String metric,
+            RequestOptions requestOptions,
+            Predicate<? super BuildReportsResponse> until,
+            Predicate<? super BuildReportsResponse> failWhen,
+            Duration timeout) {
+        return waitForBuild(metric, requestOptions, until, failWhen, timeout, LiveOptions.defaults());
+    }
+
+    /**
+     * The first of {@code build}'s answers that {@code until} accepts, the current one included. {@code
+     * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
+     */
+    public BuildReportsResponse waitForBuild(
+            String metric,
+            RequestOptions requestOptions,
+            Predicate<? super BuildReportsResponse> until,
+            Predicate<? super BuildReportsResponse> failWhen,
+            Duration timeout,
+            LiveOptions options) {
+        return Live.waitFor(
+                clientOptions,
+                through -> new ReportsClient(through).build(metric, requestOptions),
+                until,
+                failWhen,
+                timeout,
+                options);
+    }
+
+    /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
+    public LiveStream<BuildReportsResponse> watchBuild(String metric, BuildReportsRequest request) {
+        return watchBuild(metric, request, LiveOptions.defaults());
+    }
+
+    /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
+    public LiveStream<BuildReportsResponse> watchBuild(
+            String metric, BuildReportsRequest request, LiveOptions options) {
+        return Live.watch(clientOptions, through -> new ReportsClient(through).build(metric, request), options);
+    }
+
+    /**
+     * The first of {@code build}'s answers that {@code until} accepts, the current one included. {@code
+     * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
+     */
+    public BuildReportsResponse waitForBuild(
+            String metric,
             BuildReportsRequest request,
             Predicate<? super BuildReportsResponse> until,
             Predicate<? super BuildReportsResponse> failWhen,
             Duration timeout) {
-        return waitForBuild(request, until, failWhen, timeout, LiveOptions.defaults());
+        return waitForBuild(metric, request, until, failWhen, timeout, LiveOptions.defaults());
     }
 
     /**
@@ -47,24 +129,32 @@ public class LiveReportsClient extends ReportsClient {
      * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
      */
     public BuildReportsResponse waitForBuild(
+            String metric,
             BuildReportsRequest request,
             Predicate<? super BuildReportsResponse> until,
             Predicate<? super BuildReportsResponse> failWhen,
             Duration timeout,
             LiveOptions options) {
         return Live.waitFor(
-                clientOptions, through -> new ReportsClient(through).build(request), until, failWhen, timeout, options);
-    }
-
-    /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
-    public LiveStream<BuildReportsResponse> watchBuild(BuildReportsRequest request, RequestOptions requestOptions) {
-        return watchBuild(request, requestOptions, LiveOptions.defaults());
+                clientOptions,
+                through -> new ReportsClient(through).build(metric, request),
+                until,
+                failWhen,
+                timeout,
+                options);
     }
 
     /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
     public LiveStream<BuildReportsResponse> watchBuild(
-            BuildReportsRequest request, RequestOptions requestOptions, LiveOptions options) {
-        return Live.watch(clientOptions, through -> new ReportsClient(through).build(request, requestOptions), options);
+            String metric, BuildReportsRequest request, RequestOptions requestOptions) {
+        return watchBuild(metric, request, requestOptions, LiveOptions.defaults());
+    }
+
+    /** {@code build}'s answer now and each time it changes; see {@link LiveStream}. */
+    public LiveStream<BuildReportsResponse> watchBuild(
+            String metric, BuildReportsRequest request, RequestOptions requestOptions, LiveOptions options) {
+        return Live.watch(
+                clientOptions, through -> new ReportsClient(through).build(metric, request, requestOptions), options);
     }
 
     /**
@@ -72,12 +162,13 @@ public class LiveReportsClient extends ReportsClient {
      * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
      */
     public BuildReportsResponse waitForBuild(
+            String metric,
             BuildReportsRequest request,
             RequestOptions requestOptions,
             Predicate<? super BuildReportsResponse> until,
             Predicate<? super BuildReportsResponse> failWhen,
             Duration timeout) {
-        return waitForBuild(request, requestOptions, until, failWhen, timeout, LiveOptions.defaults());
+        return waitForBuild(metric, request, requestOptions, until, failWhen, timeout, LiveOptions.defaults());
     }
 
     /**
@@ -85,6 +176,7 @@ public class LiveReportsClient extends ReportsClient {
      * failWhen} is checked first, and a null {@code timeout} waits indefinitely; see {@link Live#waitFor}.
      */
     public BuildReportsResponse waitForBuild(
+            String metric,
             BuildReportsRequest request,
             RequestOptions requestOptions,
             Predicate<? super BuildReportsResponse> until,
@@ -93,7 +185,7 @@ public class LiveReportsClient extends ReportsClient {
             LiveOptions options) {
         return Live.waitFor(
                 clientOptions,
-                through -> new ReportsClient(through).build(request, requestOptions),
+                through -> new ReportsClient(through).build(metric, request, requestOptions),
                 until,
                 failWhen,
                 timeout,

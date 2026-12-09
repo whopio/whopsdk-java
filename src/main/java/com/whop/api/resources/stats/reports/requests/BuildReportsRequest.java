@@ -20,12 +20,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = BuildReportsRequest.Builder.class)
 public final class BuildReportsRequest {
-    private final String metrics;
+    private final Optional<String> additionalMetrics;
 
     private final Optional<BuildReportsRequestMode> mode;
 
@@ -64,7 +63,7 @@ public final class BuildReportsRequest {
     private final Map<String, Object> additionalProperties;
 
     private BuildReportsRequest(
-            String metrics,
+            Optional<String> additionalMetrics,
             Optional<BuildReportsRequestMode> mode,
             Optional<String> accountId,
             Optional<String> accountIds,
@@ -83,7 +82,7 @@ public final class BuildReportsRequest {
             Optional<Integer> first,
             Optional<String> after,
             Map<String, Object> additionalProperties) {
-        this.metrics = metrics;
+        this.additionalMetrics = additionalMetrics;
         this.mode = mode;
         this.accountId = accountId;
         this.accountIds = accountIds;
@@ -105,20 +104,11 @@ public final class BuildReportsRequest {
     }
 
     /**
-     * @return Comma-separated keys of 1 to 10 metrics. List the metrics with <code>GET /stats</code>.
-     * <p>| Metric | Description |
-     * | --- | --- |
-     * | <code>ad_spend_usd</code> | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
-     * | <code>gmv_usd</code> | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
-     * | <code>gross_profit_usd</code> | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-     * | <code>income_usd</code> | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-     * | <code>member_count</code> | Number of members of the account, without drafted members. By <code>metadata_key</code>, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by <code>metadata_key</code>, the number of those newest members that have at least one of the keys. |
-     * | <code>network_volume_usd</code> | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
-     * | <code>partners_payouts_usd</code> | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |</p>
+     * @return Comma-separated keys of additional metrics to read alongside <code>metric</code>. A request can read at most 10 metrics in total, including <code>metric</code>.
      */
-    @JsonProperty("metrics")
-    public String getMetrics() {
-        return metrics;
+    @JsonProperty("additional_metrics")
+    public Optional<String> getAdditionalMetrics() {
+        return additionalMetrics;
     }
 
     /**
@@ -241,7 +231,7 @@ public final class BuildReportsRequest {
     }
 
     /**
-     * @return Metric that ranks the rows, by its value in the first period. Defaults to the first metric.
+     * @return Metric that ranks the rows, by its value in the first period. Defaults to the path metric.
      */
     @JsonProperty("order")
     public Optional<String> getOrder() {
@@ -284,7 +274,7 @@ public final class BuildReportsRequest {
     }
 
     private boolean equalTo(BuildReportsRequest other) {
-        return metrics.equals(other.metrics)
+        return additionalMetrics.equals(other.additionalMetrics)
                 && mode.equals(other.mode)
                 && accountId.equals(other.accountId)
                 && accountIds.equals(other.accountIds)
@@ -307,7 +297,7 @@ public final class BuildReportsRequest {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.metrics,
+                this.additionalMetrics,
                 this.mode,
                 this.accountId,
                 this.accountIds,
@@ -332,215 +322,54 @@ public final class BuildReportsRequest {
         return ObjectMappers.stringify(this);
     }
 
-    public static MetricsStage builder() {
+    public static Builder builder() {
         return new Builder();
     }
 
-    public interface MetricsStage {
-        /**
-         * <p>Comma-separated keys of 1 to 10 metrics. List the metrics with <code>GET /stats</code>.</p>
-         * <p>| Metric | Description |
-         * | --- | --- |
-         * | <code>ad_spend_usd</code> | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
-         * | <code>gmv_usd</code> | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
-         * | <code>gross_profit_usd</code> | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-         * | <code>income_usd</code> | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-         * | <code>member_count</code> | Number of members of the account, without drafted members. By <code>metadata_key</code>, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by <code>metadata_key</code>, the number of those newest members that have at least one of the keys. |
-         * | <code>network_volume_usd</code> | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
-         * | <code>partners_payouts_usd</code> | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |</p>
-         */
-        _FinalStage metrics(@NotNull String metrics);
-
-        Builder from(BuildReportsRequest other);
-    }
-
-    public interface _FinalStage {
-        BuildReportsRequest build();
-
-        _FinalStage additionalProperty(String key, Object value);
-
-        _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-
-        /**
-         * <p>Whose figures to read. Each metric must have the mode. Defaults to <code>owner</code>, the account or user named.</p>
-         */
-        _FinalStage mode(Optional<BuildReportsRequestMode> mode);
-
-        _FinalStage mode(BuildReportsRequestMode mode);
-
-        /**
-         * <p>Account to read, prefixed <code>biz_</code>. Defaults to the account of your credential.</p>
-         */
-        _FinalStage accountId(Optional<String> accountId);
-
-        _FinalStage accountId(String accountId);
-
-        /**
-         * <p>Comma-separated accounts to read together, 1 to 50, each prefixed <code>biz_</code>. Use it in place of <code>account_id</code>.</p>
-         */
-        _FinalStage accountIds(Optional<String> accountIds);
-
-        _FinalStage accountIds(String accountIds);
-
-        /**
-         * <p>User to read, prefixed <code>user_</code>, for a metric that measures a user. Use it in place of <code>account_id</code>.</p>
-         */
-        _FinalStage userId(Optional<String> userId);
-
-        _FinalStage userId(String userId);
-
-        /**
-         * <p>Period to read, up to now. Use a number of days such as <code>30d</code>, or <code>mtd</code>, <code>qtd</code> or <code>ytd</code>. Defaults to <code>30d</code>.</p>
-         */
-        _FinalStage period(Optional<String> period);
-
-        _FinalStage period(String period);
-
-        /**
-         * <p>Start of the period, as an ISO 8601 date or timestamp. Use it with <code>to</code> in place of <code>period</code>.</p>
-         */
-        _FinalStage from(Optional<String> from);
-
-        _FinalStage from(String from);
-
-        /**
-         * <p>End of the period, as an ISO 8601 date or timestamp. The period stops before this time.</p>
-         */
-        _FinalStage to(Optional<String> to);
-
-        _FinalStage to(String to);
-
-        /**
-         * <p>Adds a second period. <code>previous_period</code> is the period of the same length before. <code>previous_year</code> is the same period one year before.</p>
-         */
-        _FinalStage compareTo(Optional<BuildReportsRequestCompareTo> compareTo);
-
-        _FinalStage compareTo(BuildReportsRequestCompareTo compareTo);
-
-        /**
-         * <p>Property that splits the answer into one row for each value, such as <code>source</code>. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.</p>
-         * <p>| Property | Description |
-         * | --- | --- |
-         * | <code>account</code> | Business that the figures came from, prefixed <code>biz_</code>. Figures of users, and figures that came from no business, have no account. |
-         * | <code>account_country</code> | Country of the account. |
-         * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
-         * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
-         * | <code>customer_country</code> | Country of the customer who paid. |
-         * | <code>daily_budget_band</code> | Band of the daily budget of the ad campaign that spent, in US dollars, such as <code>100_250</code> or <code>no_daily_budget</code>. |
-         * | <code>industry_type</code> | Industry type of the account. Each industry type is in one business type. |
-         * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
-         * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
-         * | <code>product_category</code> | Category of the product that was sold. |
-         * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
-         * | <code>status</code> | Status of the records a metric counts, such as <code>pending</code> or <code>completed</code>. |
-         * | <code>tier</code> | Partner tier of a payout: <code>first</code>, <code>second</code>, <code>blueprint</code> or <code>deal_participants</code>. |</p>
-         */
-        _FinalStage breakdownBy(Optional<String> breakdownBy);
-
-        _FinalStage breakdownBy(String breakdownBy);
-
-        /**
-         * <p>With <code>breakdown_by</code>, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a <code>null</code> <code>id</code>. Takes one metric and no <code>compare_to</code>.</p>
-         */
-        _FinalStage breakdownLimit(Optional<Integer> breakdownLimit);
-
-        _FinalStage breakdownLimit(Integer breakdownLimit);
-
-        /**
-         * <p>Trailing span that each value includes, such as <code>30d</code>. Each metric must have the window.</p>
-         */
-        _FinalStage window(Optional<String> window);
-
-        _FinalStage window(String window);
-
-        /**
-         * <p>How each metric becomes one value over the period. Defaults to the first aggregation of each metric.</p>
-         */
-        _FinalStage aggregation(Optional<BuildReportsRequestAggregation> aggregation);
-
-        _FinalStage aggregation(BuildReportsRequestAggregation aggregation);
-
-        /**
-         * <p>Interval that <code>aggregation=average</code> divides by, such as <code>day</code>. Required with <code>average</code>. Not used with other aggregations.</p>
-         */
-        _FinalStage interval(Optional<String> interval);
-
-        _FinalStage interval(String interval);
-
-        /**
-         * <p>Metric that ranks the rows, by its value in the first period. Defaults to the first metric.</p>
-         */
-        _FinalStage order(Optional<String> order);
-
-        _FinalStage order(String order);
-
-        /**
-         * <p>Direction of the ranking. Defaults to <code>desc</code>.</p>
-         */
-        _FinalStage direction(Optional<BuildReportsRequestDirection> direction);
-
-        _FinalStage direction(BuildReportsRequestDirection direction);
-
-        /**
-         * <p>Number of results to return from the start of the range.</p>
-         */
-        _FinalStage first(Optional<Integer> first);
-
-        _FinalStage first(Integer first);
-
-        /**
-         * <p>Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.</p>
-         */
-        _FinalStage after(Optional<String> after);
-
-        _FinalStage after(String after);
-    }
-
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements MetricsStage, _FinalStage {
-        private String metrics;
+    public static final class Builder {
+        private Optional<String> additionalMetrics = Optional.empty();
 
-        private Optional<String> after = Optional.empty();
-
-        private Optional<Integer> first = Optional.empty();
-
-        private Optional<BuildReportsRequestDirection> direction = Optional.empty();
-
-        private Optional<String> order = Optional.empty();
-
-        private Optional<String> interval = Optional.empty();
-
-        private Optional<BuildReportsRequestAggregation> aggregation = Optional.empty();
-
-        private Optional<String> window = Optional.empty();
-
-        private Optional<Integer> breakdownLimit = Optional.empty();
-
-        private Optional<String> breakdownBy = Optional.empty();
-
-        private Optional<BuildReportsRequestCompareTo> compareTo = Optional.empty();
-
-        private Optional<String> to = Optional.empty();
-
-        private Optional<String> from = Optional.empty();
-
-        private Optional<String> period = Optional.empty();
-
-        private Optional<String> userId = Optional.empty();
-
-        private Optional<String> accountIds = Optional.empty();
+        private Optional<BuildReportsRequestMode> mode = Optional.empty();
 
         private Optional<String> accountId = Optional.empty();
 
-        private Optional<BuildReportsRequestMode> mode = Optional.empty();
+        private Optional<String> accountIds = Optional.empty();
+
+        private Optional<String> userId = Optional.empty();
+
+        private Optional<String> period = Optional.empty();
+
+        private Optional<String> from = Optional.empty();
+
+        private Optional<String> to = Optional.empty();
+
+        private Optional<BuildReportsRequestCompareTo> compareTo = Optional.empty();
+
+        private Optional<String> breakdownBy = Optional.empty();
+
+        private Optional<Integer> breakdownLimit = Optional.empty();
+
+        private Optional<String> window = Optional.empty();
+
+        private Optional<BuildReportsRequestAggregation> aggregation = Optional.empty();
+
+        private Optional<String> interval = Optional.empty();
+
+        private Optional<String> order = Optional.empty();
+
+        private Optional<BuildReportsRequestDirection> direction = Optional.empty();
+
+        private Optional<Integer> first = Optional.empty();
+
+        private Optional<String> after = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
-        @java.lang.Override
         public Builder from(BuildReportsRequest other) {
-            metrics(other.getMetrics());
+            additionalMetrics(other.getAdditionalMetrics());
             mode(other.getMode());
             accountId(other.getAccountId());
             accountIds(other.getAccountIds());
@@ -562,399 +391,275 @@ public final class BuildReportsRequest {
         }
 
         /**
-         * <p>Comma-separated keys of 1 to 10 metrics. List the metrics with <code>GET /stats</code>.</p>
-         * <p>| Metric | Description |
-         * | --- | --- |
-         * | <code>ad_spend_usd</code> | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
-         * | <code>gmv_usd</code> | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
-         * | <code>gross_profit_usd</code> | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-         * | <code>income_usd</code> | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
-         * | <code>member_count</code> | Number of members of the account, without drafted members. By <code>metadata_key</code>, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by <code>metadata_key</code>, the number of those newest members that have at least one of the keys. |
-         * | <code>network_volume_usd</code> | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
-         * | <code>partners_payouts_usd</code> | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
+         * <p>Comma-separated keys of additional metrics to read alongside <code>metric</code>. A request can read at most 10 metrics in total, including <code>metric</code>.</p>
          */
-        @java.lang.Override
-        @JsonSetter("metrics")
-        public _FinalStage metrics(@NotNull String metrics) {
-            this.metrics = Objects.requireNonNull(metrics, "metrics must not be null");
+        @JsonSetter(value = "additional_metrics", nulls = Nulls.SKIP)
+        public Builder additionalMetrics(Optional<String> additionalMetrics) {
+            this.additionalMetrics = additionalMetrics;
             return this;
         }
 
-        /**
-         * <p>Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage after(String after) {
-            this.after = Optional.ofNullable(after);
-            return this;
-        }
-
-        /**
-         * <p>Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "after", nulls = Nulls.SKIP)
-        public _FinalStage after(Optional<String> after) {
-            this.after = after;
-            return this;
-        }
-
-        /**
-         * <p>Number of results to return from the start of the range.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage first(Integer first) {
-            this.first = Optional.ofNullable(first);
-            return this;
-        }
-
-        /**
-         * <p>Number of results to return from the start of the range.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "first", nulls = Nulls.SKIP)
-        public _FinalStage first(Optional<Integer> first) {
-            this.first = first;
-            return this;
-        }
-
-        /**
-         * <p>Direction of the ranking. Defaults to <code>desc</code>.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage direction(BuildReportsRequestDirection direction) {
-            this.direction = Optional.ofNullable(direction);
-            return this;
-        }
-
-        /**
-         * <p>Direction of the ranking. Defaults to <code>desc</code>.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "direction", nulls = Nulls.SKIP)
-        public _FinalStage direction(Optional<BuildReportsRequestDirection> direction) {
-            this.direction = direction;
-            return this;
-        }
-
-        /**
-         * <p>Metric that ranks the rows, by its value in the first period. Defaults to the first metric.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage order(String order) {
-            this.order = Optional.ofNullable(order);
-            return this;
-        }
-
-        /**
-         * <p>Metric that ranks the rows, by its value in the first period. Defaults to the first metric.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "order", nulls = Nulls.SKIP)
-        public _FinalStage order(Optional<String> order) {
-            this.order = order;
-            return this;
-        }
-
-        /**
-         * <p>Interval that <code>aggregation=average</code> divides by, such as <code>day</code>. Required with <code>average</code>. Not used with other aggregations.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage interval(String interval) {
-            this.interval = Optional.ofNullable(interval);
-            return this;
-        }
-
-        /**
-         * <p>Interval that <code>aggregation=average</code> divides by, such as <code>day</code>. Required with <code>average</code>. Not used with other aggregations.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "interval", nulls = Nulls.SKIP)
-        public _FinalStage interval(Optional<String> interval) {
-            this.interval = interval;
-            return this;
-        }
-
-        /**
-         * <p>How each metric becomes one value over the period. Defaults to the first aggregation of each metric.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage aggregation(BuildReportsRequestAggregation aggregation) {
-            this.aggregation = Optional.ofNullable(aggregation);
-            return this;
-        }
-
-        /**
-         * <p>How each metric becomes one value over the period. Defaults to the first aggregation of each metric.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "aggregation", nulls = Nulls.SKIP)
-        public _FinalStage aggregation(Optional<BuildReportsRequestAggregation> aggregation) {
-            this.aggregation = aggregation;
-            return this;
-        }
-
-        /**
-         * <p>Trailing span that each value includes, such as <code>30d</code>. Each metric must have the window.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage window(String window) {
-            this.window = Optional.ofNullable(window);
-            return this;
-        }
-
-        /**
-         * <p>Trailing span that each value includes, such as <code>30d</code>. Each metric must have the window.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "window", nulls = Nulls.SKIP)
-        public _FinalStage window(Optional<String> window) {
-            this.window = window;
-            return this;
-        }
-
-        /**
-         * <p>With <code>breakdown_by</code>, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a <code>null</code> <code>id</code>. Takes one metric and no <code>compare_to</code>.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage breakdownLimit(Integer breakdownLimit) {
-            this.breakdownLimit = Optional.ofNullable(breakdownLimit);
-            return this;
-        }
-
-        /**
-         * <p>With <code>breakdown_by</code>, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a <code>null</code> <code>id</code>. Takes one metric and no <code>compare_to</code>.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "breakdown_limit", nulls = Nulls.SKIP)
-        public _FinalStage breakdownLimit(Optional<Integer> breakdownLimit) {
-            this.breakdownLimit = breakdownLimit;
-            return this;
-        }
-
-        /**
-         * <p>Property that splits the answer into one row for each value, such as <code>source</code>. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.</p>
-         * <p>| Property | Description |
-         * | --- | --- |
-         * | <code>account</code> | Business that the figures came from, prefixed <code>biz_</code>. Figures of users, and figures that came from no business, have no account. |
-         * | <code>account_country</code> | Country of the account. |
-         * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
-         * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
-         * | <code>customer_country</code> | Country of the customer who paid. |
-         * | <code>daily_budget_band</code> | Band of the daily budget of the ad campaign that spent, in US dollars, such as <code>100_250</code> or <code>no_daily_budget</code>. |
-         * | <code>industry_type</code> | Industry type of the account. Each industry type is in one business type. |
-         * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
-         * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
-         * | <code>product_category</code> | Category of the product that was sold. |
-         * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
-         * | <code>status</code> | Status of the records a metric counts, such as <code>pending</code> or <code>completed</code>. |
-         * | <code>tier</code> | Partner tier of a payout: <code>first</code>, <code>second</code>, <code>blueprint</code> or <code>deal_participants</code>. |</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage breakdownBy(String breakdownBy) {
-            this.breakdownBy = Optional.ofNullable(breakdownBy);
-            return this;
-        }
-
-        /**
-         * <p>Property that splits the answer into one row for each value, such as <code>source</code>. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.</p>
-         * <p>| Property | Description |
-         * | --- | --- |
-         * | <code>account</code> | Business that the figures came from, prefixed <code>biz_</code>. Figures of users, and figures that came from no business, have no account. |
-         * | <code>account_country</code> | Country of the account. |
-         * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
-         * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
-         * | <code>customer_country</code> | Country of the customer who paid. |
-         * | <code>daily_budget_band</code> | Band of the daily budget of the ad campaign that spent, in US dollars, such as <code>100_250</code> or <code>no_daily_budget</code>. |
-         * | <code>industry_type</code> | Industry type of the account. Each industry type is in one business type. |
-         * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
-         * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
-         * | <code>product_category</code> | Category of the product that was sold. |
-         * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
-         * | <code>status</code> | Status of the records a metric counts, such as <code>pending</code> or <code>completed</code>. |
-         * | <code>tier</code> | Partner tier of a payout: <code>first</code>, <code>second</code>, <code>blueprint</code> or <code>deal_participants</code>. |</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "breakdown_by", nulls = Nulls.SKIP)
-        public _FinalStage breakdownBy(Optional<String> breakdownBy) {
-            this.breakdownBy = breakdownBy;
-            return this;
-        }
-
-        /**
-         * <p>Adds a second period. <code>previous_period</code> is the period of the same length before. <code>previous_year</code> is the same period one year before.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage compareTo(BuildReportsRequestCompareTo compareTo) {
-            this.compareTo = Optional.ofNullable(compareTo);
-            return this;
-        }
-
-        /**
-         * <p>Adds a second period. <code>previous_period</code> is the period of the same length before. <code>previous_year</code> is the same period one year before.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "compare_to", nulls = Nulls.SKIP)
-        public _FinalStage compareTo(Optional<BuildReportsRequestCompareTo> compareTo) {
-            this.compareTo = compareTo;
-            return this;
-        }
-
-        /**
-         * <p>End of the period, as an ISO 8601 date or timestamp. The period stops before this time.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage to(String to) {
-            this.to = Optional.ofNullable(to);
-            return this;
-        }
-
-        /**
-         * <p>End of the period, as an ISO 8601 date or timestamp. The period stops before this time.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "to", nulls = Nulls.SKIP)
-        public _FinalStage to(Optional<String> to) {
-            this.to = to;
-            return this;
-        }
-
-        /**
-         * <p>Start of the period, as an ISO 8601 date or timestamp. Use it with <code>to</code> in place of <code>period</code>.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage from(String from) {
-            this.from = Optional.ofNullable(from);
-            return this;
-        }
-
-        /**
-         * <p>Start of the period, as an ISO 8601 date or timestamp. Use it with <code>to</code> in place of <code>period</code>.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "from", nulls = Nulls.SKIP)
-        public _FinalStage from(Optional<String> from) {
-            this.from = from;
-            return this;
-        }
-
-        /**
-         * <p>Period to read, up to now. Use a number of days such as <code>30d</code>, or <code>mtd</code>, <code>qtd</code> or <code>ytd</code>. Defaults to <code>30d</code>.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage period(String period) {
-            this.period = Optional.ofNullable(period);
-            return this;
-        }
-
-        /**
-         * <p>Period to read, up to now. Use a number of days such as <code>30d</code>, or <code>mtd</code>, <code>qtd</code> or <code>ytd</code>. Defaults to <code>30d</code>.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "period", nulls = Nulls.SKIP)
-        public _FinalStage period(Optional<String> period) {
-            this.period = period;
-            return this;
-        }
-
-        /**
-         * <p>User to read, prefixed <code>user_</code>, for a metric that measures a user. Use it in place of <code>account_id</code>.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage userId(String userId) {
-            this.userId = Optional.ofNullable(userId);
-            return this;
-        }
-
-        /**
-         * <p>User to read, prefixed <code>user_</code>, for a metric that measures a user. Use it in place of <code>account_id</code>.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "user_id", nulls = Nulls.SKIP)
-        public _FinalStage userId(Optional<String> userId) {
-            this.userId = userId;
-            return this;
-        }
-
-        /**
-         * <p>Comma-separated accounts to read together, 1 to 50, each prefixed <code>biz_</code>. Use it in place of <code>account_id</code>.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage accountIds(String accountIds) {
-            this.accountIds = Optional.ofNullable(accountIds);
-            return this;
-        }
-
-        /**
-         * <p>Comma-separated accounts to read together, 1 to 50, each prefixed <code>biz_</code>. Use it in place of <code>account_id</code>.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "account_ids", nulls = Nulls.SKIP)
-        public _FinalStage accountIds(Optional<String> accountIds) {
-            this.accountIds = accountIds;
-            return this;
-        }
-
-        /**
-         * <p>Account to read, prefixed <code>biz_</code>. Defaults to the account of your credential.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage accountId(String accountId) {
-            this.accountId = Optional.ofNullable(accountId);
-            return this;
-        }
-
-        /**
-         * <p>Account to read, prefixed <code>biz_</code>. Defaults to the account of your credential.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "account_id", nulls = Nulls.SKIP)
-        public _FinalStage accountId(Optional<String> accountId) {
-            this.accountId = accountId;
+        public Builder additionalMetrics(String additionalMetrics) {
+            this.additionalMetrics = Optional.ofNullable(additionalMetrics);
             return this;
         }
 
         /**
          * <p>Whose figures to read. Each metric must have the mode. Defaults to <code>owner</code>, the account or user named.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
          */
-        @java.lang.Override
-        public _FinalStage mode(BuildReportsRequestMode mode) {
+        @JsonSetter(value = "mode", nulls = Nulls.SKIP)
+        public Builder mode(Optional<BuildReportsRequestMode> mode) {
+            this.mode = mode;
+            return this;
+        }
+
+        public Builder mode(BuildReportsRequestMode mode) {
             this.mode = Optional.ofNullable(mode);
             return this;
         }
 
         /**
-         * <p>Whose figures to read. Each metric must have the mode. Defaults to <code>owner</code>, the account or user named.</p>
+         * <p>Account to read, prefixed <code>biz_</code>. Defaults to the account of your credential.</p>
          */
-        @java.lang.Override
-        @JsonSetter(value = "mode", nulls = Nulls.SKIP)
-        public _FinalStage mode(Optional<BuildReportsRequestMode> mode) {
-            this.mode = mode;
+        @JsonSetter(value = "account_id", nulls = Nulls.SKIP)
+        public Builder accountId(Optional<String> accountId) {
+            this.accountId = accountId;
             return this;
         }
 
-        @java.lang.Override
+        public Builder accountId(String accountId) {
+            this.accountId = Optional.ofNullable(accountId);
+            return this;
+        }
+
+        /**
+         * <p>Comma-separated accounts to read together, 1 to 50, each prefixed <code>biz_</code>. Use it in place of <code>account_id</code>.</p>
+         */
+        @JsonSetter(value = "account_ids", nulls = Nulls.SKIP)
+        public Builder accountIds(Optional<String> accountIds) {
+            this.accountIds = accountIds;
+            return this;
+        }
+
+        public Builder accountIds(String accountIds) {
+            this.accountIds = Optional.ofNullable(accountIds);
+            return this;
+        }
+
+        /**
+         * <p>User to read, prefixed <code>user_</code>, for a metric that measures a user. Use it in place of <code>account_id</code>.</p>
+         */
+        @JsonSetter(value = "user_id", nulls = Nulls.SKIP)
+        public Builder userId(Optional<String> userId) {
+            this.userId = userId;
+            return this;
+        }
+
+        public Builder userId(String userId) {
+            this.userId = Optional.ofNullable(userId);
+            return this;
+        }
+
+        /**
+         * <p>Period to read, up to now. Use a number of days such as <code>30d</code>, or <code>mtd</code>, <code>qtd</code> or <code>ytd</code>. Defaults to <code>30d</code>.</p>
+         */
+        @JsonSetter(value = "period", nulls = Nulls.SKIP)
+        public Builder period(Optional<String> period) {
+            this.period = period;
+            return this;
+        }
+
+        public Builder period(String period) {
+            this.period = Optional.ofNullable(period);
+            return this;
+        }
+
+        /**
+         * <p>Start of the period, as an ISO 8601 date or timestamp. Use it with <code>to</code> in place of <code>period</code>.</p>
+         */
+        @JsonSetter(value = "from", nulls = Nulls.SKIP)
+        public Builder from(Optional<String> from) {
+            this.from = from;
+            return this;
+        }
+
+        public Builder from(String from) {
+            this.from = Optional.ofNullable(from);
+            return this;
+        }
+
+        /**
+         * <p>End of the period, as an ISO 8601 date or timestamp. The period stops before this time.</p>
+         */
+        @JsonSetter(value = "to", nulls = Nulls.SKIP)
+        public Builder to(Optional<String> to) {
+            this.to = to;
+            return this;
+        }
+
+        public Builder to(String to) {
+            this.to = Optional.ofNullable(to);
+            return this;
+        }
+
+        /**
+         * <p>Adds a second period. <code>previous_period</code> is the period of the same length before. <code>previous_year</code> is the same period one year before.</p>
+         */
+        @JsonSetter(value = "compare_to", nulls = Nulls.SKIP)
+        public Builder compareTo(Optional<BuildReportsRequestCompareTo> compareTo) {
+            this.compareTo = compareTo;
+            return this;
+        }
+
+        public Builder compareTo(BuildReportsRequestCompareTo compareTo) {
+            this.compareTo = Optional.ofNullable(compareTo);
+            return this;
+        }
+
+        /**
+         * <p>Property that splits the answer into one row for each value, such as <code>source</code>. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.</p>
+         * <p>| Property | Description |
+         * | --- | --- |
+         * | <code>account</code> | Business that the figures came from, prefixed <code>biz_</code>. Figures of users, and figures that came from no business, have no account. |
+         * | <code>account_country</code> | Country of the account. |
+         * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
+         * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
+         * | <code>customer_country</code> | Country of the customer who paid. |
+         * | <code>daily_budget_band</code> | Band of the daily budget of the ad campaign that spent, in US dollars, such as <code>100_250</code> or <code>no_daily_budget</code>. |
+         * | <code>industry_type</code> | Industry type of the account. Each industry type is in one business type. |
+         * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
+         * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
+         * | <code>product_category</code> | Category of the product that was sold. |
+         * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
+         * | <code>status</code> | Status of the records a metric counts, such as <code>pending</code> or <code>completed</code>. |
+         * | <code>tier</code> | Partner tier of a payout: <code>first</code>, <code>second</code>, <code>blueprint</code> or <code>deal_participants</code>. |</p>
+         */
+        @JsonSetter(value = "breakdown_by", nulls = Nulls.SKIP)
+        public Builder breakdownBy(Optional<String> breakdownBy) {
+            this.breakdownBy = breakdownBy;
+            return this;
+        }
+
+        public Builder breakdownBy(String breakdownBy) {
+            this.breakdownBy = Optional.ofNullable(breakdownBy);
+            return this;
+        }
+
+        /**
+         * <p>With <code>breakdown_by</code>, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a <code>null</code> <code>id</code>. Takes one metric and no <code>compare_to</code>.</p>
+         */
+        @JsonSetter(value = "breakdown_limit", nulls = Nulls.SKIP)
+        public Builder breakdownLimit(Optional<Integer> breakdownLimit) {
+            this.breakdownLimit = breakdownLimit;
+            return this;
+        }
+
+        public Builder breakdownLimit(Integer breakdownLimit) {
+            this.breakdownLimit = Optional.ofNullable(breakdownLimit);
+            return this;
+        }
+
+        /**
+         * <p>Trailing span that each value includes, such as <code>30d</code>. Each metric must have the window.</p>
+         */
+        @JsonSetter(value = "window", nulls = Nulls.SKIP)
+        public Builder window(Optional<String> window) {
+            this.window = window;
+            return this;
+        }
+
+        public Builder window(String window) {
+            this.window = Optional.ofNullable(window);
+            return this;
+        }
+
+        /**
+         * <p>How each metric becomes one value over the period. Defaults to the first aggregation of each metric.</p>
+         */
+        @JsonSetter(value = "aggregation", nulls = Nulls.SKIP)
+        public Builder aggregation(Optional<BuildReportsRequestAggregation> aggregation) {
+            this.aggregation = aggregation;
+            return this;
+        }
+
+        public Builder aggregation(BuildReportsRequestAggregation aggregation) {
+            this.aggregation = Optional.ofNullable(aggregation);
+            return this;
+        }
+
+        /**
+         * <p>Interval that <code>aggregation=average</code> divides by, such as <code>day</code>. Required with <code>average</code>. Not used with other aggregations.</p>
+         */
+        @JsonSetter(value = "interval", nulls = Nulls.SKIP)
+        public Builder interval(Optional<String> interval) {
+            this.interval = interval;
+            return this;
+        }
+
+        public Builder interval(String interval) {
+            this.interval = Optional.ofNullable(interval);
+            return this;
+        }
+
+        /**
+         * <p>Metric that ranks the rows, by its value in the first period. Defaults to the path metric.</p>
+         */
+        @JsonSetter(value = "order", nulls = Nulls.SKIP)
+        public Builder order(Optional<String> order) {
+            this.order = order;
+            return this;
+        }
+
+        public Builder order(String order) {
+            this.order = Optional.ofNullable(order);
+            return this;
+        }
+
+        /**
+         * <p>Direction of the ranking. Defaults to <code>desc</code>.</p>
+         */
+        @JsonSetter(value = "direction", nulls = Nulls.SKIP)
+        public Builder direction(Optional<BuildReportsRequestDirection> direction) {
+            this.direction = direction;
+            return this;
+        }
+
+        public Builder direction(BuildReportsRequestDirection direction) {
+            this.direction = Optional.ofNullable(direction);
+            return this;
+        }
+
+        /**
+         * <p>Number of results to return from the start of the range.</p>
+         */
+        @JsonSetter(value = "first", nulls = Nulls.SKIP)
+        public Builder first(Optional<Integer> first) {
+            this.first = first;
+            return this;
+        }
+
+        public Builder first(Integer first) {
+            this.first = Optional.ofNullable(first);
+            return this;
+        }
+
+        /**
+         * <p>Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.</p>
+         */
+        @JsonSetter(value = "after", nulls = Nulls.SKIP)
+        public Builder after(Optional<String> after) {
+            this.after = after;
+            return this;
+        }
+
+        public Builder after(String after) {
+            this.after = Optional.ofNullable(after);
+            return this;
+        }
+
         public BuildReportsRequest build() {
             return new BuildReportsRequest(
-                    metrics,
+                    additionalMetrics,
                     mode,
                     accountId,
                     accountIds,
@@ -977,7 +682,7 @@ public final class BuildReportsRequest {
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("metrics")
+            if (key.equalsIgnoreCase("additional_metrics")
                     || key.equalsIgnoreCase("mode")
                     || key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("account_ids")
@@ -1000,13 +705,11 @@ public final class BuildReportsRequest {
             this.additionalProperties.put(key, value);
         }
 
-        @java.lang.Override
         public Builder additionalProperty(String key, Object value) {
             this.additionalProperties.put(key, value);
             return this;
         }
 
-        @java.lang.Override
         public Builder additionalProperties(Map<String, Object> additionalProperties) {
             this.additionalProperties.putAll(additionalProperties);
             return this;

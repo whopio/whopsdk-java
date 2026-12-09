@@ -28,20 +28,6 @@ public class TimeSeriesClient {
     }
 
     /**
-     * Builds a time series of the metrics you name. Each period has one row for each interval. With <code>breakdown_by</code>, each period has one row for each interval and value of the property. To get one value for each metric over the period, use <code>GET /stats/reports</code>.
-     */
-    public BuildTimeSeriesResponse build(BuildTimeSeriesRequest request) {
-        return this.rawClient.build(request).body();
-    }
-
-    /**
-     * Builds a time series of the metrics you name. Each period has one row for each interval. With <code>breakdown_by</code>, each period has one row for each interval and value of the property. To get one value for each metric over the period, use <code>GET /stats/reports</code>.
-     */
-    public BuildTimeSeriesResponse build(BuildTimeSeriesRequest request, RequestOptions requestOptions) {
-        return this.rawClient.build(request, requestOptions).body();
-    }
-
-    /**
      * Retrieves a metric as a series of points over a time range for an account or user. For an aggregate that is not bucketed over time, use a report from <code>GET /stats/reports</code>. The <code>market_prices</code> metric and <code>mode=public</code> reads are public and require no authentication. Each metric takes its own scope: most need <code>stats:read</code>, the earnings, markup revenue and <code>platform_markup_amount</code> metrics need <code>company:balance:read</code>, <code>markup_earning_estimate</code> needs <code>company:update_child_fees</code>, <code>ad_delivery</code>, <code>ad_campaign_score</code>, <code>people</code> and <code>events</code> also accept <code>ad_campaign:read</code>, and <code>cashback</code> and <code>cashback_qualified_spend</code> also accept <code>payout:account:read</code>.
      */
     public RetrieveTimeSeriesResponse retrieve(String metric, RetrieveTimeSeriesRequest request) {
@@ -54,5 +40,19 @@ public class TimeSeriesClient {
     public RetrieveTimeSeriesResponse retrieve(
             String metric, RetrieveTimeSeriesRequest request, RequestOptions requestOptions) {
         return this.rawClient.retrieve(metric, request, requestOptions).body();
+    }
+
+    /**
+     * Builds a time series of the metric in the path and any <code>additional_metrics</code>. Each period has one row for each interval. With <code>breakdown_by</code>, each period has one row for each interval and value of the property. To get one value for each metric over the period, use <code>GET /stats/{metric}/reports</code>.
+     */
+    public BuildTimeSeriesResponse build(String metric, BuildTimeSeriesRequest request) {
+        return this.rawClient.build(metric, request).body();
+    }
+
+    /**
+     * Builds a time series of the metric in the path and any <code>additional_metrics</code>. Each period has one row for each interval. With <code>breakdown_by</code>, each period has one row for each interval and value of the property. To get one value for each metric over the period, use <code>GET /stats/{metric}/reports</code>.
+     */
+    public BuildTimeSeriesResponse build(String metric, BuildTimeSeriesRequest request, RequestOptions requestOptions) {
+        return this.rawClient.build(metric, request, requestOptions).body();
     }
 }

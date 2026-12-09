@@ -33,14 +33,14 @@ public class RawStatsClient {
     }
 
     /**
-     * Lists the metrics that <code>GET /stats/time_series</code>, <code>GET /stats/reports</code> and <code>GET /stats/cohorts</code> read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
+     * Lists the metrics that <code>GET /stats/{metric}/time_series</code>, <code>GET /stats/{metric}/reports</code> and <code>GET /stats/{metric}/cohorts</code> read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
      */
     public WhopApiHttpResponse<ListStatsResponse> list() {
         return list(null);
     }
 
     /**
-     * Lists the metrics that <code>GET /stats/time_series</code>, <code>GET /stats/reports</code> and <code>GET /stats/cohorts</code> read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
+     * Lists the metrics that <code>GET /stats/{metric}/time_series</code>, <code>GET /stats/{metric}/reports</code> and <code>GET /stats/{metric}/cohorts</code> read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
      */
     public WhopApiHttpResponse<ListStatsResponse> list(RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())

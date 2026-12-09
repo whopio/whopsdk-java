@@ -66,7 +66,7 @@ public final class StatsCohorts {
     }
 
     /**
-     * @return Each requested metric, in the order of <code>metrics</code>.
+     * @return The path metric first, then any <code>additional_metrics</code> in order.
      */
     @JsonProperty("columns")
     public List<StatsColumn> getColumns() {
@@ -162,7 +162,7 @@ public final class StatsCohorts {
         _FinalStage addAllCohorts(List<StatsCohortsCohortsItem> cohorts);
 
         /**
-         * <p>Each requested metric, in the order of <code>metrics</code>.</p>
+         * <p>The path metric first, then any <code>additional_metrics</code> in order.</p>
          */
         _FinalStage columns(List<StatsColumn> columns);
 
@@ -231,7 +231,7 @@ public final class StatsCohorts {
         }
 
         /**
-         * <p>Each requested metric, in the order of <code>metrics</code>.</p>
+         * <p>The path metric first, then any <code>additional_metrics</code> in order.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -243,7 +243,7 @@ public final class StatsCohorts {
         }
 
         /**
-         * <p>Each requested metric, in the order of <code>metrics</code>.</p>
+         * <p>The path metric first, then any <code>additional_metrics</code> in order.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -253,7 +253,7 @@ public final class StatsCohorts {
         }
 
         /**
-         * <p>Each requested metric, in the order of <code>metrics</code>.</p>
+         * <p>The path metric first, then any <code>additional_metrics</code> in order.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "columns", nulls = Nulls.SKIP)

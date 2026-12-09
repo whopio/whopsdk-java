@@ -28,10 +28,10 @@ public class AsyncCohortsClient {
     }
 
     /**
-     * Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with <code>GET /stats</code>.
+     * Builds cohorts of the metric in the path and any <code>additional_metrics</code>. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with <code>GET /stats</code>.
      */
-    public CompletableFuture<BuildCohortsResponse> build(BuildCohortsRequest request) {
-        CompletableFuture<WhopApiHttpResponse<BuildCohortsResponse>> rawFuture = this.rawClient.build(request);
+    public CompletableFuture<BuildCohortsResponse> build(String metric, BuildCohortsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<BuildCohortsResponse>> rawFuture = this.rawClient.build(metric, request);
         CompletableFuture<BuildCohortsResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
@@ -42,11 +42,12 @@ public class AsyncCohortsClient {
     }
 
     /**
-     * Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with <code>GET /stats</code>.
+     * Builds cohorts of the metric in the path and any <code>additional_metrics</code>. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with <code>GET /stats</code>.
      */
-    public CompletableFuture<BuildCohortsResponse> build(BuildCohortsRequest request, RequestOptions requestOptions) {
+    public CompletableFuture<BuildCohortsResponse> build(
+            String metric, BuildCohortsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<BuildCohortsResponse>> rawFuture =
-                this.rawClient.build(request, requestOptions);
+                this.rawClient.build(metric, request, requestOptions);
         CompletableFuture<BuildCohortsResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
