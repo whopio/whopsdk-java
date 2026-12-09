@@ -7,14 +7,8 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class RecommendedActionType {
-    public static final RecommendedActionType ADD_CANCEL_OFFER =
-            new RecommendedActionType(Value.ADD_CANCEL_OFFER, "add_cancel_offer");
-
     public static final RecommendedActionType OPTIMIZE_CHECKOUT =
             new RecommendedActionType(Value.OPTIMIZE_CHECKOUT, "optimize_checkout");
-
-    public static final RecommendedActionType CLONE_AND_AB_TEST_SITE =
-            new RecommendedActionType(Value.CLONE_AND_AB_TEST_SITE, "clone_and_ab_test_site");
 
     public static final RecommendedActionType IMPROVE_LANDING_PAGE =
             new RecommendedActionType(Value.IMPROVE_LANDING_PAGE, "improve_landing_page");
@@ -64,12 +58,8 @@ public final class RecommendedActionType {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case ADD_CANCEL_OFFER:
-                return visitor.visitAddCancelOffer();
             case OPTIMIZE_CHECKOUT:
                 return visitor.visitOptimizeCheckout();
-            case CLONE_AND_AB_TEST_SITE:
-                return visitor.visitCloneAndAbTestSite();
             case IMPROVE_LANDING_PAGE:
                 return visitor.visitImproveLandingPage();
             case CREATE_MESSAGE_AUTOMATION:
@@ -89,12 +79,8 @@ public final class RecommendedActionType {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static RecommendedActionType valueOf(String value) {
         switch (value) {
-            case "add_cancel_offer":
-                return ADD_CANCEL_OFFER;
             case "optimize_checkout":
                 return OPTIMIZE_CHECKOUT;
-            case "clone_and_ab_test_site":
-                return CLONE_AND_AB_TEST_SITE;
             case "improve_landing_page":
                 return IMPROVE_LANDING_PAGE;
             case "create_message_automation":
@@ -111,8 +97,6 @@ public final class RecommendedActionType {
     }
 
     public enum Value {
-        ADD_CANCEL_OFFER,
-
         CREATE_MESSAGE_AUTOMATION,
 
         CREATE_EMAIL_AUTOMATION,
@@ -120,8 +104,6 @@ public final class RecommendedActionType {
         IMPROVE_LANDING_PAGE,
 
         FIX_BROKEN_WEBSITE,
-
-        CLONE_AND_AB_TEST_SITE,
 
         CREATE_WEBSITE,
 
@@ -131,8 +113,6 @@ public final class RecommendedActionType {
     }
 
     public interface Visitor<T> {
-        T visitAddCancelOffer();
-
         T visitCreateMessageAutomation();
 
         T visitCreateEmailAutomation();
@@ -140,8 +120,6 @@ public final class RecommendedActionType {
         T visitImproveLandingPage();
 
         T visitFixBrokenWebsite();
-
-        T visitCloneAndAbTestSite();
 
         T visitCreateWebsite();
 
