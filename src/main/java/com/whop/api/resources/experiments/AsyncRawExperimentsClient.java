@@ -771,14 +771,14 @@ public class AsyncRawExperimentsClient {
     }
 
     /**
-     * Concludes the experiment and records required <code>findings</code>. Pass <code>winning_arm</code> to serve the winning treatment to everyone. Omit it when control won. Ended experiments cannot restart, but may be ended again to correct the winner. Requires <code>experiment:manage</code> on the owning account. Passing <code>winning_arm</code> needs Economic Intelligence on for the owning account, like activating. Ending without one does not.
+     * Concludes the experiment and records required <code>findings</code>. Pass <code>winning_arm</code> to serve the winning treatment to everyone. A treatment on an automation is published as its live version. Omit it when control won. Ended experiments cannot restart, but may be ended again to correct the winner. Requires <code>experiment:manage</code> on the owning account. Passing <code>winning_arm</code> needs Economic Intelligence on for the owning account, like activating. Ending without one does not.
      */
     public CompletableFuture<WhopApiHttpResponse<Experiment>> end(String id, EndExperimentsRequest request) {
         return end(id, request, null);
     }
 
     /**
-     * Concludes the experiment and records required <code>findings</code>. Pass <code>winning_arm</code> to serve the winning treatment to everyone. Omit it when control won. Ended experiments cannot restart, but may be ended again to correct the winner. Requires <code>experiment:manage</code> on the owning account. Passing <code>winning_arm</code> needs Economic Intelligence on for the owning account, like activating. Ending without one does not.
+     * Concludes the experiment and records required <code>findings</code>. Pass <code>winning_arm</code> to serve the winning treatment to everyone. A treatment on an automation is published as its live version. Omit it when control won. Ended experiments cannot restart, but may be ended again to correct the winner. Requires <code>experiment:manage</code> on the owning account. Passing <code>winning_arm</code> needs Economic Intelligence on for the owning account, like activating. Ending without one does not.
      */
     public CompletableFuture<WhopApiHttpResponse<Experiment>> end(
             String id, EndExperimentsRequest request, RequestOptions requestOptions) {

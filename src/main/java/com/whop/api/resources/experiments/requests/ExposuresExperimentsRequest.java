@@ -68,7 +68,7 @@ public final class ExposuresExperimentsRequest {
     }
 
     /**
-     * @return Bucketing subject: the user, account, or anonymous ID the experiment's <code>bucket_by</code> assigns on. Only the identity matching <code>bucket_by</code> is used; when it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive <code>control</code>. <code>subject[account_id]</code> also enables account-level targeting rules. Experiment ownership comes from the top-level <code>account_id</code>.
+     * @return Bucketing subject: the user, member, account, or anonymous ID the experiment's <code>bucket_by</code> assigns on. Only the identity matching <code>bucket_by</code> is used. When it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive <code>control</code>. <code>subject[account_id]</code> also enables account-level targeting rules. Experiment ownership comes from the top-level <code>account_id</code>.
      */
     @JsonProperty("subject")
     public Optional<ExposuresExperimentsRequestSubject> getSubject() {
@@ -208,7 +208,7 @@ public final class ExposuresExperimentsRequest {
         }
 
         /**
-         * <p>Bucketing subject: the user, account, or anonymous ID the experiment's <code>bucket_by</code> assigns on. Only the identity matching <code>bucket_by</code> is used; when it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive <code>control</code>. <code>subject[account_id]</code> also enables account-level targeting rules. Experiment ownership comes from the top-level <code>account_id</code>.</p>
+         * <p>Bucketing subject: the user, member, account, or anonymous ID the experiment's <code>bucket_by</code> assigns on. Only the identity matching <code>bucket_by</code> is used. When it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive <code>control</code>. <code>subject[account_id]</code> also enables account-level targeting rules. Experiment ownership comes from the top-level <code>account_id</code>.</p>
          */
         @JsonSetter(value = "subject", nulls = Nulls.SKIP)
         public Builder subject(Optional<ExposuresExperimentsRequestSubject> subject) {

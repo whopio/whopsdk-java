@@ -101,7 +101,7 @@ public final class CreateExperimentsRequest {
     }
 
     /**
-     * @return Randomization unit, and the only identity the assignment is keyed on — evaluation fails rather than falling back to another. <code>user</code> (default) uses <code>subject[user_id]</code>; <code>account</code> uses <code>subject[account_id]</code>, so every user of an account gets the same arm; <code>anonymous</code> uses the anonymous id and survives sign-in. Fixed after creation.
+     * @return Randomization unit, and the only identity the assignment is keyed on. Evaluation fails rather than falling back to another identity. <code>user</code> (default) uses <code>subject[user_id]</code>. <code>account</code> uses <code>subject[account_id]</code>, so every user of an account gets the same arm. <code>anonymous</code> uses the anonymous id and survives sign-in. <code>member</code> uses <code>subject[member_id]</code>, the member of the account the subject is, with or without a user. Fixed after creation.
      */
     @JsonProperty("bucket_by")
     public Optional<CreateExperimentsRequestBucketBy> getBucketBy() {
@@ -289,7 +289,7 @@ public final class CreateExperimentsRequest {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>Randomization unit, and the only identity the assignment is keyed on — evaluation fails rather than falling back to another. <code>user</code> (default) uses <code>subject[user_id]</code>; <code>account</code> uses <code>subject[account_id]</code>, so every user of an account gets the same arm; <code>anonymous</code> uses the anonymous id and survives sign-in. Fixed after creation.</p>
+         * <p>Randomization unit, and the only identity the assignment is keyed on. Evaluation fails rather than falling back to another identity. <code>user</code> (default) uses <code>subject[user_id]</code>. <code>account</code> uses <code>subject[account_id]</code>, so every user of an account gets the same arm. <code>anonymous</code> uses the anonymous id and survives sign-in. <code>member</code> uses <code>subject[member_id]</code>, the member of the account the subject is, with or without a user. Fixed after creation.</p>
          */
         _FinalStage bucketBy(Optional<CreateExperimentsRequestBucketBy> bucketBy);
 
@@ -665,7 +665,7 @@ public final class CreateExperimentsRequest {
         }
 
         /**
-         * <p>Randomization unit, and the only identity the assignment is keyed on — evaluation fails rather than falling back to another. <code>user</code> (default) uses <code>subject[user_id]</code>; <code>account</code> uses <code>subject[account_id]</code>, so every user of an account gets the same arm; <code>anonymous</code> uses the anonymous id and survives sign-in. Fixed after creation.</p>
+         * <p>Randomization unit, and the only identity the assignment is keyed on. Evaluation fails rather than falling back to another identity. <code>user</code> (default) uses <code>subject[user_id]</code>. <code>account</code> uses <code>subject[account_id]</code>, so every user of an account gets the same arm. <code>anonymous</code> uses the anonymous id and survives sign-in. <code>member</code> uses <code>subject[member_id]</code>, the member of the account the subject is, with or without a user. Fixed after creation.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -675,7 +675,7 @@ public final class CreateExperimentsRequest {
         }
 
         /**
-         * <p>Randomization unit, and the only identity the assignment is keyed on — evaluation fails rather than falling back to another. <code>user</code> (default) uses <code>subject[user_id]</code>; <code>account</code> uses <code>subject[account_id]</code>, so every user of an account gets the same arm; <code>anonymous</code> uses the anonymous id and survives sign-in. Fixed after creation.</p>
+         * <p>Randomization unit, and the only identity the assignment is keyed on. Evaluation fails rather than falling back to another identity. <code>user</code> (default) uses <code>subject[user_id]</code>. <code>account</code> uses <code>subject[account_id]</code>, so every user of an account gets the same arm. <code>anonymous</code> uses the anonymous id and survives sign-in. <code>member</code> uses <code>subject[member_id]</code>, the member of the account the subject is, with or without a user. Fixed after creation.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "bucket_by", nulls = Nulls.SKIP)

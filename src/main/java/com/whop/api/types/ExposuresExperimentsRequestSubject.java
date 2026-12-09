@@ -24,6 +24,8 @@ public final class ExposuresExperimentsRequestSubject {
 
     private final Optional<String> anonymousId;
 
+    private final Optional<String> memberId;
+
     private final Optional<String> userId;
 
     private final Map<String, Object> additionalProperties;
@@ -31,10 +33,12 @@ public final class ExposuresExperimentsRequestSubject {
     private ExposuresExperimentsRequestSubject(
             Optional<String> accountId,
             Optional<String> anonymousId,
+            Optional<String> memberId,
             Optional<String> userId,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
         this.anonymousId = anonymousId;
+        this.memberId = memberId;
         this.userId = userId;
         this.additionalProperties = additionalProperties;
     }
@@ -47,6 +51,11 @@ public final class ExposuresExperimentsRequestSubject {
     @JsonProperty("anonymous_id")
     public Optional<String> getAnonymousId() {
         return anonymousId;
+    }
+
+    @JsonProperty("member_id")
+    public Optional<String> getMemberId() {
+        return memberId;
     }
 
     @JsonProperty("user_id")
@@ -69,12 +78,13 @@ public final class ExposuresExperimentsRequestSubject {
     private boolean equalTo(ExposuresExperimentsRequestSubject other) {
         return accountId.equals(other.accountId)
                 && anonymousId.equals(other.anonymousId)
+                && memberId.equals(other.memberId)
                 && userId.equals(other.userId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.accountId, this.anonymousId, this.userId);
+        return Objects.hash(this.accountId, this.anonymousId, this.memberId, this.userId);
     }
 
     @java.lang.Override
@@ -92,6 +102,8 @@ public final class ExposuresExperimentsRequestSubject {
 
         private Optional<String> anonymousId = Optional.empty();
 
+        private Optional<String> memberId = Optional.empty();
+
         private Optional<String> userId = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -101,6 +113,7 @@ public final class ExposuresExperimentsRequestSubject {
         public Builder from(ExposuresExperimentsRequestSubject other) {
             accountId(other.getAccountId());
             anonymousId(other.getAnonymousId());
+            memberId(other.getMemberId());
             userId(other.getUserId());
             return this;
         }
@@ -127,6 +140,17 @@ public final class ExposuresExperimentsRequestSubject {
             return this;
         }
 
+        @JsonSetter(value = "member_id", nulls = Nulls.SKIP)
+        public Builder memberId(Optional<String> memberId) {
+            this.memberId = memberId;
+            return this;
+        }
+
+        public Builder memberId(String memberId) {
+            this.memberId = Optional.ofNullable(memberId);
+            return this;
+        }
+
         @JsonSetter(value = "user_id", nulls = Nulls.SKIP)
         public Builder userId(Optional<String> userId) {
             this.userId = userId;
@@ -139,13 +163,15 @@ public final class ExposuresExperimentsRequestSubject {
         }
 
         public ExposuresExperimentsRequestSubject build() {
-            return new ExposuresExperimentsRequestSubject(accountId, anonymousId, userId, additionalProperties);
+            return new ExposuresExperimentsRequestSubject(
+                    accountId, anonymousId, memberId, userId, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("anonymous_id")
+                    || key.equalsIgnoreCase("member_id")
                     || key.equalsIgnoreCase("user_id")) {
                 return;
             }

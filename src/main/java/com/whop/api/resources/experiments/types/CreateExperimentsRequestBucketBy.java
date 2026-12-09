@@ -16,6 +16,9 @@ public final class CreateExperimentsRequestBucketBy {
     public static final CreateExperimentsRequestBucketBy USER =
             new CreateExperimentsRequestBucketBy(Value.USER, "user");
 
+    public static final CreateExperimentsRequestBucketBy MEMBER =
+            new CreateExperimentsRequestBucketBy(Value.MEMBER, "member");
+
     private final Value value;
 
     private final String string;
@@ -55,6 +58,8 @@ public final class CreateExperimentsRequestBucketBy {
                 return visitor.visitAnonymous();
             case USER:
                 return visitor.visitUser();
+            case MEMBER:
+                return visitor.visitMember();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -70,6 +75,8 @@ public final class CreateExperimentsRequestBucketBy {
                 return ANONYMOUS;
             case "user":
                 return USER;
+            case "member":
+                return MEMBER;
             default:
                 return new CreateExperimentsRequestBucketBy(Value.UNKNOWN, value);
         }
@@ -82,6 +89,8 @@ public final class CreateExperimentsRequestBucketBy {
 
         ANONYMOUS,
 
+        MEMBER,
+
         UNKNOWN
     }
 
@@ -91,6 +100,8 @@ public final class CreateExperimentsRequestBucketBy {
         T visitAccount();
 
         T visitAnonymous();
+
+        T visitMember();
 
         T visitUnknown(String unknownType);
     }
