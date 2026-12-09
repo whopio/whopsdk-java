@@ -7,29 +7,54 @@ import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = CheckDomainsRequest.Builder.class)
 public final class CheckDomainsRequest {
+    private final Optional<Boolean> pixelAudit;
+
     private final Map<String, Object> additionalProperties;
 
-    private CheckDomainsRequest(Map<String, Object> additionalProperties) {
+    private CheckDomainsRequest(Optional<Boolean> pixelAudit, Map<String, Object> additionalProperties) {
+        this.pixelAudit = pixelAudit;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Whether to also start a new pixel audit of a site Whop has audited before. A site is audited at most once an hour, as <code>pixel.audit.next_check_at</code> shows. With <code>domain:read</code> but not <code>domain:manage</code>, the check only starts the audit.
+     */
+    @JsonProperty("pixel_audit")
+    public Optional<Boolean> getPixelAudit() {
+        return pixelAudit;
     }
 
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
-        return other instanceof CheckDomainsRequest;
+        return other instanceof CheckDomainsRequest && equalTo((CheckDomainsRequest) other);
     }
 
     @JsonAnyGetter
     public Map<String, Object> getAdditionalProperties() {
         return this.additionalProperties;
+    }
+
+    private boolean equalTo(CheckDomainsRequest other) {
+        return pixelAudit.equals(other.pixelAudit);
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+        return Objects.hash(this.pixelAudit);
     }
 
     @java.lang.Override
@@ -43,20 +68,40 @@ public final class CheckDomainsRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<Boolean> pixelAudit = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         public Builder from(CheckDomainsRequest other) {
+            pixelAudit(other.getPixelAudit());
+            return this;
+        }
+
+        /**
+         * <p>Whether to also start a new pixel audit of a site Whop has audited before. A site is audited at most once an hour, as <code>pixel.audit.next_check_at</code> shows. With <code>domain:read</code> but not <code>domain:manage</code>, the check only starts the audit.</p>
+         */
+        @JsonSetter(value = "pixel_audit", nulls = Nulls.SKIP)
+        public Builder pixelAudit(Optional<Boolean> pixelAudit) {
+            this.pixelAudit = pixelAudit;
+            return this;
+        }
+
+        public Builder pixelAudit(Boolean pixelAudit) {
+            this.pixelAudit = Optional.ofNullable(pixelAudit);
             return this;
         }
 
         public CheckDomainsRequest build() {
-            return new CheckDomainsRequest(additionalProperties);
+            return new CheckDomainsRequest(pixelAudit, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
+            if (key.equalsIgnoreCase("pixel_audit")) {
+                return;
+            }
             this.additionalProperties.put(key, value);
         }
 

@@ -37,28 +37,28 @@ public class AdCampaignsClient {
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public SyncPagingIterable<AdCampaign> list() {
         return this.rawClient.list().body();
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public SyncPagingIterable<AdCampaign> list(RequestOptions requestOptions) {
         return this.rawClient.list(requestOptions).body();
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public SyncPagingIterable<AdCampaign> list(ListAdCampaignsRequest request) {
         return this.rawClient.list(request).body();
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public SyncPagingIterable<AdCampaign> list(ListAdCampaignsRequest request, RequestOptions requestOptions) {
         return this.rawClient.list(request, requestOptions).body();

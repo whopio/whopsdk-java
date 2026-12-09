@@ -308,7 +308,7 @@ public class AsyncDomainsClient {
     }
 
     /**
-     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as <code>pixel.audit.next_check_at</code> shows. Returns the domain as saved. Retrieve it again to see the result. With <code>domain:read</code> instead of <code>domain:manage</code>, it only starts the pixel audit.
+     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With <code>pixel_audit</code>, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
      */
     public CompletableFuture<Domain> check(String id) {
         CompletableFuture<WhopApiHttpResponse<Domain>> rawFuture = this.rawClient.check(id);
@@ -322,7 +322,7 @@ public class AsyncDomainsClient {
     }
 
     /**
-     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as <code>pixel.audit.next_check_at</code> shows. Returns the domain as saved. Retrieve it again to see the result. With <code>domain:read</code> instead of <code>domain:manage</code>, it only starts the pixel audit.
+     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With <code>pixel_audit</code>, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
      */
     public CompletableFuture<Domain> check(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Domain>> rawFuture = this.rawClient.check(id, requestOptions);
@@ -336,7 +336,7 @@ public class AsyncDomainsClient {
     }
 
     /**
-     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as <code>pixel.audit.next_check_at</code> shows. Returns the domain as saved. Retrieve it again to see the result. With <code>domain:read</code> instead of <code>domain:manage</code>, it only starts the pixel audit.
+     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With <code>pixel_audit</code>, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
      */
     public CompletableFuture<Domain> check(String id, CheckDomainsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Domain>> rawFuture = this.rawClient.check(id, request);
@@ -350,7 +350,7 @@ public class AsyncDomainsClient {
     }
 
     /**
-     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as <code>pixel.audit.next_check_at</code> shows. Returns the domain as saved. Retrieve it again to see the result. With <code>domain:read</code> instead of <code>domain:manage</code>, it only starts the pixel audit.
+     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With <code>pixel_audit</code>, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
      */
     public CompletableFuture<Domain> check(String id, CheckDomainsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Domain>> rawFuture = this.rawClient.check(id, request, requestOptions);

@@ -39,7 +39,7 @@ public class AsyncAdCampaignsClient {
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public CompletableFuture<SyncPagingIterable<AdCampaign>> list() {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<AdCampaign>>> rawFuture = this.rawClient.list();
@@ -53,7 +53,7 @@ public class AsyncAdCampaignsClient {
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public CompletableFuture<SyncPagingIterable<AdCampaign>> list(RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<AdCampaign>>> rawFuture =
@@ -68,7 +68,7 @@ public class AsyncAdCampaignsClient {
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public CompletableFuture<SyncPagingIterable<AdCampaign>> list(ListAdCampaignsRequest request) {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<AdCampaign>>> rawFuture = this.rawClient.list(request);
@@ -82,7 +82,7 @@ public class AsyncAdCampaignsClient {
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public CompletableFuture<SyncPagingIterable<AdCampaign>> list(
             ListAdCampaignsRequest request, RequestOptions requestOptions) {

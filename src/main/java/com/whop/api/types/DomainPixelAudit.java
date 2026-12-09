@@ -109,7 +109,7 @@ public final class DomainPixelAudit {
     }
 
     /**
-     * @return When checking the domain can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. <code>null</code> when the next check can start one now.
+     * @return When checking the domain with <code>pixel_audit</code> can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. <code>null</code> when the next check can start one now.
      */
     @JsonIgnore
     public Optional<String> getNextCheckAt() {
@@ -283,7 +283,7 @@ public final class DomainPixelAudit {
         _FinalStage headline(Nullable<String> headline);
 
         /**
-         * <p>When checking the domain can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. <code>null</code> when the next check can start one now.</p>
+         * <p>When checking the domain with <code>pixel_audit</code> can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. <code>null</code> when the next check can start one now.</p>
          */
         _FinalStage nextCheckAt(Optional<String> nextCheckAt);
 
@@ -472,7 +472,7 @@ public final class DomainPixelAudit {
         }
 
         /**
-         * <p>When checking the domain can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. <code>null</code> when the next check can start one now.</p>
+         * <p>When checking the domain with <code>pixel_audit</code> can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. <code>null</code> when the next check can start one now.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -488,7 +488,7 @@ public final class DomainPixelAudit {
         }
 
         /**
-         * <p>When checking the domain can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. <code>null</code> when the next check can start one now.</p>
+         * <p>When checking the domain with <code>pixel_audit</code> can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. <code>null</code> when the next check can start one now.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -498,7 +498,7 @@ public final class DomainPixelAudit {
         }
 
         /**
-         * <p>When checking the domain can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. <code>null</code> when the next check can start one now.</p>
+         * <p>When checking the domain with <code>pixel_audit</code> can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. <code>null</code> when the next check can start one now.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "next_check_at", nulls = Nulls.SKIP)

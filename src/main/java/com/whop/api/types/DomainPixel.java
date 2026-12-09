@@ -39,7 +39,7 @@ public final class DomainPixel {
     }
 
     /**
-     * @return The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain starts a new one. <code>null</code> when the site has no audit, or in a list of domains.
+     * @return The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain with <code>pixel_audit</code> starts a new one. <code>null</code> when the site has no audit, or in a list of domains.
      */
     @JsonIgnore
     public Optional<DomainPixelAudit> getAudit() {
@@ -118,7 +118,7 @@ public final class DomainPixel {
         }
 
         /**
-         * <p>The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain starts a new one. <code>null</code> when the site has no audit, or in a list of domains.</p>
+         * <p>The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain with <code>pixel_audit</code> starts a new one. <code>null</code> when the site has no audit, or in a list of domains.</p>
          */
         @JsonSetter(value = "audit", nulls = Nulls.SKIP)
         public Builder audit(Optional<DomainPixelAudit> audit) {

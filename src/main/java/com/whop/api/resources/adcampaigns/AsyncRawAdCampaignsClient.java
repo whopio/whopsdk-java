@@ -58,28 +58,28 @@ public class AsyncRawAdCampaignsClient {
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<AdCampaign>>> list() {
         return list(ListAdCampaignsRequest.builder().build());
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<AdCampaign>>> list(RequestOptions requestOptions) {
         return list(ListAdCampaignsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<AdCampaign>>> list(ListAdCampaignsRequest request) {
         return list(request, null);
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<AdCampaign>>> list(
             ListAdCampaignsRequest request, RequestOptions requestOptions) {
@@ -218,6 +218,11 @@ public class AsyncRawAdCampaignsClient {
                                 return;
                             case 401:
                                 future.completeExceptionally(new UnauthorizedError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 429:
+                                future.completeExceptionally(new TooManyRequestsError(
                                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
                                         response));
                                 return;

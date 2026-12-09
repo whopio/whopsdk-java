@@ -582,28 +582,28 @@ public class RawDomainsClient {
     }
 
     /**
-     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as <code>pixel.audit.next_check_at</code> shows. Returns the domain as saved. Retrieve it again to see the result. With <code>domain:read</code> instead of <code>domain:manage</code>, it only starts the pixel audit.
+     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With <code>pixel_audit</code>, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
      */
     public WhopApiHttpResponse<Domain> check(String id) {
         return check(id, CheckDomainsRequest.builder().build());
     }
 
     /**
-     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as <code>pixel.audit.next_check_at</code> shows. Returns the domain as saved. Retrieve it again to see the result. With <code>domain:read</code> instead of <code>domain:manage</code>, it only starts the pixel audit.
+     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With <code>pixel_audit</code>, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
      */
     public WhopApiHttpResponse<Domain> check(String id, RequestOptions requestOptions) {
         return check(id, CheckDomainsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as <code>pixel.audit.next_check_at</code> shows. Returns the domain as saved. Retrieve it again to see the result. With <code>domain:read</code> instead of <code>domain:manage</code>, it only starts the pixel audit.
+     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With <code>pixel_audit</code>, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
      */
     public WhopApiHttpResponse<Domain> check(String id, CheckDomainsRequest request) {
         return check(id, request, null);
     }
 
     /**
-     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as <code>pixel.audit.next_check_at</code> shows. Returns the domain as saved. Retrieve it again to see the result. With <code>domain:read</code> instead of <code>domain:manage</code>, it only starts the pixel audit.
+     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With <code>pixel_audit</code>, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
      */
     public WhopApiHttpResponse<Domain> check(String id, CheckDomainsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
@@ -616,16 +616,22 @@ public class RawDomainsClient {
                 httpUrl.addQueryParameter(_key, _value);
             });
         }
-        Request.Builder _requestBuilder = new Request.Builder()
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(BodyProperties.merge(
+                            request, requestOptions != null ? requestOptions.getBodyProperties() : null)),
+                    MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
                 .url(httpUrl.build())
-                .method(
-                        "POST",
-                        BodyProperties.toRequestBody(
-                                requestOptions != null ? requestOptions.getBodyProperties() : null,
-                                RequestBody.create("", null)))
+                .method("POST", body)
                 .headers(Headers.of(clientOptions.headers(requestOptions)))
-                .addHeader("Accept", "application/json");
-        Request okhttpRequest = _requestBuilder.build();
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
         OkHttpClient client = clientOptions.httpClient();
         if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
             client = clientOptions.httpClientWithTimeout(requestOptions);

@@ -53,28 +53,28 @@ public class RawAdCampaignsClient {
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public WhopApiHttpResponse<SyncPagingIterable<AdCampaign>> list() {
         return list(ListAdCampaignsRequest.builder().build());
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public WhopApiHttpResponse<SyncPagingIterable<AdCampaign>> list(RequestOptions requestOptions) {
         return list(ListAdCampaignsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public WhopApiHttpResponse<SyncPagingIterable<AdCampaign>> list(ListAdCampaignsRequest request) {
         return list(request, null);
     }
 
     /**
-     * Lists the ad campaigns for an account, with stats over the requested window.
+     * Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
      */
     public WhopApiHttpResponse<SyncPagingIterable<AdCampaign>> list(
             ListAdCampaignsRequest request, RequestOptions requestOptions) {
@@ -197,6 +197,9 @@ public class RawAdCampaignsClient {
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                     case 401:
                         throw new UnauthorizedError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 429:
+                        throw new TooManyRequestsError(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                 }
             } catch (JsonProcessingException ignored) {
