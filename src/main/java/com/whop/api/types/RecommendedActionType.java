@@ -7,17 +7,32 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class RecommendedActionType {
+    public static final RecommendedActionType ADD_ORDER_BUMP =
+            new RecommendedActionType(Value.ADD_ORDER_BUMP, "add_order_bump");
+
     public static final RecommendedActionType OPTIMIZE_CHECKOUT =
             new RecommendedActionType(Value.OPTIMIZE_CHECKOUT, "optimize_checkout");
 
     public static final RecommendedActionType MAKE_CHECKOUT_ONBRAND =
             new RecommendedActionType(Value.MAKE_CHECKOUT_ONBRAND, "make_checkout_onbrand");
 
+    public static final RecommendedActionType IMPROVE_LANDING_PAGE =
+            new RecommendedActionType(Value.IMPROVE_LANDING_PAGE, "improve_landing_page");
+
+    public static final RecommendedActionType FIX_BROKEN_WEBSITE =
+            new RecommendedActionType(Value.FIX_BROKEN_WEBSITE, "fix_broken_website");
+
+    public static final RecommendedActionType ADD_SEASONAL_CAMPAIGN =
+            new RecommendedActionType(Value.ADD_SEASONAL_CAMPAIGN, "add_seasonal_campaign");
+
+    public static final RecommendedActionType CREATE_EMAIL_AUTOMATION =
+            new RecommendedActionType(Value.CREATE_EMAIL_AUTOMATION, "create_email_automation");
+
     public static final RecommendedActionType CREATE_AND_LAUNCH_AD_CAMPAIGN =
             new RecommendedActionType(Value.CREATE_AND_LAUNCH_AD_CAMPAIGN, "create_and_launch_ad_campaign");
 
-    public static final RecommendedActionType IMPROVE_LANDING_PAGE =
-            new RecommendedActionType(Value.IMPROVE_LANDING_PAGE, "improve_landing_page");
+    public static final RecommendedActionType ADD_LEAD_CAPTURE =
+            new RecommendedActionType(Value.ADD_LEAD_CAPTURE, "add_lead_capture");
 
     public static final RecommendedActionType IMPROVE_SEO = new RecommendedActionType(Value.IMPROVE_SEO, "improve_seo");
 
@@ -26,12 +41,6 @@ public final class RecommendedActionType {
 
     public static final RecommendedActionType CREATE_WEBSITE =
             new RecommendedActionType(Value.CREATE_WEBSITE, "create_website");
-
-    public static final RecommendedActionType FIX_BROKEN_WEBSITE =
-            new RecommendedActionType(Value.FIX_BROKEN_WEBSITE, "fix_broken_website");
-
-    public static final RecommendedActionType CREATE_EMAIL_AUTOMATION =
-            new RecommendedActionType(Value.CREATE_EMAIL_AUTOMATION, "create_email_automation");
 
     public static final RecommendedActionType ADD_PAYMENT_METHOD =
             new RecommendedActionType(Value.ADD_PAYMENT_METHOD, "add_payment_method");
@@ -69,24 +78,30 @@ public final class RecommendedActionType {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case ADD_ORDER_BUMP:
+                return visitor.visitAddOrderBump();
             case OPTIMIZE_CHECKOUT:
                 return visitor.visitOptimizeCheckout();
             case MAKE_CHECKOUT_ONBRAND:
                 return visitor.visitMakeCheckoutOnbrand();
-            case CREATE_AND_LAUNCH_AD_CAMPAIGN:
-                return visitor.visitCreateAndLaunchAdCampaign();
             case IMPROVE_LANDING_PAGE:
                 return visitor.visitImproveLandingPage();
+            case FIX_BROKEN_WEBSITE:
+                return visitor.visitFixBrokenWebsite();
+            case ADD_SEASONAL_CAMPAIGN:
+                return visitor.visitAddSeasonalCampaign();
+            case CREATE_EMAIL_AUTOMATION:
+                return visitor.visitCreateEmailAutomation();
+            case CREATE_AND_LAUNCH_AD_CAMPAIGN:
+                return visitor.visitCreateAndLaunchAdCampaign();
+            case ADD_LEAD_CAPTURE:
+                return visitor.visitAddLeadCapture();
             case IMPROVE_SEO:
                 return visitor.visitImproveSeo();
             case CREATE_MESSAGE_AUTOMATION:
                 return visitor.visitCreateMessageAutomation();
             case CREATE_WEBSITE:
                 return visitor.visitCreateWebsite();
-            case FIX_BROKEN_WEBSITE:
-                return visitor.visitFixBrokenWebsite();
-            case CREATE_EMAIL_AUTOMATION:
-                return visitor.visitCreateEmailAutomation();
             case ADD_PAYMENT_METHOD:
                 return visitor.visitAddPaymentMethod();
             case UNKNOWN:
@@ -98,24 +113,30 @@ public final class RecommendedActionType {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static RecommendedActionType valueOf(String value) {
         switch (value) {
+            case "add_order_bump":
+                return ADD_ORDER_BUMP;
             case "optimize_checkout":
                 return OPTIMIZE_CHECKOUT;
             case "make_checkout_onbrand":
                 return MAKE_CHECKOUT_ONBRAND;
-            case "create_and_launch_ad_campaign":
-                return CREATE_AND_LAUNCH_AD_CAMPAIGN;
             case "improve_landing_page":
                 return IMPROVE_LANDING_PAGE;
+            case "fix_broken_website":
+                return FIX_BROKEN_WEBSITE;
+            case "add_seasonal_campaign":
+                return ADD_SEASONAL_CAMPAIGN;
+            case "create_email_automation":
+                return CREATE_EMAIL_AUTOMATION;
+            case "create_and_launch_ad_campaign":
+                return CREATE_AND_LAUNCH_AD_CAMPAIGN;
+            case "add_lead_capture":
+                return ADD_LEAD_CAPTURE;
             case "improve_seo":
                 return IMPROVE_SEO;
             case "create_message_automation":
                 return CREATE_MESSAGE_AUTOMATION;
             case "create_website":
                 return CREATE_WEBSITE;
-            case "fix_broken_website":
-                return FIX_BROKEN_WEBSITE;
-            case "create_email_automation":
-                return CREATE_EMAIL_AUTOMATION;
             case "add_payment_method":
                 return ADD_PAYMENT_METHOD;
             default:
@@ -135,6 +156,12 @@ public final class RecommendedActionType {
         IMPROVE_SEO,
 
         CREATE_WEBSITE,
+
+        ADD_SEASONAL_CAMPAIGN,
+
+        ADD_ORDER_BUMP,
+
+        ADD_LEAD_CAPTURE,
 
         OPTIMIZE_CHECKOUT,
 
@@ -159,6 +186,12 @@ public final class RecommendedActionType {
         T visitImproveSeo();
 
         T visitCreateWebsite();
+
+        T visitAddSeasonalCampaign();
+
+        T visitAddOrderBump();
+
+        T visitAddLeadCapture();
 
         T visitOptimizeCheckout();
 
