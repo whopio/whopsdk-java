@@ -341,7 +341,7 @@ public final class RetrievePreferencesResponse {
     }
 
     /**
-     * @return Dispute alerts on payments up to this amount in USD are refunded automatically. Equals <code>dispute_alert_auto_refund_minimum_usd</code> until the account sets its own.
+     * @return Dispute alerts on payments under this amount in USD are refunded automatically. Equals <code>dispute_alert_auto_refund_minimum_usd</code> until the account sets its own. Set it to a whole number of dollars, no lower than <code>dispute_alert_auto_refund_minimum_usd</code>, unless Whop has locked it.
      */
     @JsonProperty("dispute_alert_auto_refund_threshold_usd")
     public int getDisputeAlertAutoRefundThresholdUsd() {
@@ -828,7 +828,7 @@ public final class RetrievePreferencesResponse {
 
     public interface DisputeAlertAutoRefundThresholdUsdStage {
         /**
-         * <p>Dispute alerts on payments up to this amount in USD are refunded automatically. Equals <code>dispute_alert_auto_refund_minimum_usd</code> until the account sets its own.</p>
+         * <p>Dispute alerts on payments under this amount in USD are refunded automatically. Equals <code>dispute_alert_auto_refund_minimum_usd</code> until the account sets its own. Set it to a whole number of dollars, no lower than <code>dispute_alert_auto_refund_minimum_usd</code>, unless Whop has locked it.</p>
          */
         DisputeFighterEnabledStage disputeAlertAutoRefundThresholdUsd(int disputeAlertAutoRefundThresholdUsd);
     }
@@ -1366,7 +1366,7 @@ public final class RetrievePreferencesResponse {
         }
 
         /**
-         * <p>Dispute alerts on payments up to this amount in USD are refunded automatically. Equals <code>dispute_alert_auto_refund_minimum_usd</code> until the account sets its own.</p>
+         * <p>Dispute alerts on payments under this amount in USD are refunded automatically. Equals <code>dispute_alert_auto_refund_minimum_usd</code> until the account sets its own. Set it to a whole number of dollars, no lower than <code>dispute_alert_auto_refund_minimum_usd</code>, unless Whop has locked it.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

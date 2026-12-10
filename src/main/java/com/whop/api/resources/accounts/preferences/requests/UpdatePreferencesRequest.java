@@ -66,6 +66,8 @@ public final class UpdatePreferencesRequest {
 
     private final Optional<UpdatePreferencesRequestCustomerTracking> customerTracking;
 
+    private final Optional<Integer> disputeAlertAutoRefundThresholdUsd;
+
     private final Optional<Boolean> disputeFighterEnabled;
 
     private final Optional<UpdatePreferencesRequestDisputeInsurance> disputeInsurance;
@@ -113,6 +115,7 @@ public final class UpdatePreferencesRequest {
             Optional<Boolean> cardsNotifications,
             Optional<Boolean> coversSubaccountNegativeBalances,
             Optional<UpdatePreferencesRequestCustomerTracking> customerTracking,
+            Optional<Integer> disputeAlertAutoRefundThresholdUsd,
             Optional<Boolean> disputeFighterEnabled,
             Optional<UpdatePreferencesRequestDisputeInsurance> disputeInsurance,
             Optional<Boolean> economicIntelligenceAutoRenew,
@@ -143,6 +146,7 @@ public final class UpdatePreferencesRequest {
         this.cardsNotifications = cardsNotifications;
         this.coversSubaccountNegativeBalances = coversSubaccountNegativeBalances;
         this.customerTracking = customerTracking;
+        this.disputeAlertAutoRefundThresholdUsd = disputeAlertAutoRefundThresholdUsd;
         this.disputeFighterEnabled = disputeFighterEnabled;
         this.disputeInsurance = disputeInsurance;
         this.economicIntelligenceAutoRenew = economicIntelligenceAutoRenew;
@@ -274,6 +278,14 @@ public final class UpdatePreferencesRequest {
             return Optional.empty();
         }
         return customerTracking;
+    }
+
+    /**
+     * @return Whop refunds dispute alerts on payments under this amount in USD automatically, before they become chargebacks. A whole number of dollars, no lower than <code>dispute_alert_auto_refund_minimum_usd</code>. Returns a <code>403</code> when Whop has locked it. Requires the <code>payment:dispute</code> scope on your API key.
+     */
+    @JsonProperty("dispute_alert_auto_refund_threshold_usd")
+    public Optional<Integer> getDisputeAlertAutoRefundThresholdUsd() {
+        return disputeAlertAutoRefundThresholdUsd;
     }
 
     /**
@@ -437,6 +449,7 @@ public final class UpdatePreferencesRequest {
                 && cardsNotifications.equals(other.cardsNotifications)
                 && coversSubaccountNegativeBalances.equals(other.coversSubaccountNegativeBalances)
                 && customerTracking.equals(other.customerTracking)
+                && disputeAlertAutoRefundThresholdUsd.equals(other.disputeAlertAutoRefundThresholdUsd)
                 && disputeFighterEnabled.equals(other.disputeFighterEnabled)
                 && disputeInsurance.equals(other.disputeInsurance)
                 && economicIntelligenceAutoRenew.equals(other.economicIntelligenceAutoRenew)
@@ -471,6 +484,7 @@ public final class UpdatePreferencesRequest {
                 this.cardsNotifications,
                 this.coversSubaccountNegativeBalances,
                 this.customerTracking,
+                this.disputeAlertAutoRefundThresholdUsd,
                 this.disputeFighterEnabled,
                 this.disputeInsurance,
                 this.economicIntelligenceAutoRenew,
@@ -529,6 +543,8 @@ public final class UpdatePreferencesRequest {
 
         private Optional<UpdatePreferencesRequestCustomerTracking> customerTracking = Optional.empty();
 
+        private Optional<Integer> disputeAlertAutoRefundThresholdUsd = Optional.empty();
+
         private Optional<Boolean> disputeFighterEnabled = Optional.empty();
 
         private Optional<UpdatePreferencesRequestDisputeInsurance> disputeInsurance = Optional.empty();
@@ -581,6 +597,7 @@ public final class UpdatePreferencesRequest {
             cardsNotifications(other.getCardsNotifications());
             coversSubaccountNegativeBalances(other.getCoversSubaccountNegativeBalances());
             customerTracking(other.getCustomerTracking());
+            disputeAlertAutoRefundThresholdUsd(other.getDisputeAlertAutoRefundThresholdUsd());
             disputeFighterEnabled(other.getDisputeFighterEnabled());
             disputeInsurance(other.getDisputeInsurance());
             economicIntelligenceAutoRenew(other.getEconomicIntelligenceAutoRenew());
@@ -807,6 +824,20 @@ public final class UpdatePreferencesRequest {
             } else {
                 this.customerTracking = Optional.of(customerTracking.get());
             }
+            return this;
+        }
+
+        /**
+         * <p>Whop refunds dispute alerts on payments under this amount in USD automatically, before they become chargebacks. A whole number of dollars, no lower than <code>dispute_alert_auto_refund_minimum_usd</code>. Returns a <code>403</code> when Whop has locked it. Requires the <code>payment:dispute</code> scope on your API key.</p>
+         */
+        @JsonSetter(value = "dispute_alert_auto_refund_threshold_usd", nulls = Nulls.SKIP)
+        public Builder disputeAlertAutoRefundThresholdUsd(Optional<Integer> disputeAlertAutoRefundThresholdUsd) {
+            this.disputeAlertAutoRefundThresholdUsd = disputeAlertAutoRefundThresholdUsd;
+            return this;
+        }
+
+        public Builder disputeAlertAutoRefundThresholdUsd(Integer disputeAlertAutoRefundThresholdUsd) {
+            this.disputeAlertAutoRefundThresholdUsd = Optional.ofNullable(disputeAlertAutoRefundThresholdUsd);
             return this;
         }
 
@@ -1054,6 +1085,7 @@ public final class UpdatePreferencesRequest {
                     cardsNotifications,
                     coversSubaccountNegativeBalances,
                     customerTracking,
+                    disputeAlertAutoRefundThresholdUsd,
                     disputeFighterEnabled,
                     disputeInsurance,
                     economicIntelligenceAutoRenew,
@@ -1088,6 +1120,7 @@ public final class UpdatePreferencesRequest {
                     || key.equalsIgnoreCase("cards_notifications")
                     || key.equalsIgnoreCase("covers_subaccount_negative_balances")
                     || key.equalsIgnoreCase("customer_tracking")
+                    || key.equalsIgnoreCase("dispute_alert_auto_refund_threshold_usd")
                     || key.equalsIgnoreCase("dispute_fighter_enabled")
                     || key.equalsIgnoreCase("dispute_insurance")
                     || key.equalsIgnoreCase("economic_intelligence_auto_renew")
