@@ -453,7 +453,7 @@ public final class RetrievePreferencesResponse {
     }
 
     /**
-     * @return The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>account</code> means the account is the merchant of record.
+     * @return The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>rejected</code> means the payment provider declined the account. Checkout takes no payments. Contact support. <code>account</code> means the account is the merchant of record.
      */
     @JsonIgnore
     public Optional<RetrievePreferencesResponseMerchantOfRecord> getMerchantOfRecord() {
@@ -1012,7 +1012,7 @@ public final class RetrievePreferencesResponse {
         _FinalStage addAllFeedbackOptions(List<RetrievePreferencesResponseFeedbackOptionsItem> feedbackOptions);
 
         /**
-         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>account</code> means the account is the merchant of record.</p>
+         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>rejected</code> means the payment provider declined the account. Checkout takes no payments. Contact support. <code>account</code> means the account is the merchant of record.</p>
          */
         _FinalStage merchantOfRecord(Optional<RetrievePreferencesResponseMerchantOfRecord> merchantOfRecord);
 
@@ -1628,7 +1628,7 @@ public final class RetrievePreferencesResponse {
         }
 
         /**
-         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>account</code> means the account is the merchant of record.</p>
+         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>rejected</code> means the payment provider declined the account. Checkout takes no payments. Contact support. <code>account</code> means the account is the merchant of record.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1644,7 +1644,7 @@ public final class RetrievePreferencesResponse {
         }
 
         /**
-         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>account</code> means the account is the merchant of record.</p>
+         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>rejected</code> means the payment provider declined the account. Checkout takes no payments. Contact support. <code>account</code> means the account is the merchant of record.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1654,7 +1654,7 @@ public final class RetrievePreferencesResponse {
         }
 
         /**
-         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>account</code> means the account is the merchant of record.</p>
+         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>rejected</code> means the payment provider declined the account. Checkout takes no payments. Contact support. <code>account</code> means the account is the merchant of record.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "merchant_of_record", nulls = Nulls.SKIP)

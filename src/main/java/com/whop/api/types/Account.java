@@ -683,7 +683,7 @@ public final class Account {
     }
 
     /**
-     * @return The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>required_actions</code> lists what the account must answer, or says that it was not approved. <code>account</code> means the account is the merchant of record. Switch with <code>merchant_of_record</code> on <code>PATCH /accounts/{id}/preferences</code>. Whop sends <code>account.updated</code> when this value changes.
+     * @return The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>required_actions</code> lists what the account must answer, or says that it was not approved. <code>rejected</code> means the payment provider declined the account. Checkout takes no payments. Contact support. <code>account</code> means the account is the merchant of record. Switch with <code>merchant_of_record</code> on <code>PATCH /accounts/{id}/preferences</code>. Whop sends <code>account.updated</code> when this value changes.
      */
     @JsonIgnore
     public Optional<AccountMerchantOfRecord> getMerchantOfRecord() {
@@ -2044,7 +2044,7 @@ public final class Account {
         _FinalStage logoUrl(Nullable<String> logoUrl);
 
         /**
-         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>required_actions</code> lists what the account must answer, or says that it was not approved. <code>account</code> means the account is the merchant of record. Switch with <code>merchant_of_record</code> on <code>PATCH /accounts/{id}/preferences</code>. Whop sends <code>account.updated</code> when this value changes.</p>
+         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>required_actions</code> lists what the account must answer, or says that it was not approved. <code>rejected</code> means the payment provider declined the account. Checkout takes no payments. Contact support. <code>account</code> means the account is the merchant of record. Switch with <code>merchant_of_record</code> on <code>PATCH /accounts/{id}/preferences</code>. Whop sends <code>account.updated</code> when this value changes.</p>
          */
         _FinalStage merchantOfRecord(Optional<AccountMerchantOfRecord> merchantOfRecord);
 
@@ -4169,7 +4169,7 @@ public final class Account {
         }
 
         /**
-         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>required_actions</code> lists what the account must answer, or says that it was not approved. <code>account</code> means the account is the merchant of record. Switch with <code>merchant_of_record</code> on <code>PATCH /accounts/{id}/preferences</code>. Whop sends <code>account.updated</code> when this value changes.</p>
+         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>required_actions</code> lists what the account must answer, or says that it was not approved. <code>rejected</code> means the payment provider declined the account. Checkout takes no payments. Contact support. <code>account</code> means the account is the merchant of record. Switch with <code>merchant_of_record</code> on <code>PATCH /accounts/{id}/preferences</code>. Whop sends <code>account.updated</code> when this value changes.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -4185,7 +4185,7 @@ public final class Account {
         }
 
         /**
-         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>required_actions</code> lists what the account must answer, or says that it was not approved. <code>account</code> means the account is the merchant of record. Switch with <code>merchant_of_record</code> on <code>PATCH /accounts/{id}/preferences</code>. Whop sends <code>account.updated</code> when this value changes.</p>
+         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>required_actions</code> lists what the account must answer, or says that it was not approved. <code>rejected</code> means the payment provider declined the account. Checkout takes no payments. Contact support. <code>account</code> means the account is the merchant of record. Switch with <code>merchant_of_record</code> on <code>PATCH /accounts/{id}/preferences</code>. Whop sends <code>account.updated</code> when this value changes.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -4195,7 +4195,7 @@ public final class Account {
         }
 
         /**
-         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>required_actions</code> lists what the account must answer, or says that it was not approved. <code>account</code> means the account is the merchant of record. Switch with <code>merchant_of_record</code> on <code>PATCH /accounts/{id}/preferences</code>. Whop sends <code>account.updated</code> when this value changes.</p>
+         * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>required_actions</code> lists what the account must answer, or says that it was not approved. <code>rejected</code> means the payment provider declined the account. Checkout takes no payments. Contact support. <code>account</code> means the account is the merchant of record. Switch with <code>merchant_of_record</code> on <code>PATCH /accounts/{id}/preferences</code>. Whop sends <code>account.updated</code> when this value changes.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "merchant_of_record", nulls = Nulls.SKIP)

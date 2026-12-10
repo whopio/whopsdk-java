@@ -16,6 +16,9 @@ public final class RetrievePreferencesResponseMerchantOfRecord {
     public static final RetrievePreferencesResponseMerchantOfRecord PENDING =
             new RetrievePreferencesResponseMerchantOfRecord(Value.PENDING, "pending");
 
+    public static final RetrievePreferencesResponseMerchantOfRecord REJECTED =
+            new RetrievePreferencesResponseMerchantOfRecord(Value.REJECTED, "rejected");
+
     private final Value value;
 
     private final String string;
@@ -55,6 +58,8 @@ public final class RetrievePreferencesResponseMerchantOfRecord {
                 return visitor.visitAccount();
             case PENDING:
                 return visitor.visitPending();
+            case REJECTED:
+                return visitor.visitRejected();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -70,6 +75,8 @@ public final class RetrievePreferencesResponseMerchantOfRecord {
                 return ACCOUNT;
             case "pending":
                 return PENDING;
+            case "rejected":
+                return REJECTED;
             default:
                 return new RetrievePreferencesResponseMerchantOfRecord(Value.UNKNOWN, value);
         }
@@ -80,6 +87,8 @@ public final class RetrievePreferencesResponseMerchantOfRecord {
 
         PENDING,
 
+        REJECTED,
+
         ACCOUNT,
 
         UNKNOWN
@@ -89,6 +98,8 @@ public final class RetrievePreferencesResponseMerchantOfRecord {
         T visitWhop();
 
         T visitPending();
+
+        T visitRejected();
 
         T visitAccount();
 
