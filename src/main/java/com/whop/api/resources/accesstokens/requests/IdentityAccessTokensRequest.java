@@ -9,11 +9,14 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
@@ -21,10 +24,20 @@ import org.jetbrains.annotations.NotNull;
 public final class IdentityAccessTokensRequest {
     private final String audience;
 
+    private final Optional<List<String>> permissions;
+
+    private final Optional<String> resourceId;
+
     private final Map<String, Object> additionalProperties;
 
-    private IdentityAccessTokensRequest(String audience, Map<String, Object> additionalProperties) {
+    private IdentityAccessTokensRequest(
+            String audience,
+            Optional<List<String>> permissions,
+            Optional<String> resourceId,
+            Map<String, Object> additionalProperties) {
         this.audience = audience;
+        this.permissions = permissions;
+        this.resourceId = resourceId;
         this.additionalProperties = additionalProperties;
     }
 
@@ -34,6 +47,22 @@ public final class IdentityAccessTokensRequest {
     @JsonProperty("audience")
     public String getAudience() {
         return audience;
+    }
+
+    /**
+     * @return The permissions that the token lists in its <code>permissions</code> claim, such as <code>stats:read</code>. Your credential must hold each one on <code>resource_id</code>. Send it together with <code>resource_id</code>.
+     */
+    @JsonProperty("permissions")
+    public Optional<List<String>> getPermissions() {
+        return permissions;
+    }
+
+    /**
+     * @return The resource that the token names in its <code>resource_id</code> claim: an account (<code>biz_</code>), product (<code>prod_</code>), experience (<code>exp_</code>), or app (<code>app_</code>). Send it together with <code>permissions</code>.
+     */
+    @JsonProperty("resource_id")
+    public Optional<String> getResourceId() {
+        return resourceId;
     }
 
     @java.lang.Override
@@ -48,12 +77,14 @@ public final class IdentityAccessTokensRequest {
     }
 
     private boolean equalTo(IdentityAccessTokensRequest other) {
-        return audience.equals(other.audience);
+        return audience.equals(other.audience)
+                && permissions.equals(other.permissions)
+                && resourceId.equals(other.resourceId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.audience);
+        return Objects.hash(this.audience, this.permissions, this.resourceId);
     }
 
     @java.lang.Override
@@ -80,11 +111,29 @@ public final class IdentityAccessTokensRequest {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>The permissions that the token lists in its <code>permissions</code> claim, such as <code>stats:read</code>. Your credential must hold each one on <code>resource_id</code>. Send it together with <code>resource_id</code>.</p>
+         */
+        _FinalStage permissions(Optional<List<String>> permissions);
+
+        _FinalStage permissions(List<String> permissions);
+
+        /**
+         * <p>The resource that the token names in its <code>resource_id</code> claim: an account (<code>biz_</code>), product (<code>prod_</code>), experience (<code>exp_</code>), or app (<code>app_</code>). Send it together with <code>permissions</code>.</p>
+         */
+        _FinalStage resourceId(Optional<String> resourceId);
+
+        _FinalStage resourceId(String resourceId);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements AudienceStage, _FinalStage {
         private String audience;
+
+        private Optional<String> resourceId = Optional.empty();
+
+        private Optional<List<String>> permissions = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -93,6 +142,8 @@ public final class IdentityAccessTokensRequest {
         @java.lang.Override
         public Builder from(IdentityAccessTokensRequest other) {
             audience(other.getAudience());
+            permissions(other.getPermissions());
+            resourceId(other.getResourceId());
             return this;
         }
 
@@ -107,14 +158,56 @@ public final class IdentityAccessTokensRequest {
             return this;
         }
 
+        /**
+         * <p>The resource that the token names in its <code>resource_id</code> claim: an account (<code>biz_</code>), product (<code>prod_</code>), experience (<code>exp_</code>), or app (<code>app_</code>). Send it together with <code>permissions</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage resourceId(String resourceId) {
+            this.resourceId = Optional.ofNullable(resourceId);
+            return this;
+        }
+
+        /**
+         * <p>The resource that the token names in its <code>resource_id</code> claim: an account (<code>biz_</code>), product (<code>prod_</code>), experience (<code>exp_</code>), or app (<code>app_</code>). Send it together with <code>permissions</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "resource_id", nulls = Nulls.SKIP)
+        public _FinalStage resourceId(Optional<String> resourceId) {
+            this.resourceId = resourceId;
+            return this;
+        }
+
+        /**
+         * <p>The permissions that the token lists in its <code>permissions</code> claim, such as <code>stats:read</code>. Your credential must hold each one on <code>resource_id</code>. Send it together with <code>resource_id</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage permissions(List<String> permissions) {
+            this.permissions = Optional.ofNullable(permissions);
+            return this;
+        }
+
+        /**
+         * <p>The permissions that the token lists in its <code>permissions</code> claim, such as <code>stats:read</code>. Your credential must hold each one on <code>resource_id</code>. Send it together with <code>resource_id</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "permissions", nulls = Nulls.SKIP)
+        public _FinalStage permissions(Optional<List<String>> permissions) {
+            this.permissions = permissions;
+            return this;
+        }
+
         @java.lang.Override
         public IdentityAccessTokensRequest build() {
-            return new IdentityAccessTokensRequest(audience, additionalProperties);
+            return new IdentityAccessTokensRequest(audience, permissions, resourceId, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("audience")) {
+            if (key.equalsIgnoreCase("audience")
+                    || key.equalsIgnoreCase("permissions")
+                    || key.equalsIgnoreCase("resource_id")) {
                 return;
             }
             this.additionalProperties.put(key, value);
