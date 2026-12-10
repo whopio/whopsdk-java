@@ -55,6 +55,8 @@ public final class RetrieveVerificationsResponse {
 
     private final Optional<String> lastName;
 
+    private final Optional<RetrieveVerificationsResponseOperatingAddress> operatingAddress;
+
     private final List<RetrieveVerificationsResponseOwnersItem> owners;
 
     private final Optional<String> phone;
@@ -93,6 +95,7 @@ public final class RetrieveVerificationsResponse {
             Optional<String> incorporationDate,
             Optional<RetrieveVerificationsResponseKind> kind,
             Optional<String> lastName,
+            Optional<RetrieveVerificationsResponseOperatingAddress> operatingAddress,
             List<RetrieveVerificationsResponseOwnersItem> owners,
             Optional<String> phone,
             Optional<String> placeOfIncorporation,
@@ -119,6 +122,7 @@ public final class RetrieveVerificationsResponse {
         this.incorporationDate = incorporationDate;
         this.kind = kind;
         this.lastName = lastName;
+        this.operatingAddress = operatingAddress;
         this.owners = owners;
         this.phone = phone;
         this.placeOfIncorporation = placeOfIncorporation;
@@ -271,6 +275,17 @@ public final class RetrieveVerificationsResponse {
             return Optional.empty();
         }
         return lastName;
+    }
+
+    /**
+     * @return Physical operating street address of the business when it differs from the registered address. Business verifications only. <code>null</code> when not set.
+     */
+    @JsonIgnore
+    public Optional<RetrieveVerificationsResponseOperatingAddress> getOperatingAddress() {
+        if (operatingAddress == null) {
+            return Optional.empty();
+        }
+        return operatingAddress;
     }
 
     /**
@@ -429,6 +444,12 @@ public final class RetrieveVerificationsResponse {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("operating_address")
+    private Optional<RetrieveVerificationsResponseOperatingAddress> _getOperatingAddress() {
+        return operatingAddress;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("phone")
     private Optional<String> _getPhone() {
         return phone;
@@ -485,6 +506,7 @@ public final class RetrieveVerificationsResponse {
                 && incorporationDate.equals(other.incorporationDate)
                 && kind.equals(other.kind)
                 && lastName.equals(other.lastName)
+                && operatingAddress.equals(other.operatingAddress)
                 && owners.equals(other.owners)
                 && phone.equals(other.phone)
                 && placeOfIncorporation.equals(other.placeOfIncorporation)
@@ -515,6 +537,7 @@ public final class RetrieveVerificationsResponse {
                 this.incorporationDate,
                 this.kind,
                 this.lastName,
+                this.operatingAddress,
                 this.owners,
                 this.phone,
                 this.placeOfIncorporation,
@@ -568,6 +591,8 @@ public final class RetrieveVerificationsResponse {
 
         private Optional<String> lastName = Optional.empty();
 
+        private Optional<RetrieveVerificationsResponseOperatingAddress> operatingAddress = Optional.empty();
+
         private List<RetrieveVerificationsResponseOwnersItem> owners = new ArrayList<>();
 
         private Optional<String> phone = Optional.empty();
@@ -609,6 +634,7 @@ public final class RetrieveVerificationsResponse {
             incorporationDate(other.getIncorporationDate());
             kind(other.getKind());
             lastName(other.getLastName());
+            operatingAddress(other.getOperatingAddress());
             owners(other.getOwners());
             phone(other.getPhone());
             placeOfIncorporation(other.getPlaceOfIncorporation());
@@ -955,6 +981,31 @@ public final class RetrieveVerificationsResponse {
         }
 
         /**
+         * <p>Physical operating street address of the business when it differs from the registered address. Business verifications only. <code>null</code> when not set.</p>
+         */
+        @JsonSetter(value = "operating_address", nulls = Nulls.SKIP)
+        public Builder operatingAddress(Optional<RetrieveVerificationsResponseOperatingAddress> operatingAddress) {
+            this.operatingAddress = operatingAddress;
+            return this;
+        }
+
+        public Builder operatingAddress(RetrieveVerificationsResponseOperatingAddress operatingAddress) {
+            this.operatingAddress = Optional.ofNullable(operatingAddress);
+            return this;
+        }
+
+        public Builder operatingAddress(Nullable<RetrieveVerificationsResponseOperatingAddress> operatingAddress) {
+            if (operatingAddress.isNull()) {
+                this.operatingAddress = null;
+            } else if (operatingAddress.isEmpty()) {
+                this.operatingAddress = Optional.empty();
+            } else {
+                this.operatingAddress = Optional.of(operatingAddress.get());
+            }
+            return this;
+        }
+
+        /**
          * <p>Owners of the business and the progress of each one's own verification. Empty for individual verifications.</p>
          */
         @JsonSetter(value = "owners", nulls = Nulls.SKIP)
@@ -1179,6 +1230,7 @@ public final class RetrieveVerificationsResponse {
                     incorporationDate,
                     kind,
                     lastName,
+                    operatingAddress,
                     owners,
                     phone,
                     placeOfIncorporation,
@@ -1209,6 +1261,7 @@ public final class RetrieveVerificationsResponse {
                     || key.equalsIgnoreCase("incorporation_date")
                     || key.equalsIgnoreCase("kind")
                     || key.equalsIgnoreCase("last_name")
+                    || key.equalsIgnoreCase("operating_address")
                     || key.equalsIgnoreCase("owners")
                     || key.equalsIgnoreCase("phone")
                     || key.equalsIgnoreCase("place_of_incorporation")

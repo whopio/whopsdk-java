@@ -5,12 +5,15 @@ package com.whop.api.resources.verifications.types;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.whop.api.core.Nullable;
+import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.List;
@@ -41,6 +44,8 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
 
     private final Optional<String> lastName;
 
+    private final Optional<UpdateVerificationsRequestBodyBusinessAddressOperatingAddress> operatingAddress;
+
     private final Optional<List<UpdateVerificationsRequestBodyBusinessAddressOwnersItem>> owners;
 
     private final Optional<String> phone;
@@ -69,6 +74,7 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
             Optional<String> firstName,
             Optional<String> incorporationDate,
             Optional<String> lastName,
+            Optional<UpdateVerificationsRequestBodyBusinessAddressOperatingAddress> operatingAddress,
             Optional<List<UpdateVerificationsRequestBodyBusinessAddressOwnersItem>> owners,
             Optional<String> phone,
             Optional<String> placeOfIncorporation,
@@ -87,6 +93,7 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
         this.firstName = firstName;
         this.incorporationDate = incorporationDate;
         this.lastName = lastName;
+        this.operatingAddress = operatingAddress;
         this.owners = owners;
         this.phone = phone;
         this.placeOfIncorporation = placeOfIncorporation;
@@ -178,6 +185,17 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
     }
 
     /**
+     * @return Physical street address where the business operates, when it differs from the registered address. Send <code>null</code> to clear it.
+     */
+    @JsonIgnore
+    public Optional<UpdateVerificationsRequestBodyBusinessAddressOperatingAddress> getOperatingAddress() {
+        if (operatingAddress == null) {
+            return Optional.empty();
+        }
+        return operatingAddress;
+    }
+
+    /**
      * @return Owners of the business, up to 10 per request. Create Verification sends the business for review when the business details, business documents, and owners are in, and every new owner's documents are sent. It does this in the request that completes the set. It also does this when the last owner's documents finish sending in the background, or when you call it again after Update Verification. Owners can still be added, changed, or removed while the review waits on them.
      */
     @JsonProperty("owners")
@@ -234,6 +252,12 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
         return taxIdentificationNumber;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("operating_address")
+    private Optional<UpdateVerificationsRequestBodyBusinessAddressOperatingAddress> _getOperatingAddress() {
+        return operatingAddress;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -257,6 +281,7 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
                 && firstName.equals(other.firstName)
                 && incorporationDate.equals(other.incorporationDate)
                 && lastName.equals(other.lastName)
+                && operatingAddress.equals(other.operatingAddress)
                 && owners.equals(other.owners)
                 && phone.equals(other.phone)
                 && placeOfIncorporation.equals(other.placeOfIncorporation)
@@ -279,6 +304,7 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
                 this.firstName,
                 this.incorporationDate,
                 this.lastName,
+                this.operatingAddress,
                 this.owners,
                 this.phone,
                 this.placeOfIncorporation,
@@ -320,6 +346,9 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
 
         private Optional<String> lastName = Optional.empty();
 
+        private Optional<UpdateVerificationsRequestBodyBusinessAddressOperatingAddress> operatingAddress =
+                Optional.empty();
+
         private Optional<List<UpdateVerificationsRequestBodyBusinessAddressOwnersItem>> owners = Optional.empty();
 
         private Optional<String> phone = Optional.empty();
@@ -350,6 +379,7 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
             firstName(other.getFirstName());
             incorporationDate(other.getIncorporationDate());
             lastName(other.getLastName());
+            operatingAddress(other.getOperatingAddress());
             owners(other.getOwners());
             phone(other.getPhone());
             placeOfIncorporation(other.getPlaceOfIncorporation());
@@ -502,6 +532,34 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
         }
 
         /**
+         * <p>Physical street address where the business operates, when it differs from the registered address. Send <code>null</code> to clear it.</p>
+         */
+        @JsonSetter(value = "operating_address", nulls = Nulls.SKIP)
+        public Builder operatingAddress(
+                Optional<UpdateVerificationsRequestBodyBusinessAddressOperatingAddress> operatingAddress) {
+            this.operatingAddress = operatingAddress;
+            return this;
+        }
+
+        public Builder operatingAddress(
+                UpdateVerificationsRequestBodyBusinessAddressOperatingAddress operatingAddress) {
+            this.operatingAddress = Optional.ofNullable(operatingAddress);
+            return this;
+        }
+
+        public Builder operatingAddress(
+                Nullable<UpdateVerificationsRequestBodyBusinessAddressOperatingAddress> operatingAddress) {
+            if (operatingAddress.isNull()) {
+                this.operatingAddress = null;
+            } else if (operatingAddress.isEmpty()) {
+                this.operatingAddress = Optional.empty();
+            } else {
+                this.operatingAddress = Optional.of(operatingAddress.get());
+            }
+            return this;
+        }
+
+        /**
          * <p>Owners of the business, up to 10 per request. Create Verification sends the business for review when the business details, business documents, and owners are in, and every new owner's documents are sent. It does this in the request that completes the set. It also does this when the last owner's documents finish sending in the background, or when you call it again after Update Verification. Owners can still be added, changed, or removed while the review waits on them.</p>
          */
         @JsonSetter(value = "owners", nulls = Nulls.SKIP)
@@ -614,6 +672,7 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
                     firstName,
                     incorporationDate,
                     lastName,
+                    operatingAddress,
                     owners,
                     phone,
                     placeOfIncorporation,
@@ -636,6 +695,7 @@ public final class UpdateVerificationsRequestBodyBusinessAddress {
                     || key.equalsIgnoreCase("first_name")
                     || key.equalsIgnoreCase("incorporation_date")
                     || key.equalsIgnoreCase("last_name")
+                    || key.equalsIgnoreCase("operating_address")
                     || key.equalsIgnoreCase("owners")
                     || key.equalsIgnoreCase("phone")
                     || key.equalsIgnoreCase("place_of_incorporation")

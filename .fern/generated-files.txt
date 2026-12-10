@@ -3263,6 +3263,7 @@ src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsRequ
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsRequestBodyBusiness.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsRequestBodyBusinessAddress.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsRequestBodyBusinessDocuments.java
+src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsRequestBodyBusinessOperatingAddress.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsRequestBodyBusinessOwnersItem.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsRequestBodyBusinessOwnersItemAddress.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsRequestBodyBusinessOwnersItemDocumentType.java
@@ -3279,6 +3280,7 @@ src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResp
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseIdentityDocumentStatus.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseIdentityDocumentType.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseKind.java
+src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseOperatingAddress.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseOwnersItem.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseOwnersItemRejectedChecksItem.java
 src/main/java/com/whop/api/resources/verifications/types/CreateVerificationsResponseOwnersItemRequiredDocumentsItem.java
@@ -3308,6 +3310,7 @@ src/main/java/com/whop/api/resources/verifications/types/ListVerificationsRespon
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemIdentityDocumentStatus.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemIdentityDocumentType.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemKind.java
+src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemOperatingAddress.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemOwnersItem.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemOwnersItemRejectedChecksItem.java
 src/main/java/com/whop/api/resources/verifications/types/ListVerificationsResponseDataItemOwnersItemRequiredDocumentsItem.java
@@ -3341,6 +3344,7 @@ src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsRe
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseIdentityDocumentStatus.java
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseIdentityDocumentType.java
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseKind.java
+src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseOperatingAddress.java
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseOwnersItem.java
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseOwnersItemRejectedChecksItem.java
 src/main/java/com/whop/api/resources/verifications/types/RetrieveVerificationsResponseOwnersItemRequiredDocumentsItem.java
@@ -3363,6 +3367,7 @@ src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsRequ
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsRequestBodyBusinessAddress.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsRequestBodyBusinessAddressBusinessAddress.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsRequestBodyBusinessAddressDocuments.java
+src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsRequestBodyBusinessAddressOperatingAddress.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsRequestBodyBusinessAddressOwnersItem.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsRequestBodyBusinessAddressOwnersItemAddress.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsRequestBodyBusinessAddressOwnersItemDocumentType.java
@@ -3385,6 +3390,7 @@ src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResp
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseIdentityDocumentStatus.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseIdentityDocumentType.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseKind.java
+src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseOperatingAddress.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseOwnersItem.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseOwnersItemRejectedChecksItem.java
 src/main/java/com/whop/api/resources/verifications/types/UpdateVerificationsResponseOwnersItemRequiredDocumentsItem.java
