@@ -7,10 +7,10 @@ import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.core.pagination.SyncPagingIterable;
-import com.whop.api.resources.events.requests.CreateEventsRequest;
 import com.whop.api.resources.events.requests.ListEventsRequest;
 import com.whop.api.resources.events.requests.PulseEventsRequest;
 import com.whop.api.resources.events.requests.ValidatePixelEventsRequest;
+import com.whop.api.resources.events.types.CreateEventsRequestBody;
 import com.whop.api.resources.events.types.CreateEventsResponse;
 import com.whop.api.resources.events.types.ListEventsResponseDataItem;
 import com.whop.api.resources.events.types.PulseEventsResponseDataItem;
@@ -100,9 +100,9 @@ public class AsyncEventsClient {
     }
 
     /**
-     * Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has <code>event:create</code>; the browser pixel calls this without authentication.
+     * Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in <code>events</code>. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
      */
-    public CompletableFuture<CreateEventsResponse> create(CreateEventsRequest request) {
+    public CompletableFuture<CreateEventsResponse> create(CreateEventsRequestBody request) {
         CompletableFuture<WhopApiHttpResponse<CreateEventsResponse>> rawFuture = this.rawClient.create(request);
         CompletableFuture<CreateEventsResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
@@ -114,9 +114,10 @@ public class AsyncEventsClient {
     }
 
     /**
-     * Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has <code>event:create</code>; the browser pixel calls this without authentication.
+     * Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in <code>events</code>. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
      */
-    public CompletableFuture<CreateEventsResponse> create(CreateEventsRequest request, RequestOptions requestOptions) {
+    public CompletableFuture<CreateEventsResponse> create(
+            CreateEventsRequestBody request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<CreateEventsResponse>> rawFuture =
                 this.rawClient.create(request, requestOptions);
         CompletableFuture<CreateEventsResponse> future = rawFuture.thenApply(response -> response.body());

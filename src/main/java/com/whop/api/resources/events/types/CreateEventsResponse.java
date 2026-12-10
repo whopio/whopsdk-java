@@ -3,34 +3,41 @@
  */
 package com.whop.api.resources.events.types;
 
-import com.fasterxml.jackson.annotation.JsonAnyGetter;
-import com.fasterxml.jackson.annotation.JsonAnySetter;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.JsonValue;
+import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
 import com.whop.api.core.ObjectMappers;
-import java.util.HashMap;
+import java.io.IOException;
 import java.util.Map;
 import java.util.Objects;
-import org.jetbrains.annotations.NotNull;
 
-@JsonInclude(JsonInclude.Include.NON_ABSENT)
-@JsonDeserialize(builder = CreateEventsResponse.Builder.class)
+@JsonDeserialize(using = CreateEventsResponse.Deserializer.class)
 public final class CreateEventsResponse {
-    private final String id;
+    private final Object value;
 
-    private final Map<String, Object> additionalProperties;
+    private final int type;
 
-    private CreateEventsResponse(String id, Map<String, Object> additionalProperties) {
-        this.id = id;
-        this.additionalProperties = additionalProperties;
+    private CreateEventsResponse(Object value, int type) {
+        this.value = value;
+        this.type = type;
     }
 
-    @JsonProperty("id")
-    public String getId() {
-        return id;
+    @JsonValue
+    public Object get() {
+        return this.value;
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T> T visit(Visitor<T> visitor) {
+        if (this.type == 0) {
+            return visitor.visit((CreateEventsResponseId) this.value);
+        } else if (this.type == 1) {
+            return visitor.visit((CreateEventsResponseEvents) this.value);
+        }
+        throw new IllegalStateException("Failed to visit value. This should never happen.");
     }
 
     @java.lang.Override
@@ -39,87 +46,55 @@ public final class CreateEventsResponse {
         return other instanceof CreateEventsResponse && equalTo((CreateEventsResponse) other);
     }
 
-    @JsonAnyGetter
-    public Map<String, Object> getAdditionalProperties() {
-        return this.additionalProperties;
-    }
-
     private boolean equalTo(CreateEventsResponse other) {
-        return id.equals(other.id);
+        return value.equals(other.value);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.id);
+        return Objects.hash(this.value);
     }
 
     @java.lang.Override
     public String toString() {
-        return ObjectMappers.stringify(this);
+        return this.value.toString();
     }
 
-    public static IdStage builder() {
-        return new Builder();
+    public static CreateEventsResponse of(CreateEventsResponseId value) {
+        return new CreateEventsResponse(value, 0);
     }
 
-    public interface IdStage {
-        _FinalStage id(@NotNull String id);
-
-        Builder from(CreateEventsResponse other);
+    public static CreateEventsResponse of(CreateEventsResponseEvents value) {
+        return new CreateEventsResponse(value, 1);
     }
 
-    public interface _FinalStage {
-        CreateEventsResponse build();
+    public interface Visitor<T> {
+        T visit(CreateEventsResponseId value);
 
-        _FinalStage additionalProperty(String key, Object value);
-
-        _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+        T visit(CreateEventsResponseEvents value);
     }
 
-    @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements IdStage, _FinalStage {
-        private String id;
-
-        private Map<String, Object> additionalProperties = new HashMap<>();
-
-        private Builder() {}
-
-        @java.lang.Override
-        public Builder from(CreateEventsResponse other) {
-            id(other.getId());
-            return this;
+    static final class Deserializer extends StdDeserializer<CreateEventsResponse> {
+        Deserializer() {
+            super(CreateEventsResponse.class);
         }
 
         @java.lang.Override
-        @JsonSetter("id")
-        public _FinalStage id(@NotNull String id) {
-            this.id = Objects.requireNonNull(id, "id must not be null");
-            return this;
-        }
-
-        @java.lang.Override
-        public CreateEventsResponse build() {
-            return new CreateEventsResponse(id, additionalProperties);
-        }
-
-        @JsonAnySetter
-        private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("id")) {
-                return;
+        public CreateEventsResponse deserialize(JsonParser p, DeserializationContext context) throws IOException {
+            Object value = p.readValueAs(Object.class);
+            if (value instanceof Map<?, ?> && ((Map<?, ?>) value).containsKey("id")) {
+                try {
+                    return of(ObjectMappers.JSON_MAPPER.convertValue(value, CreateEventsResponseId.class));
+                } catch (RuntimeException e) {
+                }
             }
-            this.additionalProperties.put(key, value);
-        }
-
-        @java.lang.Override
-        public Builder additionalProperty(String key, Object value) {
-            this.additionalProperties.put(key, value);
-            return this;
-        }
-
-        @java.lang.Override
-        public Builder additionalProperties(Map<String, Object> additionalProperties) {
-            this.additionalProperties.putAll(additionalProperties);
-            return this;
+            if (value instanceof Map<?, ?> && ((Map<?, ?>) value).containsKey("events")) {
+                try {
+                    return of(ObjectMappers.JSON_MAPPER.convertValue(value, CreateEventsResponseEvents.class));
+                } catch (RuntimeException e) {
+                }
+            }
+            throw new JsonParseException(p, "Failed to deserialize");
         }
     }
 }

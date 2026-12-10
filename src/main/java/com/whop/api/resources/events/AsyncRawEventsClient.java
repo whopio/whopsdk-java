@@ -20,10 +20,10 @@ import com.whop.api.errors.ConflictError;
 import com.whop.api.errors.ForbiddenError;
 import com.whop.api.errors.NotFoundError;
 import com.whop.api.errors.UnauthorizedError;
-import com.whop.api.resources.events.requests.CreateEventsRequest;
 import com.whop.api.resources.events.requests.ListEventsRequest;
 import com.whop.api.resources.events.requests.PulseEventsRequest;
 import com.whop.api.resources.events.requests.ValidatePixelEventsRequest;
+import com.whop.api.resources.events.types.CreateEventsRequestBody;
 import com.whop.api.resources.events.types.CreateEventsResponse;
 import com.whop.api.resources.events.types.ListEventsResponse;
 import com.whop.api.resources.events.types.ListEventsResponseDataItem;
@@ -255,17 +255,17 @@ public class AsyncRawEventsClient {
     }
 
     /**
-     * Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has <code>event:create</code>; the browser pixel calls this without authentication.
+     * Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in <code>events</code>. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
      */
-    public CompletableFuture<WhopApiHttpResponse<CreateEventsResponse>> create(CreateEventsRequest request) {
+    public CompletableFuture<WhopApiHttpResponse<CreateEventsResponse>> create(CreateEventsRequestBody request) {
         return create(request, null);
     }
 
     /**
-     * Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has <code>event:create</code>; the browser pixel calls this without authentication.
+     * Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in <code>events</code>. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
      */
     public CompletableFuture<WhopApiHttpResponse<CreateEventsResponse>> create(
-            CreateEventsRequest request, RequestOptions requestOptions) {
+            CreateEventsRequestBody request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
                 .newBuilder()
                 .addPathSegments("events");
@@ -317,10 +317,22 @@ public class AsyncRawEventsClient {
                         return;
                     }
                     try {
-                        if (response.code() == 409) {
-                            future.completeExceptionally(new ConflictError(
-                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response));
-                            return;
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 404:
+                                future.completeExceptionally(new NotFoundError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 409:
+                                future.completeExceptionally(new ConflictError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
                         }
                     } catch (JsonProcessingException ignored) {
                         // unable to map error response, throwing generic error

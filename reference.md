@@ -19025,7 +19025,7 @@ client.events().list(
 <dl>
 <dd>
 
-Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser pixel calls this without authentication.
+Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
 </dd>
 </dl>
 </dd>
@@ -19041,11 +19041,13 @@ Tracks a conversion or engagement event for an account, such as a lead or a sign
 
 ```java
 client.events().create(
-    CreateEventsRequest
-        .builder()
-        .accountId("biz_xxxxxxxxxxxxxx")
-        .eventName("coating_deposit_paid")
-        .build()
+    CreateEventsRequestBody.of(
+        EventInput
+            .builder()
+            .accountId("biz_xxxxxxxxxxxxxx")
+            .type(EventInputType.VIEW)
+            .build()
+    )
 );
 ```
 </dd>
@@ -19061,163 +19063,7 @@ client.events().create(
 <dl>
 <dd>
 
-**accountId:** `String` — The account to associate with this event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**actionSource:** `Optional<CreateEventsRequestActionSource>` — Where the event originated.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**appBuildId:** `Optional<String>` — The build of the hosted app that served the page where the event occurred.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**appId:** `Optional<String>` — The hosted app that served the page where the event occurred.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**context:** `Optional<CreateEventsRequestContext>` — Tracking and attribution context.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**currency:** `Optional<CreateEventsRequestCurrency>` — ISO 4217 currency code.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**customName:** `Optional<String>` — Custom event name when event_name is 'custom'. Maximum 35 chars for this value.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**duration:** `Optional<Integer>` — For 'leave' events: milliseconds the visitor spent on the page.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**eventId:** `Optional<String>` — Client-provided identifier for deduplication. Generated if omitted.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**eventName:** `String` 
-
-The type of event.
-
-Use a standard event (lead, submit_application, contact, complete_registration, schedule, view_content, add_to_cart, initiate_checkout) or pass your own name directly for a custom event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**eventTime:** `Optional<OffsetDateTime>` — When the event occurred. Defaults to now.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**productId:** `Optional<String>` — The product associated with the event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**referrerUrl:** `Optional<String>` — The referring URL.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**resumed:** `Optional<Boolean>` — For 'page' events: true when the page was restored from the back/forward cache.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**source:** `Optional<String>` — For 'identify' events: where the identity was captured (url, form, manual, iframe).
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**title:** `Optional<String>` — For 'page' events: the document title.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**url:** `Optional<String>` — The URL where the event occurred.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**user:** `Optional<CreateEventsRequestUser>` — User identity and profile data.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**value:** `Optional<Double>` — Monetary value associated with the event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**variantId:** `Optional<String>` — The variant associated with the event.
+**request:** `CreateEventsRequestBody` 
     
 </dd>
 </dl>
