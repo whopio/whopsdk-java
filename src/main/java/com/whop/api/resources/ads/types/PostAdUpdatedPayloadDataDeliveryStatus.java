@@ -16,6 +16,9 @@ public final class PostAdUpdatedPayloadDataDeliveryStatus {
     public static final PostAdUpdatedPayloadDataDeliveryStatus PROCESSING =
             new PostAdUpdatedPayloadDataDeliveryStatus(Value.PROCESSING, "processing");
 
+    public static final PostAdUpdatedPayloadDataDeliveryStatus COMPLETED =
+            new PostAdUpdatedPayloadDataDeliveryStatus(Value.COMPLETED, "completed");
+
     public static final PostAdUpdatedPayloadDataDeliveryStatus PAUSED =
             new PostAdUpdatedPayloadDataDeliveryStatus(Value.PAUSED, "paused");
 
@@ -79,6 +82,8 @@ public final class PostAdUpdatedPayloadDataDeliveryStatus {
                 return visitor.visitOffSchedule();
             case PROCESSING:
                 return visitor.visitProcessing();
+            case COMPLETED:
+                return visitor.visitCompleted();
             case PAUSED:
                 return visitor.visitPaused();
             case SCHEDULED:
@@ -110,6 +115,8 @@ public final class PostAdUpdatedPayloadDataDeliveryStatus {
                 return OFF_SCHEDULE;
             case "processing":
                 return PROCESSING;
+            case "completed":
+                return COMPLETED;
             case "paused":
                 return PAUSED;
             case "scheduled":
@@ -148,6 +155,8 @@ public final class PostAdUpdatedPayloadDataDeliveryStatus {
 
         SCHEDULED,
 
+        COMPLETED,
+
         OFF_SCHEDULE,
 
         LEARNING,
@@ -173,6 +182,8 @@ public final class PostAdUpdatedPayloadDataDeliveryStatus {
         T visitIssues();
 
         T visitScheduled();
+
+        T visitCompleted();
 
         T visitOffSchedule();
 

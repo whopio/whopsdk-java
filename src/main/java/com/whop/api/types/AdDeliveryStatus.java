@@ -13,6 +13,8 @@ public final class AdDeliveryStatus {
 
     public static final AdDeliveryStatus PROCESSING = new AdDeliveryStatus(Value.PROCESSING, "processing");
 
+    public static final AdDeliveryStatus COMPLETED = new AdDeliveryStatus(Value.COMPLETED, "completed");
+
     public static final AdDeliveryStatus PAUSED = new AdDeliveryStatus(Value.PAUSED, "paused");
 
     public static final AdDeliveryStatus SCHEDULED = new AdDeliveryStatus(Value.SCHEDULED, "scheduled");
@@ -67,6 +69,8 @@ public final class AdDeliveryStatus {
                 return visitor.visitOffSchedule();
             case PROCESSING:
                 return visitor.visitProcessing();
+            case COMPLETED:
+                return visitor.visitCompleted();
             case PAUSED:
                 return visitor.visitPaused();
             case SCHEDULED:
@@ -98,6 +102,8 @@ public final class AdDeliveryStatus {
                 return OFF_SCHEDULE;
             case "processing":
                 return PROCESSING;
+            case "completed":
+                return COMPLETED;
             case "paused":
                 return PAUSED;
             case "scheduled":
@@ -136,6 +142,8 @@ public final class AdDeliveryStatus {
 
         SCHEDULED,
 
+        COMPLETED,
+
         OFF_SCHEDULE,
 
         LEARNING,
@@ -161,6 +169,8 @@ public final class AdDeliveryStatus {
         T visitIssues();
 
         T visitScheduled();
+
+        T visitCompleted();
 
         T visitOffSchedule();
 
