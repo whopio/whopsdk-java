@@ -34,6 +34,8 @@ public final class Membership {
 
     private final boolean cancelAtPeriodEnd;
 
+    private final Optional<MembershipCancelDiscount> cancelDiscount;
+
     private final Optional<MembershipCancelOption> cancelOption;
 
     private final Optional<String> canceledAt;
@@ -103,6 +105,7 @@ public final class Membership {
             Optional<MembershipAffiliate> affiliate,
             Optional<Integer> billingPeriodDays,
             boolean cancelAtPeriodEnd,
+            Optional<MembershipCancelDiscount> cancelDiscount,
             Optional<MembershipCancelOption> cancelOption,
             Optional<String> canceledAt,
             Optional<String> cancellationReason,
@@ -139,6 +142,7 @@ public final class Membership {
         this.affiliate = affiliate;
         this.billingPeriodDays = billingPeriodDays;
         this.cancelAtPeriodEnd = cancelAtPeriodEnd;
+        this.cancelDiscount = cancelDiscount;
         this.cancelOption = cancelOption;
         this.canceledAt = canceledAt;
         this.cancellationReason = cancellationReason;
@@ -209,6 +213,17 @@ public final class Membership {
     @JsonProperty("cancel_at_period_end")
     public boolean getCancelAtPeriodEnd() {
         return cancelAtPeriodEnd;
+    }
+
+    /**
+     * @return Cancellation discount the buyer can accept instead of canceling. <code>null</code> unless the caller is the buyer, and always in webhooks. Also <code>null</code> when the membership can't take it now. For example, a cancellation is scheduled, a promo code is applied, or the buyer can't cancel an installment plan.
+     */
+    @JsonIgnore
+    public Optional<MembershipCancelDiscount> getCancelDiscount() {
+        if (cancelDiscount == null) {
+            return Optional.empty();
+        }
+        return cancelDiscount;
     }
 
     /**
@@ -535,6 +550,12 @@ public final class Membership {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("cancel_discount")
+    private Optional<MembershipCancelDiscount> _getCancelDiscount() {
+        return cancelDiscount;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("cancel_option")
     private Optional<MembershipCancelOption> _getCancelOption() {
         return cancelOption;
@@ -682,6 +703,7 @@ public final class Membership {
                 && affiliate.equals(other.affiliate)
                 && billingPeriodDays.equals(other.billingPeriodDays)
                 && cancelAtPeriodEnd == other.cancelAtPeriodEnd
+                && cancelDiscount.equals(other.cancelDiscount)
                 && cancelOption.equals(other.cancelOption)
                 && canceledAt.equals(other.canceledAt)
                 && cancellationReason.equals(other.cancellationReason)
@@ -722,6 +744,7 @@ public final class Membership {
                 this.affiliate,
                 this.billingPeriodDays,
                 this.cancelAtPeriodEnd,
+                this.cancelDiscount,
                 this.cancelOption,
                 this.canceledAt,
                 this.cancellationReason,
@@ -860,6 +883,15 @@ public final class Membership {
         _FinalStage billingPeriodDays(Integer billingPeriodDays);
 
         _FinalStage billingPeriodDays(Nullable<Integer> billingPeriodDays);
+
+        /**
+         * <p>Cancellation discount the buyer can accept instead of canceling. <code>null</code> unless the caller is the buyer, and always in webhooks. Also <code>null</code> when the membership can't take it now. For example, a cancellation is scheduled, a promo code is applied, or the buyer can't cancel an installment plan.</p>
+         */
+        _FinalStage cancelDiscount(Optional<MembershipCancelDiscount> cancelDiscount);
+
+        _FinalStage cancelDiscount(MembershipCancelDiscount cancelDiscount);
+
+        _FinalStage cancelDiscount(Nullable<MembershipCancelDiscount> cancelDiscount);
 
         /**
          * <p>The category the member picked for why they canceled. <code>null</code> when no category was picked.</p>
@@ -1145,6 +1177,8 @@ public final class Membership {
 
         private Optional<MembershipCancelOption> cancelOption = Optional.empty();
 
+        private Optional<MembershipCancelDiscount> cancelDiscount = Optional.empty();
+
         private Optional<Integer> billingPeriodDays = Optional.empty();
 
         private Optional<MembershipAffiliate> affiliate = Optional.empty();
@@ -1159,6 +1193,7 @@ public final class Membership {
             affiliate(other.getAffiliate());
             billingPeriodDays(other.getBillingPeriodDays());
             cancelAtPeriodEnd(other.getCancelAtPeriodEnd());
+            cancelDiscount(other.getCancelDiscount());
             cancelOption(other.getCancelOption());
             canceledAt(other.getCanceledAt());
             cancellationReason(other.getCancellationReason());
@@ -2120,6 +2155,42 @@ public final class Membership {
         }
 
         /**
+         * <p>Cancellation discount the buyer can accept instead of canceling. <code>null</code> unless the caller is the buyer, and always in webhooks. Also <code>null</code> when the membership can't take it now. For example, a cancellation is scheduled, a promo code is applied, or the buyer can't cancel an installment plan.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cancelDiscount(Nullable<MembershipCancelDiscount> cancelDiscount) {
+            if (cancelDiscount.isNull()) {
+                this.cancelDiscount = null;
+            } else if (cancelDiscount.isEmpty()) {
+                this.cancelDiscount = Optional.empty();
+            } else {
+                this.cancelDiscount = Optional.of(cancelDiscount.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Cancellation discount the buyer can accept instead of canceling. <code>null</code> unless the caller is the buyer, and always in webhooks. Also <code>null</code> when the membership can't take it now. For example, a cancellation is scheduled, a promo code is applied, or the buyer can't cancel an installment plan.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cancelDiscount(MembershipCancelDiscount cancelDiscount) {
+            this.cancelDiscount = Optional.ofNullable(cancelDiscount);
+            return this;
+        }
+
+        /**
+         * <p>Cancellation discount the buyer can accept instead of canceling. <code>null</code> unless the caller is the buyer, and always in webhooks. Also <code>null</code> when the membership can't take it now. For example, a cancellation is scheduled, a promo code is applied, or the buyer can't cancel an installment plan.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "cancel_discount", nulls = Nulls.SKIP)
+        public _FinalStage cancelDiscount(Optional<MembershipCancelDiscount> cancelDiscount) {
+            this.cancelDiscount = cancelDiscount;
+            return this;
+        }
+
+        /**
          * <p>Number of days between recurring charges. <code>null</code> for non-renewing memberships or memberships with multiple renewal schedules.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -2198,6 +2269,7 @@ public final class Membership {
                     affiliate,
                     billingPeriodDays,
                     cancelAtPeriodEnd,
+                    cancelDiscount,
                     cancelOption,
                     canceledAt,
                     cancellationReason,
@@ -2238,6 +2310,7 @@ public final class Membership {
                     || key.equalsIgnoreCase("affiliate")
                     || key.equalsIgnoreCase("billing_period_days")
                     || key.equalsIgnoreCase("cancel_at_period_end")
+                    || key.equalsIgnoreCase("cancel_discount")
                     || key.equalsIgnoreCase("cancel_option")
                     || key.equalsIgnoreCase("canceled_at")
                     || key.equalsIgnoreCase("cancellation_reason")

@@ -508,14 +508,14 @@ public class RawMembershipsClient {
     }
 
     /**
-     * Applies a promo code to an <code>active</code> or <code>trialing</code> membership that does not already have one and has exactly one recurring item, for Stripe-billed memberships and memberships billed by Whop's billing engine. The discount lands on the next invoice and follows the code's duration (<code>once</code>, <code>repeating</code>, or <code>forever</code>).
+     * Applies a promo code to an <code>active</code> or <code>trialing</code> membership that has no promo code and exactly one recurring item. It works for Stripe-billed memberships and memberships billed by Whop's billing engine. The discount lands on the next invoice and follows the code's duration (<code>once</code>, <code>repeating</code>, or <code>forever</code>). The membership's buyer can apply only the <code>code</code> in the membership's <code>cancel_discount</code>, when they accept it instead of canceling. A buyer's scoped token needs <code>membership:cancel</code>. Returns a <code>cancel_discount_unavailable</code> error when the membership has no cancellation discount to apply. Returns a <code>cancel_discount_changed</code> conflict when the membership's cancellation discount is no longer the one sent.
      */
     public WhopApiHttpResponse<Membership> applyPromoCode(String id, ApplyPromoCodeMembershipsRequest request) {
         return applyPromoCode(id, request, null);
     }
 
     /**
-     * Applies a promo code to an <code>active</code> or <code>trialing</code> membership that does not already have one and has exactly one recurring item, for Stripe-billed memberships and memberships billed by Whop's billing engine. The discount lands on the next invoice and follows the code's duration (<code>once</code>, <code>repeating</code>, or <code>forever</code>).
+     * Applies a promo code to an <code>active</code> or <code>trialing</code> membership that has no promo code and exactly one recurring item. It works for Stripe-billed memberships and memberships billed by Whop's billing engine. The discount lands on the next invoice and follows the code's duration (<code>once</code>, <code>repeating</code>, or <code>forever</code>). The membership's buyer can apply only the <code>code</code> in the membership's <code>cancel_discount</code>, when they accept it instead of canceling. A buyer's scoped token needs <code>membership:cancel</code>. Returns a <code>cancel_discount_unavailable</code> error when the membership has no cancellation discount to apply. Returns a <code>cancel_discount_changed</code> conflict when the membership's cancellation discount is no longer the one sent.
      */
     public WhopApiHttpResponse<Membership> applyPromoCode(
             String id, ApplyPromoCodeMembershipsRequest request, RequestOptions requestOptions) {
@@ -575,6 +575,9 @@ public class RawMembershipsClient {
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                     case 403:
                         throw new ForbiddenError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 404:
+                        throw new NotFoundError(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                     case 409:
                         throw new ConflictError(

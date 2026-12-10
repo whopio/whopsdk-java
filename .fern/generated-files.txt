@@ -4313,6 +4313,7 @@ src/main/java/com/whop/api/types/MembershipAffiliate.java
 src/main/java/com/whop/api/types/MembershipAffiliateAppliesToPayments.java
 src/main/java/com/whop/api/types/MembershipAffiliateCommissionSource.java
 src/main/java/com/whop/api/types/MembershipAffiliateCommissionType.java
+src/main/java/com/whop/api/types/MembershipCancelDiscount.java
 src/main/java/com/whop/api/types/MembershipCancelOption.java
 src/main/java/com/whop/api/types/MembershipCancellationModes.java
 src/main/java/com/whop/api/types/MembershipCollectionMethod.java

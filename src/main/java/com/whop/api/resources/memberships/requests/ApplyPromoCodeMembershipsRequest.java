@@ -29,7 +29,7 @@ public final class ApplyPromoCodeMembershipsRequest {
     }
 
     /**
-     * @return The promo code to apply, as customers enter it at checkout (for example <code>SAVE20</code>). Its stock, variant eligibility, and expiry are checked as at checkout.
+     * @return The promo code to apply, as customers enter it at checkout (for example <code>SAVE20</code>). Its stock, variant eligibility, and expiry are checked as at checkout. A buyer sends the <code>code</code> from the membership's <code>cancel_discount</code>. That code gets the cancellation discount checks, not the checkout checks.
      */
     @JsonProperty("promo_code")
     public String getPromoCode() {
@@ -67,7 +67,7 @@ public final class ApplyPromoCodeMembershipsRequest {
 
     public interface PromoCodeStage {
         /**
-         * <p>The promo code to apply, as customers enter it at checkout (for example <code>SAVE20</code>). Its stock, variant eligibility, and expiry are checked as at checkout.</p>
+         * <p>The promo code to apply, as customers enter it at checkout (for example <code>SAVE20</code>). Its stock, variant eligibility, and expiry are checked as at checkout. A buyer sends the <code>code</code> from the membership's <code>cancel_discount</code>. That code gets the cancellation discount checks, not the checkout checks.</p>
          */
         _FinalStage promoCode(@NotNull String promoCode);
 
@@ -97,7 +97,7 @@ public final class ApplyPromoCodeMembershipsRequest {
         }
 
         /**
-         * <p>The promo code to apply, as customers enter it at checkout (for example <code>SAVE20</code>). Its stock, variant eligibility, and expiry are checked as at checkout.</p>
+         * <p>The promo code to apply, as customers enter it at checkout (for example <code>SAVE20</code>). Its stock, variant eligibility, and expiry are checked as at checkout. A buyer sends the <code>code</code> from the membership's <code>cancel_discount</code>. That code gets the cancellation discount checks, not the checkout checks.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
