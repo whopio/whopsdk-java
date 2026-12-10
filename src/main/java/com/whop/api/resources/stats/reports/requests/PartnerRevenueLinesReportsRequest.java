@@ -181,7 +181,7 @@ public final class PartnerRevenueLinesReportsRequest {
     }
 
     /**
-     * @return Whose figures the report reads, one of the modes the report has. <code>global</code> reads all of Whop with nothing left out.
+     * @return Whose figures the report reads, one of the modes the report has.
      */
     @JsonProperty("mode")
     public Optional<PartnerRevenueLinesReportsRequestMode> getMode() {
@@ -336,7 +336,7 @@ public final class PartnerRevenueLinesReportsRequest {
         _FinalStage after(String after);
 
         /**
-         * <p>Whose figures the report reads, one of the modes the report has. <code>global</code> reads all of Whop with nothing left out.</p>
+         * <p>Whose figures the report reads, one of the modes the report has.</p>
          */
         _FinalStage mode(Optional<PartnerRevenueLinesReportsRequestMode> mode);
 
@@ -405,7 +405,7 @@ public final class PartnerRevenueLinesReportsRequest {
         }
 
         /**
-         * <p>Whose figures the report reads, one of the modes the report has. <code>global</code> reads all of Whop with nothing left out.</p>
+         * <p>Whose figures the report reads, one of the modes the report has.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -415,7 +415,7 @@ public final class PartnerRevenueLinesReportsRequest {
         }
 
         /**
-         * <p>Whose figures the report reads, one of the modes the report has. <code>global</code> reads all of Whop with nothing left out.</p>
+         * <p>Whose figures the report reads, one of the modes the report has.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "mode", nulls = Nulls.SKIP)

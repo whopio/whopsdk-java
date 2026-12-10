@@ -394,7 +394,7 @@ public final class RetrieveStatsRequest {
     }
 
     /**
-     * @return Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than <code>owner</code>, <code>global</code> and <code>public</code>, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with <code>global</code> or <code>public</code>.
+     * @return Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than <code>owner</code> and <code>public</code>, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with <code>public</code>.
      */
     @JsonProperty("account_ids")
     public Optional<List<String>> getAccountIds() {
@@ -1026,7 +1026,7 @@ public final class RetrieveStatsRequest {
     }
 
     /**
-     * @return Whose figures the metric reads, one of the modes the metric lists. <code>global</code> reads all of Whop and takes no account_id. <code>public</code> reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
+     * @return Whose figures the metric reads, one of the modes the metric lists. <code>public</code> reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
      */
     @JsonProperty("mode")
     public Optional<RetrieveStatsRequestMode> getMode() {
@@ -1278,7 +1278,7 @@ public final class RetrieveStatsRequest {
         _FinalStage adIds(String adIds);
 
         /**
-         * <p>Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than <code>owner</code>, <code>global</code> and <code>public</code>, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with <code>global</code> or <code>public</code>.</p>
+         * <p>Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than <code>owner</code> and <code>public</code>, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with <code>public</code>.</p>
          */
         _FinalStage accountIds(Optional<List<String>> accountIds);
 
@@ -1821,7 +1821,7 @@ public final class RetrieveStatsRequest {
         _FinalStage breakdownLimit(Integer breakdownLimit);
 
         /**
-         * <p>Whose figures the metric reads, one of the modes the metric lists. <code>global</code> reads all of Whop and takes no account_id. <code>public</code> reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.</p>
+         * <p>Whose figures the metric reads, one of the modes the metric lists. <code>public</code> reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.</p>
          */
         _FinalStage mode(Optional<RetrieveStatsRequestMode> mode);
 
@@ -2111,7 +2111,7 @@ public final class RetrieveStatsRequest {
         }
 
         /**
-         * <p>Whose figures the metric reads, one of the modes the metric lists. <code>global</code> reads all of Whop and takes no account_id. <code>public</code> reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.</p>
+         * <p>Whose figures the metric reads, one of the modes the metric lists. <code>public</code> reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -2121,7 +2121,7 @@ public final class RetrieveStatsRequest {
         }
 
         /**
-         * <p>Whose figures the metric reads, one of the modes the metric lists. <code>global</code> reads all of Whop and takes no account_id. <code>public</code> reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.</p>
+         * <p>Whose figures the metric reads, one of the modes the metric lists. <code>public</code> reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "mode", nulls = Nulls.SKIP)
@@ -3663,7 +3663,7 @@ public final class RetrieveStatsRequest {
         }
 
         /**
-         * <p>Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than <code>owner</code>, <code>global</code> and <code>public</code>, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with <code>global</code> or <code>public</code>.</p>
+         * <p>Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than <code>owner</code> and <code>public</code>, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with <code>public</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3673,7 +3673,7 @@ public final class RetrieveStatsRequest {
         }
 
         /**
-         * <p>Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than <code>owner</code>, <code>global</code> and <code>public</code>, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with <code>global</code> or <code>public</code>.</p>
+         * <p>Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than <code>owner</code> and <code>public</code>, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with <code>public</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "account_ids", nulls = Nulls.SKIP)

@@ -7,9 +7,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class RetrieveTimeSeriesRequestMode {
-    public static final RetrieveTimeSeriesRequestMode GLOBAL =
-            new RetrieveTimeSeriesRequestMode(Value.GLOBAL, "global");
-
     public static final RetrieveTimeSeriesRequestMode PLATFORMS =
             new RetrieveTimeSeriesRequestMode(Value.PLATFORMS, "platforms");
 
@@ -54,8 +51,6 @@ public final class RetrieveTimeSeriesRequestMode {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case GLOBAL:
-                return visitor.visitGlobal();
             case PLATFORMS:
                 return visitor.visitPlatforms();
             case OWNER:
@@ -73,8 +68,6 @@ public final class RetrieveTimeSeriesRequestMode {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static RetrieveTimeSeriesRequestMode valueOf(String value) {
         switch (value) {
-            case "global":
-                return GLOBAL;
             case "platforms":
                 return PLATFORMS;
             case "owner":
@@ -89,8 +82,6 @@ public final class RetrieveTimeSeriesRequestMode {
     }
 
     public enum Value {
-        GLOBAL,
-
         OWNER,
 
         PARTNERS,
@@ -103,8 +94,6 @@ public final class RetrieveTimeSeriesRequestMode {
     }
 
     public interface Visitor<T> {
-        T visitGlobal();
-
         T visitOwner();
 
         T visitPartners();

@@ -216,7 +216,7 @@ public final class PlatformTrendsReportsRequest {
     }
 
     /**
-     * @return Whose figures the report reads, one of the modes the report has. <code>global</code> reads all of Whop with nothing left out.
+     * @return Whose figures the report reads, one of the modes the report has.
      */
     @JsonProperty("mode")
     public Optional<PlatformTrendsReportsRequestMode> getMode() {
@@ -552,7 +552,7 @@ public final class PlatformTrendsReportsRequest {
         }
 
         /**
-         * <p>Whose figures the report reads, one of the modes the report has. <code>global</code> reads all of Whop with nothing left out.</p>
+         * <p>Whose figures the report reads, one of the modes the report has.</p>
          */
         @JsonSetter(value = "mode", nulls = Nulls.SKIP)
         public Builder mode(Optional<PlatformTrendsReportsRequestMode> mode) {

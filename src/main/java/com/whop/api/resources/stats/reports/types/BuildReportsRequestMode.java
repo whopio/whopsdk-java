@@ -7,8 +7,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class BuildReportsRequestMode {
-    public static final BuildReportsRequestMode GLOBAL = new BuildReportsRequestMode(Value.GLOBAL, "global");
-
     public static final BuildReportsRequestMode PLATFORMS = new BuildReportsRequestMode(Value.PLATFORMS, "platforms");
 
     public static final BuildReportsRequestMode OWNER = new BuildReportsRequestMode(Value.OWNER, "owner");
@@ -50,8 +48,6 @@ public final class BuildReportsRequestMode {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case GLOBAL:
-                return visitor.visitGlobal();
             case PLATFORMS:
                 return visitor.visitPlatforms();
             case OWNER:
@@ -69,8 +65,6 @@ public final class BuildReportsRequestMode {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static BuildReportsRequestMode valueOf(String value) {
         switch (value) {
-            case "global":
-                return GLOBAL;
             case "platforms":
                 return PLATFORMS;
             case "owner":
@@ -85,8 +79,6 @@ public final class BuildReportsRequestMode {
     }
 
     public enum Value {
-        GLOBAL,
-
         OWNER,
 
         PARTNERS,
@@ -99,8 +91,6 @@ public final class BuildReportsRequestMode {
     }
 
     public interface Visitor<T> {
-        T visitGlobal();
-
         T visitOwner();
 
         T visitPartners();

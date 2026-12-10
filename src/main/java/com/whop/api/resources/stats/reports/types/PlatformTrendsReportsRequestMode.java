@@ -7,9 +7,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class PlatformTrendsReportsRequestMode {
-    public static final PlatformTrendsReportsRequestMode GLOBAL =
-            new PlatformTrendsReportsRequestMode(Value.GLOBAL, "global");
-
     public static final PlatformTrendsReportsRequestMode PUBLIC =
             new PlatformTrendsReportsRequestMode(Value.PUBLIC, "public");
 
@@ -46,8 +43,6 @@ public final class PlatformTrendsReportsRequestMode {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case GLOBAL:
-                return visitor.visitGlobal();
             case PUBLIC:
                 return visitor.visitPublic();
             case UNKNOWN:
@@ -59,8 +54,6 @@ public final class PlatformTrendsReportsRequestMode {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static PlatformTrendsReportsRequestMode valueOf(String value) {
         switch (value) {
-            case "global":
-                return GLOBAL;
             case "public":
                 return PUBLIC;
             default:
@@ -69,16 +62,12 @@ public final class PlatformTrendsReportsRequestMode {
     }
 
     public enum Value {
-        GLOBAL,
-
         PUBLIC,
 
         UNKNOWN
     }
 
     public interface Visitor<T> {
-        T visitGlobal();
-
         T visitPublic();
 
         T visitUnknown(String unknownType);
