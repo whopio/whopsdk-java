@@ -245,7 +245,7 @@ public final class Dispute {
     }
 
     /**
-     * @return Whether Whop charged the account a dispute fee for this one. <code>false</code> when the payment was fully refunded before the dispute was opened, for a Visa RDR resolution, and for an inquiry.
+     * @return Whether Whop charged the account a dispute fee for this one. <code>false</code> for a Visa RDR resolution, for an inquiry, and for a dispute opened before December 10, 2026 on a payment fully refunded before it.
      */
     @JsonProperty("fee_charged")
     public boolean getFeeCharged() {
@@ -539,7 +539,7 @@ public final class Dispute {
 
     public interface FeeChargedStage {
         /**
-         * <p>Whether Whop charged the account a dispute fee for this one. <code>false</code> when the payment was fully refunded before the dispute was opened, for a Visa RDR resolution, and for an inquiry.</p>
+         * <p>Whether Whop charged the account a dispute fee for this one. <code>false</code> for a Visa RDR resolution, for an inquiry, and for a dispute opened before December 10, 2026 on a payment fully refunded before it.</p>
          */
         IdStage feeCharged(boolean feeCharged);
     }
@@ -866,7 +866,7 @@ public final class Dispute {
         }
 
         /**
-         * <p>Whether Whop charged the account a dispute fee for this one. <code>false</code> when the payment was fully refunded before the dispute was opened, for a Visa RDR resolution, and for an inquiry.</p>
+         * <p>Whether Whop charged the account a dispute fee for this one. <code>false</code> for a Visa RDR resolution, for an inquiry, and for a dispute opened before December 10, 2026 on a payment fully refunded before it.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
