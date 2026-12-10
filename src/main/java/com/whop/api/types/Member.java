@@ -44,7 +44,7 @@ public final class Member {
 
     private final Optional<String> lastAccessedAt;
 
-    private final Optional<MemberLastActivityMessage> lastActivity;
+    private final Optional<MemberLastActivity> lastActivity;
 
     private final Optional<String> lastActivityAt;
 
@@ -81,7 +81,7 @@ public final class Member {
             String id,
             String joinedAt,
             Optional<String> lastAccessedAt,
-            Optional<MemberLastActivityMessage> lastActivity,
+            Optional<MemberLastActivity> lastActivity,
             Optional<String> lastActivityAt,
             Optional<Map<String, Object>> metadata,
             Optional<MemberMostRecentAction> mostRecentAction,
@@ -212,10 +212,10 @@ public final class Member {
     }
 
     /**
-     * @return What happened at <code>last_activity_at</code>: a message in the member's support chat. <code>type</code> says which kind of activity it is. <code>null</code> without <code>support_chat:read</code> on the account, or when <code>last_activity_at</code> is <code>null</code>.
+     * @return What happened at <code>last_activity_at</code>: a message in the member's support chat, or an event such as a successful payment. <code>type</code> says which kind of activity it is. <code>null</code> without <code>support_chat:read</code> on the account, or when <code>last_activity_at</code> is <code>null</code>.
      */
     @JsonIgnore
-    public Optional<MemberLastActivityMessage> getLastActivity() {
+    public Optional<MemberLastActivity> getLastActivity() {
         if (lastActivity == null) {
             return Optional.empty();
         }
@@ -360,7 +360,7 @@ public final class Member {
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("last_activity")
-    private Optional<MemberLastActivityMessage> _getLastActivity() {
+    private Optional<MemberLastActivity> _getLastActivity() {
         return lastActivity;
     }
 
@@ -593,13 +593,13 @@ public final class Member {
         _FinalStage lastAccessedAt(Nullable<String> lastAccessedAt);
 
         /**
-         * <p>What happened at <code>last_activity_at</code>: a message in the member's support chat. <code>type</code> says which kind of activity it is. <code>null</code> without <code>support_chat:read</code> on the account, or when <code>last_activity_at</code> is <code>null</code>.</p>
+         * <p>What happened at <code>last_activity_at</code>: a message in the member's support chat, or an event such as a successful payment. <code>type</code> says which kind of activity it is. <code>null</code> without <code>support_chat:read</code> on the account, or when <code>last_activity_at</code> is <code>null</code>.</p>
          */
-        _FinalStage lastActivity(Optional<MemberLastActivityMessage> lastActivity);
+        _FinalStage lastActivity(Optional<MemberLastActivity> lastActivity);
 
-        _FinalStage lastActivity(MemberLastActivityMessage lastActivity);
+        _FinalStage lastActivity(MemberLastActivity lastActivity);
 
-        _FinalStage lastActivity(Nullable<MemberLastActivityMessage> lastActivity);
+        _FinalStage lastActivity(Nullable<MemberLastActivity> lastActivity);
 
         /**
          * <p>When the member and the account last interacted, as an ISO 8601 timestamp. For example, a message in the member's support chat.</p>
@@ -720,7 +720,7 @@ public final class Member {
 
         private Optional<String> lastActivityAt = Optional.empty();
 
-        private Optional<MemberLastActivityMessage> lastActivity = Optional.empty();
+        private Optional<MemberLastActivity> lastActivity = Optional.empty();
 
         private Optional<String> lastAccessedAt = Optional.empty();
 
@@ -1149,11 +1149,11 @@ public final class Member {
         }
 
         /**
-         * <p>What happened at <code>last_activity_at</code>: a message in the member's support chat. <code>type</code> says which kind of activity it is. <code>null</code> without <code>support_chat:read</code> on the account, or when <code>last_activity_at</code> is <code>null</code>.</p>
+         * <p>What happened at <code>last_activity_at</code>: a message in the member's support chat, or an event such as a successful payment. <code>type</code> says which kind of activity it is. <code>null</code> without <code>support_chat:read</code> on the account, or when <code>last_activity_at</code> is <code>null</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage lastActivity(Nullable<MemberLastActivityMessage> lastActivity) {
+        public _FinalStage lastActivity(Nullable<MemberLastActivity> lastActivity) {
             if (lastActivity.isNull()) {
                 this.lastActivity = null;
             } else if (lastActivity.isEmpty()) {
@@ -1165,21 +1165,21 @@ public final class Member {
         }
 
         /**
-         * <p>What happened at <code>last_activity_at</code>: a message in the member's support chat. <code>type</code> says which kind of activity it is. <code>null</code> without <code>support_chat:read</code> on the account, or when <code>last_activity_at</code> is <code>null</code>.</p>
+         * <p>What happened at <code>last_activity_at</code>: a message in the member's support chat, or an event such as a successful payment. <code>type</code> says which kind of activity it is. <code>null</code> without <code>support_chat:read</code> on the account, or when <code>last_activity_at</code> is <code>null</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage lastActivity(MemberLastActivityMessage lastActivity) {
+        public _FinalStage lastActivity(MemberLastActivity lastActivity) {
             this.lastActivity = Optional.ofNullable(lastActivity);
             return this;
         }
 
         /**
-         * <p>What happened at <code>last_activity_at</code>: a message in the member's support chat. <code>type</code> says which kind of activity it is. <code>null</code> without <code>support_chat:read</code> on the account, or when <code>last_activity_at</code> is <code>null</code>.</p>
+         * <p>What happened at <code>last_activity_at</code>: a message in the member's support chat, or an event such as a successful payment. <code>type</code> says which kind of activity it is. <code>null</code> without <code>support_chat:read</code> on the account, or when <code>last_activity_at</code> is <code>null</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "last_activity", nulls = Nulls.SKIP)
-        public _FinalStage lastActivity(Optional<MemberLastActivityMessage> lastActivity) {
+        public _FinalStage lastActivity(Optional<MemberLastActivity> lastActivity) {
             this.lastActivity = lastActivity;
             return this;
         }

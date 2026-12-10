@@ -34,8 +34,6 @@ public final class MemberLastActivityMessage {
 
     private final Optional<String> plainContent;
 
-    private final MemberLastActivityMessageType type;
-
     private final Map<String, Object> additionalProperties;
 
     private MemberLastActivityMessage(
@@ -44,14 +42,12 @@ public final class MemberLastActivityMessage {
             String createdAt,
             String id,
             Optional<String> plainContent,
-            MemberLastActivityMessageType type,
             Map<String, Object> additionalProperties) {
         this.author = author;
         this.channelId = channelId;
         this.createdAt = createdAt;
         this.id = id;
         this.plainContent = plainContent;
-        this.type = type;
         this.additionalProperties = additionalProperties;
     }
 
@@ -101,14 +97,6 @@ public final class MemberLastActivityMessage {
         return plainContent;
     }
 
-    /**
-     * @return Always <code>message</code>.
-     */
-    @JsonProperty("type")
-    public MemberLastActivityMessageType getType() {
-        return type;
-    }
-
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("author")
     private Optional<UserSummary> _getAuthor() {
@@ -137,13 +125,12 @@ public final class MemberLastActivityMessage {
                 && channelId.equals(other.channelId)
                 && createdAt.equals(other.createdAt)
                 && id.equals(other.id)
-                && plainContent.equals(other.plainContent)
-                && type.equals(other.type);
+                && plainContent.equals(other.plainContent);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.author, this.channelId, this.createdAt, this.id, this.plainContent, this.type);
+        return Objects.hash(this.author, this.channelId, this.createdAt, this.id, this.plainContent);
     }
 
     @java.lang.Override
@@ -175,14 +162,7 @@ public final class MemberLastActivityMessage {
         /**
          * <p>The message ID.</p>
          */
-        TypeStage id(@NotNull String id);
-    }
-
-    public interface TypeStage {
-        /**
-         * <p>Always <code>message</code>.</p>
-         */
-        _FinalStage type(@NotNull MemberLastActivityMessageType type);
+        _FinalStage id(@NotNull String id);
     }
 
     public interface _FinalStage {
@@ -212,14 +192,12 @@ public final class MemberLastActivityMessage {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements ChannelIdStage, CreatedAtStage, IdStage, TypeStage, _FinalStage {
+    public static final class Builder implements ChannelIdStage, CreatedAtStage, IdStage, _FinalStage {
         private String channelId;
 
         private String createdAt;
 
         private String id;
-
-        private MemberLastActivityMessageType type;
 
         private Optional<String> plainContent = Optional.empty();
 
@@ -236,7 +214,6 @@ public final class MemberLastActivityMessage {
             createdAt(other.getCreatedAt());
             id(other.getId());
             plainContent(other.getPlainContent());
-            type(other.getType());
             return this;
         }
 
@@ -268,19 +245,8 @@ public final class MemberLastActivityMessage {
          */
         @java.lang.Override
         @JsonSetter("id")
-        public TypeStage id(@NotNull String id) {
+        public _FinalStage id(@NotNull String id) {
             this.id = Objects.requireNonNull(id, "id must not be null");
-            return this;
-        }
-
-        /**
-         * <p>Always <code>message</code>.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("type")
-        public _FinalStage type(@NotNull MemberLastActivityMessageType type) {
-            this.type = Objects.requireNonNull(type, "type must not be null");
             return this;
         }
 
@@ -358,8 +324,7 @@ public final class MemberLastActivityMessage {
 
         @java.lang.Override
         public MemberLastActivityMessage build() {
-            return new MemberLastActivityMessage(
-                    author, channelId, createdAt, id, plainContent, type, additionalProperties);
+            return new MemberLastActivityMessage(author, channelId, createdAt, id, plainContent, additionalProperties);
         }
 
         @JsonAnySetter
@@ -368,8 +333,7 @@ public final class MemberLastActivityMessage {
                     || key.equalsIgnoreCase("channel_id")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("id")
-                    || key.equalsIgnoreCase("plain_content")
-                    || key.equalsIgnoreCase("type")) {
+                    || key.equalsIgnoreCase("plain_content")) {
                 return;
             }
             this.additionalProperties.put(key, value);

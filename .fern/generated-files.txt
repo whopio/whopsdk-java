@@ -4258,8 +4258,10 @@ src/main/java/com/whop/api/types/MediaAssetStatus.java
 src/main/java/com/whop/api/types/MediaAssetsAdVideo.java
 src/main/java/com/whop/api/types/Member.java
 src/main/java/com/whop/api/types/MemberAccessLevel.java
+src/main/java/com/whop/api/types/MemberLastActivity.java
+src/main/java/com/whop/api/types/MemberLastActivityEvent.java
+src/main/java/com/whop/api/types/MemberLastActivityEventEventName.java
 src/main/java/com/whop/api/types/MemberLastActivityMessage.java
-src/main/java/com/whop/api/types/MemberLastActivityMessageType.java
 src/main/java/com/whop/api/types/MemberLegacy.java
 src/main/java/com/whop/api/types/MemberLegacyCompany.java
 src/main/java/com/whop/api/types/MemberLegacyUser.java
