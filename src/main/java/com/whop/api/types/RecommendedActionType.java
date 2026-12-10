@@ -10,6 +10,9 @@ public final class RecommendedActionType {
     public static final RecommendedActionType OPTIMIZE_CHECKOUT =
             new RecommendedActionType(Value.OPTIMIZE_CHECKOUT, "optimize_checkout");
 
+    public static final RecommendedActionType MAKE_CHECKOUT_ONBRAND =
+            new RecommendedActionType(Value.MAKE_CHECKOUT_ONBRAND, "make_checkout_onbrand");
+
     public static final RecommendedActionType IMPROVE_LANDING_PAGE =
             new RecommendedActionType(Value.IMPROVE_LANDING_PAGE, "improve_landing_page");
 
@@ -24,6 +27,9 @@ public final class RecommendedActionType {
 
     public static final RecommendedActionType CREATE_EMAIL_AUTOMATION =
             new RecommendedActionType(Value.CREATE_EMAIL_AUTOMATION, "create_email_automation");
+
+    public static final RecommendedActionType ADD_PAYMENT_METHOD =
+            new RecommendedActionType(Value.ADD_PAYMENT_METHOD, "add_payment_method");
 
     private final Value value;
 
@@ -60,6 +66,8 @@ public final class RecommendedActionType {
         switch (value) {
             case OPTIMIZE_CHECKOUT:
                 return visitor.visitOptimizeCheckout();
+            case MAKE_CHECKOUT_ONBRAND:
+                return visitor.visitMakeCheckoutOnbrand();
             case IMPROVE_LANDING_PAGE:
                 return visitor.visitImproveLandingPage();
             case CREATE_MESSAGE_AUTOMATION:
@@ -70,6 +78,8 @@ public final class RecommendedActionType {
                 return visitor.visitFixBrokenWebsite();
             case CREATE_EMAIL_AUTOMATION:
                 return visitor.visitCreateEmailAutomation();
+            case ADD_PAYMENT_METHOD:
+                return visitor.visitAddPaymentMethod();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -81,6 +91,8 @@ public final class RecommendedActionType {
         switch (value) {
             case "optimize_checkout":
                 return OPTIMIZE_CHECKOUT;
+            case "make_checkout_onbrand":
+                return MAKE_CHECKOUT_ONBRAND;
             case "improve_landing_page":
                 return IMPROVE_LANDING_PAGE;
             case "create_message_automation":
@@ -91,6 +103,8 @@ public final class RecommendedActionType {
                 return FIX_BROKEN_WEBSITE;
             case "create_email_automation":
                 return CREATE_EMAIL_AUTOMATION;
+            case "add_payment_method":
+                return ADD_PAYMENT_METHOD;
             default:
                 return new RecommendedActionType(Value.UNKNOWN, value);
         }
@@ -109,6 +123,10 @@ public final class RecommendedActionType {
 
         OPTIMIZE_CHECKOUT,
 
+        ADD_PAYMENT_METHOD,
+
+        MAKE_CHECKOUT_ONBRAND,
+
         UNKNOWN
     }
 
@@ -124,6 +142,10 @@ public final class RecommendedActionType {
         T visitCreateWebsite();
 
         T visitOptimizeCheckout();
+
+        T visitAddPaymentMethod();
+
+        T visitMakeCheckoutOnbrand();
 
         T visitUnknown(String unknownType);
     }
