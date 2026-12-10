@@ -3566,6 +3566,9 @@ src/main/java/com/whop/api/types/AccountTaxIdentifier.java
 src/main/java/com/whop/api/types/AccountTaxIdentifierTaxIdType.java
 src/main/java/com/whop/api/types/AccountTaxRemittedBy.java
 src/main/java/com/whop/api/types/AccountTaxType.java
+src/main/java/com/whop/api/types/AccountTaxValidation.java
+src/main/java/com/whop/api/types/AccountTaxValidationReason.java
+src/main/java/com/whop/api/types/AccountTaxValidationStatus.java
 src/main/java/com/whop/api/types/AccountThreeDsLevel.java
 src/main/java/com/whop/api/types/AccountWallet.java
 src/main/java/com/whop/api/types/AccountWalletNetwork.java

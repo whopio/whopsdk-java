@@ -25,16 +25,20 @@ public final class AccountTaxIdentifier {
 
     private final String taxIdValue;
 
+    private final AccountTaxValidation validation;
+
     private final Map<String, Object> additionalProperties;
 
     private AccountTaxIdentifier(
             String id,
             AccountTaxIdentifierTaxIdType taxIdType,
             String taxIdValue,
+            AccountTaxValidation validation,
             Map<String, Object> additionalProperties) {
         this.id = id;
         this.taxIdType = taxIdType;
         this.taxIdValue = taxIdValue;
+        this.validation = validation;
         this.additionalProperties = additionalProperties;
     }
 
@@ -62,6 +66,11 @@ public final class AccountTaxIdentifier {
         return taxIdValue;
     }
 
+    @JsonProperty("validation")
+    public AccountTaxValidation getValidation() {
+        return validation;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -74,12 +83,15 @@ public final class AccountTaxIdentifier {
     }
 
     private boolean equalTo(AccountTaxIdentifier other) {
-        return id.equals(other.id) && taxIdType.equals(other.taxIdType) && taxIdValue.equals(other.taxIdValue);
+        return id.equals(other.id)
+                && taxIdType.equals(other.taxIdType)
+                && taxIdValue.equals(other.taxIdValue)
+                && validation.equals(other.validation);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.id, this.taxIdType, this.taxIdValue);
+        return Objects.hash(this.id, this.taxIdType, this.taxIdValue, this.validation);
     }
 
     @java.lang.Override
@@ -111,7 +123,11 @@ public final class AccountTaxIdentifier {
         /**
          * <p>Tax ID value, for example <code>DE123456789</code>. See the <a href="/developer/guides/tax-ids">tax IDs guide</a>.</p>
          */
-        _FinalStage taxIdValue(@NotNull String taxIdValue);
+        ValidationStage taxIdValue(@NotNull String taxIdValue);
+    }
+
+    public interface ValidationStage {
+        _FinalStage validation(@NotNull AccountTaxValidation validation);
     }
 
     public interface _FinalStage {
@@ -123,12 +139,15 @@ public final class AccountTaxIdentifier {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements IdStage, TaxIdTypeStage, TaxIdValueStage, _FinalStage {
+    public static final class Builder
+            implements IdStage, TaxIdTypeStage, TaxIdValueStage, ValidationStage, _FinalStage {
         private String id;
 
         private AccountTaxIdentifierTaxIdType taxIdType;
 
         private String taxIdValue;
+
+        private AccountTaxValidation validation;
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -139,6 +158,7 @@ public final class AccountTaxIdentifier {
             id(other.getId());
             taxIdType(other.getTaxIdType());
             taxIdValue(other.getTaxIdValue());
+            validation(other.getValidation());
             return this;
         }
 
@@ -170,21 +190,29 @@ public final class AccountTaxIdentifier {
          */
         @java.lang.Override
         @JsonSetter("tax_id_value")
-        public _FinalStage taxIdValue(@NotNull String taxIdValue) {
+        public ValidationStage taxIdValue(@NotNull String taxIdValue) {
             this.taxIdValue = Objects.requireNonNull(taxIdValue, "taxIdValue must not be null");
             return this;
         }
 
         @java.lang.Override
+        @JsonSetter("validation")
+        public _FinalStage validation(@NotNull AccountTaxValidation validation) {
+            this.validation = Objects.requireNonNull(validation, "validation must not be null");
+            return this;
+        }
+
+        @java.lang.Override
         public AccountTaxIdentifier build() {
-            return new AccountTaxIdentifier(id, taxIdType, taxIdValue, additionalProperties);
+            return new AccountTaxIdentifier(id, taxIdType, taxIdValue, validation, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("tax_id_type")
-                    || key.equalsIgnoreCase("tax_id_value")) {
+                    || key.equalsIgnoreCase("tax_id_value")
+                    || key.equalsIgnoreCase("validation")) {
                 return;
             }
             this.additionalProperties.put(key, value);
