@@ -46,6 +46,8 @@ public final class ExportResource {
 
     public static final ExportResource ENTRIES = new ExportResource(Value.ENTRIES, "entries");
 
+    public static final ExportResource WRAPPED = new ExportResource(Value.WRAPPED, "wrapped");
+
     public static final ExportResource TRANSFERS = new ExportResource(Value.TRANSFERS, "transfers");
 
     public static final ExportResource MEMBERSHIPS = new ExportResource(Value.MEMBERSHIPS, "memberships");
@@ -159,6 +161,8 @@ public final class ExportResource {
                 return visitor.visitReceiptInvoices();
             case ENTRIES:
                 return visitor.visitEntries();
+            case WRAPPED:
+                return visitor.visitWrapped();
             case TRANSFERS:
                 return visitor.visitTransfers();
             case MEMBERSHIPS:
@@ -244,6 +248,8 @@ public final class ExportResource {
                 return RECEIPT_INVOICES;
             case "entries":
                 return ENTRIES;
+            case "wrapped":
+                return WRAPPED;
             case "transfers":
                 return TRANSFERS;
             case "memberships":
@@ -368,6 +374,8 @@ public final class ExportResource {
 
         WITHDRAWAL_LINES,
 
+        WRAPPED,
+
         UNKNOWN
     }
 
@@ -447,6 +455,8 @@ public final class ExportResource {
         T visitLedgerLines();
 
         T visitWithdrawalLines();
+
+        T visitWrapped();
 
         T visitUnknown(String unknownType);
     }
