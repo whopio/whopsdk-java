@@ -38,6 +38,8 @@ public final class RecommendedActionPreview {
             return visitor.visit((RecommendedActionCheckoutChangePreview) this.value);
         } else if (this.type == 2) {
             return visitor.visit((RecommendedActionEmailPreview) this.value);
+        } else if (this.type == 3) {
+            return visitor.visit((RecommendedActionAdVideoPreview) this.value);
         }
         throw new IllegalStateException("Failed to visit value. This should never happen.");
     }
@@ -74,12 +76,18 @@ public final class RecommendedActionPreview {
         return new RecommendedActionPreview(value, 2);
     }
 
+    public static RecommendedActionPreview of(RecommendedActionAdVideoPreview value) {
+        return new RecommendedActionPreview(value, 3);
+    }
+
     public interface Visitor<T> {
         T visit(RecommendedActionWebsitePreview value);
 
         T visit(RecommendedActionCheckoutChangePreview value);
 
         T visit(RecommendedActionEmailPreview value);
+
+        T visit(RecommendedActionAdVideoPreview value);
     }
 
     static final class Deserializer extends StdDeserializer<RecommendedActionPreview> {
@@ -115,6 +123,18 @@ public final class RecommendedActionPreview {
                     && ((Map<?, ?>) value).containsKey("subject")) {
                 try {
                     return of(ObjectMappers.JSON_MAPPER.convertValue(value, RecommendedActionEmailPreview.class));
+                } catch (RuntimeException e) {
+                }
+            }
+            if (value instanceof Map<?, ?>
+                    && ((Map<?, ?>) value).containsKey("call_to_action")
+                    && ((Map<?, ?>) value).containsKey("headline")
+                    && ((Map<?, ?>) value).containsKey("primary_text")
+                    && ((Map<?, ?>) value).containsKey("url")
+                    && ((Map<?, ?>) value).containsKey("video_id")
+                    && ((Map<?, ?>) value).containsKey("video_url")) {
+                try {
+                    return of(ObjectMappers.JSON_MAPPER.convertValue(value, RecommendedActionAdVideoPreview.class));
                 } catch (RuntimeException e) {
                 }
             }

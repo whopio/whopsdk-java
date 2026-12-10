@@ -13,6 +13,9 @@ public final class RecommendedActionType {
     public static final RecommendedActionType MAKE_CHECKOUT_ONBRAND =
             new RecommendedActionType(Value.MAKE_CHECKOUT_ONBRAND, "make_checkout_onbrand");
 
+    public static final RecommendedActionType CREATE_AND_LAUNCH_AD_CAMPAIGN =
+            new RecommendedActionType(Value.CREATE_AND_LAUNCH_AD_CAMPAIGN, "create_and_launch_ad_campaign");
+
     public static final RecommendedActionType IMPROVE_LANDING_PAGE =
             new RecommendedActionType(Value.IMPROVE_LANDING_PAGE, "improve_landing_page");
 
@@ -68,6 +71,8 @@ public final class RecommendedActionType {
                 return visitor.visitOptimizeCheckout();
             case MAKE_CHECKOUT_ONBRAND:
                 return visitor.visitMakeCheckoutOnbrand();
+            case CREATE_AND_LAUNCH_AD_CAMPAIGN:
+                return visitor.visitCreateAndLaunchAdCampaign();
             case IMPROVE_LANDING_PAGE:
                 return visitor.visitImproveLandingPage();
             case CREATE_MESSAGE_AUTOMATION:
@@ -93,6 +98,8 @@ public final class RecommendedActionType {
                 return OPTIMIZE_CHECKOUT;
             case "make_checkout_onbrand":
                 return MAKE_CHECKOUT_ONBRAND;
+            case "create_and_launch_ad_campaign":
+                return CREATE_AND_LAUNCH_AD_CAMPAIGN;
             case "improve_landing_page":
                 return IMPROVE_LANDING_PAGE;
             case "create_message_automation":
@@ -127,6 +134,8 @@ public final class RecommendedActionType {
 
         MAKE_CHECKOUT_ONBRAND,
 
+        CREATE_AND_LAUNCH_AD_CAMPAIGN,
+
         UNKNOWN
     }
 
@@ -146,6 +155,8 @@ public final class RecommendedActionType {
         T visitAddPaymentMethod();
 
         T visitMakeCheckoutOnbrand();
+
+        T visitCreateAndLaunchAdCampaign();
 
         T visitUnknown(String unknownType);
     }
