@@ -162,13 +162,19 @@ public final class BuildTimeSeriesRequest {
      * | <code>account</code> | Business that the figures came from, prefixed <code>biz_</code>. Figures of users, and figures that came from no business, have no account. |
      * | <code>account_country</code> | Country of the account. |
      * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
+     * | <code>card_brand</code> | Card brand used for the payment, such as visa or amex. |
+     * | <code>card_funding</code> | Card funding type, such as credit, debit or prepaid. |
+     * | <code>card_segment</code> | Card segment reported by the provider, such as consumer or commercial. |
      * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
      * | <code>customer_country</code> | Country of the customer who paid. |
      * | <code>daily_budget_band</code> | Band of the daily budget of the ad campaign that spent, in US dollars, such as <code>100_250</code> or <code>no_daily_budget</code>. |
      * | <code>industry_type</code> | Industry type of the account. Each industry type is in one business type. |
      * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
      * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
+     * | <code>payment_attribution</code> | Whether a cost is linked to a payment (direct) or has no linked payment (unattributed). |
+     * | <code>product</code> | Product that was sold. |
      * | <code>product_category</code> | Category of the product that was sold. |
+     * | <code>psp</code> | Processor account associated with the payment or fee. |
      * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
      * | <code>status</code> | Status of the records a metric counts, such as <code>pending</code> or <code>completed</code>. |
      * | <code>tier</code> | Partner tier of a payout: <code>first</code>, <code>second</code>, <code>blueprint</code> or <code>deal_participants</code>. |</p>
@@ -342,13 +348,19 @@ public final class BuildTimeSeriesRequest {
          * | <code>account</code> | Business that the figures came from, prefixed <code>biz_</code>. Figures of users, and figures that came from no business, have no account. |
          * | <code>account_country</code> | Country of the account. |
          * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
+         * | <code>card_brand</code> | Card brand used for the payment, such as visa or amex. |
+         * | <code>card_funding</code> | Card funding type, such as credit, debit or prepaid. |
+         * | <code>card_segment</code> | Card segment reported by the provider, such as consumer or commercial. |
          * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
          * | <code>customer_country</code> | Country of the customer who paid. |
          * | <code>daily_budget_band</code> | Band of the daily budget of the ad campaign that spent, in US dollars, such as <code>100_250</code> or <code>no_daily_budget</code>. |
          * | <code>industry_type</code> | Industry type of the account. Each industry type is in one business type. |
          * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
          * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
+         * | <code>payment_attribution</code> | Whether a cost is linked to a payment (direct) or has no linked payment (unattributed). |
+         * | <code>product</code> | Product that was sold. |
          * | <code>product_category</code> | Category of the product that was sold. |
+         * | <code>psp</code> | Processor account associated with the payment or fee. |
          * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
          * | <code>status</code> | Status of the records a metric counts, such as <code>pending</code> or <code>completed</code>. |
          * | <code>tier</code> | Partner tier of a payout: <code>first</code>, <code>second</code>, <code>blueprint</code> or <code>deal_participants</code>. |</p>
@@ -480,13 +492,19 @@ public final class BuildTimeSeriesRequest {
          * | <code>account</code> | Business that the figures came from, prefixed <code>biz_</code>. Figures of users, and figures that came from no business, have no account. |
          * | <code>account_country</code> | Country of the account. |
          * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
+         * | <code>card_brand</code> | Card brand used for the payment, such as visa or amex. |
+         * | <code>card_funding</code> | Card funding type, such as credit, debit or prepaid. |
+         * | <code>card_segment</code> | Card segment reported by the provider, such as consumer or commercial. |
          * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
          * | <code>customer_country</code> | Country of the customer who paid. |
          * | <code>daily_budget_band</code> | Band of the daily budget of the ad campaign that spent, in US dollars, such as <code>100_250</code> or <code>no_daily_budget</code>. |
          * | <code>industry_type</code> | Industry type of the account. Each industry type is in one business type. |
          * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
          * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
+         * | <code>payment_attribution</code> | Whether a cost is linked to a payment (direct) or has no linked payment (unattributed). |
+         * | <code>product</code> | Product that was sold. |
          * | <code>product_category</code> | Category of the product that was sold. |
+         * | <code>psp</code> | Processor account associated with the payment or fee. |
          * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
          * | <code>status</code> | Status of the records a metric counts, such as <code>pending</code> or <code>completed</code>. |
          * | <code>tier</code> | Partner tier of a payout: <code>first</code>, <code>second</code>, <code>blueprint</code> or <code>deal_participants</code>. |</p>
@@ -505,13 +523,19 @@ public final class BuildTimeSeriesRequest {
          * | <code>account</code> | Business that the figures came from, prefixed <code>biz_</code>. Figures of users, and figures that came from no business, have no account. |
          * | <code>account_country</code> | Country of the account. |
          * | <code>business_type</code> | Business type of the account, such as <code>education</code>. |
+         * | <code>card_brand</code> | Card brand used for the payment, such as visa or amex. |
+         * | <code>card_funding</code> | Card funding type, such as credit, debit or prepaid. |
+         * | <code>card_segment</code> | Card segment reported by the provider, such as consumer or commercial. |
          * | <code>category</code> | Category of the ledger line, such as <code>application_fee</code>. |
          * | <code>customer_country</code> | Country of the customer who paid. |
          * | <code>daily_budget_band</code> | Band of the daily budget of the ad campaign that spent, in US dollars, such as <code>100_250</code> or <code>no_daily_budget</code>. |
          * | <code>industry_type</code> | Industry type of the account. Each industry type is in one business type. |
          * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
          * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
+         * | <code>payment_attribution</code> | Whether a cost is linked to a payment (direct) or has no linked payment (unattributed). |
+         * | <code>product</code> | Product that was sold. |
          * | <code>product_category</code> | Category of the product that was sold. |
+         * | <code>psp</code> | Processor account associated with the payment or fee. |
          * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
          * | <code>status</code> | Status of the records a metric counts, such as <code>pending</code> or <code>completed</code>. |
          * | <code>tier</code> | Partner tier of a payout: <code>first</code>, <code>second</code>, <code>blueprint</code> or <code>deal_participants</code>. |</p>
