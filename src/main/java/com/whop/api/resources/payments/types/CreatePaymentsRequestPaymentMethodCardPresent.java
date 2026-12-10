@@ -25,14 +25,18 @@ public final class CreatePaymentsRequestPaymentMethodCardPresent {
 
     private final Optional<CreatePaymentsRequestPaymentMethodCardPresentReader> reader;
 
+    private final Optional<Boolean> sendReceiptEmail;
+
     private final Map<String, Object> additionalProperties;
 
     private CreatePaymentsRequestPaymentMethodCardPresent(
             CreatePaymentsRequestPaymentMethodCardPresentPlatform platform,
             Optional<CreatePaymentsRequestPaymentMethodCardPresentReader> reader,
+            Optional<Boolean> sendReceiptEmail,
             Map<String, Object> additionalProperties) {
         this.platform = platform;
         this.reader = reader;
+        this.sendReceiptEmail = sendReceiptEmail;
         this.additionalProperties = additionalProperties;
     }
 
@@ -52,6 +56,14 @@ public final class CreatePaymentsRequestPaymentMethodCardPresent {
         return reader;
     }
 
+    /**
+     * @return Whether Whop emails the receipt to the buyer without a request from the seller. Defaults to true. Whop finds the buyer by their card or by a claim of the sale. Pass false when the point of sale asks the buyer how to get their receipt. Whop still emails a buyer that <code>POST /payments/{id}/attach_buyer</code> names.
+     */
+    @JsonProperty("send_receipt_email")
+    public Optional<Boolean> getSendReceiptEmail() {
+        return sendReceiptEmail;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -65,12 +77,14 @@ public final class CreatePaymentsRequestPaymentMethodCardPresent {
     }
 
     private boolean equalTo(CreatePaymentsRequestPaymentMethodCardPresent other) {
-        return platform.equals(other.platform) && reader.equals(other.reader);
+        return platform.equals(other.platform)
+                && reader.equals(other.reader)
+                && sendReceiptEmail.equals(other.sendReceiptEmail);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.platform, this.reader);
+        return Objects.hash(this.platform, this.reader, this.sendReceiptEmail);
     }
 
     @java.lang.Override
@@ -104,11 +118,20 @@ public final class CreatePaymentsRequestPaymentMethodCardPresent {
         _FinalStage reader(Optional<CreatePaymentsRequestPaymentMethodCardPresentReader> reader);
 
         _FinalStage reader(CreatePaymentsRequestPaymentMethodCardPresentReader reader);
+
+        /**
+         * <p>Whether Whop emails the receipt to the buyer without a request from the seller. Defaults to true. Whop finds the buyer by their card or by a claim of the sale. Pass false when the point of sale asks the buyer how to get their receipt. Whop still emails a buyer that <code>POST /payments/{id}/attach_buyer</code> names.</p>
+         */
+        _FinalStage sendReceiptEmail(Optional<Boolean> sendReceiptEmail);
+
+        _FinalStage sendReceiptEmail(Boolean sendReceiptEmail);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements PlatformStage, _FinalStage {
         private CreatePaymentsRequestPaymentMethodCardPresentPlatform platform;
+
+        private Optional<Boolean> sendReceiptEmail = Optional.empty();
 
         private Optional<CreatePaymentsRequestPaymentMethodCardPresentReader> reader = Optional.empty();
 
@@ -120,6 +143,7 @@ public final class CreatePaymentsRequestPaymentMethodCardPresent {
         public Builder from(CreatePaymentsRequestPaymentMethodCardPresent other) {
             platform(other.getPlatform());
             reader(other.getReader());
+            sendReceiptEmail(other.getSendReceiptEmail());
             return this;
         }
 
@@ -131,6 +155,26 @@ public final class CreatePaymentsRequestPaymentMethodCardPresent {
         @JsonSetter("platform")
         public _FinalStage platform(@NotNull CreatePaymentsRequestPaymentMethodCardPresentPlatform platform) {
             this.platform = Objects.requireNonNull(platform, "platform must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether Whop emails the receipt to the buyer without a request from the seller. Defaults to true. Whop finds the buyer by their card or by a claim of the sale. Pass false when the point of sale asks the buyer how to get their receipt. Whop still emails a buyer that <code>POST /payments/{id}/attach_buyer</code> names.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage sendReceiptEmail(Boolean sendReceiptEmail) {
+            this.sendReceiptEmail = Optional.ofNullable(sendReceiptEmail);
+            return this;
+        }
+
+        /**
+         * <p>Whether Whop emails the receipt to the buyer without a request from the seller. Defaults to true. Whop finds the buyer by their card or by a claim of the sale. Pass false when the point of sale asks the buyer how to get their receipt. Whop still emails a buyer that <code>POST /payments/{id}/attach_buyer</code> names.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "send_receipt_email", nulls = Nulls.SKIP)
+        public _FinalStage sendReceiptEmail(Optional<Boolean> sendReceiptEmail) {
+            this.sendReceiptEmail = sendReceiptEmail;
             return this;
         }
 
@@ -156,12 +200,15 @@ public final class CreatePaymentsRequestPaymentMethodCardPresent {
 
         @java.lang.Override
         public CreatePaymentsRequestPaymentMethodCardPresent build() {
-            return new CreatePaymentsRequestPaymentMethodCardPresent(platform, reader, additionalProperties);
+            return new CreatePaymentsRequestPaymentMethodCardPresent(
+                    platform, reader, sendReceiptEmail, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("platform") || key.equalsIgnoreCase("reader")) {
+            if (key.equalsIgnoreCase("platform")
+                    || key.equalsIgnoreCase("reader")
+                    || key.equalsIgnoreCase("send_receipt_email")) {
                 return;
             }
             this.additionalProperties.put(key, value);
