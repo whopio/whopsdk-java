@@ -19,6 +19,8 @@ public final class RecommendedActionType {
     public static final RecommendedActionType IMPROVE_LANDING_PAGE =
             new RecommendedActionType(Value.IMPROVE_LANDING_PAGE, "improve_landing_page");
 
+    public static final RecommendedActionType IMPROVE_SEO = new RecommendedActionType(Value.IMPROVE_SEO, "improve_seo");
+
     public static final RecommendedActionType CREATE_MESSAGE_AUTOMATION =
             new RecommendedActionType(Value.CREATE_MESSAGE_AUTOMATION, "create_message_automation");
 
@@ -75,6 +77,8 @@ public final class RecommendedActionType {
                 return visitor.visitCreateAndLaunchAdCampaign();
             case IMPROVE_LANDING_PAGE:
                 return visitor.visitImproveLandingPage();
+            case IMPROVE_SEO:
+                return visitor.visitImproveSeo();
             case CREATE_MESSAGE_AUTOMATION:
                 return visitor.visitCreateMessageAutomation();
             case CREATE_WEBSITE:
@@ -102,6 +106,8 @@ public final class RecommendedActionType {
                 return CREATE_AND_LAUNCH_AD_CAMPAIGN;
             case "improve_landing_page":
                 return IMPROVE_LANDING_PAGE;
+            case "improve_seo":
+                return IMPROVE_SEO;
             case "create_message_automation":
                 return CREATE_MESSAGE_AUTOMATION;
             case "create_website":
@@ -126,6 +132,8 @@ public final class RecommendedActionType {
 
         FIX_BROKEN_WEBSITE,
 
+        IMPROVE_SEO,
+
         CREATE_WEBSITE,
 
         OPTIMIZE_CHECKOUT,
@@ -147,6 +155,8 @@ public final class RecommendedActionType {
         T visitImproveLandingPage();
 
         T visitFixBrokenWebsite();
+
+        T visitImproveSeo();
 
         T visitCreateWebsite();
 
