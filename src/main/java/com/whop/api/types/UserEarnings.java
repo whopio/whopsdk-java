@@ -71,7 +71,7 @@ public final class UserEarnings {
     }
 
     /**
-     * @return Partner commissions posted to the user's wallet. Pending Partner payouts are excluded until they post; later reversals do not reduce gross income.
+     * @return Partner commissions posted to the user's wallet or to accounts they own. Also counts team member payouts from partner organizations they don't own. Pending Partner payouts are excluded until they post. Later reversals do not reduce gross income.
      */
     @JsonProperty("partners")
     public UserEarningsAmount getPartners() {
@@ -144,7 +144,7 @@ public final class UserEarnings {
 
     public interface PartnersStage {
         /**
-         * <p>Partner commissions posted to the user's wallet. Pending Partner payouts are excluded until they post; later reversals do not reduce gross income.</p>
+         * <p>Partner commissions posted to the user's wallet or to accounts they own. Also counts team member payouts from partner organizations they don't own. Pending Partner payouts are excluded until they post. Later reversals do not reduce gross income.</p>
          */
         PersonalStage partners(@NotNull UserEarningsAmount partners);
     }
@@ -219,7 +219,7 @@ public final class UserEarnings {
         }
 
         /**
-         * <p>Partner commissions posted to the user's wallet. Pending Partner payouts are excluded until they post; later reversals do not reduce gross income.</p>
+         * <p>Partner commissions posted to the user's wallet or to accounts they own. Also counts team member payouts from partner organizations they don't own. Pending Partner payouts are excluded until they post. Later reversals do not reduce gross income.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
