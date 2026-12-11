@@ -34,7 +34,7 @@ public final class PinLivestreamsRequest {
     }
 
     /**
-     * @return ID of the livestreams experience that <code>position</code> counts in, prefixed <code>exp_</code>. Required with <code>position</code> when the livestream is in more than one experience.
+     * @return ID of the livestream's experience, prefixed <code>exp_</code>. When given with <code>position</code>, it must match the livestream's experience.
      */
     @JsonProperty("experience_id")
     public Optional<String> getExperienceId() {
@@ -95,7 +95,7 @@ public final class PinLivestreamsRequest {
         }
 
         /**
-         * <p>ID of the livestreams experience that <code>position</code> counts in, prefixed <code>exp_</code>. Required with <code>position</code> when the livestream is in more than one experience.</p>
+         * <p>ID of the livestream's experience, prefixed <code>exp_</code>. When given with <code>position</code>, it must match the livestream's experience.</p>
          */
         @JsonSetter(value = "experience_id", nulls = Nulls.SKIP)
         public Builder experienceId(Optional<String> experienceId) {
