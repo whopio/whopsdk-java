@@ -15,45 +15,47 @@ public final class AccountFeeRegion {
 
     public static final AccountFeeRegion PH = new AccountFeeRegion(Value.PH, "ph");
 
+    public static final AccountFeeRegion CL = new AccountFeeRegion(Value.CL, "cl");
+
+    public static final AccountFeeRegion HN = new AccountFeeRegion(Value.HN, "hn");
+
+    public static final AccountFeeRegion UK = new AccountFeeRegion(Value.UK, "uk");
+
+    public static final AccountFeeRegion NG = new AccountFeeRegion(Value.NG, "ng");
+
+    public static final AccountFeeRegion DO = new AccountFeeRegion(Value.DO, "do");
+
+    public static final AccountFeeRegion CO = new AccountFeeRegion(Value.CO, "co");
+
+    public static final AccountFeeRegion EU = new AccountFeeRegion(Value.EU, "eu");
+
+    public static final AccountFeeRegion CR = new AccountFeeRegion(Value.CR, "cr");
+
     public static final AccountFeeRegion EC = new AccountFeeRegion(Value.EC, "ec");
 
     public static final AccountFeeRegion MX = new AccountFeeRegion(Value.MX, "mx");
 
     public static final AccountFeeRegion AR = new AccountFeeRegion(Value.AR, "ar");
 
-    public static final AccountFeeRegion CL = new AccountFeeRegion(Value.CL, "cl");
-
-    public static final AccountFeeRegion HN = new AccountFeeRegion(Value.HN, "hn");
+    public static final AccountFeeRegion ZA = new AccountFeeRegion(Value.ZA, "za");
 
     public static final AccountFeeRegion CA = new AccountFeeRegion(Value.CA, "ca");
 
     public static final AccountFeeRegion MY = new AccountFeeRegion(Value.MY, "my");
 
-    public static final AccountFeeRegion UK = new AccountFeeRegion(Value.UK, "uk");
-
-    public static final AccountFeeRegion NG = new AccountFeeRegion(Value.NG, "ng");
-
     public static final AccountFeeRegion AU = new AccountFeeRegion(Value.AU, "au");
-
-    public static final AccountFeeRegion DO = new AccountFeeRegion(Value.DO, "do");
 
     public static final AccountFeeRegion UY = new AccountFeeRegion(Value.UY, "uy");
 
     public static final AccountFeeRegion USA = new AccountFeeRegion(Value.USA, "usa");
 
-    public static final AccountFeeRegion CO = new AccountFeeRegion(Value.CO, "co");
-
     public static final AccountFeeRegion SV = new AccountFeeRegion(Value.SV, "sv");
 
     public static final AccountFeeRegion BO = new AccountFeeRegion(Value.BO, "bo");
 
-    public static final AccountFeeRegion EU = new AccountFeeRegion(Value.EU, "eu");
-
     public static final AccountFeeRegion PY = new AccountFeeRegion(Value.PY, "py");
 
     public static final AccountFeeRegion PE = new AccountFeeRegion(Value.PE, "pe");
-
-    public static final AccountFeeRegion CR = new AccountFeeRegion(Value.CR, "cr");
 
     private final Value value;
 
@@ -95,46 +97,48 @@ public final class AccountFeeRegion {
                 return visitor.visitGt();
             case PH:
                 return visitor.visitPh();
+            case CL:
+                return visitor.visitCl();
+            case HN:
+                return visitor.visitHn();
+            case UK:
+                return visitor.visitUk();
+            case NG:
+                return visitor.visitNg();
+            case DO:
+                return visitor.visitDo();
+            case CO:
+                return visitor.visitCo();
+            case EU:
+                return visitor.visitEu();
+            case CR:
+                return visitor.visitCr();
             case EC:
                 return visitor.visitEc();
             case MX:
                 return visitor.visitMx();
             case AR:
                 return visitor.visitAr();
-            case CL:
-                return visitor.visitCl();
-            case HN:
-                return visitor.visitHn();
+            case ZA:
+                return visitor.visitZa();
             case CA:
                 return visitor.visitCa();
             case MY:
                 return visitor.visitMy();
-            case UK:
-                return visitor.visitUk();
-            case NG:
-                return visitor.visitNg();
             case AU:
                 return visitor.visitAu();
-            case DO:
-                return visitor.visitDo();
             case UY:
                 return visitor.visitUy();
             case USA:
                 return visitor.visitUsa();
-            case CO:
-                return visitor.visitCo();
             case SV:
                 return visitor.visitSv();
             case BO:
                 return visitor.visitBo();
-            case EU:
-                return visitor.visitEu();
             case PY:
                 return visitor.visitPy();
             case PE:
                 return visitor.visitPe();
-            case CR:
-                return visitor.visitCr();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -152,46 +156,48 @@ public final class AccountFeeRegion {
                 return GT;
             case "ph":
                 return PH;
+            case "cl":
+                return CL;
+            case "hn":
+                return HN;
+            case "uk":
+                return UK;
+            case "ng":
+                return NG;
+            case "do":
+                return DO;
+            case "co":
+                return CO;
+            case "eu":
+                return EU;
+            case "cr":
+                return CR;
             case "ec":
                 return EC;
             case "mx":
                 return MX;
             case "ar":
                 return AR;
-            case "cl":
-                return CL;
-            case "hn":
-                return HN;
+            case "za":
+                return ZA;
             case "ca":
                 return CA;
             case "my":
                 return MY;
-            case "uk":
-                return UK;
-            case "ng":
-                return NG;
             case "au":
                 return AU;
-            case "do":
-                return DO;
             case "uy":
                 return UY;
             case "usa":
                 return USA;
-            case "co":
-                return CO;
             case "sv":
                 return SV;
             case "bo":
                 return BO;
-            case "eu":
-                return EU;
             case "py":
                 return PY;
             case "pe":
                 return PE;
-            case "cr":
-                return CR;
             default:
                 return new AccountFeeRegion(Value.UNKNOWN, value);
         }
@@ -246,6 +252,8 @@ public final class AccountFeeRegion {
 
         BO,
 
+        ZA,
+
         UNKNOWN
     }
 
@@ -297,6 +305,8 @@ public final class AccountFeeRegion {
         T visitPy();
 
         T visitBo();
+
+        T visitZa();
 
         T visitUnknown(String unknownType);
     }
