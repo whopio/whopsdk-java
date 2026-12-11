@@ -131,7 +131,7 @@ public final class ListBusinessesRequest {
     }
 
     /**
-     * @return List the referrals this business's team members made, past members included, instead of the authenticated user's own. Requires company:basic:read on that business, which every team member holds, and cannot be combined with user_id. The owner role reads every referral; anyone else reads only the referrals made by themselves and by the people under them in the org chart.
+     * @return List the referrals this business's team members made, past members included, instead of the authenticated user's own. Requires company:basic:read on that business, which every team member holds, and cannot be combined with user_id. The owner role and the business's account API keys read every referral. Anyone else reads only their own referrals and those of the people under them in the org chart.
      */
     @JsonProperty("referring_account_id")
     public Optional<String> getReferringAccountId() {
@@ -466,7 +466,7 @@ public final class ListBusinessesRequest {
         }
 
         /**
-         * <p>List the referrals this business's team members made, past members included, instead of the authenticated user's own. Requires company:basic:read on that business, which every team member holds, and cannot be combined with user_id. The owner role reads every referral; anyone else reads only the referrals made by themselves and by the people under them in the org chart.</p>
+         * <p>List the referrals this business's team members made, past members included, instead of the authenticated user's own. Requires company:basic:read on that business, which every team member holds, and cannot be combined with user_id. The owner role and the business's account API keys read every referral. Anyone else reads only their own referrals and those of the people under them in the org chart.</p>
          */
         @JsonSetter(value = "referring_account_id", nulls = Nulls.SKIP)
         public Builder referringAccountId(Optional<String> referringAccountId) {
