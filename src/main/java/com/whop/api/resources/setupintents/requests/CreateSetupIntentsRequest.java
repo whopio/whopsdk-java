@@ -148,7 +148,7 @@ public final class CreateSetupIntentsRequest {
     }
 
     /**
-     * @return What the saved payment method will pay for. Set to <code>ads_billing</code> when saving a card to pay for Whop Ads on <code>account_id</code>: the card is verified by Whop Ads, the merchant that charges it, which helps minimize security declines on ad payments, and it requires <code>ad_campaign:create</code> on <code>account_id</code>. Omit it for any other payment method.
+     * @return What the saved payment method will pay for. Set to <code>ads_billing</code> to save a card that pays for Whop Ads on <code>account_id</code>. Whop Ads charges the card, so Whop Ads verifies it. This helps reduce security declines on ad payments. <code>ads_billing</code> requires <code>ad_campaign:create</code> on <code>account_id</code>. The buyer always completes a 3D Secure challenge. Omit it for any other payment method.
      */
     @JsonIgnore
     public Optional<CreateSetupIntentsRequestPurpose> getPurpose() {
@@ -353,7 +353,7 @@ public final class CreateSetupIntentsRequest {
         _FinalStage paymentMethodId(Nullable<String> paymentMethodId);
 
         /**
-         * <p>What the saved payment method will pay for. Set to <code>ads_billing</code> when saving a card to pay for Whop Ads on <code>account_id</code>: the card is verified by Whop Ads, the merchant that charges it, which helps minimize security declines on ad payments, and it requires <code>ad_campaign:create</code> on <code>account_id</code>. Omit it for any other payment method.</p>
+         * <p>What the saved payment method will pay for. Set to <code>ads_billing</code> to save a card that pays for Whop Ads on <code>account_id</code>. Whop Ads charges the card, so Whop Ads verifies it. This helps reduce security declines on ad payments. <code>ads_billing</code> requires <code>ad_campaign:create</code> on <code>account_id</code>. The buyer always completes a 3D Secure challenge. Omit it for any other payment method.</p>
          */
         _FinalStage purpose(Optional<CreateSetupIntentsRequestPurpose> purpose);
 
@@ -505,7 +505,7 @@ public final class CreateSetupIntentsRequest {
         }
 
         /**
-         * <p>What the saved payment method will pay for. Set to <code>ads_billing</code> when saving a card to pay for Whop Ads on <code>account_id</code>: the card is verified by Whop Ads, the merchant that charges it, which helps minimize security declines on ad payments, and it requires <code>ad_campaign:create</code> on <code>account_id</code>. Omit it for any other payment method.</p>
+         * <p>What the saved payment method will pay for. Set to <code>ads_billing</code> to save a card that pays for Whop Ads on <code>account_id</code>. Whop Ads charges the card, so Whop Ads verifies it. This helps reduce security declines on ad payments. <code>ads_billing</code> requires <code>ad_campaign:create</code> on <code>account_id</code>. The buyer always completes a 3D Secure challenge. Omit it for any other payment method.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -521,7 +521,7 @@ public final class CreateSetupIntentsRequest {
         }
 
         /**
-         * <p>What the saved payment method will pay for. Set to <code>ads_billing</code> when saving a card to pay for Whop Ads on <code>account_id</code>: the card is verified by Whop Ads, the merchant that charges it, which helps minimize security declines on ad payments, and it requires <code>ad_campaign:create</code> on <code>account_id</code>. Omit it for any other payment method.</p>
+         * <p>What the saved payment method will pay for. Set to <code>ads_billing</code> to save a card that pays for Whop Ads on <code>account_id</code>. Whop Ads charges the card, so Whop Ads verifies it. This helps reduce security declines on ad payments. <code>ads_billing</code> requires <code>ad_campaign:create</code> on <code>account_id</code>. The buyer always completes a 3D Secure challenge. Omit it for any other payment method.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -531,7 +531,7 @@ public final class CreateSetupIntentsRequest {
         }
 
         /**
-         * <p>What the saved payment method will pay for. Set to <code>ads_billing</code> when saving a card to pay for Whop Ads on <code>account_id</code>: the card is verified by Whop Ads, the merchant that charges it, which helps minimize security declines on ad payments, and it requires <code>ad_campaign:create</code> on <code>account_id</code>. Omit it for any other payment method.</p>
+         * <p>What the saved payment method will pay for. Set to <code>ads_billing</code> to save a card that pays for Whop Ads on <code>account_id</code>. Whop Ads charges the card, so Whop Ads verifies it. This helps reduce security declines on ad payments. <code>ads_billing</code> requires <code>ad_campaign:create</code> on <code>account_id</code>. The buyer always completes a 3D Secure challenge. Omit it for any other payment method.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "purpose", nulls = Nulls.SKIP)

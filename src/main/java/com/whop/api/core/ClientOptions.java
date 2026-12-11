@@ -73,7 +73,7 @@ public final class ClientOptions {
             {
                 put("X-Fern-Language", "JAVA");
                 put("X-Fern-SDK-Name", "com.whop.api:whop-java");
-                put("X-Fern-SDK-Version", "2.8.1");
+                put("X-Fern-SDK-Version", "2.9.0");
             }
         });
         this.headerSuppliers = headerSuppliers;

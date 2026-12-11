@@ -22,7 +22,7 @@ dependencyResolutionManagement {
 Add to the app module's dependencies:
 
 ```kotlin
-implementation("com.whop.api:whop-java:2.8.1")
+implementation("com.whop.api:whop-java:2.9.0")
 ```
 
 The SDK's OkHttp 5 dependency requires Android API 21 or newer. Enable core library desugaring for `java.time` and Java 8 APIs on older Android versions:
@@ -58,7 +58,7 @@ Use Java 8 or newer. Add this repository and dependency to `pom.xml`:
   <dependency>
     <groupId>com.whop.api</groupId>
     <artifactId>whop-java</artifactId>
-    <version>2.8.1</version>
+    <version>2.9.0</version>
   </dependency>
 </dependencies>
 ```

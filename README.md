@@ -23,7 +23,7 @@ Add this dependency to your app:
 
 ```kotlin
 dependencies {
-    implementation("com.whop.api:whop-java:2.8.1")
+    implementation("com.whop.api:whop-java:2.9.0")
 }
 ```
 
