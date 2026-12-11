@@ -23,14 +23,11 @@ public final class AppApiKey {
 
     private final String token;
 
-    private final String id;
-
     private final Map<String, Object> additionalProperties;
 
-    private AppApiKey(String createdAt, String token, String id, Map<String, Object> additionalProperties) {
+    private AppApiKey(String createdAt, String token, Map<String, Object> additionalProperties) {
         this.createdAt = createdAt;
         this.token = token;
-        this.id = id;
         this.additionalProperties = additionalProperties;
     }
 
@@ -50,14 +47,6 @@ public final class AppApiKey {
         return token;
     }
 
-    /**
-     * @return The unique identifier for the private api key.
-     */
-    @JsonProperty("id")
-    public String getId() {
-        return id;
-    }
-
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -70,12 +59,12 @@ public final class AppApiKey {
     }
 
     private boolean equalTo(AppApiKey other) {
-        return createdAt.equals(other.createdAt) && token.equals(other.token) && id.equals(other.id);
+        return createdAt.equals(other.createdAt) && token.equals(other.token);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.createdAt, this.token, this.id);
+        return Objects.hash(this.createdAt, this.token);
     }
 
     @java.lang.Override
@@ -100,14 +89,7 @@ public final class AppApiKey {
         /**
          * <p>The key's secret token, sent as a bearer token to authenticate requests on the app's behalf.</p>
          */
-        IdStage token(@NotNull String token);
-    }
-
-    public interface IdStage {
-        /**
-         * <p>The unique identifier for the private api key.</p>
-         */
-        _FinalStage id(@NotNull String id);
+        _FinalStage token(@NotNull String token);
     }
 
     public interface _FinalStage {
@@ -119,12 +101,10 @@ public final class AppApiKey {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements CreatedAtStage, TokenStage, IdStage, _FinalStage {
+    public static final class Builder implements CreatedAtStage, TokenStage, _FinalStage {
         private String createdAt;
 
         private String token;
-
-        private String id;
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -134,7 +114,6 @@ public final class AppApiKey {
         public Builder from(AppApiKey other) {
             createdAt(other.getCreatedAt());
             token(other.getToken());
-            id(other.getId());
             return this;
         }
 
@@ -155,30 +134,19 @@ public final class AppApiKey {
          */
         @java.lang.Override
         @JsonSetter("token")
-        public IdStage token(@NotNull String token) {
+        public _FinalStage token(@NotNull String token) {
             this.token = Objects.requireNonNull(token, "token must not be null");
-            return this;
-        }
-
-        /**
-         * <p>The unique identifier for the private api key.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("id")
-        public _FinalStage id(@NotNull String id) {
-            this.id = Objects.requireNonNull(id, "id must not be null");
             return this;
         }
 
         @java.lang.Override
         public AppApiKey build() {
-            return new AppApiKey(createdAt, token, id, additionalProperties);
+            return new AppApiKey(createdAt, token, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("created_at") || key.equalsIgnoreCase("token") || key.equalsIgnoreCase("id")) {
+            if (key.equalsIgnoreCase("created_at") || key.equalsIgnoreCase("token")) {
                 return;
             }
             this.additionalProperties.put(key, value);

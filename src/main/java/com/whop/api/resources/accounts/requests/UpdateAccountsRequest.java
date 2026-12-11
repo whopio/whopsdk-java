@@ -140,8 +140,6 @@ public final class UpdateAccountsRequest {
 
     private final Optional<Boolean> whopPartnerEnabled;
 
-    private final Optional<Object> industryType;
-
     private final Map<String, Object> additionalProperties;
 
     private UpdateAccountsRequest(
@@ -193,7 +191,6 @@ public final class UpdateAccountsRequest {
             Optional<Boolean> useLogoAsOpengraphImageFallback,
             Optional<String> website,
             Optional<Boolean> whopPartnerEnabled,
-            Optional<Object> industryType,
             Map<String, Object> additionalProperties) {
         this.affiliateApplicationRequired = affiliateApplicationRequired;
         this.affiliateInstructions = affiliateInstructions;
@@ -243,7 +240,6 @@ public final class UpdateAccountsRequest {
         this.useLogoAsOpengraphImageFallback = useLogoAsOpengraphImageFallback;
         this.website = website;
         this.whopPartnerEnabled = whopPartnerEnabled;
-        this.industryType = industryType;
         this.additionalProperties = additionalProperties;
     }
 
@@ -715,11 +711,6 @@ public final class UpdateAccountsRequest {
         return whopPartnerEnabled;
     }
 
-    @JsonProperty("industry_type")
-    public Optional<Object> getIndustryType() {
-        return industryType;
-    }
-
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("affiliate_instructions")
     private Optional<String> _getAffiliateInstructions() {
@@ -947,8 +938,7 @@ public final class UpdateAccountsRequest {
                 && title.equals(other.title)
                 && useLogoAsOpengraphImageFallback.equals(other.useLogoAsOpengraphImageFallback)
                 && website.equals(other.website)
-                && whopPartnerEnabled.equals(other.whopPartnerEnabled)
-                && industryType.equals(other.industryType);
+                && whopPartnerEnabled.equals(other.whopPartnerEnabled);
     }
 
     @java.lang.Override
@@ -1001,8 +991,7 @@ public final class UpdateAccountsRequest {
                 this.title,
                 this.useLogoAsOpengraphImageFallback,
                 this.website,
-                this.whopPartnerEnabled,
-                this.industryType);
+                this.whopPartnerEnabled);
     }
 
     @java.lang.Override
@@ -1113,8 +1102,6 @@ public final class UpdateAccountsRequest {
 
         private Optional<Boolean> whopPartnerEnabled = Optional.empty();
 
-        private Optional<Object> industryType = Optional.empty();
-
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -1168,7 +1155,6 @@ public final class UpdateAccountsRequest {
             useLogoAsOpengraphImageFallback(other.getUseLogoAsOpengraphImageFallback());
             website(other.getWebsite());
             whopPartnerEnabled(other.getWhopPartnerEnabled());
-            industryType(other.getIndustryType());
             return this;
         }
 
@@ -2156,17 +2142,6 @@ public final class UpdateAccountsRequest {
             return this;
         }
 
-        @JsonSetter(value = "industry_type", nulls = Nulls.SKIP)
-        public Builder industryType(Optional<Object> industryType) {
-            this.industryType = industryType;
-            return this;
-        }
-
-        public Builder industryType(Object industryType) {
-            this.industryType = Optional.ofNullable(industryType);
-            return this;
-        }
-
         public UpdateAccountsRequest build() {
             return new UpdateAccountsRequest(
                     affiliateApplicationRequired,
@@ -2217,7 +2192,6 @@ public final class UpdateAccountsRequest {
                     useLogoAsOpengraphImageFallback,
                     website,
                     whopPartnerEnabled,
-                    industryType,
                     additionalProperties);
         }
 
@@ -2270,8 +2244,7 @@ public final class UpdateAccountsRequest {
                     || key.equalsIgnoreCase("title")
                     || key.equalsIgnoreCase("use_logo_as_opengraph_image_fallback")
                     || key.equalsIgnoreCase("website")
-                    || key.equalsIgnoreCase("whop_partner_enabled")
-                    || key.equalsIgnoreCase("industry_type")) {
+                    || key.equalsIgnoreCase("whop_partner_enabled")) {
                 return;
             }
             this.additionalProperties.put(key, value);

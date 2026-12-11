@@ -1295,14 +1295,6 @@ client.accounts().update(
     
 </dd>
 </dl>
-
-<dl>
-<dd>
-
-**industryType:** `Optional<Object>` 
-    
-</dd>
-</dl>
 </dd>
 </dl>
 
