@@ -9,37 +9,34 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
-import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.ads.types.DeclineAdsRequestReason;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = DeclineAdsRequest.Builder.class)
 public final class DeclineAdsRequest {
-    private final Optional<String> note;
+    private final String note;
 
     private final DeclineAdsRequestReason reason;
 
     private final Map<String, Object> additionalProperties;
 
-    private DeclineAdsRequest(
-            Optional<String> note, DeclineAdsRequestReason reason, Map<String, Object> additionalProperties) {
+    private DeclineAdsRequest(String note, DeclineAdsRequestReason reason, Map<String, Object> additionalProperties) {
         this.note = note;
         this.reason = reason;
         this.additionalProperties = additionalProperties;
     }
 
     /**
-     * @return More detail on why you decline the ad.
+     * @return What to change in the ad. The user who added the ad sees this note.
      */
     @JsonProperty("note")
-    public Optional<String> getNote() {
+    public String getNote() {
         return note;
     }
 
@@ -76,8 +73,17 @@ public final class DeclineAdsRequest {
         return ObjectMappers.stringify(this);
     }
 
-    public static ReasonStage builder() {
+    public static NoteStage builder() {
         return new Builder();
+    }
+
+    public interface NoteStage {
+        /**
+         * <p>What to change in the ad. The user who added the ad sees this note.</p>
+         */
+        ReasonStage note(@NotNull String note);
+
+        Builder from(DeclineAdsRequest other);
     }
 
     public interface ReasonStage {
@@ -85,8 +91,6 @@ public final class DeclineAdsRequest {
          * <p>Why you decline the ad.</p>
          */
         _FinalStage reason(@NotNull DeclineAdsRequestReason reason);
-
-        Builder from(DeclineAdsRequest other);
     }
 
     public interface _FinalStage {
@@ -95,20 +99,13 @@ public final class DeclineAdsRequest {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-
-        /**
-         * <p>More detail on why you decline the ad.</p>
-         */
-        _FinalStage note(Optional<String> note);
-
-        _FinalStage note(String note);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements ReasonStage, _FinalStage {
-        private DeclineAdsRequestReason reason;
+    public static final class Builder implements NoteStage, ReasonStage, _FinalStage {
+        private String note;
 
-        private Optional<String> note = Optional.empty();
+        private DeclineAdsRequestReason reason;
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -122,6 +119,17 @@ public final class DeclineAdsRequest {
         }
 
         /**
+         * <p>What to change in the ad. The user who added the ad sees this note.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("note")
+        public ReasonStage note(@NotNull String note) {
+            this.note = Objects.requireNonNull(note, "note must not be null");
+            return this;
+        }
+
+        /**
          * <p>Why you decline the ad.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -129,26 +137,6 @@ public final class DeclineAdsRequest {
         @JsonSetter("reason")
         public _FinalStage reason(@NotNull DeclineAdsRequestReason reason) {
             this.reason = Objects.requireNonNull(reason, "reason must not be null");
-            return this;
-        }
-
-        /**
-         * <p>More detail on why you decline the ad.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage note(String note) {
-            this.note = Optional.ofNullable(note);
-            return this;
-        }
-
-        /**
-         * <p>More detail on why you decline the ad.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "note", nulls = Nulls.SKIP)
-        public _FinalStage note(Optional<String> note) {
-            this.note = note;
             return this;
         }
 

@@ -4543,6 +4543,7 @@ client.ads().decline(
     "id",
     DeclineAdsRequest
         .builder()
+        .note("This promotes last year's cohort.")
         .reason(DeclineAdsRequestReason.OFF_BRAND)
         .build()
 );
@@ -4568,7 +4569,7 @@ client.ads().decline(
 <dl>
 <dd>
 
-**note:** `Optional<String>` — More detail on why you decline the ad.
+**note:** `String` — What to change in the ad. The user who added the ad sees this note.
     
 </dd>
 </dl>

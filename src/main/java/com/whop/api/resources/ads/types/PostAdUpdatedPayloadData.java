@@ -179,7 +179,7 @@ public final class PostAdUpdatedPayloadData {
     }
 
     /**
-     * @return The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, or when the business wrote no note.
+     * @return The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, and when <code>decline_reason</code> is <code>expired</code>.
      */
     @JsonIgnore
     public Optional<String> getDeclineNote() {
@@ -476,7 +476,7 @@ public final class PostAdUpdatedPayloadData {
         _FinalStage addAllCreatives(List<AdCreative> creatives);
 
         /**
-         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, or when the business wrote no note.</p>
+         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, and when <code>decline_reason</code> is <code>expired</code>.</p>
          */
         _FinalStage declineNote(Optional<String> declineNote);
 
@@ -953,7 +953,7 @@ public final class PostAdUpdatedPayloadData {
         }
 
         /**
-         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, or when the business wrote no note.</p>
+         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, and when <code>decline_reason</code> is <code>expired</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -969,7 +969,7 @@ public final class PostAdUpdatedPayloadData {
         }
 
         /**
-         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, or when the business wrote no note.</p>
+         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, and when <code>decline_reason</code> is <code>expired</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -979,7 +979,7 @@ public final class PostAdUpdatedPayloadData {
         }
 
         /**
-         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, or when the business wrote no note.</p>
+         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, and when <code>decline_reason</code> is <code>expired</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "decline_note", nulls = Nulls.SKIP)
