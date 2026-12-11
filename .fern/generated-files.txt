@@ -471,7 +471,9 @@ src/main/java/com/whop/api/resources/ads/AsyncAdsClient.java
 src/main/java/com/whop/api/resources/ads/AsyncRawAdsClient.java
 src/main/java/com/whop/api/resources/ads/RawAdsClient.java
 src/main/java/com/whop/api/resources/ads/requests/AppealAdsRequest.java
+src/main/java/com/whop/api/resources/ads/requests/ApproveAdsRequest.java
 src/main/java/com/whop/api/resources/ads/requests/CreateAdsRequest.java
+src/main/java/com/whop/api/resources/ads/requests/DeclineAdsRequest.java
 src/main/java/com/whop/api/resources/ads/requests/DeleteAdsRequest.java
 src/main/java/com/whop/api/resources/ads/requests/DuplicateAdsRequest.java
 src/main/java/com/whop/api/resources/ads/requests/ListAdsRequest.java
@@ -489,6 +491,7 @@ src/main/java/com/whop/api/resources/ads/types/CreateAdsRequestCreativesItemForm
 src/main/java/com/whop/api/resources/ads/types/CreateAdsRequestDescriptionsItem.java
 src/main/java/com/whop/api/resources/ads/types/CreateAdsRequestHeadlinesItem.java
 src/main/java/com/whop/api/resources/ads/types/CreateAdsRequestPrimaryTextsItem.java
+src/main/java/com/whop/api/resources/ads/types/DeclineAdsRequestReason.java
 src/main/java/com/whop/api/resources/ads/types/DeleteAdsResponse.java
 src/main/java/com/whop/api/resources/ads/types/DuplicateAdsResponse.java
 src/main/java/com/whop/api/resources/ads/types/ListAdsRequestAttributionModel.java
@@ -501,6 +504,7 @@ src/main/java/com/whop/api/resources/ads/types/PostAdUpdatedPayload.java
 src/main/java/com/whop/api/resources/ads/types/PostAdUpdatedPayloadApiVersion.java
 src/main/java/com/whop/api/resources/ads/types/PostAdUpdatedPayloadData.java
 src/main/java/com/whop/api/resources/ads/types/PostAdUpdatedPayloadDataCallToAction.java
+src/main/java/com/whop/api/resources/ads/types/PostAdUpdatedPayloadDataDeclineReason.java
 src/main/java/com/whop/api/resources/ads/types/PostAdUpdatedPayloadDataDeliveryStatus.java
 src/main/java/com/whop/api/resources/ads/types/PostAdUpdatedPayloadDataStatus.java
 src/main/java/com/whop/api/resources/ads/types/PostAdUpdatedPayloadType.java
@@ -3598,6 +3602,7 @@ src/main/java/com/whop/api/types/AdContentReviewTagLocationsItem.java
 src/main/java/com/whop/api/types/AdCreative.java
 src/main/java/com/whop/api/types/AdCreativeCrop.java
 src/main/java/com/whop/api/types/AdCreativeFormat.java
+src/main/java/com/whop/api/types/AdDeclineReason.java
 src/main/java/com/whop/api/types/AdDeliveryStatus.java
 src/main/java/com/whop/api/types/AdEntityReference.java
 src/main/java/com/whop/api/types/AdGroup.java

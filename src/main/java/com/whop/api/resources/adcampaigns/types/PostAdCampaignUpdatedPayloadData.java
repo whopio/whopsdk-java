@@ -154,7 +154,7 @@ public final class PostAdCampaignUpdatedPayloadData {
     }
 
     /**
-     * @return Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+     * @return Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.
      */
     @JsonProperty("allows_optimizations")
     public boolean getAllowsOptimizations() {
@@ -525,7 +525,7 @@ public final class PostAdCampaignUpdatedPayloadData {
 
     public interface AllowsOptimizationsStage {
         /**
-         * <p>Whether Whop's ads engine can add creatives and adjust targeting on this campaign.</p>
+         * <p>Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.</p>
          */
         BudgetCurrencyStage allowsOptimizations(boolean allowsOptimizations);
 
@@ -830,7 +830,7 @@ public final class PostAdCampaignUpdatedPayloadData {
         }
 
         /**
-         * <p>Whether Whop's ads engine can add creatives and adjust targeting on this campaign.</p>
+         * <p>Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

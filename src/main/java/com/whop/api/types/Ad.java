@@ -87,6 +87,10 @@ public final class Ad {
 
     private final Map<String, Object> customEventValues;
 
+    private final Optional<String> declineNote;
+
+    private final Optional<AdDeclineReason> declineReason;
+
     private final AdDeliveryStatus deliveryStatus;
 
     private final List<AdText> descriptions;
@@ -186,6 +190,8 @@ public final class Ad {
             double customConversions,
             Map<String, Object> customEventCounts,
             Map<String, Object> customEventValues,
+            Optional<String> declineNote,
+            Optional<AdDeclineReason> declineReason,
             AdDeliveryStatus deliveryStatus,
             List<AdText> descriptions,
             Optional<Double> frequency,
@@ -250,6 +256,8 @@ public final class Ad {
         this.customConversions = customConversions;
         this.customEventCounts = customEventCounts;
         this.customEventValues = customEventValues;
+        this.declineNote = declineNote;
+        this.declineReason = declineReason;
         this.deliveryStatus = deliveryStatus;
         this.descriptions = descriptions;
         this.frequency = frequency;
@@ -560,6 +568,28 @@ public final class Ad {
     }
 
     /**
+     * @return The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, or when the business wrote no note.
+     */
+    @JsonIgnore
+    public Optional<String> getDeclineNote() {
+        if (declineNote == null) {
+            return Optional.empty();
+        }
+        return declineNote;
+    }
+
+    /**
+     * @return Why the business declined the ad. <code>expired</code> means the business did not decide within 7 days. <code>null</code> unless <code>status</code> is <code>declined</code>.
+     */
+    @JsonIgnore
+    public Optional<AdDeclineReason> getDeclineReason() {
+        if (declineReason == null) {
+            return Optional.empty();
+        }
+        return declineReason;
+    }
+
+    /**
      * @return Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
      */
     @JsonProperty("delivery_status")
@@ -739,7 +769,7 @@ public final class Ad {
     }
 
     /**
-     * @return Whether the ad is enabled. <code>active</code> and <code>paused</code> are set by you; <code>in_review</code> and <code>rejected</code> come from ad review.
+     * @return Whether the ad is enabled. <code>active</code> and <code>paused</code> are set by you. <code>in_review</code> and <code>rejected</code> come from ad review. An ad that another user adds to the campaign starts as <code>pending_approval</code>. It becomes <code>active</code> when the business approves it. It becomes <code>declined</code> when the business declines it.
      */
     @JsonProperty("status")
     public AdStatus getStatus() {
@@ -908,6 +938,18 @@ public final class Ad {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("decline_note")
+    private Optional<String> _getDeclineNote() {
+        return declineNote;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("decline_reason")
+    private Optional<AdDeclineReason> _getDeclineReason() {
+        return declineReason;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("frequency")
     private Optional<Double> _getFrequency() {
         return frequency;
@@ -997,6 +1039,8 @@ public final class Ad {
                 && customConversions == other.customConversions
                 && customEventCounts.equals(other.customEventCounts)
                 && customEventValues.equals(other.customEventValues)
+                && declineNote.equals(other.declineNote)
+                && declineReason.equals(other.declineReason)
                 && deliveryStatus.equals(other.deliveryStatus)
                 && descriptions.equals(other.descriptions)
                 && frequency.equals(other.frequency)
@@ -1065,6 +1109,8 @@ public final class Ad {
                 this.customConversions,
                 this.customEventCounts,
                 this.customEventValues,
+                this.declineNote,
+                this.declineReason,
                 this.deliveryStatus,
                 this.descriptions,
                 this.frequency,
@@ -1309,7 +1355,7 @@ public final class Ad {
 
     public interface StatusStage {
         /**
-         * <p>Whether the ad is enabled. <code>active</code> and <code>paused</code> are set by you; <code>in_review</code> and <code>rejected</code> come from ad review.</p>
+         * <p>Whether the ad is enabled. <code>active</code> and <code>paused</code> are set by you. <code>in_review</code> and <code>rejected</code> come from ad review. An ad that another user adds to the campaign starts as <code>pending_approval</code>. It becomes <code>active</code> when the business approves it. It becomes <code>declined</code> when the business declines it.</p>
          */
         SubmittedApplicationValueStage status(@NotNull AdStatus status);
     }
@@ -1494,6 +1540,24 @@ public final class Ad {
         _FinalStage putAllCustomEventValues(Map<String, Object> customEventValues);
 
         _FinalStage customEventValues(String key, Object value);
+
+        /**
+         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, or when the business wrote no note.</p>
+         */
+        _FinalStage declineNote(Optional<String> declineNote);
+
+        _FinalStage declineNote(String declineNote);
+
+        _FinalStage declineNote(Nullable<String> declineNote);
+
+        /**
+         * <p>Why the business declined the ad. <code>expired</code> means the business did not decide within 7 days. <code>null</code> unless <code>status</code> is <code>declined</code>.</p>
+         */
+        _FinalStage declineReason(Optional<AdDeclineReason> declineReason);
+
+        _FinalStage declineReason(AdDeclineReason declineReason);
+
+        _FinalStage declineReason(Nullable<AdDeclineReason> declineReason);
 
         _FinalStage descriptions(List<AdText> descriptions);
 
@@ -1735,6 +1799,10 @@ public final class Ad {
 
         private List<AdText> descriptions = new ArrayList<>();
 
+        private Optional<AdDeclineReason> declineReason = Optional.empty();
+
+        private Optional<String> declineNote = Optional.empty();
+
         private Map<String, Object> customEventValues = new LinkedHashMap<>();
 
         private Map<String, Object> customEventCounts = new LinkedHashMap<>();
@@ -1801,6 +1869,8 @@ public final class Ad {
             customConversions(other.getCustomConversions());
             customEventCounts(other.getCustomEventCounts());
             customEventValues(other.getCustomEventValues());
+            declineNote(other.getDeclineNote());
+            declineReason(other.getDeclineReason());
             deliveryStatus(other.getDeliveryStatus());
             descriptions(other.getDescriptions());
             frequency(other.getFrequency());
@@ -2146,7 +2216,7 @@ public final class Ad {
         }
 
         /**
-         * <p>Whether the ad is enabled. <code>active</code> and <code>paused</code> are set by you; <code>in_review</code> and <code>rejected</code> come from ad review.</p>
+         * <p>Whether the ad is enabled. <code>active</code> and <code>paused</code> are set by you. <code>in_review</code> and <code>rejected</code> come from ad review. An ad that another user adds to the campaign starts as <code>pending_approval</code>. It becomes <code>active</code> when the business approves it. It becomes <code>declined</code> when the business declines it.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -2638,6 +2708,78 @@ public final class Ad {
             if (descriptions != null) {
                 this.descriptions.addAll(descriptions);
             }
+            return this;
+        }
+
+        /**
+         * <p>Why the business declined the ad. <code>expired</code> means the business did not decide within 7 days. <code>null</code> unless <code>status</code> is <code>declined</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage declineReason(Nullable<AdDeclineReason> declineReason) {
+            if (declineReason.isNull()) {
+                this.declineReason = null;
+            } else if (declineReason.isEmpty()) {
+                this.declineReason = Optional.empty();
+            } else {
+                this.declineReason = Optional.of(declineReason.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Why the business declined the ad. <code>expired</code> means the business did not decide within 7 days. <code>null</code> unless <code>status</code> is <code>declined</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage declineReason(AdDeclineReason declineReason) {
+            this.declineReason = Optional.ofNullable(declineReason);
+            return this;
+        }
+
+        /**
+         * <p>Why the business declined the ad. <code>expired</code> means the business did not decide within 7 days. <code>null</code> unless <code>status</code> is <code>declined</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "decline_reason", nulls = Nulls.SKIP)
+        public _FinalStage declineReason(Optional<AdDeclineReason> declineReason) {
+            this.declineReason = declineReason;
+            return this;
+        }
+
+        /**
+         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, or when the business wrote no note.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage declineNote(Nullable<String> declineNote) {
+            if (declineNote.isNull()) {
+                this.declineNote = null;
+            } else if (declineNote.isEmpty()) {
+                this.declineNote = Optional.empty();
+            } else {
+                this.declineNote = Optional.of(declineNote.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, or when the business wrote no note.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage declineNote(String declineNote) {
+            this.declineNote = Optional.ofNullable(declineNote);
+            return this;
+        }
+
+        /**
+         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, or when the business wrote no note.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "decline_note", nulls = Nulls.SKIP)
+        public _FinalStage declineNote(Optional<String> declineNote) {
+            this.declineNote = declineNote;
             return this;
         }
 
@@ -3200,6 +3342,8 @@ public final class Ad {
                     customConversions,
                     customEventCounts,
                     customEventValues,
+                    declineNote,
+                    declineReason,
                     deliveryStatus,
                     descriptions,
                     frequency,
@@ -3268,6 +3412,8 @@ public final class Ad {
                     || key.equalsIgnoreCase("custom_conversions")
                     || key.equalsIgnoreCase("custom_event_counts")
                     || key.equalsIgnoreCase("custom_event_values")
+                    || key.equalsIgnoreCase("decline_note")
+                    || key.equalsIgnoreCase("decline_reason")
                     || key.equalsIgnoreCase("delivery_status")
                     || key.equalsIgnoreCase("descriptions")
                     || key.equalsIgnoreCase("frequency")

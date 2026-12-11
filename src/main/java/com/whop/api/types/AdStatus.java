@@ -7,11 +7,15 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class AdStatus {
+    public static final AdStatus DECLINED = new AdStatus(Value.DECLINED, "declined");
+
     public static final AdStatus PAUSED = new AdStatus(Value.PAUSED, "paused");
 
     public static final AdStatus REJECTED = new AdStatus(Value.REJECTED, "rejected");
 
     public static final AdStatus IN_REVIEW = new AdStatus(Value.IN_REVIEW, "in_review");
+
+    public static final AdStatus PENDING_APPROVAL = new AdStatus(Value.PENDING_APPROVAL, "pending_approval");
 
     public static final AdStatus ACTIVE = new AdStatus(Value.ACTIVE, "active");
 
@@ -46,12 +50,16 @@ public final class AdStatus {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case DECLINED:
+                return visitor.visitDeclined();
             case PAUSED:
                 return visitor.visitPaused();
             case REJECTED:
                 return visitor.visitRejected();
             case IN_REVIEW:
                 return visitor.visitInReview();
+            case PENDING_APPROVAL:
+                return visitor.visitPendingApproval();
             case ACTIVE:
                 return visitor.visitActive();
             case UNKNOWN:
@@ -63,12 +71,16 @@ public final class AdStatus {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static AdStatus valueOf(String value) {
         switch (value) {
+            case "declined":
+                return DECLINED;
             case "paused":
                 return PAUSED;
             case "rejected":
                 return REJECTED;
             case "in_review":
                 return IN_REVIEW;
+            case "pending_approval":
+                return PENDING_APPROVAL;
             case "active":
                 return ACTIVE;
             default:
@@ -85,6 +97,10 @@ public final class AdStatus {
 
         REJECTED,
 
+        PENDING_APPROVAL,
+
+        DECLINED,
+
         UNKNOWN
     }
 
@@ -96,6 +112,10 @@ public final class AdStatus {
         T visitInReview();
 
         T visitRejected();
+
+        T visitPendingApproval();
+
+        T visitDeclined();
 
         T visitUnknown(String unknownType);
     }

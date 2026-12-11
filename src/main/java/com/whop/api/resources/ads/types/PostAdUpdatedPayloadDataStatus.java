@@ -7,6 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class PostAdUpdatedPayloadDataStatus {
+    public static final PostAdUpdatedPayloadDataStatus DECLINED =
+            new PostAdUpdatedPayloadDataStatus(Value.DECLINED, "declined");
+
     public static final PostAdUpdatedPayloadDataStatus PAUSED =
             new PostAdUpdatedPayloadDataStatus(Value.PAUSED, "paused");
 
@@ -15,6 +18,9 @@ public final class PostAdUpdatedPayloadDataStatus {
 
     public static final PostAdUpdatedPayloadDataStatus IN_REVIEW =
             new PostAdUpdatedPayloadDataStatus(Value.IN_REVIEW, "in_review");
+
+    public static final PostAdUpdatedPayloadDataStatus PENDING_APPROVAL =
+            new PostAdUpdatedPayloadDataStatus(Value.PENDING_APPROVAL, "pending_approval");
 
     public static final PostAdUpdatedPayloadDataStatus ACTIVE =
             new PostAdUpdatedPayloadDataStatus(Value.ACTIVE, "active");
@@ -52,12 +58,16 @@ public final class PostAdUpdatedPayloadDataStatus {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case DECLINED:
+                return visitor.visitDeclined();
             case PAUSED:
                 return visitor.visitPaused();
             case REJECTED:
                 return visitor.visitRejected();
             case IN_REVIEW:
                 return visitor.visitInReview();
+            case PENDING_APPROVAL:
+                return visitor.visitPendingApproval();
             case ACTIVE:
                 return visitor.visitActive();
             case UNKNOWN:
@@ -69,12 +79,16 @@ public final class PostAdUpdatedPayloadDataStatus {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static PostAdUpdatedPayloadDataStatus valueOf(String value) {
         switch (value) {
+            case "declined":
+                return DECLINED;
             case "paused":
                 return PAUSED;
             case "rejected":
                 return REJECTED;
             case "in_review":
                 return IN_REVIEW;
+            case "pending_approval":
+                return PENDING_APPROVAL;
             case "active":
                 return ACTIVE;
             default:
@@ -91,6 +105,10 @@ public final class PostAdUpdatedPayloadDataStatus {
 
         REJECTED,
 
+        PENDING_APPROVAL,
+
+        DECLINED,
+
         UNKNOWN
     }
 
@@ -102,6 +120,10 @@ public final class PostAdUpdatedPayloadDataStatus {
         T visitInReview();
 
         T visitRejected();
+
+        T visitPendingApproval();
+
+        T visitDeclined();
 
         T visitUnknown(String unknownType);
     }

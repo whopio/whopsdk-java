@@ -8,7 +8,9 @@ import com.whop.api.core.RequestOptions;
 import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.ads.requests.AppealAdsRequest;
+import com.whop.api.resources.ads.requests.ApproveAdsRequest;
 import com.whop.api.resources.ads.requests.CreateAdsRequest;
+import com.whop.api.resources.ads.requests.DeclineAdsRequest;
 import com.whop.api.resources.ads.requests.DeleteAdsRequest;
 import com.whop.api.resources.ads.requests.DuplicateAdsRequest;
 import com.whop.api.resources.ads.requests.ListAdsRequest;
@@ -403,6 +405,90 @@ public class AsyncAdsClient {
      */
     public CompletableFuture<Ad> appeal(String id, AppealAdsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Ad>> rawFuture = this.rawClient.appeal(id, request, requestOptions);
+        CompletableFuture<Ad> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Approves an ad that another user added to your campaign. The ad becomes <code>active</code> and starts to run. Only an ad with the <code>status</code> <code>pending_approval</code> can be approved.
+     */
+    public CompletableFuture<Ad> approve(String id) {
+        CompletableFuture<WhopApiHttpResponse<Ad>> rawFuture = this.rawClient.approve(id);
+        CompletableFuture<Ad> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Approves an ad that another user added to your campaign. The ad becomes <code>active</code> and starts to run. Only an ad with the <code>status</code> <code>pending_approval</code> can be approved.
+     */
+    public CompletableFuture<Ad> approve(String id, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Ad>> rawFuture = this.rawClient.approve(id, requestOptions);
+        CompletableFuture<Ad> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Approves an ad that another user added to your campaign. The ad becomes <code>active</code> and starts to run. Only an ad with the <code>status</code> <code>pending_approval</code> can be approved.
+     */
+    public CompletableFuture<Ad> approve(String id, ApproveAdsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<Ad>> rawFuture = this.rawClient.approve(id, request);
+        CompletableFuture<Ad> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Approves an ad that another user added to your campaign. The ad becomes <code>active</code> and starts to run. Only an ad with the <code>status</code> <code>pending_approval</code> can be approved.
+     */
+    public CompletableFuture<Ad> approve(String id, ApproveAdsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Ad>> rawFuture = this.rawClient.approve(id, request, requestOptions);
+        CompletableFuture<Ad> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Declines an ad that another user added to your campaign. The ad becomes <code>declined</code> and never runs. Only an ad with the <code>status</code> <code>pending_approval</code> can be declined.
+     */
+    public CompletableFuture<Ad> decline(String id, DeclineAdsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<Ad>> rawFuture = this.rawClient.decline(id, request);
+        CompletableFuture<Ad> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Declines an ad that another user added to your campaign. The ad becomes <code>declined</code> and never runs. Only an ad with the <code>status</code> <code>pending_approval</code> can be declined.
+     */
+    public CompletableFuture<Ad> decline(String id, DeclineAdsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Ad>> rawFuture = this.rawClient.decline(id, request, requestOptions);
         CompletableFuture<Ad> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {

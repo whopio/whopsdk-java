@@ -46,6 +46,10 @@ public final class PostAdUpdatedPayloadData {
 
     private final List<AdCreative> creatives;
 
+    private final Optional<String> declineNote;
+
+    private final Optional<PostAdUpdatedPayloadDataDeclineReason> declineReason;
+
     private final PostAdUpdatedPayloadDataDeliveryStatus deliveryStatus;
 
     private final List<AdText> descriptions;
@@ -78,6 +82,8 @@ public final class PostAdUpdatedPayloadData {
             AdContentReview contentReview,
             String createdAt,
             List<AdCreative> creatives,
+            Optional<String> declineNote,
+            Optional<PostAdUpdatedPayloadDataDeclineReason> declineReason,
             PostAdUpdatedPayloadDataDeliveryStatus deliveryStatus,
             List<AdText> descriptions,
             List<AdText> headlines,
@@ -97,6 +103,8 @@ public final class PostAdUpdatedPayloadData {
         this.contentReview = contentReview;
         this.createdAt = createdAt;
         this.creatives = creatives;
+        this.declineNote = declineNote;
+        this.declineReason = declineReason;
         this.deliveryStatus = deliveryStatus;
         this.descriptions = descriptions;
         this.headlines = headlines;
@@ -171,6 +179,28 @@ public final class PostAdUpdatedPayloadData {
     }
 
     /**
+     * @return The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, or when the business wrote no note.
+     */
+    @JsonIgnore
+    public Optional<String> getDeclineNote() {
+        if (declineNote == null) {
+            return Optional.empty();
+        }
+        return declineNote;
+    }
+
+    /**
+     * @return Why the business declined the ad. <code>expired</code> means the business did not decide within 7 days. <code>null</code> unless <code>status</code> is <code>declined</code>.
+     */
+    @JsonIgnore
+    public Optional<PostAdUpdatedPayloadDataDeclineReason> getDeclineReason() {
+        if (declineReason == null) {
+            return Optional.empty();
+        }
+        return declineReason;
+    }
+
+    /**
      * @return Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
      */
     @JsonProperty("delivery_status")
@@ -207,7 +237,7 @@ public final class PostAdUpdatedPayloadData {
     }
 
     /**
-     * @return Whether the ad is enabled. <code>active</code> and <code>paused</code> are set by you; <code>in_review</code> and <code>rejected</code> come from ad review.
+     * @return Whether the ad is enabled. <code>active</code> and <code>paused</code> are set by you. <code>in_review</code> and <code>rejected</code> come from ad review. An ad that another user adds to the campaign starts as <code>pending_approval</code>. It becomes <code>active</code> when the business approves it. It becomes <code>declined</code> when the business declines it.
      */
     @JsonProperty("status")
     public PostAdUpdatedPayloadDataStatus getStatus() {
@@ -265,6 +295,18 @@ public final class PostAdUpdatedPayloadData {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("decline_note")
+    private Optional<String> _getDeclineNote() {
+        return declineNote;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("decline_reason")
+    private Optional<PostAdUpdatedPayloadDataDeclineReason> _getDeclineReason() {
+        return declineReason;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("title")
     private Optional<String> _getTitle() {
         return title;
@@ -295,6 +337,8 @@ public final class PostAdUpdatedPayloadData {
                 && contentReview.equals(other.contentReview)
                 && createdAt.equals(other.createdAt)
                 && creatives.equals(other.creatives)
+                && declineNote.equals(other.declineNote)
+                && declineReason.equals(other.declineReason)
                 && deliveryStatus.equals(other.deliveryStatus)
                 && descriptions.equals(other.descriptions)
                 && headlines.equals(other.headlines)
@@ -318,6 +362,8 @@ public final class PostAdUpdatedPayloadData {
                 this.contentReview,
                 this.createdAt,
                 this.creatives,
+                this.declineNote,
+                this.declineReason,
                 this.deliveryStatus,
                 this.descriptions,
                 this.headlines,
@@ -386,7 +432,7 @@ public final class PostAdUpdatedPayloadData {
 
     public interface StatusStage {
         /**
-         * <p>Whether the ad is enabled. <code>active</code> and <code>paused</code> are set by you; <code>in_review</code> and <code>rejected</code> come from ad review.</p>
+         * <p>Whether the ad is enabled. <code>active</code> and <code>paused</code> are set by you. <code>in_review</code> and <code>rejected</code> come from ad review. An ad that another user adds to the campaign starts as <code>pending_approval</code>. It becomes <code>active</code> when the business approves it. It becomes <code>declined</code> when the business declines it.</p>
          */
         UpdatedAtStage status(@NotNull PostAdUpdatedPayloadDataStatus status);
     }
@@ -428,6 +474,24 @@ public final class PostAdUpdatedPayloadData {
         _FinalStage addCreatives(AdCreative creatives);
 
         _FinalStage addAllCreatives(List<AdCreative> creatives);
+
+        /**
+         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, or when the business wrote no note.</p>
+         */
+        _FinalStage declineNote(Optional<String> declineNote);
+
+        _FinalStage declineNote(String declineNote);
+
+        _FinalStage declineNote(Nullable<String> declineNote);
+
+        /**
+         * <p>Why the business declined the ad. <code>expired</code> means the business did not decide within 7 days. <code>null</code> unless <code>status</code> is <code>declined</code>.</p>
+         */
+        _FinalStage declineReason(Optional<PostAdUpdatedPayloadDataDeclineReason> declineReason);
+
+        _FinalStage declineReason(PostAdUpdatedPayloadDataDeclineReason declineReason);
+
+        _FinalStage declineReason(Nullable<PostAdUpdatedPayloadDataDeclineReason> declineReason);
 
         _FinalStage descriptions(List<AdText> descriptions);
 
@@ -522,6 +586,10 @@ public final class PostAdUpdatedPayloadData {
 
         private List<AdText> descriptions = new ArrayList<>();
 
+        private Optional<PostAdUpdatedPayloadDataDeclineReason> declineReason = Optional.empty();
+
+        private Optional<String> declineNote = Optional.empty();
+
         private List<AdCreative> creatives = new ArrayList<>();
 
         private Optional<PostAdUpdatedPayloadDataCallToAction> callToAction = Optional.empty();
@@ -541,6 +609,8 @@ public final class PostAdUpdatedPayloadData {
             contentReview(other.getContentReview());
             createdAt(other.getCreatedAt());
             creatives(other.getCreatives());
+            declineNote(other.getDeclineNote());
+            declineReason(other.getDeclineReason());
             deliveryStatus(other.getDeliveryStatus());
             descriptions(other.getDescriptions());
             headlines(other.getHeadlines());
@@ -622,7 +692,7 @@ public final class PostAdUpdatedPayloadData {
         }
 
         /**
-         * <p>Whether the ad is enabled. <code>active</code> and <code>paused</code> are set by you; <code>in_review</code> and <code>rejected</code> come from ad review.</p>
+         * <p>Whether the ad is enabled. <code>active</code> and <code>paused</code> are set by you. <code>in_review</code> and <code>rejected</code> come from ad review. An ad that another user adds to the campaign starts as <code>pending_approval</code>. It becomes <code>active</code> when the business approves it. It becomes <code>declined</code> when the business declines it.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -846,6 +916,78 @@ public final class PostAdUpdatedPayloadData {
             return this;
         }
 
+        /**
+         * <p>Why the business declined the ad. <code>expired</code> means the business did not decide within 7 days. <code>null</code> unless <code>status</code> is <code>declined</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage declineReason(Nullable<PostAdUpdatedPayloadDataDeclineReason> declineReason) {
+            if (declineReason.isNull()) {
+                this.declineReason = null;
+            } else if (declineReason.isEmpty()) {
+                this.declineReason = Optional.empty();
+            } else {
+                this.declineReason = Optional.of(declineReason.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Why the business declined the ad. <code>expired</code> means the business did not decide within 7 days. <code>null</code> unless <code>status</code> is <code>declined</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage declineReason(PostAdUpdatedPayloadDataDeclineReason declineReason) {
+            this.declineReason = Optional.ofNullable(declineReason);
+            return this;
+        }
+
+        /**
+         * <p>Why the business declined the ad. <code>expired</code> means the business did not decide within 7 days. <code>null</code> unless <code>status</code> is <code>declined</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "decline_reason", nulls = Nulls.SKIP)
+        public _FinalStage declineReason(Optional<PostAdUpdatedPayloadDataDeclineReason> declineReason) {
+            this.declineReason = declineReason;
+            return this;
+        }
+
+        /**
+         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, or when the business wrote no note.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage declineNote(Nullable<String> declineNote) {
+            if (declineNote.isNull()) {
+                this.declineNote = null;
+            } else if (declineNote.isEmpty()) {
+                this.declineNote = Optional.empty();
+            } else {
+                this.declineNote = Optional.of(declineNote.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, or when the business wrote no note.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage declineNote(String declineNote) {
+            this.declineNote = Optional.ofNullable(declineNote);
+            return this;
+        }
+
+        /**
+         * <p>The business's note on why it declined the ad. <code>null</code> unless <code>status</code> is <code>declined</code>, or when the business wrote no note.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "decline_note", nulls = Nulls.SKIP)
+        public _FinalStage declineNote(Optional<String> declineNote) {
+            this.declineNote = declineNote;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage addAllCreatives(List<AdCreative> creatives) {
             if (creatives != null) {
@@ -952,6 +1094,8 @@ public final class PostAdUpdatedPayloadData {
                     contentReview,
                     createdAt,
                     creatives,
+                    declineNote,
+                    declineReason,
                     deliveryStatus,
                     descriptions,
                     headlines,
@@ -975,6 +1119,8 @@ public final class PostAdUpdatedPayloadData {
                     || key.equalsIgnoreCase("content_review")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("creatives")
+                    || key.equalsIgnoreCase("decline_note")
+                    || key.equalsIgnoreCase("decline_reason")
                     || key.equalsIgnoreCase("delivery_status")
                     || key.equalsIgnoreCase("descriptions")
                     || key.equalsIgnoreCase("headlines")

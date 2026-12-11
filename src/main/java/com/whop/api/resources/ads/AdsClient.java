@@ -7,7 +7,9 @@ import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.ads.requests.AppealAdsRequest;
+import com.whop.api.resources.ads.requests.ApproveAdsRequest;
 import com.whop.api.resources.ads.requests.CreateAdsRequest;
+import com.whop.api.resources.ads.requests.DeclineAdsRequest;
 import com.whop.api.resources.ads.requests.DeleteAdsRequest;
 import com.whop.api.resources.ads.requests.DuplicateAdsRequest;
 import com.whop.api.resources.ads.requests.ListAdsRequest;
@@ -220,6 +222,48 @@ public class AdsClient {
      */
     public Ad appeal(String id, AppealAdsRequest request, RequestOptions requestOptions) {
         return this.rawClient.appeal(id, request, requestOptions).body();
+    }
+
+    /**
+     * Approves an ad that another user added to your campaign. The ad becomes <code>active</code> and starts to run. Only an ad with the <code>status</code> <code>pending_approval</code> can be approved.
+     */
+    public Ad approve(String id) {
+        return this.rawClient.approve(id).body();
+    }
+
+    /**
+     * Approves an ad that another user added to your campaign. The ad becomes <code>active</code> and starts to run. Only an ad with the <code>status</code> <code>pending_approval</code> can be approved.
+     */
+    public Ad approve(String id, RequestOptions requestOptions) {
+        return this.rawClient.approve(id, requestOptions).body();
+    }
+
+    /**
+     * Approves an ad that another user added to your campaign. The ad becomes <code>active</code> and starts to run. Only an ad with the <code>status</code> <code>pending_approval</code> can be approved.
+     */
+    public Ad approve(String id, ApproveAdsRequest request) {
+        return this.rawClient.approve(id, request).body();
+    }
+
+    /**
+     * Approves an ad that another user added to your campaign. The ad becomes <code>active</code> and starts to run. Only an ad with the <code>status</code> <code>pending_approval</code> can be approved.
+     */
+    public Ad approve(String id, ApproveAdsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.approve(id, request, requestOptions).body();
+    }
+
+    /**
+     * Declines an ad that another user added to your campaign. The ad becomes <code>declined</code> and never runs. Only an ad with the <code>status</code> <code>pending_approval</code> can be declined.
+     */
+    public Ad decline(String id, DeclineAdsRequest request) {
+        return this.rawClient.decline(id, request).body();
+    }
+
+    /**
+     * Declines an ad that another user added to your campaign. The ad becomes <code>declined</code> and never runs. Only an ad with the <code>status</code> <code>pending_approval</code> can be declined.
+     */
+    public Ad decline(String id, DeclineAdsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.decline(id, request, requestOptions).body();
     }
 
     /**

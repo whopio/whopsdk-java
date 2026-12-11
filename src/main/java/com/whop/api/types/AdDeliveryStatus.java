@@ -7,27 +7,32 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class AdDeliveryStatus {
-    public static final AdDeliveryStatus REVISE_CONTENT = new AdDeliveryStatus(Value.REVISE_CONTENT, "revise_content");
-
     public static final AdDeliveryStatus OFF_SCHEDULE = new AdDeliveryStatus(Value.OFF_SCHEDULE, "off_schedule");
 
     public static final AdDeliveryStatus PROCESSING = new AdDeliveryStatus(Value.PROCESSING, "processing");
 
     public static final AdDeliveryStatus COMPLETED = new AdDeliveryStatus(Value.COMPLETED, "completed");
 
-    public static final AdDeliveryStatus PAUSED = new AdDeliveryStatus(Value.PAUSED, "paused");
-
     public static final AdDeliveryStatus SCHEDULED = new AdDeliveryStatus(Value.SCHEDULED, "scheduled");
-
-    public static final AdDeliveryStatus ISSUES = new AdDeliveryStatus(Value.ISSUES, "issues");
-
-    public static final AdDeliveryStatus REJECTED = new AdDeliveryStatus(Value.REJECTED, "rejected");
 
     public static final AdDeliveryStatus DRAFT = new AdDeliveryStatus(Value.DRAFT, "draft");
 
     public static final AdDeliveryStatus LEARNING = new AdDeliveryStatus(Value.LEARNING, "learning");
 
     public static final AdDeliveryStatus IN_REVIEW = new AdDeliveryStatus(Value.IN_REVIEW, "in_review");
+
+    public static final AdDeliveryStatus PENDING_APPROVAL =
+            new AdDeliveryStatus(Value.PENDING_APPROVAL, "pending_approval");
+
+    public static final AdDeliveryStatus REVISE_CONTENT = new AdDeliveryStatus(Value.REVISE_CONTENT, "revise_content");
+
+    public static final AdDeliveryStatus DECLINED = new AdDeliveryStatus(Value.DECLINED, "declined");
+
+    public static final AdDeliveryStatus PAUSED = new AdDeliveryStatus(Value.PAUSED, "paused");
+
+    public static final AdDeliveryStatus ISSUES = new AdDeliveryStatus(Value.ISSUES, "issues");
+
+    public static final AdDeliveryStatus REJECTED = new AdDeliveryStatus(Value.REJECTED, "rejected");
 
     public static final AdDeliveryStatus ACTIVE = new AdDeliveryStatus(Value.ACTIVE, "active");
 
@@ -63,28 +68,32 @@ public final class AdDeliveryStatus {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case REVISE_CONTENT:
-                return visitor.visitReviseContent();
             case OFF_SCHEDULE:
                 return visitor.visitOffSchedule();
             case PROCESSING:
                 return visitor.visitProcessing();
             case COMPLETED:
                 return visitor.visitCompleted();
-            case PAUSED:
-                return visitor.visitPaused();
             case SCHEDULED:
                 return visitor.visitScheduled();
-            case ISSUES:
-                return visitor.visitIssues();
-            case REJECTED:
-                return visitor.visitRejected();
             case DRAFT:
                 return visitor.visitDraft();
             case LEARNING:
                 return visitor.visitLearning();
             case IN_REVIEW:
                 return visitor.visitInReview();
+            case PENDING_APPROVAL:
+                return visitor.visitPendingApproval();
+            case REVISE_CONTENT:
+                return visitor.visitReviseContent();
+            case DECLINED:
+                return visitor.visitDeclined();
+            case PAUSED:
+                return visitor.visitPaused();
+            case ISSUES:
+                return visitor.visitIssues();
+            case REJECTED:
+                return visitor.visitRejected();
             case ACTIVE:
                 return visitor.visitActive();
             case UNKNOWN:
@@ -96,28 +105,32 @@ public final class AdDeliveryStatus {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static AdDeliveryStatus valueOf(String value) {
         switch (value) {
-            case "revise_content":
-                return REVISE_CONTENT;
             case "off_schedule":
                 return OFF_SCHEDULE;
             case "processing":
                 return PROCESSING;
             case "completed":
                 return COMPLETED;
-            case "paused":
-                return PAUSED;
             case "scheduled":
                 return SCHEDULED;
-            case "issues":
-                return ISSUES;
-            case "rejected":
-                return REJECTED;
             case "draft":
                 return DRAFT;
             case "learning":
                 return LEARNING;
             case "in_review":
                 return IN_REVIEW;
+            case "pending_approval":
+                return PENDING_APPROVAL;
+            case "revise_content":
+                return REVISE_CONTENT;
+            case "declined":
+                return DECLINED;
+            case "paused":
+                return PAUSED;
+            case "issues":
+                return ISSUES;
+            case "rejected":
+                return REJECTED;
             case "active":
                 return ACTIVE;
             default:
@@ -150,6 +163,10 @@ public final class AdDeliveryStatus {
 
         ACTIVE,
 
+        PENDING_APPROVAL,
+
+        DECLINED,
+
         UNKNOWN
     }
 
@@ -177,6 +194,10 @@ public final class AdDeliveryStatus {
         T visitLearning();
 
         T visitActive();
+
+        T visitPendingApproval();
+
+        T visitDeclined();
 
         T visitUnknown(String unknownType);
     }

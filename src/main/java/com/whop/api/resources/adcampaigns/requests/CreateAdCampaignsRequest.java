@@ -103,7 +103,7 @@ public final class CreateAdCampaignsRequest {
     }
 
     /**
-     * @return Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to <code>true</code>. Set to <code>false</code> to run only your own ads.
+     * @return Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
      */
     @JsonProperty("allows_optimizations")
     public Optional<Boolean> getAllowsOptimizations() {
@@ -311,7 +311,7 @@ public final class CreateAdCampaignsRequest {
         _FinalStage accountId(String accountId);
 
         /**
-         * <p>Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to <code>true</code>. Set to <code>false</code> to run only your own ads.</p>
+         * <p>Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.</p>
          */
         _FinalStage allowsOptimizations(Optional<Boolean> allowsOptimizations);
 
@@ -703,7 +703,7 @@ public final class CreateAdCampaignsRequest {
         }
 
         /**
-         * <p>Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to <code>true</code>. Set to <code>false</code> to run only your own ads.</p>
+         * <p>Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -713,7 +713,7 @@ public final class CreateAdCampaignsRequest {
         }
 
         /**
-         * <p>Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to <code>true</code>. Set to <code>false</code> to run only your own ads.</p>
+         * <p>Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "allows_optimizations", nulls = Nulls.SKIP)

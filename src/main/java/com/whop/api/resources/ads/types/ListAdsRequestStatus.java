@@ -7,11 +7,16 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class ListAdsRequestStatus {
+    public static final ListAdsRequestStatus DECLINED = new ListAdsRequestStatus(Value.DECLINED, "declined");
+
     public static final ListAdsRequestStatus PAUSED = new ListAdsRequestStatus(Value.PAUSED, "paused");
 
     public static final ListAdsRequestStatus REJECTED = new ListAdsRequestStatus(Value.REJECTED, "rejected");
 
     public static final ListAdsRequestStatus IN_REVIEW = new ListAdsRequestStatus(Value.IN_REVIEW, "in_review");
+
+    public static final ListAdsRequestStatus PENDING_APPROVAL =
+            new ListAdsRequestStatus(Value.PENDING_APPROVAL, "pending_approval");
 
     public static final ListAdsRequestStatus ACTIVE = new ListAdsRequestStatus(Value.ACTIVE, "active");
 
@@ -47,12 +52,16 @@ public final class ListAdsRequestStatus {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case DECLINED:
+                return visitor.visitDeclined();
             case PAUSED:
                 return visitor.visitPaused();
             case REJECTED:
                 return visitor.visitRejected();
             case IN_REVIEW:
                 return visitor.visitInReview();
+            case PENDING_APPROVAL:
+                return visitor.visitPendingApproval();
             case ACTIVE:
                 return visitor.visitActive();
             case UNKNOWN:
@@ -64,12 +73,16 @@ public final class ListAdsRequestStatus {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static ListAdsRequestStatus valueOf(String value) {
         switch (value) {
+            case "declined":
+                return DECLINED;
             case "paused":
                 return PAUSED;
             case "rejected":
                 return REJECTED;
             case "in_review":
                 return IN_REVIEW;
+            case "pending_approval":
+                return PENDING_APPROVAL;
             case "active":
                 return ACTIVE;
             default:
@@ -86,6 +99,10 @@ public final class ListAdsRequestStatus {
 
         REJECTED,
 
+        PENDING_APPROVAL,
+
+        DECLINED,
+
         UNKNOWN
     }
 
@@ -97,6 +114,10 @@ public final class ListAdsRequestStatus {
         T visitInReview();
 
         T visitRejected();
+
+        T visitPendingApproval();
+
+        T visitDeclined();
 
         T visitUnknown(String unknownType);
     }

@@ -90,7 +90,7 @@ public final class UpdateAdCampaignsRequest {
     }
 
     /**
-     * @return Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to <code>false</code> to run only your own ads.
+     * @return Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
      */
     @JsonProperty("allows_optimizations")
     public Optional<Boolean> getAllowsOptimizations() {
@@ -315,7 +315,7 @@ public final class UpdateAdCampaignsRequest {
         }
 
         /**
-         * <p>Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to <code>false</code> to run only your own ads.</p>
+         * <p>Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.</p>
          */
         @JsonSetter(value = "allows_optimizations", nulls = Nulls.SKIP)
         public Builder allowsOptimizations(Optional<Boolean> allowsOptimizations) {
