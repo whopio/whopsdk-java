@@ -119,6 +119,8 @@ public final class Ad {
 
     private final double reach;
 
+    private final List<File> referenceFiles;
+
     private final Optional<AdResultEvent> resultEvent;
 
     private final Optional<String> resultEventName;
@@ -206,6 +208,7 @@ public final class Ad {
             double purchaseValue,
             double purchases,
             double reach,
+            List<File> referenceFiles,
             Optional<AdResultEvent> resultEvent,
             Optional<String> resultEventName,
             Optional<Double> results,
@@ -272,6 +275,7 @@ public final class Ad {
         this.purchaseValue = purchaseValue;
         this.purchases = purchases;
         this.reach = reach;
+        this.referenceFiles = referenceFiles;
         this.resultEvent = resultEvent;
         this.resultEventName = resultEventName;
         this.results = results;
@@ -692,6 +696,11 @@ public final class Ad {
         return reach;
     }
 
+    @JsonProperty("reference_files")
+    public List<File> getReferenceFiles() {
+        return referenceFiles;
+    }
+
     /**
      * @return The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. <code>impressions</code> counts reported impressions. <code>null</code> when the goal isn't a Whop-attributed event.
      */
@@ -1055,6 +1064,7 @@ public final class Ad {
                 && purchaseValue == other.purchaseValue
                 && purchases == other.purchases
                 && reach == other.reach
+                && referenceFiles.equals(other.referenceFiles)
                 && resultEvent.equals(other.resultEvent)
                 && resultEventName.equals(other.resultEventName)
                 && results.equals(other.results)
@@ -1125,6 +1135,7 @@ public final class Ad {
                 this.purchaseValue,
                 this.purchases,
                 this.reach,
+                this.referenceFiles,
                 this.resultEvent,
                 this.resultEventName,
                 this.results,
@@ -1592,6 +1603,12 @@ public final class Ad {
 
         _FinalStage addAllPrimaryTexts(List<AdText> primaryTexts);
 
+        _FinalStage referenceFiles(List<File> referenceFiles);
+
+        _FinalStage addReferenceFiles(File referenceFiles);
+
+        _FinalStage addAllReferenceFiles(List<File> referenceFiles);
+
         /**
          * <p>The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. <code>impressions</code> counts reported impressions. <code>null</code> when the goal isn't a Whop-attributed event.</p>
          */
@@ -1789,6 +1806,8 @@ public final class Ad {
 
         private Optional<AdResultEvent> resultEvent = Optional.empty();
 
+        private List<File> referenceFiles = new ArrayList<>();
+
         private List<AdText> primaryTexts = new ArrayList<>();
 
         private List<AdPlatformIssue> issues = new ArrayList<>();
@@ -1885,6 +1904,7 @@ public final class Ad {
             purchaseValue(other.getPurchaseValue());
             purchases(other.getPurchases());
             reach(other.getReach());
+            referenceFiles(other.getReferenceFiles());
             resultEvent(other.getResultEvent());
             resultEventName(other.getResultEventName());
             results(other.getResults());
@@ -2576,6 +2596,30 @@ public final class Ad {
         @JsonSetter(value = "result_event", nulls = Nulls.SKIP)
         public _FinalStage resultEvent(Optional<AdResultEvent> resultEvent) {
             this.resultEvent = resultEvent;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addAllReferenceFiles(List<File> referenceFiles) {
+            if (referenceFiles != null) {
+                this.referenceFiles.addAll(referenceFiles);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addReferenceFiles(File referenceFiles) {
+            this.referenceFiles.add(referenceFiles);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "reference_files", nulls = Nulls.SKIP)
+        public _FinalStage referenceFiles(List<File> referenceFiles) {
+            this.referenceFiles.clear();
+            if (referenceFiles != null) {
+                this.referenceFiles.addAll(referenceFiles);
+            }
             return this;
         }
 
@@ -3358,6 +3402,7 @@ public final class Ad {
                     purchaseValue,
                     purchases,
                     reach,
+                    referenceFiles,
                     resultEvent,
                     resultEventName,
                     results,
@@ -3428,6 +3473,7 @@ public final class Ad {
                     || key.equalsIgnoreCase("purchase_value")
                     || key.equalsIgnoreCase("purchases")
                     || key.equalsIgnoreCase("reach")
+                    || key.equalsIgnoreCase("reference_files")
                     || key.equalsIgnoreCase("result_event")
                     || key.equalsIgnoreCase("result_event_name")
                     || key.equalsIgnoreCase("results")

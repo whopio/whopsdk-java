@@ -17,6 +17,7 @@ import com.whop.api.resources.ads.types.UpdateAdsRequestCreativesItem;
 import com.whop.api.resources.ads.types.UpdateAdsRequestDescriptionsItem;
 import com.whop.api.resources.ads.types.UpdateAdsRequestHeadlinesItem;
 import com.whop.api.resources.ads.types.UpdateAdsRequestPrimaryTextsItem;
+import com.whop.api.resources.ads.types.UpdateAdsRequestReferenceFilesItem;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -36,6 +37,8 @@ public final class UpdateAdsRequest {
 
     private final Optional<List<UpdateAdsRequestPrimaryTextsItem>> primaryTexts;
 
+    private final Optional<List<UpdateAdsRequestReferenceFilesItem>> referenceFiles;
+
     private final Optional<String> title;
 
     private final Optional<String> url;
@@ -50,6 +53,7 @@ public final class UpdateAdsRequest {
             Optional<List<UpdateAdsRequestDescriptionsItem>> descriptions,
             Optional<List<UpdateAdsRequestHeadlinesItem>> headlines,
             Optional<List<UpdateAdsRequestPrimaryTextsItem>> primaryTexts,
+            Optional<List<UpdateAdsRequestReferenceFilesItem>> referenceFiles,
             Optional<String> title,
             Optional<String> url,
             Optional<Map<String, Object>> urlParameters,
@@ -59,6 +63,7 @@ public final class UpdateAdsRequest {
         this.descriptions = descriptions;
         this.headlines = headlines;
         this.primaryTexts = primaryTexts;
+        this.referenceFiles = referenceFiles;
         this.title = title;
         this.url = url;
         this.urlParameters = urlParameters;
@@ -74,7 +79,7 @@ public final class UpdateAdsRequest {
     }
 
     /**
-     * @return The ad's creative assets. Each entry is an uploaded file id with an optional format; omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards.
+     * @return The ad's creative assets. Each entry is an uploaded file id with an optional format. Omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards. Send an empty list to remove the creative.
      */
     @JsonProperty("creatives")
     public Optional<List<UpdateAdsRequestCreativesItem>> getCreatives() {
@@ -103,6 +108,14 @@ public final class UpdateAdsRequest {
     @JsonProperty("primary_texts")
     public Optional<List<UpdateAdsRequestPrimaryTextsItem>> getPrimaryTexts() {
         return primaryTexts;
+    }
+
+    /**
+     * @return Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them.
+     */
+    @JsonProperty("reference_files")
+    public Optional<List<UpdateAdsRequestReferenceFilesItem>> getReferenceFiles() {
+        return referenceFiles;
     }
 
     /**
@@ -146,6 +159,7 @@ public final class UpdateAdsRequest {
                 && descriptions.equals(other.descriptions)
                 && headlines.equals(other.headlines)
                 && primaryTexts.equals(other.primaryTexts)
+                && referenceFiles.equals(other.referenceFiles)
                 && title.equals(other.title)
                 && url.equals(other.url)
                 && urlParameters.equals(other.urlParameters);
@@ -159,6 +173,7 @@ public final class UpdateAdsRequest {
                 this.descriptions,
                 this.headlines,
                 this.primaryTexts,
+                this.referenceFiles,
                 this.title,
                 this.url,
                 this.urlParameters);
@@ -185,6 +200,8 @@ public final class UpdateAdsRequest {
 
         private Optional<List<UpdateAdsRequestPrimaryTextsItem>> primaryTexts = Optional.empty();
 
+        private Optional<List<UpdateAdsRequestReferenceFilesItem>> referenceFiles = Optional.empty();
+
         private Optional<String> title = Optional.empty();
 
         private Optional<String> url = Optional.empty();
@@ -201,6 +218,7 @@ public final class UpdateAdsRequest {
             descriptions(other.getDescriptions());
             headlines(other.getHeadlines());
             primaryTexts(other.getPrimaryTexts());
+            referenceFiles(other.getReferenceFiles());
             title(other.getTitle());
             url(other.getUrl());
             urlParameters(other.getUrlParameters());
@@ -222,7 +240,7 @@ public final class UpdateAdsRequest {
         }
 
         /**
-         * <p>The ad's creative assets. Each entry is an uploaded file id with an optional format; omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards.</p>
+         * <p>The ad's creative assets. Each entry is an uploaded file id with an optional format. Omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards. Send an empty list to remove the creative.</p>
          */
         @JsonSetter(value = "creatives", nulls = Nulls.SKIP)
         public Builder creatives(Optional<List<UpdateAdsRequestCreativesItem>> creatives) {
@@ -278,6 +296,20 @@ public final class UpdateAdsRequest {
         }
 
         /**
+         * <p>Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them.</p>
+         */
+        @JsonSetter(value = "reference_files", nulls = Nulls.SKIP)
+        public Builder referenceFiles(Optional<List<UpdateAdsRequestReferenceFilesItem>> referenceFiles) {
+            this.referenceFiles = referenceFiles;
+            return this;
+        }
+
+        public Builder referenceFiles(List<UpdateAdsRequestReferenceFilesItem> referenceFiles) {
+            this.referenceFiles = Optional.ofNullable(referenceFiles);
+            return this;
+        }
+
+        /**
          * <p>The display name of the ad.</p>
          */
         @JsonSetter(value = "title", nulls = Nulls.SKIP)
@@ -326,6 +358,7 @@ public final class UpdateAdsRequest {
                     descriptions,
                     headlines,
                     primaryTexts,
+                    referenceFiles,
                     title,
                     url,
                     urlParameters,
@@ -339,6 +372,7 @@ public final class UpdateAdsRequest {
                     || key.equalsIgnoreCase("descriptions")
                     || key.equalsIgnoreCase("headlines")
                     || key.equalsIgnoreCase("primary_texts")
+                    || key.equalsIgnoreCase("reference_files")
                     || key.equalsIgnoreCase("title")
                     || key.equalsIgnoreCase("url")
                     || key.equalsIgnoreCase("url_parameters")) {

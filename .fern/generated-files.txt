@@ -491,6 +491,7 @@ src/main/java/com/whop/api/resources/ads/types/CreateAdsRequestCreativesItemForm
 src/main/java/com/whop/api/resources/ads/types/CreateAdsRequestDescriptionsItem.java
 src/main/java/com/whop/api/resources/ads/types/CreateAdsRequestHeadlinesItem.java
 src/main/java/com/whop/api/resources/ads/types/CreateAdsRequestPrimaryTextsItem.java
+src/main/java/com/whop/api/resources/ads/types/CreateAdsRequestReferenceFilesItem.java
 src/main/java/com/whop/api/resources/ads/types/DeclineAdsRequestReason.java
 src/main/java/com/whop/api/resources/ads/types/DeleteAdsResponse.java
 src/main/java/com/whop/api/resources/ads/types/DuplicateAdsResponse.java
@@ -526,6 +527,7 @@ src/main/java/com/whop/api/resources/ads/types/UpdateAdsRequestCreativesItemForm
 src/main/java/com/whop/api/resources/ads/types/UpdateAdsRequestDescriptionsItem.java
 src/main/java/com/whop/api/resources/ads/types/UpdateAdsRequestHeadlinesItem.java
 src/main/java/com/whop/api/resources/ads/types/UpdateAdsRequestPrimaryTextsItem.java
+src/main/java/com/whop/api/resources/ads/types/UpdateAdsRequestReferenceFilesItem.java
 src/main/java/com/whop/api/resources/affiliates/AffiliatesClient.java
 src/main/java/com/whop/api/resources/affiliates/AsyncAffiliatesClient.java
 src/main/java/com/whop/api/resources/affiliates/AsyncRawAffiliatesClient.java

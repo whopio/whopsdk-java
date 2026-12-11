@@ -20,6 +20,7 @@ import com.whop.api.types.AdCreative;
 import com.whop.api.types.AdEntityReference;
 import com.whop.api.types.AdPlatformIssue;
 import com.whop.api.types.AdText;
+import com.whop.api.types.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -62,6 +63,8 @@ public final class PostAdUpdatedPayloadData {
 
     private final List<AdText> primaryTexts;
 
+    private final List<File> referenceFiles;
+
     private final PostAdUpdatedPayloadDataStatus status;
 
     private final Optional<String> title;
@@ -90,6 +93,7 @@ public final class PostAdUpdatedPayloadData {
             String id,
             List<AdPlatformIssue> issues,
             List<AdText> primaryTexts,
+            List<File> referenceFiles,
             PostAdUpdatedPayloadDataStatus status,
             Optional<String> title,
             String updatedAt,
@@ -111,6 +115,7 @@ public final class PostAdUpdatedPayloadData {
         this.id = id;
         this.issues = issues;
         this.primaryTexts = primaryTexts;
+        this.referenceFiles = referenceFiles;
         this.status = status;
         this.title = title;
         this.updatedAt = updatedAt;
@@ -236,6 +241,11 @@ public final class PostAdUpdatedPayloadData {
         return primaryTexts;
     }
 
+    @JsonProperty("reference_files")
+    public List<File> getReferenceFiles() {
+        return referenceFiles;
+    }
+
     /**
      * @return Whether the ad is enabled. <code>active</code> and <code>paused</code> are set by you. <code>in_review</code> and <code>rejected</code> come from ad review. An ad that another user adds to the campaign starts as <code>pending_approval</code>. It becomes <code>active</code> when the business approves it. It becomes <code>declined</code> when the business declines it.
      */
@@ -345,6 +355,7 @@ public final class PostAdUpdatedPayloadData {
                 && id.equals(other.id)
                 && issues.equals(other.issues)
                 && primaryTexts.equals(other.primaryTexts)
+                && referenceFiles.equals(other.referenceFiles)
                 && status.equals(other.status)
                 && title.equals(other.title)
                 && updatedAt.equals(other.updatedAt)
@@ -370,6 +381,7 @@ public final class PostAdUpdatedPayloadData {
                 this.id,
                 this.issues,
                 this.primaryTexts,
+                this.referenceFiles,
                 this.status,
                 this.title,
                 this.updatedAt,
@@ -517,6 +529,12 @@ public final class PostAdUpdatedPayloadData {
 
         _FinalStage addAllPrimaryTexts(List<AdText> primaryTexts);
 
+        _FinalStage referenceFiles(List<File> referenceFiles);
+
+        _FinalStage addReferenceFiles(File referenceFiles);
+
+        _FinalStage addAllReferenceFiles(List<File> referenceFiles);
+
         /**
          * <p>Display title of the ad.</p>
          */
@@ -578,6 +596,8 @@ public final class PostAdUpdatedPayloadData {
 
         private Optional<String> title = Optional.empty();
 
+        private List<File> referenceFiles = new ArrayList<>();
+
         private List<AdText> primaryTexts = new ArrayList<>();
 
         private List<AdPlatformIssue> issues = new ArrayList<>();
@@ -617,6 +637,7 @@ public final class PostAdUpdatedPayloadData {
             id(other.getId());
             issues(other.getIssues());
             primaryTexts(other.getPrimaryTexts());
+            referenceFiles(other.getReferenceFiles());
             status(other.getStatus());
             title(other.getTitle());
             updatedAt(other.getUpdatedAt());
@@ -817,6 +838,30 @@ public final class PostAdUpdatedPayloadData {
         @JsonSetter(value = "title", nulls = Nulls.SKIP)
         public _FinalStage title(Optional<String> title) {
             this.title = title;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addAllReferenceFiles(List<File> referenceFiles) {
+            if (referenceFiles != null) {
+                this.referenceFiles.addAll(referenceFiles);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addReferenceFiles(File referenceFiles) {
+            this.referenceFiles.add(referenceFiles);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "reference_files", nulls = Nulls.SKIP)
+        public _FinalStage referenceFiles(List<File> referenceFiles) {
+            this.referenceFiles.clear();
+            if (referenceFiles != null) {
+                this.referenceFiles.addAll(referenceFiles);
+            }
             return this;
         }
 
@@ -1102,6 +1147,7 @@ public final class PostAdUpdatedPayloadData {
                     id,
                     issues,
                     primaryTexts,
+                    referenceFiles,
                     status,
                     title,
                     updatedAt,
@@ -1127,6 +1173,7 @@ public final class PostAdUpdatedPayloadData {
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("issues")
                     || key.equalsIgnoreCase("primary_texts")
+                    || key.equalsIgnoreCase("reference_files")
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("title")
                     || key.equalsIgnoreCase("updated_at")

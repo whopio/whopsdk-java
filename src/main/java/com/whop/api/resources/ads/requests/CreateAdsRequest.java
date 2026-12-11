@@ -17,6 +17,7 @@ import com.whop.api.resources.ads.types.CreateAdsRequestCreativesItem;
 import com.whop.api.resources.ads.types.CreateAdsRequestDescriptionsItem;
 import com.whop.api.resources.ads.types.CreateAdsRequestHeadlinesItem;
 import com.whop.api.resources.ads.types.CreateAdsRequestPrimaryTextsItem;
+import com.whop.api.resources.ads.types.CreateAdsRequestReferenceFilesItem;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -42,6 +43,8 @@ public final class CreateAdsRequest {
 
     private final Optional<List<CreateAdsRequestPrimaryTextsItem>> primaryTexts;
 
+    private final Optional<List<CreateAdsRequestReferenceFilesItem>> referenceFiles;
+
     private final Optional<String> title;
 
     private final Optional<String> url;
@@ -59,6 +62,7 @@ public final class CreateAdsRequest {
             Optional<List<CreateAdsRequestDescriptionsItem>> descriptions,
             Optional<List<CreateAdsRequestHeadlinesItem>> headlines,
             Optional<List<CreateAdsRequestPrimaryTextsItem>> primaryTexts,
+            Optional<List<CreateAdsRequestReferenceFilesItem>> referenceFiles,
             Optional<String> title,
             Optional<String> url,
             Optional<Map<String, Object>> urlParameters,
@@ -71,6 +75,7 @@ public final class CreateAdsRequest {
         this.descriptions = descriptions;
         this.headlines = headlines;
         this.primaryTexts = primaryTexts;
+        this.referenceFiles = referenceFiles;
         this.title = title;
         this.url = url;
         this.urlParameters = urlParameters;
@@ -142,6 +147,14 @@ public final class CreateAdsRequest {
     }
 
     /**
+     * @return Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad.
+     */
+    @JsonProperty("reference_files")
+    public Optional<List<CreateAdsRequestReferenceFilesItem>> getReferenceFiles() {
+        return referenceFiles;
+    }
+
+    /**
      * @return The display name of the ad.
      */
     @JsonProperty("title")
@@ -185,6 +198,7 @@ public final class CreateAdsRequest {
                 && descriptions.equals(other.descriptions)
                 && headlines.equals(other.headlines)
                 && primaryTexts.equals(other.primaryTexts)
+                && referenceFiles.equals(other.referenceFiles)
                 && title.equals(other.title)
                 && url.equals(other.url)
                 && urlParameters.equals(other.urlParameters);
@@ -201,6 +215,7 @@ public final class CreateAdsRequest {
                 this.descriptions,
                 this.headlines,
                 this.primaryTexts,
+                this.referenceFiles,
                 this.title,
                 this.url,
                 this.urlParameters);
@@ -233,6 +248,8 @@ public final class CreateAdsRequest {
 
         private Optional<List<CreateAdsRequestPrimaryTextsItem>> primaryTexts = Optional.empty();
 
+        private Optional<List<CreateAdsRequestReferenceFilesItem>> referenceFiles = Optional.empty();
+
         private Optional<String> title = Optional.empty();
 
         private Optional<String> url = Optional.empty();
@@ -252,6 +269,7 @@ public final class CreateAdsRequest {
             descriptions(other.getDescriptions());
             headlines(other.getHeadlines());
             primaryTexts(other.getPrimaryTexts());
+            referenceFiles(other.getReferenceFiles());
             title(other.getTitle());
             url(other.getUrl());
             urlParameters(other.getUrlParameters());
@@ -371,6 +389,20 @@ public final class CreateAdsRequest {
         }
 
         /**
+         * <p>Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad.</p>
+         */
+        @JsonSetter(value = "reference_files", nulls = Nulls.SKIP)
+        public Builder referenceFiles(Optional<List<CreateAdsRequestReferenceFilesItem>> referenceFiles) {
+            this.referenceFiles = referenceFiles;
+            return this;
+        }
+
+        public Builder referenceFiles(List<CreateAdsRequestReferenceFilesItem> referenceFiles) {
+            this.referenceFiles = Optional.ofNullable(referenceFiles);
+            return this;
+        }
+
+        /**
          * <p>The display name of the ad.</p>
          */
         @JsonSetter(value = "title", nulls = Nulls.SKIP)
@@ -422,6 +454,7 @@ public final class CreateAdsRequest {
                     descriptions,
                     headlines,
                     primaryTexts,
+                    referenceFiles,
                     title,
                     url,
                     urlParameters,
@@ -438,6 +471,7 @@ public final class CreateAdsRequest {
                     || key.equalsIgnoreCase("descriptions")
                     || key.equalsIgnoreCase("headlines")
                     || key.equalsIgnoreCase("primary_texts")
+                    || key.equalsIgnoreCase("reference_files")
                     || key.equalsIgnoreCase("title")
                     || key.equalsIgnoreCase("url")
                     || key.equalsIgnoreCase("url_parameters")) {

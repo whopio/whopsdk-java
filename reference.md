@@ -4084,6 +4084,14 @@ client.ads().create(
 <dl>
 <dd>
 
+**referenceFiles:** `Optional<List<CreateAdsRequestReferenceFilesItem>>` — Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **title:** `Optional<String>` — The display name of the ad.
     
 </dd>
@@ -4325,7 +4333,7 @@ client.ads().update(
 <dl>
 <dd>
 
-**creatives:** `Optional<List<UpdateAdsRequestCreativesItem>>` — The ad's creative assets. Each entry is an uploaded file id with an optional format; omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards.
+**creatives:** `Optional<List<UpdateAdsRequestCreativesItem>>` — The ad's creative assets. Each entry is an uploaded file id with an optional format. Omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards. Send an empty list to remove the creative.
     
 </dd>
 </dl>
@@ -4350,6 +4358,14 @@ client.ads().update(
 <dd>
 
 **primaryTexts:** `Optional<List<UpdateAdsRequestPrimaryTextsItem>>` — The primary text shown in the ad body. Several entries make text variations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**referenceFiles:** `Optional<List<UpdateAdsRequestReferenceFilesItem>>` — Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them.
     
 </dd>
 </dl>
