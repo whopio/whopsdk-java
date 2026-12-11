@@ -285,6 +285,9 @@ src/main/java/com/whop/api/resources/accounts/types/ListAccountsRequestOrder.jav
 src/main/java/com/whop/api/resources/accounts/types/ListAccountsRequestStatus.java
 src/main/java/com/whop/api/resources/accounts/types/ListAccountsResponse.java
 src/main/java/com/whop/api/resources/accounts/types/ListAccountsResponsePageInfo.java
+src/main/java/com/whop/api/resources/accounts/types/PostAccountDeletedPayload.java
+src/main/java/com/whop/api/resources/accounts/types/PostAccountDeletedPayloadApiVersion.java
+src/main/java/com/whop/api/resources/accounts/types/PostAccountDeletedPayloadType.java
 src/main/java/com/whop/api/resources/accounts/types/PostAccountUpdatedPayload.java
 src/main/java/com/whop/api/resources/accounts/types/PostAccountUpdatedPayloadApiVersion.java
 src/main/java/com/whop/api/resources/accounts/types/PostAccountUpdatedPayloadType.java

@@ -285,6 +285,9 @@ public final class WebhookTestableEventsItem {
     public static final WebhookTestableEventsItem ACCOUNT_FINANCING_APPROVED =
             new WebhookTestableEventsItem(Value.ACCOUNT_FINANCING_APPROVED, "account.financing_approved");
 
+    public static final WebhookTestableEventsItem ACCOUNT_DELETED =
+            new WebhookTestableEventsItem(Value.ACCOUNT_DELETED, "account.deleted");
+
     public static final WebhookTestableEventsItem RESOLUTION_DECIDED =
             new WebhookTestableEventsItem(Value.RESOLUTION_DECIDED, "resolution.decided");
 
@@ -601,6 +604,8 @@ public final class WebhookTestableEventsItem {
                 return visitor.visitCapitalUpdated();
             case ACCOUNT_FINANCING_APPROVED:
                 return visitor.visitAccountFinancingApproved();
+            case ACCOUNT_DELETED:
+                return visitor.visitAccountDeleted();
             case RESOLUTION_DECIDED:
                 return visitor.visitResolutionDecided();
             case AD_CAMPAIGN_DELETED:
@@ -860,6 +865,8 @@ public final class WebhookTestableEventsItem {
                 return CAPITAL_UPDATED;
             case "account.financing_approved":
                 return ACCOUNT_FINANCING_APPROVED;
+            case "account.deleted":
+                return ACCOUNT_DELETED;
             case "resolution.decided":
                 return RESOLUTION_DECIDED;
             case "ad_campaign.deleted":
@@ -933,6 +940,8 @@ public final class WebhookTestableEventsItem {
 
     public enum Value {
         ACCOUNT_UPDATED,
+
+        ACCOUNT_DELETED,
 
         ACCOUNT_FINANCING_APPROVED,
 
@@ -1187,6 +1196,8 @@ public final class WebhookTestableEventsItem {
 
     public interface Visitor<T> {
         T visitAccountUpdated();
+
+        T visitAccountDeleted();
 
         T visitAccountFinancingApproved();
 

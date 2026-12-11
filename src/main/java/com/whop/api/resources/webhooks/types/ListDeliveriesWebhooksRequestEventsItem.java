@@ -295,6 +295,9 @@ public final class ListDeliveriesWebhooksRequestEventsItem {
     public static final ListDeliveriesWebhooksRequestEventsItem ACCOUNT_FINANCING_APPROVED =
             new ListDeliveriesWebhooksRequestEventsItem(Value.ACCOUNT_FINANCING_APPROVED, "account.financing_approved");
 
+    public static final ListDeliveriesWebhooksRequestEventsItem ACCOUNT_DELETED =
+            new ListDeliveriesWebhooksRequestEventsItem(Value.ACCOUNT_DELETED, "account.deleted");
+
     public static final ListDeliveriesWebhooksRequestEventsItem RESOLUTION_DECIDED =
             new ListDeliveriesWebhooksRequestEventsItem(Value.RESOLUTION_DECIDED, "resolution.decided");
 
@@ -618,6 +621,8 @@ public final class ListDeliveriesWebhooksRequestEventsItem {
                 return visitor.visitCapitalUpdated();
             case ACCOUNT_FINANCING_APPROVED:
                 return visitor.visitAccountFinancingApproved();
+            case ACCOUNT_DELETED:
+                return visitor.visitAccountDeleted();
             case RESOLUTION_DECIDED:
                 return visitor.visitResolutionDecided();
             case AD_CAMPAIGN_DELETED:
@@ -877,6 +882,8 @@ public final class ListDeliveriesWebhooksRequestEventsItem {
                 return CAPITAL_UPDATED;
             case "account.financing_approved":
                 return ACCOUNT_FINANCING_APPROVED;
+            case "account.deleted":
+                return ACCOUNT_DELETED;
             case "resolution.decided":
                 return RESOLUTION_DECIDED;
             case "ad_campaign.deleted":
@@ -950,6 +957,8 @@ public final class ListDeliveriesWebhooksRequestEventsItem {
 
     public enum Value {
         ACCOUNT_UPDATED,
+
+        ACCOUNT_DELETED,
 
         ACCOUNT_FINANCING_APPROVED,
 
@@ -1204,6 +1213,8 @@ public final class ListDeliveriesWebhooksRequestEventsItem {
 
     public interface Visitor<T> {
         T visitAccountUpdated();
+
+        T visitAccountDeleted();
 
         T visitAccountFinancingApproved();
 

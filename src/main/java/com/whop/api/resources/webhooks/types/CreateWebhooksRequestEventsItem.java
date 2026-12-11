@@ -241,6 +241,9 @@ public final class CreateWebhooksRequestEventsItem {
     public static final CreateWebhooksRequestEventsItem ACCOUNT_FINANCING_APPROVED =
             new CreateWebhooksRequestEventsItem(Value.ACCOUNT_FINANCING_APPROVED, "account.financing_approved");
 
+    public static final CreateWebhooksRequestEventsItem ACCOUNT_DELETED =
+            new CreateWebhooksRequestEventsItem(Value.ACCOUNT_DELETED, "account.deleted");
+
     public static final CreateWebhooksRequestEventsItem AD_CAMPAIGN_DELETED =
             new CreateWebhooksRequestEventsItem(Value.AD_CAMPAIGN_DELETED, "ad_campaign.deleted");
 
@@ -515,6 +518,8 @@ public final class CreateWebhooksRequestEventsItem {
                 return visitor.visitCapitalUpdated();
             case ACCOUNT_FINANCING_APPROVED:
                 return visitor.visitAccountFinancingApproved();
+            case ACCOUNT_DELETED:
+                return visitor.visitAccountDeleted();
             case AD_CAMPAIGN_DELETED:
                 return visitor.visitAdCampaignDeleted();
             case IDENTITY_PROFILE_APPROVED:
@@ -736,6 +741,8 @@ public final class CreateWebhooksRequestEventsItem {
                 return CAPITAL_UPDATED;
             case "account.financing_approved":
                 return ACCOUNT_FINANCING_APPROVED;
+            case "account.deleted":
+                return ACCOUNT_DELETED;
             case "ad_campaign.deleted":
                 return AD_CAMPAIGN_DELETED;
             case "identity_profile.approved":
@@ -801,6 +808,8 @@ public final class CreateWebhooksRequestEventsItem {
 
     public enum Value {
         ACCOUNT_UPDATED,
+
+        ACCOUNT_DELETED,
 
         ACCOUNT_FINANCING_APPROVED,
 
@@ -1017,6 +1026,8 @@ public final class CreateWebhooksRequestEventsItem {
 
     public interface Visitor<T> {
         T visitAccountUpdated();
+
+        T visitAccountDeleted();
 
         T visitAccountFinancingApproved();
 
