@@ -308,7 +308,7 @@ public class AsyncMembershipsClient {
     }
 
     /**
-     * Cancels a membership, either immediately or at the end of the current billing period. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
+     * Cancels a membership now and revokes access. To cancel at the end of the current billing period, or to undo a pending cancellation, send <code>cancel_at_period_end</code> to <code>PATCH /memberships/:id</code> instead. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
      */
     public CompletableFuture<Membership> cancel(String id) {
         CompletableFuture<WhopApiHttpResponse<Membership>> rawFuture = this.rawClient.cancel(id);
@@ -322,7 +322,7 @@ public class AsyncMembershipsClient {
     }
 
     /**
-     * Cancels a membership, either immediately or at the end of the current billing period. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
+     * Cancels a membership now and revokes access. To cancel at the end of the current billing period, or to undo a pending cancellation, send <code>cancel_at_period_end</code> to <code>PATCH /memberships/:id</code> instead. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
      */
     public CompletableFuture<Membership> cancel(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Membership>> rawFuture = this.rawClient.cancel(id, requestOptions);
@@ -336,7 +336,7 @@ public class AsyncMembershipsClient {
     }
 
     /**
-     * Cancels a membership, either immediately or at the end of the current billing period. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
+     * Cancels a membership now and revokes access. To cancel at the end of the current billing period, or to undo a pending cancellation, send <code>cancel_at_period_end</code> to <code>PATCH /memberships/:id</code> instead. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
      */
     public CompletableFuture<Membership> cancel(String id, CancelMembershipsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Membership>> rawFuture = this.rawClient.cancel(id, request);
@@ -350,7 +350,7 @@ public class AsyncMembershipsClient {
     }
 
     /**
-     * Cancels a membership, either immediately or at the end of the current billing period. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
+     * Cancels a membership now and revokes access. To cancel at the end of the current billing period, or to undo a pending cancellation, send <code>cancel_at_period_end</code> to <code>PATCH /memberships/:id</code> instead. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
      */
     public CompletableFuture<Membership> cancel(
             String id, CancelMembershipsRequest request, RequestOptions requestOptions) {

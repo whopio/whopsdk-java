@@ -690,28 +690,28 @@ public class RawMembershipsClient {
     }
 
     /**
-     * Cancels a membership, either immediately or at the end of the current billing period. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
+     * Cancels a membership now and revokes access. To cancel at the end of the current billing period, or to undo a pending cancellation, send <code>cancel_at_period_end</code> to <code>PATCH /memberships/:id</code> instead. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
      */
     public WhopApiHttpResponse<Membership> cancel(String id) {
         return cancel(id, CancelMembershipsRequest.builder().build());
     }
 
     /**
-     * Cancels a membership, either immediately or at the end of the current billing period. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
+     * Cancels a membership now and revokes access. To cancel at the end of the current billing period, or to undo a pending cancellation, send <code>cancel_at_period_end</code> to <code>PATCH /memberships/:id</code> instead. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
      */
     public WhopApiHttpResponse<Membership> cancel(String id, RequestOptions requestOptions) {
         return cancel(id, CancelMembershipsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Cancels a membership, either immediately or at the end of the current billing period. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
+     * Cancels a membership now and revokes access. To cancel at the end of the current billing period, or to undo a pending cancellation, send <code>cancel_at_period_end</code> to <code>PATCH /memberships/:id</code> instead. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
      */
     public WhopApiHttpResponse<Membership> cancel(String id, CancelMembershipsRequest request) {
         return cancel(id, request, null);
     }
 
     /**
-     * Cancels a membership, either immediately or at the end of the current billing period. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
+     * Cancels a membership now and revokes access. To cancel at the end of the current billing period, or to undo a pending cancellation, send <code>cancel_at_period_end</code> to <code>PATCH /memberships/:id</code> instead. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
      */
     public WhopApiHttpResponse<Membership> cancel(
             String id, CancelMembershipsRequest request, RequestOptions requestOptions) {

@@ -169,28 +169,28 @@ public class MembershipsClient {
     }
 
     /**
-     * Cancels a membership, either immediately or at the end of the current billing period. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
+     * Cancels a membership now and revokes access. To cancel at the end of the current billing period, or to undo a pending cancellation, send <code>cancel_at_period_end</code> to <code>PATCH /memberships/:id</code> instead. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
      */
     public Membership cancel(String id) {
         return this.rawClient.cancel(id).body();
     }
 
     /**
-     * Cancels a membership, either immediately or at the end of the current billing period. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
+     * Cancels a membership now and revokes access. To cancel at the end of the current billing period, or to undo a pending cancellation, send <code>cancel_at_period_end</code> to <code>PATCH /memberships/:id</code> instead. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
      */
     public Membership cancel(String id, RequestOptions requestOptions) {
         return this.rawClient.cancel(id, requestOptions).body();
     }
 
     /**
-     * Cancels a membership, either immediately or at the end of the current billing period. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
+     * Cancels a membership now and revokes access. To cancel at the end of the current billing period, or to undo a pending cancellation, send <code>cancel_at_period_end</code> to <code>PATCH /memberships/:id</code> instead. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
      */
     public Membership cancel(String id, CancelMembershipsRequest request) {
         return this.rawClient.cancel(id, request).body();
     }
 
     /**
-     * Cancels a membership, either immediately or at the end of the current billing period. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
+     * Cancels a membership now and revokes access. To cancel at the end of the current billing period, or to undo a pending cancellation, send <code>cancel_at_period_end</code> to <code>PATCH /memberships/:id</code> instead. Buyers cannot cancel buy-now-pay-later (<code>splitit</code>, <code>sezzle</code>) or non-trial split-pay memberships.
      */
     public Membership cancel(String id, CancelMembershipsRequest request, RequestOptions requestOptions) {
         return this.rawClient.cancel(id, request, requestOptions).body();
