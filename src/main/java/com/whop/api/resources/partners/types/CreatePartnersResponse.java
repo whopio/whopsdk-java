@@ -34,7 +34,7 @@ public final class CreatePartnersResponse {
     }
 
     /**
-     * @return The caller's referral link — businesses that sign up through it are attributed to the caller.
+     * @return The caller's personal saved referral link, created if they have none. Businesses that sign up through it are attributed to the caller.
      */
     @JsonProperty("referral_link")
     public String getReferralLink() {
@@ -80,7 +80,7 @@ public final class CreatePartnersResponse {
 
     public interface ReferralLinkStage {
         /**
-         * <p>The caller's referral link — businesses that sign up through it are attributed to the caller.</p>
+         * <p>The caller's personal saved referral link, created if they have none. Businesses that sign up through it are attributed to the caller.</p>
          */
         WhopPartnerEnabledAtStage referralLink(@NotNull String referralLink);
 
@@ -120,7 +120,7 @@ public final class CreatePartnersResponse {
         }
 
         /**
-         * <p>The caller's referral link — businesses that sign up through it are attributed to the caller.</p>
+         * <p>The caller's personal saved referral link, created if they have none. Businesses that sign up through it are attributed to the caller.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

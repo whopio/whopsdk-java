@@ -46,14 +46,14 @@ public class AsyncRawPartnersClient {
     }
 
     /**
-     * Enrolls the calling user in the Whop partner program, making their partner businesses eligible for earnings. Idempotent — enrolling again keeps the original enrollment time.
+     * Enrolls the calling user in the Whop partner program, making their partner businesses eligible for earnings, and returns their referral link. Enrolling again keeps the original enrollment time and returns the same link.
      */
     public CompletableFuture<WhopApiHttpResponse<CreatePartnersResponse>> create() {
         return create(null);
     }
 
     /**
-     * Enrolls the calling user in the Whop partner program, making their partner businesses eligible for earnings. Idempotent — enrolling again keeps the original enrollment time.
+     * Enrolls the calling user in the Whop partner program, making their partner businesses eligible for earnings, and returns their referral link. Enrolling again keeps the original enrollment time and returns the same link.
      */
     public CompletableFuture<WhopApiHttpResponse<CreatePartnersResponse>> create(RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
