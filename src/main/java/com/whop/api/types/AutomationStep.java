@@ -40,6 +40,8 @@ public final class AutomationStep {
 
     private final int key;
 
+    private final Optional<String> previousStepBranch;
+
     private final Optional<String> previousStepId;
 
     private final Optional<AutomationStepPurpose> purpose;
@@ -64,6 +66,7 @@ public final class AutomationStep {
             String id,
             List<String> issues,
             int key,
+            Optional<String> previousStepBranch,
             Optional<String> previousStepId,
             Optional<AutomationStepPurpose> purpose,
             Optional<AutomationStepSender> sender,
@@ -79,6 +82,7 @@ public final class AutomationStep {
         this.id = id;
         this.issues = issues;
         this.key = key;
+        this.previousStepBranch = previousStepBranch;
         this.previousStepId = previousStepId;
         this.purpose = purpose;
         this.sender = sender;
@@ -90,7 +94,7 @@ public final class AutomationStep {
     }
 
     /**
-     * @return What the step does: <code>wait</code> holds the member for <code>config.delay_seconds</code>, <code>email</code> emails them, and <code>message</code> sends them a message from a team member. A draft step can switch between <code>email</code> and <code>message</code>, which clears <code>config.sender_id</code>. A <code>wait</code> can't become a sending step, or the other way round.
+     * @return What the step does: <code>wait</code> holds the member for <code>config.delay_seconds</code>, <code>email</code> emails them, and <code>message</code> sends them a message from a team member. <code>logic_branch</code> sends them down one of <code>config.branches</code>. A draft step can switch between <code>email</code> and <code>message</code>, which clears <code>config.sender_id</code>. A <code>wait</code> or a <code>logic_branch</code> can't become another kind of step, or the other way round.
      */
     @JsonProperty("action_type")
     public AutomationStepActionType getActionType() {
@@ -106,7 +110,7 @@ public final class AutomationStep {
     }
 
     /**
-     * @return The step's settings for its <code>action_type</code>: <code>delay_seconds</code> for a <code>wait</code>, and <code>sender_id</code> and <code>attachment_ids</code> for an <code>email</code> or <code>message</code>. Writing it replaces the whole object, except that a step keeps its <code>attachment_ids</code> when the write leaves them out.
+     * @return The step's settings for its <code>action_type</code>: <code>delay_seconds</code> for a <code>wait</code>, <code>sender_id</code> and <code>attachment_ids</code> for an <code>email</code> or <code>message</code>, and <code>name</code> and <code>branches</code> for a <code>logic_branch</code>. Writing it replaces the whole object, except that a step keeps its <code>attachment_ids</code> when the write leaves them out.
      */
     @JsonProperty("config")
     public AutomationStepConfig getConfig() {
@@ -143,6 +147,17 @@ public final class AutomationStep {
     }
 
     /**
+     * @return The branch of <code>previous_step_id</code> this step runs on, as that step's <code>config.branches</code> spells it. <code>null</code> unless the previous step is a <code>logic_branch</code>.
+     */
+    @JsonIgnore
+    public Optional<String> getPreviousStepBranch() {
+        if (previousStepBranch == null) {
+            return Optional.empty();
+        }
+        return previousStepBranch;
+    }
+
+    /**
      * @return ID of the step this one runs after, prefixed <code>atos_</code>. <code>null</code> when it runs first, directly after the member enrolls.
      */
     @JsonIgnore
@@ -176,7 +191,7 @@ public final class AutomationStep {
     }
 
     /**
-     * @return An <code>email</code> or <code>message</code> step's code: a TSX module whose default export gets the member and returns <code>message.send()</code>, <code>message.skip()</code> or <code>message.exit()</code> from <code>whop:message</code>. An <code>email</code> step sends its <code>subject</code>, its <code>react</code> element as the body and its <code>text</code> as the plain-text part. A <code>message</code> step sends its <code>text</code>. The code can import <code>react</code> and <code>@react-email/components</code>. It reads the account through the <code>whop</code> client from <code>whop:message</code>, which can only read. That client holds every account-level <code>:read</code> permission that both the admin role and Whop AI hold, except <code>payout:account:read</code>, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. <code>null</code> on a <code>wait</code>, and until it is written.
+     * @return An <code>email</code> or <code>message</code> step's code: a TSX module whose default export gets the member and returns <code>message.send()</code> or <code>message.skip()</code> from <code>whop:message</code>. <code>message.exit()</code> is deprecated. To take members out of the automation, use a <code>logic_branch</code> step with a branch that has no steps. An <code>email</code> step sends its <code>subject</code>, its <code>react</code> element as the body and its <code>text</code> as the plain-text part. A <code>message</code> step sends its <code>text</code>. The code can import <code>react</code> and <code>@react-email/components</code>. It reads the account through the <code>whop</code> client from <code>whop:message</code>, which can only read. That client holds every account-level <code>:read</code> permission that both the admin role and Whop AI hold, except <code>payout:account:read</code>, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A <code>logic_branch</code> step's code returns one of <code>config.branches</code>. Up to 64,000 characters. <code>null</code> on a <code>wait</code>, and until it is written.
      */
     @JsonIgnore
     public Optional<String> getSourceCode() {
@@ -208,6 +223,12 @@ public final class AutomationStep {
     @JsonProperty("waiting_enrollments_count")
     public int getWaitingEnrollmentsCount() {
         return waitingEnrollmentsCount;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("previous_step_branch")
+    private Optional<String> _getPreviousStepBranch() {
+        return previousStepBranch;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -253,6 +274,7 @@ public final class AutomationStep {
                 && id.equals(other.id)
                 && issues.equals(other.issues)
                 && key == other.key
+                && previousStepBranch.equals(other.previousStepBranch)
                 && previousStepId.equals(other.previousStepId)
                 && purpose.equals(other.purpose)
                 && sender.equals(other.sender)
@@ -272,6 +294,7 @@ public final class AutomationStep {
                 this.id,
                 this.issues,
                 this.key,
+                this.previousStepBranch,
                 this.previousStepId,
                 this.purpose,
                 this.sender,
@@ -292,7 +315,7 @@ public final class AutomationStep {
 
     public interface ActionTypeStage {
         /**
-         * <p>What the step does: <code>wait</code> holds the member for <code>config.delay_seconds</code>, <code>email</code> emails them, and <code>message</code> sends them a message from a team member. A draft step can switch between <code>email</code> and <code>message</code>, which clears <code>config.sender_id</code>. A <code>wait</code> can't become a sending step, or the other way round.</p>
+         * <p>What the step does: <code>wait</code> holds the member for <code>config.delay_seconds</code>, <code>email</code> emails them, and <code>message</code> sends them a message from a team member. <code>logic_branch</code> sends them down one of <code>config.branches</code>. A draft step can switch between <code>email</code> and <code>message</code>, which clears <code>config.sender_id</code>. A <code>wait</code> or a <code>logic_branch</code> can't become another kind of step, or the other way round.</p>
          */
         AutomationIdStage actionType(@NotNull AutomationStepActionType actionType);
 
@@ -308,7 +331,7 @@ public final class AutomationStep {
 
     public interface ConfigStage {
         /**
-         * <p>The step's settings for its <code>action_type</code>: <code>delay_seconds</code> for a <code>wait</code>, and <code>sender_id</code> and <code>attachment_ids</code> for an <code>email</code> or <code>message</code>. Writing it replaces the whole object, except that a step keeps its <code>attachment_ids</code> when the write leaves them out.</p>
+         * <p>The step's settings for its <code>action_type</code>: <code>delay_seconds</code> for a <code>wait</code>, <code>sender_id</code> and <code>attachment_ids</code> for an <code>email</code> or <code>message</code>, and <code>name</code> and <code>branches</code> for a <code>logic_branch</code>. Writing it replaces the whole object, except that a step keeps its <code>attachment_ids</code> when the write leaves them out.</p>
          */
         CreatedAtStage config(@NotNull AutomationStepConfig config);
     }
@@ -369,6 +392,15 @@ public final class AutomationStep {
         _FinalStage addAllIssues(List<String> issues);
 
         /**
+         * <p>The branch of <code>previous_step_id</code> this step runs on, as that step's <code>config.branches</code> spells it. <code>null</code> unless the previous step is a <code>logic_branch</code>.</p>
+         */
+        _FinalStage previousStepBranch(Optional<String> previousStepBranch);
+
+        _FinalStage previousStepBranch(String previousStepBranch);
+
+        _FinalStage previousStepBranch(Nullable<String> previousStepBranch);
+
+        /**
          * <p>ID of the step this one runs after, prefixed <code>atos_</code>. <code>null</code> when it runs first, directly after the member enrolls.</p>
          */
         _FinalStage previousStepId(Optional<String> previousStepId);
@@ -396,7 +428,7 @@ public final class AutomationStep {
         _FinalStage sender(Nullable<AutomationStepSender> sender);
 
         /**
-         * <p>An <code>email</code> or <code>message</code> step's code: a TSX module whose default export gets the member and returns <code>message.send()</code>, <code>message.skip()</code> or <code>message.exit()</code> from <code>whop:message</code>. An <code>email</code> step sends its <code>subject</code>, its <code>react</code> element as the body and its <code>text</code> as the plain-text part. A <code>message</code> step sends its <code>text</code>. The code can import <code>react</code> and <code>@react-email/components</code>. It reads the account through the <code>whop</code> client from <code>whop:message</code>, which can only read. That client holds every account-level <code>:read</code> permission that both the admin role and Whop AI hold, except <code>payout:account:read</code>, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. <code>null</code> on a <code>wait</code>, and until it is written.</p>
+         * <p>An <code>email</code> or <code>message</code> step's code: a TSX module whose default export gets the member and returns <code>message.send()</code> or <code>message.skip()</code> from <code>whop:message</code>. <code>message.exit()</code> is deprecated. To take members out of the automation, use a <code>logic_branch</code> step with a branch that has no steps. An <code>email</code> step sends its <code>subject</code>, its <code>react</code> element as the body and its <code>text</code> as the plain-text part. A <code>message</code> step sends its <code>text</code>. The code can import <code>react</code> and <code>@react-email/components</code>. It reads the account through the <code>whop</code> client from <code>whop:message</code>, which can only read. That client holds every account-level <code>:read</code> permission that both the admin role and Whop AI hold, except <code>payout:account:read</code>, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A <code>logic_branch</code> step's code returns one of <code>config.branches</code>. Up to 64,000 characters. <code>null</code> on a <code>wait</code>, and until it is written.</p>
          */
         _FinalStage sourceCode(Optional<String> sourceCode);
 
@@ -443,6 +475,8 @@ public final class AutomationStep {
 
         private Optional<String> previousStepId = Optional.empty();
 
+        private Optional<String> previousStepBranch = Optional.empty();
+
         private List<String> issues = new ArrayList<>();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -458,6 +492,7 @@ public final class AutomationStep {
             id(other.getId());
             issues(other.getIssues());
             key(other.getKey());
+            previousStepBranch(other.getPreviousStepBranch());
             previousStepId(other.getPreviousStepId());
             purpose(other.getPurpose());
             sender(other.getSender());
@@ -469,7 +504,7 @@ public final class AutomationStep {
         }
 
         /**
-         * <p>What the step does: <code>wait</code> holds the member for <code>config.delay_seconds</code>, <code>email</code> emails them, and <code>message</code> sends them a message from a team member. A draft step can switch between <code>email</code> and <code>message</code>, which clears <code>config.sender_id</code>. A <code>wait</code> can't become a sending step, or the other way round.</p>
+         * <p>What the step does: <code>wait</code> holds the member for <code>config.delay_seconds</code>, <code>email</code> emails them, and <code>message</code> sends them a message from a team member. <code>logic_branch</code> sends them down one of <code>config.branches</code>. A draft step can switch between <code>email</code> and <code>message</code>, which clears <code>config.sender_id</code>. A <code>wait</code> or a <code>logic_branch</code> can't become another kind of step, or the other way round.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -491,7 +526,7 @@ public final class AutomationStep {
         }
 
         /**
-         * <p>The step's settings for its <code>action_type</code>: <code>delay_seconds</code> for a <code>wait</code>, and <code>sender_id</code> and <code>attachment_ids</code> for an <code>email</code> or <code>message</code>. Writing it replaces the whole object, except that a step keeps its <code>attachment_ids</code> when the write leaves them out.</p>
+         * <p>The step's settings for its <code>action_type</code>: <code>delay_seconds</code> for a <code>wait</code>, <code>sender_id</code> and <code>attachment_ids</code> for an <code>email</code> or <code>message</code>, and <code>name</code> and <code>branches</code> for a <code>logic_branch</code>. Writing it replaces the whole object, except that a step keeps its <code>attachment_ids</code> when the write leaves them out.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -568,7 +603,7 @@ public final class AutomationStep {
         }
 
         /**
-         * <p>An <code>email</code> or <code>message</code> step's code: a TSX module whose default export gets the member and returns <code>message.send()</code>, <code>message.skip()</code> or <code>message.exit()</code> from <code>whop:message</code>. An <code>email</code> step sends its <code>subject</code>, its <code>react</code> element as the body and its <code>text</code> as the plain-text part. A <code>message</code> step sends its <code>text</code>. The code can import <code>react</code> and <code>@react-email/components</code>. It reads the account through the <code>whop</code> client from <code>whop:message</code>, which can only read. That client holds every account-level <code>:read</code> permission that both the admin role and Whop AI hold, except <code>payout:account:read</code>, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. <code>null</code> on a <code>wait</code>, and until it is written.</p>
+         * <p>An <code>email</code> or <code>message</code> step's code: a TSX module whose default export gets the member and returns <code>message.send()</code> or <code>message.skip()</code> from <code>whop:message</code>. <code>message.exit()</code> is deprecated. To take members out of the automation, use a <code>logic_branch</code> step with a branch that has no steps. An <code>email</code> step sends its <code>subject</code>, its <code>react</code> element as the body and its <code>text</code> as the plain-text part. A <code>message</code> step sends its <code>text</code>. The code can import <code>react</code> and <code>@react-email/components</code>. It reads the account through the <code>whop</code> client from <code>whop:message</code>, which can only read. That client holds every account-level <code>:read</code> permission that both the admin role and Whop AI hold, except <code>payout:account:read</code>, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A <code>logic_branch</code> step's code returns one of <code>config.branches</code>. Up to 64,000 characters. <code>null</code> on a <code>wait</code>, and until it is written.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -584,7 +619,7 @@ public final class AutomationStep {
         }
 
         /**
-         * <p>An <code>email</code> or <code>message</code> step's code: a TSX module whose default export gets the member and returns <code>message.send()</code>, <code>message.skip()</code> or <code>message.exit()</code> from <code>whop:message</code>. An <code>email</code> step sends its <code>subject</code>, its <code>react</code> element as the body and its <code>text</code> as the plain-text part. A <code>message</code> step sends its <code>text</code>. The code can import <code>react</code> and <code>@react-email/components</code>. It reads the account through the <code>whop</code> client from <code>whop:message</code>, which can only read. That client holds every account-level <code>:read</code> permission that both the admin role and Whop AI hold, except <code>payout:account:read</code>, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. <code>null</code> on a <code>wait</code>, and until it is written.</p>
+         * <p>An <code>email</code> or <code>message</code> step's code: a TSX module whose default export gets the member and returns <code>message.send()</code> or <code>message.skip()</code> from <code>whop:message</code>. <code>message.exit()</code> is deprecated. To take members out of the automation, use a <code>logic_branch</code> step with a branch that has no steps. An <code>email</code> step sends its <code>subject</code>, its <code>react</code> element as the body and its <code>text</code> as the plain-text part. A <code>message</code> step sends its <code>text</code>. The code can import <code>react</code> and <code>@react-email/components</code>. It reads the account through the <code>whop</code> client from <code>whop:message</code>, which can only read. That client holds every account-level <code>:read</code> permission that both the admin role and Whop AI hold, except <code>payout:account:read</code>, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A <code>logic_branch</code> step's code returns one of <code>config.branches</code>. Up to 64,000 characters. <code>null</code> on a <code>wait</code>, and until it is written.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -594,7 +629,7 @@ public final class AutomationStep {
         }
 
         /**
-         * <p>An <code>email</code> or <code>message</code> step's code: a TSX module whose default export gets the member and returns <code>message.send()</code>, <code>message.skip()</code> or <code>message.exit()</code> from <code>whop:message</code>. An <code>email</code> step sends its <code>subject</code>, its <code>react</code> element as the body and its <code>text</code> as the plain-text part. A <code>message</code> step sends its <code>text</code>. The code can import <code>react</code> and <code>@react-email/components</code>. It reads the account through the <code>whop</code> client from <code>whop:message</code>, which can only read. That client holds every account-level <code>:read</code> permission that both the admin role and Whop AI hold, except <code>payout:account:read</code>, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. <code>null</code> on a <code>wait</code>, and until it is written.</p>
+         * <p>An <code>email</code> or <code>message</code> step's code: a TSX module whose default export gets the member and returns <code>message.send()</code> or <code>message.skip()</code> from <code>whop:message</code>. <code>message.exit()</code> is deprecated. To take members out of the automation, use a <code>logic_branch</code> step with a branch that has no steps. An <code>email</code> step sends its <code>subject</code>, its <code>react</code> element as the body and its <code>text</code> as the plain-text part. A <code>message</code> step sends its <code>text</code>. The code can import <code>react</code> and <code>@react-email/components</code>. It reads the account through the <code>whop</code> client from <code>whop:message</code>, which can only read. That client holds every account-level <code>:read</code> permission that both the admin role and Whop AI hold, except <code>payout:account:read</code>, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A <code>logic_branch</code> step's code returns one of <code>config.branches</code>. Up to 64,000 characters. <code>null</code> on a <code>wait</code>, and until it is written.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "source_code", nulls = Nulls.SKIP)
@@ -711,6 +746,42 @@ public final class AutomationStep {
             return this;
         }
 
+        /**
+         * <p>The branch of <code>previous_step_id</code> this step runs on, as that step's <code>config.branches</code> spells it. <code>null</code> unless the previous step is a <code>logic_branch</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage previousStepBranch(Nullable<String> previousStepBranch) {
+            if (previousStepBranch.isNull()) {
+                this.previousStepBranch = null;
+            } else if (previousStepBranch.isEmpty()) {
+                this.previousStepBranch = Optional.empty();
+            } else {
+                this.previousStepBranch = Optional.of(previousStepBranch.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The branch of <code>previous_step_id</code> this step runs on, as that step's <code>config.branches</code> spells it. <code>null</code> unless the previous step is a <code>logic_branch</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage previousStepBranch(String previousStepBranch) {
+            this.previousStepBranch = Optional.ofNullable(previousStepBranch);
+            return this;
+        }
+
+        /**
+         * <p>The branch of <code>previous_step_id</code> this step runs on, as that step's <code>config.branches</code> spells it. <code>null</code> unless the previous step is a <code>logic_branch</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "previous_step_branch", nulls = Nulls.SKIP)
+        public _FinalStage previousStepBranch(Optional<String> previousStepBranch) {
+            this.previousStepBranch = previousStepBranch;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage addAllIssues(List<String> issues) {
             if (issues != null) {
@@ -745,6 +816,7 @@ public final class AutomationStep {
                     id,
                     issues,
                     key,
+                    previousStepBranch,
                     previousStepId,
                     purpose,
                     sender,
@@ -764,6 +836,7 @@ public final class AutomationStep {
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("issues")
                     || key.equalsIgnoreCase("key")
+                    || key.equalsIgnoreCase("previous_step_branch")
                     || key.equalsIgnoreCase("previous_step_id")
                     || key.equalsIgnoreCase("purpose")
                     || key.equalsIgnoreCase("sender")

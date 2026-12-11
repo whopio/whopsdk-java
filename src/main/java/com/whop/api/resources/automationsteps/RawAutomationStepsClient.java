@@ -49,28 +49,28 @@ public class RawAutomationStepsClient {
     }
 
     /**
-     * Lists automation steps. With <code>automation_id</code>, lists one version of that automation in the order its steps run: the draft version unless <code>version</code> names another. Without it, lists the steps of every version of every automation, newest first. Steps get new IDs at every publish, so list them again afterwards and match them up by <code>key</code>.
+     * Lists automation steps. With <code>automation_id</code>, lists one version of that automation in the order its steps run: the draft version unless <code>version</code> names another. The steps on each branch of a <code>logic_branch</code> step come directly after it. Without it, lists the steps of every version of every automation, newest first. Steps get new IDs at every publish, so list them again afterwards and match them up by <code>key</code>.
      */
     public WhopApiHttpResponse<SyncPagingIterable<AutomationStep>> list() {
         return list(ListAutomationStepsRequest.builder().build());
     }
 
     /**
-     * Lists automation steps. With <code>automation_id</code>, lists one version of that automation in the order its steps run: the draft version unless <code>version</code> names another. Without it, lists the steps of every version of every automation, newest first. Steps get new IDs at every publish, so list them again afterwards and match them up by <code>key</code>.
+     * Lists automation steps. With <code>automation_id</code>, lists one version of that automation in the order its steps run: the draft version unless <code>version</code> names another. The steps on each branch of a <code>logic_branch</code> step come directly after it. Without it, lists the steps of every version of every automation, newest first. Steps get new IDs at every publish, so list them again afterwards and match them up by <code>key</code>.
      */
     public WhopApiHttpResponse<SyncPagingIterable<AutomationStep>> list(RequestOptions requestOptions) {
         return list(ListAutomationStepsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Lists automation steps. With <code>automation_id</code>, lists one version of that automation in the order its steps run: the draft version unless <code>version</code> names another. Without it, lists the steps of every version of every automation, newest first. Steps get new IDs at every publish, so list them again afterwards and match them up by <code>key</code>.
+     * Lists automation steps. With <code>automation_id</code>, lists one version of that automation in the order its steps run: the draft version unless <code>version</code> names another. The steps on each branch of a <code>logic_branch</code> step come directly after it. Without it, lists the steps of every version of every automation, newest first. Steps get new IDs at every publish, so list them again afterwards and match them up by <code>key</code>.
      */
     public WhopApiHttpResponse<SyncPagingIterable<AutomationStep>> list(ListAutomationStepsRequest request) {
         return list(request, null);
     }
 
     /**
-     * Lists automation steps. With <code>automation_id</code>, lists one version of that automation in the order its steps run: the draft version unless <code>version</code> names another. Without it, lists the steps of every version of every automation, newest first. Steps get new IDs at every publish, so list them again afterwards and match them up by <code>key</code>.
+     * Lists automation steps. With <code>automation_id</code>, lists one version of that automation in the order its steps run: the draft version unless <code>version</code> names another. The steps on each branch of a <code>logic_branch</code> step come directly after it. Without it, lists the steps of every version of every automation, newest first. Steps get new IDs at every publish, so list them again afterwards and match them up by <code>key</code>.
      */
     public WhopApiHttpResponse<SyncPagingIterable<AutomationStep>> list(
             ListAutomationStepsRequest request, RequestOptions requestOptions) {
@@ -181,14 +181,14 @@ public class RawAutomationStepsClient {
     }
 
     /**
-     * Adds a step to an automation's draft version, directly after <code>previous_step_id</code>, or first when it's left out. The step that held that position now runs after the new one. Steps can't be moved, so add each one where it belongs. Setting <code>source_code</code> also needs every read permission listed for previewing a step, which the step's code reads the account with.
+     * Adds a step to an automation's draft version, directly after <code>previous_step_id</code>, or first when it's left out. The step that held that position now runs after the new one, on the first branch of a new <code>logic_branch</code> step. Steps can't be moved, so add each one where it belongs. Setting <code>source_code</code> also needs every read permission listed for previewing a step, which the step's code reads the account with.
      */
     public WhopApiHttpResponse<AutomationStep> create(CreateAutomationStepsRequest request) {
         return create(request, null);
     }
 
     /**
-     * Adds a step to an automation's draft version, directly after <code>previous_step_id</code>, or first when it's left out. The step that held that position now runs after the new one. Steps can't be moved, so add each one where it belongs. Setting <code>source_code</code> also needs every read permission listed for previewing a step, which the step's code reads the account with.
+     * Adds a step to an automation's draft version, directly after <code>previous_step_id</code>, or first when it's left out. The step that held that position now runs after the new one, on the first branch of a new <code>logic_branch</code> step. Steps can't be moved, so add each one where it belongs. Setting <code>source_code</code> also needs every read permission listed for previewing a step, which the step's code reads the account with.
      */
     public WhopApiHttpResponse<AutomationStep> create(
             CreateAutomationStepsRequest request, RequestOptions requestOptions) {
@@ -344,28 +344,28 @@ public class RawAutomationStepsClient {
     }
 
     /**
-     * Deletes a step of the draft version. The step after it runs in its place. Members already in the automation aren't affected until the draft is published.
+     * Deletes a step of the draft version. The step after it runs in its place. Deleting a <code>logic_branch</code> step also deletes the steps on its branches. Members already in the automation aren't affected until the draft is published.
      */
     public WhopApiHttpResponse<AutomationStep> delete(String id) {
         return delete(id, DeleteAutomationStepsRequest.builder().build());
     }
 
     /**
-     * Deletes a step of the draft version. The step after it runs in its place. Members already in the automation aren't affected until the draft is published.
+     * Deletes a step of the draft version. The step after it runs in its place. Deleting a <code>logic_branch</code> step also deletes the steps on its branches. Members already in the automation aren't affected until the draft is published.
      */
     public WhopApiHttpResponse<AutomationStep> delete(String id, RequestOptions requestOptions) {
         return delete(id, DeleteAutomationStepsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Deletes a step of the draft version. The step after it runs in its place. Members already in the automation aren't affected until the draft is published.
+     * Deletes a step of the draft version. The step after it runs in its place. Deleting a <code>logic_branch</code> step also deletes the steps on its branches. Members already in the automation aren't affected until the draft is published.
      */
     public WhopApiHttpResponse<AutomationStep> delete(String id, DeleteAutomationStepsRequest request) {
         return delete(id, request, null);
     }
 
     /**
-     * Deletes a step of the draft version. The step after it runs in its place. Members already in the automation aren't affected until the draft is published.
+     * Deletes a step of the draft version. The step after it runs in its place. Deleting a <code>logic_branch</code> step also deletes the steps on its branches. Members already in the automation aren't affected until the draft is published.
      */
     public WhopApiHttpResponse<AutomationStep> delete(
             String id, DeleteAutomationStepsRequest request, RequestOptions requestOptions) {
@@ -418,28 +418,28 @@ public class RawAutomationStepsClient {
     }
 
     /**
-     * Edits a step of the draft version. A published version's steps never change; edit the same <code>key</code> in the draft instead. <code>previous_step_id</code> can't change. Setting <code>source_code</code> also needs every read permission listed for previewing a step, which the step's code reads the account with.
+     * Edits a step of the draft version. A published version's steps never change. Edit the same <code>key</code> in the draft instead. <code>previous_step_id</code> and <code>previous_step_branch</code> can't change. Setting <code>source_code</code> also needs every read permission listed for previewing a step, which the step's code reads the account with.
      */
     public WhopApiHttpResponse<AutomationStep> update(String id) {
         return update(id, UpdateAutomationStepsRequest.builder().build());
     }
 
     /**
-     * Edits a step of the draft version. A published version's steps never change; edit the same <code>key</code> in the draft instead. <code>previous_step_id</code> can't change. Setting <code>source_code</code> also needs every read permission listed for previewing a step, which the step's code reads the account with.
+     * Edits a step of the draft version. A published version's steps never change. Edit the same <code>key</code> in the draft instead. <code>previous_step_id</code> and <code>previous_step_branch</code> can't change. Setting <code>source_code</code> also needs every read permission listed for previewing a step, which the step's code reads the account with.
      */
     public WhopApiHttpResponse<AutomationStep> update(String id, RequestOptions requestOptions) {
         return update(id, UpdateAutomationStepsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Edits a step of the draft version. A published version's steps never change; edit the same <code>key</code> in the draft instead. <code>previous_step_id</code> can't change. Setting <code>source_code</code> also needs every read permission listed for previewing a step, which the step's code reads the account with.
+     * Edits a step of the draft version. A published version's steps never change. Edit the same <code>key</code> in the draft instead. <code>previous_step_id</code> and <code>previous_step_branch</code> can't change. Setting <code>source_code</code> also needs every read permission listed for previewing a step, which the step's code reads the account with.
      */
     public WhopApiHttpResponse<AutomationStep> update(String id, UpdateAutomationStepsRequest request) {
         return update(id, request, null);
     }
 
     /**
-     * Edits a step of the draft version. A published version's steps never change; edit the same <code>key</code> in the draft instead. <code>previous_step_id</code> can't change. Setting <code>source_code</code> also needs every read permission listed for previewing a step, which the step's code reads the account with.
+     * Edits a step of the draft version. A published version's steps never change. Edit the same <code>key</code> in the draft instead. <code>previous_step_id</code> and <code>previous_step_branch</code> can't change. Setting <code>source_code</code> also needs every read permission listed for previewing a step, which the step's code reads the account with.
      */
     public WhopApiHttpResponse<AutomationStep> update(
             String id, UpdateAutomationStepsRequest request, RequestOptions requestOptions) {
@@ -507,14 +507,14 @@ public class RawAutomationStepsClient {
     }
 
     /**
-     * Runs an <code>email</code> or <code>message</code> step's code for one member, as if they had reached it, and returns what it would send. Nothing is sent. The step's code reads the account with every account-level <code>:read</code> permission that both the admin role and Whop AI hold except <code>payout:account:read</code>, so previewing, like setting <code>source_code</code>, needs <code>automation:write</code> and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.
+     * Runs an <code>email</code>, <code>message</code> or <code>logic_branch</code> step's code for one member, as if they had reached it. Returns what it would send, or the branch it would take. Nothing is sent. The step's code reads the account with every account-level <code>:read</code> permission that both the admin role and Whop AI hold, except <code>payout:account:read</code>. So previewing, like setting <code>source_code</code>, needs <code>automation:write</code> and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.
      */
     public WhopApiHttpResponse<AutomationStepPreview> preview(String id, PreviewAutomationStepsRequest request) {
         return preview(id, request, null);
     }
 
     /**
-     * Runs an <code>email</code> or <code>message</code> step's code for one member, as if they had reached it, and returns what it would send. Nothing is sent. The step's code reads the account with every account-level <code>:read</code> permission that both the admin role and Whop AI hold except <code>payout:account:read</code>, so previewing, like setting <code>source_code</code>, needs <code>automation:write</code> and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.
+     * Runs an <code>email</code>, <code>message</code> or <code>logic_branch</code> step's code for one member, as if they had reached it. Returns what it would send, or the branch it would take. Nothing is sent. The step's code reads the account with every account-level <code>:read</code> permission that both the admin role and Whop AI hold, except <code>payout:account:read</code>. So previewing, like setting <code>source_code</code>, needs <code>automation:write</code> and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.
      */
     public WhopApiHttpResponse<AutomationStepPreview> preview(
             String id, PreviewAutomationStepsRequest request, RequestOptions requestOptions) {

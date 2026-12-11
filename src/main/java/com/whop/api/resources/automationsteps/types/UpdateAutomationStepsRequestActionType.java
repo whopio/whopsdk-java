@@ -7,6 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class UpdateAutomationStepsRequestActionType {
+    public static final UpdateAutomationStepsRequestActionType LOGIC_BRANCH =
+            new UpdateAutomationStepsRequestActionType(Value.LOGIC_BRANCH, "logic_branch");
+
     public static final UpdateAutomationStepsRequestActionType EMAIL =
             new UpdateAutomationStepsRequestActionType(Value.EMAIL, "email");
 
@@ -49,6 +52,8 @@ public final class UpdateAutomationStepsRequestActionType {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case LOGIC_BRANCH:
+                return visitor.visitLogicBranch();
             case EMAIL:
                 return visitor.visitEmail();
             case WAIT:
@@ -64,6 +69,8 @@ public final class UpdateAutomationStepsRequestActionType {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static UpdateAutomationStepsRequestActionType valueOf(String value) {
         switch (value) {
+            case "logic_branch":
+                return LOGIC_BRANCH;
             case "email":
                 return EMAIL;
             case "wait":
@@ -82,6 +89,8 @@ public final class UpdateAutomationStepsRequestActionType {
 
         MESSAGE,
 
+        LOGIC_BRANCH,
+
         UNKNOWN
     }
 
@@ -91,6 +100,8 @@ public final class UpdateAutomationStepsRequestActionType {
         T visitEmail();
 
         T visitMessage();
+
+        T visitLogicBranch();
 
         T visitUnknown(String unknownType);
     }

@@ -26,6 +26,8 @@ import org.jetbrains.annotations.NotNull;
 public final class AutomationStepPreview {
     private final AutomationStepPreviewActionType actionType;
 
+    private final Optional<String> branch;
+
     private final Optional<String> html;
 
     private final AutomationStepPreviewOutcome outcome;
@@ -42,6 +44,7 @@ public final class AutomationStepPreview {
 
     private AutomationStepPreview(
             AutomationStepPreviewActionType actionType,
+            Optional<String> branch,
             Optional<String> html,
             AutomationStepPreviewOutcome outcome,
             Optional<String> preheader,
@@ -50,6 +53,7 @@ public final class AutomationStepPreview {
             Optional<String> text,
             Map<String, Object> additionalProperties) {
         this.actionType = actionType;
+        this.branch = branch;
         this.html = html;
         this.outcome = outcome;
         this.preheader = preheader;
@@ -60,11 +64,22 @@ public final class AutomationStepPreview {
     }
 
     /**
-     * @return The step's action type: <code>email</code> or <code>message</code>.
+     * @return The step's action type: <code>email</code>, <code>message</code> or <code>logic_branch</code>.
      */
     @JsonProperty("action_type")
     public AutomationStepPreviewActionType getActionType() {
         return actionType;
+    }
+
+    /**
+     * @return The branch the member takes. <code>null</code> unless a <code>logic_branch</code> step branched.
+     */
+    @JsonIgnore
+    public Optional<String> getBranch() {
+        if (branch == null) {
+            return Optional.empty();
+        }
+        return branch;
     }
 
     /**
@@ -79,7 +94,7 @@ public final class AutomationStepPreview {
     }
 
     /**
-     * @return What the step does for this member: <code>sent</code> its message, <code>skipped</code> it and moved on to the next step, or <code>exited</code> the automation.
+     * @return What the step does for this member: <code>sent</code> its message, <code>skipped</code> it and moved on to the next step, or <code>exited</code> the automation. <code>branched</code> means a <code>logic_branch</code> step took one of its branches.
      */
     @JsonProperty("outcome")
     public AutomationStepPreviewOutcome getOutcome() {
@@ -131,6 +146,12 @@ public final class AutomationStepPreview {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("branch")
+    private Optional<String> _getBranch() {
+        return branch;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("html")
     private Optional<String> _getHtml() {
         return html;
@@ -173,6 +194,7 @@ public final class AutomationStepPreview {
 
     private boolean equalTo(AutomationStepPreview other) {
         return actionType.equals(other.actionType)
+                && branch.equals(other.branch)
                 && html.equals(other.html)
                 && outcome.equals(other.outcome)
                 && preheader.equals(other.preheader)
@@ -184,7 +206,14 @@ public final class AutomationStepPreview {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.actionType, this.html, this.outcome, this.preheader, this.reason, this.subject, this.text);
+                this.actionType,
+                this.branch,
+                this.html,
+                this.outcome,
+                this.preheader,
+                this.reason,
+                this.subject,
+                this.text);
     }
 
     @java.lang.Override
@@ -198,7 +227,7 @@ public final class AutomationStepPreview {
 
     public interface ActionTypeStage {
         /**
-         * <p>The step's action type: <code>email</code> or <code>message</code>.</p>
+         * <p>The step's action type: <code>email</code>, <code>message</code> or <code>logic_branch</code>.</p>
          */
         OutcomeStage actionType(@NotNull AutomationStepPreviewActionType actionType);
 
@@ -207,7 +236,7 @@ public final class AutomationStepPreview {
 
     public interface OutcomeStage {
         /**
-         * <p>What the step does for this member: <code>sent</code> its message, <code>skipped</code> it and moved on to the next step, or <code>exited</code> the automation.</p>
+         * <p>What the step does for this member: <code>sent</code> its message, <code>skipped</code> it and moved on to the next step, or <code>exited</code> the automation. <code>branched</code> means a <code>logic_branch</code> step took one of its branches.</p>
          */
         _FinalStage outcome(@NotNull AutomationStepPreviewOutcome outcome);
     }
@@ -218,6 +247,15 @@ public final class AutomationStepPreview {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>The branch the member takes. <code>null</code> unless a <code>logic_branch</code> step branched.</p>
+         */
+        _FinalStage branch(Optional<String> branch);
+
+        _FinalStage branch(String branch);
+
+        _FinalStage branch(Nullable<String> branch);
 
         /**
          * <p>The email's HTML, with Whop's footer. Its unsubscribe link is a placeholder until the email is sent. <code>null</code> unless an <code>email</code> step sends.</p>
@@ -281,6 +319,8 @@ public final class AutomationStepPreview {
 
         private Optional<String> html = Optional.empty();
 
+        private Optional<String> branch = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -288,6 +328,7 @@ public final class AutomationStepPreview {
         @java.lang.Override
         public Builder from(AutomationStepPreview other) {
             actionType(other.getActionType());
+            branch(other.getBranch());
             html(other.getHtml());
             outcome(other.getOutcome());
             preheader(other.getPreheader());
@@ -298,7 +339,7 @@ public final class AutomationStepPreview {
         }
 
         /**
-         * <p>The step's action type: <code>email</code> or <code>message</code>.</p>
+         * <p>The step's action type: <code>email</code>, <code>message</code> or <code>logic_branch</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -309,7 +350,7 @@ public final class AutomationStepPreview {
         }
 
         /**
-         * <p>What the step does for this member: <code>sent</code> its message, <code>skipped</code> it and moved on to the next step, or <code>exited</code> the automation.</p>
+         * <p>What the step does for this member: <code>sent</code> its message, <code>skipped</code> it and moved on to the next step, or <code>exited</code> the automation. <code>branched</code> means a <code>logic_branch</code> step took one of its branches.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -499,15 +540,52 @@ public final class AutomationStepPreview {
             return this;
         }
 
+        /**
+         * <p>The branch the member takes. <code>null</code> unless a <code>logic_branch</code> step branched.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage branch(Nullable<String> branch) {
+            if (branch.isNull()) {
+                this.branch = null;
+            } else if (branch.isEmpty()) {
+                this.branch = Optional.empty();
+            } else {
+                this.branch = Optional.of(branch.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The branch the member takes. <code>null</code> unless a <code>logic_branch</code> step branched.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage branch(String branch) {
+            this.branch = Optional.ofNullable(branch);
+            return this;
+        }
+
+        /**
+         * <p>The branch the member takes. <code>null</code> unless a <code>logic_branch</code> step branched.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "branch", nulls = Nulls.SKIP)
+        public _FinalStage branch(Optional<String> branch) {
+            this.branch = branch;
+            return this;
+        }
+
         @java.lang.Override
         public AutomationStepPreview build() {
             return new AutomationStepPreview(
-                    actionType, html, outcome, preheader, reason, subject, text, additionalProperties);
+                    actionType, branch, html, outcome, preheader, reason, subject, text, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("action_type")
+                    || key.equalsIgnoreCase("branch")
                     || key.equalsIgnoreCase("html")
                     || key.equalsIgnoreCase("outcome")
                     || key.equalsIgnoreCase("preheader")

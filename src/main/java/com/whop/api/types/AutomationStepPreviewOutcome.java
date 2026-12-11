@@ -12,6 +12,9 @@ public final class AutomationStepPreviewOutcome {
 
     public static final AutomationStepPreviewOutcome EXITED = new AutomationStepPreviewOutcome(Value.EXITED, "exited");
 
+    public static final AutomationStepPreviewOutcome BRANCHED =
+            new AutomationStepPreviewOutcome(Value.BRANCHED, "branched");
+
     public static final AutomationStepPreviewOutcome SENT = new AutomationStepPreviewOutcome(Value.SENT, "sent");
 
     private final Value value;
@@ -51,6 +54,8 @@ public final class AutomationStepPreviewOutcome {
                 return visitor.visitSkipped();
             case EXITED:
                 return visitor.visitExited();
+            case BRANCHED:
+                return visitor.visitBranched();
             case SENT:
                 return visitor.visitSent();
             case UNKNOWN:
@@ -66,6 +71,8 @@ public final class AutomationStepPreviewOutcome {
                 return SKIPPED;
             case "exited":
                 return EXITED;
+            case "branched":
+                return BRANCHED;
             case "sent":
                 return SENT;
             default:
@@ -80,6 +87,8 @@ public final class AutomationStepPreviewOutcome {
 
         EXITED,
 
+        BRANCHED,
+
         UNKNOWN
     }
 
@@ -89,6 +98,8 @@ public final class AutomationStepPreviewOutcome {
         T visitSkipped();
 
         T visitExited();
+
+        T visitBranched();
 
         T visitUnknown(String unknownType);
     }

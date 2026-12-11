@@ -3744,6 +3744,7 @@ src/main/java/com/whop/api/types/AutomationEnrollmentTriggerEvent.java
 src/main/java/com/whop/api/types/AutomationStatus.java
 src/main/java/com/whop/api/types/AutomationStep.java
 src/main/java/com/whop/api/types/AutomationStepActionType.java
+src/main/java/com/whop/api/types/AutomationStepBranchConfig.java
 src/main/java/com/whop/api/types/AutomationStepConfig.java
 src/main/java/com/whop/api/types/AutomationStepEmailAddressSender.java
 src/main/java/com/whop/api/types/AutomationStepEmailConfig.java
