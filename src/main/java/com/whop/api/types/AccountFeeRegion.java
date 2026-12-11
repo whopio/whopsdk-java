@@ -45,6 +45,8 @@ public final class AccountFeeRegion {
 
     public static final AccountFeeRegion SV = new AccountFeeRegion(Value.SV, "sv");
 
+    public static final AccountFeeRegion BO = new AccountFeeRegion(Value.BO, "bo");
+
     public static final AccountFeeRegion EU = new AccountFeeRegion(Value.EU, "eu");
 
     public static final AccountFeeRegion PY = new AccountFeeRegion(Value.PY, "py");
@@ -123,6 +125,8 @@ public final class AccountFeeRegion {
                 return visitor.visitCo();
             case SV:
                 return visitor.visitSv();
+            case BO:
+                return visitor.visitBo();
             case EU:
                 return visitor.visitEu();
             case PY:
@@ -178,6 +182,8 @@ public final class AccountFeeRegion {
                 return CO;
             case "sv":
                 return SV;
+            case "bo":
+                return BO;
             case "eu":
                 return EU;
             case "py":
@@ -238,6 +244,8 @@ public final class AccountFeeRegion {
 
         PY,
 
+        BO,
+
         UNKNOWN
     }
 
@@ -287,6 +295,8 @@ public final class AccountFeeRegion {
         T visitEc();
 
         T visitPy();
+
+        T visitBo();
 
         T visitUnknown(String unknownType);
     }
