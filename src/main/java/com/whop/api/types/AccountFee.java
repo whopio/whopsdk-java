@@ -164,7 +164,7 @@ public final class AccountFee {
     }
 
     /**
-     * @return The acquirer region <code>percentage</code> and <code>fixed</code> describe, for a fee that varies by where the money is processed. <code>null</code> for a fee that does not vary by region.
+     * @return The region <code>percentage</code> and <code>fixed</code> describe: where a payment is processed, or where a payout is sent. <code>null</code> when they apply in every region.
      */
     @JsonIgnore
     public Optional<AccountFeeRegion> getRegion() {
@@ -397,7 +397,7 @@ public final class AccountFee {
         _FinalStage percentage(Nullable<Double> percentage);
 
         /**
-         * <p>The acquirer region <code>percentage</code> and <code>fixed</code> describe, for a fee that varies by where the money is processed. <code>null</code> for a fee that does not vary by region.</p>
+         * <p>The region <code>percentage</code> and <code>fixed</code> describe: where a payment is processed, or where a payout is sent. <code>null</code> when they apply in every region.</p>
          */
         _FinalStage region(Optional<AccountFeeRegion> region);
 
@@ -635,7 +635,7 @@ public final class AccountFee {
         }
 
         /**
-         * <p>The acquirer region <code>percentage</code> and <code>fixed</code> describe, for a fee that varies by where the money is processed. <code>null</code> for a fee that does not vary by region.</p>
+         * <p>The region <code>percentage</code> and <code>fixed</code> describe: where a payment is processed, or where a payout is sent. <code>null</code> when they apply in every region.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -651,7 +651,7 @@ public final class AccountFee {
         }
 
         /**
-         * <p>The acquirer region <code>percentage</code> and <code>fixed</code> describe, for a fee that varies by where the money is processed. <code>null</code> for a fee that does not vary by region.</p>
+         * <p>The region <code>percentage</code> and <code>fixed</code> describe: where a payment is processed, or where a payout is sent. <code>null</code> when they apply in every region.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -661,7 +661,7 @@ public final class AccountFee {
         }
 
         /**
-         * <p>The acquirer region <code>percentage</code> and <code>fixed</code> describe, for a fee that varies by where the money is processed. <code>null</code> for a fee that does not vary by region.</p>
+         * <p>The region <code>percentage</code> and <code>fixed</code> describe: where a payment is processed, or where a payout is sent. <code>null</code> when they apply in every region.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "region", nulls = Nulls.SKIP)
