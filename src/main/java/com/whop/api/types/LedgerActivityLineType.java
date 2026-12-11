@@ -692,6 +692,9 @@ public final class LedgerActivityLineType {
     public static final LedgerActivityLineType WITHDRAWAL_PAYABLE_REVERSAL =
             new LedgerActivityLineType(Value.WITHDRAWAL_PAYABLE_REVERSAL, "withdrawal_payable_reversal");
 
+    public static final LedgerActivityLineType CARD_ISSUING_FEE =
+            new LedgerActivityLineType(Value.CARD_ISSUING_FEE, "card_issuing_fee");
+
     public static final LedgerActivityLineType AIRDROP_EXPENSE =
             new LedgerActivityLineType(Value.AIRDROP_EXPENSE, "airdrop_expense");
 
@@ -1039,6 +1042,9 @@ public final class LedgerActivityLineType {
 
     public static final LedgerActivityLineType INTERNAL_WITHDRAWAL_IN_TRANSIT_REVERSAL = new LedgerActivityLineType(
             Value.INTERNAL_WITHDRAWAL_IN_TRANSIT_REVERSAL, "internal_withdrawal_in_transit_reversal");
+
+    public static final LedgerActivityLineType PSP_CARD_ISSUING_FEE =
+            new LedgerActivityLineType(Value.PSP_CARD_ISSUING_FEE, "psp_card_issuing_fee");
 
     public static final LedgerActivityLineType PSP_DISPUTE_PAYABLE =
             new LedgerActivityLineType(Value.PSP_DISPUTE_PAYABLE, "psp_dispute_payable");
@@ -1574,6 +1580,8 @@ public final class LedgerActivityLineType {
                 return visitor.visitClawbackFee();
             case WITHDRAWAL_PAYABLE_REVERSAL:
                 return visitor.visitWithdrawalPayableReversal();
+            case CARD_ISSUING_FEE:
+                return visitor.visitCardIssuingFee();
             case AIRDROP_EXPENSE:
                 return visitor.visitAirdropExpense();
             case AD_NETWORK_COST:
@@ -1806,6 +1814,8 @@ public final class LedgerActivityLineType {
                 return visitor.visitPlatformBalanceTransferFee();
             case INTERNAL_WITHDRAWAL_IN_TRANSIT_REVERSAL:
                 return visitor.visitInternalWithdrawalInTransitReversal();
+            case PSP_CARD_ISSUING_FEE:
+                return visitor.visitPspCardIssuingFee();
             case PSP_DISPUTE_PAYABLE:
                 return visitor.visitPspDisputePayable();
             case CURRENCY_CONVERSION_OUTGOING:
@@ -2303,6 +2313,8 @@ public final class LedgerActivityLineType {
                 return CLAWBACK_FEE;
             case "withdrawal_payable_reversal":
                 return WITHDRAWAL_PAYABLE_REVERSAL;
+            case "card_issuing_fee":
+                return CARD_ISSUING_FEE;
             case "airdrop_expense":
                 return AIRDROP_EXPENSE;
             case "ad_network_cost":
@@ -2535,6 +2547,8 @@ public final class LedgerActivityLineType {
                 return PLATFORM_BALANCE_TRANSFER_FEE;
             case "internal_withdrawal_in_transit_reversal":
                 return INTERNAL_WITHDRAWAL_IN_TRANSIT_REVERSAL;
+            case "psp_card_issuing_fee":
+                return PSP_CARD_ISSUING_FEE;
             case "psp_dispute_payable":
                 return PSP_DISPUTE_PAYABLE;
             case "currency_conversion_outgoing":
@@ -2876,6 +2890,10 @@ public final class LedgerActivityLineType {
         PLATFORM_INTERCHANGE_SHARE_EXPENSE,
 
         PLATFORM_INTERCHANGE_SHARE_PAYABLE,
+
+        CARD_ISSUING_FEE,
+
+        PSP_CARD_ISSUING_FEE,
 
         ACCOUNT_SETTLEMENT,
 
@@ -3600,6 +3618,10 @@ public final class LedgerActivityLineType {
         T visitPlatformInterchangeShareExpense();
 
         T visitPlatformInterchangeSharePayable();
+
+        T visitCardIssuingFee();
+
+        T visitPspCardIssuingFee();
 
         T visitAccountSettlement();
 

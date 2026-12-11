@@ -830,6 +830,9 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
                     Value.PAYMENT_REFUND_REVERSAL, "payment_refund_reversal");
 
+    public static final RetrieveFinancialReportsResponseRowsItemLineCategory CARD_ISSUING_FEE =
+            new RetrieveFinancialReportsResponseRowsItemLineCategory(Value.CARD_ISSUING_FEE, "card_issuing_fee");
+
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory WITHDRAWAL_PAYABLE_REVERSAL =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
                     Value.WITHDRAWAL_PAYABLE_REVERSAL, "withdrawal_payable_reversal");
@@ -1251,6 +1254,10 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory INTERNAL_WITHDRAWAL_IN_TRANSIT_REVERSAL =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
                     Value.INTERNAL_WITHDRAWAL_IN_TRANSIT_REVERSAL, "internal_withdrawal_in_transit_reversal");
+
+    public static final RetrieveFinancialReportsResponseRowsItemLineCategory PSP_CARD_ISSUING_FEE =
+            new RetrieveFinancialReportsResponseRowsItemLineCategory(
+                    Value.PSP_CARD_ISSUING_FEE, "psp_card_issuing_fee");
 
     public static final RetrieveFinancialReportsResponseRowsItemLineCategory CURRENCY_CONVERSION_OUTGOING =
             new RetrieveFinancialReportsResponseRowsItemLineCategory(
@@ -1792,6 +1799,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return visitor.visitOnchainInternalTransferOutgoing();
             case PAYMENT_REFUND_REVERSAL:
                 return visitor.visitPaymentRefundReversal();
+            case CARD_ISSUING_FEE:
+                return visitor.visitCardIssuingFee();
             case WITHDRAWAL_PAYABLE_REVERSAL:
                 return visitor.visitWithdrawalPayableReversal();
             case AIRDROP_EXPENSE:
@@ -2028,6 +2037,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return visitor.visitPlatformBalanceTransferFee();
             case INTERNAL_WITHDRAWAL_IN_TRANSIT_REVERSAL:
                 return visitor.visitInternalWithdrawalInTransitReversal();
+            case PSP_CARD_ISSUING_FEE:
+                return visitor.visitPspCardIssuingFee();
             case CURRENCY_CONVERSION_OUTGOING:
                 return visitor.visitCurrencyConversionOutgoing();
             case PSP_DISPUTE_PAYABLE:
@@ -2521,6 +2532,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return ONCHAIN_INTERNAL_TRANSFER_OUTGOING;
             case "payment_refund_reversal":
                 return PAYMENT_REFUND_REVERSAL;
+            case "card_issuing_fee":
+                return CARD_ISSUING_FEE;
             case "withdrawal_payable_reversal":
                 return WITHDRAWAL_PAYABLE_REVERSAL;
             case "airdrop_expense":
@@ -2757,6 +2770,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
                 return PLATFORM_BALANCE_TRANSFER_FEE;
             case "internal_withdrawal_in_transit_reversal":
                 return INTERNAL_WITHDRAWAL_IN_TRANSIT_REVERSAL;
+            case "psp_card_issuing_fee":
+                return PSP_CARD_ISSUING_FEE;
             case "currency_conversion_outgoing":
                 return CURRENCY_CONVERSION_OUTGOING;
             case "psp_dispute_payable":
@@ -2898,6 +2913,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
         CARD_INTERCHANGE,
 
         CARD_INTERCHANGE_RECEIVABLE,
+
+        CARD_ISSUING_FEE,
 
         CARD_LOAD_DEPOSIT,
 
@@ -3273,6 +3290,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
 
         PSP_BILLING_FEE,
 
+        PSP_CARD_ISSUING_FEE,
+
         PSP_CLAWBACK_FEE,
 
         PSP_CLAWBACK_SETTLEMENT,
@@ -3622,6 +3641,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
         T visitCardInterchange();
 
         T visitCardInterchangeReceivable();
+
+        T visitCardIssuingFee();
 
         T visitCardLoadDeposit();
 
@@ -3996,6 +4017,8 @@ public final class RetrieveFinancialReportsResponseRowsItemLineCategory {
         T visitPspBankPullSettlement();
 
         T visitPspBillingFee();
+
+        T visitPspCardIssuingFee();
 
         T visitPspClawbackFee();
 
