@@ -40,6 +40,8 @@ public final class RecommendedActionPreview {
             return visitor.visit((RecommendedActionEmailPreview) this.value);
         } else if (this.type == 3) {
             return visitor.visit((RecommendedActionAdVideoPreview) this.value);
+        } else if (this.type == 4) {
+            return visitor.visit((RecommendedActionAutomationPreview) this.value);
         }
         throw new IllegalStateException("Failed to visit value. This should never happen.");
     }
@@ -80,6 +82,10 @@ public final class RecommendedActionPreview {
         return new RecommendedActionPreview(value, 3);
     }
 
+    public static RecommendedActionPreview of(RecommendedActionAutomationPreview value) {
+        return new RecommendedActionPreview(value, 4);
+    }
+
     public interface Visitor<T> {
         T visit(RecommendedActionWebsitePreview value);
 
@@ -88,6 +94,8 @@ public final class RecommendedActionPreview {
         T visit(RecommendedActionEmailPreview value);
 
         T visit(RecommendedActionAdVideoPreview value);
+
+        T visit(RecommendedActionAutomationPreview value);
     }
 
     static final class Deserializer extends StdDeserializer<RecommendedActionPreview> {
@@ -135,6 +143,12 @@ public final class RecommendedActionPreview {
                     && ((Map<?, ?>) value).containsKey("video_url")) {
                 try {
                     return of(ObjectMappers.JSON_MAPPER.convertValue(value, RecommendedActionAdVideoPreview.class));
+                } catch (RuntimeException e) {
+                }
+            }
+            if (value instanceof Map<?, ?> && ((Map<?, ?>) value).containsKey("automation_id")) {
+                try {
+                    return of(ObjectMappers.JSON_MAPPER.convertValue(value, RecommendedActionAutomationPreview.class));
                 } catch (RuntimeException e) {
                 }
             }

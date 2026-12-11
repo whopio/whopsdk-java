@@ -7,8 +7,14 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class RecommendedActionType {
+    public static final RecommendedActionType OPTIMIZE_EMAIL_AUTOMATION =
+            new RecommendedActionType(Value.OPTIMIZE_EMAIL_AUTOMATION, "optimize_email_automation");
+
     public static final RecommendedActionType ADD_ORDER_BUMP =
             new RecommendedActionType(Value.ADD_ORDER_BUMP, "add_order_bump");
+
+    public static final RecommendedActionType OPTIMIZE_MESSAGE_AUTOMATION =
+            new RecommendedActionType(Value.OPTIMIZE_MESSAGE_AUTOMATION, "optimize_message_automation");
 
     public static final RecommendedActionType OPTIMIZE_CHECKOUT =
             new RecommendedActionType(Value.OPTIMIZE_CHECKOUT, "optimize_checkout");
@@ -78,8 +84,12 @@ public final class RecommendedActionType {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case OPTIMIZE_EMAIL_AUTOMATION:
+                return visitor.visitOptimizeEmailAutomation();
             case ADD_ORDER_BUMP:
                 return visitor.visitAddOrderBump();
+            case OPTIMIZE_MESSAGE_AUTOMATION:
+                return visitor.visitOptimizeMessageAutomation();
             case OPTIMIZE_CHECKOUT:
                 return visitor.visitOptimizeCheckout();
             case MAKE_CHECKOUT_ONBRAND:
@@ -113,8 +123,12 @@ public final class RecommendedActionType {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static RecommendedActionType valueOf(String value) {
         switch (value) {
+            case "optimize_email_automation":
+                return OPTIMIZE_EMAIL_AUTOMATION;
             case "add_order_bump":
                 return ADD_ORDER_BUMP;
+            case "optimize_message_automation":
+                return OPTIMIZE_MESSAGE_AUTOMATION;
             case "optimize_checkout":
                 return OPTIMIZE_CHECKOUT;
             case "make_checkout_onbrand":
@@ -149,6 +163,10 @@ public final class RecommendedActionType {
 
         CREATE_EMAIL_AUTOMATION,
 
+        OPTIMIZE_MESSAGE_AUTOMATION,
+
+        OPTIMIZE_EMAIL_AUTOMATION,
+
         IMPROVE_LANDING_PAGE,
 
         FIX_BROKEN_WEBSITE,
@@ -178,6 +196,10 @@ public final class RecommendedActionType {
         T visitCreateMessageAutomation();
 
         T visitCreateEmailAutomation();
+
+        T visitOptimizeMessageAutomation();
+
+        T visitOptimizeEmailAutomation();
 
         T visitImproveLandingPage();
 
