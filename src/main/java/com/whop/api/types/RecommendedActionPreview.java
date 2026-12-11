@@ -39,8 +39,10 @@ public final class RecommendedActionPreview {
         } else if (this.type == 2) {
             return visitor.visit((RecommendedActionEmailPreview) this.value);
         } else if (this.type == 3) {
-            return visitor.visit((RecommendedActionAdVideoPreview) this.value);
+            return visitor.visit((RecommendedActionBlastPreview) this.value);
         } else if (this.type == 4) {
+            return visitor.visit((RecommendedActionAdVideoPreview) this.value);
+        } else if (this.type == 5) {
             return visitor.visit((RecommendedActionAutomationPreview) this.value);
         }
         throw new IllegalStateException("Failed to visit value. This should never happen.");
@@ -78,12 +80,16 @@ public final class RecommendedActionPreview {
         return new RecommendedActionPreview(value, 2);
     }
 
-    public static RecommendedActionPreview of(RecommendedActionAdVideoPreview value) {
+    public static RecommendedActionPreview of(RecommendedActionBlastPreview value) {
         return new RecommendedActionPreview(value, 3);
     }
 
-    public static RecommendedActionPreview of(RecommendedActionAutomationPreview value) {
+    public static RecommendedActionPreview of(RecommendedActionAdVideoPreview value) {
         return new RecommendedActionPreview(value, 4);
+    }
+
+    public static RecommendedActionPreview of(RecommendedActionAutomationPreview value) {
+        return new RecommendedActionPreview(value, 5);
     }
 
     public interface Visitor<T> {
@@ -92,6 +98,8 @@ public final class RecommendedActionPreview {
         T visit(RecommendedActionCheckoutChangePreview value);
 
         T visit(RecommendedActionEmailPreview value);
+
+        T visit(RecommendedActionBlastPreview value);
 
         T visit(RecommendedActionAdVideoPreview value);
 
@@ -131,6 +139,12 @@ public final class RecommendedActionPreview {
                     && ((Map<?, ?>) value).containsKey("subject")) {
                 try {
                     return of(ObjectMappers.JSON_MAPPER.convertValue(value, RecommendedActionEmailPreview.class));
+                } catch (RuntimeException e) {
+                }
+            }
+            if (value instanceof Map<?, ?> && ((Map<?, ?>) value).containsKey("audience")) {
+                try {
+                    return of(ObjectMappers.JSON_MAPPER.convertValue(value, RecommendedActionBlastPreview.class));
                 } catch (RuntimeException e) {
                 }
             }

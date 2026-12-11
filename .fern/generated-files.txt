@@ -4802,6 +4802,8 @@ src/main/java/com/whop/api/types/RecommendedActionAdVideoPreview.java
 src/main/java/com/whop/api/types/RecommendedActionAdVideoPreviewCallToAction.java
 src/main/java/com/whop/api/types/RecommendedActionAutomationPreview.java
 src/main/java/com/whop/api/types/RecommendedActionAutomationPreviewTriggerEvent.java
+src/main/java/com/whop/api/types/RecommendedActionBlastAudience.java
+src/main/java/com/whop/api/types/RecommendedActionBlastPreview.java
 src/main/java/com/whop/api/types/RecommendedActionChangedResource.java
 src/main/java/com/whop/api/types/RecommendedActionChangedResourceResourceType.java
 src/main/java/com/whop/api/types/RecommendedActionCheckoutChangePreview.java

@@ -25,6 +25,9 @@ public final class RecommendedActionType {
     public static final RecommendedActionType IMPROVE_LANDING_PAGE =
             new RecommendedActionType(Value.IMPROVE_LANDING_PAGE, "improve_landing_page");
 
+    public static final RecommendedActionType SEND_EMAIL_BLAST =
+            new RecommendedActionType(Value.SEND_EMAIL_BLAST, "send_email_blast");
+
     public static final RecommendedActionType FIX_BROKEN_WEBSITE =
             new RecommendedActionType(Value.FIX_BROKEN_WEBSITE, "fix_broken_website");
 
@@ -44,6 +47,9 @@ public final class RecommendedActionType {
 
     public static final RecommendedActionType CREATE_MESSAGE_AUTOMATION =
             new RecommendedActionType(Value.CREATE_MESSAGE_AUTOMATION, "create_message_automation");
+
+    public static final RecommendedActionType SEND_MESSAGE_BLAST =
+            new RecommendedActionType(Value.SEND_MESSAGE_BLAST, "send_message_blast");
 
     public static final RecommendedActionType CREATE_WEBSITE =
             new RecommendedActionType(Value.CREATE_WEBSITE, "create_website");
@@ -96,6 +102,8 @@ public final class RecommendedActionType {
                 return visitor.visitMakeCheckoutOnbrand();
             case IMPROVE_LANDING_PAGE:
                 return visitor.visitImproveLandingPage();
+            case SEND_EMAIL_BLAST:
+                return visitor.visitSendEmailBlast();
             case FIX_BROKEN_WEBSITE:
                 return visitor.visitFixBrokenWebsite();
             case ADD_SEASONAL_CAMPAIGN:
@@ -110,6 +118,8 @@ public final class RecommendedActionType {
                 return visitor.visitImproveSeo();
             case CREATE_MESSAGE_AUTOMATION:
                 return visitor.visitCreateMessageAutomation();
+            case SEND_MESSAGE_BLAST:
+                return visitor.visitSendMessageBlast();
             case CREATE_WEBSITE:
                 return visitor.visitCreateWebsite();
             case ADD_PAYMENT_METHOD:
@@ -135,6 +145,8 @@ public final class RecommendedActionType {
                 return MAKE_CHECKOUT_ONBRAND;
             case "improve_landing_page":
                 return IMPROVE_LANDING_PAGE;
+            case "send_email_blast":
+                return SEND_EMAIL_BLAST;
             case "fix_broken_website":
                 return FIX_BROKEN_WEBSITE;
             case "add_seasonal_campaign":
@@ -149,6 +161,8 @@ public final class RecommendedActionType {
                 return IMPROVE_SEO;
             case "create_message_automation":
                 return CREATE_MESSAGE_AUTOMATION;
+            case "send_message_blast":
+                return SEND_MESSAGE_BLAST;
             case "create_website":
                 return CREATE_WEBSITE;
             case "add_payment_method":
@@ -162,6 +176,10 @@ public final class RecommendedActionType {
         CREATE_MESSAGE_AUTOMATION,
 
         CREATE_EMAIL_AUTOMATION,
+
+        SEND_MESSAGE_BLAST,
+
+        SEND_EMAIL_BLAST,
 
         OPTIMIZE_MESSAGE_AUTOMATION,
 
@@ -196,6 +214,10 @@ public final class RecommendedActionType {
         T visitCreateMessageAutomation();
 
         T visitCreateEmailAutomation();
+
+        T visitSendMessageBlast();
+
+        T visitSendEmailBlast();
 
         T visitOptimizeMessageAutomation();
 
