@@ -38,6 +38,8 @@ public final class UpdateMembershipsRequest {
 
     private final Optional<Double> renewalPrice;
 
+    private final Optional<String> scheduledVariantId;
+
     private final Map<String, Object> additionalProperties;
 
     private UpdateMembershipsRequest(
@@ -48,6 +50,7 @@ public final class UpdateMembershipsRequest {
             Optional<Map<String, Object>> metadata,
             Optional<String> paymentMethodId,
             Optional<Double> renewalPrice,
+            Optional<String> scheduledVariantId,
             Map<String, Object> additionalProperties) {
         this.billingPeriodDays = billingPeriodDays;
         this.cancelAtPeriodEnd = cancelAtPeriodEnd;
@@ -56,6 +59,7 @@ public final class UpdateMembershipsRequest {
         this.metadata = metadata;
         this.paymentMethodId = paymentMethodId;
         this.renewalPrice = renewalPrice;
+        this.scheduledVariantId = scheduledVariantId;
         this.additionalProperties = additionalProperties;
     }
 
@@ -118,10 +122,27 @@ public final class UpdateMembershipsRequest {
         return renewalPrice;
     }
 
+    /**
+     * @return The ID of the variant to switch to at renewal, prefixed <code>plan_</code>. It must use the same currency and billing period. Pass <code>null</code> to clear the change. Send this field by itself. Requires the member:manage permission.
+     */
+    @JsonIgnore
+    public Optional<String> getScheduledVariantId() {
+        if (scheduledVariantId == null) {
+            return Optional.empty();
+        }
+        return scheduledVariantId;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("cancels_at")
     private Optional<OffsetDateTime> _getCancelsAt() {
         return cancelsAt;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("scheduled_variant_id")
+    private Optional<String> _getScheduledVariantId() {
+        return scheduledVariantId;
     }
 
     @java.lang.Override
@@ -142,7 +163,8 @@ public final class UpdateMembershipsRequest {
                 && currentPeriodEnd.equals(other.currentPeriodEnd)
                 && metadata.equals(other.metadata)
                 && paymentMethodId.equals(other.paymentMethodId)
-                && renewalPrice.equals(other.renewalPrice);
+                && renewalPrice.equals(other.renewalPrice)
+                && scheduledVariantId.equals(other.scheduledVariantId);
     }
 
     @java.lang.Override
@@ -154,7 +176,8 @@ public final class UpdateMembershipsRequest {
                 this.currentPeriodEnd,
                 this.metadata,
                 this.paymentMethodId,
-                this.renewalPrice);
+                this.renewalPrice,
+                this.scheduledVariantId);
     }
 
     @java.lang.Override
@@ -182,6 +205,8 @@ public final class UpdateMembershipsRequest {
 
         private Optional<Double> renewalPrice = Optional.empty();
 
+        private Optional<String> scheduledVariantId = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -194,6 +219,7 @@ public final class UpdateMembershipsRequest {
             metadata(other.getMetadata());
             paymentMethodId(other.getPaymentMethodId());
             renewalPrice(other.getRenewalPrice());
+            scheduledVariantId(other.getScheduledVariantId());
             return this;
         }
 
@@ -306,6 +332,31 @@ public final class UpdateMembershipsRequest {
             return this;
         }
 
+        /**
+         * <p>The ID of the variant to switch to at renewal, prefixed <code>plan_</code>. It must use the same currency and billing period. Pass <code>null</code> to clear the change. Send this field by itself. Requires the member:manage permission.</p>
+         */
+        @JsonSetter(value = "scheduled_variant_id", nulls = Nulls.SKIP)
+        public Builder scheduledVariantId(Optional<String> scheduledVariantId) {
+            this.scheduledVariantId = scheduledVariantId;
+            return this;
+        }
+
+        public Builder scheduledVariantId(String scheduledVariantId) {
+            this.scheduledVariantId = Optional.ofNullable(scheduledVariantId);
+            return this;
+        }
+
+        public Builder scheduledVariantId(Nullable<String> scheduledVariantId) {
+            if (scheduledVariantId.isNull()) {
+                this.scheduledVariantId = null;
+            } else if (scheduledVariantId.isEmpty()) {
+                this.scheduledVariantId = Optional.empty();
+            } else {
+                this.scheduledVariantId = Optional.of(scheduledVariantId.get());
+            }
+            return this;
+        }
+
         public UpdateMembershipsRequest build() {
             return new UpdateMembershipsRequest(
                     billingPeriodDays,
@@ -315,6 +366,7 @@ public final class UpdateMembershipsRequest {
                     metadata,
                     paymentMethodId,
                     renewalPrice,
+                    scheduledVariantId,
                     additionalProperties);
         }
 
@@ -326,7 +378,8 @@ public final class UpdateMembershipsRequest {
                     || key.equalsIgnoreCase("current_period_end")
                     || key.equalsIgnoreCase("metadata")
                     || key.equalsIgnoreCase("payment_method_id")
-                    || key.equalsIgnoreCase("renewal_price")) {
+                    || key.equalsIgnoreCase("renewal_price")
+                    || key.equalsIgnoreCase("scheduled_variant_id")) {
                 return;
             }
             this.additionalProperties.put(key, value);

@@ -22,6 +22,9 @@ public final class SummaryPaymentsRequestBillingReasonsItem {
     public static final SummaryPaymentsRequestBillingReasonsItem ONE_TIME =
             new SummaryPaymentsRequestBillingReasonsItem(Value.ONE_TIME, "one_time");
 
+    public static final SummaryPaymentsRequestBillingReasonsItem VARIANT_CHANGE =
+            new SummaryPaymentsRequestBillingReasonsItem(Value.VARIANT_CHANGE, "variant_change");
+
     public static final SummaryPaymentsRequestBillingReasonsItem SUBSCRIPTION_UPDATE =
             new SummaryPaymentsRequestBillingReasonsItem(Value.SUBSCRIPTION_UPDATE, "subscription_update");
 
@@ -71,6 +74,8 @@ public final class SummaryPaymentsRequestBillingReasonsItem {
                 return visitor.visitAddOn();
             case ONE_TIME:
                 return visitor.visitOneTime();
+            case VARIANT_CHANGE:
+                return visitor.visitVariantChange();
             case SUBSCRIPTION_UPDATE:
                 return visitor.visitSubscriptionUpdate();
             case MANUAL:
@@ -94,6 +99,8 @@ public final class SummaryPaymentsRequestBillingReasonsItem {
                 return ADD_ON;
             case "one_time":
                 return ONE_TIME;
+            case "variant_change":
+                return VARIANT_CHANGE;
             case "subscription_update":
                 return SUBSCRIPTION_UPDATE;
             case "manual":
@@ -118,6 +125,8 @@ public final class SummaryPaymentsRequestBillingReasonsItem {
 
         ADD_ON,
 
+        VARIANT_CHANGE,
+
         UNKNOWN
     }
 
@@ -135,6 +144,8 @@ public final class SummaryPaymentsRequestBillingReasonsItem {
         T visitSubscription();
 
         T visitAddOn();
+
+        T visitVariantChange();
 
         T visitUnknown(String unknownType);
     }

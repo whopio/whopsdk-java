@@ -1785,6 +1785,7 @@ src/main/java/com/whop/api/resources/memberships/RawMembershipsClient.java
 src/main/java/com/whop/api/resources/memberships/requests/ApplyPromoCodeMembershipsRequest.java
 src/main/java/com/whop/api/resources/memberships/requests/AssignAffiliateMembershipsRequest.java
 src/main/java/com/whop/api/resources/memberships/requests/CancelMembershipsRequest.java
+src/main/java/com/whop/api/resources/memberships/requests/ChangeVariantMembershipsRequest.java
 src/main/java/com/whop/api/resources/memberships/requests/ExtendMembershipsRequest.java
 src/main/java/com/whop/api/resources/memberships/requests/InviteMembershipsRequest.java
 src/main/java/com/whop/api/resources/memberships/requests/ListMembershipsRequest.java
@@ -1796,6 +1797,7 @@ src/main/java/com/whop/api/resources/memberships/requests/RetrieveMembershipsReq
 src/main/java/com/whop/api/resources/memberships/requests/TransferMembershipsRequest.java
 src/main/java/com/whop/api/resources/memberships/requests/UpdateMembershipsRequest.java
 src/main/java/com/whop/api/resources/memberships/types/AssignAffiliateMembershipsRequestCommissionType.java
+src/main/java/com/whop/api/resources/memberships/types/ChangeVariantMembershipsRequestProrationBehavior.java
 src/main/java/com/whop/api/resources/memberships/types/InviteMembershipsResponse.java
 src/main/java/com/whop/api/resources/memberships/types/ListMembershipsRequestDirection.java
 src/main/java/com/whop/api/resources/memberships/types/ListMembershipsRequestOrder.java
@@ -4205,6 +4207,8 @@ src/main/java/com/whop/api/types/InvoiceStatuses.java
 src/main/java/com/whop/api/types/InvoiceTotalsStatus.java
 src/main/java/com/whop/api/types/InvoicesSortableColumns.java
 src/main/java/com/whop/api/types/Languages.java
+src/main/java/com/whop/api/types/LatestMembershipVariantChange.java
+src/main/java/com/whop/api/types/LatestMembershipVariantChangeStatus.java
 src/main/java/com/whop/api/types/LedgerAccount.java
 src/main/java/com/whop/api/types/LedgerAccountBalancesItem.java
 src/main/java/com/whop/api/types/LedgerAccountOwner.java

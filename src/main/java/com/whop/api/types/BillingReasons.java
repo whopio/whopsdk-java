@@ -19,6 +19,8 @@ public final class BillingReasons {
 
     public static final BillingReasons ONE_TIME = new BillingReasons(Value.ONE_TIME, "one_time");
 
+    public static final BillingReasons VARIANT_CHANGE = new BillingReasons(Value.VARIANT_CHANGE, "variant_change");
+
     public static final BillingReasons SUBSCRIPTION_UPDATE =
             new BillingReasons(Value.SUBSCRIPTION_UPDATE, "subscription_update");
 
@@ -66,6 +68,8 @@ public final class BillingReasons {
                 return visitor.visitAddOn();
             case ONE_TIME:
                 return visitor.visitOneTime();
+            case VARIANT_CHANGE:
+                return visitor.visitVariantChange();
             case SUBSCRIPTION_UPDATE:
                 return visitor.visitSubscriptionUpdate();
             case MANUAL:
@@ -89,6 +93,8 @@ public final class BillingReasons {
                 return ADD_ON;
             case "one_time":
                 return ONE_TIME;
+            case "variant_change":
+                return VARIANT_CHANGE;
             case "subscription_update":
                 return SUBSCRIPTION_UPDATE;
             case "manual":
@@ -113,6 +119,8 @@ public final class BillingReasons {
 
         ADD_ON,
 
+        VARIANT_CHANGE,
+
         UNKNOWN
     }
 
@@ -130,6 +138,8 @@ public final class BillingReasons {
         T visitSubscription();
 
         T visitAddOn();
+
+        T visitVariantChange();
 
         T visitUnknown(String unknownType);
     }

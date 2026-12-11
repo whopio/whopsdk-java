@@ -9,6 +9,7 @@ import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.memberships.requests.ApplyPromoCodeMembershipsRequest;
 import com.whop.api.resources.memberships.requests.AssignAffiliateMembershipsRequest;
 import com.whop.api.resources.memberships.requests.CancelMembershipsRequest;
+import com.whop.api.resources.memberships.requests.ChangeVariantMembershipsRequest;
 import com.whop.api.resources.memberships.requests.ExtendMembershipsRequest;
 import com.whop.api.resources.memberships.requests.InviteMembershipsRequest;
 import com.whop.api.resources.memberships.requests.ListMembershipsRequest;
@@ -111,28 +112,28 @@ public class MembershipsClient {
     }
 
     /**
-     * Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal date, or renewal price.
+     * Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal cadence, next renewal date, or renewal price.
      */
     public Membership update(String id) {
         return this.rawClient.update(id).body();
     }
 
     /**
-     * Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal date, or renewal price.
+     * Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal cadence, next renewal date, or renewal price.
      */
     public Membership update(String id, RequestOptions requestOptions) {
         return this.rawClient.update(id, requestOptions).body();
     }
 
     /**
-     * Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal date, or renewal price.
+     * Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal cadence, next renewal date, or renewal price.
      */
     public Membership update(String id, UpdateMembershipsRequest request) {
         return this.rawClient.update(id, request).body();
     }
 
     /**
-     * Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal date, or renewal price.
+     * Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal cadence, next renewal date, or renewal price.
      */
     public Membership update(String id, UpdateMembershipsRequest request, RequestOptions requestOptions) {
         return this.rawClient.update(id, request, requestOptions).body();
@@ -194,6 +195,20 @@ public class MembershipsClient {
      */
     public Membership cancel(String id, CancelMembershipsRequest request, RequestOptions requestOptions) {
         return this.rawClient.cancel(id, request, requestOptions).body();
+    }
+
+    /**
+     * Immediately switches an active or trialing membership to another recurring variant on the same account. The new variant must use the same currency and billing period. It must have no initial price and must have unlimited stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using charge_now. A 202 response means a prorated payment was created. Poll the membership to track the outcome in <code>latest_variant_change</code>. A higher renewal price without a proration charge requires advance notice. An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on the membership.
+     */
+    public Membership changeVariant(String id, ChangeVariantMembershipsRequest request) {
+        return this.rawClient.changeVariant(id, request).body();
+    }
+
+    /**
+     * Immediately switches an active or trialing membership to another recurring variant on the same account. The new variant must use the same currency and billing period. It must have no initial price and must have unlimited stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using charge_now. A 202 response means a prorated payment was created. Poll the membership to track the outcome in <code>latest_variant_change</code>. A higher renewal price without a proration charge requires advance notice. An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on the membership.
+     */
+    public Membership changeVariant(String id, ChangeVariantMembershipsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.changeVariant(id, request, requestOptions).body();
     }
 
     /**

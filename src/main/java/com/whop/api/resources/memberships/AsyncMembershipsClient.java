@@ -10,6 +10,7 @@ import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.memberships.requests.ApplyPromoCodeMembershipsRequest;
 import com.whop.api.resources.memberships.requests.AssignAffiliateMembershipsRequest;
 import com.whop.api.resources.memberships.requests.CancelMembershipsRequest;
+import com.whop.api.resources.memberships.requests.ChangeVariantMembershipsRequest;
 import com.whop.api.resources.memberships.requests.ExtendMembershipsRequest;
 import com.whop.api.resources.memberships.requests.InviteMembershipsRequest;
 import com.whop.api.resources.memberships.requests.ListMembershipsRequest;
@@ -190,7 +191,7 @@ public class AsyncMembershipsClient {
     }
 
     /**
-     * Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal date, or renewal price.
+     * Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal cadence, next renewal date, or renewal price.
      */
     public CompletableFuture<Membership> update(String id) {
         CompletableFuture<WhopApiHttpResponse<Membership>> rawFuture = this.rawClient.update(id);
@@ -204,7 +205,7 @@ public class AsyncMembershipsClient {
     }
 
     /**
-     * Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal date, or renewal price.
+     * Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal cadence, next renewal date, or renewal price.
      */
     public CompletableFuture<Membership> update(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Membership>> rawFuture = this.rawClient.update(id, requestOptions);
@@ -218,7 +219,7 @@ public class AsyncMembershipsClient {
     }
 
     /**
-     * Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal date, or renewal price.
+     * Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal cadence, next renewal date, or renewal price.
      */
     public CompletableFuture<Membership> update(String id, UpdateMembershipsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Membership>> rawFuture = this.rawClient.update(id, request);
@@ -232,7 +233,7 @@ public class AsyncMembershipsClient {
     }
 
     /**
-     * Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal date, or renewal price.
+     * Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal cadence, next renewal date, or renewal price.
      */
     public CompletableFuture<Membership> update(
             String id, UpdateMembershipsRequest request, RequestOptions requestOptions) {
@@ -356,6 +357,36 @@ public class AsyncMembershipsClient {
             String id, CancelMembershipsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Membership>> rawFuture =
                 this.rawClient.cancel(id, request, requestOptions);
+        CompletableFuture<Membership> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Immediately switches an active or trialing membership to another recurring variant on the same account. The new variant must use the same currency and billing period. It must have no initial price and must have unlimited stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using charge_now. A 202 response means a prorated payment was created. Poll the membership to track the outcome in <code>latest_variant_change</code>. A higher renewal price without a proration charge requires advance notice. An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on the membership.
+     */
+    public CompletableFuture<Membership> changeVariant(String id, ChangeVariantMembershipsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<Membership>> rawFuture = this.rawClient.changeVariant(id, request);
+        CompletableFuture<Membership> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Immediately switches an active or trialing membership to another recurring variant on the same account. The new variant must use the same currency and billing period. It must have no initial price and must have unlimited stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using charge_now. A 202 response means a prorated payment was created. Poll the membership to track the outcome in <code>latest_variant_change</code>. A higher renewal price without a proration charge requires advance notice. An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on the membership.
+     */
+    public CompletableFuture<Membership> changeVariant(
+            String id, ChangeVariantMembershipsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Membership>> rawFuture =
+                this.rawClient.changeVariant(id, request, requestOptions);
         CompletableFuture<Membership> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {

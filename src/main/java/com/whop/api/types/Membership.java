@@ -62,6 +62,8 @@ public final class Membership {
 
     private final Money initialPrice;
 
+    private final Optional<LatestMembershipVariantChange> latestVariantChange;
+
     private final Optional<String> licenseKey;
 
     private final Optional<String> manageUrl;
@@ -85,6 +87,8 @@ public final class Membership {
     private final Optional<String> promoCodeId;
 
     private final Optional<Money> renewalPrice;
+
+    private final Optional<String> scheduledVariantId;
 
     private final Optional<Integer> splitPayCurrentPayments;
 
@@ -119,6 +123,7 @@ public final class Membership {
             Optional<MembershipFeedbackOption> feedbackOption,
             String id,
             Money initialPrice,
+            Optional<LatestMembershipVariantChange> latestVariantChange,
             Optional<String> licenseKey,
             Optional<String> manageUrl,
             Optional<MembershipMember> member,
@@ -131,6 +136,7 @@ public final class Membership {
             String productId,
             Optional<String> promoCodeId,
             Optional<Money> renewalPrice,
+            Optional<String> scheduledVariantId,
             Optional<Integer> splitPayCurrentPayments,
             Optional<Integer> splitPayRequiredPayments,
             MembershipStatus status,
@@ -156,6 +162,7 @@ public final class Membership {
         this.feedbackOption = feedbackOption;
         this.id = id;
         this.initialPrice = initialPrice;
+        this.latestVariantChange = latestVariantChange;
         this.licenseKey = licenseKey;
         this.manageUrl = manageUrl;
         this.member = member;
@@ -168,6 +175,7 @@ public final class Membership {
         this.productId = productId;
         this.promoCodeId = promoCodeId;
         this.renewalPrice = renewalPrice;
+        this.scheduledVariantId = scheduledVariantId;
         this.splitPayCurrentPayments = splitPayCurrentPayments;
         this.splitPayRequiredPayments = splitPayRequiredPayments;
         this.status = status;
@@ -358,6 +366,17 @@ public final class Membership {
     }
 
     /**
+     * @return The most recent variant change that created a proration payment, with its outcome. <code>null</code> if the membership has never had one.
+     */
+    @JsonIgnore
+    public Optional<LatestMembershipVariantChange> getLatestVariantChange() {
+        if (latestVariantChange == null) {
+            return Optional.empty();
+        }
+        return latestVariantChange;
+    }
+
+    /**
      * @return The software license key for this membership. Only present when the product includes a software licensing experience.
      */
     @JsonIgnore
@@ -478,6 +497,17 @@ public final class Membership {
             return Optional.empty();
         }
         return renewalPrice;
+    }
+
+    /**
+     * @return The variant scheduled to replace the current variant at renewal, prefixed <code>plan_</code>. <code>null</code> when no change is scheduled.
+     */
+    @JsonIgnore
+    public Optional<String> getScheduledVariantId() {
+        if (scheduledVariantId == null) {
+            return Optional.empty();
+        }
+        return scheduledVariantId;
     }
 
     /**
@@ -616,6 +646,12 @@ public final class Membership {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("latest_variant_change")
+    private Optional<LatestMembershipVariantChange> _getLatestVariantChange() {
+        return latestVariantChange;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("license_key")
     private Optional<String> _getLicenseKey() {
         return licenseKey;
@@ -670,6 +706,12 @@ public final class Membership {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("scheduled_variant_id")
+    private Optional<String> _getScheduledVariantId() {
+        return scheduledVariantId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("split_pay_current_payments")
     private Optional<Integer> _getSplitPayCurrentPayments() {
         return splitPayCurrentPayments;
@@ -717,6 +759,7 @@ public final class Membership {
                 && feedbackOption.equals(other.feedbackOption)
                 && id.equals(other.id)
                 && initialPrice.equals(other.initialPrice)
+                && latestVariantChange.equals(other.latestVariantChange)
                 && licenseKey.equals(other.licenseKey)
                 && manageUrl.equals(other.manageUrl)
                 && member.equals(other.member)
@@ -729,6 +772,7 @@ public final class Membership {
                 && productId.equals(other.productId)
                 && promoCodeId.equals(other.promoCodeId)
                 && renewalPrice.equals(other.renewalPrice)
+                && scheduledVariantId.equals(other.scheduledVariantId)
                 && splitPayCurrentPayments.equals(other.splitPayCurrentPayments)
                 && splitPayRequiredPayments.equals(other.splitPayRequiredPayments)
                 && status.equals(other.status)
@@ -758,6 +802,7 @@ public final class Membership {
                 this.feedbackOption,
                 this.id,
                 this.initialPrice,
+                this.latestVariantChange,
                 this.licenseKey,
                 this.manageUrl,
                 this.member,
@@ -770,6 +815,7 @@ public final class Membership {
                 this.productId,
                 this.promoCodeId,
                 this.renewalPrice,
+                this.scheduledVariantId,
                 this.splitPayCurrentPayments,
                 this.splitPayRequiredPayments,
                 this.status,
@@ -981,6 +1027,15 @@ public final class Membership {
         _FinalStage feedbackOption(Nullable<MembershipFeedbackOption> feedbackOption);
 
         /**
+         * <p>The most recent variant change that created a proration payment, with its outcome. <code>null</code> if the membership has never had one.</p>
+         */
+        _FinalStage latestVariantChange(Optional<LatestMembershipVariantChange> latestVariantChange);
+
+        _FinalStage latestVariantChange(LatestMembershipVariantChange latestVariantChange);
+
+        _FinalStage latestVariantChange(Nullable<LatestMembershipVariantChange> latestVariantChange);
+
+        /**
          * <p>The software license key for this membership. Only present when the product includes a software licensing experience.</p>
          */
         _FinalStage licenseKey(Optional<String> licenseKey);
@@ -1071,6 +1126,15 @@ public final class Membership {
         _FinalStage renewalPrice(Nullable<Money> renewalPrice);
 
         /**
+         * <p>The variant scheduled to replace the current variant at renewal, prefixed <code>plan_</code>. <code>null</code> when no change is scheduled.</p>
+         */
+        _FinalStage scheduledVariantId(Optional<String> scheduledVariantId);
+
+        _FinalStage scheduledVariantId(String scheduledVariantId);
+
+        _FinalStage scheduledVariantId(Nullable<String> scheduledVariantId);
+
+        /**
          * <p>Paid installments counted so far on a split pay membership. <code>null</code> when the membership is not on split pay, or before its first installment is counted.</p>
          */
         _FinalStage splitPayCurrentPayments(Optional<Integer> splitPayCurrentPayments);
@@ -1137,6 +1201,8 @@ public final class Membership {
 
         private Optional<Integer> splitPayCurrentPayments = Optional.empty();
 
+        private Optional<String> scheduledVariantId = Optional.empty();
+
         private Optional<Money> renewalPrice = Optional.empty();
 
         private Optional<String> promoCodeId = Optional.empty();
@@ -1156,6 +1222,8 @@ public final class Membership {
         private Optional<String> manageUrl = Optional.empty();
 
         private Optional<String> licenseKey = Optional.empty();
+
+        private Optional<LatestMembershipVariantChange> latestVariantChange = Optional.empty();
 
         private Optional<MembershipFeedbackOption> feedbackOption = Optional.empty();
 
@@ -1207,6 +1275,7 @@ public final class Membership {
             feedbackOption(other.getFeedbackOption());
             id(other.getId());
             initialPrice(other.getInitialPrice());
+            latestVariantChange(other.getLatestVariantChange());
             licenseKey(other.getLicenseKey());
             manageUrl(other.getManageUrl());
             member(other.getMember());
@@ -1219,6 +1288,7 @@ public final class Membership {
             productId(other.getProductId());
             promoCodeId(other.getPromoCodeId());
             renewalPrice(other.getRenewalPrice());
+            scheduledVariantId(other.getScheduledVariantId());
             splitPayCurrentPayments(other.getSplitPayCurrentPayments());
             splitPayRequiredPayments(other.getSplitPayRequiredPayments());
             status(other.getStatus());
@@ -1443,6 +1513,42 @@ public final class Membership {
         @JsonSetter(value = "split_pay_current_payments", nulls = Nulls.SKIP)
         public _FinalStage splitPayCurrentPayments(Optional<Integer> splitPayCurrentPayments) {
             this.splitPayCurrentPayments = splitPayCurrentPayments;
+            return this;
+        }
+
+        /**
+         * <p>The variant scheduled to replace the current variant at renewal, prefixed <code>plan_</code>. <code>null</code> when no change is scheduled.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage scheduledVariantId(Nullable<String> scheduledVariantId) {
+            if (scheduledVariantId.isNull()) {
+                this.scheduledVariantId = null;
+            } else if (scheduledVariantId.isEmpty()) {
+                this.scheduledVariantId = Optional.empty();
+            } else {
+                this.scheduledVariantId = Optional.of(scheduledVariantId.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The variant scheduled to replace the current variant at renewal, prefixed <code>plan_</code>. <code>null</code> when no change is scheduled.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage scheduledVariantId(String scheduledVariantId) {
+            this.scheduledVariantId = Optional.ofNullable(scheduledVariantId);
+            return this;
+        }
+
+        /**
+         * <p>The variant scheduled to replace the current variant at renewal, prefixed <code>plan_</code>. <code>null</code> when no change is scheduled.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "scheduled_variant_id", nulls = Nulls.SKIP)
+        public _FinalStage scheduledVariantId(Optional<String> scheduledVariantId) {
+            this.scheduledVariantId = scheduledVariantId;
             return this;
         }
 
@@ -1802,6 +1908,42 @@ public final class Membership {
         @JsonSetter(value = "license_key", nulls = Nulls.SKIP)
         public _FinalStage licenseKey(Optional<String> licenseKey) {
             this.licenseKey = licenseKey;
+            return this;
+        }
+
+        /**
+         * <p>The most recent variant change that created a proration payment, with its outcome. <code>null</code> if the membership has never had one.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage latestVariantChange(Nullable<LatestMembershipVariantChange> latestVariantChange) {
+            if (latestVariantChange.isNull()) {
+                this.latestVariantChange = null;
+            } else if (latestVariantChange.isEmpty()) {
+                this.latestVariantChange = Optional.empty();
+            } else {
+                this.latestVariantChange = Optional.of(latestVariantChange.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The most recent variant change that created a proration payment, with its outcome. <code>null</code> if the membership has never had one.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage latestVariantChange(LatestMembershipVariantChange latestVariantChange) {
+            this.latestVariantChange = Optional.ofNullable(latestVariantChange);
+            return this;
+        }
+
+        /**
+         * <p>The most recent variant change that created a proration payment, with its outcome. <code>null</code> if the membership has never had one.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "latest_variant_change", nulls = Nulls.SKIP)
+        public _FinalStage latestVariantChange(Optional<LatestMembershipVariantChange> latestVariantChange) {
+            this.latestVariantChange = latestVariantChange;
             return this;
         }
 
@@ -2283,6 +2425,7 @@ public final class Membership {
                     feedbackOption,
                     id,
                     initialPrice,
+                    latestVariantChange,
                     licenseKey,
                     manageUrl,
                     member,
@@ -2295,6 +2438,7 @@ public final class Membership {
                     productId,
                     promoCodeId,
                     renewalPrice,
+                    scheduledVariantId,
                     splitPayCurrentPayments,
                     splitPayRequiredPayments,
                     status,
@@ -2324,6 +2468,7 @@ public final class Membership {
                     || key.equalsIgnoreCase("feedback_option")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("initial_price")
+                    || key.equalsIgnoreCase("latest_variant_change")
                     || key.equalsIgnoreCase("license_key")
                     || key.equalsIgnoreCase("manage_url")
                     || key.equalsIgnoreCase("member")
@@ -2336,6 +2481,7 @@ public final class Membership {
                     || key.equalsIgnoreCase("product_id")
                     || key.equalsIgnoreCase("promo_code_id")
                     || key.equalsIgnoreCase("renewal_price")
+                    || key.equalsIgnoreCase("scheduled_variant_id")
                     || key.equalsIgnoreCase("split_pay_current_payments")
                     || key.equalsIgnoreCase("split_pay_required_payments")
                     || key.equalsIgnoreCase("status")
