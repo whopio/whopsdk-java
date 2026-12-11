@@ -29,6 +29,8 @@ public final class ListReviewsRequest {
 
     private final Optional<Integer> minStars;
 
+    private final Optional<Boolean> pinned;
+
     private final Optional<Integer> maxStars;
 
     private final Optional<OffsetDateTime> createdBefore;
@@ -57,6 +59,7 @@ public final class ListReviewsRequest {
             Optional<String> accountId,
             Optional<String> productId,
             Optional<Integer> minStars,
+            Optional<Boolean> pinned,
             Optional<Integer> maxStars,
             Optional<OffsetDateTime> createdBefore,
             Optional<OffsetDateTime> createdAfter,
@@ -72,6 +75,7 @@ public final class ListReviewsRequest {
         this.accountId = accountId;
         this.productId = productId;
         this.minStars = minStars;
+        this.pinned = pinned;
         this.maxStars = maxStars;
         this.createdBefore = createdBefore;
         this.createdAfter = createdAfter;
@@ -108,6 +112,14 @@ public final class ListReviewsRequest {
     @JsonProperty("min_stars")
     public Optional<Integer> getMinStars() {
         return minStars;
+    }
+
+    /**
+     * @return Whether to return only the reviews the account pinned to its store page, or only the reviews it did not pin.
+     */
+    @JsonProperty("pinned")
+    public Optional<Boolean> getPinned() {
+        return pinned;
     }
 
     /**
@@ -213,6 +225,7 @@ public final class ListReviewsRequest {
         return accountId.equals(other.accountId)
                 && productId.equals(other.productId)
                 && minStars.equals(other.minStars)
+                && pinned.equals(other.pinned)
                 && maxStars.equals(other.maxStars)
                 && createdBefore.equals(other.createdBefore)
                 && createdAfter.equals(other.createdAfter)
@@ -232,6 +245,7 @@ public final class ListReviewsRequest {
                 this.accountId,
                 this.productId,
                 this.minStars,
+                this.pinned,
                 this.maxStars,
                 this.createdBefore,
                 this.createdAfter,
@@ -261,6 +275,8 @@ public final class ListReviewsRequest {
         private Optional<String> productId = Optional.empty();
 
         private Optional<Integer> minStars = Optional.empty();
+
+        private Optional<Boolean> pinned = Optional.empty();
 
         private Optional<Integer> maxStars = Optional.empty();
 
@@ -292,6 +308,7 @@ public final class ListReviewsRequest {
             accountId(other.getAccountId());
             productId(other.getProductId());
             minStars(other.getMinStars());
+            pinned(other.getPinned());
             maxStars(other.getMaxStars());
             createdBefore(other.getCreatedBefore());
             createdAfter(other.getCreatedAfter());
@@ -345,6 +362,20 @@ public final class ListReviewsRequest {
 
         public Builder minStars(Integer minStars) {
             this.minStars = Optional.ofNullable(minStars);
+            return this;
+        }
+
+        /**
+         * <p>Whether to return only the reviews the account pinned to its store page, or only the reviews it did not pin.</p>
+         */
+        @JsonSetter(value = "pinned", nulls = Nulls.SKIP)
+        public Builder pinned(Optional<Boolean> pinned) {
+            this.pinned = pinned;
+            return this;
+        }
+
+        public Builder pinned(Boolean pinned) {
+            this.pinned = Optional.ofNullable(pinned);
             return this;
         }
 
@@ -507,6 +538,7 @@ public final class ListReviewsRequest {
                     accountId,
                     productId,
                     minStars,
+                    pinned,
                     maxStars,
                     createdBefore,
                     createdAfter,
@@ -526,6 +558,7 @@ public final class ListReviewsRequest {
             if (key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("product_id")
                     || key.equalsIgnoreCase("min_stars")
+                    || key.equalsIgnoreCase("pinned")
                     || key.equalsIgnoreCase("max_stars")
                     || key.equalsIgnoreCase("created_before")
                     || key.equalsIgnoreCase("created_after")

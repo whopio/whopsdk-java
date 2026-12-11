@@ -90,6 +90,10 @@ public class AsyncRawReviewsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "min_stars", request.getMinStars().get(), false);
         }
+        if (request.getPinned().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "pinned", request.getPinned().get(), false);
+        }
         if (request.getMaxStars().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "max_stars", request.getMaxStars().get(), false);

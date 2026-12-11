@@ -30,6 +30,8 @@ public final class Product {
 
     private final double averageReviewRating;
 
+    private final Optional<String> businessType;
+
     private final boolean collectShippingAddress;
 
     private final String createdAt;
@@ -50,6 +52,8 @@ public final class Product {
 
     private final Optional<String> externalIdentifier;
 
+    private final List<ProductFaq> faq;
+
     private final List<ProductGalleryImage> galleryImages;
 
     private final Optional<Double> globalAffiliatePercentage;
@@ -59,6 +63,8 @@ public final class Product {
     private final Optional<String> headline;
 
     private final String id;
+
+    private final Optional<String> industryType;
 
     private final List<String> labels;
 
@@ -75,6 +81,8 @@ public final class Product {
     private final Optional<Map<String, Object>> metadata;
 
     private final Optional<Map<String, Object>> ownerUser;
+
+    private final ProductPageConfig productPageConfig;
 
     private final Optional<Map<String, Object>> productTaxCode;
 
@@ -105,6 +113,7 @@ public final class Product {
     private Product(
             Optional<Map<String, Object>> account,
             double averageReviewRating,
+            Optional<String> businessType,
             boolean collectShippingAddress,
             String createdAt,
             Optional<ProductCustomCta> customCta,
@@ -115,11 +124,13 @@ public final class Product {
             Optional<ProductDimensions> dimensions,
             List<ProductExperience> experiences,
             Optional<String> externalIdentifier,
+            List<ProductFaq> faq,
             List<ProductGalleryImage> galleryImages,
             Optional<Double> globalAffiliatePercentage,
             Optional<ProductGlobalAffiliateStatus> globalAffiliateStatus,
             Optional<String> headline,
             String id,
+            Optional<String> industryType,
             List<String> labels,
             Optional<String> logoUrl,
             ProductMarketplaceStatus marketplaceStatus,
@@ -128,6 +139,7 @@ public final class Product {
             double memberCount,
             Optional<Map<String, Object>> metadata,
             Optional<Map<String, Object>> ownerUser,
+            ProductPageConfig productPageConfig,
             Optional<Map<String, Object>> productTaxCode,
             double publishedReviewsCount,
             String route,
@@ -143,6 +155,7 @@ public final class Product {
             Map<String, Object> additionalProperties) {
         this.account = account;
         this.averageReviewRating = averageReviewRating;
+        this.businessType = businessType;
         this.collectShippingAddress = collectShippingAddress;
         this.createdAt = createdAt;
         this.customCta = customCta;
@@ -153,11 +166,13 @@ public final class Product {
         this.dimensions = dimensions;
         this.experiences = experiences;
         this.externalIdentifier = externalIdentifier;
+        this.faq = faq;
         this.galleryImages = galleryImages;
         this.globalAffiliatePercentage = globalAffiliatePercentage;
         this.globalAffiliateStatus = globalAffiliateStatus;
         this.headline = headline;
         this.id = id;
+        this.industryType = industryType;
         this.labels = labels;
         this.logoUrl = logoUrl;
         this.marketplaceStatus = marketplaceStatus;
@@ -166,6 +181,7 @@ public final class Product {
         this.memberCount = memberCount;
         this.metadata = metadata;
         this.ownerUser = ownerUser;
+        this.productPageConfig = productPageConfig;
         this.productTaxCode = productTaxCode;
         this.publishedReviewsCount = publishedReviewsCount;
         this.route = route;
@@ -198,6 +214,17 @@ public final class Product {
     @JsonProperty("average_review_rating")
     public double getAverageReviewRating() {
         return averageReviewRating;
+    }
+
+    /**
+     * @return Business type the product belongs to. It comes from the product's category, and is the account's own business type when the category allows it. See the <a href="/api-reference/accounts/account#business-types-and-industries-glossary">business types and industries glossary</a> for valid values. <code>null</code> when neither is classified.
+     */
+    @JsonIgnore
+    public Optional<String> getBusinessType() {
+        if (businessType == null) {
+            return Optional.empty();
+        }
+        return businessType;
     }
 
     /**
@@ -298,6 +325,11 @@ public final class Product {
         return externalIdentifier;
     }
 
+    @JsonProperty("faq")
+    public List<ProductFaq> getFaq() {
+        return faq;
+    }
+
     @JsonProperty("gallery_images")
     public List<ProductGalleryImage> getGalleryImages() {
         return galleryImages;
@@ -342,6 +374,17 @@ public final class Product {
     @JsonProperty("id")
     public String getId() {
         return id;
+    }
+
+    /**
+     * @return Industry type the product belongs to, within its <code>business_type</code>. It comes from the product's category, and is the account's own industry type when the category allows it. <code>null</code> when neither is classified.
+     */
+    @JsonIgnore
+    public Optional<String> getIndustryType() {
+        if (industryType == null) {
+            return Optional.empty();
+        }
+        return industryType;
     }
 
     @JsonProperty("labels")
@@ -418,6 +461,14 @@ public final class Product {
             return Optional.empty();
         }
         return ownerUser;
+    }
+
+    /**
+     * @return Display settings of the product page.
+     */
+    @JsonProperty("product_page_config")
+    public ProductPageConfig getProductPageConfig() {
+        return productPageConfig;
     }
 
     /**
@@ -541,6 +592,12 @@ public final class Product {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("business_type")
+    private Optional<String> _getBusinessType() {
+        return businessType;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("custom_cta")
     private Optional<ProductCustomCta> _getCustomCta() {
         return customCta;
@@ -598,6 +655,12 @@ public final class Product {
     @JsonProperty("headline")
     private Optional<String> _getHeadline() {
         return headline;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("industry_type")
+    private Optional<String> _getIndustryType() {
+        return industryType;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -686,6 +749,7 @@ public final class Product {
     private boolean equalTo(Product other) {
         return account.equals(other.account)
                 && averageReviewRating == other.averageReviewRating
+                && businessType.equals(other.businessType)
                 && collectShippingAddress == other.collectShippingAddress
                 && createdAt.equals(other.createdAt)
                 && customCta.equals(other.customCta)
@@ -696,11 +760,13 @@ public final class Product {
                 && dimensions.equals(other.dimensions)
                 && experiences.equals(other.experiences)
                 && externalIdentifier.equals(other.externalIdentifier)
+                && faq.equals(other.faq)
                 && galleryImages.equals(other.galleryImages)
                 && globalAffiliatePercentage.equals(other.globalAffiliatePercentage)
                 && globalAffiliateStatus.equals(other.globalAffiliateStatus)
                 && headline.equals(other.headline)
                 && id.equals(other.id)
+                && industryType.equals(other.industryType)
                 && labels.equals(other.labels)
                 && logoUrl.equals(other.logoUrl)
                 && marketplaceStatus.equals(other.marketplaceStatus)
@@ -709,6 +775,7 @@ public final class Product {
                 && memberCount == other.memberCount
                 && metadata.equals(other.metadata)
                 && ownerUser.equals(other.ownerUser)
+                && productPageConfig.equals(other.productPageConfig)
                 && productTaxCode.equals(other.productTaxCode)
                 && publishedReviewsCount == other.publishedReviewsCount
                 && route.equals(other.route)
@@ -728,6 +795,7 @@ public final class Product {
         return Objects.hash(
                 this.account,
                 this.averageReviewRating,
+                this.businessType,
                 this.collectShippingAddress,
                 this.createdAt,
                 this.customCta,
@@ -738,11 +806,13 @@ public final class Product {
                 this.dimensions,
                 this.experiences,
                 this.externalIdentifier,
+                this.faq,
                 this.galleryImages,
                 this.globalAffiliatePercentage,
                 this.globalAffiliateStatus,
                 this.headline,
                 this.id,
+                this.industryType,
                 this.labels,
                 this.logoUrl,
                 this.marketplaceStatus,
@@ -751,6 +821,7 @@ public final class Product {
                 this.memberCount,
                 this.metadata,
                 this.ownerUser,
+                this.productPageConfig,
                 this.productTaxCode,
                 this.publishedReviewsCount,
                 this.route,
@@ -815,7 +886,14 @@ public final class Product {
         /**
          * <p>Active memberships for this product; 0 if public member counts are disabled.</p>
          */
-        PublishedReviewsCountStage memberCount(double memberCount);
+        ProductPageConfigStage memberCount(double memberCount);
+    }
+
+    public interface ProductPageConfigStage {
+        /**
+         * <p>Display settings of the product page.</p>
+         */
+        PublishedReviewsCountStage productPageConfig(@NotNull ProductPageConfig productPageConfig);
     }
 
     public interface PublishedReviewsCountStage {
@@ -868,6 +946,15 @@ public final class Product {
         _FinalStage account(Map<String, Object> account);
 
         _FinalStage account(Nullable<Map<String, Object>> account);
+
+        /**
+         * <p>Business type the product belongs to. It comes from the product's category, and is the account's own business type when the category allows it. See the <a href="/api-reference/accounts/account#business-types-and-industries-glossary">business types and industries glossary</a> for valid values. <code>null</code> when neither is classified.</p>
+         */
+        _FinalStage businessType(Optional<String> businessType);
+
+        _FinalStage businessType(String businessType);
+
+        _FinalStage businessType(Nullable<String> businessType);
 
         /**
          * <p>Call-to-action button label shown on the product purchase page.</p>
@@ -938,6 +1025,12 @@ public final class Product {
 
         _FinalStage externalIdentifier(Nullable<String> externalIdentifier);
 
+        _FinalStage faq(List<ProductFaq> faq);
+
+        _FinalStage addFaq(ProductFaq faq);
+
+        _FinalStage addAllFaq(List<ProductFaq> faq);
+
         _FinalStage galleryImages(List<ProductGalleryImage> galleryImages);
 
         _FinalStage addGalleryImages(ProductGalleryImage galleryImages);
@@ -970,6 +1063,15 @@ public final class Product {
         _FinalStage headline(String headline);
 
         _FinalStage headline(Nullable<String> headline);
+
+        /**
+         * <p>Industry type the product belongs to, within its <code>business_type</code>. It comes from the product's category, and is the account's own industry type when the category allows it. <code>null</code> when neither is classified.</p>
+         */
+        _FinalStage industryType(Optional<String> industryType);
+
+        _FinalStage industryType(String industryType);
+
+        _FinalStage industryType(Nullable<String> industryType);
 
         _FinalStage labels(List<String> labels);
 
@@ -1091,6 +1193,7 @@ public final class Product {
                     IdStage,
                     MarketplaceStatusStage,
                     MemberCountStage,
+                    ProductPageConfigStage,
                     PublishedReviewsCountStage,
                     RouteStage,
                     TitleStage,
@@ -1108,6 +1211,8 @@ public final class Product {
         private ProductMarketplaceStatus marketplaceStatus;
 
         private double memberCount;
+
+        private ProductPageConfig productPageConfig;
 
         private double publishedReviewsCount;
 
@@ -1145,6 +1250,8 @@ public final class Product {
 
         private List<String> labels = new ArrayList<>();
 
+        private Optional<String> industryType = Optional.empty();
+
         private Optional<String> headline = Optional.empty();
 
         private Optional<ProductGlobalAffiliateStatus> globalAffiliateStatus = Optional.empty();
@@ -1152,6 +1259,8 @@ public final class Product {
         private Optional<Double> globalAffiliatePercentage = Optional.empty();
 
         private List<ProductGalleryImage> galleryImages = new ArrayList<>();
+
+        private List<ProductFaq> faq = new ArrayList<>();
 
         private Optional<String> externalIdentifier = Optional.empty();
 
@@ -1169,6 +1278,8 @@ public final class Product {
 
         private Optional<ProductCustomCta> customCta = Optional.empty();
 
+        private Optional<String> businessType = Optional.empty();
+
         private Optional<Map<String, Object>> account = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -1179,6 +1290,7 @@ public final class Product {
         public Builder from(Product other) {
             account(other.getAccount());
             averageReviewRating(other.getAverageReviewRating());
+            businessType(other.getBusinessType());
             collectShippingAddress(other.getCollectShippingAddress());
             createdAt(other.getCreatedAt());
             customCta(other.getCustomCta());
@@ -1189,11 +1301,13 @@ public final class Product {
             dimensions(other.getDimensions());
             experiences(other.getExperiences());
             externalIdentifier(other.getExternalIdentifier());
+            faq(other.getFaq());
             galleryImages(other.getGalleryImages());
             globalAffiliatePercentage(other.getGlobalAffiliatePercentage());
             globalAffiliateStatus(other.getGlobalAffiliateStatus());
             headline(other.getHeadline());
             id(other.getId());
+            industryType(other.getIndustryType());
             labels(other.getLabels());
             logoUrl(other.getLogoUrl());
             marketplaceStatus(other.getMarketplaceStatus());
@@ -1202,6 +1316,7 @@ public final class Product {
             memberCount(other.getMemberCount());
             metadata(other.getMetadata());
             ownerUser(other.getOwnerUser());
+            productPageConfig(other.getProductPageConfig());
             productTaxCode(other.getProductTaxCode());
             publishedReviewsCount(other.getPublishedReviewsCount());
             route(other.getRoute());
@@ -1278,8 +1393,19 @@ public final class Product {
          */
         @java.lang.Override
         @JsonSetter("member_count")
-        public PublishedReviewsCountStage memberCount(double memberCount) {
+        public ProductPageConfigStage memberCount(double memberCount) {
             this.memberCount = memberCount;
+            return this;
+        }
+
+        /**
+         * <p>Display settings of the product page.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("product_page_config")
+        public PublishedReviewsCountStage productPageConfig(@NotNull ProductPageConfig productPageConfig) {
+            this.productPageConfig = Objects.requireNonNull(productPageConfig, "productPageConfig must not be null");
             return this;
         }
 
@@ -1784,6 +1910,42 @@ public final class Product {
         }
 
         /**
+         * <p>Industry type the product belongs to, within its <code>business_type</code>. It comes from the product's category, and is the account's own industry type when the category allows it. <code>null</code> when neither is classified.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage industryType(Nullable<String> industryType) {
+            if (industryType.isNull()) {
+                this.industryType = null;
+            } else if (industryType.isEmpty()) {
+                this.industryType = Optional.empty();
+            } else {
+                this.industryType = Optional.of(industryType.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Industry type the product belongs to, within its <code>business_type</code>. It comes from the product's category, and is the account's own industry type when the category allows it. <code>null</code> when neither is classified.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage industryType(String industryType) {
+            this.industryType = Optional.ofNullable(industryType);
+            return this;
+        }
+
+        /**
+         * <p>Industry type the product belongs to, within its <code>business_type</code>. It comes from the product's category, and is the account's own industry type when the category allows it. <code>null</code> when neither is classified.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "industry_type", nulls = Nulls.SKIP)
+        public _FinalStage industryType(Optional<String> industryType) {
+            this.industryType = industryType;
+            return this;
+        }
+
+        /**
          * <p>Short marketing headline displayed on product page.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -1911,6 +2073,30 @@ public final class Product {
             this.galleryImages.clear();
             if (galleryImages != null) {
                 this.galleryImages.addAll(galleryImages);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addAllFaq(List<ProductFaq> faq) {
+            if (faq != null) {
+                this.faq.addAll(faq);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addFaq(ProductFaq faq) {
+            this.faq.add(faq);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "faq", nulls = Nulls.SKIP)
+        public _FinalStage faq(List<ProductFaq> faq) {
+            this.faq.clear();
+            if (faq != null) {
+                this.faq.addAll(faq);
             }
             return this;
         }
@@ -2192,6 +2378,42 @@ public final class Product {
         }
 
         /**
+         * <p>Business type the product belongs to. It comes from the product's category, and is the account's own business type when the category allows it. See the <a href="/api-reference/accounts/account#business-types-and-industries-glossary">business types and industries glossary</a> for valid values. <code>null</code> when neither is classified.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage businessType(Nullable<String> businessType) {
+            if (businessType.isNull()) {
+                this.businessType = null;
+            } else if (businessType.isEmpty()) {
+                this.businessType = Optional.empty();
+            } else {
+                this.businessType = Optional.of(businessType.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Business type the product belongs to. It comes from the product's category, and is the account's own business type when the category allows it. See the <a href="/api-reference/accounts/account#business-types-and-industries-glossary">business types and industries glossary</a> for valid values. <code>null</code> when neither is classified.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage businessType(String businessType) {
+            this.businessType = Optional.ofNullable(businessType);
+            return this;
+        }
+
+        /**
+         * <p>Business type the product belongs to. It comes from the product's category, and is the account's own business type when the category allows it. See the <a href="/api-reference/accounts/account#business-types-and-industries-glossary">business types and industries glossary</a> for valid values. <code>null</code> when neither is classified.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "business_type", nulls = Nulls.SKIP)
+        public _FinalStage businessType(Optional<String> businessType) {
+            this.businessType = businessType;
+            return this;
+        }
+
+        /**
          * <p>Account that sells this product.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -2232,6 +2454,7 @@ public final class Product {
             return new Product(
                     account,
                     averageReviewRating,
+                    businessType,
                     collectShippingAddress,
                     createdAt,
                     customCta,
@@ -2242,11 +2465,13 @@ public final class Product {
                     dimensions,
                     experiences,
                     externalIdentifier,
+                    faq,
                     galleryImages,
                     globalAffiliatePercentage,
                     globalAffiliateStatus,
                     headline,
                     id,
+                    industryType,
                     labels,
                     logoUrl,
                     marketplaceStatus,
@@ -2255,6 +2480,7 @@ public final class Product {
                     memberCount,
                     metadata,
                     ownerUser,
+                    productPageConfig,
                     productTaxCode,
                     publishedReviewsCount,
                     route,
@@ -2274,6 +2500,7 @@ public final class Product {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account")
                     || key.equalsIgnoreCase("average_review_rating")
+                    || key.equalsIgnoreCase("business_type")
                     || key.equalsIgnoreCase("collect_shipping_address")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("custom_cta")
@@ -2284,11 +2511,13 @@ public final class Product {
                     || key.equalsIgnoreCase("dimensions")
                     || key.equalsIgnoreCase("experiences")
                     || key.equalsIgnoreCase("external_identifier")
+                    || key.equalsIgnoreCase("faq")
                     || key.equalsIgnoreCase("gallery_images")
                     || key.equalsIgnoreCase("global_affiliate_percentage")
                     || key.equalsIgnoreCase("global_affiliate_status")
                     || key.equalsIgnoreCase("headline")
                     || key.equalsIgnoreCase("id")
+                    || key.equalsIgnoreCase("industry_type")
                     || key.equalsIgnoreCase("labels")
                     || key.equalsIgnoreCase("logo_url")
                     || key.equalsIgnoreCase("marketplace_status")
@@ -2297,6 +2526,7 @@ public final class Product {
                     || key.equalsIgnoreCase("member_count")
                     || key.equalsIgnoreCase("metadata")
                     || key.equalsIgnoreCase("owner_user")
+                    || key.equalsIgnoreCase("product_page_config")
                     || key.equalsIgnoreCase("product_tax_code")
                     || key.equalsIgnoreCase("published_reviews_count")
                     || key.equalsIgnoreCase("route")

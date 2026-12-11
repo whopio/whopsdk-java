@@ -38,6 +38,8 @@ public final class ReviewListItem {
 
     private final Optional<Boolean> paidForProduct;
 
+    private final boolean pinned;
+
     private final Optional<String> publishedAt;
 
     private final int stars;
@@ -59,6 +61,7 @@ public final class ReviewListItem {
             String id,
             Optional<String> joinedAt,
             Optional<Boolean> paidForProduct,
+            boolean pinned,
             Optional<String> publishedAt,
             int stars,
             ReviewListItemStatus status,
@@ -72,6 +75,7 @@ public final class ReviewListItem {
         this.id = id;
         this.joinedAt = joinedAt;
         this.paidForProduct = paidForProduct;
+        this.pinned = pinned;
         this.publishedAt = publishedAt;
         this.stars = stars;
         this.status = status;
@@ -133,6 +137,14 @@ public final class ReviewListItem {
             return Optional.empty();
         }
         return paidForProduct;
+    }
+
+    /**
+     * @return Whether the account pinned this review to its store page.
+     */
+    @JsonProperty("pinned")
+    public boolean getPinned() {
+        return pinned;
     }
 
     /**
@@ -237,6 +249,7 @@ public final class ReviewListItem {
                 && id.equals(other.id)
                 && joinedAt.equals(other.joinedAt)
                 && paidForProduct.equals(other.paidForProduct)
+                && pinned == other.pinned
                 && publishedAt.equals(other.publishedAt)
                 && stars == other.stars
                 && status.equals(other.status)
@@ -254,6 +267,7 @@ public final class ReviewListItem {
                 this.id,
                 this.joinedAt,
                 this.paidForProduct,
+                this.pinned,
                 this.publishedAt,
                 this.stars,
                 this.status,
@@ -284,7 +298,14 @@ public final class ReviewListItem {
         /**
          * <p>The unique identifier for the review.</p>
          */
-        StarsStage id(@NotNull String id);
+        PinnedStage id(@NotNull String id);
+    }
+
+    public interface PinnedStage {
+        /**
+         * <p>Whether the account pinned this review to its store page.</p>
+         */
+        StarsStage pinned(boolean pinned);
     }
 
     public interface StarsStage {
@@ -376,10 +397,19 @@ public final class ReviewListItem {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
-            implements CreatedAtStage, IdStage, StarsStage, StatusStage, UpdatedAtStage, UserStage, _FinalStage {
+            implements CreatedAtStage,
+                    IdStage,
+                    PinnedStage,
+                    StarsStage,
+                    StatusStage,
+                    UpdatedAtStage,
+                    UserStage,
+                    _FinalStage {
         private String createdAt;
 
         private String id;
+
+        private boolean pinned;
 
         private int stars;
 
@@ -413,6 +443,7 @@ public final class ReviewListItem {
             id(other.getId());
             joinedAt(other.getJoinedAt());
             paidForProduct(other.getPaidForProduct());
+            pinned(other.getPinned());
             publishedAt(other.getPublishedAt());
             stars(other.getStars());
             status(other.getStatus());
@@ -439,8 +470,19 @@ public final class ReviewListItem {
          */
         @java.lang.Override
         @JsonSetter("id")
-        public StarsStage id(@NotNull String id) {
+        public PinnedStage id(@NotNull String id) {
             this.id = Objects.requireNonNull(id, "id must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether the account pinned this review to its store page.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("pinned")
+        public StarsStage pinned(boolean pinned) {
+            this.pinned = pinned;
             return this;
         }
 
@@ -701,6 +743,7 @@ public final class ReviewListItem {
                     id,
                     joinedAt,
                     paidForProduct,
+                    pinned,
                     publishedAt,
                     stars,
                     status,
@@ -718,6 +761,7 @@ public final class ReviewListItem {
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("joined_at")
                     || key.equalsIgnoreCase("paid_for_product")
+                    || key.equalsIgnoreCase("pinned")
                     || key.equalsIgnoreCase("published_at")
                     || key.equalsIgnoreCase("stars")
                     || key.equalsIgnoreCase("status")

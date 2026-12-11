@@ -29,6 +29,8 @@ import org.jetbrains.annotations.NotNull;
 public final class Account {
     private final Optional<Double> adsSpendUsd;
 
+    private final double averageReviewRating;
+
     private final List<AccountBalanceToken> balances;
 
     private final Optional<String> bannerImageUrl;
@@ -123,6 +125,8 @@ public final class Account {
 
     private final Optional<Map<String, Object>> productTaxCode;
 
+    private final int publishedReviewsCount;
+
     private final Optional<List<AccountRecommendedAction>> recommendedActions;
 
     private final Optional<TeamReports> reports;
@@ -197,6 +201,7 @@ public final class Account {
 
     private Account(
             Optional<Double> adsSpendUsd,
+            double averageReviewRating,
             List<AccountBalanceToken> balances,
             Optional<String> bannerImageUrl,
             Optional<Map<String, Object>> businessAddress,
@@ -244,6 +249,7 @@ public final class Account {
             List<Money> platformCredits,
             Optional<File> privacyPolicy,
             Optional<Map<String, Object>> productTaxCode,
+            int publishedReviewsCount,
             Optional<List<AccountRecommendedAction>> recommendedActions,
             Optional<TeamReports> reports,
             boolean require2Fa,
@@ -281,6 +287,7 @@ public final class Account {
             Optional<String> whopPartnerEnabledAt,
             Map<String, Object> additionalProperties) {
         this.adsSpendUsd = adsSpendUsd;
+        this.averageReviewRating = averageReviewRating;
         this.balances = balances;
         this.bannerImageUrl = bannerImageUrl;
         this.businessAddress = businessAddress;
@@ -328,6 +335,7 @@ public final class Account {
         this.platformCredits = platformCredits;
         this.privacyPolicy = privacyPolicy;
         this.productTaxCode = productTaxCode;
+        this.publishedReviewsCount = publishedReviewsCount;
         this.recommendedActions = recommendedActions;
         this.reports = reports;
         this.require2Fa = require2Fa;
@@ -375,6 +383,14 @@ public final class Account {
             return Optional.empty();
         }
         return adsSpendUsd;
+    }
+
+    /**
+     * @return Average star rating across this account's published reviews, from <code>1.0</code> to <code>5.0</code>. Returns <code>0.0</code> when the account has no published reviews.
+     */
+    @JsonProperty("average_review_rating")
+    public double getAverageReviewRating() {
+        return averageReviewRating;
     }
 
     @JsonProperty("balances")
@@ -841,6 +857,14 @@ public final class Account {
             return Optional.empty();
         }
         return productTaxCode;
+    }
+
+    /**
+     * @return Published customer reviews across this account's products.
+     */
+    @JsonProperty("published_reviews_count")
+    public int getPublishedReviewsCount() {
+        return publishedReviewsCount;
     }
 
     /**
@@ -1511,6 +1535,7 @@ public final class Account {
 
     private boolean equalTo(Account other) {
         return adsSpendUsd.equals(other.adsSpendUsd)
+                && averageReviewRating == other.averageReviewRating
                 && balances.equals(other.balances)
                 && bannerImageUrl.equals(other.bannerImageUrl)
                 && businessAddress.equals(other.businessAddress)
@@ -1558,6 +1583,7 @@ public final class Account {
                 && platformCredits.equals(other.platformCredits)
                 && privacyPolicy.equals(other.privacyPolicy)
                 && productTaxCode.equals(other.productTaxCode)
+                && publishedReviewsCount == other.publishedReviewsCount
                 && recommendedActions.equals(other.recommendedActions)
                 && reports.equals(other.reports)
                 && require2Fa == other.require2Fa
@@ -1599,6 +1625,7 @@ public final class Account {
     public int hashCode() {
         return Objects.hash(
                 this.adsSpendUsd,
+                this.averageReviewRating,
                 this.balances,
                 this.bannerImageUrl,
                 this.businessAddress,
@@ -1646,6 +1673,7 @@ public final class Account {
                 this.platformCredits,
                 this.privacyPolicy,
                 this.productTaxCode,
+                this.publishedReviewsCount,
                 this.recommendedActions,
                 this.reports,
                 this.require2Fa,
@@ -1688,8 +1716,17 @@ public final class Account {
         return ObjectMappers.stringify(this);
     }
 
-    public static CanTransferPendingBalanceToChildrenStage builder() {
+    public static AverageReviewRatingStage builder() {
         return new Builder();
+    }
+
+    public interface AverageReviewRatingStage {
+        /**
+         * <p>Average star rating across this account's published reviews, from <code>1.0</code> to <code>5.0</code>. Returns <code>0.0</code> when the account has no published reviews.</p>
+         */
+        CanTransferPendingBalanceToChildrenStage averageReviewRating(double averageReviewRating);
+
+        Builder from(Account other);
     }
 
     public interface CanTransferPendingBalanceToChildrenStage {
@@ -1697,8 +1734,6 @@ public final class Account {
          * <p>Whether pending funds may be transferred from this platform account to its subaccounts.</p>
          */
         CollectVatIdStage canTransferPendingBalanceToChildren(boolean canTransferPendingBalanceToChildren);
-
-        Builder from(Account other);
     }
 
     public interface CollectVatIdStage {
@@ -1754,7 +1789,14 @@ public final class Account {
         /**
          * <p>The single user who owns the account, whose email is the <code>email</code> above. Distinct from the <code>owner</code> role on team members, which any number of them can hold.</p>
          */
-        Require2FaStage owner(@NotNull UserSummary owner);
+        PublishedReviewsCountStage owner(@NotNull UserSummary owner);
+    }
+
+    public interface PublishedReviewsCountStage {
+        /**
+         * <p>Published customer reviews across this account's products.</p>
+         */
+        Require2FaStage publishedReviewsCount(int publishedReviewsCount);
     }
 
     public interface Require2FaStage {
@@ -2386,7 +2428,8 @@ public final class Account {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
-            implements CanTransferPendingBalanceToChildrenStage,
+            implements AverageReviewRatingStage,
+                    CanTransferPendingBalanceToChildrenStage,
                     CollectVatIdStage,
                     CompanyFormationStage,
                     CreatedAtStage,
@@ -2395,6 +2438,7 @@ public final class Account {
                     IdStage,
                     OrchestrationEnabledStage,
                     OwnerStage,
+                    PublishedReviewsCountStage,
                     Require2FaStage,
                     RouteStage,
                     SendCustomerEmailsStage,
@@ -2405,6 +2449,8 @@ public final class Account {
                     TitleStage,
                     UseLogoAsOpengraphImageFallbackStage,
                     _FinalStage {
+        private double averageReviewRating;
+
         private boolean canTransferPendingBalanceToChildren;
 
         private boolean collectVatId;
@@ -2422,6 +2468,8 @@ public final class Account {
         private boolean orchestrationEnabled;
 
         private UserSummary owner;
+
+        private int publishedReviewsCount;
 
         private boolean require2Fa;
 
@@ -2578,6 +2626,7 @@ public final class Account {
         @java.lang.Override
         public Builder from(Account other) {
             adsSpendUsd(other.getAdsSpendUsd());
+            averageReviewRating(other.getAverageReviewRating());
             balances(other.getBalances());
             bannerImageUrl(other.getBannerImageUrl());
             businessAddress(other.getBusinessAddress());
@@ -2625,6 +2674,7 @@ public final class Account {
             platformCredits(other.getPlatformCredits());
             privacyPolicy(other.getPrivacyPolicy());
             productTaxCode(other.getProductTaxCode());
+            publishedReviewsCount(other.getPublishedReviewsCount());
             recommendedActions(other.getRecommendedActions());
             reports(other.getReports());
             require2Fa(other.getRequire2Fa());
@@ -2660,6 +2710,17 @@ public final class Account {
             wallet(other.getWallet());
             website(other.getWebsite());
             whopPartnerEnabledAt(other.getWhopPartnerEnabledAt());
+            return this;
+        }
+
+        /**
+         * <p>Average star rating across this account's published reviews, from <code>1.0</code> to <code>5.0</code>. Returns <code>0.0</code> when the account has no published reviews.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("average_review_rating")
+        public CanTransferPendingBalanceToChildrenStage averageReviewRating(double averageReviewRating) {
+            this.averageReviewRating = averageReviewRating;
             return this;
         }
 
@@ -2757,8 +2818,19 @@ public final class Account {
          */
         @java.lang.Override
         @JsonSetter("owner")
-        public Require2FaStage owner(@NotNull UserSummary owner) {
+        public PublishedReviewsCountStage owner(@NotNull UserSummary owner) {
             this.owner = Objects.requireNonNull(owner, "owner must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Published customer reviews across this account's products.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("published_reviews_count")
+        public Require2FaStage publishedReviewsCount(int publishedReviewsCount) {
+            this.publishedReviewsCount = publishedReviewsCount;
             return this;
         }
 
@@ -5073,6 +5145,7 @@ public final class Account {
         public Account build() {
             return new Account(
                     adsSpendUsd,
+                    averageReviewRating,
                     balances,
                     bannerImageUrl,
                     businessAddress,
@@ -5120,6 +5193,7 @@ public final class Account {
                     platformCredits,
                     privacyPolicy,
                     productTaxCode,
+                    publishedReviewsCount,
                     recommendedActions,
                     reports,
                     require2Fa,
@@ -5161,6 +5235,7 @@ public final class Account {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("ads_spend_usd")
+                    || key.equalsIgnoreCase("average_review_rating")
                     || key.equalsIgnoreCase("balances")
                     || key.equalsIgnoreCase("banner_image_url")
                     || key.equalsIgnoreCase("business_address")
@@ -5208,6 +5283,7 @@ public final class Account {
                     || key.equalsIgnoreCase("platform_credits")
                     || key.equalsIgnoreCase("privacy_policy")
                     || key.equalsIgnoreCase("product_tax_code")
+                    || key.equalsIgnoreCase("published_reviews_count")
                     || key.equalsIgnoreCase("recommended_actions")
                     || key.equalsIgnoreCase("reports")
                     || key.equalsIgnoreCase("require_2fa")

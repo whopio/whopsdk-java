@@ -40,6 +40,8 @@ public final class Review {
 
     private final Optional<Boolean> paidForProduct;
 
+    private final boolean pinned;
+
     private final ReviewProduct product;
 
     private final Optional<String> publishedAt;
@@ -64,6 +66,7 @@ public final class Review {
             String id,
             Optional<String> joinedAt,
             Optional<Boolean> paidForProduct,
+            boolean pinned,
             ReviewProduct product,
             Optional<String> publishedAt,
             int stars,
@@ -79,6 +82,7 @@ public final class Review {
         this.id = id;
         this.joinedAt = joinedAt;
         this.paidForProduct = paidForProduct;
+        this.pinned = pinned;
         this.product = product;
         this.publishedAt = publishedAt;
         this.stars = stars;
@@ -149,6 +153,14 @@ public final class Review {
             return Optional.empty();
         }
         return paidForProduct;
+    }
+
+    /**
+     * @return Whether the account pinned this review to its store page.
+     */
+    @JsonProperty("pinned")
+    public boolean getPinned() {
+        return pinned;
     }
 
     /**
@@ -262,6 +274,7 @@ public final class Review {
                 && id.equals(other.id)
                 && joinedAt.equals(other.joinedAt)
                 && paidForProduct.equals(other.paidForProduct)
+                && pinned == other.pinned
                 && product.equals(other.product)
                 && publishedAt.equals(other.publishedAt)
                 && stars == other.stars
@@ -281,6 +294,7 @@ public final class Review {
                 this.id,
                 this.joinedAt,
                 this.paidForProduct,
+                this.pinned,
                 this.product,
                 this.publishedAt,
                 this.stars,
@@ -319,7 +333,14 @@ public final class Review {
         /**
          * <p>The unique identifier for the review.</p>
          */
-        ProductStage id(@NotNull String id);
+        PinnedStage id(@NotNull String id);
+    }
+
+    public interface PinnedStage {
+        /**
+         * <p>Whether the account pinned this review to its store page.</p>
+         */
+        ProductStage pinned(boolean pinned);
     }
 
     public interface ProductStage {
@@ -421,6 +442,7 @@ public final class Review {
             implements AccountStage,
                     CreatedAtStage,
                     IdStage,
+                    PinnedStage,
                     ProductStage,
                     StarsStage,
                     StatusStage,
@@ -432,6 +454,8 @@ public final class Review {
         private String createdAt;
 
         private String id;
+
+        private boolean pinned;
 
         private ReviewProduct product;
 
@@ -468,6 +492,7 @@ public final class Review {
             id(other.getId());
             joinedAt(other.getJoinedAt());
             paidForProduct(other.getPaidForProduct());
+            pinned(other.getPinned());
             product(other.getProduct());
             publishedAt(other.getPublishedAt());
             stars(other.getStars());
@@ -506,8 +531,19 @@ public final class Review {
          */
         @java.lang.Override
         @JsonSetter("id")
-        public ProductStage id(@NotNull String id) {
+        public PinnedStage id(@NotNull String id) {
             this.id = Objects.requireNonNull(id, "id must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether the account pinned this review to its store page.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("pinned")
+        public ProductStage pinned(boolean pinned) {
+            this.pinned = pinned;
             return this;
         }
 
@@ -780,6 +816,7 @@ public final class Review {
                     id,
                     joinedAt,
                     paidForProduct,
+                    pinned,
                     product,
                     publishedAt,
                     stars,
@@ -799,6 +836,7 @@ public final class Review {
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("joined_at")
                     || key.equalsIgnoreCase("paid_for_product")
+                    || key.equalsIgnoreCase("pinned")
                     || key.equalsIgnoreCase("product")
                     || key.equalsIgnoreCase("published_at")
                     || key.equalsIgnoreCase("stars")

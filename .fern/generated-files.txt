@@ -4755,6 +4755,7 @@ src/main/java/com/whop/api/types/ProductDimensions.java
 src/main/java/com/whop/api/types/ProductDimensionsUnit.java
 src/main/java/com/whop/api/types/ProductExperience.java
 src/main/java/com/whop/api/types/ProductExperienceApp.java
+src/main/java/com/whop/api/types/ProductFaq.java
 src/main/java/com/whop/api/types/ProductGalleryImage.java
 src/main/java/com/whop/api/types/ProductGlobalAffiliateStatus.java
 src/main/java/com/whop/api/types/ProductLegacy.java
@@ -4765,6 +4766,8 @@ src/main/java/com/whop/api/types/ProductLegacyProductTaxCode.java
 src/main/java/com/whop/api/types/ProductListItem.java
 src/main/java/com/whop/api/types/ProductMarketplaceStatus.java
 src/main/java/com/whop/api/types/ProductMemberAffiliateStatus.java
+src/main/java/com/whop/api/types/ProductPageConfig.java
+src/main/java/com/whop/api/types/ProductPageConfigAccentColor.java
 src/main/java/com/whop/api/types/ProductPublicVariant.java
 src/main/java/com/whop/api/types/ProductPublicVariantBillingType.java
 src/main/java/com/whop/api/types/ProductPublicVariantVisibility.java
