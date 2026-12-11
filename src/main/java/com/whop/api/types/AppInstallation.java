@@ -40,6 +40,8 @@ public final class AppInstallation {
 
     private final String updatedAt;
 
+    private final Optional<AppInstallationWebsiteScript> websiteScript;
+
     private final Map<String, Object> additionalProperties;
 
     private AppInstallation(
@@ -51,6 +53,7 @@ public final class AppInstallation {
             Optional<Map<String, Optional<String>>> metadata,
             boolean requestingReauthorization,
             String updatedAt,
+            Optional<AppInstallationWebsiteScript> websiteScript,
             Map<String, Object> additionalProperties) {
         this.account = account;
         this.app = app;
@@ -60,6 +63,7 @@ public final class AppInstallation {
         this.metadata = metadata;
         this.requestingReauthorization = requestingReauthorization;
         this.updatedAt = updatedAt;
+        this.websiteScript = websiteScript;
         this.additionalProperties = additionalProperties;
     }
 
@@ -133,6 +137,17 @@ public final class AppInstallation {
         return updatedAt;
     }
 
+    /**
+     * @return The websites of the account this app adds its script to. <code>null</code> when the app adds no script.
+     */
+    @JsonIgnore
+    public Optional<AppInstallationWebsiteScript> getWebsiteScript() {
+        if (websiteScript == null) {
+            return Optional.empty();
+        }
+        return websiteScript;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("external_id")
     private Optional<String> _getExternalId() {
@@ -143,6 +158,12 @@ public final class AppInstallation {
     @JsonProperty("metadata")
     private Optional<Map<String, Optional<String>>> _getMetadata() {
         return metadata;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("website_script")
+    private Optional<AppInstallationWebsiteScript> _getWebsiteScript() {
+        return websiteScript;
     }
 
     @java.lang.Override
@@ -164,7 +185,8 @@ public final class AppInstallation {
                 && id.equals(other.id)
                 && metadata.equals(other.metadata)
                 && requestingReauthorization == other.requestingReauthorization
-                && updatedAt.equals(other.updatedAt);
+                && updatedAt.equals(other.updatedAt)
+                && websiteScript.equals(other.websiteScript);
     }
 
     @java.lang.Override
@@ -177,7 +199,8 @@ public final class AppInstallation {
                 this.id,
                 this.metadata,
                 this.requestingReauthorization,
-                this.updatedAt);
+                this.updatedAt,
+                this.websiteScript);
     }
 
     @java.lang.Override
@@ -257,6 +280,15 @@ public final class AppInstallation {
         _FinalStage metadata(Map<String, Optional<String>> metadata);
 
         _FinalStage metadata(Nullable<Map<String, Optional<String>>> metadata);
+
+        /**
+         * <p>The websites of the account this app adds its script to. <code>null</code> when the app adds no script.</p>
+         */
+        _FinalStage websiteScript(Optional<AppInstallationWebsiteScript> websiteScript);
+
+        _FinalStage websiteScript(AppInstallationWebsiteScript websiteScript);
+
+        _FinalStage websiteScript(Nullable<AppInstallationWebsiteScript> websiteScript);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -280,6 +312,8 @@ public final class AppInstallation {
 
         private String updatedAt;
 
+        private Optional<AppInstallationWebsiteScript> websiteScript = Optional.empty();
+
         private Optional<Map<String, Optional<String>>> metadata = Optional.empty();
 
         private Optional<String> externalId = Optional.empty();
@@ -298,6 +332,7 @@ public final class AppInstallation {
             metadata(other.getMetadata());
             requestingReauthorization(other.getRequestingReauthorization());
             updatedAt(other.getUpdatedAt());
+            websiteScript(other.getWebsiteScript());
             return this;
         }
 
@@ -364,6 +399,42 @@ public final class AppInstallation {
         @JsonSetter("updated_at")
         public _FinalStage updatedAt(@NotNull String updatedAt) {
             this.updatedAt = Objects.requireNonNull(updatedAt, "updatedAt must not be null");
+            return this;
+        }
+
+        /**
+         * <p>The websites of the account this app adds its script to. <code>null</code> when the app adds no script.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage websiteScript(Nullable<AppInstallationWebsiteScript> websiteScript) {
+            if (websiteScript.isNull()) {
+                this.websiteScript = null;
+            } else if (websiteScript.isEmpty()) {
+                this.websiteScript = Optional.empty();
+            } else {
+                this.websiteScript = Optional.of(websiteScript.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The websites of the account this app adds its script to. <code>null</code> when the app adds no script.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage websiteScript(AppInstallationWebsiteScript websiteScript) {
+            this.websiteScript = Optional.ofNullable(websiteScript);
+            return this;
+        }
+
+        /**
+         * <p>The websites of the account this app adds its script to. <code>null</code> when the app adds no script.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "website_script", nulls = Nulls.SKIP)
+        public _FinalStage websiteScript(Optional<AppInstallationWebsiteScript> websiteScript) {
+            this.websiteScript = websiteScript;
             return this;
         }
 
@@ -450,6 +521,7 @@ public final class AppInstallation {
                     metadata,
                     requestingReauthorization,
                     updatedAt,
+                    websiteScript,
                     additionalProperties);
         }
 
@@ -462,7 +534,8 @@ public final class AppInstallation {
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("metadata")
                     || key.equalsIgnoreCase("requesting_reauthorization")
-                    || key.equalsIgnoreCase("updated_at")) {
+                    || key.equalsIgnoreCase("updated_at")
+                    || key.equalsIgnoreCase("website_script")) {
                 return;
             }
             this.additionalProperties.put(key, value);

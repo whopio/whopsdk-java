@@ -160,6 +160,9 @@ public final class PermissionAction {
     public static final PermissionAction WEBHOOK_RECEIVE_INVOICES =
             new PermissionAction(Value.WEBHOOK_RECEIVE_INVOICES, "webhook_receive:invoices");
 
+    public static final PermissionAction DEVELOPER_WEBSITE_SCRIPT_CREATE =
+            new PermissionAction(Value.DEVELOPER_WEBSITE_SCRIPT_CREATE, "developer:website_script:create");
+
     public static final PermissionAction CHAT_READ = new PermissionAction(Value.CHAT_READ, "chat:read");
 
     public static final PermissionAction EXPERIENCE_DELETE =
@@ -1014,6 +1017,8 @@ public final class PermissionAction {
                 return visitor.visitTrackingLinkDelete();
             case WEBHOOK_RECEIVE_INVOICES:
                 return visitor.visitWebhookReceiveInvoices();
+            case DEVELOPER_WEBSITE_SCRIPT_CREATE:
+                return visitor.visitDeveloperWebsiteScriptCreate();
             case CHAT_READ:
                 return visitor.visitChatRead();
             case EXPERIENCE_DELETE:
@@ -1629,6 +1634,8 @@ public final class PermissionAction {
                 return TRACKING_LINK_DELETE;
             case "webhook_receive:invoices":
                 return WEBHOOK_RECEIVE_INVOICES;
+            case "developer:website_script:create":
+                return DEVELOPER_WEBSITE_SCRIPT_CREATE;
             case "chat:read":
                 return CHAT_READ;
             case "experience:delete":
@@ -2353,6 +2360,8 @@ public final class PermissionAction {
 
         DEVELOPER_UPDATE_APP_AUTHORIZATION,
 
+        DEVELOPER_WEBSITE_SCRIPT_CREATE,
+
         DMS_CHANNEL_MANAGE,
 
         DMS_MESSAGE_MANAGE,
@@ -2962,6 +2971,8 @@ public final class PermissionAction {
         T visitDeveloperUpdateApp();
 
         T visitDeveloperUpdateAppAuthorization();
+
+        T visitDeveloperWebsiteScriptCreate();
 
         T visitDmsChannelManage();
 

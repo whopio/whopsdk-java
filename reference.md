@@ -7161,6 +7161,14 @@ client.appInstallations().update(
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**websiteScript:** `Optional<UpdateAppInstallationsRequestWebsiteScript>` — The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app.
+    
+</dd>
+</dl>
 </dd>
 </dl>
 
@@ -7845,6 +7853,14 @@ client.apps().update(
 <dd>
 
 **status:** `Optional<UpdateAppsRequestStatus>` — Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**websiteScriptUrl:** `Optional<String>` — The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
     
 </dd>
 </dl>

@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.resources.appinstallations.types.UpdateAppInstallationsRequestWebsiteScript;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -27,14 +28,18 @@ public final class UpdateAppInstallationsRequest {
 
     private final Optional<Map<String, Optional<String>>> metadata;
 
+    private final Optional<UpdateAppInstallationsRequestWebsiteScript> websiteScript;
+
     private final Map<String, Object> additionalProperties;
 
     private UpdateAppInstallationsRequest(
             Optional<String> externalId,
             Optional<Map<String, Optional<String>>> metadata,
+            Optional<UpdateAppInstallationsRequestWebsiteScript> websiteScript,
             Map<String, Object> additionalProperties) {
         this.externalId = externalId;
         this.metadata = metadata;
+        this.websiteScript = websiteScript;
         this.additionalProperties = additionalProperties;
     }
 
@@ -57,6 +62,14 @@ public final class UpdateAppInstallationsRequest {
         return metadata;
     }
 
+    /**
+     * @return The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app.
+     */
+    @JsonProperty("website_script")
+    public Optional<UpdateAppInstallationsRequestWebsiteScript> getWebsiteScript() {
+        return websiteScript;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("external_id")
     private Optional<String> _getExternalId() {
@@ -75,12 +88,14 @@ public final class UpdateAppInstallationsRequest {
     }
 
     private boolean equalTo(UpdateAppInstallationsRequest other) {
-        return externalId.equals(other.externalId) && metadata.equals(other.metadata);
+        return externalId.equals(other.externalId)
+                && metadata.equals(other.metadata)
+                && websiteScript.equals(other.websiteScript);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.externalId, this.metadata);
+        return Objects.hash(this.externalId, this.metadata, this.websiteScript);
     }
 
     @java.lang.Override
@@ -98,6 +113,8 @@ public final class UpdateAppInstallationsRequest {
 
         private Optional<Map<String, Optional<String>>> metadata = Optional.empty();
 
+        private Optional<UpdateAppInstallationsRequestWebsiteScript> websiteScript = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -105,6 +122,7 @@ public final class UpdateAppInstallationsRequest {
         public Builder from(UpdateAppInstallationsRequest other) {
             externalId(other.getExternalId());
             metadata(other.getMetadata());
+            websiteScript(other.getWebsiteScript());
             return this;
         }
 
@@ -147,13 +165,29 @@ public final class UpdateAppInstallationsRequest {
             return this;
         }
 
+        /**
+         * <p>The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app.</p>
+         */
+        @JsonSetter(value = "website_script", nulls = Nulls.SKIP)
+        public Builder websiteScript(Optional<UpdateAppInstallationsRequestWebsiteScript> websiteScript) {
+            this.websiteScript = websiteScript;
+            return this;
+        }
+
+        public Builder websiteScript(UpdateAppInstallationsRequestWebsiteScript websiteScript) {
+            this.websiteScript = Optional.ofNullable(websiteScript);
+            return this;
+        }
+
         public UpdateAppInstallationsRequest build() {
-            return new UpdateAppInstallationsRequest(externalId, metadata, additionalProperties);
+            return new UpdateAppInstallationsRequest(externalId, metadata, websiteScript, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("external_id") || key.equalsIgnoreCase("metadata")) {
+            if (key.equalsIgnoreCase("external_id")
+                    || key.equalsIgnoreCase("metadata")
+                    || key.equalsIgnoreCase("website_script")) {
                 return;
             }
             this.additionalProperties.put(key, value);

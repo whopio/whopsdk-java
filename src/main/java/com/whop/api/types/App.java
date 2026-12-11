@@ -130,6 +130,8 @@ public final class App {
 
     private final boolean verified;
 
+    private final Optional<String> websiteScriptUrl;
+
     private final Map<String, Object> additionalProperties;
 
     private App(
@@ -185,6 +187,7 @@ public final class App {
             Optional<String> skillsPath,
             AppStatus status,
             boolean verified,
+            Optional<String> websiteScriptUrl,
             Map<String, Object> additionalProperties) {
         this.account = account;
         this.apiKey = apiKey;
@@ -238,6 +241,7 @@ public final class App {
         this.skillsPath = skillsPath;
         this.status = status;
         this.verified = verified;
+        this.websiteScriptUrl = websiteScriptUrl;
         this.additionalProperties = additionalProperties;
     }
 
@@ -728,6 +732,17 @@ public final class App {
         return verified;
     }
 
+    /**
+     * @return The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. <code>null</code> if the app adds no script.
+     */
+    @JsonIgnore
+    public Optional<String> getWebsiteScriptUrl() {
+        if (websiteScriptUrl == null) {
+            return Optional.empty();
+        }
+        return websiteScriptUrl;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("api_key")
     private Optional<AppApiKey> _getApiKey() {
@@ -902,6 +917,12 @@ public final class App {
         return skillsPath;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("website_script_url")
+    private Optional<String> _getWebsiteScriptUrl() {
+        return websiteScriptUrl;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -965,7 +986,8 @@ public final class App {
                 && secrets.equals(other.secrets)
                 && skillsPath.equals(other.skillsPath)
                 && status.equals(other.status)
-                && verified == other.verified;
+                && verified == other.verified
+                && websiteScriptUrl.equals(other.websiteScriptUrl);
     }
 
     @java.lang.Override
@@ -1022,7 +1044,8 @@ public final class App {
                 this.secrets,
                 this.skillsPath,
                 this.status,
-                this.verified);
+                this.verified,
+                this.websiteScriptUrl);
     }
 
     @java.lang.Override
@@ -1460,6 +1483,15 @@ public final class App {
         _FinalStage skillsPath(String skillsPath);
 
         _FinalStage skillsPath(Nullable<String> skillsPath);
+
+        /**
+         * <p>The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. <code>null</code> if the app adds no script.</p>
+         */
+        _FinalStage websiteScriptUrl(Optional<String> websiteScriptUrl);
+
+        _FinalStage websiteScriptUrl(String websiteScriptUrl);
+
+        _FinalStage websiteScriptUrl(Nullable<String> websiteScriptUrl);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -1515,6 +1547,8 @@ public final class App {
         private AppStatus status;
 
         private boolean verified;
+
+        private Optional<String> websiteScriptUrl = Optional.empty();
 
         private Optional<String> skillsPath = Optional.empty();
 
@@ -1644,6 +1678,7 @@ public final class App {
             skillsPath(other.getSkillsPath());
             status(other.getStatus());
             verified(other.getVerified());
+            websiteScriptUrl(other.getWebsiteScriptUrl());
             return this;
         }
 
@@ -1831,6 +1866,42 @@ public final class App {
         @JsonSetter("verified")
         public _FinalStage verified(boolean verified) {
             this.verified = verified;
+            return this;
+        }
+
+        /**
+         * <p>The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. <code>null</code> if the app adds no script.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage websiteScriptUrl(Nullable<String> websiteScriptUrl) {
+            if (websiteScriptUrl.isNull()) {
+                this.websiteScriptUrl = null;
+            } else if (websiteScriptUrl.isEmpty()) {
+                this.websiteScriptUrl = Optional.empty();
+            } else {
+                this.websiteScriptUrl = Optional.of(websiteScriptUrl.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. <code>null</code> if the app adds no script.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage websiteScriptUrl(String websiteScriptUrl) {
+            this.websiteScriptUrl = Optional.ofNullable(websiteScriptUrl);
+            return this;
+        }
+
+        /**
+         * <p>The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. <code>null</code> if the app adds no script.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "website_script_url", nulls = Nulls.SKIP)
+        public _FinalStage websiteScriptUrl(Optional<String> websiteScriptUrl) {
+            this.websiteScriptUrl = websiteScriptUrl;
             return this;
         }
 
@@ -3083,6 +3154,7 @@ public final class App {
                     skillsPath,
                     status,
                     verified,
+                    websiteScriptUrl,
                     additionalProperties);
         }
 
@@ -3139,7 +3211,8 @@ public final class App {
                     || key.equalsIgnoreCase("secrets")
                     || key.equalsIgnoreCase("skills_path")
                     || key.equalsIgnoreCase("status")
-                    || key.equalsIgnoreCase("verified")) {
+                    || key.equalsIgnoreCase("verified")
+                    || key.equalsIgnoreCase("website_script_url")) {
                 return;
             }
             this.additionalProperties.put(key, value);

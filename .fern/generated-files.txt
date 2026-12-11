@@ -634,6 +634,7 @@ src/main/java/com/whop/api/resources/appinstallations/types/PostAppInstallationC
 src/main/java/com/whop/api/resources/appinstallations/types/PostAppInstallationDeletedPayload.java
 src/main/java/com/whop/api/resources/appinstallations/types/PostAppInstallationDeletedPayloadApiVersion.java
 src/main/java/com/whop/api/resources/appinstallations/types/PostAppInstallationDeletedPayloadType.java
+src/main/java/com/whop/api/resources/appinstallations/types/UpdateAppInstallationsRequestWebsiteScript.java
 src/main/java/com/whop/api/resources/apps/AppsClient.java
 src/main/java/com/whop/api/resources/apps/AsyncAppsClient.java
 src/main/java/com/whop/api/resources/apps/AsyncRawAppsClient.java
@@ -3699,6 +3700,7 @@ src/main/java/com/whop/api/types/AppDomainStatus.java
 src/main/java/com/whop/api/types/AppElementsUsedItem.java
 src/main/java/com/whop/api/types/AppIcon.java
 src/main/java/com/whop/api/types/AppInstallation.java
+src/main/java/com/whop/api/types/AppInstallationWebsiteScript.java
 src/main/java/com/whop/api/types/AppListItem.java
 src/main/java/com/whop/api/types/AppListItemAppType.java
 src/main/java/com/whop/api/types/AppListItemStatus.java
