@@ -172,14 +172,14 @@ public class RawApiKeysClient {
     }
 
     /**
-     * Creates an API key for an account, an app, or your own user. A user API key acts as you and can only grant <code>ad_campaign:basic:read</code>, <code>ad_campaign:update</code>, <code>ad_pixel:manage</code>, <code>identity_token:create</code>, <code>member:journey:read</code>. The response is the only place the full <code>secret_key</code> is returned, so store it immediately. This endpoint requires a user session. API keys cannot manage API keys.
+     * Creates an API key for an account, an app, or your own user. A user API key acts as you, with only the permissions you give it. The response is the only place the full <code>secret_key</code> is returned, so store it immediately. This endpoint requires a user session. API keys cannot manage API keys.
      */
     public WhopApiHttpResponse<ApiKey> create(CreateApiKeysRequest request) {
         return create(request, null);
     }
 
     /**
-     * Creates an API key for an account, an app, or your own user. A user API key acts as you and can only grant <code>ad_campaign:basic:read</code>, <code>ad_campaign:update</code>, <code>ad_pixel:manage</code>, <code>identity_token:create</code>, <code>member:journey:read</code>. The response is the only place the full <code>secret_key</code> is returned, so store it immediately. This endpoint requires a user session. API keys cannot manage API keys.
+     * Creates an API key for an account, an app, or your own user. A user API key acts as you, with only the permissions you give it. The response is the only place the full <code>secret_key</code> is returned, so store it immediately. This endpoint requires a user session. API keys cannot manage API keys.
      */
     public WhopApiHttpResponse<ApiKey> create(CreateApiKeysRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
