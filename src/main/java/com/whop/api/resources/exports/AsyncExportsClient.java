@@ -88,7 +88,7 @@ public class AsyncExportsClient {
     }
 
     /**
-     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>; poll <code>GET /exports/:id</code> until <code>download_url</code> is set.
+     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>. Poll <code>GET /exports/:id</code> until <code>status</code> is <code>completed</code> or <code>failed</code>, then check <code>download_url</code>. The <code>tax_reports</code> resource is not available to all accounts yet.
      */
     public CompletableFuture<Export> create(CreateExportsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Export>> rawFuture = this.rawClient.create(request);
@@ -102,7 +102,7 @@ public class AsyncExportsClient {
     }
 
     /**
-     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>; poll <code>GET /exports/:id</code> until <code>download_url</code> is set.
+     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>. Poll <code>GET /exports/:id</code> until <code>status</code> is <code>completed</code> or <code>failed</code>, then check <code>download_url</code>. The <code>tax_reports</code> resource is not available to all accounts yet.
      */
     public CompletableFuture<Export> create(CreateExportsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Export>> rawFuture = this.rawClient.create(request, requestOptions);
@@ -116,7 +116,7 @@ public class AsyncExportsClient {
     }
 
     /**
-     * Fetches an export's status and, once complete, its download link.
+     * Fetches an export's status and download link. <code>download_url</code> is <code>null</code> if a completed export has no records.
      */
     public CompletableFuture<Export> retrieve(String id) {
         CompletableFuture<WhopApiHttpResponse<Export>> rawFuture = this.rawClient.retrieve(id);
@@ -130,7 +130,7 @@ public class AsyncExportsClient {
     }
 
     /**
-     * Fetches an export's status and, once complete, its download link.
+     * Fetches an export's status and download link. <code>download_url</code> is <code>null</code> if a completed export has no records.
      */
     public CompletableFuture<Export> retrieve(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Export>> rawFuture = this.rawClient.retrieve(id, requestOptions);
@@ -144,7 +144,7 @@ public class AsyncExportsClient {
     }
 
     /**
-     * Fetches an export's status and, once complete, its download link.
+     * Fetches an export's status and download link. <code>download_url</code> is <code>null</code> if a completed export has no records.
      */
     public CompletableFuture<Export> retrieve(String id, RetrieveExportsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Export>> rawFuture = this.rawClient.retrieve(id, request);
@@ -158,7 +158,7 @@ public class AsyncExportsClient {
     }
 
     /**
-     * Fetches an export's status and, once complete, its download link.
+     * Fetches an export's status and download link. <code>download_url</code> is <code>null</code> if a completed export has no records.
      */
     public CompletableFuture<Export> retrieve(
             String id, RetrieveExportsRequest request, RequestOptions requestOptions) {

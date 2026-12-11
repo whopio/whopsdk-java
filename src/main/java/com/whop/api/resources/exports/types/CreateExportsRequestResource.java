@@ -54,6 +54,9 @@ public final class CreateExportsRequestResource {
     public static final CreateExportsRequestResource ENTRIES =
             new CreateExportsRequestResource(Value.ENTRIES, "entries");
 
+    public static final CreateExportsRequestResource TAX_REPORTS =
+            new CreateExportsRequestResource(Value.TAX_REPORTS, "tax_reports");
+
     public static final CreateExportsRequestResource TRANSFERS =
             new CreateExportsRequestResource(Value.TRANSFERS, "transfers");
 
@@ -175,6 +178,8 @@ public final class CreateExportsRequestResource {
                 return visitor.visitReceiptInvoices();
             case ENTRIES:
                 return visitor.visitEntries();
+            case TAX_REPORTS:
+                return visitor.visitTaxReports();
             case TRANSFERS:
                 return visitor.visitTransfers();
             case MEMBERSHIPS:
@@ -256,6 +261,8 @@ public final class CreateExportsRequestResource {
                 return RECEIPT_INVOICES;
             case "entries":
                 return ENTRIES;
+            case "tax_reports":
+                return TAX_REPORTS;
             case "transfers":
                 return TRANSFERS;
             case "memberships":
@@ -356,6 +363,8 @@ public final class CreateExportsRequestResource {
 
         RECEIPTS,
 
+        TAX_REPORTS,
+
         UNCLAIMED_MEMBERSHIPS,
 
         MEMBERSHIPS,
@@ -431,6 +440,8 @@ public final class CreateExportsRequestResource {
         T visitMembers();
 
         T visitReceipts();
+
+        T visitTaxReports();
 
         T visitUnclaimedMemberships();
 

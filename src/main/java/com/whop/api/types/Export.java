@@ -72,7 +72,7 @@ public final class Export {
     }
 
     /**
-     * @return A short-lived link to download the finished file. <code>null</code> until <code>status</code> is <code>completed</code>, and again once the export has expired.
+     * @return A short-lived link to download the finished file. <code>null</code> until <code>status</code> is <code>completed</code>, when a completed export has no records, or after it expires.
      */
     @JsonIgnore
     public Optional<String> getDownloadUrl() {
@@ -110,7 +110,7 @@ public final class Export {
     }
 
     /**
-     * @return The resource that was exported, e.g. <code>receipts</code>, <code>members</code>, or <code>payouts</code>.
+     * @return The resource that was exported, such as <code>receipts</code>, <code>members</code>, or <code>payouts</code>.
      */
     @JsonProperty("resource")
     public ExportResource getResource() {
@@ -118,7 +118,7 @@ public final class Export {
     }
 
     /**
-     * @return <code>pending</code> or <code>processing</code> while the file is generated, <code>completed</code> when the download is ready, <code>failed</code> if it errored, <code>expired</code> once the file has been deleted.
+     * @return <code>pending</code> or <code>processing</code> while generating, <code>completed</code> when finished, <code>failed</code> on error, or <code>expired</code> after Whop deletes the file.
      */
     @JsonProperty("status")
     public ExportStatus getStatus() {
@@ -214,14 +214,14 @@ public final class Export {
 
     public interface ResourceStage {
         /**
-         * <p>The resource that was exported, e.g. <code>receipts</code>, <code>members</code>, or <code>payouts</code>.</p>
+         * <p>The resource that was exported, such as <code>receipts</code>, <code>members</code>, or <code>payouts</code>.</p>
          */
         StatusStage resource(@NotNull ExportResource resource);
     }
 
     public interface StatusStage {
         /**
-         * <p><code>pending</code> or <code>processing</code> while the file is generated, <code>completed</code> when the download is ready, <code>failed</code> if it errored, <code>expired</code> once the file has been deleted.</p>
+         * <p><code>pending</code> or <code>processing</code> while generating, <code>completed</code> when finished, <code>failed</code> on error, or <code>expired</code> after Whop deletes the file.</p>
          */
         UpdatedAtStage status(@NotNull ExportStatus status);
     }
@@ -241,7 +241,7 @@ public final class Export {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>A short-lived link to download the finished file. <code>null</code> until <code>status</code> is <code>completed</code>, and again once the export has expired.</p>
+         * <p>A short-lived link to download the finished file. <code>null</code> until <code>status</code> is <code>completed</code>, when a completed export has no records, or after it expires.</p>
          */
         _FinalStage downloadUrl(Optional<String> downloadUrl);
 
@@ -335,7 +335,7 @@ public final class Export {
         }
 
         /**
-         * <p>The resource that was exported, e.g. <code>receipts</code>, <code>members</code>, or <code>payouts</code>.</p>
+         * <p>The resource that was exported, such as <code>receipts</code>, <code>members</code>, or <code>payouts</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -346,7 +346,7 @@ public final class Export {
         }
 
         /**
-         * <p><code>pending</code> or <code>processing</code> while the file is generated, <code>completed</code> when the download is ready, <code>failed</code> if it errored, <code>expired</code> once the file has been deleted.</p>
+         * <p><code>pending</code> or <code>processing</code> while generating, <code>completed</code> when finished, <code>failed</code> on error, or <code>expired</code> after Whop deletes the file.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -404,7 +404,7 @@ public final class Export {
         }
 
         /**
-         * <p>A short-lived link to download the finished file. <code>null</code> until <code>status</code> is <code>completed</code>, and again once the export has expired.</p>
+         * <p>A short-lived link to download the finished file. <code>null</code> until <code>status</code> is <code>completed</code>, when a completed export has no records, or after it expires.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -420,7 +420,7 @@ public final class Export {
         }
 
         /**
-         * <p>A short-lived link to download the finished file. <code>null</code> until <code>status</code> is <code>completed</code>, and again once the export has expired.</p>
+         * <p>A short-lived link to download the finished file. <code>null</code> until <code>status</code> is <code>completed</code>, when a completed export has no records, or after it expires.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -430,7 +430,7 @@ public final class Export {
         }
 
         /**
-         * <p>A short-lived link to download the finished file. <code>null</code> until <code>status</code> is <code>completed</code>, and again once the export has expired.</p>
+         * <p>A short-lived link to download the finished file. <code>null</code> until <code>status</code> is <code>completed</code>, when a completed export has no records, or after it expires.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "download_url", nulls = Nulls.SKIP)

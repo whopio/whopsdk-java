@@ -56,6 +56,9 @@ public final class ListExportsRequestResource {
 
     public static final ListExportsRequestResource WRAPPED = new ListExportsRequestResource(Value.WRAPPED, "wrapped");
 
+    public static final ListExportsRequestResource TAX_REPORTS =
+            new ListExportsRequestResource(Value.TAX_REPORTS, "tax_reports");
+
     public static final ListExportsRequestResource TRANSFERS =
             new ListExportsRequestResource(Value.TRANSFERS, "transfers");
 
@@ -184,6 +187,8 @@ public final class ListExportsRequestResource {
                 return visitor.visitEntries();
             case WRAPPED:
                 return visitor.visitWrapped();
+            case TAX_REPORTS:
+                return visitor.visitTaxReports();
             case TRANSFERS:
                 return visitor.visitTransfers();
             case MEMBERSHIPS:
@@ -271,6 +276,8 @@ public final class ListExportsRequestResource {
                 return ENTRIES;
             case "wrapped":
                 return WRAPPED;
+            case "tax_reports":
+                return TAX_REPORTS;
             case "transfers":
                 return TRANSFERS;
             case "memberships":
@@ -373,6 +380,8 @@ public final class ListExportsRequestResource {
 
         RECEIPTS,
 
+        TAX_REPORTS,
+
         UNCLAIMED_MEMBERSHIPS,
 
         MEMBERSHIPS,
@@ -454,6 +463,8 @@ public final class ListExportsRequestResource {
         T visitMembers();
 
         T visitReceipts();
+
+        T visitTaxReports();
 
         T visitUnclaimedMemberships();
 

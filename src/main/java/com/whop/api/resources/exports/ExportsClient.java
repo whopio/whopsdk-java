@@ -57,42 +57,42 @@ public class ExportsClient {
     }
 
     /**
-     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>; poll <code>GET /exports/:id</code> until <code>download_url</code> is set.
+     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>. Poll <code>GET /exports/:id</code> until <code>status</code> is <code>completed</code> or <code>failed</code>, then check <code>download_url</code>. The <code>tax_reports</code> resource is not available to all accounts yet.
      */
     public Export create(CreateExportsRequest request) {
         return this.rawClient.create(request).body();
     }
 
     /**
-     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>; poll <code>GET /exports/:id</code> until <code>download_url</code> is set.
+     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>. Poll <code>GET /exports/:id</code> until <code>status</code> is <code>completed</code> or <code>failed</code>, then check <code>download_url</code>. The <code>tax_reports</code> resource is not available to all accounts yet.
      */
     public Export create(CreateExportsRequest request, RequestOptions requestOptions) {
         return this.rawClient.create(request, requestOptions).body();
     }
 
     /**
-     * Fetches an export's status and, once complete, its download link.
+     * Fetches an export's status and download link. <code>download_url</code> is <code>null</code> if a completed export has no records.
      */
     public Export retrieve(String id) {
         return this.rawClient.retrieve(id).body();
     }
 
     /**
-     * Fetches an export's status and, once complete, its download link.
+     * Fetches an export's status and download link. <code>download_url</code> is <code>null</code> if a completed export has no records.
      */
     public Export retrieve(String id, RequestOptions requestOptions) {
         return this.rawClient.retrieve(id, requestOptions).body();
     }
 
     /**
-     * Fetches an export's status and, once complete, its download link.
+     * Fetches an export's status and download link. <code>download_url</code> is <code>null</code> if a completed export has no records.
      */
     public Export retrieve(String id, RetrieveExportsRequest request) {
         return this.rawClient.retrieve(id, request).body();
     }
 
     /**
-     * Fetches an export's status and, once complete, its download link.
+     * Fetches an export's status and download link. <code>download_url</code> is <code>null</code> if a completed export has no records.
      */
     public Export retrieve(String id, RetrieveExportsRequest request, RequestOptions requestOptions) {
         return this.rawClient.retrieve(id, request, requestOptions).body();

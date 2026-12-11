@@ -186,14 +186,14 @@ public class AsyncRawExportsClient {
     }
 
     /**
-     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>; poll <code>GET /exports/:id</code> until <code>download_url</code> is set.
+     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>. Poll <code>GET /exports/:id</code> until <code>status</code> is <code>completed</code> or <code>failed</code>, then check <code>download_url</code>. The <code>tax_reports</code> resource is not available to all accounts yet.
      */
     public CompletableFuture<WhopApiHttpResponse<Export>> create(CreateExportsRequest request) {
         return create(request, null);
     }
 
     /**
-     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>; poll <code>GET /exports/:id</code> until <code>download_url</code> is set.
+     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>. Poll <code>GET /exports/:id</code> until <code>status</code> is <code>completed</code> or <code>failed</code>, then check <code>download_url</code>. The <code>tax_reports</code> resource is not available to all accounts yet.
      */
     public CompletableFuture<WhopApiHttpResponse<Export>> create(
             CreateExportsRequest request, RequestOptions requestOptions) {
@@ -298,28 +298,28 @@ public class AsyncRawExportsClient {
     }
 
     /**
-     * Fetches an export's status and, once complete, its download link.
+     * Fetches an export's status and download link. <code>download_url</code> is <code>null</code> if a completed export has no records.
      */
     public CompletableFuture<WhopApiHttpResponse<Export>> retrieve(String id) {
         return retrieve(id, RetrieveExportsRequest.builder().build());
     }
 
     /**
-     * Fetches an export's status and, once complete, its download link.
+     * Fetches an export's status and download link. <code>download_url</code> is <code>null</code> if a completed export has no records.
      */
     public CompletableFuture<WhopApiHttpResponse<Export>> retrieve(String id, RequestOptions requestOptions) {
         return retrieve(id, RetrieveExportsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Fetches an export's status and, once complete, its download link.
+     * Fetches an export's status and download link. <code>download_url</code> is <code>null</code> if a completed export has no records.
      */
     public CompletableFuture<WhopApiHttpResponse<Export>> retrieve(String id, RetrieveExportsRequest request) {
         return retrieve(id, request, null);
     }
 
     /**
-     * Fetches an export's status and, once complete, its download link.
+     * Fetches an export's status and download link. <code>download_url</code> is <code>null</code> if a completed export has no records.
      */
     public CompletableFuture<WhopApiHttpResponse<Export>> retrieve(
             String id, RetrieveExportsRequest request, RequestOptions requestOptions) {

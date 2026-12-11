@@ -71,7 +71,7 @@ public final class CreateExportsRequest {
     }
 
     /**
-     * @return Resource-specific filters. For a native REST resource, such as <code>payouts</code>, <code>transfers</code> or <code>products</code>, these are the query params of its list endpoint. For a dashboard table, they are the table's filters.
+     * @return Resource-specific filters. For a native REST resource, such as <code>payouts</code>, <code>transfers</code>, or <code>products</code>, these are the query parameters of its list endpoint. For a dashboard table, they are the table's filters. For <code>tax_reports</code>, pass <code>document_type</code>, <code>from</code>, and <code>to</code>. Pass no other filters. <code>document_type</code> is <code>jurisdiction_report</code>, <code>transaction_report</code>, or <code>remittance_letter</code>. <code>jurisdiction_report</code> is a CSV of sales and tax totals for each tax jurisdiction. <code>transaction_report</code> is a CSV with one row for each sale, refund, or lost dispute and tax jurisdiction. <code>remittance_letter</code> is a PDF of the tax Whop collected and remits for the account. <code>from</code> and <code>to</code> are ISO 8601 timestamps or dates that cover at most 366 days. A date starts at midnight in <code>timezone</code>. A period with nothing to report completes with <code>download_url</code> set to <code>null</code>.
      */
     @JsonProperty("filters")
     public Optional<Map<String, Object>> getFilters() {
@@ -79,7 +79,7 @@ public final class CreateExportsRequest {
     }
 
     /**
-     * @return The resource to export, e.g. <code>payouts</code>, <code>receipts</code>, or <code>members</code>.
+     * @return The resource to export, such as <code>payouts</code>, <code>receipts</code>, or <code>members</code>.
      */
     @JsonProperty("resource")
     public CreateExportsRequestResource getResource() {
@@ -95,7 +95,7 @@ public final class CreateExportsRequest {
     }
 
     /**
-     * @return IANA timezone for date columns, e.g. <code>America/New_York</code>. Defaults to <code>UTC</code>.
+     * @return IANA timezone for date columns, such as <code>America/New_York</code>. Defaults to <code>UTC</code>.
      */
     @JsonProperty("timezone")
     public Optional<String> getTimezone() {
@@ -138,7 +138,7 @@ public final class CreateExportsRequest {
 
     public interface ResourceStage {
         /**
-         * <p>The resource to export, e.g. <code>payouts</code>, <code>receipts</code>, or <code>members</code>.</p>
+         * <p>The resource to export, such as <code>payouts</code>, <code>receipts</code>, or <code>members</code>.</p>
          */
         _FinalStage resource(@NotNull CreateExportsRequestResource resource);
 
@@ -167,7 +167,7 @@ public final class CreateExportsRequest {
         _FinalStage columns(List<String> columns);
 
         /**
-         * <p>Resource-specific filters. For a native REST resource, such as <code>payouts</code>, <code>transfers</code> or <code>products</code>, these are the query params of its list endpoint. For a dashboard table, they are the table's filters.</p>
+         * <p>Resource-specific filters. For a native REST resource, such as <code>payouts</code>, <code>transfers</code>, or <code>products</code>, these are the query parameters of its list endpoint. For a dashboard table, they are the table's filters. For <code>tax_reports</code>, pass <code>document_type</code>, <code>from</code>, and <code>to</code>. Pass no other filters. <code>document_type</code> is <code>jurisdiction_report</code>, <code>transaction_report</code>, or <code>remittance_letter</code>. <code>jurisdiction_report</code> is a CSV of sales and tax totals for each tax jurisdiction. <code>transaction_report</code> is a CSV with one row for each sale, refund, or lost dispute and tax jurisdiction. <code>remittance_letter</code> is a PDF of the tax Whop collected and remits for the account. <code>from</code> and <code>to</code> are ISO 8601 timestamps or dates that cover at most 366 days. A date starts at midnight in <code>timezone</code>. A period with nothing to report completes with <code>download_url</code> set to <code>null</code>.</p>
          */
         _FinalStage filters(Optional<Map<String, Object>> filters);
 
@@ -181,7 +181,7 @@ public final class CreateExportsRequest {
         _FinalStage sendEmail(Boolean sendEmail);
 
         /**
-         * <p>IANA timezone for date columns, e.g. <code>America/New_York</code>. Defaults to <code>UTC</code>.</p>
+         * <p>IANA timezone for date columns, such as <code>America/New_York</code>. Defaults to <code>UTC</code>.</p>
          */
         _FinalStage timezone(Optional<String> timezone);
 
@@ -218,7 +218,7 @@ public final class CreateExportsRequest {
         }
 
         /**
-         * <p>The resource to export, e.g. <code>payouts</code>, <code>receipts</code>, or <code>members</code>.</p>
+         * <p>The resource to export, such as <code>payouts</code>, <code>receipts</code>, or <code>members</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -229,7 +229,7 @@ public final class CreateExportsRequest {
         }
 
         /**
-         * <p>IANA timezone for date columns, e.g. <code>America/New_York</code>. Defaults to <code>UTC</code>.</p>
+         * <p>IANA timezone for date columns, such as <code>America/New_York</code>. Defaults to <code>UTC</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -239,7 +239,7 @@ public final class CreateExportsRequest {
         }
 
         /**
-         * <p>IANA timezone for date columns, e.g. <code>America/New_York</code>. Defaults to <code>UTC</code>.</p>
+         * <p>IANA timezone for date columns, such as <code>America/New_York</code>. Defaults to <code>UTC</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "timezone", nulls = Nulls.SKIP)
@@ -269,7 +269,7 @@ public final class CreateExportsRequest {
         }
 
         /**
-         * <p>Resource-specific filters. For a native REST resource, such as <code>payouts</code>, <code>transfers</code> or <code>products</code>, these are the query params of its list endpoint. For a dashboard table, they are the table's filters.</p>
+         * <p>Resource-specific filters. For a native REST resource, such as <code>payouts</code>, <code>transfers</code>, or <code>products</code>, these are the query parameters of its list endpoint. For a dashboard table, they are the table's filters. For <code>tax_reports</code>, pass <code>document_type</code>, <code>from</code>, and <code>to</code>. Pass no other filters. <code>document_type</code> is <code>jurisdiction_report</code>, <code>transaction_report</code>, or <code>remittance_letter</code>. <code>jurisdiction_report</code> is a CSV of sales and tax totals for each tax jurisdiction. <code>transaction_report</code> is a CSV with one row for each sale, refund, or lost dispute and tax jurisdiction. <code>remittance_letter</code> is a PDF of the tax Whop collected and remits for the account. <code>from</code> and <code>to</code> are ISO 8601 timestamps or dates that cover at most 366 days. A date starts at midnight in <code>timezone</code>. A period with nothing to report completes with <code>download_url</code> set to <code>null</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -279,7 +279,7 @@ public final class CreateExportsRequest {
         }
 
         /**
-         * <p>Resource-specific filters. For a native REST resource, such as <code>payouts</code>, <code>transfers</code> or <code>products</code>, these are the query params of its list endpoint. For a dashboard table, they are the table's filters.</p>
+         * <p>Resource-specific filters. For a native REST resource, such as <code>payouts</code>, <code>transfers</code>, or <code>products</code>, these are the query parameters of its list endpoint. For a dashboard table, they are the table's filters. For <code>tax_reports</code>, pass <code>document_type</code>, <code>from</code>, and <code>to</code>. Pass no other filters. <code>document_type</code> is <code>jurisdiction_report</code>, <code>transaction_report</code>, or <code>remittance_letter</code>. <code>jurisdiction_report</code> is a CSV of sales and tax totals for each tax jurisdiction. <code>transaction_report</code> is a CSV with one row for each sale, refund, or lost dispute and tax jurisdiction. <code>remittance_letter</code> is a PDF of the tax Whop collected and remits for the account. <code>from</code> and <code>to</code> are ISO 8601 timestamps or dates that cover at most 366 days. A date starts at midnight in <code>timezone</code>. A period with nothing to report completes with <code>download_url</code> set to <code>null</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "filters", nulls = Nulls.SKIP)
