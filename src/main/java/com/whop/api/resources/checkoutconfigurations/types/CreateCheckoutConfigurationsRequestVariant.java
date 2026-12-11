@@ -304,7 +304,7 @@ public final class CreateCheckoutConfigurationsRequestVariant {
     }
 
     /**
-     * @return Variant display name shown to customers.
+     * @return Variant display name shown to customers. Maximum 80 characters.
      */
     @JsonIgnore
     public Optional<String> getTitle() {
@@ -1050,7 +1050,7 @@ public final class CreateCheckoutConfigurationsRequestVariant {
         }
 
         /**
-         * <p>Variant display name shown to customers.</p>
+         * <p>Variant display name shown to customers. Maximum 80 characters.</p>
          */
         @JsonSetter(value = "title", nulls = Nulls.SKIP)
         public Builder title(Optional<String> title) {

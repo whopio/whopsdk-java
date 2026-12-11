@@ -45306,7 +45306,7 @@ client.variants().create(
 <dl>
 <dd>
 
-**title:** `Optional<String>` — The display name of the variant shown to customers on the product page. Maximum 30 characters.
+**title:** `Optional<String>` — The display name of the variant shown to customers on the product page. Maximum 80 characters.
     
 </dd>
 </dl>
@@ -45758,7 +45758,7 @@ client.variants().update(
 <dl>
 <dd>
 
-**title:** `Optional<String>` — The display name of the variant shown to customers on the product page. Maximum 30 characters.
+**title:** `Optional<String>` — The display name of the variant shown to customers on the product page. Maximum 80 characters.
     
 </dd>
 </dl>

@@ -552,7 +552,7 @@ public final class PlanListItem {
     }
 
     /**
-     * @return Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with <code>/</code>. <code>null</code> if no title has been set.
+     * @return Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with <code>/</code>. <code>null</code> if no title has been set.
      */
     @JsonIgnore
     public Optional<String> getTitle() {
@@ -1185,7 +1185,7 @@ public final class PlanListItem {
         _FinalStage threeDsLevel(Nullable<PlanListItemThreeDsLevel> threeDsLevel);
 
         /**
-         * <p>Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with <code>/</code>. <code>null</code> if no title has been set.</p>
+         * <p>Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with <code>/</code>. <code>null</code> if no title has been set.</p>
          */
         _FinalStage title(Optional<String> title);
 
@@ -1555,7 +1555,7 @@ public final class PlanListItem {
         }
 
         /**
-         * <p>Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with <code>/</code>. <code>null</code> if no title has been set.</p>
+         * <p>Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with <code>/</code>. <code>null</code> if no title has been set.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1571,7 +1571,7 @@ public final class PlanListItem {
         }
 
         /**
-         * <p>Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with <code>/</code>. <code>null</code> if no title has been set.</p>
+         * <p>Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with <code>/</code>. <code>null</code> if no title has been set.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1581,7 +1581,7 @@ public final class PlanListItem {
         }
 
         /**
-         * <p>Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with <code>/</code>. <code>null</code> if no title has been set.</p>
+         * <p>Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with <code>/</code>. <code>null</code> if no title has been set.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "title", nulls = Nulls.SKIP)

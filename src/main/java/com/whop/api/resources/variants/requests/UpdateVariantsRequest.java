@@ -442,7 +442,7 @@ public final class UpdateVariantsRequest {
     }
 
     /**
-     * @return The display name of the variant shown to customers on the product page. Maximum 30 characters.
+     * @return The display name of the variant shown to customers on the product page. Maximum 80 characters.
      */
     @JsonIgnore
     public Optional<String> getTitle() {
@@ -1449,7 +1449,7 @@ public final class UpdateVariantsRequest {
         }
 
         /**
-         * <p>The display name of the variant shown to customers on the product page. Maximum 30 characters.</p>
+         * <p>The display name of the variant shown to customers on the product page. Maximum 80 characters.</p>
          */
         @JsonSetter(value = "title", nulls = Nulls.SKIP)
         public Builder title(Optional<String> title) {

@@ -281,7 +281,7 @@ public final class CreateDirectRequestPlan {
     }
 
     /**
-     * @return Variant title.
+     * @return Variant title. Maximum 80 characters.
      */
     @JsonIgnore
     public Optional<String> getTitle() {
@@ -639,7 +639,7 @@ public final class CreateDirectRequestPlan {
         _FinalStage splitPayRequiredPayments(Nullable<Integer> splitPayRequiredPayments);
 
         /**
-         * <p>Variant title.</p>
+         * <p>Variant title. Maximum 80 characters.</p>
          */
         _FinalStage title(Optional<String> title);
 
@@ -818,7 +818,7 @@ public final class CreateDirectRequestPlan {
         }
 
         /**
-         * <p>Variant title.</p>
+         * <p>Variant title. Maximum 80 characters.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -834,7 +834,7 @@ public final class CreateDirectRequestPlan {
         }
 
         /**
-         * <p>Variant title.</p>
+         * <p>Variant title. Maximum 80 characters.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -844,7 +844,7 @@ public final class CreateDirectRequestPlan {
         }
 
         /**
-         * <p>Variant title.</p>
+         * <p>Variant title. Maximum 80 characters.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "title", nulls = Nulls.SKIP)
