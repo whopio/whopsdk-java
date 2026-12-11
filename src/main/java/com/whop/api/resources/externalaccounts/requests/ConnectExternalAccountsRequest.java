@@ -50,7 +50,7 @@ public final class ConnectExternalAccountsRequest {
     }
 
     /**
-     * @return The platform to connect the external account on. Use <code>tiktok</code> to connect the authenticated user’s TikTok profile, <code>linkedin</code> for their LinkedIn profile, <code>youtube</code> for their YouTube channel, or <code>x</code> for their X profile. Use <code>stripe</code> to let Whop read the past payments of the account’s Stripe account: pass <code>account_id</code>, and the user installs Whop’s app in Stripe. It requires the <code>payout:account:update</code> scope instead of <code>social_account:create</code>.
+     * @return The platform to connect the external account on. Use <code>tiktok</code> to connect the authenticated user’s TikTok profile, <code>linkedin</code> for their LinkedIn profile, <code>youtube</code> for their YouTube channel, or <code>x</code> for their X profile. Use <code>stripe</code> to let Whop read the past payments of the account’s Stripe account: pass <code>account_id</code>, and the user installs Whop’s app in Stripe. Use <code>square</code> to let Whop read the past payments of the account’s Square account: pass <code>account_id</code>, and the user approves Whop’s app in Square. <code>stripe</code> and <code>square</code> require the <code>payout:account:update</code> scope instead of <code>social_account:create</code>.
      */
     @JsonProperty("platform")
     public ConnectExternalAccountsRequestPlatform getPlatform() {
@@ -98,7 +98,7 @@ public final class ConnectExternalAccountsRequest {
 
     public interface PlatformStage {
         /**
-         * <p>The platform to connect the external account on. Use <code>tiktok</code> to connect the authenticated user’s TikTok profile, <code>linkedin</code> for their LinkedIn profile, <code>youtube</code> for their YouTube channel, or <code>x</code> for their X profile. Use <code>stripe</code> to let Whop read the past payments of the account’s Stripe account: pass <code>account_id</code>, and the user installs Whop’s app in Stripe. It requires the <code>payout:account:update</code> scope instead of <code>social_account:create</code>.</p>
+         * <p>The platform to connect the external account on. Use <code>tiktok</code> to connect the authenticated user’s TikTok profile, <code>linkedin</code> for their LinkedIn profile, <code>youtube</code> for their YouTube channel, or <code>x</code> for their X profile. Use <code>stripe</code> to let Whop read the past payments of the account’s Stripe account: pass <code>account_id</code>, and the user installs Whop’s app in Stripe. Use <code>square</code> to let Whop read the past payments of the account’s Square account: pass <code>account_id</code>, and the user approves Whop’s app in Square. <code>stripe</code> and <code>square</code> require the <code>payout:account:update</code> scope instead of <code>social_account:create</code>.</p>
          */
         RedirectUrlStage platform(@NotNull ConnectExternalAccountsRequestPlatform platform);
 
@@ -148,7 +148,7 @@ public final class ConnectExternalAccountsRequest {
         }
 
         /**
-         * <p>The platform to connect the external account on. Use <code>tiktok</code> to connect the authenticated user’s TikTok profile, <code>linkedin</code> for their LinkedIn profile, <code>youtube</code> for their YouTube channel, or <code>x</code> for their X profile. Use <code>stripe</code> to let Whop read the past payments of the account’s Stripe account: pass <code>account_id</code>, and the user installs Whop’s app in Stripe. It requires the <code>payout:account:update</code> scope instead of <code>social_account:create</code>.</p>
+         * <p>The platform to connect the external account on. Use <code>tiktok</code> to connect the authenticated user’s TikTok profile, <code>linkedin</code> for their LinkedIn profile, <code>youtube</code> for their YouTube channel, or <code>x</code> for their X profile. Use <code>stripe</code> to let Whop read the past payments of the account’s Stripe account: pass <code>account_id</code>, and the user installs Whop’s app in Stripe. Use <code>square</code> to let Whop read the past payments of the account’s Square account: pass <code>account_id</code>, and the user approves Whop’s app in Square. <code>stripe</code> and <code>square</code> require the <code>payout:account:update</code> scope instead of <code>social_account:create</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

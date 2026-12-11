@@ -30,6 +30,9 @@ public final class ListExternalAccountsRequestPlatform {
     public static final ListExternalAccountsRequestPlatform INSTAGRAM =
             new ListExternalAccountsRequestPlatform(Value.INSTAGRAM, "instagram");
 
+    public static final ListExternalAccountsRequestPlatform SQUARE =
+            new ListExternalAccountsRequestPlatform(Value.SQUARE, "square");
+
     public static final ListExternalAccountsRequestPlatform AIMERCE =
             new ListExternalAccountsRequestPlatform(Value.AIMERCE, "aimerce");
 
@@ -97,6 +100,8 @@ public final class ListExternalAccountsRequestPlatform {
                 return visitor.visitX();
             case INSTAGRAM:
                 return visitor.visitInstagram();
+            case SQUARE:
+                return visitor.visitSquare();
             case AIMERCE:
                 return visitor.visitAimerce();
             case QUICKBOOKS:
@@ -134,6 +139,8 @@ public final class ListExternalAccountsRequestPlatform {
                 return X;
             case "instagram":
                 return INSTAGRAM;
+            case "square":
+                return SQUARE;
             case "aimerce":
                 return AIMERCE;
             case "quickbooks":
@@ -180,6 +187,8 @@ public final class ListExternalAccountsRequestPlatform {
 
         SHOPIFY,
 
+        SQUARE,
+
         UNKNOWN
     }
 
@@ -211,6 +220,8 @@ public final class ListExternalAccountsRequestPlatform {
         T visitStripe();
 
         T visitShopify();
+
+        T visitSquare();
 
         T visitUnknown(String unknownType);
     }

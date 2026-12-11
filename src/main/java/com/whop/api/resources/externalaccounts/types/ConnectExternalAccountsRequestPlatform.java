@@ -7,6 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class ConnectExternalAccountsRequestPlatform {
+    public static final ConnectExternalAccountsRequestPlatform SQUARE =
+            new ConnectExternalAccountsRequestPlatform(Value.SQUARE, "square");
+
     public static final ConnectExternalAccountsRequestPlatform YOUTUBE =
             new ConnectExternalAccountsRequestPlatform(Value.YOUTUBE, "youtube");
 
@@ -58,6 +61,8 @@ public final class ConnectExternalAccountsRequestPlatform {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case SQUARE:
+                return visitor.visitSquare();
             case YOUTUBE:
                 return visitor.visitYoutube();
             case QUICKBOOKS:
@@ -79,6 +84,8 @@ public final class ConnectExternalAccountsRequestPlatform {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static ConnectExternalAccountsRequestPlatform valueOf(String value) {
         switch (value) {
+            case "square":
+                return SQUARE;
             case "youtube":
                 return YOUTUBE;
             case "quickbooks":
@@ -109,6 +116,8 @@ public final class ConnectExternalAccountsRequestPlatform {
 
         STRIPE,
 
+        SQUARE,
+
         UNKNOWN
     }
 
@@ -124,6 +133,8 @@ public final class ConnectExternalAccountsRequestPlatform {
         T visitQuickbooks();
 
         T visitStripe();
+
+        T visitSquare();
 
         T visitUnknown(String unknownType);
     }

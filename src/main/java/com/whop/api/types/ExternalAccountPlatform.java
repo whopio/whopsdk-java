@@ -7,8 +7,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class ExternalAccountPlatform {
-    public static final ExternalAccountPlatform INSTAGRAM = new ExternalAccountPlatform(Value.INSTAGRAM, "instagram");
-
     public static final ExternalAccountPlatform FACEBOOK = new ExternalAccountPlatform(Value.FACEBOOK, "facebook");
 
     public static final ExternalAccountPlatform YOUTUBE = new ExternalAccountPlatform(Value.YOUTUBE, "youtube");
@@ -16,6 +14,12 @@ public final class ExternalAccountPlatform {
     public static final ExternalAccountPlatform SNAPCHAT = new ExternalAccountPlatform(Value.SNAPCHAT, "snapchat");
 
     public static final ExternalAccountPlatform KLAVIYO = new ExternalAccountPlatform(Value.KLAVIYO, "klaviyo");
+
+    public static final ExternalAccountPlatform X = new ExternalAccountPlatform(Value.X, "x");
+
+    public static final ExternalAccountPlatform INSTAGRAM = new ExternalAccountPlatform(Value.INSTAGRAM, "instagram");
+
+    public static final ExternalAccountPlatform SQUARE = new ExternalAccountPlatform(Value.SQUARE, "square");
 
     public static final ExternalAccountPlatform AIMERCE = new ExternalAccountPlatform(Value.AIMERCE, "aimerce");
 
@@ -25,8 +29,6 @@ public final class ExternalAccountPlatform {
     public static final ExternalAccountPlatform SHOPIFY = new ExternalAccountPlatform(Value.SHOPIFY, "shopify");
 
     public static final ExternalAccountPlatform LINKEDIN = new ExternalAccountPlatform(Value.LINKEDIN, "linkedin");
-
-    public static final ExternalAccountPlatform X = new ExternalAccountPlatform(Value.X, "x");
 
     public static final ExternalAccountPlatform TIKTOK = new ExternalAccountPlatform(Value.TIKTOK, "tiktok");
 
@@ -65,8 +67,6 @@ public final class ExternalAccountPlatform {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case INSTAGRAM:
-                return visitor.visitInstagram();
             case FACEBOOK:
                 return visitor.visitFacebook();
             case YOUTUBE:
@@ -75,6 +75,12 @@ public final class ExternalAccountPlatform {
                 return visitor.visitSnapchat();
             case KLAVIYO:
                 return visitor.visitKlaviyo();
+            case X:
+                return visitor.visitX();
+            case INSTAGRAM:
+                return visitor.visitInstagram();
+            case SQUARE:
+                return visitor.visitSquare();
             case AIMERCE:
                 return visitor.visitAimerce();
             case QUICKBOOKS:
@@ -83,8 +89,6 @@ public final class ExternalAccountPlatform {
                 return visitor.visitShopify();
             case LINKEDIN:
                 return visitor.visitLinkedin();
-            case X:
-                return visitor.visitX();
             case TIKTOK:
                 return visitor.visitTiktok();
             case STRIPE:
@@ -98,8 +102,6 @@ public final class ExternalAccountPlatform {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static ExternalAccountPlatform valueOf(String value) {
         switch (value) {
-            case "instagram":
-                return INSTAGRAM;
             case "facebook":
                 return FACEBOOK;
             case "youtube":
@@ -108,6 +110,12 @@ public final class ExternalAccountPlatform {
                 return SNAPCHAT;
             case "klaviyo":
                 return KLAVIYO;
+            case "x":
+                return X;
+            case "instagram":
+                return INSTAGRAM;
+            case "square":
+                return SQUARE;
             case "aimerce":
                 return AIMERCE;
             case "quickbooks":
@@ -116,8 +124,6 @@ public final class ExternalAccountPlatform {
                 return SHOPIFY;
             case "linkedin":
                 return LINKEDIN;
-            case "x":
-                return X;
             case "tiktok":
                 return TIKTOK;
             case "stripe":
@@ -152,6 +158,8 @@ public final class ExternalAccountPlatform {
 
         SHOPIFY,
 
+        SQUARE,
+
         UNKNOWN
     }
 
@@ -179,6 +187,8 @@ public final class ExternalAccountPlatform {
         T visitStripe();
 
         T visitShopify();
+
+        T visitSquare();
 
         T visitUnknown(String unknownType);
     }

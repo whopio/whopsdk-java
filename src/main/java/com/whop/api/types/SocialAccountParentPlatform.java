@@ -27,6 +27,8 @@ public final class SocialAccountParentPlatform {
     public static final SocialAccountParentPlatform INSTAGRAM =
             new SocialAccountParentPlatform(Value.INSTAGRAM, "instagram");
 
+    public static final SocialAccountParentPlatform SQUARE = new SocialAccountParentPlatform(Value.SQUARE, "square");
+
     public static final SocialAccountParentPlatform AIMERCE = new SocialAccountParentPlatform(Value.AIMERCE, "aimerce");
 
     public static final SocialAccountParentPlatform QUICKBOOKS =
@@ -90,6 +92,8 @@ public final class SocialAccountParentPlatform {
                 return visitor.visitX();
             case INSTAGRAM:
                 return visitor.visitInstagram();
+            case SQUARE:
+                return visitor.visitSquare();
             case AIMERCE:
                 return visitor.visitAimerce();
             case QUICKBOOKS:
@@ -127,6 +131,8 @@ public final class SocialAccountParentPlatform {
                 return X;
             case "instagram":
                 return INSTAGRAM;
+            case "square":
+                return SQUARE;
             case "aimerce":
                 return AIMERCE;
             case "quickbooks":
@@ -173,6 +179,8 @@ public final class SocialAccountParentPlatform {
 
         SHOPIFY,
 
+        SQUARE,
+
         UNKNOWN
     }
 
@@ -204,6 +212,8 @@ public final class SocialAccountParentPlatform {
         T visitStripe();
 
         T visitShopify();
+
+        T visitSquare();
 
         T visitUnknown(String unknownType);
     }
