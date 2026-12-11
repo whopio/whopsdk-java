@@ -41760,7 +41760,7 @@ client.stats().retrieve(
 <dl>
 <dd>
 
-**timeZone:** `Optional<String>` — IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only.
+**timeZone:** `Optional<String>` — IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC.
     
 </dd>
 </dl>
@@ -52534,7 +52534,7 @@ client.stats().timeSeries().retrieve(
 <dl>
 <dd>
 
-**timeZone:** `Optional<String>` — IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only.
+**timeZone:** `Optional<String>` — IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC.
     
 </dd>
 </dl>

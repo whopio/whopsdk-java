@@ -474,7 +474,7 @@ public final class RetrieveTimeSeriesRequest {
     }
 
     /**
-     * @return IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only.
+     * @return IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC.
      */
     @JsonProperty("time_zone")
     public Optional<String> getTimeZone() {
@@ -1338,7 +1338,7 @@ public final class RetrieveTimeSeriesRequest {
         _FinalStage currency(String currency);
 
         /**
-         * <p>IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only.</p>
+         * <p>IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC.</p>
          */
         _FinalStage timeZone(Optional<String> timeZone);
 
@@ -3491,7 +3491,7 @@ public final class RetrieveTimeSeriesRequest {
         }
 
         /**
-         * <p>IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only.</p>
+         * <p>IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3501,7 +3501,7 @@ public final class RetrieveTimeSeriesRequest {
         }
 
         /**
-         * <p>IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only.</p>
+         * <p>IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "time_zone", nulls = Nulls.SKIP)
