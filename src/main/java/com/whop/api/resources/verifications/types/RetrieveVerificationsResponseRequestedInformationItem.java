@@ -25,6 +25,8 @@ import org.jetbrains.annotations.NotNull;
 public final class RetrieveVerificationsResponseRequestedInformationItem {
     private final Optional<String> actionUrl;
 
+    private final Optional<Boolean> allowsNonUsAddress;
+
     private final Optional<String> alternativeDocumentLabel;
 
     private final Optional<String> detailsLabel;
@@ -65,6 +67,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
 
     private RetrieveVerificationsResponseRequestedInformationItem(
             Optional<String> actionUrl,
+            Optional<Boolean> allowsNonUsAddress,
             Optional<String> alternativeDocumentLabel,
             Optional<String> detailsLabel,
             Optional<Boolean> detailsRequired,
@@ -85,6 +88,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
             String type,
             Map<String, Object> additionalProperties) {
         this.actionUrl = actionUrl;
+        this.allowsNonUsAddress = allowsNonUsAddress;
         this.alternativeDocumentLabel = alternativeDocumentLabel;
         this.detailsLabel = detailsLabel;
         this.detailsRequired = detailsRequired;
@@ -112,6 +116,14 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
     @JsonProperty("action_url")
     public Optional<String> getActionUrl() {
         return actionUrl;
+    }
+
+    /**
+     * @return Present and <code>true</code> when this item accepts an operating address outside the 50 US states and the District of Columbia.
+     */
+    @JsonProperty("allows_non_us_address")
+    public Optional<Boolean> getAllowsNonUsAddress() {
+        return allowsNonUsAddress;
     }
 
     /**
@@ -272,6 +284,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
 
     private boolean equalTo(RetrieveVerificationsResponseRequestedInformationItem other) {
         return actionUrl.equals(other.actionUrl)
+                && allowsNonUsAddress.equals(other.allowsNonUsAddress)
                 && alternativeDocumentLabel.equals(other.alternativeDocumentLabel)
                 && detailsLabel.equals(other.detailsLabel)
                 && detailsRequired.equals(other.detailsRequired)
@@ -296,6 +309,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
     public int hashCode() {
         return Objects.hash(
                 this.actionUrl,
+                this.allowsNonUsAddress,
                 this.alternativeDocumentLabel,
                 this.detailsLabel,
                 this.detailsRequired,
@@ -368,6 +382,13 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
         _FinalStage actionUrl(Optional<String> actionUrl);
 
         _FinalStage actionUrl(String actionUrl);
+
+        /**
+         * <p>Present and <code>true</code> when this item accepts an operating address outside the 50 US states and the District of Columbia.</p>
+         */
+        _FinalStage allowsNonUsAddress(Optional<Boolean> allowsNonUsAddress);
+
+        _FinalStage allowsNonUsAddress(Boolean allowsNonUsAddress);
 
         /**
          * <p>A document that answers this item in place of <code>value</code>, such as an IRS EIN letter when the EIN could not be matched. Send its pages in <code>files</code>, with or without a corrected <code>value</code>. Absent when only <code>value</code> is accepted.</p>
@@ -511,6 +532,8 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
 
         private Optional<String> alternativeDocumentLabel = Optional.empty();
 
+        private Optional<Boolean> allowsNonUsAddress = Optional.empty();
+
         private Optional<String> actionUrl = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -520,6 +543,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
         @java.lang.Override
         public Builder from(RetrieveVerificationsResponseRequestedInformationItem other) {
             actionUrl(other.getActionUrl());
+            allowsNonUsAddress(other.getAllowsNonUsAddress());
             alternativeDocumentLabel(other.getAlternativeDocumentLabel());
             detailsLabel(other.getDetailsLabel());
             detailsRequired(other.getDetailsRequired());
@@ -872,6 +896,26 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
         }
 
         /**
+         * <p>Present and <code>true</code> when this item accepts an operating address outside the 50 US states and the District of Columbia.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage allowsNonUsAddress(Boolean allowsNonUsAddress) {
+            this.allowsNonUsAddress = Optional.ofNullable(allowsNonUsAddress);
+            return this;
+        }
+
+        /**
+         * <p>Present and <code>true</code> when this item accepts an operating address outside the 50 US states and the District of Columbia.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "allows_non_us_address", nulls = Nulls.SKIP)
+        public _FinalStage allowsNonUsAddress(Optional<Boolean> allowsNonUsAddress) {
+            this.allowsNonUsAddress = allowsNonUsAddress;
+            return this;
+        }
+
+        /**
          * <p>URL for a related action, such as completing liveness verification or viewing a payment. Absent when no action is available.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -895,6 +939,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
         public RetrieveVerificationsResponseRequestedInformationItem build() {
             return new RetrieveVerificationsResponseRequestedInformationItem(
                     actionUrl,
+                    allowsNonUsAddress,
                     alternativeDocumentLabel,
                     detailsLabel,
                     detailsRequired,
@@ -919,6 +964,7 @@ public final class RetrieveVerificationsResponseRequestedInformationItem {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("action_url")
+                    || key.equalsIgnoreCase("allows_non_us_address")
                     || key.equalsIgnoreCase("alternative_document_label")
                     || key.equalsIgnoreCase("details_label")
                     || key.equalsIgnoreCase("details_required")
