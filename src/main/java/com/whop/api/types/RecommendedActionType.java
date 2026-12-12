@@ -48,6 +48,9 @@ public final class RecommendedActionType {
 
     public static final RecommendedActionType IMPROVE_SEO = new RecommendedActionType(Value.IMPROVE_SEO, "improve_seo");
 
+    public static final RecommendedActionType ADD_COMPETITOR_COMPARISON =
+            new RecommendedActionType(Value.ADD_COMPETITOR_COMPARISON, "add_competitor_comparison");
+
     public static final RecommendedActionType CREATE_MESSAGE_AUTOMATION =
             new RecommendedActionType(Value.CREATE_MESSAGE_AUTOMATION, "create_message_automation");
 
@@ -121,6 +124,8 @@ public final class RecommendedActionType {
                 return visitor.visitImproveSiteSpeed();
             case IMPROVE_SEO:
                 return visitor.visitImproveSeo();
+            case ADD_COMPETITOR_COMPARISON:
+                return visitor.visitAddCompetitorComparison();
             case CREATE_MESSAGE_AUTOMATION:
                 return visitor.visitCreateMessageAutomation();
             case SEND_MESSAGE_BLAST:
@@ -166,6 +171,8 @@ public final class RecommendedActionType {
                 return IMPROVE_SITE_SPEED;
             case "improve_seo":
                 return IMPROVE_SEO;
+            case "add_competitor_comparison":
+                return ADD_COMPETITOR_COMPARISON;
             case "create_message_automation":
                 return CREATE_MESSAGE_AUTOMATION;
             case "send_message_blast":
@@ -208,6 +215,8 @@ public final class RecommendedActionType {
 
         ADD_LEAD_CAPTURE,
 
+        ADD_COMPETITOR_COMPARISON,
+
         OPTIMIZE_CHECKOUT,
 
         ADD_PAYMENT_METHOD,
@@ -247,6 +256,8 @@ public final class RecommendedActionType {
         T visitAddOrderBump();
 
         T visitAddLeadCapture();
+
+        T visitAddCompetitorComparison();
 
         T visitOptimizeCheckout();
 
