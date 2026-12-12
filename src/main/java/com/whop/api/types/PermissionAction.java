@@ -304,6 +304,9 @@ public final class PermissionAction {
     public static final PermissionAction MEMBER_PAYMENT_METHODS_MANAGE =
             new PermissionAction(Value.MEMBER_PAYMENT_METHODS_MANAGE, "member:payment_methods:manage");
 
+    public static final PermissionAction CALENDAR_EVENT_READ =
+            new PermissionAction(Value.CALENDAR_EVENT_READ, "calendar_event:read");
+
     public static final PermissionAction PARTNER_EMAIL_READ =
             new PermissionAction(Value.PARTNER_EMAIL_READ, "partner:email:read");
 
@@ -499,6 +502,9 @@ public final class PermissionAction {
     public static final PermissionAction PAYOUT_TRANSFER_FUNDS =
             new PermissionAction(Value.PAYOUT_TRANSFER_FUNDS, "payout:transfer_funds");
 
+    public static final PermissionAction CALENDAR_EVENT_CHECK_IN =
+            new PermissionAction(Value.CALENDAR_EVENT_CHECK_IN, "calendar_event:check_in");
+
     public static final PermissionAction WEBHOOK_RECEIVE_ADS =
             new PermissionAction(Value.WEBHOOK_RECEIVE_ADS, "webhook_receive:ads");
 
@@ -682,11 +688,17 @@ public final class PermissionAction {
     public static final PermissionAction AD_CAMPAIGN_STATS_READ =
             new PermissionAction(Value.AD_CAMPAIGN_STATS_READ, "ad_campaign:stats:read");
 
+    public static final PermissionAction CALENDAR_EVENT_CREATE =
+            new PermissionAction(Value.CALENDAR_EVENT_CREATE, "calendar_event:create");
+
     public static final PermissionAction PAYOUT_DESTINATION_READ =
             new PermissionAction(Value.PAYOUT_DESTINATION_READ, "payout:destination:read");
 
     public static final PermissionAction WEBHOOK_RECEIVE_DEPOSITS =
             new PermissionAction(Value.WEBHOOK_RECEIVE_DEPOSITS, "webhook_receive:deposits");
+
+    public static final PermissionAction CALENDAR_EVENT_MANAGE =
+            new PermissionAction(Value.CALENDAR_EVENT_MANAGE, "calendar_event:manage");
 
     public static final PermissionAction EXPERIENCE_CREATE =
             new PermissionAction(Value.EXPERIENCE_CREATE, "experience:create");
@@ -796,6 +808,9 @@ public final class PermissionAction {
     public static final PermissionAction CONTENT_REWARDS_UPDATE =
             new PermissionAction(Value.CONTENT_REWARDS_UPDATE, "content_rewards:update");
 
+    public static final PermissionAction CALENDAR_EVENT_DELETE =
+            new PermissionAction(Value.CALENDAR_EVENT_DELETE, "calendar_event:delete");
+
     public static final PermissionAction PAYMENT_DISPUTE_READ =
             new PermissionAction(Value.PAYMENT_DISPUTE_READ, "payment:dispute:read");
 
@@ -881,6 +896,9 @@ public final class PermissionAction {
 
     public static final PermissionAction WEBHOOK_RECEIVE_IDENTITY_PROFILES =
             new PermissionAction(Value.WEBHOOK_RECEIVE_IDENTITY_PROFILES, "webhook_receive:identity_profiles");
+
+    public static final PermissionAction CALENDAR_EVENT_UPDATE =
+            new PermissionAction(Value.CALENDAR_EVENT_UPDATE, "calendar_event:update");
 
     public static final PermissionAction COMPANY_UPDATE_CHILD_FEES =
             new PermissionAction(Value.COMPANY_UPDATE_CHILD_FEES, "company:update_child_fees");
@@ -1127,6 +1145,8 @@ public final class PermissionAction {
                 return visitor.visitAccessPassBasicExport();
             case MEMBER_PAYMENT_METHODS_MANAGE:
                 return visitor.visitMemberPaymentMethodsManage();
+            case CALENDAR_EVENT_READ:
+                return visitor.visitCalendarEventRead();
             case PARTNER_EMAIL_READ:
                 return visitor.visitPartnerEmailRead();
             case PAYOUT_DELETE_DESTINATION:
@@ -1265,6 +1285,8 @@ public final class PermissionAction {
                 return visitor.visitCompanyManageLegal();
             case PAYOUT_TRANSFER_FUNDS:
                 return visitor.visitPayoutTransferFunds();
+            case CALENDAR_EVENT_CHECK_IN:
+                return visitor.visitCalendarEventCheckIn();
             case WEBHOOK_RECEIVE_ADS:
                 return visitor.visitWebhookReceiveAds();
             case WEBHOOK_RECEIVE_APP_MEMBERSHIPS:
@@ -1393,10 +1415,14 @@ public final class PermissionAction {
                 return visitor.visitPaymentManage();
             case AD_CAMPAIGN_STATS_READ:
                 return visitor.visitAdCampaignStatsRead();
+            case CALENDAR_EVENT_CREATE:
+                return visitor.visitCalendarEventCreate();
             case PAYOUT_DESTINATION_READ:
                 return visitor.visitPayoutDestinationRead();
             case WEBHOOK_RECEIVE_DEPOSITS:
                 return visitor.visitWebhookReceiveDeposits();
+            case CALENDAR_EVENT_MANAGE:
+                return visitor.visitCalendarEventManage();
             case EXPERIENCE_CREATE:
                 return visitor.visitExperienceCreate();
             case OPENID:
@@ -1471,6 +1497,8 @@ public final class PermissionAction {
                 return visitor.visitCustomEmojiUpdate();
             case CONTENT_REWARDS_UPDATE:
                 return visitor.visitContentRewardsUpdate();
+            case CALENDAR_EVENT_DELETE:
+                return visitor.visitCalendarEventDelete();
             case PAYMENT_DISPUTE_READ:
                 return visitor.visitPaymentDisputeRead();
             case ACCESS_PASS_STATS_EXPORT:
@@ -1531,6 +1559,8 @@ public final class PermissionAction {
                 return visitor.visitShipmentBasicRead();
             case WEBHOOK_RECEIVE_IDENTITY_PROFILES:
                 return visitor.visitWebhookReceiveIdentityProfiles();
+            case CALENDAR_EVENT_UPDATE:
+                return visitor.visitCalendarEventUpdate();
             case COMPANY_UPDATE_CHILD_FEES:
                 return visitor.visitCompanyUpdateChildFees();
             case UNKNOWN:
@@ -1752,6 +1782,8 @@ public final class PermissionAction {
                 return ACCESS_PASS_BASIC_EXPORT;
             case "member:payment_methods:manage":
                 return MEMBER_PAYMENT_METHODS_MANAGE;
+            case "calendar_event:read":
+                return CALENDAR_EVENT_READ;
             case "partner:email:read":
                 return PARTNER_EMAIL_READ;
             case "payout:delete_destination":
@@ -1890,6 +1922,8 @@ public final class PermissionAction {
                 return COMPANY_MANAGE_LEGAL;
             case "payout:transfer_funds":
                 return PAYOUT_TRANSFER_FUNDS;
+            case "calendar_event:check_in":
+                return CALENDAR_EVENT_CHECK_IN;
             case "webhook_receive:ads":
                 return WEBHOOK_RECEIVE_ADS;
             case "webhook_receive:app_memberships":
@@ -2018,10 +2052,14 @@ public final class PermissionAction {
                 return PAYMENT_MANAGE;
             case "ad_campaign:stats:read":
                 return AD_CAMPAIGN_STATS_READ;
+            case "calendar_event:create":
+                return CALENDAR_EVENT_CREATE;
             case "payout:destination:read":
                 return PAYOUT_DESTINATION_READ;
             case "webhook_receive:deposits":
                 return WEBHOOK_RECEIVE_DEPOSITS;
+            case "calendar_event:manage":
+                return CALENDAR_EVENT_MANAGE;
             case "experience:create":
                 return EXPERIENCE_CREATE;
             case "openid":
@@ -2096,6 +2134,8 @@ public final class PermissionAction {
                 return CUSTOM_EMOJI_UPDATE;
             case "content_rewards:update":
                 return CONTENT_REWARDS_UPDATE;
+            case "calendar_event:delete":
+                return CALENDAR_EVENT_DELETE;
             case "payment:dispute:read":
                 return PAYMENT_DISPUTE_READ;
             case "access_pass:stats:export":
@@ -2156,6 +2196,8 @@ public final class PermissionAction {
                 return SHIPMENT_BASIC_READ;
             case "webhook_receive:identity_profiles":
                 return WEBHOOK_RECEIVE_IDENTITY_PROFILES;
+            case "calendar_event:update":
+                return CALENDAR_EVENT_UPDATE;
             case "company:update_child_fees":
                 return COMPANY_UPDATE_CHILD_FEES;
             default:
@@ -2281,6 +2323,18 @@ public final class PermissionAction {
         BOUNTY_SUBMISSION_VOTE,
 
         BOUNTY_UPDATE,
+
+        CALENDAR_EVENT_CHECK_IN,
+
+        CALENDAR_EVENT_CREATE,
+
+        CALENDAR_EVENT_DELETE,
+
+        CALENDAR_EVENT_MANAGE,
+
+        CALENDAR_EVENT_READ,
+
+        CALENDAR_EVENT_UPDATE,
 
         CHAT_MANAGE_WEBHOOK,
 
@@ -2901,6 +2955,18 @@ public final class PermissionAction {
         T visitBountySubmissionVote();
 
         T visitBountyUpdate();
+
+        T visitCalendarEventCheckIn();
+
+        T visitCalendarEventCreate();
+
+        T visitCalendarEventDelete();
+
+        T visitCalendarEventManage();
+
+        T visitCalendarEventRead();
+
+        T visitCalendarEventUpdate();
 
         T visitChatManageWebhook();
 
