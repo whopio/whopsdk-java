@@ -37,6 +37,8 @@ public final class SocialAccountPlatform {
 
     public static final SocialAccountPlatform STRIPE = new SocialAccountPlatform(Value.STRIPE, "stripe");
 
+    public static final SocialAccountPlatform SLACK = new SocialAccountPlatform(Value.SLACK, "slack");
+
     private final Value value;
 
     private final String string;
@@ -100,6 +102,8 @@ public final class SocialAccountPlatform {
                 return visitor.visitTiktok();
             case STRIPE:
                 return visitor.visitStripe();
+            case SLACK:
+                return visitor.visitSlack();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -139,6 +143,8 @@ public final class SocialAccountPlatform {
                 return TIKTOK;
             case "stripe":
                 return STRIPE;
+            case "slack":
+                return SLACK;
             default:
                 return new SocialAccountPlatform(Value.UNKNOWN, value);
         }
@@ -175,6 +181,8 @@ public final class SocialAccountPlatform {
 
         SQUARE,
 
+        SLACK,
+
         UNKNOWN
     }
 
@@ -208,6 +216,8 @@ public final class SocialAccountPlatform {
         T visitShopify();
 
         T visitSquare();
+
+        T visitSlack();
 
         T visitUnknown(String unknownType);
     }

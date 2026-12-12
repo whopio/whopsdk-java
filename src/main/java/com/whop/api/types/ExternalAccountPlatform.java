@@ -34,6 +34,8 @@ public final class ExternalAccountPlatform {
 
     public static final ExternalAccountPlatform STRIPE = new ExternalAccountPlatform(Value.STRIPE, "stripe");
 
+    public static final ExternalAccountPlatform SLACK = new ExternalAccountPlatform(Value.SLACK, "slack");
+
     private final Value value;
 
     private final String string;
@@ -93,6 +95,8 @@ public final class ExternalAccountPlatform {
                 return visitor.visitTiktok();
             case STRIPE:
                 return visitor.visitStripe();
+            case SLACK:
+                return visitor.visitSlack();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -128,6 +132,8 @@ public final class ExternalAccountPlatform {
                 return TIKTOK;
             case "stripe":
                 return STRIPE;
+            case "slack":
+                return SLACK;
             default:
                 return new ExternalAccountPlatform(Value.UNKNOWN, value);
         }
@@ -160,6 +166,8 @@ public final class ExternalAccountPlatform {
 
         SQUARE,
 
+        SLACK,
+
         UNKNOWN
     }
 
@@ -189,6 +197,8 @@ public final class ExternalAccountPlatform {
         T visitShopify();
 
         T visitSquare();
+
+        T visitSlack();
 
         T visitUnknown(String unknownType);
     }

@@ -1489,6 +1489,13 @@ src/main/java/com/whop/api/resources/externalaccounts/requests/ConnectExternalAc
 src/main/java/com/whop/api/resources/externalaccounts/requests/DeleteExternalAccountsRequest.java
 src/main/java/com/whop/api/resources/externalaccounts/requests/ListExternalAccountsRequest.java
 src/main/java/com/whop/api/resources/externalaccounts/requests/RefreshExternalAccountsRequest.java
+src/main/java/com/whop/api/resources/externalaccounts/resources/AsyncRawResourcesClient.java
+src/main/java/com/whop/api/resources/externalaccounts/resources/AsyncResourcesClient.java
+src/main/java/com/whop/api/resources/externalaccounts/resources/RawResourcesClient.java
+src/main/java/com/whop/api/resources/externalaccounts/resources/ResourcesClient.java
+src/main/java/com/whop/api/resources/externalaccounts/resources/requests/ListResourcesRequest.java
+src/main/java/com/whop/api/resources/externalaccounts/resources/types/ListResourcesRequestType.java
+src/main/java/com/whop/api/resources/externalaccounts/resources/types/ListResourcesResponse.java
 src/main/java/com/whop/api/resources/externalaccounts/types/ConnectExternalAccountsRequestPlatform.java
 src/main/java/com/whop/api/resources/externalaccounts/types/ConnectExternalAccountsResponse.java
 src/main/java/com/whop/api/resources/externalaccounts/types/CreateExternalAccountsRequestBody.java
@@ -1800,6 +1807,8 @@ src/main/java/com/whop/api/resources/members/types/PostMemberCreatedPayloadType.
 src/main/java/com/whop/api/resources/members/types/PostMemberUpdatedPayload.java
 src/main/java/com/whop/api/resources/members/types/PostMemberUpdatedPayloadApiVersion.java
 src/main/java/com/whop/api/resources/members/types/PostMemberUpdatedPayloadType.java
+src/main/java/com/whop/api/resources/members/types/UpdateMembersRequestExternalResourcesItem.java
+src/main/java/com/whop/api/resources/members/types/UpdateMembersRequestExternalResourcesItemType.java
 src/main/java/com/whop/api/resources/members/types/UpdateMembersRequestMetadataValue.java
 src/main/java/com/whop/api/resources/members/types/UpdateMembersRequestUnsubscribeStatus.java
 src/main/java/com/whop/api/resources/memberships/AsyncMembershipsClient.java
@@ -4125,6 +4134,8 @@ src/main/java/com/whop/api/types/ExternalAccountConnectionStatus.java
 src/main/java/com/whop/api/types/ExternalAccountParent.java
 src/main/java/com/whop/api/types/ExternalAccountParentPlatform.java
 src/main/java/com/whop/api/types/ExternalAccountPlatform.java
+src/main/java/com/whop/api/types/ExternalAccountResource.java
+src/main/java/com/whop/api/types/ExternalAccountResourceType.java
 src/main/java/com/whop/api/types/ExternalMessageEmail.java
 src/main/java/com/whop/api/types/ExternalMessageEmailObject.java
 src/main/java/com/whop/api/types/ExternalMessageEmailStatus.java
@@ -4327,6 +4338,8 @@ src/main/java/com/whop/api/types/MediaAssetStatus.java
 src/main/java/com/whop/api/types/MediaAssetsAdVideo.java
 src/main/java/com/whop/api/types/Member.java
 src/main/java/com/whop/api/types/MemberAccessLevel.java
+src/main/java/com/whop/api/types/MemberExternalResource.java
+src/main/java/com/whop/api/types/MemberExternalResourceType.java
 src/main/java/com/whop/api/types/MemberLastActivity.java
 src/main/java/com/whop/api/types/MemberLastActivityEvent.java
 src/main/java/com/whop/api/types/MemberLastActivityEventEventName.java

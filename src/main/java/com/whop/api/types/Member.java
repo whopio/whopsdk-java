@@ -16,6 +16,7 @@ import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -37,6 +38,8 @@ public final class Member {
     private final Optional<UserEarningsAmount> earningsUsd;
 
     private final Optional<String> email;
+
+    private final Optional<List<MemberExternalResource>> externalResources;
 
     private final String id;
 
@@ -78,6 +81,7 @@ public final class Member {
             String displayName,
             Optional<UserEarningsAmount> earningsUsd,
             Optional<String> email,
+            Optional<List<MemberExternalResource>> externalResources,
             String id,
             String joinedAt,
             Optional<String> lastAccessedAt,
@@ -101,6 +105,7 @@ public final class Member {
         this.displayName = displayName;
         this.earningsUsd = earningsUsd;
         this.email = email;
+        this.externalResources = externalResources;
         this.id = id;
         this.joinedAt = joinedAt;
         this.lastAccessedAt = lastAccessedAt;
@@ -182,6 +187,14 @@ public final class Member {
             return Optional.empty();
         }
         return email;
+    }
+
+    @JsonIgnore
+    public Optional<List<MemberExternalResource>> getExternalResources() {
+        if (externalResources == null) {
+            return Optional.empty();
+        }
+        return externalResources;
     }
 
     /**
@@ -353,6 +366,12 @@ public final class Member {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("external_resources")
+    private Optional<List<MemberExternalResource>> _getExternalResources() {
+        return externalResources;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("last_accessed_at")
     private Optional<String> _getLastAccessedAt() {
         return lastAccessedAt;
@@ -431,6 +450,7 @@ public final class Member {
                 && displayName.equals(other.displayName)
                 && earningsUsd.equals(other.earningsUsd)
                 && email.equals(other.email)
+                && externalResources.equals(other.externalResources)
                 && id.equals(other.id)
                 && joinedAt.equals(other.joinedAt)
                 && lastAccessedAt.equals(other.lastAccessedAt)
@@ -458,6 +478,7 @@ public final class Member {
                 this.displayName,
                 this.earningsUsd,
                 this.email,
+                this.externalResources,
                 this.id,
                 this.joinedAt,
                 this.lastAccessedAt,
@@ -582,6 +603,12 @@ public final class Member {
         _FinalStage email(String email);
 
         _FinalStage email(Nullable<String> email);
+
+        _FinalStage externalResources(Optional<List<MemberExternalResource>> externalResources);
+
+        _FinalStage externalResources(List<MemberExternalResource> externalResources);
+
+        _FinalStage externalResources(Nullable<List<MemberExternalResource>> externalResources);
 
         /**
          * <p>When the member last opened the account's content, as an ISO 8601 timestamp. <code>null</code> if they never have.</p>
@@ -724,6 +751,8 @@ public final class Member {
 
         private Optional<String> lastAccessedAt = Optional.empty();
 
+        private Optional<List<MemberExternalResource>> externalResources = Optional.empty();
+
         private Optional<String> email = Optional.empty();
 
         private Optional<UserEarningsAmount> earningsUsd = Optional.empty();
@@ -743,6 +772,7 @@ public final class Member {
             displayName(other.getDisplayName());
             earningsUsd(other.getEarningsUsd());
             email(other.getEmail());
+            externalResources(other.getExternalResources());
             id(other.getId());
             joinedAt(other.getJoinedAt());
             lastAccessedAt(other.getLastAccessedAt());
@@ -1220,6 +1250,31 @@ public final class Member {
             return this;
         }
 
+        @java.lang.Override
+        public _FinalStage externalResources(Nullable<List<MemberExternalResource>> externalResources) {
+            if (externalResources.isNull()) {
+                this.externalResources = null;
+            } else if (externalResources.isEmpty()) {
+                this.externalResources = Optional.empty();
+            } else {
+                this.externalResources = Optional.of(externalResources.get());
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage externalResources(List<MemberExternalResource> externalResources) {
+            this.externalResources = Optional.ofNullable(externalResources);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "external_resources", nulls = Nulls.SKIP)
+        public _FinalStage externalResources(Optional<List<MemberExternalResource>> externalResources) {
+            this.externalResources = externalResources;
+            return this;
+        }
+
         /**
          * <p>The user's email address. <code>null</code> without <code>member:email:read</code> on the account, when the buyer is another business, or when the user has no assigned email.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
@@ -1338,6 +1393,7 @@ public final class Member {
                     displayName,
                     earningsUsd,
                     email,
+                    externalResources,
                     id,
                     joinedAt,
                     lastAccessedAt,
@@ -1365,6 +1421,7 @@ public final class Member {
                     || key.equalsIgnoreCase("display_name")
                     || key.equalsIgnoreCase("earnings_usd")
                     || key.equalsIgnoreCase("email")
+                    || key.equalsIgnoreCase("external_resources")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("joined_at")
                     || key.equalsIgnoreCase("last_accessed_at")

@@ -5,24 +5,30 @@ package com.whop.api.resources.externalaccounts;
 
 import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
+import com.whop.api.core.Suppliers;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.externalaccounts.requests.ConnectExternalAccountsRequest;
 import com.whop.api.resources.externalaccounts.requests.DeleteExternalAccountsRequest;
 import com.whop.api.resources.externalaccounts.requests.ListExternalAccountsRequest;
 import com.whop.api.resources.externalaccounts.requests.RefreshExternalAccountsRequest;
+import com.whop.api.resources.externalaccounts.resources.ResourcesClient;
 import com.whop.api.resources.externalaccounts.types.ConnectExternalAccountsResponse;
 import com.whop.api.resources.externalaccounts.types.CreateExternalAccountsRequestBody;
 import com.whop.api.resources.externalaccounts.types.DeleteExternalAccountsResponse;
 import com.whop.api.types.ExternalAccount;
+import java.util.function.Supplier;
 
 public class ExternalAccountsClient {
     protected final ClientOptions clientOptions;
 
     private final RawExternalAccountsClient rawClient;
 
+    protected final Supplier<ResourcesClient> resourcesClient;
+
     public ExternalAccountsClient(ClientOptions clientOptions) {
         this.clientOptions = clientOptions;
         this.rawClient = new RawExternalAccountsClient(clientOptions);
+        this.resourcesClient = Suppliers.memoize(() -> new ResourcesClient(clientOptions));
     }
 
     /**
@@ -145,5 +151,9 @@ public class ExternalAccountsClient {
      */
     public ExternalAccount refresh(String id, RefreshExternalAccountsRequest request, RequestOptions requestOptions) {
         return this.rawClient.refresh(id, request, requestOptions).body();
+    }
+
+    public ResourcesClient resources() {
+        return this.resourcesClient.get();
     }
 }

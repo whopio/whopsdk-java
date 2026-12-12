@@ -27,6 +27,9 @@ public final class ConnectSocialAccountsRequestPlatform {
     public static final ConnectSocialAccountsRequestPlatform STRIPE =
             new ConnectSocialAccountsRequestPlatform(Value.STRIPE, "stripe");
 
+    public static final ConnectSocialAccountsRequestPlatform SLACK =
+            new ConnectSocialAccountsRequestPlatform(Value.SLACK, "slack");
+
     private final Value value;
 
     private final String string;
@@ -74,6 +77,8 @@ public final class ConnectSocialAccountsRequestPlatform {
                 return visitor.visitTiktok();
             case STRIPE:
                 return visitor.visitStripe();
+            case SLACK:
+                return visitor.visitSlack();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -97,6 +102,8 @@ public final class ConnectSocialAccountsRequestPlatform {
                 return TIKTOK;
             case "stripe":
                 return STRIPE;
+            case "slack":
+                return SLACK;
             default:
                 return new ConnectSocialAccountsRequestPlatform(Value.UNKNOWN, value);
         }
@@ -117,6 +124,8 @@ public final class ConnectSocialAccountsRequestPlatform {
 
         SQUARE,
 
+        SLACK,
+
         UNKNOWN
     }
 
@@ -134,6 +143,8 @@ public final class ConnectSocialAccountsRequestPlatform {
         T visitStripe();
 
         T visitSquare();
+
+        T visitSlack();
 
         T visitUnknown(String unknownType);
     }

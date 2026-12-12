@@ -15,9 +15,11 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.resources.members.types.UpdateMembersRequestExternalResourcesItem;
 import com.whop.api.resources.members.types.UpdateMembersRequestMetadataValue;
 import com.whop.api.resources.members.types.UpdateMembersRequestUnsubscribeStatus;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -25,6 +27,8 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = UpdateMembersRequest.Builder.class)
 public final class UpdateMembersRequest {
+    private final Optional<List<UpdateMembersRequestExternalResourcesItem>> externalResources;
+
     private final Optional<Map<String, Optional<UpdateMembersRequestMetadataValue>>> metadata;
 
     private final Optional<String> name;
@@ -34,14 +38,24 @@ public final class UpdateMembersRequest {
     private final Map<String, Object> additionalProperties;
 
     private UpdateMembersRequest(
+            Optional<List<UpdateMembersRequestExternalResourcesItem>> externalResources,
             Optional<Map<String, Optional<UpdateMembersRequestMetadataValue>>> metadata,
             Optional<String> name,
             Optional<UpdateMembersRequestUnsubscribeStatus> unsubscribeStatus,
             Map<String, Object> additionalProperties) {
+        this.externalResources = externalResources;
         this.metadata = metadata;
         this.name = name;
         this.unsubscribeStatus = unsubscribeStatus;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return What's linked to this customer on other platforms. Replaces the list, and <code>[]</code> unlinks everything. A customer can have one <code>chat</code>, a Slack channel shared with the customer's Slack workspace, linked through your own Slack account so replies post as you. An entry another teammate linked must come back unchanged. List the channels with <code>GET /external_accounts/{id}/resources</code>. Requires <code>member:manage</code>.
+     */
+    @JsonProperty("external_resources")
+    public Optional<List<UpdateMembersRequestExternalResourcesItem>> getExternalResources() {
+        return externalResources;
     }
 
     /**
@@ -107,14 +121,15 @@ public final class UpdateMembersRequest {
     }
 
     private boolean equalTo(UpdateMembersRequest other) {
-        return metadata.equals(other.metadata)
+        return externalResources.equals(other.externalResources)
+                && metadata.equals(other.metadata)
                 && name.equals(other.name)
                 && unsubscribeStatus.equals(other.unsubscribeStatus);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.metadata, this.name, this.unsubscribeStatus);
+        return Objects.hash(this.externalResources, this.metadata, this.name, this.unsubscribeStatus);
     }
 
     @java.lang.Override
@@ -128,6 +143,8 @@ public final class UpdateMembersRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<List<UpdateMembersRequestExternalResourcesItem>> externalResources = Optional.empty();
+
         private Optional<Map<String, Optional<UpdateMembersRequestMetadataValue>>> metadata = Optional.empty();
 
         private Optional<String> name = Optional.empty();
@@ -139,9 +156,24 @@ public final class UpdateMembersRequest {
         private Builder() {}
 
         public Builder from(UpdateMembersRequest other) {
+            externalResources(other.getExternalResources());
             metadata(other.getMetadata());
             name(other.getName());
             unsubscribeStatus(other.getUnsubscribeStatus());
+            return this;
+        }
+
+        /**
+         * <p>What's linked to this customer on other platforms. Replaces the list, and <code>[]</code> unlinks everything. A customer can have one <code>chat</code>, a Slack channel shared with the customer's Slack workspace, linked through your own Slack account so replies post as you. An entry another teammate linked must come back unchanged. List the channels with <code>GET /external_accounts/{id}/resources</code>. Requires <code>member:manage</code>.</p>
+         */
+        @JsonSetter(value = "external_resources", nulls = Nulls.SKIP)
+        public Builder externalResources(Optional<List<UpdateMembersRequestExternalResourcesItem>> externalResources) {
+            this.externalResources = externalResources;
+            return this;
+        }
+
+        public Builder externalResources(List<UpdateMembersRequestExternalResourcesItem> externalResources) {
+            this.externalResources = Optional.ofNullable(externalResources);
             return this;
         }
 
@@ -221,12 +253,13 @@ public final class UpdateMembersRequest {
         }
 
         public UpdateMembersRequest build() {
-            return new UpdateMembersRequest(metadata, name, unsubscribeStatus, additionalProperties);
+            return new UpdateMembersRequest(externalResources, metadata, name, unsubscribeStatus, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("metadata")
+            if (key.equalsIgnoreCase("external_resources")
+                    || key.equalsIgnoreCase("metadata")
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("unsubscribe_status")) {
                 return;

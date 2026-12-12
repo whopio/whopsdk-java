@@ -28,6 +28,9 @@ public final class ConnectExternalAccountsRequestPlatform {
     public static final ConnectExternalAccountsRequestPlatform STRIPE =
             new ConnectExternalAccountsRequestPlatform(Value.STRIPE, "stripe");
 
+    public static final ConnectExternalAccountsRequestPlatform SLACK =
+            new ConnectExternalAccountsRequestPlatform(Value.SLACK, "slack");
+
     private final Value value;
 
     private final String string;
@@ -75,6 +78,8 @@ public final class ConnectExternalAccountsRequestPlatform {
                 return visitor.visitTiktok();
             case STRIPE:
                 return visitor.visitStripe();
+            case SLACK:
+                return visitor.visitSlack();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -98,6 +103,8 @@ public final class ConnectExternalAccountsRequestPlatform {
                 return TIKTOK;
             case "stripe":
                 return STRIPE;
+            case "slack":
+                return SLACK;
             default:
                 return new ConnectExternalAccountsRequestPlatform(Value.UNKNOWN, value);
         }
@@ -118,6 +125,8 @@ public final class ConnectExternalAccountsRequestPlatform {
 
         SQUARE,
 
+        SLACK,
+
         UNKNOWN
     }
 
@@ -135,6 +144,8 @@ public final class ConnectExternalAccountsRequestPlatform {
         T visitStripe();
 
         T visitSquare();
+
+        T visitSlack();
 
         T visitUnknown(String unknownType);
     }
