@@ -43,6 +43,9 @@ public final class RecommendedActionType {
     public static final RecommendedActionType ADD_LEAD_CAPTURE =
             new RecommendedActionType(Value.ADD_LEAD_CAPTURE, "add_lead_capture");
 
+    public static final RecommendedActionType IMPROVE_SITE_SPEED =
+            new RecommendedActionType(Value.IMPROVE_SITE_SPEED, "improve_site_speed");
+
     public static final RecommendedActionType IMPROVE_SEO = new RecommendedActionType(Value.IMPROVE_SEO, "improve_seo");
 
     public static final RecommendedActionType CREATE_MESSAGE_AUTOMATION =
@@ -114,6 +117,8 @@ public final class RecommendedActionType {
                 return visitor.visitCreateAndLaunchAdCampaign();
             case ADD_LEAD_CAPTURE:
                 return visitor.visitAddLeadCapture();
+            case IMPROVE_SITE_SPEED:
+                return visitor.visitImproveSiteSpeed();
             case IMPROVE_SEO:
                 return visitor.visitImproveSeo();
             case CREATE_MESSAGE_AUTOMATION:
@@ -157,6 +162,8 @@ public final class RecommendedActionType {
                 return CREATE_AND_LAUNCH_AD_CAMPAIGN;
             case "add_lead_capture":
                 return ADD_LEAD_CAPTURE;
+            case "improve_site_speed":
+                return IMPROVE_SITE_SPEED;
             case "improve_seo":
                 return IMPROVE_SEO;
             case "create_message_automation":
@@ -190,6 +197,8 @@ public final class RecommendedActionType {
         FIX_BROKEN_WEBSITE,
 
         IMPROVE_SEO,
+
+        IMPROVE_SITE_SPEED,
 
         CREATE_WEBSITE,
 
@@ -228,6 +237,8 @@ public final class RecommendedActionType {
         T visitFixBrokenWebsite();
 
         T visitImproveSeo();
+
+        T visitImproveSiteSpeed();
 
         T visitCreateWebsite();
 
