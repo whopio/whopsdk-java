@@ -125,6 +125,8 @@ public final class PermissionAction {
     public static final PermissionAction AD_CAMPAIGN_CREATE =
             new PermissionAction(Value.AD_CAMPAIGN_CREATE, "ad_campaign:create");
 
+    public static final PermissionAction ARTICLE_DELETE = new PermissionAction(Value.ARTICLE_DELETE, "article:delete");
+
     public static final PermissionAction BOUNTY_UPDATE = new PermissionAction(Value.BOUNTY_UPDATE, "bounty:update");
 
     public static final PermissionAction PAYMENT_SETUP_INTENT_MANAGE =
@@ -399,6 +401,8 @@ public final class PermissionAction {
 
     public static final PermissionAction INVOICE_UPDATE = new PermissionAction(Value.INVOICE_UPDATE, "invoice:update");
 
+    public static final PermissionAction ARTICLE_READ = new PermissionAction(Value.ARTICLE_READ, "article:read");
+
     public static final PermissionAction CONTENT_REWARDS_BASIC_EXPORT =
             new PermissionAction(Value.CONTENT_REWARDS_BASIC_EXPORT, "content_rewards:basic:export");
 
@@ -548,6 +552,8 @@ public final class PermissionAction {
             new PermissionAction(Value.LEAD_BASIC_EXPORT, "lead:basic:export");
 
     public static final PermissionAction AI_CHAT_UPDATE = new PermissionAction(Value.AI_CHAT_UPDATE, "ai_chat:update");
+
+    public static final PermissionAction ARTICLE_UPDATE = new PermissionAction(Value.ARTICLE_UPDATE, "article:update");
 
     public static final PermissionAction STATS_READ = new PermissionAction(Value.STATS_READ, "stats:read");
 
@@ -810,6 +816,8 @@ public final class PermissionAction {
     public static final PermissionAction MEMBERSHIP_TRANSFER =
             new PermissionAction(Value.MEMBERSHIP_TRANSFER, "membership:transfer");
 
+    public static final PermissionAction ARTICLE_CREATE = new PermissionAction(Value.ARTICLE_CREATE, "article:create");
+
     public static final PermissionAction AD_PIXEL_MANAGE =
             new PermissionAction(Value.AD_PIXEL_MANAGE, "ad_pixel:manage");
 
@@ -993,6 +1001,8 @@ public final class PermissionAction {
                 return visitor.visitWebhookReceiveAppPayments();
             case AD_CAMPAIGN_CREATE:
                 return visitor.visitAdCampaignCreate();
+            case ARTICLE_DELETE:
+                return visitor.visitArticleDelete();
             case BOUNTY_UPDATE:
                 return visitor.visitBountyUpdate();
             case PAYMENT_SETUP_INTENT_MANAGE:
@@ -1187,6 +1197,8 @@ public final class PermissionAction {
                 return visitor.visitLeadManage();
             case INVOICE_UPDATE:
                 return visitor.visitInvoiceUpdate();
+            case ARTICLE_READ:
+                return visitor.visitArticleRead();
             case CONTENT_REWARDS_BASIC_EXPORT:
                 return visitor.visitContentRewardsBasicExport();
             case PLAN_UPDATE:
@@ -1291,6 +1303,8 @@ public final class PermissionAction {
                 return visitor.visitLeadBasicExport();
             case AI_CHAT_UPDATE:
                 return visitor.visitAiChatUpdate();
+            case ARTICLE_UPDATE:
+                return visitor.visitArticleUpdate();
             case STATS_READ:
                 return visitor.visitStatsRead();
             case AI_CHAT_READ:
@@ -1471,6 +1485,8 @@ public final class PermissionAction {
                 return visitor.visitForumRead();
             case MEMBERSHIP_TRANSFER:
                 return visitor.visitMembershipTransfer();
+            case ARTICLE_CREATE:
+                return visitor.visitArticleCreate();
             case AD_PIXEL_MANAGE:
                 return visitor.visitAdPixelManage();
             case USER_MAILING_ADDRESSES_READ:
@@ -1610,6 +1626,8 @@ public final class PermissionAction {
                 return WEBHOOK_RECEIVE_APP_PAYMENTS;
             case "ad_campaign:create":
                 return AD_CAMPAIGN_CREATE;
+            case "article:delete":
+                return ARTICLE_DELETE;
             case "bounty:update":
                 return BOUNTY_UPDATE;
             case "payment:setup_intent:manage":
@@ -1804,6 +1822,8 @@ public final class PermissionAction {
                 return LEAD_MANAGE;
             case "invoice:update":
                 return INVOICE_UPDATE;
+            case "article:read":
+                return ARTICLE_READ;
             case "content_rewards:basic:export":
                 return CONTENT_REWARDS_BASIC_EXPORT;
             case "plan:update":
@@ -1908,6 +1928,8 @@ public final class PermissionAction {
                 return LEAD_BASIC_EXPORT;
             case "ai_chat:update":
                 return AI_CHAT_UPDATE;
+            case "article:update":
+                return ARTICLE_UPDATE;
             case "stats:read":
                 return STATS_READ;
             case "ai_chat:read":
@@ -2088,6 +2110,8 @@ public final class PermissionAction {
                 return FORUM_READ;
             case "membership:transfer":
                 return MEMBERSHIP_TRANSFER;
+            case "article:create":
+                return ARTICLE_CREATE;
             case "ad_pixel:manage":
                 return AD_PIXEL_MANAGE;
             case "user:mailing_addresses:read":
@@ -2205,6 +2229,14 @@ public final class PermissionAction {
         APP_AUTHORIZATION_READ,
 
         APP_AUTHORIZATION_UPDATE,
+
+        ARTICLE_CREATE,
+
+        ARTICLE_DELETE,
+
+        ARTICLE_READ,
+
+        ARTICLE_UPDATE,
 
         AUDIENCE_BASIC_READ,
 
@@ -2817,6 +2849,14 @@ public final class PermissionAction {
         T visitAppAuthorizationRead();
 
         T visitAppAuthorizationUpdate();
+
+        T visitArticleCreate();
+
+        T visitArticleDelete();
+
+        T visitArticleRead();
+
+        T visitArticleUpdate();
 
         T visitAudienceBasicRead();
 

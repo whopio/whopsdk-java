@@ -19,6 +19,7 @@ import com.whop.api.resources.apilogs.ApiLogsClient;
 import com.whop.api.resources.appbuilds.AppBuildsClient;
 import com.whop.api.resources.appinstallations.AppInstallationsClient;
 import com.whop.api.resources.apps.AppsClient;
+import com.whop.api.resources.articles.ArticlesClient;
 import com.whop.api.resources.audiences.AudiencesClient;
 import com.whop.api.resources.authorizedusers.AuthorizedUsersClient;
 import com.whop.api.resources.automationenrollments.AutomationEnrollmentsClient;
@@ -139,6 +140,8 @@ public class WhopApiClient implements AutoCloseable {
     protected final Supplier<AppInstallationsClient> appInstallationsClient;
 
     protected final Supplier<AppsClient> appsClient;
+
+    protected final Supplier<ArticlesClient> articlesClient;
 
     protected final Supplier<AudiencesClient> audiencesClient;
 
@@ -332,6 +335,7 @@ public class WhopApiClient implements AutoCloseable {
         this.appBuildsClient = Suppliers.memoize(() -> new AppBuildsClient(clientOptions));
         this.appInstallationsClient = Suppliers.memoize(() -> new AppInstallationsClient(clientOptions));
         this.appsClient = Suppliers.memoize(() -> new AppsClient(clientOptions));
+        this.articlesClient = Suppliers.memoize(() -> new ArticlesClient(clientOptions));
         this.audiencesClient = Suppliers.memoize(() -> new AudiencesClient(clientOptions));
         this.authorizedUsersClient = Suppliers.memoize(() -> new AuthorizedUsersClient(clientOptions));
         this.automationEnrollmentsClient = Suppliers.memoize(() -> new AutomationEnrollmentsClient(clientOptions));
@@ -478,6 +482,10 @@ public class WhopApiClient implements AutoCloseable {
 
     public AppsClient apps() {
         return this.appsClient.get();
+    }
+
+    public ArticlesClient articles() {
+        return this.articlesClient.get();
     }
 
     public AudiencesClient audiences() {

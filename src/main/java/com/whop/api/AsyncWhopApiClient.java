@@ -19,6 +19,7 @@ import com.whop.api.resources.apilogs.AsyncApiLogsClient;
 import com.whop.api.resources.appbuilds.AsyncAppBuildsClient;
 import com.whop.api.resources.appinstallations.AsyncAppInstallationsClient;
 import com.whop.api.resources.apps.AsyncAppsClient;
+import com.whop.api.resources.articles.AsyncArticlesClient;
 import com.whop.api.resources.audiences.AsyncAudiencesClient;
 import com.whop.api.resources.authorizedusers.AsyncAuthorizedUsersClient;
 import com.whop.api.resources.automationenrollments.AsyncAutomationEnrollmentsClient;
@@ -139,6 +140,8 @@ public class AsyncWhopApiClient implements AutoCloseable {
     protected final Supplier<AsyncAppInstallationsClient> appInstallationsClient;
 
     protected final Supplier<AsyncAppsClient> appsClient;
+
+    protected final Supplier<AsyncArticlesClient> articlesClient;
 
     protected final Supplier<AsyncAudiencesClient> audiencesClient;
 
@@ -332,6 +335,7 @@ public class AsyncWhopApiClient implements AutoCloseable {
         this.appBuildsClient = Suppliers.memoize(() -> new AsyncAppBuildsClient(clientOptions));
         this.appInstallationsClient = Suppliers.memoize(() -> new AsyncAppInstallationsClient(clientOptions));
         this.appsClient = Suppliers.memoize(() -> new AsyncAppsClient(clientOptions));
+        this.articlesClient = Suppliers.memoize(() -> new AsyncArticlesClient(clientOptions));
         this.audiencesClient = Suppliers.memoize(() -> new AsyncAudiencesClient(clientOptions));
         this.authorizedUsersClient = Suppliers.memoize(() -> new AsyncAuthorizedUsersClient(clientOptions));
         this.automationEnrollmentsClient = Suppliers.memoize(() -> new AsyncAutomationEnrollmentsClient(clientOptions));
@@ -480,6 +484,10 @@ public class AsyncWhopApiClient implements AutoCloseable {
 
     public AsyncAppsClient apps() {
         return this.appsClient.get();
+    }
+
+    public AsyncArticlesClient articles() {
+        return this.articlesClient.get();
     }
 
     public AsyncAudiencesClient audiences() {
