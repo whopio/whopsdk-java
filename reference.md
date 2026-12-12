@@ -232,7 +232,7 @@ client.accountLinks().create(
 <dl>
 <dd>
 
-**useCase:** `AccountLinkUseCases` — The purpose of the account link, such as hosted payouts portal or hosted KYC onboarding.
+**useCase:** `AccountLinkUseCases` — The purpose of the account link, such as the hosted payouts portal, the hosted cards portal or hosted KYC onboarding.
     
 </dd>
 </dl>

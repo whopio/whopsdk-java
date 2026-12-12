@@ -68,7 +68,7 @@ public final class CreateAccountLinksRequest {
     }
 
     /**
-     * @return The purpose of the account link, such as hosted payouts portal or hosted KYC onboarding.
+     * @return The purpose of the account link, such as the hosted payouts portal, the hosted cards portal or hosted KYC onboarding.
      */
     @JsonProperty("use_case")
     public AccountLinkUseCases getUseCase() {
@@ -132,7 +132,7 @@ public final class CreateAccountLinksRequest {
 
     public interface UseCaseStage {
         /**
-         * <p>The purpose of the account link, such as hosted payouts portal or hosted KYC onboarding.</p>
+         * <p>The purpose of the account link, such as the hosted payouts portal, the hosted cards portal or hosted KYC onboarding.</p>
          */
         _FinalStage useCase(@NotNull AccountLinkUseCases useCase);
     }
@@ -203,7 +203,7 @@ public final class CreateAccountLinksRequest {
         }
 
         /**
-         * <p>The purpose of the account link, such as hosted payouts portal or hosted KYC onboarding.</p>
+         * <p>The purpose of the account link, such as the hosted payouts portal, the hosted cards portal or hosted KYC onboarding.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

@@ -7,6 +7,8 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class AccountLinkUseCases {
+    public static final AccountLinkUseCases CARDS_PORTAL = new AccountLinkUseCases(Value.CARDS_PORTAL, "cards_portal");
+
     public static final AccountLinkUseCases ACCOUNT_ONBOARDING =
             new AccountLinkUseCases(Value.ACCOUNT_ONBOARDING, "account_onboarding");
 
@@ -45,6 +47,8 @@ public final class AccountLinkUseCases {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case CARDS_PORTAL:
+                return visitor.visitCardsPortal();
             case ACCOUNT_ONBOARDING:
                 return visitor.visitAccountOnboarding();
             case PAYOUTS_PORTAL:
@@ -58,6 +62,8 @@ public final class AccountLinkUseCases {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static AccountLinkUseCases valueOf(String value) {
         switch (value) {
+            case "cards_portal":
+                return CARDS_PORTAL;
             case "account_onboarding":
                 return ACCOUNT_ONBOARDING;
             case "payouts_portal":
@@ -72,6 +78,8 @@ public final class AccountLinkUseCases {
 
         PAYOUTS_PORTAL,
 
+        CARDS_PORTAL,
+
         UNKNOWN
     }
 
@@ -79,6 +87,8 @@ public final class AccountLinkUseCases {
         T visitAccountOnboarding();
 
         T visitPayoutsPortal();
+
+        T visitCardsPortal();
 
         T visitUnknown(String unknownType);
     }
