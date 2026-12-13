@@ -40,7 +40,7 @@ public final class CancelMembershipsRequest {
     }
 
     /**
-     * @return Deprecated: send <code>cancel_at_period_end</code> to <code>PATCH /memberships/:id</code> instead. <code>true</code> stops auto-renewal and keeps access until the current billing period ends. Omit or <code>false</code> revokes access immediately.
+     * @return Deprecated. Use <code>PATCH /memberships/{id}</code> to schedule a cancellation. On this endpoint, <code>true</code> cancels at period end unless the membership is past due. Past-due memberships end immediately. Omitting this field or sending <code>false</code> ends access immediately.
      */
     @JsonProperty("cancel_at_period_end")
     public Optional<Boolean> getCancelAtPeriodEnd() {
@@ -114,7 +114,7 @@ public final class CancelMembershipsRequest {
         }
 
         /**
-         * <p>Deprecated: send <code>cancel_at_period_end</code> to <code>PATCH /memberships/:id</code> instead. <code>true</code> stops auto-renewal and keeps access until the current billing period ends. Omit or <code>false</code> revokes access immediately.</p>
+         * <p>Deprecated. Use <code>PATCH /memberships/{id}</code> to schedule a cancellation. On this endpoint, <code>true</code> cancels at period end unless the membership is past due. Past-due memberships end immediately. Omitting this field or sending <code>false</code> ends access immediately.</p>
          */
         @JsonSetter(value = "cancel_at_period_end", nulls = Nulls.SKIP)
         public Builder cancelAtPeriodEnd(Optional<Boolean> cancelAtPeriodEnd) {

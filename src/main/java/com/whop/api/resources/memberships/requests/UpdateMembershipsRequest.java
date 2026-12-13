@@ -72,7 +72,7 @@ public final class UpdateMembershipsRequest {
     }
 
     /**
-     * @return <code>true</code> cancels at the end of the current billing period (the customer keeps access until then); <code>false</code> reverses a pending cancellation.
+     * @return Set to <code>true</code> to end access at the end of the billing period. Past-due memberships end immediately. Set to <code>false</code> with <code>member:manage</code> to undo a period-end cancellation. This keeps any separate <code>cancels_at</code> date.
      */
     @JsonProperty("cancel_at_period_end")
     public Optional<Boolean> getCancelAtPeriodEnd() {
@@ -238,7 +238,7 @@ public final class UpdateMembershipsRequest {
         }
 
         /**
-         * <p><code>true</code> cancels at the end of the current billing period (the customer keeps access until then); <code>false</code> reverses a pending cancellation.</p>
+         * <p>Set to <code>true</code> to end access at the end of the billing period. Past-due memberships end immediately. Set to <code>false</code> with <code>member:manage</code> to undo a period-end cancellation. This keeps any separate <code>cancels_at</code> date.</p>
          */
         @JsonSetter(value = "cancel_at_period_end", nulls = Nulls.SKIP)
         public Builder cancelAtPeriodEnd(Optional<Boolean> cancelAtPeriodEnd) {
