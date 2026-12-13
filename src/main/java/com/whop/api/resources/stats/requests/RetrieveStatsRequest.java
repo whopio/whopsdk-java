@@ -546,7 +546,7 @@ public final class RetrieveStatsRequest {
     }
 
     /**
-     * @return Filter the events metric to one tracked event name, for example pixel.page or pixel.custom. Pair with breakdown_by=event_name to split by event.
+     * @return Filter <code>traffic_events</code> by event name, such as <code>pixel.page</code> or <code>pixel.custom</code>. Use <code>breakdown_by=event_name</code> to split by event.
      */
     @JsonProperty("event_name")
     public Optional<String> getEventName() {
@@ -554,7 +554,7 @@ public final class RetrieveStatsRequest {
     }
 
     /**
-     * @return Filter the events metric to a canonical group of events: page_view (pixel page views plus whop.com store views), checkout_start (hosted and embedded checkout views), or other. Pair with breakdown_by=event_type to split by group.
+     * @return Filter <code>traffic_events</code> by group. <code>page_view</code> counts pixel page views and whop.com store views. <code>checkout_start</code> counts hosted and embedded checkout views. <code>other</code> counts the remaining events. Use <code>breakdown_by=event_type</code> to split by group.
      */
     @JsonProperty("event_type")
     public Optional<RetrieveStatsRequestEventType> getEventType() {
@@ -562,7 +562,7 @@ public final class RetrieveStatsRequest {
     }
 
     /**
-     * @return Filter the events metric to one merchant-defined custom event name. Only valid alongside event_name=pixel.custom. Pair with breakdown_by=custom_name to split custom events by name.
+     * @return Filter <code>traffic_events</code> by custom event name. Requires <code>event_name=pixel.custom</code>. Use <code>breakdown_by=custom_name</code> to split by name.
      */
     @JsonProperty("custom_name")
     public Optional<String> getCustomName() {
@@ -1401,21 +1401,21 @@ public final class RetrieveStatsRequest {
         _FinalStage countryCode(String countryCode);
 
         /**
-         * <p>Filter the events metric to one tracked event name, for example pixel.page or pixel.custom. Pair with breakdown_by=event_name to split by event.</p>
+         * <p>Filter <code>traffic_events</code> by event name, such as <code>pixel.page</code> or <code>pixel.custom</code>. Use <code>breakdown_by=event_name</code> to split by event.</p>
          */
         _FinalStage eventName(Optional<String> eventName);
 
         _FinalStage eventName(String eventName);
 
         /**
-         * <p>Filter the events metric to a canonical group of events: page_view (pixel page views plus whop.com store views), checkout_start (hosted and embedded checkout views), or other. Pair with breakdown_by=event_type to split by group.</p>
+         * <p>Filter <code>traffic_events</code> by group. <code>page_view</code> counts pixel page views and whop.com store views. <code>checkout_start</code> counts hosted and embedded checkout views. <code>other</code> counts the remaining events. Use <code>breakdown_by=event_type</code> to split by group.</p>
          */
         _FinalStage eventType(Optional<RetrieveStatsRequestEventType> eventType);
 
         _FinalStage eventType(RetrieveStatsRequestEventType eventType);
 
         /**
-         * <p>Filter the events metric to one merchant-defined custom event name. Only valid alongside event_name=pixel.custom. Pair with breakdown_by=custom_name to split custom events by name.</p>
+         * <p>Filter <code>traffic_events</code> by custom event name. Requires <code>event_name=pixel.custom</code>. Use <code>breakdown_by=custom_name</code> to split by name.</p>
          */
         _FinalStage customName(Optional<String> customName);
 
@@ -3271,7 +3271,7 @@ public final class RetrieveStatsRequest {
         }
 
         /**
-         * <p>Filter the events metric to one merchant-defined custom event name. Only valid alongside event_name=pixel.custom. Pair with breakdown_by=custom_name to split custom events by name.</p>
+         * <p>Filter <code>traffic_events</code> by custom event name. Requires <code>event_name=pixel.custom</code>. Use <code>breakdown_by=custom_name</code> to split by name.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3281,7 +3281,7 @@ public final class RetrieveStatsRequest {
         }
 
         /**
-         * <p>Filter the events metric to one merchant-defined custom event name. Only valid alongside event_name=pixel.custom. Pair with breakdown_by=custom_name to split custom events by name.</p>
+         * <p>Filter <code>traffic_events</code> by custom event name. Requires <code>event_name=pixel.custom</code>. Use <code>breakdown_by=custom_name</code> to split by name.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "custom_name", nulls = Nulls.SKIP)
@@ -3291,7 +3291,7 @@ public final class RetrieveStatsRequest {
         }
 
         /**
-         * <p>Filter the events metric to a canonical group of events: page_view (pixel page views plus whop.com store views), checkout_start (hosted and embedded checkout views), or other. Pair with breakdown_by=event_type to split by group.</p>
+         * <p>Filter <code>traffic_events</code> by group. <code>page_view</code> counts pixel page views and whop.com store views. <code>checkout_start</code> counts hosted and embedded checkout views. <code>other</code> counts the remaining events. Use <code>breakdown_by=event_type</code> to split by group.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3301,7 +3301,7 @@ public final class RetrieveStatsRequest {
         }
 
         /**
-         * <p>Filter the events metric to a canonical group of events: page_view (pixel page views plus whop.com store views), checkout_start (hosted and embedded checkout views), or other. Pair with breakdown_by=event_type to split by group.</p>
+         * <p>Filter <code>traffic_events</code> by group. <code>page_view</code> counts pixel page views and whop.com store views. <code>checkout_start</code> counts hosted and embedded checkout views. <code>other</code> counts the remaining events. Use <code>breakdown_by=event_type</code> to split by group.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "event_type", nulls = Nulls.SKIP)
@@ -3311,7 +3311,7 @@ public final class RetrieveStatsRequest {
         }
 
         /**
-         * <p>Filter the events metric to one tracked event name, for example pixel.page or pixel.custom. Pair with breakdown_by=event_name to split by event.</p>
+         * <p>Filter <code>traffic_events</code> by event name, such as <code>pixel.page</code> or <code>pixel.custom</code>. Use <code>breakdown_by=event_name</code> to split by event.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3321,7 +3321,7 @@ public final class RetrieveStatsRequest {
         }
 
         /**
-         * <p>Filter the events metric to one tracked event name, for example pixel.page or pixel.custom. Pair with breakdown_by=event_name to split by event.</p>
+         * <p>Filter <code>traffic_events</code> by event name, such as <code>pixel.page</code> or <code>pixel.custom</code>. Use <code>breakdown_by=event_name</code> to split by event.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "event_name", nulls = Nulls.SKIP)
