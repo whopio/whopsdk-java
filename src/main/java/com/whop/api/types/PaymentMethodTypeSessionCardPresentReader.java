@@ -26,6 +26,8 @@ import org.jetbrains.annotations.NotNull;
 public final class PaymentMethodTypeSessionCardPresentReader {
     private final String locationId;
 
+    private final String merchantName;
+
     private final Optional<String> onBehalfOfAccount;
 
     private final PaymentMethodTypeSessionCardPresentReaderPlatform platform;
@@ -36,11 +38,13 @@ public final class PaymentMethodTypeSessionCardPresentReader {
 
     private PaymentMethodTypeSessionCardPresentReader(
             String locationId,
+            String merchantName,
             Optional<String> onBehalfOfAccount,
             PaymentMethodTypeSessionCardPresentReaderPlatform platform,
             String secret,
             Map<String, Object> additionalProperties) {
         this.locationId = locationId;
+        this.merchantName = merchantName;
         this.onBehalfOfAccount = onBehalfOfAccount;
         this.platform = platform;
         this.secret = secret;
@@ -53,6 +57,14 @@ public final class PaymentMethodTypeSessionCardPresentReader {
     @JsonProperty("location_id")
     public String getLocationId() {
         return locationId;
+    }
+
+    /**
+     * @return The merchant name the reader shows the buyer. It is the account's current name, or the person's name for a personal account. It is <code>Whop Tap to Pay</code> when no name is set. A test-mode session returns a fixed name. Pass it as the merchant display name when the reader connects.
+     */
+    @JsonProperty("merchant_name")
+    public String getMerchantName() {
+        return merchantName;
     }
 
     /**
@@ -102,6 +114,7 @@ public final class PaymentMethodTypeSessionCardPresentReader {
 
     private boolean equalTo(PaymentMethodTypeSessionCardPresentReader other) {
         return locationId.equals(other.locationId)
+                && merchantName.equals(other.merchantName)
                 && onBehalfOfAccount.equals(other.onBehalfOfAccount)
                 && platform.equals(other.platform)
                 && secret.equals(other.secret);
@@ -109,7 +122,7 @@ public final class PaymentMethodTypeSessionCardPresentReader {
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.locationId, this.onBehalfOfAccount, this.platform, this.secret);
+        return Objects.hash(this.locationId, this.merchantName, this.onBehalfOfAccount, this.platform, this.secret);
     }
 
     @java.lang.Override
@@ -125,9 +138,16 @@ public final class PaymentMethodTypeSessionCardPresentReader {
         /**
          * <p>The location the reader registers against. Pass it with <code>secret</code> when the reader connects. Treat the value as opaque.</p>
          */
-        PlatformStage locationId(@NotNull String locationId);
+        MerchantNameStage locationId(@NotNull String locationId);
 
         Builder from(PaymentMethodTypeSessionCardPresentReader other);
+    }
+
+    public interface MerchantNameStage {
+        /**
+         * <p>The merchant name the reader shows the buyer. It is the account's current name, or the person's name for a personal account. It is <code>Whop Tap to Pay</code> when no name is set. A test-mode session returns a fixed name. Pass it as the merchant display name when the reader connects.</p>
+         */
+        PlatformStage merchantName(@NotNull String merchantName);
     }
 
     public interface PlatformStage {
@@ -162,8 +182,11 @@ public final class PaymentMethodTypeSessionCardPresentReader {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements LocationIdStage, PlatformStage, SecretStage, _FinalStage {
+    public static final class Builder
+            implements LocationIdStage, MerchantNameStage, PlatformStage, SecretStage, _FinalStage {
         private String locationId;
+
+        private String merchantName;
 
         private PaymentMethodTypeSessionCardPresentReaderPlatform platform;
 
@@ -178,6 +201,7 @@ public final class PaymentMethodTypeSessionCardPresentReader {
         @java.lang.Override
         public Builder from(PaymentMethodTypeSessionCardPresentReader other) {
             locationId(other.getLocationId());
+            merchantName(other.getMerchantName());
             onBehalfOfAccount(other.getOnBehalfOfAccount());
             platform(other.getPlatform());
             secret(other.getSecret());
@@ -190,8 +214,19 @@ public final class PaymentMethodTypeSessionCardPresentReader {
          */
         @java.lang.Override
         @JsonSetter("location_id")
-        public PlatformStage locationId(@NotNull String locationId) {
+        public MerchantNameStage locationId(@NotNull String locationId) {
             this.locationId = Objects.requireNonNull(locationId, "locationId must not be null");
+            return this;
+        }
+
+        /**
+         * <p>The merchant name the reader shows the buyer. It is the account's current name, or the person's name for a personal account. It is <code>Whop Tap to Pay</code> when no name is set. A test-mode session returns a fixed name. Pass it as the merchant display name when the reader connects.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("merchant_name")
+        public PlatformStage merchantName(@NotNull String merchantName) {
+            this.merchantName = Objects.requireNonNull(merchantName, "merchantName must not be null");
             return this;
         }
 
@@ -256,12 +291,13 @@ public final class PaymentMethodTypeSessionCardPresentReader {
         @java.lang.Override
         public PaymentMethodTypeSessionCardPresentReader build() {
             return new PaymentMethodTypeSessionCardPresentReader(
-                    locationId, onBehalfOfAccount, platform, secret, additionalProperties);
+                    locationId, merchantName, onBehalfOfAccount, platform, secret, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("location_id")
+                    || key.equalsIgnoreCase("merchant_name")
                     || key.equalsIgnoreCase("on_behalf_of_account")
                     || key.equalsIgnoreCase("platform")
                     || key.equalsIgnoreCase("secret")) {
