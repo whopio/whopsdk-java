@@ -10,11 +10,17 @@ public final class RecommendedActionType {
     public static final RecommendedActionType OPTIMIZE_EMAIL_AUTOMATION =
             new RecommendedActionType(Value.OPTIMIZE_EMAIL_AUTOMATION, "optimize_email_automation");
 
+    public static final RecommendedActionType NURTURE_CAPTURED_LEADS =
+            new RecommendedActionType(Value.NURTURE_CAPTURED_LEADS, "nurture_captured_leads");
+
     public static final RecommendedActionType ADD_ORDER_BUMP =
             new RecommendedActionType(Value.ADD_ORDER_BUMP, "add_order_bump");
 
     public static final RecommendedActionType OPTIMIZE_MESSAGE_AUTOMATION =
             new RecommendedActionType(Value.OPTIMIZE_MESSAGE_AUTOMATION, "optimize_message_automation");
+
+    public static final RecommendedActionType CONVERT_TRIALS =
+            new RecommendedActionType(Value.CONVERT_TRIALS, "convert_trials");
 
     public static final RecommendedActionType OPTIMIZE_CHECKOUT =
             new RecommendedActionType(Value.OPTIMIZE_CHECKOUT, "optimize_checkout");
@@ -51,8 +57,17 @@ public final class RecommendedActionType {
     public static final RecommendedActionType ADD_COMPETITOR_COMPARISON =
             new RecommendedActionType(Value.ADD_COMPETITOR_COMPARISON, "add_competitor_comparison");
 
+    public static final RecommendedActionType RECOVER_FAILED_RENEWALS =
+            new RecommendedActionType(Value.RECOVER_FAILED_RENEWALS, "recover_failed_renewals");
+
     public static final RecommendedActionType CREATE_MESSAGE_AUTOMATION =
             new RecommendedActionType(Value.CREATE_MESSAGE_AUTOMATION, "create_message_automation");
+
+    public static final RecommendedActionType SAVE_CANCELLING_MEMBERS =
+            new RecommendedActionType(Value.SAVE_CANCELLING_MEMBERS, "save_cancelling_members");
+
+    public static final RecommendedActionType CROSS_SELL_AFTER_FIRST_PURCHASE =
+            new RecommendedActionType(Value.CROSS_SELL_AFTER_FIRST_PURCHASE, "cross_sell_after_first_purchase");
 
     public static final RecommendedActionType SEND_MESSAGE_BLAST =
             new RecommendedActionType(Value.SEND_MESSAGE_BLAST, "send_message_blast");
@@ -98,10 +113,14 @@ public final class RecommendedActionType {
         switch (value) {
             case OPTIMIZE_EMAIL_AUTOMATION:
                 return visitor.visitOptimizeEmailAutomation();
+            case NURTURE_CAPTURED_LEADS:
+                return visitor.visitNurtureCapturedLeads();
             case ADD_ORDER_BUMP:
                 return visitor.visitAddOrderBump();
             case OPTIMIZE_MESSAGE_AUTOMATION:
                 return visitor.visitOptimizeMessageAutomation();
+            case CONVERT_TRIALS:
+                return visitor.visitConvertTrials();
             case OPTIMIZE_CHECKOUT:
                 return visitor.visitOptimizeCheckout();
             case MAKE_CHECKOUT_ONBRAND:
@@ -126,8 +145,14 @@ public final class RecommendedActionType {
                 return visitor.visitImproveSeo();
             case ADD_COMPETITOR_COMPARISON:
                 return visitor.visitAddCompetitorComparison();
+            case RECOVER_FAILED_RENEWALS:
+                return visitor.visitRecoverFailedRenewals();
             case CREATE_MESSAGE_AUTOMATION:
                 return visitor.visitCreateMessageAutomation();
+            case SAVE_CANCELLING_MEMBERS:
+                return visitor.visitSaveCancellingMembers();
+            case CROSS_SELL_AFTER_FIRST_PURCHASE:
+                return visitor.visitCrossSellAfterFirstPurchase();
             case SEND_MESSAGE_BLAST:
                 return visitor.visitSendMessageBlast();
             case CREATE_WEBSITE:
@@ -145,10 +170,14 @@ public final class RecommendedActionType {
         switch (value) {
             case "optimize_email_automation":
                 return OPTIMIZE_EMAIL_AUTOMATION;
+            case "nurture_captured_leads":
+                return NURTURE_CAPTURED_LEADS;
             case "add_order_bump":
                 return ADD_ORDER_BUMP;
             case "optimize_message_automation":
                 return OPTIMIZE_MESSAGE_AUTOMATION;
+            case "convert_trials":
+                return CONVERT_TRIALS;
             case "optimize_checkout":
                 return OPTIMIZE_CHECKOUT;
             case "make_checkout_onbrand":
@@ -173,8 +202,14 @@ public final class RecommendedActionType {
                 return IMPROVE_SEO;
             case "add_competitor_comparison":
                 return ADD_COMPETITOR_COMPARISON;
+            case "recover_failed_renewals":
+                return RECOVER_FAILED_RENEWALS;
             case "create_message_automation":
                 return CREATE_MESSAGE_AUTOMATION;
+            case "save_cancelling_members":
+                return SAVE_CANCELLING_MEMBERS;
+            case "cross_sell_after_first_purchase":
+                return CROSS_SELL_AFTER_FIRST_PURCHASE;
             case "send_message_blast":
                 return SEND_MESSAGE_BLAST;
             case "create_website":
@@ -198,6 +233,16 @@ public final class RecommendedActionType {
         OPTIMIZE_MESSAGE_AUTOMATION,
 
         OPTIMIZE_EMAIL_AUTOMATION,
+
+        RECOVER_FAILED_RENEWALS,
+
+        CONVERT_TRIALS,
+
+        SAVE_CANCELLING_MEMBERS,
+
+        CROSS_SELL_AFTER_FIRST_PURCHASE,
+
+        NURTURE_CAPTURED_LEADS,
 
         IMPROVE_LANDING_PAGE,
 
@@ -240,6 +285,16 @@ public final class RecommendedActionType {
         T visitOptimizeMessageAutomation();
 
         T visitOptimizeEmailAutomation();
+
+        T visitRecoverFailedRenewals();
+
+        T visitConvertTrials();
+
+        T visitSaveCancellingMembers();
+
+        T visitCrossSellAfterFirstPurchase();
+
+        T visitNurtureCapturedLeads();
 
         T visitImproveLandingPage();
 
