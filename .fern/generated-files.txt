@@ -1050,6 +1050,7 @@ src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckout
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsRequestMode.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsRequestPaymentMethodConfiguration.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsRequestThreeDsLevel.java
+src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsRequestTrialEligibility.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsRequestVariant.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsRequestVariantBillingType.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsRequestVariantPaymentMethodConfiguration.java
@@ -1061,6 +1062,7 @@ src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckout
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsResponseMode.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsResponsePaymentMethodConfiguration.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsResponseThreeDsLevel.java
+src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsResponseTrialEligibility.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsResponseVariant.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsResponseVariantBillingType.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/CreateCheckoutConfigurationsResponseVariantReleaseMethod.java
@@ -1075,6 +1077,7 @@ src/main/java/com/whop/api/resources/checkoutconfigurations/types/ListCheckoutCo
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/ListCheckoutConfigurationsResponseDataItemMode.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/ListCheckoutConfigurationsResponseDataItemPaymentMethodConfiguration.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/ListCheckoutConfigurationsResponseDataItemThreeDsLevel.java
+src/main/java/com/whop/api/resources/checkoutconfigurations/types/ListCheckoutConfigurationsResponseDataItemTrialEligibility.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/ListCheckoutConfigurationsResponseDataItemVariant.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/ListCheckoutConfigurationsResponseDataItemVariantBillingType.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/ListCheckoutConfigurationsResponseDataItemVariantReleaseMethod.java
@@ -1086,6 +1089,7 @@ src/main/java/com/whop/api/resources/checkoutconfigurations/types/RetrieveChecko
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/RetrieveCheckoutConfigurationsResponseMode.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/RetrieveCheckoutConfigurationsResponsePaymentMethodConfiguration.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/RetrieveCheckoutConfigurationsResponseThreeDsLevel.java
+src/main/java/com/whop/api/resources/checkoutconfigurations/types/RetrieveCheckoutConfigurationsResponseTrialEligibility.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/RetrieveCheckoutConfigurationsResponseVariant.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/RetrieveCheckoutConfigurationsResponseVariantBillingType.java
 src/main/java/com/whop/api/resources/checkoutconfigurations/types/RetrieveCheckoutConfigurationsResponseVariantReleaseMethod.java
@@ -3872,6 +3876,7 @@ src/main/java/com/whop/api/types/CheckoutConfigurationListItemPaymentMethodConfi
 src/main/java/com/whop/api/types/CheckoutConfigurationListItemPlan.java
 src/main/java/com/whop/api/types/CheckoutConfigurationMode.java
 src/main/java/com/whop/api/types/CheckoutConfigurationThreeDsLevel.java
+src/main/java/com/whop/api/types/CheckoutConfigurationTrialEligibility.java
 src/main/java/com/whop/api/types/CheckoutConfigurationVariant.java
 src/main/java/com/whop/api/types/CheckoutConfigurationVariantBillingType.java
 src/main/java/com/whop/api/types/CheckoutConfigurationVariantReleaseMethod.java

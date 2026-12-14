@@ -366,7 +366,7 @@ public final class PlanListItem {
     }
 
     /**
-     * @return Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is <code>initial_price</code> plus the first <code>renewal_price</code>. It is <code>initial_price</code> alone while a free trial applies or the <code>subscription_starts_at</code> metadata key is in the future. The trial does not apply when the viewing user has already used one for this variant. Stated in <code>currency</code>.
+     * @return Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is <code>initial_price</code> plus the first <code>renewal_price</code>. It is <code>initial_price</code> alone while a free trial applies or the <code>subscription_starts_at</code> metadata key is in the future. This estimate uses the viewing user's variant history. A checkout configuration with <code>trial_eligibility: always</code> can apply the configured trial regardless of this history. Stated in <code>currency</code>.
      */
     @JsonProperty("initial_price_due")
     public Money getInitialPriceDue() {
@@ -917,7 +917,7 @@ public final class PlanListItem {
 
     public interface InitialPriceDueStage {
         /**
-         * <p>Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is <code>initial_price</code> plus the first <code>renewal_price</code>. It is <code>initial_price</code> alone while a free trial applies or the <code>subscription_starts_at</code> metadata key is in the future. The trial does not apply when the viewing user has already used one for this variant. Stated in <code>currency</code>.</p>
+         * <p>Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is <code>initial_price</code> plus the first <code>renewal_price</code>. It is <code>initial_price</code> alone while a free trial applies or the <code>subscription_starts_at</code> metadata key is in the future. This estimate uses the viewing user's variant history. A checkout configuration with <code>trial_eligibility: always</code> can apply the configured trial regardless of this history. Stated in <code>currency</code>.</p>
          */
         PurchaseUrlStage initialPriceDue(@NotNull Money initialPriceDue);
     }
@@ -1442,7 +1442,7 @@ public final class PlanListItem {
         }
 
         /**
-         * <p>Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is <code>initial_price</code> plus the first <code>renewal_price</code>. It is <code>initial_price</code> alone while a free trial applies or the <code>subscription_starts_at</code> metadata key is in the future. The trial does not apply when the viewing user has already used one for this variant. Stated in <code>currency</code>.</p>
+         * <p>Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is <code>initial_price</code> plus the first <code>renewal_price</code>. It is <code>initial_price</code> alone while a free trial applies or the <code>subscription_starts_at</code> metadata key is in the future. This estimate uses the viewing user's variant history. A checkout configuration with <code>trial_eligibility: always</code> can apply the configured trial regardless of this history. Stated in <code>currency</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

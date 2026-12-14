@@ -50,6 +50,8 @@ public final class ListCheckoutConfigurationsResponseDataItem {
 
     private final Optional<ListCheckoutConfigurationsResponseDataItemThreeDsLevel> threeDsLevel;
 
+    private final ListCheckoutConfigurationsResponseDataItemTrialEligibility trialEligibility;
+
     private final String updatedAt;
 
     private final Optional<ListCheckoutConfigurationsResponseDataItemVariant> variant;
@@ -70,6 +72,7 @@ public final class ListCheckoutConfigurationsResponseDataItem {
             Optional<String> purchaseUrl,
             Optional<String> redirectUrl,
             Optional<ListCheckoutConfigurationsResponseDataItemThreeDsLevel> threeDsLevel,
+            ListCheckoutConfigurationsResponseDataItemTrialEligibility trialEligibility,
             String updatedAt,
             Optional<ListCheckoutConfigurationsResponseDataItemVariant> variant,
             Map<String, Object> additionalProperties) {
@@ -85,6 +88,7 @@ public final class ListCheckoutConfigurationsResponseDataItem {
         this.purchaseUrl = purchaseUrl;
         this.redirectUrl = redirectUrl;
         this.threeDsLevel = threeDsLevel;
+        this.trialEligibility = trialEligibility;
         this.updatedAt = updatedAt;
         this.variant = variant;
         this.additionalProperties = additionalProperties;
@@ -213,6 +217,14 @@ public final class ListCheckoutConfigurationsResponseDataItem {
     }
 
     /**
+     * @return Free trial eligibility for the checkout variant. <code>once_per_variant</code> skips the trial if the buyer previously held the variant. <code>always</code> applies the configured trial regardless of buyer history.
+     */
+    @JsonProperty("trial_eligibility")
+    public ListCheckoutConfigurationsResponseDataItemTrialEligibility getTrialEligibility() {
+        return trialEligibility;
+    }
+
+    /**
      * @return When the checkout configuration was last updated, as an ISO 8601 timestamp.
      */
     @JsonProperty("updated_at")
@@ -312,6 +324,7 @@ public final class ListCheckoutConfigurationsResponseDataItem {
                 && purchaseUrl.equals(other.purchaseUrl)
                 && redirectUrl.equals(other.redirectUrl)
                 && threeDsLevel.equals(other.threeDsLevel)
+                && trialEligibility.equals(other.trialEligibility)
                 && updatedAt.equals(other.updatedAt)
                 && variant.equals(other.variant);
     }
@@ -331,6 +344,7 @@ public final class ListCheckoutConfigurationsResponseDataItem {
                 this.purchaseUrl,
                 this.redirectUrl,
                 this.threeDsLevel,
+                this.trialEligibility,
                 this.updatedAt,
                 this.variant);
     }
@@ -371,7 +385,15 @@ public final class ListCheckoutConfigurationsResponseDataItem {
         /**
          * <p>Controls whether checkout charges the buyer immediately or saves payment details for later.</p>
          */
-        UpdatedAtStage mode(@NotNull ListCheckoutConfigurationsResponseDataItemMode mode);
+        TrialEligibilityStage mode(@NotNull ListCheckoutConfigurationsResponseDataItemMode mode);
+    }
+
+    public interface TrialEligibilityStage {
+        /**
+         * <p>Free trial eligibility for the checkout variant. <code>once_per_variant</code> skips the trial if the buyer previously held the variant. <code>always</code> applies the configured trial regardless of buyer history.</p>
+         */
+        UpdatedAtStage trialEligibility(
+                @NotNull ListCheckoutConfigurationsResponseDataItemTrialEligibility trialEligibility);
     }
 
     public interface UpdatedAtStage {
@@ -483,7 +505,13 @@ public final class ListCheckoutConfigurationsResponseDataItem {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
-            implements AccountIdStage, CreatedAtStage, IdStage, ModeStage, UpdatedAtStage, _FinalStage {
+            implements AccountIdStage,
+                    CreatedAtStage,
+                    IdStage,
+                    ModeStage,
+                    TrialEligibilityStage,
+                    UpdatedAtStage,
+                    _FinalStage {
         private String accountId;
 
         private String createdAt;
@@ -491,6 +519,8 @@ public final class ListCheckoutConfigurationsResponseDataItem {
         private String id;
 
         private ListCheckoutConfigurationsResponseDataItemMode mode;
+
+        private ListCheckoutConfigurationsResponseDataItemTrialEligibility trialEligibility;
 
         private String updatedAt;
 
@@ -532,6 +562,7 @@ public final class ListCheckoutConfigurationsResponseDataItem {
             purchaseUrl(other.getPurchaseUrl());
             redirectUrl(other.getRedirectUrl());
             threeDsLevel(other.getThreeDsLevel());
+            trialEligibility(other.getTrialEligibility());
             updatedAt(other.getUpdatedAt());
             variant(other.getVariant());
             return this;
@@ -576,8 +607,20 @@ public final class ListCheckoutConfigurationsResponseDataItem {
          */
         @java.lang.Override
         @JsonSetter("mode")
-        public UpdatedAtStage mode(@NotNull ListCheckoutConfigurationsResponseDataItemMode mode) {
+        public TrialEligibilityStage mode(@NotNull ListCheckoutConfigurationsResponseDataItemMode mode) {
             this.mode = Objects.requireNonNull(mode, "mode must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Free trial eligibility for the checkout variant. <code>once_per_variant</code> skips the trial if the buyer previously held the variant. <code>always</code> applies the configured trial regardless of buyer history.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("trial_eligibility")
+        public UpdatedAtStage trialEligibility(
+                @NotNull ListCheckoutConfigurationsResponseDataItemTrialEligibility trialEligibility) {
+            this.trialEligibility = Objects.requireNonNull(trialEligibility, "trialEligibility must not be null");
             return this;
         }
 
@@ -942,6 +985,7 @@ public final class ListCheckoutConfigurationsResponseDataItem {
                     purchaseUrl,
                     redirectUrl,
                     threeDsLevel,
+                    trialEligibility,
                     updatedAt,
                     variant,
                     additionalProperties);
@@ -961,6 +1005,7 @@ public final class ListCheckoutConfigurationsResponseDataItem {
                     || key.equalsIgnoreCase("purchase_url")
                     || key.equalsIgnoreCase("redirect_url")
                     || key.equalsIgnoreCase("three_ds_level")
+                    || key.equalsIgnoreCase("trial_eligibility")
                     || key.equalsIgnoreCase("updated_at")
                     || key.equalsIgnoreCase("variant")) {
                 return;

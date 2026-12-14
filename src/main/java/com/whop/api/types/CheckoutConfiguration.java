@@ -48,6 +48,8 @@ public final class CheckoutConfiguration {
 
     private final Optional<CheckoutConfigurationThreeDsLevel> threeDsLevel;
 
+    private final CheckoutConfigurationTrialEligibility trialEligibility;
+
     private final String updatedAt;
 
     private final Optional<CheckoutConfigurationVariant> variant;
@@ -67,6 +69,7 @@ public final class CheckoutConfiguration {
             Optional<String> purchaseUrl,
             Optional<String> redirectUrl,
             Optional<CheckoutConfigurationThreeDsLevel> threeDsLevel,
+            CheckoutConfigurationTrialEligibility trialEligibility,
             String updatedAt,
             Optional<CheckoutConfigurationVariant> variant,
             Map<String, Object> additionalProperties) {
@@ -82,6 +85,7 @@ public final class CheckoutConfiguration {
         this.purchaseUrl = purchaseUrl;
         this.redirectUrl = redirectUrl;
         this.threeDsLevel = threeDsLevel;
+        this.trialEligibility = trialEligibility;
         this.updatedAt = updatedAt;
         this.variant = variant;
         this.additionalProperties = additionalProperties;
@@ -205,6 +209,14 @@ public final class CheckoutConfiguration {
     }
 
     /**
+     * @return Free trial eligibility for the checkout variant. <code>once_per_variant</code> skips the trial if the buyer previously held the variant. <code>always</code> applies the configured trial regardless of buyer history.
+     */
+    @JsonProperty("trial_eligibility")
+    public CheckoutConfigurationTrialEligibility getTrialEligibility() {
+        return trialEligibility;
+    }
+
+    /**
      * @return When the checkout configuration was last updated, as an ISO 8601 timestamp.
      */
     @JsonProperty("updated_at")
@@ -301,6 +313,7 @@ public final class CheckoutConfiguration {
                 && purchaseUrl.equals(other.purchaseUrl)
                 && redirectUrl.equals(other.redirectUrl)
                 && threeDsLevel.equals(other.threeDsLevel)
+                && trialEligibility.equals(other.trialEligibility)
                 && updatedAt.equals(other.updatedAt)
                 && variant.equals(other.variant);
     }
@@ -320,6 +333,7 @@ public final class CheckoutConfiguration {
                 this.purchaseUrl,
                 this.redirectUrl,
                 this.threeDsLevel,
+                this.trialEligibility,
                 this.updatedAt,
                 this.variant);
     }
@@ -357,7 +371,14 @@ public final class CheckoutConfiguration {
         /**
          * <p>Controls whether checkout charges the buyer immediately or saves payment details for later.</p>
          */
-        UpdatedAtStage mode(@NotNull CheckoutConfigurationMode mode);
+        TrialEligibilityStage mode(@NotNull CheckoutConfigurationMode mode);
+    }
+
+    public interface TrialEligibilityStage {
+        /**
+         * <p>Free trial eligibility for the checkout variant. <code>once_per_variant</code> skips the trial if the buyer previously held the variant. <code>always</code> applies the configured trial regardless of buyer history.</p>
+         */
+        UpdatedAtStage trialEligibility(@NotNull CheckoutConfigurationTrialEligibility trialEligibility);
     }
 
     public interface UpdatedAtStage {
@@ -461,7 +482,13 @@ public final class CheckoutConfiguration {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
-            implements AccountIdStage, CreatedAtStage, IdStage, ModeStage, UpdatedAtStage, _FinalStage {
+            implements AccountIdStage,
+                    CreatedAtStage,
+                    IdStage,
+                    ModeStage,
+                    TrialEligibilityStage,
+                    UpdatedAtStage,
+                    _FinalStage {
         private String accountId;
 
         private String createdAt;
@@ -469,6 +496,8 @@ public final class CheckoutConfiguration {
         private String id;
 
         private CheckoutConfigurationMode mode;
+
+        private CheckoutConfigurationTrialEligibility trialEligibility;
 
         private String updatedAt;
 
@@ -509,6 +538,7 @@ public final class CheckoutConfiguration {
             purchaseUrl(other.getPurchaseUrl());
             redirectUrl(other.getRedirectUrl());
             threeDsLevel(other.getThreeDsLevel());
+            trialEligibility(other.getTrialEligibility());
             updatedAt(other.getUpdatedAt());
             variant(other.getVariant());
             return this;
@@ -549,8 +579,19 @@ public final class CheckoutConfiguration {
          */
         @java.lang.Override
         @JsonSetter("mode")
-        public UpdatedAtStage mode(@NotNull CheckoutConfigurationMode mode) {
+        public TrialEligibilityStage mode(@NotNull CheckoutConfigurationMode mode) {
             this.mode = Objects.requireNonNull(mode, "mode must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Free trial eligibility for the checkout variant. <code>once_per_variant</code> skips the trial if the buyer previously held the variant. <code>always</code> applies the configured trial regardless of buyer history.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("trial_eligibility")
+        public UpdatedAtStage trialEligibility(@NotNull CheckoutConfigurationTrialEligibility trialEligibility) {
+            this.trialEligibility = Objects.requireNonNull(trialEligibility, "trialEligibility must not be null");
             return this;
         }
 
@@ -907,6 +948,7 @@ public final class CheckoutConfiguration {
                     purchaseUrl,
                     redirectUrl,
                     threeDsLevel,
+                    trialEligibility,
                     updatedAt,
                     variant,
                     additionalProperties);
@@ -926,6 +968,7 @@ public final class CheckoutConfiguration {
                     || key.equalsIgnoreCase("purchase_url")
                     || key.equalsIgnoreCase("redirect_url")
                     || key.equalsIgnoreCase("three_ds_level")
+                    || key.equalsIgnoreCase("trial_eligibility")
                     || key.equalsIgnoreCase("updated_at")
                     || key.equalsIgnoreCase("variant")) {
                 return;

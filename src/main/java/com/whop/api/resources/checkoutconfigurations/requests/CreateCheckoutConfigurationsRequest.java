@@ -19,6 +19,7 @@ import com.whop.api.resources.checkoutconfigurations.types.CreateCheckoutConfigu
 import com.whop.api.resources.checkoutconfigurations.types.CreateCheckoutConfigurationsRequestMode;
 import com.whop.api.resources.checkoutconfigurations.types.CreateCheckoutConfigurationsRequestPaymentMethodConfiguration;
 import com.whop.api.resources.checkoutconfigurations.types.CreateCheckoutConfigurationsRequestThreeDsLevel;
+import com.whop.api.resources.checkoutconfigurations.types.CreateCheckoutConfigurationsRequestTrialEligibility;
 import com.whop.api.resources.checkoutconfigurations.types.CreateCheckoutConfigurationsRequestVariant;
 import java.util.HashMap;
 import java.util.Map;
@@ -46,6 +47,8 @@ public final class CreateCheckoutConfigurationsRequest {
 
     private final Optional<CreateCheckoutConfigurationsRequestThreeDsLevel> threeDsLevel;
 
+    private final Optional<CreateCheckoutConfigurationsRequestTrialEligibility> trialEligibility;
+
     private final Optional<CreateCheckoutConfigurationsRequestVariant> variant;
 
     private final Optional<String> variantId;
@@ -62,6 +65,7 @@ public final class CreateCheckoutConfigurationsRequest {
             Optional<CreateCheckoutConfigurationsRequestPaymentMethodConfiguration> paymentMethodConfiguration,
             Optional<String> redirectUrl,
             Optional<CreateCheckoutConfigurationsRequestThreeDsLevel> threeDsLevel,
+            Optional<CreateCheckoutConfigurationsRequestTrialEligibility> trialEligibility,
             Optional<CreateCheckoutConfigurationsRequestVariant> variant,
             Optional<String> variantId,
             Map<String, Object> additionalProperties) {
@@ -74,6 +78,7 @@ public final class CreateCheckoutConfigurationsRequest {
         this.paymentMethodConfiguration = paymentMethodConfiguration;
         this.redirectUrl = redirectUrl;
         this.threeDsLevel = threeDsLevel;
+        this.trialEligibility = trialEligibility;
         this.variant = variant;
         this.variantId = variantId;
         this.additionalProperties = additionalProperties;
@@ -170,6 +175,14 @@ public final class CreateCheckoutConfigurationsRequest {
             return Optional.empty();
         }
         return threeDsLevel;
+    }
+
+    /**
+     * @return <code>once_per_variant</code> skips repeat trials. <code>always</code> ignores history and requires <code>plan:update</code>.
+     */
+    @JsonProperty("trial_eligibility")
+    public Optional<CreateCheckoutConfigurationsRequestTrialEligibility> getTrialEligibility() {
+        return trialEligibility;
     }
 
     /**
@@ -270,6 +283,7 @@ public final class CreateCheckoutConfigurationsRequest {
                 && paymentMethodConfiguration.equals(other.paymentMethodConfiguration)
                 && redirectUrl.equals(other.redirectUrl)
                 && threeDsLevel.equals(other.threeDsLevel)
+                && trialEligibility.equals(other.trialEligibility)
                 && variant.equals(other.variant)
                 && variantId.equals(other.variantId);
     }
@@ -286,6 +300,7 @@ public final class CreateCheckoutConfigurationsRequest {
                 this.paymentMethodConfiguration,
                 this.redirectUrl,
                 this.threeDsLevel,
+                this.trialEligibility,
                 this.variant,
                 this.variantId);
     }
@@ -320,6 +335,8 @@ public final class CreateCheckoutConfigurationsRequest {
 
         private Optional<CreateCheckoutConfigurationsRequestThreeDsLevel> threeDsLevel = Optional.empty();
 
+        private Optional<CreateCheckoutConfigurationsRequestTrialEligibility> trialEligibility = Optional.empty();
+
         private Optional<CreateCheckoutConfigurationsRequestVariant> variant = Optional.empty();
 
         private Optional<String> variantId = Optional.empty();
@@ -338,6 +355,7 @@ public final class CreateCheckoutConfigurationsRequest {
             paymentMethodConfiguration(other.getPaymentMethodConfiguration());
             redirectUrl(other.getRedirectUrl());
             threeDsLevel(other.getThreeDsLevel());
+            trialEligibility(other.getTrialEligibility());
             variant(other.getVariant());
             variantId(other.getVariantId());
             return this;
@@ -550,6 +568,21 @@ public final class CreateCheckoutConfigurationsRequest {
         }
 
         /**
+         * <p><code>once_per_variant</code> skips repeat trials. <code>always</code> ignores history and requires <code>plan:update</code>.</p>
+         */
+        @JsonSetter(value = "trial_eligibility", nulls = Nulls.SKIP)
+        public Builder trialEligibility(
+                Optional<CreateCheckoutConfigurationsRequestTrialEligibility> trialEligibility) {
+            this.trialEligibility = trialEligibility;
+            return this;
+        }
+
+        public Builder trialEligibility(CreateCheckoutConfigurationsRequestTrialEligibility trialEligibility) {
+            this.trialEligibility = Optional.ofNullable(trialEligibility);
+            return this;
+        }
+
+        /**
          * <p>Variant attributes used to create or find a variant for this checkout configuration. Mutually exclusive with <code>variant_id</code>.</p>
          */
         @JsonSetter(value = "variant", nulls = Nulls.SKIP)
@@ -610,6 +643,7 @@ public final class CreateCheckoutConfigurationsRequest {
                     paymentMethodConfiguration,
                     redirectUrl,
                     threeDsLevel,
+                    trialEligibility,
                     variant,
                     variantId,
                     additionalProperties);
@@ -626,6 +660,7 @@ public final class CreateCheckoutConfigurationsRequest {
                     || key.equalsIgnoreCase("payment_method_configuration")
                     || key.equalsIgnoreCase("redirect_url")
                     || key.equalsIgnoreCase("three_ds_level")
+                    || key.equalsIgnoreCase("trial_eligibility")
                     || key.equalsIgnoreCase("variant")
                     || key.equalsIgnoreCase("variant_id")) {
                 return;
