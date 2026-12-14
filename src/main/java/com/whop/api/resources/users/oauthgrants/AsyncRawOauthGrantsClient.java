@@ -8,6 +8,7 @@ import com.whop.api.core.BodyProperties;
 import com.whop.api.core.ClientOptions;
 import com.whop.api.core.MediaTypes;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.core.PathSegments;
 import com.whop.api.core.QueryStringMapper;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.RetryInterceptor;
@@ -22,6 +23,7 @@ import com.whop.api.errors.NotFoundError;
 import com.whop.api.errors.UnauthorizedError;
 import com.whop.api.resources.users.oauthgrants.requests.CreateOauthGrantsRequest;
 import com.whop.api.resources.users.oauthgrants.requests.ListOauthGrantsRequest;
+import com.whop.api.resources.users.oauthgrants.requests.RevokeOauthGrantsRequest;
 import com.whop.api.resources.users.oauthgrants.types.ListOauthGrantsResponse;
 import com.whop.api.types.OauthGrant;
 import java.io.IOException;
@@ -277,6 +279,128 @@ public class AsyncRawOauthGrantsClient {
                                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
                                         response));
                                 return;
+                            case 401:
+                                future.completeExceptionally(new UnauthorizedError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 403:
+                                future.completeExceptionally(new ForbiddenError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 404:
+                                future.completeExceptionally(new NotFoundError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 409:
+                                future.completeExceptionally(new ConflictError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new WhopApiApiException(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new WhopApiException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+            }
+        });
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                okhttpCall.cancel();
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with <code>revoked_at</code> set and no <code>scopes</code>. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+     */
+    public CompletableFuture<WhopApiHttpResponse<OauthGrant>> revoke(String id) {
+        return revoke(id, RevokeOauthGrantsRequest.builder().build());
+    }
+
+    /**
+     * Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with <code>revoked_at</code> set and no <code>scopes</code>. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+     */
+    public CompletableFuture<WhopApiHttpResponse<OauthGrant>> revoke(String id, RequestOptions requestOptions) {
+        return revoke(id, RevokeOauthGrantsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with <code>revoked_at</code> set and no <code>scopes</code>. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+     */
+    public CompletableFuture<WhopApiHttpResponse<OauthGrant>> revoke(String id, RevokeOauthGrantsRequest request) {
+        return revoke(id, request, null);
+    }
+
+    /**
+     * Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with <code>revoked_at</code> set and no <code>scopes</code>. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+     */
+    public CompletableFuture<WhopApiHttpResponse<OauthGrant>> revoke(
+            String id, RevokeOauthGrantsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("users/me/oauth_grants")
+                .addPathSegment(PathSegments.validate(id))
+                .addPathSegments("revoke");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method(
+                        "POST",
+                        BodyProperties.toRequestBody(
+                                requestOptions != null ? requestOptions.getBodyProperties() : null,
+                                RequestBody.create("", null)))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<WhopApiHttpResponse<OauthGrant>> future = new CompletableFuture<>();
+        RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
+        okhttpCall.enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new WhopApiHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, OauthGrant.class), response));
+                        return;
+                    }
+                    try {
+                        switch (response.code()) {
                             case 401:
                                 future.completeExceptionally(new UnauthorizedError(
                                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),

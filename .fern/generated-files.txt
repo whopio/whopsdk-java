@@ -3180,6 +3180,7 @@ src/main/java/com/whop/api/resources/users/oauthgrants/OauthGrantsClient.java
 src/main/java/com/whop/api/resources/users/oauthgrants/RawOauthGrantsClient.java
 src/main/java/com/whop/api/resources/users/oauthgrants/requests/CreateOauthGrantsRequest.java
 src/main/java/com/whop/api/resources/users/oauthgrants/requests/ListOauthGrantsRequest.java
+src/main/java/com/whop/api/resources/users/oauthgrants/requests/RevokeOauthGrantsRequest.java
 src/main/java/com/whop/api/resources/users/oauthgrants/types/CreateOauthGrantsRequestCodeChallengeMethod.java
 src/main/java/com/whop/api/resources/users/oauthgrants/types/CreateOauthGrantsRequestMcpClient.java
 src/main/java/com/whop/api/resources/users/oauthgrants/types/CreateOauthGrantsRequestResponseType.java

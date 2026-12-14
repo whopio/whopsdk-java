@@ -9,6 +9,7 @@ import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.users.oauthgrants.requests.CreateOauthGrantsRequest;
 import com.whop.api.resources.users.oauthgrants.requests.ListOauthGrantsRequest;
+import com.whop.api.resources.users.oauthgrants.requests.RevokeOauthGrantsRequest;
 import com.whop.api.types.OauthGrant;
 import java.util.concurrent.CompletableFuture;
 
@@ -107,6 +108,64 @@ public class AsyncOauthGrantsClient {
      */
     public CompletableFuture<OauthGrant> create(CreateOauthGrantsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<OauthGrant>> rawFuture = this.rawClient.create(request, requestOptions);
+        CompletableFuture<OauthGrant> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with <code>revoked_at</code> set and no <code>scopes</code>. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+     */
+    public CompletableFuture<OauthGrant> revoke(String id) {
+        CompletableFuture<WhopApiHttpResponse<OauthGrant>> rawFuture = this.rawClient.revoke(id);
+        CompletableFuture<OauthGrant> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with <code>revoked_at</code> set and no <code>scopes</code>. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+     */
+    public CompletableFuture<OauthGrant> revoke(String id, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<OauthGrant>> rawFuture = this.rawClient.revoke(id, requestOptions);
+        CompletableFuture<OauthGrant> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with <code>revoked_at</code> set and no <code>scopes</code>. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+     */
+    public CompletableFuture<OauthGrant> revoke(String id, RevokeOauthGrantsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<OauthGrant>> rawFuture = this.rawClient.revoke(id, request);
+        CompletableFuture<OauthGrant> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with <code>revoked_at</code> set and no <code>scopes</code>. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+     */
+    public CompletableFuture<OauthGrant> revoke(
+            String id, RevokeOauthGrantsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<OauthGrant>> rawFuture =
+                this.rawClient.revoke(id, request, requestOptions);
         CompletableFuture<OauthGrant> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {

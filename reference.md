@@ -54619,6 +54619,65 @@ client.users().oauthGrants().create(
 </dl>
 </details>
 
+<details><summary><code>client.users.oauthGrants.revoke(id) -> OauthGrant</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with `revoked_at` set and no `scopes`. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.users().oauthGrants().revoke(
+    "id",
+    RevokeOauthGrantsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The ID of the grant to revoke, prefixed `oag_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Users Passkeys
 <details><summary><code>client.users.passkeys.list() -> SyncPagingIterable&amp;lt;Passkey&amp;gt;</code></summary>
 <dl>

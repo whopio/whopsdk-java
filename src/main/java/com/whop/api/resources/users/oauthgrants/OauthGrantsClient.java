@@ -8,6 +8,7 @@ import com.whop.api.core.RequestOptions;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.users.oauthgrants.requests.CreateOauthGrantsRequest;
 import com.whop.api.resources.users.oauthgrants.requests.ListOauthGrantsRequest;
+import com.whop.api.resources.users.oauthgrants.requests.RevokeOauthGrantsRequest;
 import com.whop.api.types.OauthGrant;
 
 public class OauthGrantsClient {
@@ -67,5 +68,33 @@ public class OauthGrantsClient {
      */
     public OauthGrant create(CreateOauthGrantsRequest request, RequestOptions requestOptions) {
         return this.rawClient.create(request, requestOptions).body();
+    }
+
+    /**
+     * Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with <code>revoked_at</code> set and no <code>scopes</code>. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+     */
+    public OauthGrant revoke(String id) {
+        return this.rawClient.revoke(id).body();
+    }
+
+    /**
+     * Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with <code>revoked_at</code> set and no <code>scopes</code>. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+     */
+    public OauthGrant revoke(String id, RequestOptions requestOptions) {
+        return this.rawClient.revoke(id, requestOptions).body();
+    }
+
+    /**
+     * Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with <code>revoked_at</code> set and no <code>scopes</code>. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+     */
+    public OauthGrant revoke(String id, RevokeOauthGrantsRequest request) {
+        return this.rawClient.revoke(id, request).body();
+    }
+
+    /**
+     * Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with <code>revoked_at</code> set and no <code>scopes</code>. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+     */
+    public OauthGrant revoke(String id, RevokeOauthGrantsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.revoke(id, request, requestOptions).body();
     }
 }
