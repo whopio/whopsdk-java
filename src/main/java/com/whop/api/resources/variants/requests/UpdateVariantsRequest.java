@@ -223,7 +223,7 @@ public final class UpdateVariantsRequest {
     }
 
     /**
-     * @return Checkout styling overrides for this variant.
+     * @return Checkout styling overrides for this variant. <code>background_color</code> and <code>button_color</code> take six-digit hex colors such as <code>#0B1117</code>. <code>font_family</code> is one of <code>system</code>, <code>roboto</code>, <code>open_sans</code>. <code>border_style</code> is one of <code>rounded</code>, <code>pill</code>, <code>rectangular</code>.
      */
     @JsonIgnore
     public Optional<Map<String, Object>> getCheckoutStyling() {
@@ -253,7 +253,7 @@ public final class UpdateVariantsRequest {
     }
 
     /**
-     * @return A text description of the variant displayed to customers on the product page.
+     * @return A text description of the variant displayed to customers on the product page. Maximum 1000 characters.
      */
     @JsonIgnore
     public Optional<String> getDescription() {
@@ -286,7 +286,7 @@ public final class UpdateVariantsRequest {
     }
 
     /**
-     * @return Initial amount charged in the variant's currency, e.g. 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency; use 0 for free.
+     * @return Initial amount charged in the variant's currency, such as 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency. Use 0 for free. <code>null</code> is rejected.
      */
     @JsonIgnore
     public Optional<Double> getInitialPrice() {
@@ -308,7 +308,7 @@ public final class UpdateVariantsRequest {
     }
 
     /**
-     * @return Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. The reserved keys <code>custom_cta</code> (a checkout call-to-action button label — one of the product custom CTA values, e.g. <code>subscribe</code>, <code>get_offer</code>) and <code>custom_cta_url</code> (a URL the button links to; web or <code>tel:</code>) override the product's call to action for this variant and are validated on save.
+     * @return Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. Reserved keys are validated on save. <code>custom_cta</code> is the checkout button label, such as <code>subscribe</code> or <code>get_offer</code>. <code>custom_cta_url</code> is the web or <code>tel:</code> link it opens. <code>subscription_starts_at</code> is an ISO 8601 time when a <code>renewal</code> variant's first billing period starts. It can't be combined with a free trial or split pay.
      */
     @JsonIgnore
     public Optional<Map<String, Object>> getMetadata() {
@@ -357,7 +357,7 @@ public final class UpdateVariantsRequest {
     }
 
     /**
-     * @return The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency.
+     * @return The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency. <code>null</code> is rejected.
      */
     @JsonIgnore
     public Optional<Double> getRenewalPrice() {
@@ -390,7 +390,7 @@ public final class UpdateVariantsRequest {
     }
 
     /**
-     * @return The maximum number of units available for purchase. Ignored when unlimited_stock is true.
+     * @return The maximum number of units available for purchase. Ignored when unlimited_stock is true. <code>null</code> is rejected.
      */
     @JsonIgnore
     public Optional<Integer> getStock() {
@@ -965,7 +965,7 @@ public final class UpdateVariantsRequest {
         }
 
         /**
-         * <p>Checkout styling overrides for this variant.</p>
+         * <p>Checkout styling overrides for this variant. <code>background_color</code> and <code>button_color</code> take six-digit hex colors such as <code>#0B1117</code>. <code>font_family</code> is one of <code>system</code>, <code>roboto</code>, <code>open_sans</code>. <code>border_style</code> is one of <code>rounded</code>, <code>pill</code>, <code>rectangular</code>.</p>
          */
         @JsonSetter(value = "checkout_styling", nulls = Nulls.SKIP)
         public Builder checkoutStyling(Optional<Map<String, Object>> checkoutStyling) {
@@ -1029,7 +1029,7 @@ public final class UpdateVariantsRequest {
         }
 
         /**
-         * <p>A text description of the variant displayed to customers on the product page.</p>
+         * <p>A text description of the variant displayed to customers on the product page. Maximum 1000 characters.</p>
          */
         @JsonSetter(value = "description", nulls = Nulls.SKIP)
         public Builder description(Optional<String> description) {
@@ -1104,7 +1104,7 @@ public final class UpdateVariantsRequest {
         }
 
         /**
-         * <p>Initial amount charged in the variant's currency, e.g. 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency; use 0 for free.</p>
+         * <p>Initial amount charged in the variant's currency, such as 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency. Use 0 for free. <code>null</code> is rejected.</p>
          */
         @JsonSetter(value = "initial_price", nulls = Nulls.SKIP)
         public Builder initialPrice(Optional<Double> initialPrice) {
@@ -1154,7 +1154,7 @@ public final class UpdateVariantsRequest {
         }
 
         /**
-         * <p>Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. The reserved keys <code>custom_cta</code> (a checkout call-to-action button label — one of the product custom CTA values, e.g. <code>subscribe</code>, <code>get_offer</code>) and <code>custom_cta_url</code> (a URL the button links to; web or <code>tel:</code>) override the product's call to action for this variant and are validated on save.</p>
+         * <p>Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. Reserved keys are validated on save. <code>custom_cta</code> is the checkout button label, such as <code>subscribe</code> or <code>get_offer</code>. <code>custom_cta_url</code> is the web or <code>tel:</code> link it opens. <code>subscription_starts_at</code> is an ISO 8601 time when a <code>renewal</code> variant's first billing period starts. It can't be combined with a free trial or split pay.</p>
          */
         @JsonSetter(value = "metadata", nulls = Nulls.SKIP)
         public Builder metadata(Optional<Map<String, Object>> metadata) {
@@ -1260,7 +1260,7 @@ public final class UpdateVariantsRequest {
         }
 
         /**
-         * <p>The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency.</p>
+         * <p>The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency. <code>null</code> is rejected.</p>
          */
         @JsonSetter(value = "renewal_price", nulls = Nulls.SKIP)
         public Builder renewalPrice(Optional<Double> renewalPrice) {
@@ -1335,7 +1335,7 @@ public final class UpdateVariantsRequest {
         }
 
         /**
-         * <p>The maximum number of units available for purchase. Ignored when unlimited_stock is true.</p>
+         * <p>The maximum number of units available for purchase. Ignored when unlimited_stock is true. <code>null</code> is rejected.</p>
          */
         @JsonSetter(value = "stock", nulls = Nulls.SKIP)
         public Builder stock(Optional<Integer> stock) {

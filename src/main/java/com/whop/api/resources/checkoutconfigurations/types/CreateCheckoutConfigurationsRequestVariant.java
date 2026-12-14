@@ -171,7 +171,7 @@ public final class CreateCheckoutConfigurationsRequestVariant {
     }
 
     /**
-     * @return Customer-visible variant description.
+     * @return Customer-visible variant description. Maximum 1000 characters.
      */
     @JsonIgnore
     public Optional<String> getDescription() {
@@ -204,7 +204,7 @@ public final class CreateCheckoutConfigurationsRequestVariant {
     }
 
     /**
-     * @return Initial purchase price in the variant currency.
+     * @return Initial purchase price in the variant currency. Omit it for 0.
      */
     @JsonIgnore
     public Optional<Double> getInitialPrice() {
@@ -271,7 +271,7 @@ public final class CreateCheckoutConfigurationsRequestVariant {
     }
 
     /**
-     * @return Recurring price charged each billing period.
+     * @return Recurring price charged each billing period. Omit it for 0.
      */
     @JsonIgnore
     public Optional<Double> getRenewalPrice() {
@@ -282,7 +282,7 @@ public final class CreateCheckoutConfigurationsRequestVariant {
     }
 
     /**
-     * @return Units available for purchase.
+     * @return Units available for purchase. Omit it for unlimited stock.
      */
     @JsonIgnore
     public Optional<Integer> getStock() {
@@ -745,7 +745,7 @@ public final class CreateCheckoutConfigurationsRequestVariant {
         }
 
         /**
-         * <p>Customer-visible variant description.</p>
+         * <p>Customer-visible variant description. Maximum 1000 characters.</p>
          */
         @JsonSetter(value = "description", nulls = Nulls.SKIP)
         public Builder description(Optional<String> description) {
@@ -820,7 +820,7 @@ public final class CreateCheckoutConfigurationsRequestVariant {
         }
 
         /**
-         * <p>Initial purchase price in the variant currency.</p>
+         * <p>Initial purchase price in the variant currency. Omit it for 0.</p>
          */
         @JsonSetter(value = "initial_price", nulls = Nulls.SKIP)
         public Builder initialPrice(Optional<Double> initialPrice) {
@@ -975,7 +975,7 @@ public final class CreateCheckoutConfigurationsRequestVariant {
         }
 
         /**
-         * <p>Recurring price charged each billing period.</p>
+         * <p>Recurring price charged each billing period. Omit it for 0.</p>
          */
         @JsonSetter(value = "renewal_price", nulls = Nulls.SKIP)
         public Builder renewalPrice(Optional<Double> renewalPrice) {
@@ -1000,7 +1000,7 @@ public final class CreateCheckoutConfigurationsRequestVariant {
         }
 
         /**
-         * <p>Units available for purchase.</p>
+         * <p>Units available for purchase. Omit it for unlimited stock.</p>
          */
         @JsonSetter(value = "stock", nulls = Nulls.SKIP)
         public Builder stock(Optional<Integer> stock) {

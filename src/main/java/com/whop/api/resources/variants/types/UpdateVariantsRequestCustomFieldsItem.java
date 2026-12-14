@@ -71,7 +71,7 @@ public final class UpdateVariantsRequestCustomFieldsItem {
     }
 
     /**
-     * @return The name of the custom field.
+     * @return The question shown at checkout. Required for a new field.
      */
     @JsonProperty("name")
     public Optional<String> getName() {
@@ -203,7 +203,7 @@ public final class UpdateVariantsRequestCustomFieldsItem {
         }
 
         /**
-         * <p>The name of the custom field.</p>
+         * <p>The question shown at checkout. Required for a new field.</p>
          */
         @JsonSetter(value = "name", nulls = Nulls.SKIP)
         public Builder name(Optional<String> name) {

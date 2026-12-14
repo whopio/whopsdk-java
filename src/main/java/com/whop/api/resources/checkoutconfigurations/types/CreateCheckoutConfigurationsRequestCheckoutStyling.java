@@ -70,6 +70,9 @@ public final class CreateCheckoutConfigurationsRequestCheckoutStyling {
         return buttonColor;
     }
 
+    /**
+     * @return One of <code>system</code>, <code>roboto</code>, <code>open_sans</code>.
+     */
     @JsonIgnore
     public Optional<String> getFontFamily() {
         if (fontFamily == null) {
@@ -225,6 +228,9 @@ public final class CreateCheckoutConfigurationsRequestCheckoutStyling {
             return this;
         }
 
+        /**
+         * <p>One of <code>system</code>, <code>roboto</code>, <code>open_sans</code>.</p>
+         */
         @JsonSetter(value = "font_family", nulls = Nulls.SKIP)
         public Builder fontFamily(Optional<String> fontFamily) {
             this.fontFamily = fontFamily;

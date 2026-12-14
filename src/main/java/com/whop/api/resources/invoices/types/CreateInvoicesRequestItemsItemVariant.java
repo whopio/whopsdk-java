@@ -160,7 +160,7 @@ public final class CreateInvoicesRequestItemsItemVariant {
     }
 
     /**
-     * @return Variant description.
+     * @return Variant description. Maximum 1000 characters.
      */
     @JsonIgnore
     public Optional<String> getDescription() {
@@ -541,7 +541,7 @@ public final class CreateInvoicesRequestItemsItemVariant {
         _FinalStage billingType(Nullable<CreateInvoicesRequestItemsItemVariantBillingType> billingType);
 
         /**
-         * <p>Variant description.</p>
+         * <p>Variant description. Maximum 1000 characters.</p>
          */
         _FinalStage description(Optional<String> description);
 
@@ -1217,7 +1217,7 @@ public final class CreateInvoicesRequestItemsItemVariant {
         }
 
         /**
-         * <p>Variant description.</p>
+         * <p>Variant description. Maximum 1000 characters.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1233,7 +1233,7 @@ public final class CreateInvoicesRequestItemsItemVariant {
         }
 
         /**
-         * <p>Variant description.</p>
+         * <p>Variant description. Maximum 1000 characters.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1243,7 +1243,7 @@ public final class CreateInvoicesRequestItemsItemVariant {
         }
 
         /**
-         * <p>Variant description.</p>
+         * <p>Variant description. Maximum 1000 characters.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "description", nulls = Nulls.SKIP)
