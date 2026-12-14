@@ -28,17 +28,19 @@ import org.jetbrains.annotations.NotNull;
 public final class Shipment {
     private final String accountId;
 
-    private final Optional<String> carrier;
-
     private final List<ShipmentCheckpoint> checkpoints;
 
     private final String createdAt;
 
     private final String id;
 
+    private final Optional<ShipmentLabel> label;
+
     private final List<ShipmentLineItem> lineItems;
 
     private final Optional<String> membershipId;
+
+    private final Optional<ShipmentLabelParcel> parcel;
 
     private final List<String> paymentIds;
 
@@ -46,41 +48,35 @@ public final class Shipment {
 
     private final ShipmentStatus status;
 
-    private final String trackingNumber;
-
-    private final String trackingUrl;
-
     private final String updatedAt;
 
     private final Map<String, Object> additionalProperties;
 
     private Shipment(
             String accountId,
-            Optional<String> carrier,
             List<ShipmentCheckpoint> checkpoints,
             String createdAt,
             String id,
+            Optional<ShipmentLabel> label,
             List<ShipmentLineItem> lineItems,
             Optional<String> membershipId,
+            Optional<ShipmentLabelParcel> parcel,
             List<String> paymentIds,
             Optional<ShipmentProduct> product,
             ShipmentStatus status,
-            String trackingNumber,
-            String trackingUrl,
             String updatedAt,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
-        this.carrier = carrier;
         this.checkpoints = checkpoints;
         this.createdAt = createdAt;
         this.id = id;
+        this.label = label;
         this.lineItems = lineItems;
         this.membershipId = membershipId;
+        this.parcel = parcel;
         this.paymentIds = paymentIds;
         this.product = product;
         this.status = status;
-        this.trackingNumber = trackingNumber;
-        this.trackingUrl = trackingUrl;
         this.updatedAt = updatedAt;
         this.additionalProperties = additionalProperties;
     }
@@ -91,17 +87,6 @@ public final class Shipment {
     @JsonProperty("account_id")
     public String getAccountId() {
         return accountId;
-    }
-
-    /**
-     * @return The shipping carrier detected for this shipment. Null until a tracking update identifies it.
-     */
-    @JsonIgnore
-    public Optional<String> getCarrier() {
-        if (carrier == null) {
-            return Optional.empty();
-        }
-        return carrier;
     }
 
     @JsonProperty("checkpoints")
@@ -125,6 +110,17 @@ public final class Shipment {
         return id;
     }
 
+    /**
+     * @return The shipment's label with its tracking number, carrier and tracking URL, whether it was bought through Whop or added with a tracking number. <code>null</code> for a shipment with no label.
+     */
+    @JsonIgnore
+    public Optional<ShipmentLabel> getLabel() {
+        if (label == null) {
+            return Optional.empty();
+        }
+        return label;
+    }
+
     @JsonProperty("line_items")
     public List<ShipmentLineItem> getLineItems() {
         return lineItems;
@@ -139,6 +135,17 @@ public final class Shipment {
             return Optional.empty();
         }
         return membershipId;
+    }
+
+    /**
+     * @return The parcel the shipment was packed in. <code>null</code> for a shipment with no Whop label.
+     */
+    @JsonIgnore
+    public Optional<ShipmentLabelParcel> getParcel() {
+        if (parcel == null) {
+            return Optional.empty();
+        }
+        return parcel;
     }
 
     @JsonProperty("payment_ids")
@@ -166,22 +173,6 @@ public final class Shipment {
     }
 
     /**
-     * @return The carrier-assigned tracking number used to look up shipment progress.
-     */
-    @JsonProperty("tracking_number")
-    public String getTrackingNumber() {
-        return trackingNumber;
-    }
-
-    /**
-     * @return A customer-facing URL to track this shipment's progress.
-     */
-    @JsonProperty("tracking_url")
-    public String getTrackingUrl() {
-        return trackingUrl;
-    }
-
-    /**
      * @return The datetime the shipment was last updated (ISO 8601).
      */
     @JsonProperty("updated_at")
@@ -190,15 +181,21 @@ public final class Shipment {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("carrier")
-    private Optional<String> _getCarrier() {
-        return carrier;
+    @JsonProperty("label")
+    private Optional<ShipmentLabel> _getLabel() {
+        return label;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("membership_id")
     private Optional<String> _getMembershipId() {
         return membershipId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("parcel")
+    private Optional<ShipmentLabelParcel> _getParcel() {
+        return parcel;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -220,17 +217,16 @@ public final class Shipment {
 
     private boolean equalTo(Shipment other) {
         return accountId.equals(other.accountId)
-                && carrier.equals(other.carrier)
                 && checkpoints.equals(other.checkpoints)
                 && createdAt.equals(other.createdAt)
                 && id.equals(other.id)
+                && label.equals(other.label)
                 && lineItems.equals(other.lineItems)
                 && membershipId.equals(other.membershipId)
+                && parcel.equals(other.parcel)
                 && paymentIds.equals(other.paymentIds)
                 && product.equals(other.product)
                 && status.equals(other.status)
-                && trackingNumber.equals(other.trackingNumber)
-                && trackingUrl.equals(other.trackingUrl)
                 && updatedAt.equals(other.updatedAt);
     }
 
@@ -238,17 +234,16 @@ public final class Shipment {
     public int hashCode() {
         return Objects.hash(
                 this.accountId,
-                this.carrier,
                 this.checkpoints,
                 this.createdAt,
                 this.id,
+                this.label,
                 this.lineItems,
                 this.membershipId,
+                this.parcel,
                 this.paymentIds,
                 this.product,
                 this.status,
-                this.trackingNumber,
-                this.trackingUrl,
                 this.updatedAt);
     }
 
@@ -288,21 +283,7 @@ public final class Shipment {
         /**
          * <p>The current delivery status of this shipment.</p>
          */
-        TrackingNumberStage status(@NotNull ShipmentStatus status);
-    }
-
-    public interface TrackingNumberStage {
-        /**
-         * <p>The carrier-assigned tracking number used to look up shipment progress.</p>
-         */
-        TrackingUrlStage trackingNumber(@NotNull String trackingNumber);
-    }
-
-    public interface TrackingUrlStage {
-        /**
-         * <p>A customer-facing URL to track this shipment's progress.</p>
-         */
-        UpdatedAtStage trackingUrl(@NotNull String trackingUrl);
+        UpdatedAtStage status(@NotNull ShipmentStatus status);
     }
 
     public interface UpdatedAtStage {
@@ -319,20 +300,20 @@ public final class Shipment {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
-        /**
-         * <p>The shipping carrier detected for this shipment. Null until a tracking update identifies it.</p>
-         */
-        _FinalStage carrier(Optional<String> carrier);
-
-        _FinalStage carrier(String carrier);
-
-        _FinalStage carrier(Nullable<String> carrier);
-
         _FinalStage checkpoints(List<ShipmentCheckpoint> checkpoints);
 
         _FinalStage addCheckpoints(ShipmentCheckpoint checkpoints);
 
         _FinalStage addAllCheckpoints(List<ShipmentCheckpoint> checkpoints);
+
+        /**
+         * <p>The shipment's label with its tracking number, carrier and tracking URL, whether it was bought through Whop or added with a tracking number. <code>null</code> for a shipment with no label.</p>
+         */
+        _FinalStage label(Optional<ShipmentLabel> label);
+
+        _FinalStage label(ShipmentLabel label);
+
+        _FinalStage label(Nullable<ShipmentLabel> label);
 
         _FinalStage lineItems(List<ShipmentLineItem> lineItems);
 
@@ -348,6 +329,15 @@ public final class Shipment {
         _FinalStage membershipId(String membershipId);
 
         _FinalStage membershipId(Nullable<String> membershipId);
+
+        /**
+         * <p>The parcel the shipment was packed in. <code>null</code> for a shipment with no Whop label.</p>
+         */
+        _FinalStage parcel(Optional<ShipmentLabelParcel> parcel);
+
+        _FinalStage parcel(ShipmentLabelParcel parcel);
+
+        _FinalStage parcel(Nullable<ShipmentLabelParcel> parcel);
 
         _FinalStage paymentIds(List<String> paymentIds);
 
@@ -367,14 +357,7 @@ public final class Shipment {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
-            implements AccountIdStage,
-                    CreatedAtStage,
-                    IdStage,
-                    StatusStage,
-                    TrackingNumberStage,
-                    TrackingUrlStage,
-                    UpdatedAtStage,
-                    _FinalStage {
+            implements AccountIdStage, CreatedAtStage, IdStage, StatusStage, UpdatedAtStage, _FinalStage {
         private String accountId;
 
         private String createdAt;
@@ -383,23 +366,21 @@ public final class Shipment {
 
         private ShipmentStatus status;
 
-        private String trackingNumber;
-
-        private String trackingUrl;
-
         private String updatedAt;
 
         private Optional<ShipmentProduct> product = Optional.empty();
 
         private List<String> paymentIds = new ArrayList<>();
 
+        private Optional<ShipmentLabelParcel> parcel = Optional.empty();
+
         private Optional<String> membershipId = Optional.empty();
 
         private List<ShipmentLineItem> lineItems = new ArrayList<>();
 
-        private List<ShipmentCheckpoint> checkpoints = new ArrayList<>();
+        private Optional<ShipmentLabel> label = Optional.empty();
 
-        private Optional<String> carrier = Optional.empty();
+        private List<ShipmentCheckpoint> checkpoints = new ArrayList<>();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -408,17 +389,16 @@ public final class Shipment {
         @java.lang.Override
         public Builder from(Shipment other) {
             accountId(other.getAccountId());
-            carrier(other.getCarrier());
             checkpoints(other.getCheckpoints());
             createdAt(other.getCreatedAt());
             id(other.getId());
+            label(other.getLabel());
             lineItems(other.getLineItems());
             membershipId(other.getMembershipId());
+            parcel(other.getParcel());
             paymentIds(other.getPaymentIds());
             product(other.getProduct());
             status(other.getStatus());
-            trackingNumber(other.getTrackingNumber());
-            trackingUrl(other.getTrackingUrl());
             updatedAt(other.getUpdatedAt());
             return this;
         }
@@ -462,30 +442,8 @@ public final class Shipment {
          */
         @java.lang.Override
         @JsonSetter("status")
-        public TrackingNumberStage status(@NotNull ShipmentStatus status) {
+        public UpdatedAtStage status(@NotNull ShipmentStatus status) {
             this.status = Objects.requireNonNull(status, "status must not be null");
-            return this;
-        }
-
-        /**
-         * <p>The carrier-assigned tracking number used to look up shipment progress.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("tracking_number")
-        public TrackingUrlStage trackingNumber(@NotNull String trackingNumber) {
-            this.trackingNumber = Objects.requireNonNull(trackingNumber, "trackingNumber must not be null");
-            return this;
-        }
-
-        /**
-         * <p>A customer-facing URL to track this shipment's progress.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("tracking_url")
-        public UpdatedAtStage trackingUrl(@NotNull String trackingUrl) {
-            this.trackingUrl = Objects.requireNonNull(trackingUrl, "trackingUrl must not be null");
             return this;
         }
 
@@ -561,6 +519,42 @@ public final class Shipment {
         }
 
         /**
+         * <p>The parcel the shipment was packed in. <code>null</code> for a shipment with no Whop label.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage parcel(Nullable<ShipmentLabelParcel> parcel) {
+            if (parcel.isNull()) {
+                this.parcel = null;
+            } else if (parcel.isEmpty()) {
+                this.parcel = Optional.empty();
+            } else {
+                this.parcel = Optional.of(parcel.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The parcel the shipment was packed in. <code>null</code> for a shipment with no Whop label.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage parcel(ShipmentLabelParcel parcel) {
+            this.parcel = Optional.ofNullable(parcel);
+            return this;
+        }
+
+        /**
+         * <p>The parcel the shipment was packed in. <code>null</code> for a shipment with no Whop label.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "parcel", nulls = Nulls.SKIP)
+        public _FinalStage parcel(Optional<ShipmentLabelParcel> parcel) {
+            this.parcel = parcel;
+            return this;
+        }
+
+        /**
          * <p>The membership of the order this parcel ships, prefixed <code>mem_</code>. <code>null</code> when the payment has no membership.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -620,6 +614,42 @@ public final class Shipment {
             return this;
         }
 
+        /**
+         * <p>The shipment's label with its tracking number, carrier and tracking URL, whether it was bought through Whop or added with a tracking number. <code>null</code> for a shipment with no label.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage label(Nullable<ShipmentLabel> label) {
+            if (label.isNull()) {
+                this.label = null;
+            } else if (label.isEmpty()) {
+                this.label = Optional.empty();
+            } else {
+                this.label = Optional.of(label.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The shipment's label with its tracking number, carrier and tracking URL, whether it was bought through Whop or added with a tracking number. <code>null</code> for a shipment with no label.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage label(ShipmentLabel label) {
+            this.label = Optional.ofNullable(label);
+            return this;
+        }
+
+        /**
+         * <p>The shipment's label with its tracking number, carrier and tracking URL, whether it was bought through Whop or added with a tracking number. <code>null</code> for a shipment with no label.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "label", nulls = Nulls.SKIP)
+        public _FinalStage label(Optional<ShipmentLabel> label) {
+            this.label = label;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage addAllCheckpoints(List<ShipmentCheckpoint> checkpoints) {
             if (checkpoints != null) {
@@ -644,57 +674,20 @@ public final class Shipment {
             return this;
         }
 
-        /**
-         * <p>The shipping carrier detected for this shipment. Null until a tracking update identifies it.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage carrier(Nullable<String> carrier) {
-            if (carrier.isNull()) {
-                this.carrier = null;
-            } else if (carrier.isEmpty()) {
-                this.carrier = Optional.empty();
-            } else {
-                this.carrier = Optional.of(carrier.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>The shipping carrier detected for this shipment. Null until a tracking update identifies it.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage carrier(String carrier) {
-            this.carrier = Optional.ofNullable(carrier);
-            return this;
-        }
-
-        /**
-         * <p>The shipping carrier detected for this shipment. Null until a tracking update identifies it.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "carrier", nulls = Nulls.SKIP)
-        public _FinalStage carrier(Optional<String> carrier) {
-            this.carrier = carrier;
-            return this;
-        }
-
         @java.lang.Override
         public Shipment build() {
             return new Shipment(
                     accountId,
-                    carrier,
                     checkpoints,
                     createdAt,
                     id,
+                    label,
                     lineItems,
                     membershipId,
+                    parcel,
                     paymentIds,
                     product,
                     status,
-                    trackingNumber,
-                    trackingUrl,
                     updatedAt,
                     additionalProperties);
         }
@@ -702,17 +695,16 @@ public final class Shipment {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_id")
-                    || key.equalsIgnoreCase("carrier")
                     || key.equalsIgnoreCase("checkpoints")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("id")
+                    || key.equalsIgnoreCase("label")
                     || key.equalsIgnoreCase("line_items")
                     || key.equalsIgnoreCase("membership_id")
+                    || key.equalsIgnoreCase("parcel")
                     || key.equalsIgnoreCase("payment_ids")
                     || key.equalsIgnoreCase("product")
                     || key.equalsIgnoreCase("status")
-                    || key.equalsIgnoreCase("tracking_number")
-                    || key.equalsIgnoreCase("tracking_url")
                     || key.equalsIgnoreCase("updated_at")) {
                 return;
             }

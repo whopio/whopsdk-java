@@ -119,7 +119,7 @@ public final class CheckoutConfiguration {
     }
 
     /**
-     * @return Currency used for setup-mode payment method availability; defaults to <code>usd</code> when omitted.
+     * @return Currency used for setup-mode payment method availability. Defaults to <code>usd</code> when omitted.
      */
     @JsonIgnore
     public Optional<CheckoutConfigurationCurrency> getCurrency() {
@@ -198,7 +198,7 @@ public final class CheckoutConfiguration {
     }
 
     /**
-     * @return 3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing; <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it; <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; <code>null</code> uses frictionless 3DS. Payment mode uses the variant policy.
+     * @return 3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing. <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it. <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; <code>null</code> uses frictionless 3DS. Payment mode uses the variant policy.
      */
     @JsonIgnore
     public Optional<CheckoutConfigurationThreeDsLevel> getThreeDsLevel() {
@@ -405,7 +405,7 @@ public final class CheckoutConfiguration {
         _FinalStage affiliateCode(Nullable<String> affiliateCode);
 
         /**
-         * <p>Currency used for setup-mode payment method availability; defaults to <code>usd</code> when omitted.</p>
+         * <p>Currency used for setup-mode payment method availability. Defaults to <code>usd</code> when omitted.</p>
          */
         _FinalStage currency(Optional<CheckoutConfigurationCurrency> currency);
 
@@ -462,7 +462,7 @@ public final class CheckoutConfiguration {
         _FinalStage redirectUrl(Nullable<String> redirectUrl);
 
         /**
-         * <p>3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing; <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it; <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; <code>null</code> uses frictionless 3DS. Payment mode uses the variant policy.</p>
+         * <p>3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing. <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it. <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; <code>null</code> uses frictionless 3DS. Payment mode uses the variant policy.</p>
          */
         _FinalStage threeDsLevel(Optional<CheckoutConfigurationThreeDsLevel> threeDsLevel);
 
@@ -643,7 +643,7 @@ public final class CheckoutConfiguration {
         }
 
         /**
-         * <p>3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing; <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it; <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; <code>null</code> uses frictionless 3DS. Payment mode uses the variant policy.</p>
+         * <p>3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing. <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it. <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; <code>null</code> uses frictionless 3DS. Payment mode uses the variant policy.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -659,7 +659,7 @@ public final class CheckoutConfiguration {
         }
 
         /**
-         * <p>3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing; <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it; <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; <code>null</code> uses frictionless 3DS. Payment mode uses the variant policy.</p>
+         * <p>3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing. <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it. <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; <code>null</code> uses frictionless 3DS. Payment mode uses the variant policy.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -669,7 +669,7 @@ public final class CheckoutConfiguration {
         }
 
         /**
-         * <p>3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing; <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it; <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; <code>null</code> uses frictionless 3DS. Payment mode uses the variant policy.</p>
+         * <p>3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing. <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it. <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; <code>null</code> uses frictionless 3DS. Payment mode uses the variant policy.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "three_ds_level", nulls = Nulls.SKIP)
@@ -862,7 +862,7 @@ public final class CheckoutConfiguration {
         }
 
         /**
-         * <p>Currency used for setup-mode payment method availability; defaults to <code>usd</code> when omitted.</p>
+         * <p>Currency used for setup-mode payment method availability. Defaults to <code>usd</code> when omitted.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -878,7 +878,7 @@ public final class CheckoutConfiguration {
         }
 
         /**
-         * <p>Currency used for setup-mode payment method availability; defaults to <code>usd</code> when omitted.</p>
+         * <p>Currency used for setup-mode payment method availability. Defaults to <code>usd</code> when omitted.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -888,7 +888,7 @@ public final class CheckoutConfiguration {
         }
 
         /**
-         * <p>Currency used for setup-mode payment method availability; defaults to <code>usd</code> when omitted.</p>
+         * <p>Currency used for setup-mode payment method availability. Defaults to <code>usd</code> when omitted.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "currency", nulls = Nulls.SKIP)

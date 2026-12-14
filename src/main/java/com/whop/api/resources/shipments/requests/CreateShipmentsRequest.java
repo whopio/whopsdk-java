@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.resources.shipments.types.CreateShipmentsRequestLabel;
 import com.whop.api.resources.shipments.types.CreateShipmentsRequestLineItemsItem;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -26,20 +27,20 @@ import org.jetbrains.annotations.NotNull;
 public final class CreateShipmentsRequest {
     private final Optional<String> accountId;
 
-    private final List<CreateShipmentsRequestLineItemsItem> lineItems;
+    private final CreateShipmentsRequestLabel label;
 
-    private final String trackingNumber;
+    private final List<CreateShipmentsRequestLineItemsItem> lineItems;
 
     private final Map<String, Object> additionalProperties;
 
     private CreateShipmentsRequest(
             Optional<String> accountId,
+            CreateShipmentsRequestLabel label,
             List<CreateShipmentsRequestLineItemsItem> lineItems,
-            String trackingNumber,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
+        this.label = label;
         this.lineItems = lineItems;
-        this.trackingNumber = trackingNumber;
         this.additionalProperties = additionalProperties;
     }
 
@@ -52,19 +53,19 @@ public final class CreateShipmentsRequest {
     }
 
     /**
+     * @return Pass exactly one of <code>tracking_number</code> or <code>rate_id</code>.
+     */
+    @JsonProperty("label")
+    public CreateShipmentsRequestLabel getLabel() {
+        return label;
+    }
+
+    /**
      * @return The payment lines this box carries. The payments come from these lines.
      */
     @JsonProperty("line_items")
     public List<CreateShipmentsRequestLineItemsItem> getLineItems() {
         return lineItems;
-    }
-
-    /**
-     * @return The carrier-assigned tracking number.
-     */
-    @JsonProperty("tracking_number")
-    public String getTrackingNumber() {
-        return trackingNumber;
     }
 
     @java.lang.Override
@@ -79,14 +80,12 @@ public final class CreateShipmentsRequest {
     }
 
     private boolean equalTo(CreateShipmentsRequest other) {
-        return accountId.equals(other.accountId)
-                && lineItems.equals(other.lineItems)
-                && trackingNumber.equals(other.trackingNumber);
+        return accountId.equals(other.accountId) && label.equals(other.label) && lineItems.equals(other.lineItems);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.accountId, this.lineItems, this.trackingNumber);
+        return Objects.hash(this.accountId, this.label, this.lineItems);
     }
 
     @java.lang.Override
@@ -94,15 +93,15 @@ public final class CreateShipmentsRequest {
         return ObjectMappers.stringify(this);
     }
 
-    public static TrackingNumberStage builder() {
+    public static LabelStage builder() {
         return new Builder();
     }
 
-    public interface TrackingNumberStage {
+    public interface LabelStage {
         /**
-         * <p>The carrier-assigned tracking number.</p>
+         * <p>Pass exactly one of <code>tracking_number</code> or <code>rate_id</code>.</p>
          */
-        _FinalStage trackingNumber(@NotNull String trackingNumber);
+        _FinalStage label(@NotNull CreateShipmentsRequestLabel label);
 
         Builder from(CreateShipmentsRequest other);
     }
@@ -132,8 +131,8 @@ public final class CreateShipmentsRequest {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements TrackingNumberStage, _FinalStage {
-        private String trackingNumber;
+    public static final class Builder implements LabelStage, _FinalStage {
+        private CreateShipmentsRequestLabel label;
 
         private List<CreateShipmentsRequestLineItemsItem> lineItems = new ArrayList<>();
 
@@ -146,19 +145,19 @@ public final class CreateShipmentsRequest {
         @java.lang.Override
         public Builder from(CreateShipmentsRequest other) {
             accountId(other.getAccountId());
+            label(other.getLabel());
             lineItems(other.getLineItems());
-            trackingNumber(other.getTrackingNumber());
             return this;
         }
 
         /**
-         * <p>The carrier-assigned tracking number.</p>
+         * <p>Pass exactly one of <code>tracking_number</code> or <code>rate_id</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        @JsonSetter("tracking_number")
-        public _FinalStage trackingNumber(@NotNull String trackingNumber) {
-            this.trackingNumber = Objects.requireNonNull(trackingNumber, "trackingNumber must not be null");
+        @JsonSetter("label")
+        public _FinalStage label(@NotNull CreateShipmentsRequestLabel label) {
+            this.label = Objects.requireNonNull(label, "label must not be null");
             return this;
         }
 
@@ -219,14 +218,14 @@ public final class CreateShipmentsRequest {
 
         @java.lang.Override
         public CreateShipmentsRequest build() {
-            return new CreateShipmentsRequest(accountId, lineItems, trackingNumber, additionalProperties);
+            return new CreateShipmentsRequest(accountId, label, lineItems, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_id")
-                    || key.equalsIgnoreCase("line_items")
-                    || key.equalsIgnoreCase("tracking_number")) {
+                    || key.equalsIgnoreCase("label")
+                    || key.equalsIgnoreCase("line_items")) {
                 return;
             }
             this.additionalProperties.put(key, value);

@@ -663,7 +663,7 @@ public final class UpdateAccountsRequest {
     }
 
     /**
-     * @return 3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing; <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it; <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. <code>null</code> uses the standard checkout flow.
+     * @return 3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing. <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it. <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. <code>null</code> uses the standard checkout flow.
      */
     @JsonIgnore
     public Optional<UpdateAccountsRequestThreeDsLevel> getThreeDsLevel() {
@@ -2040,7 +2040,7 @@ public final class UpdateAccountsRequest {
         }
 
         /**
-         * <p>3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing; <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it; <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. <code>null</code> uses the standard checkout flow.</p>
+         * <p>3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing. <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it. <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. <code>null</code> uses the standard checkout flow.</p>
          */
         @JsonSetter(value = "three_ds_level", nulls = Nulls.SKIP)
         public Builder threeDsLevel(Optional<UpdateAccountsRequestThreeDsLevel> threeDsLevel) {

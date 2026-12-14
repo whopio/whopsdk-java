@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.resources.shipments.types.UpdateShipmentsRequestLabel;
 import com.whop.api.resources.shipments.types.UpdateShipmentsRequestLineItemsItem;
 import java.util.HashMap;
 import java.util.List;
@@ -22,19 +23,27 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = UpdateShipmentsRequest.Builder.class)
 public final class UpdateShipmentsRequest {
-    private final Optional<List<UpdateShipmentsRequestLineItemsItem>> lineItems;
+    private final Optional<UpdateShipmentsRequestLabel> label;
 
-    private final Optional<String> trackingNumber;
+    private final Optional<List<UpdateShipmentsRequestLineItemsItem>> lineItems;
 
     private final Map<String, Object> additionalProperties;
 
     private UpdateShipmentsRequest(
+            Optional<UpdateShipmentsRequestLabel> label,
             Optional<List<UpdateShipmentsRequestLineItemsItem>> lineItems,
-            Optional<String> trackingNumber,
             Map<String, Object> additionalProperties) {
+        this.label = label;
         this.lineItems = lineItems;
-        this.trackingNumber = trackingNumber;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Pass exactly one of <code>tracking_number</code> or <code>rate_id</code>.
+     */
+    @JsonProperty("label")
+    public Optional<UpdateShipmentsRequestLabel> getLabel() {
+        return label;
     }
 
     /**
@@ -43,14 +52,6 @@ public final class UpdateShipmentsRequest {
     @JsonProperty("line_items")
     public Optional<List<UpdateShipmentsRequestLineItemsItem>> getLineItems() {
         return lineItems;
-    }
-
-    /**
-     * @return The new carrier-assigned tracking number.
-     */
-    @JsonProperty("tracking_number")
-    public Optional<String> getTrackingNumber() {
-        return trackingNumber;
     }
 
     @java.lang.Override
@@ -65,12 +66,12 @@ public final class UpdateShipmentsRequest {
     }
 
     private boolean equalTo(UpdateShipmentsRequest other) {
-        return lineItems.equals(other.lineItems) && trackingNumber.equals(other.trackingNumber);
+        return label.equals(other.label) && lineItems.equals(other.lineItems);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.lineItems, this.trackingNumber);
+        return Objects.hash(this.label, this.lineItems);
     }
 
     @java.lang.Override
@@ -84,17 +85,31 @@ public final class UpdateShipmentsRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
-        private Optional<List<UpdateShipmentsRequestLineItemsItem>> lineItems = Optional.empty();
+        private Optional<UpdateShipmentsRequestLabel> label = Optional.empty();
 
-        private Optional<String> trackingNumber = Optional.empty();
+        private Optional<List<UpdateShipmentsRequestLineItemsItem>> lineItems = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         public Builder from(UpdateShipmentsRequest other) {
+            label(other.getLabel());
             lineItems(other.getLineItems());
-            trackingNumber(other.getTrackingNumber());
+            return this;
+        }
+
+        /**
+         * <p>Pass exactly one of <code>tracking_number</code> or <code>rate_id</code>.</p>
+         */
+        @JsonSetter(value = "label", nulls = Nulls.SKIP)
+        public Builder label(Optional<UpdateShipmentsRequestLabel> label) {
+            this.label = label;
+            return this;
+        }
+
+        public Builder label(UpdateShipmentsRequestLabel label) {
+            this.label = Optional.ofNullable(label);
             return this;
         }
 
@@ -112,27 +127,13 @@ public final class UpdateShipmentsRequest {
             return this;
         }
 
-        /**
-         * <p>The new carrier-assigned tracking number.</p>
-         */
-        @JsonSetter(value = "tracking_number", nulls = Nulls.SKIP)
-        public Builder trackingNumber(Optional<String> trackingNumber) {
-            this.trackingNumber = trackingNumber;
-            return this;
-        }
-
-        public Builder trackingNumber(String trackingNumber) {
-            this.trackingNumber = Optional.ofNullable(trackingNumber);
-            return this;
-        }
-
         public UpdateShipmentsRequest build() {
-            return new UpdateShipmentsRequest(lineItems, trackingNumber, additionalProperties);
+            return new UpdateShipmentsRequest(label, lineItems, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("line_items") || key.equalsIgnoreCase("tracking_number")) {
+            if (key.equalsIgnoreCase("label") || key.equalsIgnoreCase("line_items")) {
                 return;
             }
             this.additionalProperties.put(key, value);

@@ -167,7 +167,7 @@ public final class CreateCheckoutConfigurationsRequest {
     }
 
     /**
-     * @return 3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing; <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it; <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; <code>null</code> uses frictionless 3DS. Payment mode uses the variant policy.
+     * @return 3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing. <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it. <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode. In setup mode, <code>null</code> uses frictionless 3DS. Payment mode uses the variant policy.
      */
     @JsonIgnore
     public Optional<CreateCheckoutConfigurationsRequestThreeDsLevel> getThreeDsLevel() {
@@ -543,7 +543,7 @@ public final class CreateCheckoutConfigurationsRequest {
         }
 
         /**
-         * <p>3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing; <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it; <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; <code>null</code> uses frictionless 3DS. Payment mode uses the variant policy.</p>
+         * <p>3D Secure behavior for supported on-session card payments. <code>mandate_challenge</code> requires a 3DS challenge before payment processing. <code>mandate_if_required</code> mandates a challenge only when the payment processor requires it. <code>frictionless_if_required</code> uses the regular frictionless 3DS flow. Payments of $1,000 or more use <code>mandate_if_required</code> unless <code>mandate_challenge</code> is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode. In setup mode, <code>null</code> uses frictionless 3DS. Payment mode uses the variant policy.</p>
          */
         @JsonSetter(value = "three_ds_level", nulls = Nulls.SKIP)
         public Builder threeDsLevel(Optional<CreateCheckoutConfigurationsRequestThreeDsLevel> threeDsLevel) {

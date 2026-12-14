@@ -21,11 +21,14 @@ import com.whop.api.errors.ConflictError;
 import com.whop.api.errors.ForbiddenError;
 import com.whop.api.errors.NotFoundError;
 import com.whop.api.errors.UnauthorizedError;
+import com.whop.api.resources.shipments.requests.CreateQuoteShipmentsRequest;
 import com.whop.api.resources.shipments.requests.CreateShipmentsRequest;
 import com.whop.api.resources.shipments.requests.ListShipmentsRequest;
 import com.whop.api.resources.shipments.requests.LookupShipmentsRequest;
 import com.whop.api.resources.shipments.requests.RetrieveShipmentsRequest;
 import com.whop.api.resources.shipments.requests.UpdateShipmentsRequest;
+import com.whop.api.resources.shipments.requests.VoidLabelShipmentsRequest;
+import com.whop.api.resources.shipments.types.CreateQuoteShipmentsResponse;
 import com.whop.api.resources.shipments.types.ListShipmentsResponse;
 import com.whop.api.types.Shipment;
 import com.whop.api.types.ShipmentLookup;
@@ -244,14 +247,14 @@ public class AsyncRawShipmentsClient {
     }
 
     /**
-     * Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in <code>payment_ids</code>. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without <code>quantity</code> adds the units left to ship. A request with <code>quantity</code> leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose <code>id</code> is <code>null</code> can't be shipped.
+     * Creates a shipment with an external tracking number or a Whop label. For a Whop label, pass <code>label.rate_id</code> and the same lines you quoted. Use <code>label.variant_id</code> and <code>label.seller_account_id</code> for the payment element. Create the checkout session with <code>label.checkout_configuration_id</code> to link the payment to this shipment. An unpaid shipment expires after an hour. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in <code>payment_ids</code>. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without <code>quantity</code> adds the units left to ship. A request with <code>quantity</code> leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose <code>id</code> is <code>null</code> can't be shipped.
      */
     public CompletableFuture<WhopApiHttpResponse<Shipment>> create(CreateShipmentsRequest request) {
         return create(request, null);
     }
 
     /**
-     * Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in <code>payment_ids</code>. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without <code>quantity</code> adds the units left to ship. A request with <code>quantity</code> leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose <code>id</code> is <code>null</code> can't be shipped.
+     * Creates a shipment with an external tracking number or a Whop label. For a Whop label, pass <code>label.rate_id</code> and the same lines you quoted. Use <code>label.variant_id</code> and <code>label.seller_account_id</code> for the payment element. Create the checkout session with <code>label.checkout_configuration_id</code> to link the payment to this shipment. An unpaid shipment expires after an hour. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in <code>payment_ids</code>. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without <code>quantity</code> adds the units left to ship. A request with <code>quantity</code> leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose <code>id</code> is <code>null</code> can't be shipped.
      */
     public CompletableFuture<WhopApiHttpResponse<Shipment>> create(
             CreateShipmentsRequest request, RequestOptions requestOptions) {
@@ -464,6 +467,126 @@ public class AsyncRawShipmentsClient {
     }
 
     /**
+     * Quotes rates to the shipping address without reserving items or charging for a label. Pass either <code>line_items</code> or <code>shipment_id</code>. Pass the selected <code>id</code> as <code>label.rate_id</code> to create or update the shipment within 30 minutes.
+     */
+    public CompletableFuture<WhopApiHttpResponse<CreateQuoteShipmentsResponse>> createQuote(
+            CreateQuoteShipmentsRequest request) {
+        return createQuote(request, null);
+    }
+
+    /**
+     * Quotes rates to the shipping address without reserving items or charging for a label. Pass either <code>line_items</code> or <code>shipment_id</code>. Pass the selected <code>id</code> as <code>label.rate_id</code> to create or update the shipment within 30 minutes.
+     */
+    public CompletableFuture<WhopApiHttpResponse<CreateQuoteShipmentsResponse>> createQuote(
+            CreateQuoteShipmentsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("shipments/quotes");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(BodyProperties.merge(
+                            request, requestOptions != null ? requestOptions.getBodyProperties() : null)),
+                    MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<WhopApiHttpResponse<CreateQuoteShipmentsResponse>> future = new CompletableFuture<>();
+        RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
+        okhttpCall.enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new WhopApiHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, CreateQuoteShipmentsResponse.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 401:
+                                future.completeExceptionally(new UnauthorizedError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 403:
+                                future.completeExceptionally(new ForbiddenError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 404:
+                                future.completeExceptionally(new NotFoundError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 409:
+                                future.completeExceptionally(new ConflictError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new WhopApiApiException(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new WhopApiException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+            }
+        });
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                okhttpCall.cancel();
+            }
+        });
+        return future;
+    }
+
+    /**
      * Retrieves a shipment by its ID, or by the ID of the payment it fulfills.
      */
     public CompletableFuture<WhopApiHttpResponse<Shipment>> retrieve(String id) {
@@ -576,28 +699,28 @@ public class AsyncRawShipmentsClient {
     }
 
     /**
-     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
+     * Updates a shipment's label or contents. Pass <code>label.rate_id</code> from a quote for this shipment to request a Whop label. A new rate replaces any unpaid checkout. If the checkout expires, the previous external label returns. Update the contents separately before requesting a quote. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
      */
     public CompletableFuture<WhopApiHttpResponse<Shipment>> update(String id) {
         return update(id, UpdateShipmentsRequest.builder().build());
     }
 
     /**
-     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
+     * Updates a shipment's label or contents. Pass <code>label.rate_id</code> from a quote for this shipment to request a Whop label. A new rate replaces any unpaid checkout. If the checkout expires, the previous external label returns. Update the contents separately before requesting a quote. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
      */
     public CompletableFuture<WhopApiHttpResponse<Shipment>> update(String id, RequestOptions requestOptions) {
         return update(id, UpdateShipmentsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
+     * Updates a shipment's label or contents. Pass <code>label.rate_id</code> from a quote for this shipment to request a Whop label. A new rate replaces any unpaid checkout. If the checkout expires, the previous external label returns. Update the contents separately before requesting a quote. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
      */
     public CompletableFuture<WhopApiHttpResponse<Shipment>> update(String id, UpdateShipmentsRequest request) {
         return update(id, request, null);
     }
 
     /**
-     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
+     * Updates a shipment's label or contents. Pass <code>label.rate_id</code> from a quote for this shipment to request a Whop label. A new rate replaces any unpaid checkout. If the checkout expires, the previous external label returns. Update the contents separately before requesting a quote. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
      */
     public CompletableFuture<WhopApiHttpResponse<Shipment>> update(
             String id, UpdateShipmentsRequest request, RequestOptions requestOptions) {
@@ -626,6 +749,133 @@ public class AsyncRawShipmentsClient {
                 .addHeader("Content-Type", "application/json")
                 .addHeader("Accept", "application/json")
                 .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<WhopApiHttpResponse<Shipment>> future = new CompletableFuture<>();
+        RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
+        okhttpCall.enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new WhopApiHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Shipment.class), response));
+                        return;
+                    }
+                    try {
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 401:
+                                future.completeExceptionally(new UnauthorizedError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 403:
+                                future.completeExceptionally(new ForbiddenError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 404:
+                                future.completeExceptionally(new NotFoundError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 409:
+                                future.completeExceptionally(new ConflictError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new WhopApiApiException(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new WhopApiException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+            }
+        });
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                okhttpCall.cancel();
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Voids a purchased label that the carrier has not scanned yet. The label's payment is refunded and the shipment is cancelled and removed. Needs the same permission as buying the label.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Shipment>> voidLabel(String id) {
+        return voidLabel(id, VoidLabelShipmentsRequest.builder().build());
+    }
+
+    /**
+     * Voids a purchased label that the carrier has not scanned yet. The label's payment is refunded and the shipment is cancelled and removed. Needs the same permission as buying the label.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Shipment>> voidLabel(String id, RequestOptions requestOptions) {
+        return voidLabel(id, VoidLabelShipmentsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Voids a purchased label that the carrier has not scanned yet. The label's payment is refunded and the shipment is cancelled and removed. Needs the same permission as buying the label.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Shipment>> voidLabel(String id, VoidLabelShipmentsRequest request) {
+        return voidLabel(id, request, null);
+    }
+
+    /**
+     * Voids a purchased label that the carrier has not scanned yet. The label's payment is refunded and the shipment is cancelled and removed. Needs the same permission as buying the label.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Shipment>> voidLabel(
+            String id, VoidLabelShipmentsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("shipments")
+                .addPathSegment(PathSegments.validate(id))
+                .addPathSegments("void_label");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method(
+                        "POST",
+                        BodyProperties.toRequestBody(
+                                requestOptions != null ? requestOptions.getBodyProperties() : null,
+                                RequestBody.create("", null)))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
         OkHttpClient client = clientOptions.httpClient();
         if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
             client = clientOptions.httpClientWithTimeout(requestOptions);

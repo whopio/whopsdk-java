@@ -6,11 +6,14 @@ package com.whop.api.resources.shipments;
 import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.pagination.SyncPagingIterable;
+import com.whop.api.resources.shipments.requests.CreateQuoteShipmentsRequest;
 import com.whop.api.resources.shipments.requests.CreateShipmentsRequest;
 import com.whop.api.resources.shipments.requests.ListShipmentsRequest;
 import com.whop.api.resources.shipments.requests.LookupShipmentsRequest;
 import com.whop.api.resources.shipments.requests.RetrieveShipmentsRequest;
 import com.whop.api.resources.shipments.requests.UpdateShipmentsRequest;
+import com.whop.api.resources.shipments.requests.VoidLabelShipmentsRequest;
+import com.whop.api.resources.shipments.types.CreateQuoteShipmentsResponse;
 import com.whop.api.types.Shipment;
 import com.whop.api.types.ShipmentLookup;
 
@@ -60,14 +63,14 @@ public class ShipmentsClient {
     }
 
     /**
-     * Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in <code>payment_ids</code>. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without <code>quantity</code> adds the units left to ship. A request with <code>quantity</code> leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose <code>id</code> is <code>null</code> can't be shipped.
+     * Creates a shipment with an external tracking number or a Whop label. For a Whop label, pass <code>label.rate_id</code> and the same lines you quoted. Use <code>label.variant_id</code> and <code>label.seller_account_id</code> for the payment element. Create the checkout session with <code>label.checkout_configuration_id</code> to link the payment to this shipment. An unpaid shipment expires after an hour. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in <code>payment_ids</code>. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without <code>quantity</code> adds the units left to ship. A request with <code>quantity</code> leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose <code>id</code> is <code>null</code> can't be shipped.
      */
     public Shipment create(CreateShipmentsRequest request) {
         return this.rawClient.create(request).body();
     }
 
     /**
-     * Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in <code>payment_ids</code>. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without <code>quantity</code> adds the units left to ship. A request with <code>quantity</code> leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose <code>id</code> is <code>null</code> can't be shipped.
+     * Creates a shipment with an external tracking number or a Whop label. For a Whop label, pass <code>label.rate_id</code> and the same lines you quoted. Use <code>label.variant_id</code> and <code>label.seller_account_id</code> for the payment element. Create the checkout session with <code>label.checkout_configuration_id</code> to link the payment to this shipment. An unpaid shipment expires after an hour. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in <code>payment_ids</code>. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without <code>quantity</code> adds the units left to ship. A request with <code>quantity</code> leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose <code>id</code> is <code>null</code> can't be shipped.
      */
     public Shipment create(CreateShipmentsRequest request, RequestOptions requestOptions) {
         return this.rawClient.create(request, requestOptions).body();
@@ -85,6 +88,21 @@ public class ShipmentsClient {
      */
     public ShipmentLookup lookup(LookupShipmentsRequest request, RequestOptions requestOptions) {
         return this.rawClient.lookup(request, requestOptions).body();
+    }
+
+    /**
+     * Quotes rates to the shipping address without reserving items or charging for a label. Pass either <code>line_items</code> or <code>shipment_id</code>. Pass the selected <code>id</code> as <code>label.rate_id</code> to create or update the shipment within 30 minutes.
+     */
+    public CreateQuoteShipmentsResponse createQuote(CreateQuoteShipmentsRequest request) {
+        return this.rawClient.createQuote(request).body();
+    }
+
+    /**
+     * Quotes rates to the shipping address without reserving items or charging for a label. Pass either <code>line_items</code> or <code>shipment_id</code>. Pass the selected <code>id</code> as <code>label.rate_id</code> to create or update the shipment within 30 minutes.
+     */
+    public CreateQuoteShipmentsResponse createQuote(
+            CreateQuoteShipmentsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.createQuote(request, requestOptions).body();
     }
 
     /**
@@ -116,30 +134,58 @@ public class ShipmentsClient {
     }
 
     /**
-     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
+     * Updates a shipment's label or contents. Pass <code>label.rate_id</code> from a quote for this shipment to request a Whop label. A new rate replaces any unpaid checkout. If the checkout expires, the previous external label returns. Update the contents separately before requesting a quote. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
      */
     public Shipment update(String id) {
         return this.rawClient.update(id).body();
     }
 
     /**
-     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
+     * Updates a shipment's label or contents. Pass <code>label.rate_id</code> from a quote for this shipment to request a Whop label. A new rate replaces any unpaid checkout. If the checkout expires, the previous external label returns. Update the contents separately before requesting a quote. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
      */
     public Shipment update(String id, RequestOptions requestOptions) {
         return this.rawClient.update(id, requestOptions).body();
     }
 
     /**
-     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
+     * Updates a shipment's label or contents. Pass <code>label.rate_id</code> from a quote for this shipment to request a Whop label. A new rate replaces any unpaid checkout. If the checkout expires, the previous external label returns. Update the contents separately before requesting a quote. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
      */
     public Shipment update(String id, UpdateShipmentsRequest request) {
         return this.rawClient.update(id, request).body();
     }
 
     /**
-     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
+     * Updates a shipment's label or contents. Pass <code>label.rate_id</code> from a quote for this shipment to request a Whop label. A new rate replaces any unpaid checkout. If the checkout expires, the previous external label returns. Update the contents separately before requesting a quote. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass <code>line_items</code> to replace what the box carries.
      */
     public Shipment update(String id, UpdateShipmentsRequest request, RequestOptions requestOptions) {
         return this.rawClient.update(id, request, requestOptions).body();
+    }
+
+    /**
+     * Voids a purchased label that the carrier has not scanned yet. The label's payment is refunded and the shipment is cancelled and removed. Needs the same permission as buying the label.
+     */
+    public Shipment voidLabel(String id) {
+        return this.rawClient.voidLabel(id).body();
+    }
+
+    /**
+     * Voids a purchased label that the carrier has not scanned yet. The label's payment is refunded and the shipment is cancelled and removed. Needs the same permission as buying the label.
+     */
+    public Shipment voidLabel(String id, RequestOptions requestOptions) {
+        return this.rawClient.voidLabel(id, requestOptions).body();
+    }
+
+    /**
+     * Voids a purchased label that the carrier has not scanned yet. The label's payment is refunded and the shipment is cancelled and removed. Needs the same permission as buying the label.
+     */
+    public Shipment voidLabel(String id, VoidLabelShipmentsRequest request) {
+        return this.rawClient.voidLabel(id, request).body();
+    }
+
+    /**
+     * Voids a purchased label that the carrier has not scanned yet. The label's payment is refunded and the shipment is cancelled and removed. Needs the same permission as buying the label.
+     */
+    public Shipment voidLabel(String id, VoidLabelShipmentsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.voidLabel(id, request, requestOptions).body();
     }
 }
