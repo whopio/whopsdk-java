@@ -13,6 +13,9 @@ public final class ConnectSocialAccountsRequestPlatform {
     public static final ConnectSocialAccountsRequestPlatform YOUTUBE =
             new ConnectSocialAccountsRequestPlatform(Value.YOUTUBE, "youtube");
 
+    public static final ConnectSocialAccountsRequestPlatform PAYPAL =
+            new ConnectSocialAccountsRequestPlatform(Value.PAYPAL, "paypal");
+
     public static final ConnectSocialAccountsRequestPlatform QUICKBOOKS =
             new ConnectSocialAccountsRequestPlatform(Value.QUICKBOOKS, "quickbooks");
 
@@ -67,6 +70,8 @@ public final class ConnectSocialAccountsRequestPlatform {
                 return visitor.visitSquare();
             case YOUTUBE:
                 return visitor.visitYoutube();
+            case PAYPAL:
+                return visitor.visitPaypal();
             case QUICKBOOKS:
                 return visitor.visitQuickbooks();
             case LINKEDIN:
@@ -92,6 +97,8 @@ public final class ConnectSocialAccountsRequestPlatform {
                 return SQUARE;
             case "youtube":
                 return YOUTUBE;
+            case "paypal":
+                return PAYPAL;
             case "quickbooks":
                 return QUICKBOOKS;
             case "linkedin":
@@ -124,6 +131,8 @@ public final class ConnectSocialAccountsRequestPlatform {
 
         SQUARE,
 
+        PAYPAL,
+
         SLACK,
 
         UNKNOWN
@@ -143,6 +152,8 @@ public final class ConnectSocialAccountsRequestPlatform {
         T visitStripe();
 
         T visitSquare();
+
+        T visitPaypal();
 
         T visitSlack();
 

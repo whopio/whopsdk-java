@@ -30,6 +30,9 @@ public final class ExternalAccountParentPlatform {
     public static final ExternalAccountParentPlatform AIMERCE =
             new ExternalAccountParentPlatform(Value.AIMERCE, "aimerce");
 
+    public static final ExternalAccountParentPlatform PAYPAL =
+            new ExternalAccountParentPlatform(Value.PAYPAL, "paypal");
+
     public static final ExternalAccountParentPlatform QUICKBOOKS =
             new ExternalAccountParentPlatform(Value.QUICKBOOKS, "quickbooks");
 
@@ -96,6 +99,8 @@ public final class ExternalAccountParentPlatform {
                 return visitor.visitSquare();
             case AIMERCE:
                 return visitor.visitAimerce();
+            case PAYPAL:
+                return visitor.visitPaypal();
             case QUICKBOOKS:
                 return visitor.visitQuickbooks();
             case SHOPIFY:
@@ -133,6 +138,8 @@ public final class ExternalAccountParentPlatform {
                 return SQUARE;
             case "aimerce":
                 return AIMERCE;
+            case "paypal":
+                return PAYPAL;
             case "quickbooks":
                 return QUICKBOOKS;
             case "shopify":
@@ -177,6 +184,8 @@ public final class ExternalAccountParentPlatform {
 
         SQUARE,
 
+        PAYPAL,
+
         SLACK,
 
         UNKNOWN
@@ -208,6 +217,8 @@ public final class ExternalAccountParentPlatform {
         T visitShopify();
 
         T visitSquare();
+
+        T visitPaypal();
 
         T visitSlack();
 

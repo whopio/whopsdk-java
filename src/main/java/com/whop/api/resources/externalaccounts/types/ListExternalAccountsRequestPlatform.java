@@ -36,6 +36,9 @@ public final class ListExternalAccountsRequestPlatform {
     public static final ListExternalAccountsRequestPlatform AIMERCE =
             new ListExternalAccountsRequestPlatform(Value.AIMERCE, "aimerce");
 
+    public static final ListExternalAccountsRequestPlatform PAYPAL =
+            new ListExternalAccountsRequestPlatform(Value.PAYPAL, "paypal");
+
     public static final ListExternalAccountsRequestPlatform QUICKBOOKS =
             new ListExternalAccountsRequestPlatform(Value.QUICKBOOKS, "quickbooks");
 
@@ -107,6 +110,8 @@ public final class ListExternalAccountsRequestPlatform {
                 return visitor.visitSquare();
             case AIMERCE:
                 return visitor.visitAimerce();
+            case PAYPAL:
+                return visitor.visitPaypal();
             case QUICKBOOKS:
                 return visitor.visitQuickbooks();
             case SHOPIFY:
@@ -148,6 +153,8 @@ public final class ListExternalAccountsRequestPlatform {
                 return SQUARE;
             case "aimerce":
                 return AIMERCE;
+            case "paypal":
+                return PAYPAL;
             case "quickbooks":
                 return QUICKBOOKS;
             case "shopify":
@@ -196,6 +203,8 @@ public final class ListExternalAccountsRequestPlatform {
 
         SQUARE,
 
+        PAYPAL,
+
         SLACK,
 
         UNKNOWN
@@ -231,6 +240,8 @@ public final class ListExternalAccountsRequestPlatform {
         T visitShopify();
 
         T visitSquare();
+
+        T visitPaypal();
 
         T visitSlack();
 

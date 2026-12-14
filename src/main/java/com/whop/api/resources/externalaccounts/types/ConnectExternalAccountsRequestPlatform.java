@@ -13,6 +13,9 @@ public final class ConnectExternalAccountsRequestPlatform {
     public static final ConnectExternalAccountsRequestPlatform YOUTUBE =
             new ConnectExternalAccountsRequestPlatform(Value.YOUTUBE, "youtube");
 
+    public static final ConnectExternalAccountsRequestPlatform PAYPAL =
+            new ConnectExternalAccountsRequestPlatform(Value.PAYPAL, "paypal");
+
     public static final ConnectExternalAccountsRequestPlatform QUICKBOOKS =
             new ConnectExternalAccountsRequestPlatform(Value.QUICKBOOKS, "quickbooks");
 
@@ -68,6 +71,8 @@ public final class ConnectExternalAccountsRequestPlatform {
                 return visitor.visitSquare();
             case YOUTUBE:
                 return visitor.visitYoutube();
+            case PAYPAL:
+                return visitor.visitPaypal();
             case QUICKBOOKS:
                 return visitor.visitQuickbooks();
             case LINKEDIN:
@@ -93,6 +98,8 @@ public final class ConnectExternalAccountsRequestPlatform {
                 return SQUARE;
             case "youtube":
                 return YOUTUBE;
+            case "paypal":
+                return PAYPAL;
             case "quickbooks":
                 return QUICKBOOKS;
             case "linkedin":
@@ -125,6 +132,8 @@ public final class ConnectExternalAccountsRequestPlatform {
 
         SQUARE,
 
+        PAYPAL,
+
         SLACK,
 
         UNKNOWN
@@ -144,6 +153,8 @@ public final class ConnectExternalAccountsRequestPlatform {
         T visitStripe();
 
         T visitSquare();
+
+        T visitPaypal();
 
         T visitSlack();
 

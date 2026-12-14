@@ -31,6 +31,8 @@ public final class SocialAccountParentPlatform {
 
     public static final SocialAccountParentPlatform AIMERCE = new SocialAccountParentPlatform(Value.AIMERCE, "aimerce");
 
+    public static final SocialAccountParentPlatform PAYPAL = new SocialAccountParentPlatform(Value.PAYPAL, "paypal");
+
     public static final SocialAccountParentPlatform QUICKBOOKS =
             new SocialAccountParentPlatform(Value.QUICKBOOKS, "quickbooks");
 
@@ -98,6 +100,8 @@ public final class SocialAccountParentPlatform {
                 return visitor.visitSquare();
             case AIMERCE:
                 return visitor.visitAimerce();
+            case PAYPAL:
+                return visitor.visitPaypal();
             case QUICKBOOKS:
                 return visitor.visitQuickbooks();
             case SHOPIFY:
@@ -139,6 +143,8 @@ public final class SocialAccountParentPlatform {
                 return SQUARE;
             case "aimerce":
                 return AIMERCE;
+            case "paypal":
+                return PAYPAL;
             case "quickbooks":
                 return QUICKBOOKS;
             case "shopify":
@@ -187,6 +193,8 @@ public final class SocialAccountParentPlatform {
 
         SQUARE,
 
+        PAYPAL,
+
         SLACK,
 
         UNKNOWN
@@ -222,6 +230,8 @@ public final class SocialAccountParentPlatform {
         T visitShopify();
 
         T visitSquare();
+
+        T visitPaypal();
 
         T visitSlack();
 
