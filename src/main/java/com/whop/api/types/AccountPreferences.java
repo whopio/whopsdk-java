@@ -85,6 +85,8 @@ public final class AccountPreferences {
 
     private final List<FeedbackOption> feedbackOptions;
 
+    private final boolean invoiceReminderEmails;
+
     private final Optional<AccountPreferencesMerchantOfRecord> merchantOfRecord;
 
     private final boolean offSessionPaymentRules;
@@ -137,6 +139,7 @@ public final class AccountPreferences {
             Optional<AccountEconomicIntelligencePreviousPeriod> economicIntelligencePreviousPeriod,
             boolean failedPaymentEmails,
             List<FeedbackOption> feedbackOptions,
+            boolean invoiceReminderEmails,
             Optional<AccountPreferencesMerchantOfRecord> merchantOfRecord,
             boolean offSessionPaymentRules,
             PosReceiptPreferences posReceipt,
@@ -177,6 +180,7 @@ public final class AccountPreferences {
         this.economicIntelligencePreviousPeriod = economicIntelligencePreviousPeriod;
         this.failedPaymentEmails = failedPaymentEmails;
         this.feedbackOptions = feedbackOptions;
+        this.invoiceReminderEmails = invoiceReminderEmails;
         this.merchantOfRecord = merchantOfRecord;
         this.offSessionPaymentRules = offSessionPaymentRules;
         this.posReceipt = posReceipt;
@@ -425,7 +429,7 @@ public final class AccountPreferences {
     }
 
     /**
-     * @return Whether Whop emails members when a renewal payment fails or needs them to verify it. <code>true</code> by default. Set it to <code>false</code> to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice and its past-due reminders, since that is how the member pays. These emails also stop while the account's <code>send_customer_emails</code> is <code>false</code>.
+     * @return Whether Whop emails members when a renewal payment fails or needs them to verify it. <code>true</code> by default. Set it to <code>false</code> to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice, since that is how the member pays, and its past due reminders unless <code>invoice_reminder_emails</code> is <code>false</code>. These emails also stop while the account's <code>send_customer_emails</code> is <code>false</code>.
      */
     @JsonProperty("failed_payment_emails")
     public boolean getFailedPaymentEmails() {
@@ -435,6 +439,14 @@ public final class AccountPreferences {
     @JsonProperty("feedback_options")
     public List<FeedbackOption> getFeedbackOptions() {
         return feedbackOptions;
+    }
+
+    /**
+     * @return Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. <code>true</code> by default. Set it to <code>false</code> to stop them, including ones already scheduled. The invoice itself is still sent.
+     */
+    @JsonProperty("invoice_reminder_emails")
+    public boolean getInvoiceReminderEmails() {
+        return invoiceReminderEmails;
     }
 
     /**
@@ -651,6 +663,7 @@ public final class AccountPreferences {
                 && economicIntelligencePreviousPeriod.equals(other.economicIntelligencePreviousPeriod)
                 && failedPaymentEmails == other.failedPaymentEmails
                 && feedbackOptions.equals(other.feedbackOptions)
+                && invoiceReminderEmails == other.invoiceReminderEmails
                 && merchantOfRecord.equals(other.merchantOfRecord)
                 && offSessionPaymentRules == other.offSessionPaymentRules
                 && posReceipt.equals(other.posReceipt)
@@ -695,6 +708,7 @@ public final class AccountPreferences {
                 this.economicIntelligencePreviousPeriod,
                 this.failedPaymentEmails,
                 this.feedbackOptions,
+                this.invoiceReminderEmails,
                 this.merchantOfRecord,
                 this.offSessionPaymentRules,
                 this.posReceipt,
@@ -825,9 +839,16 @@ public final class AccountPreferences {
 
     public interface FailedPaymentEmailsStage {
         /**
-         * <p>Whether Whop emails members when a renewal payment fails or needs them to verify it. <code>true</code> by default. Set it to <code>false</code> to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice and its past-due reminders, since that is how the member pays. These emails also stop while the account's <code>send_customer_emails</code> is <code>false</code>.</p>
+         * <p>Whether Whop emails members when a renewal payment fails or needs them to verify it. <code>true</code> by default. Set it to <code>false</code> to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice, since that is how the member pays, and its past due reminders unless <code>invoice_reminder_emails</code> is <code>false</code>. These emails also stop while the account's <code>send_customer_emails</code> is <code>false</code>.</p>
          */
-        OffSessionPaymentRulesStage failedPaymentEmails(boolean failedPaymentEmails);
+        InvoiceReminderEmailsStage failedPaymentEmails(boolean failedPaymentEmails);
+    }
+
+    public interface InvoiceReminderEmailsStage {
+        /**
+         * <p>Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. <code>true</code> by default. Set it to <code>false</code> to stop them, including ones already scheduled. The invoice itself is still sent.</p>
+         */
+        OffSessionPaymentRulesStage invoiceReminderEmails(boolean invoiceReminderEmails);
     }
 
     public interface OffSessionPaymentRulesStage {
@@ -1051,6 +1072,7 @@ public final class AccountPreferences {
                     EconomicIntelligenceStage,
                     EconomicIntelligenceAutoRenewStage,
                     FailedPaymentEmailsStage,
+                    InvoiceReminderEmailsStage,
                     OffSessionPaymentRulesStage,
                     PosReceiptStage,
                     RenewalReminderEmailsStage,
@@ -1088,6 +1110,8 @@ public final class AccountPreferences {
         private boolean economicIntelligenceAutoRenew;
 
         private boolean failedPaymentEmails;
+
+        private boolean invoiceReminderEmails;
 
         private boolean offSessionPaymentRules;
 
@@ -1171,6 +1195,7 @@ public final class AccountPreferences {
             economicIntelligencePreviousPeriod(other.getEconomicIntelligencePreviousPeriod());
             failedPaymentEmails(other.getFailedPaymentEmails());
             feedbackOptions(other.getFeedbackOptions());
+            invoiceReminderEmails(other.getInvoiceReminderEmails());
             merchantOfRecord(other.getMerchantOfRecord());
             offSessionPaymentRules(other.getOffSessionPaymentRules());
             posReceipt(other.getPosReceipt());
@@ -1354,13 +1379,24 @@ public final class AccountPreferences {
         }
 
         /**
-         * <p>Whether Whop emails members when a renewal payment fails or needs them to verify it. <code>true</code> by default. Set it to <code>false</code> to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice and its past-due reminders, since that is how the member pays. These emails also stop while the account's <code>send_customer_emails</code> is <code>false</code>.</p>
+         * <p>Whether Whop emails members when a renewal payment fails or needs them to verify it. <code>true</code> by default. Set it to <code>false</code> to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice, since that is how the member pays, and its past due reminders unless <code>invoice_reminder_emails</code> is <code>false</code>. These emails also stop while the account's <code>send_customer_emails</code> is <code>false</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
         @JsonSetter("failed_payment_emails")
-        public OffSessionPaymentRulesStage failedPaymentEmails(boolean failedPaymentEmails) {
+        public InvoiceReminderEmailsStage failedPaymentEmails(boolean failedPaymentEmails) {
             this.failedPaymentEmails = failedPaymentEmails;
+            return this;
+        }
+
+        /**
+         * <p>Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. <code>true</code> by default. Set it to <code>false</code> to stop them, including ones already scheduled. The invoice itself is still sent.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("invoice_reminder_emails")
+        public OffSessionPaymentRulesStage invoiceReminderEmails(boolean invoiceReminderEmails) {
+            this.invoiceReminderEmails = invoiceReminderEmails;
             return this;
         }
 
@@ -2074,6 +2110,7 @@ public final class AccountPreferences {
                     economicIntelligencePreviousPeriod,
                     failedPaymentEmails,
                     feedbackOptions,
+                    invoiceReminderEmails,
                     merchantOfRecord,
                     offSessionPaymentRules,
                     posReceipt,
@@ -2118,6 +2155,7 @@ public final class AccountPreferences {
                     || key.equalsIgnoreCase("economic_intelligence_previous_period")
                     || key.equalsIgnoreCase("failed_payment_emails")
                     || key.equalsIgnoreCase("feedback_options")
+                    || key.equalsIgnoreCase("invoice_reminder_emails")
                     || key.equalsIgnoreCase("merchant_of_record")
                     || key.equalsIgnoreCase("off_session_payment_rules")
                     || key.equalsIgnoreCase("pos_receipt")

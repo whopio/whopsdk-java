@@ -80,6 +80,8 @@ public final class UpdatePreferencesRequest {
 
     private final Optional<List<UpdatePreferencesRequestFeedbackOptionsItem>> feedbackOptions;
 
+    private final Optional<Boolean> invoiceReminderEmails;
+
     private final Optional<UpdatePreferencesRequestMerchantOfRecord> merchantOfRecord;
 
     private final Optional<Boolean> offSessionPaymentRules;
@@ -122,6 +124,7 @@ public final class UpdatePreferencesRequest {
             Optional<UpdatePreferencesRequestEconomicIntelligenceDurationKey> economicIntelligenceDurationKey,
             Optional<Boolean> failedPaymentEmails,
             Optional<List<UpdatePreferencesRequestFeedbackOptionsItem>> feedbackOptions,
+            Optional<Boolean> invoiceReminderEmails,
             Optional<UpdatePreferencesRequestMerchantOfRecord> merchantOfRecord,
             Optional<Boolean> offSessionPaymentRules,
             Optional<UpdatePreferencesRequestPosReceipt> posReceipt,
@@ -153,6 +156,7 @@ public final class UpdatePreferencesRequest {
         this.economicIntelligenceDurationKey = economicIntelligenceDurationKey;
         this.failedPaymentEmails = failedPaymentEmails;
         this.feedbackOptions = feedbackOptions;
+        this.invoiceReminderEmails = invoiceReminderEmails;
         this.merchantOfRecord = merchantOfRecord;
         this.offSessionPaymentRules = offSessionPaymentRules;
         this.posReceipt = posReceipt;
@@ -337,6 +341,14 @@ public final class UpdatePreferencesRequest {
     }
 
     /**
+     * @return Whether Whop emails customers past due reminders for unpaid invoices. Set it to <code>false</code> to stop them, including ones already scheduled. The invoice itself is still sent. Requires the <code>company:update</code> scope on your API key.
+     */
+    @JsonProperty("invoice_reminder_emails")
+    public Optional<Boolean> getInvoiceReminderEmails() {
+        return invoiceReminderEmails;
+    }
+
+    /**
      * @return Set it to <code>account</code> to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows <code>pending</code> until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay, crypto and bank wire payments. PayPal, buy now pay later and local payment methods stop. Requires the <code>payout:account:update</code> scope on your API key.
      */
     @JsonProperty("merchant_of_record")
@@ -456,6 +468,7 @@ public final class UpdatePreferencesRequest {
                 && economicIntelligenceDurationKey.equals(other.economicIntelligenceDurationKey)
                 && failedPaymentEmails.equals(other.failedPaymentEmails)
                 && feedbackOptions.equals(other.feedbackOptions)
+                && invoiceReminderEmails.equals(other.invoiceReminderEmails)
                 && merchantOfRecord.equals(other.merchantOfRecord)
                 && offSessionPaymentRules.equals(other.offSessionPaymentRules)
                 && posReceipt.equals(other.posReceipt)
@@ -491,6 +504,7 @@ public final class UpdatePreferencesRequest {
                 this.economicIntelligenceDurationKey,
                 this.failedPaymentEmails,
                 this.feedbackOptions,
+                this.invoiceReminderEmails,
                 this.merchantOfRecord,
                 this.offSessionPaymentRules,
                 this.posReceipt,
@@ -558,6 +572,8 @@ public final class UpdatePreferencesRequest {
 
         private Optional<List<UpdatePreferencesRequestFeedbackOptionsItem>> feedbackOptions = Optional.empty();
 
+        private Optional<Boolean> invoiceReminderEmails = Optional.empty();
+
         private Optional<UpdatePreferencesRequestMerchantOfRecord> merchantOfRecord = Optional.empty();
 
         private Optional<Boolean> offSessionPaymentRules = Optional.empty();
@@ -604,6 +620,7 @@ public final class UpdatePreferencesRequest {
             economicIntelligenceDurationKey(other.getEconomicIntelligenceDurationKey());
             failedPaymentEmails(other.getFailedPaymentEmails());
             feedbackOptions(other.getFeedbackOptions());
+            invoiceReminderEmails(other.getInvoiceReminderEmails());
             merchantOfRecord(other.getMerchantOfRecord());
             offSessionPaymentRules(other.getOffSessionPaymentRules());
             posReceipt(other.getPosReceipt());
@@ -928,6 +945,20 @@ public final class UpdatePreferencesRequest {
         }
 
         /**
+         * <p>Whether Whop emails customers past due reminders for unpaid invoices. Set it to <code>false</code> to stop them, including ones already scheduled. The invoice itself is still sent. Requires the <code>company:update</code> scope on your API key.</p>
+         */
+        @JsonSetter(value = "invoice_reminder_emails", nulls = Nulls.SKIP)
+        public Builder invoiceReminderEmails(Optional<Boolean> invoiceReminderEmails) {
+            this.invoiceReminderEmails = invoiceReminderEmails;
+            return this;
+        }
+
+        public Builder invoiceReminderEmails(Boolean invoiceReminderEmails) {
+            this.invoiceReminderEmails = Optional.ofNullable(invoiceReminderEmails);
+            return this;
+        }
+
+        /**
          * <p>Set it to <code>account</code> to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows <code>pending</code> until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay, crypto and bank wire payments. PayPal, buy now pay later and local payment methods stop. Requires the <code>payout:account:update</code> scope on your API key.</p>
          */
         @JsonSetter(value = "merchant_of_record", nulls = Nulls.SKIP)
@@ -1092,6 +1123,7 @@ public final class UpdatePreferencesRequest {
                     economicIntelligenceDurationKey,
                     failedPaymentEmails,
                     feedbackOptions,
+                    invoiceReminderEmails,
                     merchantOfRecord,
                     offSessionPaymentRules,
                     posReceipt,
@@ -1127,6 +1159,7 @@ public final class UpdatePreferencesRequest {
                     || key.equalsIgnoreCase("economic_intelligence_duration_key")
                     || key.equalsIgnoreCase("failed_payment_emails")
                     || key.equalsIgnoreCase("feedback_options")
+                    || key.equalsIgnoreCase("invoice_reminder_emails")
                     || key.equalsIgnoreCase("merchant_of_record")
                     || key.equalsIgnoreCase("off_session_payment_rules")
                     || key.equalsIgnoreCase("pos_receipt")
