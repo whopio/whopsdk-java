@@ -26,6 +26,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = AccountPaymentControls.Builder.class)
 public final class AccountPaymentControls {
+    private final Optional<Money> checkoutLimit;
+
     private final AccountDisputeAlertAutoRefundControl disputeAlertAutoRefund;
 
     private final Optional<Double> disputeAlertFeeUsd;
@@ -57,6 +59,7 @@ public final class AccountPaymentControls {
     private final Map<String, Object> additionalProperties;
 
     private AccountPaymentControls(
+            Optional<Money> checkoutLimit,
             AccountDisputeAlertAutoRefundControl disputeAlertAutoRefund,
             Optional<Double> disputeAlertFeeUsd,
             Optional<AccountDisputeInsurance> disputeInsurance,
@@ -72,6 +75,7 @@ public final class AccountPaymentControls {
             Optional<AccountPaymentControlsUndatedPendingReason> undatedPendingReason,
             AccountWithdrawalScheduleControl withdrawalSchedule,
             Map<String, Object> additionalProperties) {
+        this.checkoutLimit = checkoutLimit;
         this.disputeAlertAutoRefund = disputeAlertAutoRefund;
         this.disputeAlertFeeUsd = disputeAlertFeeUsd;
         this.disputeInsurance = disputeInsurance;
@@ -87,6 +91,17 @@ public final class AccountPaymentControls {
         this.undatedPendingReason = undatedPendingReason;
         this.withdrawalSchedule = withdrawalSchedule;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Highest amount a buyer can pay in one purchase at this account. A purchase in another currency is converted to USD and checked against it. Bank wire and ACH push payments can go above it. The account cannot change it itself. <code>null</code> when unavailable.
+     */
+    @JsonIgnore
+    public Optional<Money> getCheckoutLimit() {
+        if (checkoutLimit == null) {
+            return Optional.empty();
+        }
+        return checkoutLimit;
     }
 
     /**
@@ -205,6 +220,12 @@ public final class AccountPaymentControls {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("checkout_limit")
+    private Optional<Money> _getCheckoutLimit() {
+        return checkoutLimit;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("dispute_alert_fee_usd")
     private Optional<Double> _getDisputeAlertFeeUsd() {
         return disputeAlertFeeUsd;
@@ -234,7 +255,8 @@ public final class AccountPaymentControls {
     }
 
     private boolean equalTo(AccountPaymentControls other) {
-        return disputeAlertAutoRefund.equals(other.disputeAlertAutoRefund)
+        return checkoutLimit.equals(other.checkoutLimit)
+                && disputeAlertAutoRefund.equals(other.disputeAlertAutoRefund)
                 && disputeAlertFeeUsd.equals(other.disputeAlertFeeUsd)
                 && disputeInsurance.equals(other.disputeInsurance)
                 && enforce3Ds == other.enforce3Ds
@@ -253,6 +275,7 @@ public final class AccountPaymentControls {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.checkoutLimit,
                 this.disputeAlertAutoRefund,
                 this.disputeAlertFeeUsd,
                 this.disputeInsurance,
@@ -352,6 +375,15 @@ public final class AccountPaymentControls {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>Highest amount a buyer can pay in one purchase at this account. A purchase in another currency is converted to USD and checked against it. Bank wire and ACH push payments can go above it. The account cannot change it itself. <code>null</code> when unavailable.</p>
+         */
+        _FinalStage checkoutLimit(Optional<Money> checkoutLimit);
+
+        _FinalStage checkoutLimit(Money checkoutLimit);
+
+        _FinalStage checkoutLimit(Nullable<Money> checkoutLimit);
+
+        /**
          * <p>Fee charged for each dispute alert in USD. <code>null</code> when unavailable.</p>
          */
         _FinalStage disputeAlertFeeUsd(Optional<Double> disputeAlertFeeUsd);
@@ -434,12 +466,15 @@ public final class AccountPaymentControls {
 
         private Optional<Double> disputeAlertFeeUsd = Optional.empty();
 
+        private Optional<Money> checkoutLimit = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(AccountPaymentControls other) {
+            checkoutLimit(other.getCheckoutLimit());
             disputeAlertAutoRefund(other.getDisputeAlertAutoRefund());
             disputeAlertFeeUsd(other.getDisputeAlertFeeUsd());
             disputeInsurance(other.getDisputeInsurance());
@@ -722,9 +757,46 @@ public final class AccountPaymentControls {
             return this;
         }
 
+        /**
+         * <p>Highest amount a buyer can pay in one purchase at this account. A purchase in another currency is converted to USD and checked against it. Bank wire and ACH push payments can go above it. The account cannot change it itself. <code>null</code> when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage checkoutLimit(Nullable<Money> checkoutLimit) {
+            if (checkoutLimit.isNull()) {
+                this.checkoutLimit = null;
+            } else if (checkoutLimit.isEmpty()) {
+                this.checkoutLimit = Optional.empty();
+            } else {
+                this.checkoutLimit = Optional.of(checkoutLimit.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Highest amount a buyer can pay in one purchase at this account. A purchase in another currency is converted to USD and checked against it. Bank wire and ACH push payments can go above it. The account cannot change it itself. <code>null</code> when unavailable.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage checkoutLimit(Money checkoutLimit) {
+            this.checkoutLimit = Optional.ofNullable(checkoutLimit);
+            return this;
+        }
+
+        /**
+         * <p>Highest amount a buyer can pay in one purchase at this account. A purchase in another currency is converted to USD and checked against it. Bank wire and ACH push payments can go above it. The account cannot change it itself. <code>null</code> when unavailable.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "checkout_limit", nulls = Nulls.SKIP)
+        public _FinalStage checkoutLimit(Optional<Money> checkoutLimit) {
+            this.checkoutLimit = checkoutLimit;
+            return this;
+        }
+
         @java.lang.Override
         public AccountPaymentControls build() {
             return new AccountPaymentControls(
+                    checkoutLimit,
                     disputeAlertAutoRefund,
                     disputeAlertFeeUsd,
                     disputeInsurance,
@@ -744,7 +816,8 @@ public final class AccountPaymentControls {
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("dispute_alert_auto_refund")
+            if (key.equalsIgnoreCase("checkout_limit")
+                    || key.equalsIgnoreCase("dispute_alert_auto_refund")
                     || key.equalsIgnoreCase("dispute_alert_fee_usd")
                     || key.equalsIgnoreCase("dispute_insurance")
                     || key.equalsIgnoreCase("enforce_3ds")

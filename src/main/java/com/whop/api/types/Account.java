@@ -51,8 +51,6 @@ public final class Account {
 
     private final Optional<AccountCards> cards;
 
-    private final int checkoutLimitUsd;
-
     private final boolean collectVatId;
 
     private final AccountCompanyFormation companyFormation;
@@ -214,7 +212,6 @@ public final class Account {
             Optional<AccountCapabilities> capabilities,
             Optional<List<AccountCardPresentReadiness>> cardPresentReadiness,
             Optional<AccountCards> cards,
-            int checkoutLimitUsd,
             boolean collectVatId,
             AccountCompanyFormation companyFormation,
             Optional<String> country,
@@ -301,7 +298,6 @@ public final class Account {
         this.capabilities = capabilities;
         this.cardPresentReadiness = cardPresentReadiness;
         this.cards = cards;
-        this.checkoutLimitUsd = checkoutLimitUsd;
         this.collectVatId = collectVatId;
         this.companyFormation = companyFormation;
         this.country = country;
@@ -493,14 +489,6 @@ public final class Account {
             return Optional.empty();
         }
         return cards;
-    }
-
-    /**
-     * @return The maximum total price, in USD, a buyer can pay in a single checkout for this account. A subaccount inherits its parent platform's limit when the platform has a higher one. Bank wire and ACH push payments can exceed this limit on a one-time USD purchase.
-     */
-    @JsonProperty("checkout_limit_usd")
-    public int getCheckoutLimitUsd() {
-        return checkoutLimitUsd;
     }
 
     /**
@@ -1558,7 +1546,6 @@ public final class Account {
                 && capabilities.equals(other.capabilities)
                 && cardPresentReadiness.equals(other.cardPresentReadiness)
                 && cards.equals(other.cards)
-                && checkoutLimitUsd == other.checkoutLimitUsd
                 && collectVatId == other.collectVatId
                 && companyFormation.equals(other.companyFormation)
                 && country.equals(other.country)
@@ -1649,7 +1636,6 @@ public final class Account {
                 this.capabilities,
                 this.cardPresentReadiness,
                 this.cards,
-                this.checkoutLimitUsd,
                 this.collectVatId,
                 this.companyFormation,
                 this.country,
@@ -1747,14 +1733,7 @@ public final class Account {
         /**
          * <p>Whether pending funds may be transferred from this platform account to its subaccounts.</p>
          */
-        CheckoutLimitUsdStage canTransferPendingBalanceToChildren(boolean canTransferPendingBalanceToChildren);
-    }
-
-    public interface CheckoutLimitUsdStage {
-        /**
-         * <p>The maximum total price, in USD, a buyer can pay in a single checkout for this account. A subaccount inherits its parent platform's limit when the platform has a higher one. Bank wire and ACH push payments can exceed this limit on a one-time USD purchase.</p>
-         */
-        CollectVatIdStage checkoutLimitUsd(int checkoutLimitUsd);
+        CollectVatIdStage canTransferPendingBalanceToChildren(boolean canTransferPendingBalanceToChildren);
     }
 
     public interface CollectVatIdStage {
@@ -2451,7 +2430,6 @@ public final class Account {
     public static final class Builder
             implements AverageReviewRatingStage,
                     CanTransferPendingBalanceToChildrenStage,
-                    CheckoutLimitUsdStage,
                     CollectVatIdStage,
                     CompanyFormationStage,
                     CreatedAtStage,
@@ -2474,8 +2452,6 @@ public final class Account {
         private double averageReviewRating;
 
         private boolean canTransferPendingBalanceToChildren;
-
-        private int checkoutLimitUsd;
 
         private boolean collectVatId;
 
@@ -2661,7 +2637,6 @@ public final class Account {
             capabilities(other.getCapabilities());
             cardPresentReadiness(other.getCardPresentReadiness());
             cards(other.getCards());
-            checkoutLimitUsd(other.getCheckoutLimitUsd());
             collectVatId(other.getCollectVatId());
             companyFormation(other.getCompanyFormation());
             country(other.getCountry());
@@ -2755,19 +2730,8 @@ public final class Account {
          */
         @java.lang.Override
         @JsonSetter("can_transfer_pending_balance_to_children")
-        public CheckoutLimitUsdStage canTransferPendingBalanceToChildren(boolean canTransferPendingBalanceToChildren) {
+        public CollectVatIdStage canTransferPendingBalanceToChildren(boolean canTransferPendingBalanceToChildren) {
             this.canTransferPendingBalanceToChildren = canTransferPendingBalanceToChildren;
-            return this;
-        }
-
-        /**
-         * <p>The maximum total price, in USD, a buyer can pay in a single checkout for this account. A subaccount inherits its parent platform's limit when the platform has a higher one. Bank wire and ACH push payments can exceed this limit on a one-time USD purchase.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("checkout_limit_usd")
-        public CollectVatIdStage checkoutLimitUsd(int checkoutLimitUsd) {
-            this.checkoutLimitUsd = checkoutLimitUsd;
             return this;
         }
 
@@ -5192,7 +5156,6 @@ public final class Account {
                     capabilities,
                     cardPresentReadiness,
                     cards,
-                    checkoutLimitUsd,
                     collectVatId,
                     companyFormation,
                     country,
@@ -5283,7 +5246,6 @@ public final class Account {
                     || key.equalsIgnoreCase("capabilities")
                     || key.equalsIgnoreCase("card_present_readiness")
                     || key.equalsIgnoreCase("cards")
-                    || key.equalsIgnoreCase("checkout_limit_usd")
                     || key.equalsIgnoreCase("collect_vat_id")
                     || key.equalsIgnoreCase("company_formation")
                     || key.equalsIgnoreCase("country")
