@@ -96,6 +96,8 @@ public final class Membership {
 
     private final MembershipStatus status;
 
+    private final boolean topUpEligible;
+
     private final String updatedAt;
 
     private final Optional<String> userId;
@@ -140,6 +142,7 @@ public final class Membership {
             Optional<Integer> splitPayCurrentPayments,
             Optional<Integer> splitPayRequiredPayments,
             MembershipStatus status,
+            boolean topUpEligible,
             String updatedAt,
             Optional<String> userId,
             String variantId,
@@ -179,6 +182,7 @@ public final class Membership {
         this.splitPayCurrentPayments = splitPayCurrentPayments;
         this.splitPayRequiredPayments = splitPayRequiredPayments;
         this.status = status;
+        this.topUpEligible = topUpEligible;
         this.updatedAt = updatedAt;
         this.userId = userId;
         this.variantId = variantId;
@@ -541,6 +545,14 @@ public final class Membership {
     }
 
     /**
+     * @return Whether the buyer can pay now to add another term to this membership. To do this, create a checkout session for its variant and set <code>top_up_membership</code> to this membership. Only memberships on an expiring one-time variant are eligible.
+     */
+    @JsonProperty("top_up_eligible")
+    public boolean getTopUpEligible() {
+        return topUpEligible;
+    }
+
+    /**
      * @return When the membership was last changed, as an ISO 8601 timestamp. Reflects the most recent change to the membership itself, so you can reconcile against webhook retries, replays, and backfills.
      */
     @JsonProperty("updated_at")
@@ -776,6 +788,7 @@ public final class Membership {
                 && splitPayCurrentPayments.equals(other.splitPayCurrentPayments)
                 && splitPayRequiredPayments.equals(other.splitPayRequiredPayments)
                 && status.equals(other.status)
+                && topUpEligible == other.topUpEligible
                 && updatedAt.equals(other.updatedAt)
                 && userId.equals(other.userId)
                 && variantId.equals(other.variantId);
@@ -819,6 +832,7 @@ public final class Membership {
                 this.splitPayCurrentPayments,
                 this.splitPayRequiredPayments,
                 this.status,
+                this.topUpEligible,
                 this.updatedAt,
                 this.userId,
                 this.variantId);
@@ -888,7 +902,14 @@ public final class Membership {
         /**
          * <p>Billing state of the membership. <code>active</code> and <code>trialing</code> memberships grant access. <code>past_due</code> is the grace period after a failed payment. <code>completed</code> one-time purchases keep access. <code>scheduled</code> memberships wait for their variant's start date, when the first charge runs and access starts. <code>canceled</code> and <code>expired</code> memberships do not grant access.</p>
          */
-        UpdatedAtStage status(@NotNull MembershipStatus status);
+        TopUpEligibleStage status(@NotNull MembershipStatus status);
+    }
+
+    public interface TopUpEligibleStage {
+        /**
+         * <p>Whether the buyer can pay now to add another term to this membership. To do this, create a checkout session for its variant and set <code>top_up_membership</code> to this membership. Only memberships on an expiring one-time variant are eligible.</p>
+         */
+        UpdatedAtStage topUpEligible(boolean topUpEligible);
     }
 
     public interface UpdatedAtStage {
@@ -1172,6 +1193,7 @@ public final class Membership {
                     ProductStage,
                     ProductIdStage,
                     StatusStage,
+                    TopUpEligibleStage,
                     UpdatedAtStage,
                     VariantIdStage,
                     _FinalStage {
@@ -1190,6 +1212,8 @@ public final class Membership {
         private String productId;
 
         private MembershipStatus status;
+
+        private boolean topUpEligible;
 
         private String updatedAt;
 
@@ -1292,6 +1316,7 @@ public final class Membership {
             splitPayCurrentPayments(other.getSplitPayCurrentPayments());
             splitPayRequiredPayments(other.getSplitPayRequiredPayments());
             status(other.getStatus());
+            topUpEligible(other.getTopUpEligible());
             updatedAt(other.getUpdatedAt());
             userId(other.getUserId());
             variantId(other.getVariantId());
@@ -1381,8 +1406,19 @@ public final class Membership {
          */
         @java.lang.Override
         @JsonSetter("status")
-        public UpdatedAtStage status(@NotNull MembershipStatus status) {
+        public TopUpEligibleStage status(@NotNull MembershipStatus status) {
             this.status = Objects.requireNonNull(status, "status must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether the buyer can pay now to add another term to this membership. To do this, create a checkout session for its variant and set <code>top_up_membership</code> to this membership. Only memberships on an expiring one-time variant are eligible.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("top_up_eligible")
+        public UpdatedAtStage topUpEligible(boolean topUpEligible) {
+            this.topUpEligible = topUpEligible;
             return this;
         }
 
@@ -2442,6 +2478,7 @@ public final class Membership {
                     splitPayCurrentPayments,
                     splitPayRequiredPayments,
                     status,
+                    topUpEligible,
                     updatedAt,
                     userId,
                     variantId,
@@ -2485,6 +2522,7 @@ public final class Membership {
                     || key.equalsIgnoreCase("split_pay_current_payments")
                     || key.equalsIgnoreCase("split_pay_required_payments")
                     || key.equalsIgnoreCase("status")
+                    || key.equalsIgnoreCase("top_up_eligible")
                     || key.equalsIgnoreCase("updated_at")
                     || key.equalsIgnoreCase("user_id")
                     || key.equalsIgnoreCase("variant_id")) {
