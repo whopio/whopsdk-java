@@ -19,34 +19,47 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = PreviewAutomationStepsRequest.Builder.class)
 public final class PreviewAutomationStepsRequest {
-    private final String memberId;
+    private final Optional<String> accountId;
+
+    private final Optional<String> memberId;
 
     private final Optional<String> triggerResourceId;
 
     private final Map<String, Object> additionalProperties;
 
     private PreviewAutomationStepsRequest(
-            String memberId, Optional<String> triggerResourceId, Map<String, Object> additionalProperties) {
+            Optional<String> accountId,
+            Optional<String> memberId,
+            Optional<String> triggerResourceId,
+            Map<String, Object> additionalProperties) {
+        this.accountId = accountId;
         this.memberId = memberId;
         this.triggerResourceId = triggerResourceId;
         this.additionalProperties = additionalProperties;
     }
 
     /**
-     * @return The member to preview the step for, prefixed <code>mber_</code>.
+     * @return The account to preview for, prefixed <code>biz_</code>. Required without <code>member_id</code>.
+     */
+    @JsonProperty("account_id")
+    public Optional<String> getAccountId() {
+        return accountId;
+    }
+
+    /**
+     * @return The member to preview the step for, prefixed <code>mber_</code>. Without one, the step previews with its code's <code>example</code>.
      */
     @JsonProperty("member_id")
-    public String getMemberId() {
+    public Optional<String> getMemberId() {
         return memberId;
     }
 
     /**
-     * @return ID of the record the automation's trigger event was about for this member, such as a <code>pay_</code> payment.
+     * @return ID of the record the automation's trigger event was about for this member, such as a <code>pay_</code> payment. Needs <code>member_id</code>.
      */
     @JsonIgnore
     public Optional<String> getTriggerResourceId() {
@@ -74,12 +87,14 @@ public final class PreviewAutomationStepsRequest {
     }
 
     private boolean equalTo(PreviewAutomationStepsRequest other) {
-        return memberId.equals(other.memberId) && triggerResourceId.equals(other.triggerResourceId);
+        return accountId.equals(other.accountId)
+                && memberId.equals(other.memberId)
+                && triggerResourceId.equals(other.triggerResourceId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.memberId, this.triggerResourceId);
+        return Objects.hash(this.accountId, this.memberId, this.triggerResourceId);
     }
 
     @java.lang.Override
@@ -87,39 +102,15 @@ public final class PreviewAutomationStepsRequest {
         return ObjectMappers.stringify(this);
     }
 
-    public static MemberIdStage builder() {
+    public static Builder builder() {
         return new Builder();
     }
 
-    public interface MemberIdStage {
-        /**
-         * <p>The member to preview the step for, prefixed <code>mber_</code>.</p>
-         */
-        _FinalStage memberId(@NotNull String memberId);
-
-        Builder from(PreviewAutomationStepsRequest other);
-    }
-
-    public interface _FinalStage {
-        PreviewAutomationStepsRequest build();
-
-        _FinalStage additionalProperty(String key, Object value);
-
-        _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-
-        /**
-         * <p>ID of the record the automation's trigger event was about for this member, such as a <code>pay_</code> payment.</p>
-         */
-        _FinalStage triggerResourceId(Optional<String> triggerResourceId);
-
-        _FinalStage triggerResourceId(String triggerResourceId);
-
-        _FinalStage triggerResourceId(Nullable<String> triggerResourceId);
-    }
-
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements MemberIdStage, _FinalStage {
-        private String memberId;
+    public static final class Builder {
+        private Optional<String> accountId = Optional.empty();
+
+        private Optional<String> memberId = Optional.empty();
 
         private Optional<String> triggerResourceId = Optional.empty();
 
@@ -127,30 +118,56 @@ public final class PreviewAutomationStepsRequest {
 
         private Builder() {}
 
-        @java.lang.Override
         public Builder from(PreviewAutomationStepsRequest other) {
+            accountId(other.getAccountId());
             memberId(other.getMemberId());
             triggerResourceId(other.getTriggerResourceId());
             return this;
         }
 
         /**
-         * <p>The member to preview the step for, prefixed <code>mber_</code>.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
+         * <p>The account to preview for, prefixed <code>biz_</code>. Required without <code>member_id</code>.</p>
          */
-        @java.lang.Override
-        @JsonSetter("member_id")
-        public _FinalStage memberId(@NotNull String memberId) {
-            this.memberId = Objects.requireNonNull(memberId, "memberId must not be null");
+        @JsonSetter(value = "account_id", nulls = Nulls.SKIP)
+        public Builder accountId(Optional<String> accountId) {
+            this.accountId = accountId;
+            return this;
+        }
+
+        public Builder accountId(String accountId) {
+            this.accountId = Optional.ofNullable(accountId);
             return this;
         }
 
         /**
-         * <p>ID of the record the automation's trigger event was about for this member, such as a <code>pay_</code> payment.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
+         * <p>The member to preview the step for, prefixed <code>mber_</code>. Without one, the step previews with its code's <code>example</code>.</p>
          */
-        @java.lang.Override
-        public _FinalStage triggerResourceId(Nullable<String> triggerResourceId) {
+        @JsonSetter(value = "member_id", nulls = Nulls.SKIP)
+        public Builder memberId(Optional<String> memberId) {
+            this.memberId = memberId;
+            return this;
+        }
+
+        public Builder memberId(String memberId) {
+            this.memberId = Optional.ofNullable(memberId);
+            return this;
+        }
+
+        /**
+         * <p>ID of the record the automation's trigger event was about for this member, such as a <code>pay_</code> payment. Needs <code>member_id</code>.</p>
+         */
+        @JsonSetter(value = "trigger_resource_id", nulls = Nulls.SKIP)
+        public Builder triggerResourceId(Optional<String> triggerResourceId) {
+            this.triggerResourceId = triggerResourceId;
+            return this;
+        }
+
+        public Builder triggerResourceId(String triggerResourceId) {
+            this.triggerResourceId = Optional.ofNullable(triggerResourceId);
+            return this;
+        }
+
+        public Builder triggerResourceId(Nullable<String> triggerResourceId) {
             if (triggerResourceId.isNull()) {
                 this.triggerResourceId = null;
             } else if (triggerResourceId.isEmpty()) {
@@ -161,46 +178,25 @@ public final class PreviewAutomationStepsRequest {
             return this;
         }
 
-        /**
-         * <p>ID of the record the automation's trigger event was about for this member, such as a <code>pay_</code> payment.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage triggerResourceId(String triggerResourceId) {
-            this.triggerResourceId = Optional.ofNullable(triggerResourceId);
-            return this;
-        }
-
-        /**
-         * <p>ID of the record the automation's trigger event was about for this member, such as a <code>pay_</code> payment.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "trigger_resource_id", nulls = Nulls.SKIP)
-        public _FinalStage triggerResourceId(Optional<String> triggerResourceId) {
-            this.triggerResourceId = triggerResourceId;
-            return this;
-        }
-
-        @java.lang.Override
         public PreviewAutomationStepsRequest build() {
-            return new PreviewAutomationStepsRequest(memberId, triggerResourceId, additionalProperties);
+            return new PreviewAutomationStepsRequest(accountId, memberId, triggerResourceId, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("member_id") || key.equalsIgnoreCase("trigger_resource_id")) {
+            if (key.equalsIgnoreCase("account_id")
+                    || key.equalsIgnoreCase("member_id")
+                    || key.equalsIgnoreCase("trigger_resource_id")) {
                 return;
             }
             this.additionalProperties.put(key, value);
         }
 
-        @java.lang.Override
         public Builder additionalProperty(String key, Object value) {
             this.additionalProperties.put(key, value);
             return this;
         }
 
-        @java.lang.Override
         public Builder additionalProperties(Map<String, Object> additionalProperties) {
             this.additionalProperties.putAll(additionalProperties);
             return this;

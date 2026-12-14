@@ -509,6 +509,20 @@ public class RawAutomationStepsClient {
     /**
      * Runs an <code>email</code>, <code>message</code> or <code>logic_branch</code> step's code for one member, as if they had reached it. Returns what it would send, or the branch it would take. Nothing is sent. The step's code reads the account with every account-level <code>:read</code> permission that both the admin role and Whop AI hold, except <code>payout:account:read</code>. So previewing, like setting <code>source_code</code>, needs <code>automation:write</code> and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.
      */
+    public WhopApiHttpResponse<AutomationStepPreview> preview(String id) {
+        return preview(id, PreviewAutomationStepsRequest.builder().build());
+    }
+
+    /**
+     * Runs an <code>email</code>, <code>message</code> or <code>logic_branch</code> step's code for one member, as if they had reached it. Returns what it would send, or the branch it would take. Nothing is sent. The step's code reads the account with every account-level <code>:read</code> permission that both the admin role and Whop AI hold, except <code>payout:account:read</code>. So previewing, like setting <code>source_code</code>, needs <code>automation:write</code> and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.
+     */
+    public WhopApiHttpResponse<AutomationStepPreview> preview(String id, RequestOptions requestOptions) {
+        return preview(id, PreviewAutomationStepsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Runs an <code>email</code>, <code>message</code> or <code>logic_branch</code> step's code for one member, as if they had reached it. Returns what it would send, or the branch it would take. Nothing is sent. The step's code reads the account with every account-level <code>:read</code> permission that both the admin role and Whop AI hold, except <code>payout:account:read</code>. So previewing, like setting <code>source_code</code>, needs <code>automation:write</code> and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.
+     */
     public WhopApiHttpResponse<AutomationStepPreview> preview(String id, PreviewAutomationStepsRequest request) {
         return preview(id, request, null);
     }

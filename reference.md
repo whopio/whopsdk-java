@@ -10328,7 +10328,6 @@ client.automationSteps().preview(
     "id",
     PreviewAutomationStepsRequest
         .builder()
-        .memberId("mber_xxxxxxxxxxxxxx")
         .build()
 );
 ```
@@ -10353,7 +10352,7 @@ client.automationSteps().preview(
 <dl>
 <dd>
 
-**memberId:** `String` — The member to preview the step for, prefixed `mber_`.
+**accountId:** `Optional<String>` — The account to preview for, prefixed `biz_`. Required without `member_id`.
     
 </dd>
 </dl>
@@ -10361,7 +10360,15 @@ client.automationSteps().preview(
 <dl>
 <dd>
 
-**triggerResourceId:** `Optional<String>` — ID of the record the automation's trigger event was about for this member, such as a `pay_` payment.
+**memberId:** `Optional<String>` — The member to preview the step for, prefixed `mber_`. Without one, the step previews with its code's `example`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**triggerResourceId:** `Optional<String>` — ID of the record the automation's trigger event was about for this member, such as a `pay_` payment. Needs `member_id`.
     
 </dd>
 </dl>
