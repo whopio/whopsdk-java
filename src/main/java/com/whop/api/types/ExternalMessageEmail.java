@@ -24,11 +24,15 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ExternalMessageEmail.Builder.class)
 public final class ExternalMessageEmail {
+    private final Optional<String> clickedAt;
+
     private final Optional<String> fromAddress;
 
     private final String id;
 
     private final ExternalMessageEmailObject object;
+
+    private final Optional<String> openedAt;
 
     private final ExternalMessageEmailStatus status;
 
@@ -39,20 +43,35 @@ public final class ExternalMessageEmail {
     private final Map<String, Object> additionalProperties;
 
     private ExternalMessageEmail(
+            Optional<String> clickedAt,
             Optional<String> fromAddress,
             String id,
             ExternalMessageEmailObject object,
+            Optional<String> openedAt,
             ExternalMessageEmailStatus status,
             Optional<String> subject,
             Optional<String> toAddress,
             Map<String, Object> additionalProperties) {
+        this.clickedAt = clickedAt;
         this.fromAddress = fromAddress;
         this.id = id;
         this.object = object;
+        this.openedAt = openedAt;
         this.status = status;
         this.subject = subject;
         this.toAddress = toAddress;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return When the recipient first clicked a link in the email, as an ISO 8601 timestamp. <code>null</code> when no click was reported.
+     */
+    @JsonIgnore
+    public Optional<String> getClickedAt() {
+        if (clickedAt == null) {
+            return Optional.empty();
+        }
+        return clickedAt;
     }
 
     /**
@@ -80,6 +99,17 @@ public final class ExternalMessageEmail {
     @JsonProperty("object")
     public ExternalMessageEmailObject getObject() {
         return object;
+    }
+
+    /**
+     * @return When the recipient first opened the email, as an ISO 8601 timestamp. <code>null</code> when no open was reported.
+     */
+    @JsonIgnore
+    public Optional<String> getOpenedAt() {
+        if (openedAt == null) {
+            return Optional.empty();
+        }
+        return openedAt;
     }
 
     /**
@@ -113,9 +143,21 @@ public final class ExternalMessageEmail {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("clicked_at")
+    private Optional<String> _getClickedAt() {
+        return clickedAt;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("from_address")
     private Optional<String> _getFromAddress() {
         return fromAddress;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("opened_at")
+    private Optional<String> _getOpenedAt() {
+        return openedAt;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -142,9 +184,11 @@ public final class ExternalMessageEmail {
     }
 
     private boolean equalTo(ExternalMessageEmail other) {
-        return fromAddress.equals(other.fromAddress)
+        return clickedAt.equals(other.clickedAt)
+                && fromAddress.equals(other.fromAddress)
                 && id.equals(other.id)
                 && object.equals(other.object)
+                && openedAt.equals(other.openedAt)
                 && status.equals(other.status)
                 && subject.equals(other.subject)
                 && toAddress.equals(other.toAddress);
@@ -152,7 +196,15 @@ public final class ExternalMessageEmail {
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.fromAddress, this.id, this.object, this.status, this.subject, this.toAddress);
+        return Objects.hash(
+                this.clickedAt,
+                this.fromAddress,
+                this.id,
+                this.object,
+                this.openedAt,
+                this.status,
+                this.subject,
+                this.toAddress);
     }
 
     @java.lang.Override
@@ -195,6 +247,15 @@ public final class ExternalMessageEmail {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>When the recipient first clicked a link in the email, as an ISO 8601 timestamp. <code>null</code> when no click was reported.</p>
+         */
+        _FinalStage clickedAt(Optional<String> clickedAt);
+
+        _FinalStage clickedAt(String clickedAt);
+
+        _FinalStage clickedAt(Nullable<String> clickedAt);
+
+        /**
          * <p>The address the email was sent from.</p>
          */
         _FinalStage fromAddress(Optional<String> fromAddress);
@@ -202,6 +263,15 @@ public final class ExternalMessageEmail {
         _FinalStage fromAddress(String fromAddress);
 
         _FinalStage fromAddress(Nullable<String> fromAddress);
+
+        /**
+         * <p>When the recipient first opened the email, as an ISO 8601 timestamp. <code>null</code> when no open was reported.</p>
+         */
+        _FinalStage openedAt(Optional<String> openedAt);
+
+        _FinalStage openedAt(String openedAt);
+
+        _FinalStage openedAt(Nullable<String> openedAt);
 
         /**
          * <p>The email's subject.</p>
@@ -234,7 +304,11 @@ public final class ExternalMessageEmail {
 
         private Optional<String> subject = Optional.empty();
 
+        private Optional<String> openedAt = Optional.empty();
+
         private Optional<String> fromAddress = Optional.empty();
+
+        private Optional<String> clickedAt = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -242,9 +316,11 @@ public final class ExternalMessageEmail {
 
         @java.lang.Override
         public Builder from(ExternalMessageEmail other) {
+            clickedAt(other.getClickedAt());
             fromAddress(other.getFromAddress());
             id(other.getId());
             object(other.getObject());
+            openedAt(other.getOpenedAt());
             status(other.getStatus());
             subject(other.getSubject());
             toAddress(other.getToAddress());
@@ -357,6 +433,42 @@ public final class ExternalMessageEmail {
         }
 
         /**
+         * <p>When the recipient first opened the email, as an ISO 8601 timestamp. <code>null</code> when no open was reported.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage openedAt(Nullable<String> openedAt) {
+            if (openedAt.isNull()) {
+                this.openedAt = null;
+            } else if (openedAt.isEmpty()) {
+                this.openedAt = Optional.empty();
+            } else {
+                this.openedAt = Optional.of(openedAt.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>When the recipient first opened the email, as an ISO 8601 timestamp. <code>null</code> when no open was reported.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage openedAt(String openedAt) {
+            this.openedAt = Optional.ofNullable(openedAt);
+            return this;
+        }
+
+        /**
+         * <p>When the recipient first opened the email, as an ISO 8601 timestamp. <code>null</code> when no open was reported.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "opened_at", nulls = Nulls.SKIP)
+        public _FinalStage openedAt(Optional<String> openedAt) {
+            this.openedAt = openedAt;
+            return this;
+        }
+
+        /**
          * <p>The address the email was sent from.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -392,16 +504,55 @@ public final class ExternalMessageEmail {
             return this;
         }
 
+        /**
+         * <p>When the recipient first clicked a link in the email, as an ISO 8601 timestamp. <code>null</code> when no click was reported.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage clickedAt(Nullable<String> clickedAt) {
+            if (clickedAt.isNull()) {
+                this.clickedAt = null;
+            } else if (clickedAt.isEmpty()) {
+                this.clickedAt = Optional.empty();
+            } else {
+                this.clickedAt = Optional.of(clickedAt.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>When the recipient first clicked a link in the email, as an ISO 8601 timestamp. <code>null</code> when no click was reported.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage clickedAt(String clickedAt) {
+            this.clickedAt = Optional.ofNullable(clickedAt);
+            return this;
+        }
+
+        /**
+         * <p>When the recipient first clicked a link in the email, as an ISO 8601 timestamp. <code>null</code> when no click was reported.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "clicked_at", nulls = Nulls.SKIP)
+        public _FinalStage clickedAt(Optional<String> clickedAt) {
+            this.clickedAt = clickedAt;
+            return this;
+        }
+
         @java.lang.Override
         public ExternalMessageEmail build() {
-            return new ExternalMessageEmail(fromAddress, id, object, status, subject, toAddress, additionalProperties);
+            return new ExternalMessageEmail(
+                    clickedAt, fromAddress, id, object, openedAt, status, subject, toAddress, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("from_address")
+            if (key.equalsIgnoreCase("clicked_at")
+                    || key.equalsIgnoreCase("from_address")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("object")
+                    || key.equalsIgnoreCase("opened_at")
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("subject")
                     || key.equalsIgnoreCase("to_address")) {
