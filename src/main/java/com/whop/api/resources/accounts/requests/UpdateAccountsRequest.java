@@ -476,7 +476,7 @@ public final class UpdateAccountsRequest {
     }
 
     /**
-     * @return Payment controls to change. Only <code>resolution_center_auto_refund</code> can change. Whop ignores the other fields, so you can send back the object from <code>GET</code>. Requires the <code>payment:resolution_center</code> and <code>company:balance:read</code> scopes.
+     * @return Payment controls to change. Only <code>resolution_center_auto_refund</code> and <code>reserve</code> can change. Whop ignores the other fields, so you can send back the object from <code>GET</code>. <code>resolution_center_auto_refund</code> requires the <code>payment:resolution_center</code> and <code>company:balance:read</code> scopes. <code>reserve</code> requires <code>company:balance:read</code>.
      */
     @JsonProperty("payment_controls")
     public Optional<UpdateAccountsRequestPaymentControls> getPaymentControls() {
@@ -1659,7 +1659,7 @@ public final class UpdateAccountsRequest {
         }
 
         /**
-         * <p>Payment controls to change. Only <code>resolution_center_auto_refund</code> can change. Whop ignores the other fields, so you can send back the object from <code>GET</code>. Requires the <code>payment:resolution_center</code> and <code>company:balance:read</code> scopes.</p>
+         * <p>Payment controls to change. Only <code>resolution_center_auto_refund</code> and <code>reserve</code> can change. Whop ignores the other fields, so you can send back the object from <code>GET</code>. <code>resolution_center_auto_refund</code> requires the <code>payment:resolution_center</code> and <code>company:balance:read</code> scopes. <code>reserve</code> requires <code>company:balance:read</code>.</p>
          */
         @JsonSetter(value = "payment_controls", nulls = Nulls.SKIP)
         public Builder paymentControls(Optional<UpdateAccountsRequestPaymentControls> paymentControls) {

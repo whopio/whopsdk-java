@@ -20,15 +20,27 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = UpdateAccountsRequestPaymentControls.Builder.class)
 public final class UpdateAccountsRequestPaymentControls {
+    private final Optional<UpdateAccountsRequestPaymentControlsReserve> reserve;
+
     private final Optional<UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund> resolutionCenterAutoRefund;
 
     private final Map<String, Object> additionalProperties;
 
     private UpdateAccountsRequestPaymentControls(
+            Optional<UpdateAccountsRequestPaymentControlsReserve> reserve,
             Optional<UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund> resolutionCenterAutoRefund,
             Map<String, Object> additionalProperties) {
+        this.reserve = reserve;
         this.resolutionCenterAutoRefund = resolutionCenterAutoRefund;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Who sets the subaccount's reserve, and the reserve itself. Send <code>set_by</code> <code>platform</code> with <code>percentage</code> to take the reserve, or <code>set_by</code> <code>whop</code> to hand it back to Whop. Only the platform that covers this subaccount's negative balances can change it, with its API key. Sending back the object from <code>GET</code> unchanged, or without <code>set_by</code>, changes nothing. A reserve applies to payments from now on and doesn't release funds already in reserve.
+     */
+    @JsonProperty("reserve")
+    public Optional<UpdateAccountsRequestPaymentControlsReserve> getReserve() {
+        return reserve;
     }
 
     /**
@@ -52,12 +64,12 @@ public final class UpdateAccountsRequestPaymentControls {
     }
 
     private boolean equalTo(UpdateAccountsRequestPaymentControls other) {
-        return resolutionCenterAutoRefund.equals(other.resolutionCenterAutoRefund);
+        return reserve.equals(other.reserve) && resolutionCenterAutoRefund.equals(other.resolutionCenterAutoRefund);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.resolutionCenterAutoRefund);
+        return Objects.hash(this.reserve, this.resolutionCenterAutoRefund);
     }
 
     @java.lang.Override
@@ -71,6 +83,8 @@ public final class UpdateAccountsRequestPaymentControls {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<UpdateAccountsRequestPaymentControlsReserve> reserve = Optional.empty();
+
         private Optional<UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund> resolutionCenterAutoRefund =
                 Optional.empty();
 
@@ -79,7 +93,22 @@ public final class UpdateAccountsRequestPaymentControls {
         private Builder() {}
 
         public Builder from(UpdateAccountsRequestPaymentControls other) {
+            reserve(other.getReserve());
             resolutionCenterAutoRefund(other.getResolutionCenterAutoRefund());
+            return this;
+        }
+
+        /**
+         * <p>Who sets the subaccount's reserve, and the reserve itself. Send <code>set_by</code> <code>platform</code> with <code>percentage</code> to take the reserve, or <code>set_by</code> <code>whop</code> to hand it back to Whop. Only the platform that covers this subaccount's negative balances can change it, with its API key. Sending back the object from <code>GET</code> unchanged, or without <code>set_by</code>, changes nothing. A reserve applies to payments from now on and doesn't release funds already in reserve.</p>
+         */
+        @JsonSetter(value = "reserve", nulls = Nulls.SKIP)
+        public Builder reserve(Optional<UpdateAccountsRequestPaymentControlsReserve> reserve) {
+            this.reserve = reserve;
+            return this;
+        }
+
+        public Builder reserve(UpdateAccountsRequestPaymentControlsReserve reserve) {
+            this.reserve = Optional.ofNullable(reserve);
             return this;
         }
 
@@ -100,12 +129,12 @@ public final class UpdateAccountsRequestPaymentControls {
         }
 
         public UpdateAccountsRequestPaymentControls build() {
-            return new UpdateAccountsRequestPaymentControls(resolutionCenterAutoRefund, additionalProperties);
+            return new UpdateAccountsRequestPaymentControls(reserve, resolutionCenterAutoRefund, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("resolution_center_auto_refund")) {
+            if (key.equalsIgnoreCase("reserve") || key.equalsIgnoreCase("resolution_center_auto_refund")) {
                 return;
             }
             this.additionalProperties.put(key, value);

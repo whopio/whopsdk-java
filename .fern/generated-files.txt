@@ -307,6 +307,8 @@ src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestOnboard
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestOpengraphImage.java
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestOpengraphImageVariant.java
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPaymentControls.java
+src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPaymentControlsReserve.java
+src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPaymentControlsReserveSetBy.java
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund.java
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPrivacyPolicy.java
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestReturnPolicy.java
@@ -3588,6 +3590,7 @@ src/main/java/com/whop/api/types/AccountRequiredActionAction.java
 src/main/java/com/whop/api/types/AccountRequiredActionStatus.java
 src/main/java/com/whop/api/types/AccountReserve.java
 src/main/java/com/whop/api/types/AccountReserveControl.java
+src/main/java/com/whop/api/types/AccountReserveControlSetBy.java
 src/main/java/com/whop/api/types/AccountReserveType.java
 src/main/java/com/whop/api/types/AccountReserveTypeType.java
 src/main/java/com/whop/api/types/AccountReserveUnlock.java

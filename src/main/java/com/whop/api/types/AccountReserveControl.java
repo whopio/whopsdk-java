@@ -19,6 +19,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = AccountReserveControl.Builder.class)
@@ -27,12 +28,18 @@ public final class AccountReserveControl {
 
     private final Optional<Double> percentage;
 
+    private final AccountReserveControlSetBy setBy;
+
     private final Map<String, Object> additionalProperties;
 
     private AccountReserveControl(
-            int holdPeriodDays, Optional<Double> percentage, Map<String, Object> additionalProperties) {
+            int holdPeriodDays,
+            Optional<Double> percentage,
+            AccountReserveControlSetBy setBy,
+            Map<String, Object> additionalProperties) {
         this.holdPeriodDays = holdPeriodDays;
         this.percentage = percentage;
+        this.setBy = setBy;
         this.additionalProperties = additionalProperties;
     }
 
@@ -55,6 +62,14 @@ public final class AccountReserveControl {
         return percentage;
     }
 
+    /**
+     * @return Who sets this reserve. <code>whop</code> when Whop sets it. <code>platform</code> when the platform that covers this subaccount's negative balances set it with <code>PATCH /accounts/{id}</code>. Whop then leaves it alone. It goes back to Whop when the platform sends <code>whop</code>, Whop stops the cover, or Whop staff set another reserve.
+     */
+    @JsonProperty("set_by")
+    public AccountReserveControlSetBy getSetBy() {
+        return setBy;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("percentage")
     private Optional<Double> _getPercentage() {
@@ -73,12 +88,14 @@ public final class AccountReserveControl {
     }
 
     private boolean equalTo(AccountReserveControl other) {
-        return holdPeriodDays == other.holdPeriodDays && percentage.equals(other.percentage);
+        return holdPeriodDays == other.holdPeriodDays
+                && percentage.equals(other.percentage)
+                && setBy.equals(other.setBy);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.holdPeriodDays, this.percentage);
+        return Objects.hash(this.holdPeriodDays, this.percentage, this.setBy);
     }
 
     @java.lang.Override
@@ -94,9 +111,16 @@ public final class AccountReserveControl {
         /**
          * <p>Number of days reserved funds are held before release.</p>
          */
-        _FinalStage holdPeriodDays(int holdPeriodDays);
+        SetByStage holdPeriodDays(int holdPeriodDays);
 
         Builder from(AccountReserveControl other);
+    }
+
+    public interface SetByStage {
+        /**
+         * <p>Who sets this reserve. <code>whop</code> when Whop sets it. <code>platform</code> when the platform that covers this subaccount's negative balances set it with <code>PATCH /accounts/{id}</code>. Whop then leaves it alone. It goes back to Whop when the platform sends <code>whop</code>, Whop stops the cover, or Whop staff set another reserve.</p>
+         */
+        _FinalStage setBy(@NotNull AccountReserveControlSetBy setBy);
     }
 
     public interface _FinalStage {
@@ -117,8 +141,10 @@ public final class AccountReserveControl {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements HoldPeriodDaysStage, _FinalStage {
+    public static final class Builder implements HoldPeriodDaysStage, SetByStage, _FinalStage {
         private int holdPeriodDays;
+
+        private AccountReserveControlSetBy setBy;
 
         private Optional<Double> percentage = Optional.empty();
 
@@ -130,6 +156,7 @@ public final class AccountReserveControl {
         public Builder from(AccountReserveControl other) {
             holdPeriodDays(other.getHoldPeriodDays());
             percentage(other.getPercentage());
+            setBy(other.getSetBy());
             return this;
         }
 
@@ -139,8 +166,19 @@ public final class AccountReserveControl {
          */
         @java.lang.Override
         @JsonSetter("hold_period_days")
-        public _FinalStage holdPeriodDays(int holdPeriodDays) {
+        public SetByStage holdPeriodDays(int holdPeriodDays) {
             this.holdPeriodDays = holdPeriodDays;
+            return this;
+        }
+
+        /**
+         * <p>Who sets this reserve. <code>whop</code> when Whop sets it. <code>platform</code> when the platform that covers this subaccount's negative balances set it with <code>PATCH /accounts/{id}</code>. Whop then leaves it alone. It goes back to Whop when the platform sends <code>whop</code>, Whop stops the cover, or Whop staff set another reserve.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("set_by")
+        public _FinalStage setBy(@NotNull AccountReserveControlSetBy setBy) {
+            this.setBy = Objects.requireNonNull(setBy, "setBy must not be null");
             return this;
         }
 
@@ -182,12 +220,14 @@ public final class AccountReserveControl {
 
         @java.lang.Override
         public AccountReserveControl build() {
-            return new AccountReserveControl(holdPeriodDays, percentage, additionalProperties);
+            return new AccountReserveControl(holdPeriodDays, percentage, setBy, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("hold_period_days") || key.equalsIgnoreCase("percentage")) {
+            if (key.equalsIgnoreCase("hold_period_days")
+                    || key.equalsIgnoreCase("percentage")
+                    || key.equalsIgnoreCase("set_by")) {
                 return;
             }
             this.additionalProperties.put(key, value);
