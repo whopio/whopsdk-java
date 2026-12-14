@@ -30,6 +30,8 @@ public final class App {
 
     private final Optional<AppApiKey> apiKey;
 
+    private final Optional<String> appScriptUrl;
+
     private final Optional<String> appStoreDescription;
 
     private final AppAppType appType;
@@ -130,13 +132,12 @@ public final class App {
 
     private final boolean verified;
 
-    private final Optional<String> websiteScriptUrl;
-
     private final Map<String, Object> additionalProperties;
 
     private App(
             AccountParent account,
             Optional<AppApiKey> apiKey,
+            Optional<String> appScriptUrl,
             Optional<String> appStoreDescription,
             AppAppType appType,
             double averageReviewRating,
@@ -187,10 +188,10 @@ public final class App {
             Optional<String> skillsPath,
             AppStatus status,
             boolean verified,
-            Optional<String> websiteScriptUrl,
             Map<String, Object> additionalProperties) {
         this.account = account;
         this.apiKey = apiKey;
+        this.appScriptUrl = appScriptUrl;
         this.appStoreDescription = appStoreDescription;
         this.appType = appType;
         this.averageReviewRating = averageReviewRating;
@@ -241,7 +242,6 @@ public final class App {
         this.skillsPath = skillsPath;
         this.status = status;
         this.verified = verified;
-        this.websiteScriptUrl = websiteScriptUrl;
         this.additionalProperties = additionalProperties;
     }
 
@@ -262,6 +262,17 @@ public final class App {
             return Optional.empty();
         }
         return apiKey;
+    }
+
+    /**
+     * @return The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. <code>null</code> if the app adds no script.
+     */
+    @JsonIgnore
+    public Optional<String> getAppScriptUrl() {
+        if (appScriptUrl == null) {
+            return Optional.empty();
+        }
+        return appScriptUrl;
     }
 
     /**
@@ -732,21 +743,16 @@ public final class App {
         return verified;
     }
 
-    /**
-     * @return The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. <code>null</code> if the app adds no script.
-     */
-    @JsonIgnore
-    public Optional<String> getWebsiteScriptUrl() {
-        if (websiteScriptUrl == null) {
-            return Optional.empty();
-        }
-        return websiteScriptUrl;
-    }
-
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("api_key")
     private Optional<AppApiKey> _getApiKey() {
         return apiKey;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("app_script_url")
+    private Optional<String> _getAppScriptUrl() {
+        return appScriptUrl;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -917,12 +923,6 @@ public final class App {
         return skillsPath;
     }
 
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("website_script_url")
-    private Optional<String> _getWebsiteScriptUrl() {
-        return websiteScriptUrl;
-    }
-
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -937,6 +937,7 @@ public final class App {
     private boolean equalTo(App other) {
         return account.equals(other.account)
                 && apiKey.equals(other.apiKey)
+                && appScriptUrl.equals(other.appScriptUrl)
                 && appStoreDescription.equals(other.appStoreDescription)
                 && appType.equals(other.appType)
                 && averageReviewRating == other.averageReviewRating
@@ -986,8 +987,7 @@ public final class App {
                 && secrets.equals(other.secrets)
                 && skillsPath.equals(other.skillsPath)
                 && status.equals(other.status)
-                && verified == other.verified
-                && websiteScriptUrl.equals(other.websiteScriptUrl);
+                && verified == other.verified;
     }
 
     @java.lang.Override
@@ -995,6 +995,7 @@ public final class App {
         return Objects.hash(
                 this.account,
                 this.apiKey,
+                this.appScriptUrl,
                 this.appStoreDescription,
                 this.appType,
                 this.averageReviewRating,
@@ -1044,8 +1045,7 @@ public final class App {
                 this.secrets,
                 this.skillsPath,
                 this.status,
-                this.verified,
-                this.websiteScriptUrl);
+                this.verified);
     }
 
     @java.lang.Override
@@ -1193,6 +1193,15 @@ public final class App {
         _FinalStage apiKey(AppApiKey apiKey);
 
         _FinalStage apiKey(Nullable<AppApiKey> apiKey);
+
+        /**
+         * <p>The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. <code>null</code> if the app adds no script.</p>
+         */
+        _FinalStage appScriptUrl(Optional<String> appScriptUrl);
+
+        _FinalStage appScriptUrl(String appScriptUrl);
+
+        _FinalStage appScriptUrl(Nullable<String> appScriptUrl);
 
         /**
          * <p>Detailed description shown on the app store's in-depth app page, or <code>null</code> when none has been set.</p>
@@ -1483,15 +1492,6 @@ public final class App {
         _FinalStage skillsPath(String skillsPath);
 
         _FinalStage skillsPath(Nullable<String> skillsPath);
-
-        /**
-         * <p>The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. <code>null</code> if the app adds no script.</p>
-         */
-        _FinalStage websiteScriptUrl(Optional<String> websiteScriptUrl);
-
-        _FinalStage websiteScriptUrl(String websiteScriptUrl);
-
-        _FinalStage websiteScriptUrl(Nullable<String> websiteScriptUrl);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -1547,8 +1547,6 @@ public final class App {
         private AppStatus status;
 
         private boolean verified;
-
-        private Optional<String> websiteScriptUrl = Optional.empty();
 
         private Optional<String> skillsPath = Optional.empty();
 
@@ -1618,6 +1616,8 @@ public final class App {
 
         private Optional<String> appStoreDescription = Optional.empty();
 
+        private Optional<String> appScriptUrl = Optional.empty();
+
         private Optional<AppApiKey> apiKey = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -1628,6 +1628,7 @@ public final class App {
         public Builder from(App other) {
             account(other.getAccount());
             apiKey(other.getApiKey());
+            appScriptUrl(other.getAppScriptUrl());
             appStoreDescription(other.getAppStoreDescription());
             appType(other.getAppType());
             averageReviewRating(other.getAverageReviewRating());
@@ -1678,7 +1679,6 @@ public final class App {
             skillsPath(other.getSkillsPath());
             status(other.getStatus());
             verified(other.getVerified());
-            websiteScriptUrl(other.getWebsiteScriptUrl());
             return this;
         }
 
@@ -1866,42 +1866,6 @@ public final class App {
         @JsonSetter("verified")
         public _FinalStage verified(boolean verified) {
             this.verified = verified;
-            return this;
-        }
-
-        /**
-         * <p>The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. <code>null</code> if the app adds no script.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage websiteScriptUrl(Nullable<String> websiteScriptUrl) {
-            if (websiteScriptUrl.isNull()) {
-                this.websiteScriptUrl = null;
-            } else if (websiteScriptUrl.isEmpty()) {
-                this.websiteScriptUrl = Optional.empty();
-            } else {
-                this.websiteScriptUrl = Optional.of(websiteScriptUrl.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. <code>null</code> if the app adds no script.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage websiteScriptUrl(String websiteScriptUrl) {
-            this.websiteScriptUrl = Optional.ofNullable(websiteScriptUrl);
-            return this;
-        }
-
-        /**
-         * <p>The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. <code>null</code> if the app adds no script.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "website_script_url", nulls = Nulls.SKIP)
-        public _FinalStage websiteScriptUrl(Optional<String> websiteScriptUrl) {
-            this.websiteScriptUrl = websiteScriptUrl;
             return this;
         }
 
@@ -3064,6 +3028,42 @@ public final class App {
         }
 
         /**
+         * <p>The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. <code>null</code> if the app adds no script.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage appScriptUrl(Nullable<String> appScriptUrl) {
+            if (appScriptUrl.isNull()) {
+                this.appScriptUrl = null;
+            } else if (appScriptUrl.isEmpty()) {
+                this.appScriptUrl = Optional.empty();
+            } else {
+                this.appScriptUrl = Optional.of(appScriptUrl.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. <code>null</code> if the app adds no script.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage appScriptUrl(String appScriptUrl) {
+            this.appScriptUrl = Optional.ofNullable(appScriptUrl);
+            return this;
+        }
+
+        /**
+         * <p>The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. <code>null</code> if the app adds no script.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "app_script_url", nulls = Nulls.SKIP)
+        public _FinalStage appScriptUrl(Optional<String> appScriptUrl) {
+            this.appScriptUrl = appScriptUrl;
+            return this;
+        }
+
+        /**
          * <p>Legacy app API key used to authenticate requests on the app's behalf. <code>null</code> when no key exists or the caller lacks the <code>developer:manage_api_key</code> permission.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -3104,6 +3104,7 @@ public final class App {
             return new App(
                     account,
                     apiKey,
+                    appScriptUrl,
                     appStoreDescription,
                     appType,
                     averageReviewRating,
@@ -3154,7 +3155,6 @@ public final class App {
                     skillsPath,
                     status,
                     verified,
-                    websiteScriptUrl,
                     additionalProperties);
         }
 
@@ -3162,6 +3162,7 @@ public final class App {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account")
                     || key.equalsIgnoreCase("api_key")
+                    || key.equalsIgnoreCase("app_script_url")
                     || key.equalsIgnoreCase("app_store_description")
                     || key.equalsIgnoreCase("app_type")
                     || key.equalsIgnoreCase("average_review_rating")
@@ -3211,8 +3212,7 @@ public final class App {
                     || key.equalsIgnoreCase("secrets")
                     || key.equalsIgnoreCase("skills_path")
                     || key.equalsIgnoreCase("status")
-                    || key.equalsIgnoreCase("verified")
-                    || key.equalsIgnoreCase("website_script_url")) {
+                    || key.equalsIgnoreCase("verified")) {
                 return;
             }
             this.additionalProperties.put(key, value);

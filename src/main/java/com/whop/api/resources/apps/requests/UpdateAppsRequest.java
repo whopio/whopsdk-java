@@ -28,6 +28,8 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = UpdateAppsRequest.Builder.class)
 public final class UpdateAppsRequest {
+    private final Optional<String> appScriptUrl;
+
     private final Optional<String> appStoreDescription;
 
     private final Optional<UpdateAppsRequestAppType> appType;
@@ -76,11 +78,10 @@ public final class UpdateAppsRequest {
 
     private final Optional<UpdateAppsRequestStatus> status;
 
-    private final Optional<String> websiteScriptUrl;
-
     private final Map<String, Object> additionalProperties;
 
     private UpdateAppsRequest(
+            Optional<String> appScriptUrl,
             Optional<String> appStoreDescription,
             Optional<UpdateAppsRequestAppType> appType,
             Optional<String> baseUrl,
@@ -105,8 +106,8 @@ public final class UpdateAppsRequest {
             Optional<Map<String, Object>> secrets,
             Optional<String> skillsPath,
             Optional<UpdateAppsRequestStatus> status,
-            Optional<String> websiteScriptUrl,
             Map<String, Object> additionalProperties) {
+        this.appScriptUrl = appScriptUrl;
         this.appStoreDescription = appStoreDescription;
         this.appType = appType;
         this.baseUrl = baseUrl;
@@ -131,8 +132,18 @@ public final class UpdateAppsRequest {
         this.secrets = secrets;
         this.skillsPath = skillsPath;
         this.status = status;
-        this.websiteScriptUrl = websiteScriptUrl;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. Set to <code>null</code> to stop adding it.
+     */
+    @JsonIgnore
+    public Optional<String> getAppScriptUrl() {
+        if (appScriptUrl == null) {
+            return Optional.empty();
+        }
+        return appScriptUrl;
     }
 
     /**
@@ -366,15 +377,10 @@ public final class UpdateAppsRequest {
         return status;
     }
 
-    /**
-     * @return The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. Set to <code>null</code> to stop adding it.
-     */
-    @JsonIgnore
-    public Optional<String> getWebsiteScriptUrl() {
-        if (websiteScriptUrl == null) {
-            return Optional.empty();
-        }
-        return websiteScriptUrl;
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("app_script_url")
+    private Optional<String> _getAppScriptUrl() {
+        return appScriptUrl;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -455,12 +461,6 @@ public final class UpdateAppsRequest {
         return skillsPath;
     }
 
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("website_script_url")
-    private Optional<String> _getWebsiteScriptUrl() {
-        return websiteScriptUrl;
-    }
-
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -473,7 +473,8 @@ public final class UpdateAppsRequest {
     }
 
     private boolean equalTo(UpdateAppsRequest other) {
-        return appStoreDescription.equals(other.appStoreDescription)
+        return appScriptUrl.equals(other.appScriptUrl)
+                && appStoreDescription.equals(other.appStoreDescription)
                 && appType.equals(other.appType)
                 && baseUrl.equals(other.baseUrl)
                 && categoryId.equals(other.categoryId)
@@ -496,13 +497,13 @@ public final class UpdateAppsRequest {
                 && schedule.equals(other.schedule)
                 && secrets.equals(other.secrets)
                 && skillsPath.equals(other.skillsPath)
-                && status.equals(other.status)
-                && websiteScriptUrl.equals(other.websiteScriptUrl);
+                && status.equals(other.status);
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.appScriptUrl,
                 this.appStoreDescription,
                 this.appType,
                 this.baseUrl,
@@ -526,8 +527,7 @@ public final class UpdateAppsRequest {
                 this.schedule,
                 this.secrets,
                 this.skillsPath,
-                this.status,
-                this.websiteScriptUrl);
+                this.status);
     }
 
     @java.lang.Override
@@ -541,6 +541,8 @@ public final class UpdateAppsRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<String> appScriptUrl = Optional.empty();
+
         private Optional<String> appStoreDescription = Optional.empty();
 
         private Optional<UpdateAppsRequestAppType> appType = Optional.empty();
@@ -589,13 +591,12 @@ public final class UpdateAppsRequest {
 
         private Optional<UpdateAppsRequestStatus> status = Optional.empty();
 
-        private Optional<String> websiteScriptUrl = Optional.empty();
-
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         public Builder from(UpdateAppsRequest other) {
+            appScriptUrl(other.getAppScriptUrl());
             appStoreDescription(other.getAppStoreDescription());
             appType(other.getAppType());
             baseUrl(other.getBaseUrl());
@@ -620,7 +621,31 @@ public final class UpdateAppsRequest {
             secrets(other.getSecrets());
             skillsPath(other.getSkillsPath());
             status(other.getStatus());
-            websiteScriptUrl(other.getWebsiteScriptUrl());
+            return this;
+        }
+
+        /**
+         * <p>The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. Set to <code>null</code> to stop adding it.</p>
+         */
+        @JsonSetter(value = "app_script_url", nulls = Nulls.SKIP)
+        public Builder appScriptUrl(Optional<String> appScriptUrl) {
+            this.appScriptUrl = appScriptUrl;
+            return this;
+        }
+
+        public Builder appScriptUrl(String appScriptUrl) {
+            this.appScriptUrl = Optional.ofNullable(appScriptUrl);
+            return this;
+        }
+
+        public Builder appScriptUrl(Nullable<String> appScriptUrl) {
+            if (appScriptUrl.isNull()) {
+                this.appScriptUrl = null;
+            } else if (appScriptUrl.isEmpty()) {
+                this.appScriptUrl = Optional.empty();
+            } else {
+                this.appScriptUrl = Optional.of(appScriptUrl.get());
+            }
             return this;
         }
 
@@ -1103,33 +1128,9 @@ public final class UpdateAppsRequest {
             return this;
         }
 
-        /**
-         * <p>The <code>https</code> address of the script Whop adds to the websites of each business that lets this app add its script, such as <code>https://cdn.example.com/pixel.js</code>. Set to <code>null</code> to stop adding it.</p>
-         */
-        @JsonSetter(value = "website_script_url", nulls = Nulls.SKIP)
-        public Builder websiteScriptUrl(Optional<String> websiteScriptUrl) {
-            this.websiteScriptUrl = websiteScriptUrl;
-            return this;
-        }
-
-        public Builder websiteScriptUrl(String websiteScriptUrl) {
-            this.websiteScriptUrl = Optional.ofNullable(websiteScriptUrl);
-            return this;
-        }
-
-        public Builder websiteScriptUrl(Nullable<String> websiteScriptUrl) {
-            if (websiteScriptUrl.isNull()) {
-                this.websiteScriptUrl = null;
-            } else if (websiteScriptUrl.isEmpty()) {
-                this.websiteScriptUrl = Optional.empty();
-            } else {
-                this.websiteScriptUrl = Optional.of(websiteScriptUrl.get());
-            }
-            return this;
-        }
-
         public UpdateAppsRequest build() {
             return new UpdateAppsRequest(
+                    appScriptUrl,
                     appStoreDescription,
                     appType,
                     baseUrl,
@@ -1154,13 +1155,13 @@ public final class UpdateAppsRequest {
                     secrets,
                     skillsPath,
                     status,
-                    websiteScriptUrl,
                     additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("app_store_description")
+            if (key.equalsIgnoreCase("app_script_url")
+                    || key.equalsIgnoreCase("app_store_description")
                     || key.equalsIgnoreCase("app_type")
                     || key.equalsIgnoreCase("base_url")
                     || key.equalsIgnoreCase("category_id")
@@ -1183,8 +1184,7 @@ public final class UpdateAppsRequest {
                     || key.equalsIgnoreCase("schedule")
                     || key.equalsIgnoreCase("secrets")
                     || key.equalsIgnoreCase("skills_path")
-                    || key.equalsIgnoreCase("status")
-                    || key.equalsIgnoreCase("website_script_url")) {
+                    || key.equalsIgnoreCase("status")) {
                 return;
             }
             this.additionalProperties.put(key, value);

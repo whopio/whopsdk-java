@@ -28,6 +28,8 @@ public final class AppInstallation {
 
     private final AppSummary app;
 
+    private final Optional<AppInstallationAppScript> appScript;
+
     private final String createdAt;
 
     private final Optional<String> externalId;
@@ -40,30 +42,28 @@ public final class AppInstallation {
 
     private final String updatedAt;
 
-    private final Optional<AppInstallationWebsiteScript> websiteScript;
-
     private final Map<String, Object> additionalProperties;
 
     private AppInstallation(
             AccountSummary account,
             AppSummary app,
+            Optional<AppInstallationAppScript> appScript,
             String createdAt,
             Optional<String> externalId,
             String id,
             Optional<Map<String, Optional<String>>> metadata,
             boolean requestingReauthorization,
             String updatedAt,
-            Optional<AppInstallationWebsiteScript> websiteScript,
             Map<String, Object> additionalProperties) {
         this.account = account;
         this.app = app;
+        this.appScript = appScript;
         this.createdAt = createdAt;
         this.externalId = externalId;
         this.id = id;
         this.metadata = metadata;
         this.requestingReauthorization = requestingReauthorization;
         this.updatedAt = updatedAt;
-        this.websiteScript = websiteScript;
         this.additionalProperties = additionalProperties;
     }
 
@@ -81,6 +81,17 @@ public final class AppInstallation {
     @JsonProperty("app")
     public AppSummary getApp() {
         return app;
+    }
+
+    /**
+     * @return The account's website apps this app's script is allowed to load on. <code>null</code> when the app adds no script.
+     */
+    @JsonIgnore
+    public Optional<AppInstallationAppScript> getAppScript() {
+        if (appScript == null) {
+            return Optional.empty();
+        }
+        return appScript;
     }
 
     /**
@@ -137,15 +148,10 @@ public final class AppInstallation {
         return updatedAt;
     }
 
-    /**
-     * @return The websites of the account this app adds its script to. <code>null</code> when the app adds no script.
-     */
-    @JsonIgnore
-    public Optional<AppInstallationWebsiteScript> getWebsiteScript() {
-        if (websiteScript == null) {
-            return Optional.empty();
-        }
-        return websiteScript;
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("app_script")
+    private Optional<AppInstallationAppScript> _getAppScript() {
+        return appScript;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -158,12 +164,6 @@ public final class AppInstallation {
     @JsonProperty("metadata")
     private Optional<Map<String, Optional<String>>> _getMetadata() {
         return metadata;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("website_script")
-    private Optional<AppInstallationWebsiteScript> _getWebsiteScript() {
-        return websiteScript;
     }
 
     @java.lang.Override
@@ -180,13 +180,13 @@ public final class AppInstallation {
     private boolean equalTo(AppInstallation other) {
         return account.equals(other.account)
                 && app.equals(other.app)
+                && appScript.equals(other.appScript)
                 && createdAt.equals(other.createdAt)
                 && externalId.equals(other.externalId)
                 && id.equals(other.id)
                 && metadata.equals(other.metadata)
                 && requestingReauthorization == other.requestingReauthorization
-                && updatedAt.equals(other.updatedAt)
-                && websiteScript.equals(other.websiteScript);
+                && updatedAt.equals(other.updatedAt);
     }
 
     @java.lang.Override
@@ -194,13 +194,13 @@ public final class AppInstallation {
         return Objects.hash(
                 this.account,
                 this.app,
+                this.appScript,
                 this.createdAt,
                 this.externalId,
                 this.id,
                 this.metadata,
                 this.requestingReauthorization,
-                this.updatedAt,
-                this.websiteScript);
+                this.updatedAt);
     }
 
     @java.lang.Override
@@ -264,6 +264,15 @@ public final class AppInstallation {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>The account's website apps this app's script is allowed to load on. <code>null</code> when the app adds no script.</p>
+         */
+        _FinalStage appScript(Optional<AppInstallationAppScript> appScript);
+
+        _FinalStage appScript(AppInstallationAppScript appScript);
+
+        _FinalStage appScript(Nullable<AppInstallationAppScript> appScript);
+
+        /**
          * <p>Your app's own identifier for this installation, such as the ID of the linked account in another system, or <code>null</code> when none is set. At most 255 characters and unique across your app's installations, so you can find an installation with <code>GET /app_installations?external_id=</code>; setting one another installation already has returns a <code>409</code>. Only the app and its developer see it; for the account the app is installed on it is always <code>null</code>.</p>
          */
         _FinalStage externalId(Optional<String> externalId);
@@ -280,15 +289,6 @@ public final class AppInstallation {
         _FinalStage metadata(Map<String, Optional<String>> metadata);
 
         _FinalStage metadata(Nullable<Map<String, Optional<String>>> metadata);
-
-        /**
-         * <p>The websites of the account this app adds its script to. <code>null</code> when the app adds no script.</p>
-         */
-        _FinalStage websiteScript(Optional<AppInstallationWebsiteScript> websiteScript);
-
-        _FinalStage websiteScript(AppInstallationWebsiteScript websiteScript);
-
-        _FinalStage websiteScript(Nullable<AppInstallationWebsiteScript> websiteScript);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -312,11 +312,11 @@ public final class AppInstallation {
 
         private String updatedAt;
 
-        private Optional<AppInstallationWebsiteScript> websiteScript = Optional.empty();
-
         private Optional<Map<String, Optional<String>>> metadata = Optional.empty();
 
         private Optional<String> externalId = Optional.empty();
+
+        private Optional<AppInstallationAppScript> appScript = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -326,13 +326,13 @@ public final class AppInstallation {
         public Builder from(AppInstallation other) {
             account(other.getAccount());
             app(other.getApp());
+            appScript(other.getAppScript());
             createdAt(other.getCreatedAt());
             externalId(other.getExternalId());
             id(other.getId());
             metadata(other.getMetadata());
             requestingReauthorization(other.getRequestingReauthorization());
             updatedAt(other.getUpdatedAt());
-            websiteScript(other.getWebsiteScript());
             return this;
         }
 
@@ -399,42 +399,6 @@ public final class AppInstallation {
         @JsonSetter("updated_at")
         public _FinalStage updatedAt(@NotNull String updatedAt) {
             this.updatedAt = Objects.requireNonNull(updatedAt, "updatedAt must not be null");
-            return this;
-        }
-
-        /**
-         * <p>The websites of the account this app adds its script to. <code>null</code> when the app adds no script.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage websiteScript(Nullable<AppInstallationWebsiteScript> websiteScript) {
-            if (websiteScript.isNull()) {
-                this.websiteScript = null;
-            } else if (websiteScript.isEmpty()) {
-                this.websiteScript = Optional.empty();
-            } else {
-                this.websiteScript = Optional.of(websiteScript.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>The websites of the account this app adds its script to. <code>null</code> when the app adds no script.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage websiteScript(AppInstallationWebsiteScript websiteScript) {
-            this.websiteScript = Optional.ofNullable(websiteScript);
-            return this;
-        }
-
-        /**
-         * <p>The websites of the account this app adds its script to. <code>null</code> when the app adds no script.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "website_script", nulls = Nulls.SKIP)
-        public _FinalStage websiteScript(Optional<AppInstallationWebsiteScript> websiteScript) {
-            this.websiteScript = websiteScript;
             return this;
         }
 
@@ -510,18 +474,54 @@ public final class AppInstallation {
             return this;
         }
 
+        /**
+         * <p>The account's website apps this app's script is allowed to load on. <code>null</code> when the app adds no script.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage appScript(Nullable<AppInstallationAppScript> appScript) {
+            if (appScript.isNull()) {
+                this.appScript = null;
+            } else if (appScript.isEmpty()) {
+                this.appScript = Optional.empty();
+            } else {
+                this.appScript = Optional.of(appScript.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The account's website apps this app's script is allowed to load on. <code>null</code> when the app adds no script.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage appScript(AppInstallationAppScript appScript) {
+            this.appScript = Optional.ofNullable(appScript);
+            return this;
+        }
+
+        /**
+         * <p>The account's website apps this app's script is allowed to load on. <code>null</code> when the app adds no script.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "app_script", nulls = Nulls.SKIP)
+        public _FinalStage appScript(Optional<AppInstallationAppScript> appScript) {
+            this.appScript = appScript;
+            return this;
+        }
+
         @java.lang.Override
         public AppInstallation build() {
             return new AppInstallation(
                     account,
                     app,
+                    appScript,
                     createdAt,
                     externalId,
                     id,
                     metadata,
                     requestingReauthorization,
                     updatedAt,
-                    websiteScript,
                     additionalProperties);
         }
 
@@ -529,13 +529,13 @@ public final class AppInstallation {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account")
                     || key.equalsIgnoreCase("app")
+                    || key.equalsIgnoreCase("app_script")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("external_id")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("metadata")
                     || key.equalsIgnoreCase("requesting_reauthorization")
-                    || key.equalsIgnoreCase("updated_at")
-                    || key.equalsIgnoreCase("website_script")) {
+                    || key.equalsIgnoreCase("updated_at")) {
                 return;
             }
             this.additionalProperties.put(key, value);

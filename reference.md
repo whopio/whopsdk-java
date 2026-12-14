@@ -7293,6 +7293,14 @@ client.appInstallations().update(
 <dl>
 <dd>
 
+**appScript:** `Optional<UpdateAppInstallationsRequestAppScript>` — The account's choice of website apps the app's script is allowed to load on. Only a signed-in team member of the account can change it, not the app.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **externalId:** `Optional<String>` — Your app's own identifier for this installation, such as the ID of the linked account in another system, or `null` when none is set. At most 255 characters and unique across your app's installations, so you can find an installation with `GET /app_installations?external_id=`; setting one another installation already has returns a `409`. Only the app and its developer see it; for the account the app is installed on it is always `null`.
     
 </dd>
@@ -7302,14 +7310,6 @@ client.appInstallations().update(
 <dd>
 
 **metadata:** `Optional<Map<String, Optional<String>>>` — Metadata keys to set, as string values. A key set to `null` is removed and keys you leave out don't change; an empty object clears every key. At most 50 keys; keys are at most 100 characters and values at most 500.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**websiteScript:** `Optional<UpdateAppInstallationsRequestWebsiteScript>` — The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app.
     
 </dd>
 </dl>
@@ -7812,6 +7812,14 @@ client.apps().update(
 <dl>
 <dd>
 
+**appScriptUrl:** `Optional<String>` — The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **appStoreDescription:** `Optional<String>` — The detailed description shown on the app store's in-depth app view page.
     
 </dd>
@@ -7997,14 +8005,6 @@ client.apps().update(
 <dd>
 
 **status:** `Optional<UpdateAppsRequestStatus>` — Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**websiteScriptUrl:** `Optional<String>` — The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
     
 </dd>
 </dl>
