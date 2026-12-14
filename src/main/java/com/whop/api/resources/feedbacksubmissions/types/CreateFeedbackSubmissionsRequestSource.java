@@ -28,6 +28,12 @@ public final class CreateFeedbackSubmissionsRequestSource {
     public static final CreateFeedbackSubmissionsRequestSource MCP_ASK_QUESTION =
             new CreateFeedbackSubmissionsRequestSource(Value.MCP_ASK_QUESTION, "mcp_ask_question");
 
+    public static final CreateFeedbackSubmissionsRequestSource ANDROID_REPORT_FEEDBACK =
+            new CreateFeedbackSubmissionsRequestSource(Value.ANDROID_REPORT_FEEDBACK, "android_report_feedback");
+
+    public static final CreateFeedbackSubmissionsRequestSource IOS_REPORT_FEEDBACK =
+            new CreateFeedbackSubmissionsRequestSource(Value.IOS_REPORT_FEEDBACK, "ios_report_feedback");
+
     public static final CreateFeedbackSubmissionsRequestSource API_ASK_QUESTION =
             new CreateFeedbackSubmissionsRequestSource(Value.API_ASK_QUESTION, "api_ask_question");
 
@@ -78,6 +84,10 @@ public final class CreateFeedbackSubmissionsRequestSource {
                 return visitor.visitCliReportFeedback();
             case MCP_ASK_QUESTION:
                 return visitor.visitMcpAskQuestion();
+            case ANDROID_REPORT_FEEDBACK:
+                return visitor.visitAndroidReportFeedback();
+            case IOS_REPORT_FEEDBACK:
+                return visitor.visitIosReportFeedback();
             case API_ASK_QUESTION:
                 return visitor.visitApiAskQuestion();
             case UNKNOWN:
@@ -103,6 +113,10 @@ public final class CreateFeedbackSubmissionsRequestSource {
                 return CLI_REPORT_FEEDBACK;
             case "mcp_ask_question":
                 return MCP_ASK_QUESTION;
+            case "android_report_feedback":
+                return ANDROID_REPORT_FEEDBACK;
+            case "ios_report_feedback":
+                return IOS_REPORT_FEEDBACK;
             case "api_ask_question":
                 return API_ASK_QUESTION;
             default:
@@ -127,6 +141,10 @@ public final class CreateFeedbackSubmissionsRequestSource {
 
         API_ASK_QUESTION,
 
+        IOS_REPORT_FEEDBACK,
+
+        ANDROID_REPORT_FEEDBACK,
+
         UNKNOWN
     }
 
@@ -146,6 +164,10 @@ public final class CreateFeedbackSubmissionsRequestSource {
         T visitApiReportFeedback();
 
         T visitApiAskQuestion();
+
+        T visitIosReportFeedback();
+
+        T visitAndroidReportFeedback();
 
         T visitUnknown(String unknownType);
     }

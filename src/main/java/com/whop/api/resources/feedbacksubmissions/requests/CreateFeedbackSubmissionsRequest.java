@@ -24,7 +24,13 @@ import org.jetbrains.annotations.NotNull;
 public final class CreateFeedbackSubmissionsRequest {
     private final Optional<String> accountId;
 
+    private final Optional<String> appVersion;
+
     private final String content;
+
+    private final Optional<String> device;
+
+    private final Optional<String> osVersion;
 
     private final CreateFeedbackSubmissionsRequestSource source;
 
@@ -32,11 +38,17 @@ public final class CreateFeedbackSubmissionsRequest {
 
     private CreateFeedbackSubmissionsRequest(
             Optional<String> accountId,
+            Optional<String> appVersion,
             String content,
+            Optional<String> device,
+            Optional<String> osVersion,
             CreateFeedbackSubmissionsRequestSource source,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
+        this.appVersion = appVersion;
         this.content = content;
+        this.device = device;
+        this.osVersion = osVersion;
         this.source = source;
         this.additionalProperties = additionalProperties;
     }
@@ -50,6 +62,14 @@ public final class CreateFeedbackSubmissionsRequest {
     }
 
     /**
+     * @return The version of the Whop app the feedback was sent from. Whop's iOS and Android apps set this field. Other sources cannot send it.
+     */
+    @JsonProperty("app_version")
+    public Optional<String> getAppVersion() {
+        return appVersion;
+    }
+
+    /**
      * @return The problem or question in plain text, with enough context to act on. Leave out credentials, personal data, and payment details.
      */
     @JsonProperty("content")
@@ -58,7 +78,23 @@ public final class CreateFeedbackSubmissionsRequest {
     }
 
     /**
-     * @return What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients: the hosted MCP server, the Whop CLI, and Whop AI chat.
+     * @return The model of the device the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.
+     */
+    @JsonProperty("device")
+    public Optional<String> getDevice() {
+        return device;
+    }
+
+    /**
+     * @return The version of the operating system the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.
+     */
+    @JsonProperty("os_version")
+    public Optional<String> getOsVersion() {
+        return osVersion;
+    }
+
+    /**
+     * @return What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients. These are the hosted MCP server, the Whop CLI, Whop AI chat, and the Whop iOS and Android apps.
      */
     @JsonProperty("source")
     public CreateFeedbackSubmissionsRequestSource getSource() {
@@ -77,12 +113,17 @@ public final class CreateFeedbackSubmissionsRequest {
     }
 
     private boolean equalTo(CreateFeedbackSubmissionsRequest other) {
-        return accountId.equals(other.accountId) && content.equals(other.content) && source.equals(other.source);
+        return accountId.equals(other.accountId)
+                && appVersion.equals(other.appVersion)
+                && content.equals(other.content)
+                && device.equals(other.device)
+                && osVersion.equals(other.osVersion)
+                && source.equals(other.source);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.accountId, this.content, this.source);
+        return Objects.hash(this.accountId, this.appVersion, this.content, this.device, this.osVersion, this.source);
     }
 
     @java.lang.Override
@@ -105,7 +146,7 @@ public final class CreateFeedbackSubmissionsRequest {
 
     public interface SourceStage {
         /**
-         * <p>What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients: the hosted MCP server, the Whop CLI, and Whop AI chat.</p>
+         * <p>What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients. These are the hosted MCP server, the Whop CLI, Whop AI chat, and the Whop iOS and Android apps.</p>
          */
         _FinalStage source(@NotNull CreateFeedbackSubmissionsRequestSource source);
     }
@@ -123,6 +164,27 @@ public final class CreateFeedbackSubmissionsRequest {
         _FinalStage accountId(Optional<String> accountId);
 
         _FinalStage accountId(String accountId);
+
+        /**
+         * <p>The version of the Whop app the feedback was sent from. Whop's iOS and Android apps set this field. Other sources cannot send it.</p>
+         */
+        _FinalStage appVersion(Optional<String> appVersion);
+
+        _FinalStage appVersion(String appVersion);
+
+        /**
+         * <p>The model of the device the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.</p>
+         */
+        _FinalStage device(Optional<String> device);
+
+        _FinalStage device(String device);
+
+        /**
+         * <p>The version of the operating system the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.</p>
+         */
+        _FinalStage osVersion(Optional<String> osVersion);
+
+        _FinalStage osVersion(String osVersion);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -130,6 +192,12 @@ public final class CreateFeedbackSubmissionsRequest {
         private String content;
 
         private CreateFeedbackSubmissionsRequestSource source;
+
+        private Optional<String> osVersion = Optional.empty();
+
+        private Optional<String> device = Optional.empty();
+
+        private Optional<String> appVersion = Optional.empty();
 
         private Optional<String> accountId = Optional.empty();
 
@@ -140,7 +208,10 @@ public final class CreateFeedbackSubmissionsRequest {
         @java.lang.Override
         public Builder from(CreateFeedbackSubmissionsRequest other) {
             accountId(other.getAccountId());
+            appVersion(other.getAppVersion());
             content(other.getContent());
+            device(other.getDevice());
+            osVersion(other.getOsVersion());
             source(other.getSource());
             return this;
         }
@@ -157,13 +228,73 @@ public final class CreateFeedbackSubmissionsRequest {
         }
 
         /**
-         * <p>What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients: the hosted MCP server, the Whop CLI, and Whop AI chat.</p>
+         * <p>What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients. These are the hosted MCP server, the Whop CLI, Whop AI chat, and the Whop iOS and Android apps.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
         @JsonSetter("source")
         public _FinalStage source(@NotNull CreateFeedbackSubmissionsRequestSource source) {
             this.source = Objects.requireNonNull(source, "source must not be null");
+            return this;
+        }
+
+        /**
+         * <p>The version of the operating system the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage osVersion(String osVersion) {
+            this.osVersion = Optional.ofNullable(osVersion);
+            return this;
+        }
+
+        /**
+         * <p>The version of the operating system the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "os_version", nulls = Nulls.SKIP)
+        public _FinalStage osVersion(Optional<String> osVersion) {
+            this.osVersion = osVersion;
+            return this;
+        }
+
+        /**
+         * <p>The model of the device the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage device(String device) {
+            this.device = Optional.ofNullable(device);
+            return this;
+        }
+
+        /**
+         * <p>The model of the device the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "device", nulls = Nulls.SKIP)
+        public _FinalStage device(Optional<String> device) {
+            this.device = device;
+            return this;
+        }
+
+        /**
+         * <p>The version of the Whop app the feedback was sent from. Whop's iOS and Android apps set this field. Other sources cannot send it.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage appVersion(String appVersion) {
+            this.appVersion = Optional.ofNullable(appVersion);
+            return this;
+        }
+
+        /**
+         * <p>The version of the Whop app the feedback was sent from. Whop's iOS and Android apps set this field. Other sources cannot send it.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "app_version", nulls = Nulls.SKIP)
+        public _FinalStage appVersion(Optional<String> appVersion) {
+            this.appVersion = appVersion;
             return this;
         }
 
@@ -189,13 +320,17 @@ public final class CreateFeedbackSubmissionsRequest {
 
         @java.lang.Override
         public CreateFeedbackSubmissionsRequest build() {
-            return new CreateFeedbackSubmissionsRequest(accountId, content, source, additionalProperties);
+            return new CreateFeedbackSubmissionsRequest(
+                    accountId, appVersion, content, device, osVersion, source, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_id")
+                    || key.equalsIgnoreCase("app_version")
                     || key.equalsIgnoreCase("content")
+                    || key.equalsIgnoreCase("device")
+                    || key.equalsIgnoreCase("os_version")
                     || key.equalsIgnoreCase("source")) {
                 return;
             }
