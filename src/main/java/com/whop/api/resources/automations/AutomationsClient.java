@@ -187,14 +187,14 @@ public class AutomationsClient {
     }
 
     /**
-     * Enrolls members into an active automation at the first step of its published version: the members you name, or every member <code>GET /members</code> lists with the filters you pass, as they match now. Members already in the automation are skipped. Enrolling runs in the background, so this returns the automation right away and <code>active_enrollments_count</code> grows as members enroll.
+     * Enrolls members into an active automation at the first step of its published version. These are the members you name, or every member <code>GET /members</code> lists with the filters you pass, as they match now. A member already in the automation enrolls again. Enrolling runs in the background, so this returns the automation right away and <code>active_enrollments_count</code> grows as members enroll.
      */
     public Automation trigger(String id, TriggerAutomationsRequest request) {
         return this.rawClient.trigger(id, request).body();
     }
 
     /**
-     * Enrolls members into an active automation at the first step of its published version: the members you name, or every member <code>GET /members</code> lists with the filters you pass, as they match now. Members already in the automation are skipped. Enrolling runs in the background, so this returns the automation right away and <code>active_enrollments_count</code> grows as members enroll.
+     * Enrolls members into an active automation at the first step of its published version. These are the members you name, or every member <code>GET /members</code> lists with the filters you pass, as they match now. A member already in the automation enrolls again. Enrolling runs in the background, so this returns the automation right away and <code>active_enrollments_count</code> grows as members enroll.
      */
     public Automation trigger(String id, TriggerAutomationsRequest request, RequestOptions requestOptions) {
         return this.rawClient.trigger(id, request, requestOptions).body();
