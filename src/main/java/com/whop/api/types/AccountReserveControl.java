@@ -24,6 +24,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = AccountReserveControl.Builder.class)
 public final class AccountReserveControl {
+    private final Optional<Money> amount;
+
     private final int holdPeriodDays;
 
     private final Optional<Double> percentage;
@@ -33,14 +35,27 @@ public final class AccountReserveControl {
     private final Map<String, Object> additionalProperties;
 
     private AccountReserveControl(
+            Optional<Money> amount,
             int holdPeriodDays,
             Optional<Double> percentage,
             AccountReserveControlSetBy setBy,
             Map<String, Object> additionalProperties) {
+        this.amount = amount;
         this.holdPeriodDays = holdPeriodDays;
         this.percentage = percentage;
         this.setBy = setBy;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return The total the platform asked this subaccount to hold in reserve, in USD. <code>null</code> unless <code>set_by</code> is <code>platform</code> and the platform set an amount. The amount held now is on <code>GET /accounts/{id}/reserves</code>.
+     */
+    @JsonIgnore
+    public Optional<Money> getAmount() {
+        if (amount == null) {
+            return Optional.empty();
+        }
+        return amount;
     }
 
     /**
@@ -71,6 +86,12 @@ public final class AccountReserveControl {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("amount")
+    private Optional<Money> _getAmount() {
+        return amount;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("percentage")
     private Optional<Double> _getPercentage() {
         return percentage;
@@ -88,14 +109,15 @@ public final class AccountReserveControl {
     }
 
     private boolean equalTo(AccountReserveControl other) {
-        return holdPeriodDays == other.holdPeriodDays
+        return amount.equals(other.amount)
+                && holdPeriodDays == other.holdPeriodDays
                 && percentage.equals(other.percentage)
                 && setBy.equals(other.setBy);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.holdPeriodDays, this.percentage, this.setBy);
+        return Objects.hash(this.amount, this.holdPeriodDays, this.percentage, this.setBy);
     }
 
     @java.lang.Override
@@ -131,6 +153,15 @@ public final class AccountReserveControl {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>The total the platform asked this subaccount to hold in reserve, in USD. <code>null</code> unless <code>set_by</code> is <code>platform</code> and the platform set an amount. The amount held now is on <code>GET /accounts/{id}/reserves</code>.</p>
+         */
+        _FinalStage amount(Optional<Money> amount);
+
+        _FinalStage amount(Money amount);
+
+        _FinalStage amount(Nullable<Money> amount);
+
+        /**
          * <p>Percentage of incoming payment volume held in reserve. <code>null</code> when no reserve is applied.</p>
          */
         _FinalStage percentage(Optional<Double> percentage);
@@ -148,12 +179,15 @@ public final class AccountReserveControl {
 
         private Optional<Double> percentage = Optional.empty();
 
+        private Optional<Money> amount = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(AccountReserveControl other) {
+            amount(other.getAmount());
             holdPeriodDays(other.getHoldPeriodDays());
             percentage(other.getPercentage());
             setBy(other.getSetBy());
@@ -218,14 +252,51 @@ public final class AccountReserveControl {
             return this;
         }
 
+        /**
+         * <p>The total the platform asked this subaccount to hold in reserve, in USD. <code>null</code> unless <code>set_by</code> is <code>platform</code> and the platform set an amount. The amount held now is on <code>GET /accounts/{id}/reserves</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage amount(Nullable<Money> amount) {
+            if (amount.isNull()) {
+                this.amount = null;
+            } else if (amount.isEmpty()) {
+                this.amount = Optional.empty();
+            } else {
+                this.amount = Optional.of(amount.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The total the platform asked this subaccount to hold in reserve, in USD. <code>null</code> unless <code>set_by</code> is <code>platform</code> and the platform set an amount. The amount held now is on <code>GET /accounts/{id}/reserves</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage amount(Money amount) {
+            this.amount = Optional.ofNullable(amount);
+            return this;
+        }
+
+        /**
+         * <p>The total the platform asked this subaccount to hold in reserve, in USD. <code>null</code> unless <code>set_by</code> is <code>platform</code> and the platform set an amount. The amount held now is on <code>GET /accounts/{id}/reserves</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "amount", nulls = Nulls.SKIP)
+        public _FinalStage amount(Optional<Money> amount) {
+            this.amount = amount;
+            return this;
+        }
+
         @java.lang.Override
         public AccountReserveControl build() {
-            return new AccountReserveControl(holdPeriodDays, percentage, setBy, additionalProperties);
+            return new AccountReserveControl(amount, holdPeriodDays, percentage, setBy, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("hold_period_days")
+            if (key.equalsIgnoreCase("amount")
+                    || key.equalsIgnoreCase("hold_period_days")
                     || key.equalsIgnoreCase("percentage")
                     || key.equalsIgnoreCase("set_by")) {
                 return;

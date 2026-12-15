@@ -24,6 +24,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = UpdateAccountsRequestPaymentControlsReserve.Builder.class)
 public final class UpdateAccountsRequestPaymentControlsReserve {
+    private final Optional<UpdateAccountsRequestPaymentControlsReserveAmount> amount;
+
     private final Optional<Integer> holdPeriodDays;
 
     private final Optional<Double> percentage;
@@ -33,14 +35,27 @@ public final class UpdateAccountsRequestPaymentControlsReserve {
     private final Map<String, Object> additionalProperties;
 
     private UpdateAccountsRequestPaymentControlsReserve(
+            Optional<UpdateAccountsRequestPaymentControlsReserveAmount> amount,
             Optional<Integer> holdPeriodDays,
             Optional<Double> percentage,
             UpdateAccountsRequestPaymentControlsReserveSetBy setBy,
             Map<String, Object> additionalProperties) {
+        this.amount = amount;
         this.holdPeriodDays = holdPeriodDays;
         this.percentage = percentage;
         this.setBy = setBy;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return The total to hold in reserve now, in USD. Whop reserves or releases funds to reach it when it differs from the amount you set before. It doesn't change later: new payments still add the <code>percentage</code>. Takes the money object <code>GET</code> returns, and Whop ignores <code>decimals</code> and <code>display_decimals</code>.
+     */
+    @JsonIgnore
+    public Optional<UpdateAccountsRequestPaymentControlsReserveAmount> getAmount() {
+        if (amount == null) {
+            return Optional.empty();
+        }
+        return amount;
     }
 
     /**
@@ -74,6 +89,12 @@ public final class UpdateAccountsRequestPaymentControlsReserve {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("amount")
+    private Optional<UpdateAccountsRequestPaymentControlsReserveAmount> _getAmount() {
+        return amount;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("hold_period_days")
     private Optional<Integer> _getHoldPeriodDays() {
         return holdPeriodDays;
@@ -98,14 +119,15 @@ public final class UpdateAccountsRequestPaymentControlsReserve {
     }
 
     private boolean equalTo(UpdateAccountsRequestPaymentControlsReserve other) {
-        return holdPeriodDays.equals(other.holdPeriodDays)
+        return amount.equals(other.amount)
+                && holdPeriodDays.equals(other.holdPeriodDays)
                 && percentage.equals(other.percentage)
                 && setBy.equals(other.setBy);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.holdPeriodDays, this.percentage, this.setBy);
+        return Objects.hash(this.amount, this.holdPeriodDays, this.percentage, this.setBy);
     }
 
     @java.lang.Override
@@ -134,6 +156,15 @@ public final class UpdateAccountsRequestPaymentControlsReserve {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>The total to hold in reserve now, in USD. Whop reserves or releases funds to reach it when it differs from the amount you set before. It doesn't change later: new payments still add the <code>percentage</code>. Takes the money object <code>GET</code> returns, and Whop ignores <code>decimals</code> and <code>display_decimals</code>.</p>
+         */
+        _FinalStage amount(Optional<UpdateAccountsRequestPaymentControlsReserveAmount> amount);
+
+        _FinalStage amount(UpdateAccountsRequestPaymentControlsReserveAmount amount);
+
+        _FinalStage amount(Nullable<UpdateAccountsRequestPaymentControlsReserveAmount> amount);
+
+        /**
          * <p>How many days each reserved amount is held before it is released, from <code>1</code> to <code>365</code>. Required when <code>percentage</code> is above <code>0</code>. Left out, the current hold period stays.</p>
          */
         _FinalStage holdPeriodDays(Optional<Integer> holdPeriodDays);
@@ -160,12 +191,15 @@ public final class UpdateAccountsRequestPaymentControlsReserve {
 
         private Optional<Integer> holdPeriodDays = Optional.empty();
 
+        private Optional<UpdateAccountsRequestPaymentControlsReserveAmount> amount = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(UpdateAccountsRequestPaymentControlsReserve other) {
+            amount(other.getAmount());
             holdPeriodDays(other.getHoldPeriodDays());
             percentage(other.getPercentage());
             setBy(other.getSetBy());
@@ -255,15 +289,52 @@ public final class UpdateAccountsRequestPaymentControlsReserve {
             return this;
         }
 
+        /**
+         * <p>The total to hold in reserve now, in USD. Whop reserves or releases funds to reach it when it differs from the amount you set before. It doesn't change later: new payments still add the <code>percentage</code>. Takes the money object <code>GET</code> returns, and Whop ignores <code>decimals</code> and <code>display_decimals</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage amount(Nullable<UpdateAccountsRequestPaymentControlsReserveAmount> amount) {
+            if (amount.isNull()) {
+                this.amount = null;
+            } else if (amount.isEmpty()) {
+                this.amount = Optional.empty();
+            } else {
+                this.amount = Optional.of(amount.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The total to hold in reserve now, in USD. Whop reserves or releases funds to reach it when it differs from the amount you set before. It doesn't change later: new payments still add the <code>percentage</code>. Takes the money object <code>GET</code> returns, and Whop ignores <code>decimals</code> and <code>display_decimals</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage amount(UpdateAccountsRequestPaymentControlsReserveAmount amount) {
+            this.amount = Optional.ofNullable(amount);
+            return this;
+        }
+
+        /**
+         * <p>The total to hold in reserve now, in USD. Whop reserves or releases funds to reach it when it differs from the amount you set before. It doesn't change later: new payments still add the <code>percentage</code>. Takes the money object <code>GET</code> returns, and Whop ignores <code>decimals</code> and <code>display_decimals</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "amount", nulls = Nulls.SKIP)
+        public _FinalStage amount(Optional<UpdateAccountsRequestPaymentControlsReserveAmount> amount) {
+            this.amount = amount;
+            return this;
+        }
+
         @java.lang.Override
         public UpdateAccountsRequestPaymentControlsReserve build() {
             return new UpdateAccountsRequestPaymentControlsReserve(
-                    holdPeriodDays, percentage, setBy, additionalProperties);
+                    amount, holdPeriodDays, percentage, setBy, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("hold_period_days")
+            if (key.equalsIgnoreCase("amount")
+                    || key.equalsIgnoreCase("hold_period_days")
                     || key.equalsIgnoreCase("percentage")
                     || key.equalsIgnoreCase("set_by")) {
                 return;

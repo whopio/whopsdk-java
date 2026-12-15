@@ -308,6 +308,8 @@ src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestOpengra
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestOpengraphImageVariant.java
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPaymentControls.java
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPaymentControlsReserve.java
+src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPaymentControlsReserveAmount.java
+src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPaymentControlsReserveAmountCurrency.java
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPaymentControlsReserveSetBy.java
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund.java
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPrivacyPolicy.java
