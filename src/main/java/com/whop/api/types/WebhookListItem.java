@@ -106,7 +106,7 @@ public final class WebhookListItem {
     }
 
     /**
-     * @return The dated API version (Api-Version-Date) that v1 payloads for this endpoint are pinned to: events serialize exactly like a REST read at this version (the native serializer where the resource has one). Null when unpinned — legacy (v2/v5) webhooks, and v1 webhooks on the legacy payload shape.
+     * @return The API version date for this endpoint, or <code>null</code> if unpinned. Event payloads match REST responses for that version.
      */
     @JsonIgnore
     public Optional<String> getApiVersionDate() {
@@ -411,7 +411,7 @@ public final class WebhookListItem {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>The dated API version (Api-Version-Date) that v1 payloads for this endpoint are pinned to: events serialize exactly like a REST read at this version (the native serializer where the resource has one). Null when unpinned — legacy (v2/v5) webhooks, and v1 webhooks on the legacy payload shape.</p>
+         * <p>The API version date for this endpoint, or <code>null</code> if unpinned. Event payloads match REST responses for that version.</p>
          */
         _FinalStage apiVersionDate(Optional<String> apiVersionDate);
 
@@ -877,7 +877,7 @@ public final class WebhookListItem {
         }
 
         /**
-         * <p>The dated API version (Api-Version-Date) that v1 payloads for this endpoint are pinned to: events serialize exactly like a REST read at this version (the native serializer where the resource has one). Null when unpinned — legacy (v2/v5) webhooks, and v1 webhooks on the legacy payload shape.</p>
+         * <p>The API version date for this endpoint, or <code>null</code> if unpinned. Event payloads match REST responses for that version.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -893,7 +893,7 @@ public final class WebhookListItem {
         }
 
         /**
-         * <p>The dated API version (Api-Version-Date) that v1 payloads for this endpoint are pinned to: events serialize exactly like a REST read at this version (the native serializer where the resource has one). Null when unpinned — legacy (v2/v5) webhooks, and v1 webhooks on the legacy payload shape.</p>
+         * <p>The API version date for this endpoint, or <code>null</code> if unpinned. Event payloads match REST responses for that version.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -903,7 +903,7 @@ public final class WebhookListItem {
         }
 
         /**
-         * <p>The dated API version (Api-Version-Date) that v1 payloads for this endpoint are pinned to: events serialize exactly like a REST read at this version (the native serializer where the resource has one). Null when unpinned — legacy (v2/v5) webhooks, and v1 webhooks on the legacy payload shape.</p>
+         * <p>The API version date for this endpoint, or <code>null</code> if unpinned. Event payloads match REST responses for that version.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "api_version_date", nulls = Nulls.SKIP)

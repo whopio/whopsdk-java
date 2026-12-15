@@ -7,11 +7,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class WebhookApiVersion {
-    public static final WebhookApiVersion V2 = new WebhookApiVersion(Value.V2, "v2");
-
     public static final WebhookApiVersion V1 = new WebhookApiVersion(Value.V1, "v1");
-
-    public static final WebhookApiVersion V5 = new WebhookApiVersion(Value.V5, "v5");
 
     private final Value value;
 
@@ -45,12 +41,8 @@ public final class WebhookApiVersion {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case V2:
-                return visitor.visitV2();
             case V1:
                 return visitor.visitV1();
-            case V5:
-                return visitor.visitV5();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -60,12 +52,8 @@ public final class WebhookApiVersion {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static WebhookApiVersion valueOf(String value) {
         switch (value) {
-            case "v2":
-                return V2;
             case "v1":
                 return V1;
-            case "v5":
-                return V5;
             default:
                 return new WebhookApiVersion(Value.UNKNOWN, value);
         }
@@ -74,19 +62,11 @@ public final class WebhookApiVersion {
     public enum Value {
         V1,
 
-        V2,
-
-        V5,
-
         UNKNOWN
     }
 
     public interface Visitor<T> {
         T visitV1();
-
-        T visitV2();
-
-        T visitV5();
 
         T visitUnknown(String unknownType);
     }

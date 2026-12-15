@@ -7,11 +7,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class ApiVersion {
-    public static final ApiVersion V2 = new ApiVersion(Value.V2, "v2");
-
     public static final ApiVersion V1 = new ApiVersion(Value.V1, "v1");
-
-    public static final ApiVersion V5 = new ApiVersion(Value.V5, "v5");
 
     private final Value value;
 
@@ -44,12 +40,8 @@ public final class ApiVersion {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case V2:
-                return visitor.visitV2();
             case V1:
                 return visitor.visitV1();
-            case V5:
-                return visitor.visitV5();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -59,12 +51,8 @@ public final class ApiVersion {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static ApiVersion valueOf(String value) {
         switch (value) {
-            case "v2":
-                return V2;
             case "v1":
                 return V1;
-            case "v5":
-                return V5;
             default:
                 return new ApiVersion(Value.UNKNOWN, value);
         }
@@ -73,19 +61,11 @@ public final class ApiVersion {
     public enum Value {
         V1,
 
-        V2,
-
-        V5,
-
         UNKNOWN
     }
 
     public interface Visitor<T> {
         T visitV1();
-
-        T visitV2();
-
-        T visitV5();
 
         T visitUnknown(String unknownType);
     }

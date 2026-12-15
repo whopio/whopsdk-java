@@ -16,14 +16,8 @@ public final class WebhookTestableEventsItem {
     public static final WebhookTestableEventsItem PAYOUT_CREATED =
             new WebhookTestableEventsItem(Value.PAYOUT_CREATED, "payout.created");
 
-    public static final WebhookTestableEventsItem APP_PAYMENT_CREATED =
-            new WebhookTestableEventsItem(Value.APP_PAYMENT_CREATED, "app_payment.created");
-
     public static final WebhookTestableEventsItem IDENTITY_PROFILE_REJECTED =
             new WebhookTestableEventsItem(Value.IDENTITY_PROFILE_REJECTED, "identity_profile.rejected");
-
-    public static final WebhookTestableEventsItem MEMBERSHIP_WENT_INVALID =
-            new WebhookTestableEventsItem(Value.MEMBERSHIP_WENT_INVALID, "membership.went_invalid");
 
     public static final WebhookTestableEventsItem TRANSFER_COMPLETED =
             new WebhookTestableEventsItem(Value.TRANSFER_COMPLETED, "transfer.completed");
@@ -77,9 +71,6 @@ public final class WebhookTestableEventsItem {
     public static final WebhookTestableEventsItem SETUP_INTENT_CANCELED =
             new WebhookTestableEventsItem(Value.SETUP_INTENT_CANCELED, "setup_intent.canceled");
 
-    public static final WebhookTestableEventsItem APP_PAYMENT_FAILED =
-            new WebhookTestableEventsItem(Value.APP_PAYMENT_FAILED, "app_payment.failed");
-
     public static final WebhookTestableEventsItem AD_GROUP_DELETED =
             new WebhookTestableEventsItem(Value.AD_GROUP_DELETED, "ad_group.deleted");
 
@@ -88,9 +79,6 @@ public final class WebhookTestableEventsItem {
 
     public static final WebhookTestableEventsItem PRODUCT_UNPUBLISHED =
             new WebhookTestableEventsItem(Value.PRODUCT_UNPUBLISHED, "product.unpublished");
-
-    public static final WebhookTestableEventsItem APP_PAYMENT_PENDING =
-            new WebhookTestableEventsItem(Value.APP_PAYMENT_PENDING, "app_payment.pending");
 
     public static final WebhookTestableEventsItem ENTRY_DELETED =
             new WebhookTestableEventsItem(Value.ENTRY_DELETED, "entry.deleted");
@@ -127,9 +115,6 @@ public final class WebhookTestableEventsItem {
 
     public static final WebhookTestableEventsItem ENTRY_CREATED =
             new WebhookTestableEventsItem(Value.ENTRY_CREATED, "entry.created");
-
-    public static final WebhookTestableEventsItem APP_MEMBERSHIP_WENT_VALID =
-            new WebhookTestableEventsItem(Value.APP_MEMBERSHIP_WENT_VALID, "app_membership.went_valid");
 
     public static final WebhookTestableEventsItem PRODUCT_UPDATED =
             new WebhookTestableEventsItem(Value.PRODUCT_UPDATED, "product.updated");
@@ -182,9 +167,6 @@ public final class WebhookTestableEventsItem {
     public static final WebhookTestableEventsItem PAYOUT_UPDATED =
             new WebhookTestableEventsItem(Value.PAYOUT_UPDATED, "payout.updated");
 
-    public static final WebhookTestableEventsItem MEMBERSHIP_METADATA_UPDATED =
-            new WebhookTestableEventsItem(Value.MEMBERSHIP_METADATA_UPDATED, "membership.metadata_updated");
-
     public static final WebhookTestableEventsItem ACCOUNT_FINANCING_DISABLED =
             new WebhookTestableEventsItem(Value.ACCOUNT_FINANCING_DISABLED, "account.financing_disabled");
 
@@ -206,26 +188,14 @@ public final class WebhookTestableEventsItem {
     public static final WebhookTestableEventsItem IDENTITY_PROFILE_UPDATED =
             new WebhookTestableEventsItem(Value.IDENTITY_PROFILE_UPDATED, "identity_profile.updated");
 
-    public static final WebhookTestableEventsItem APP_MEMBERSHIP_WENT_INVALID =
-            new WebhookTestableEventsItem(Value.APP_MEMBERSHIP_WENT_INVALID, "app_membership.went_invalid");
-
-    public static final WebhookTestableEventsItem PAYMENT_AFFILIATE_REWARD_CREATED =
-            new WebhookTestableEventsItem(Value.PAYMENT_AFFILIATE_REWARD_CREATED, "payment.affiliate_reward_created");
-
     public static final WebhookTestableEventsItem AD_CAMPAIGN_PAYMENT_FAILED =
             new WebhookTestableEventsItem(Value.AD_CAMPAIGN_PAYMENT_FAILED, "ad_campaign.payment_failed");
 
     public static final WebhookTestableEventsItem PLAN_DELETED =
             new WebhookTestableEventsItem(Value.PLAN_DELETED, "plan.deleted");
 
-    public static final WebhookTestableEventsItem RESOLUTION_CREATED =
-            new WebhookTestableEventsItem(Value.RESOLUTION_CREATED, "resolution.created");
-
     public static final WebhookTestableEventsItem PAYOUT_METHOD_CREATED =
             new WebhookTestableEventsItem(Value.PAYOUT_METHOD_CREATED, "payout_method.created");
-
-    public static final WebhookTestableEventsItem APP_PAYMENT_REQUIRES_ACTION =
-            new WebhookTestableEventsItem(Value.APP_PAYMENT_REQUIRES_ACTION, "app_payment.requires_action");
 
     public static final WebhookTestableEventsItem MEMBER_UPDATED =
             new WebhookTestableEventsItem(Value.MEMBER_UPDATED, "member.updated");
@@ -263,13 +233,6 @@ public final class WebhookTestableEventsItem {
     public static final WebhookTestableEventsItem APP_INSTALLATION_DELETED =
             new WebhookTestableEventsItem(Value.APP_INSTALLATION_DELETED, "app_installation.deleted");
 
-    public static final WebhookTestableEventsItem APP_MEMBERSHIP_CANCEL_AT_PERIOD_END_CHANGED =
-            new WebhookTestableEventsItem(
-                    Value.APP_MEMBERSHIP_CANCEL_AT_PERIOD_END_CHANGED, "app_membership.cancel_at_period_end_changed");
-
-    public static final WebhookTestableEventsItem APP_PAYMENT_SUCCEEDED =
-            new WebhookTestableEventsItem(Value.APP_PAYMENT_SUCCEEDED, "app_payment.succeeded");
-
     public static final WebhookTestableEventsItem CARD_CREATED =
             new WebhookTestableEventsItem(Value.CARD_CREATED, "card.created");
 
@@ -287,9 +250,6 @@ public final class WebhookTestableEventsItem {
 
     public static final WebhookTestableEventsItem ACCOUNT_DELETED =
             new WebhookTestableEventsItem(Value.ACCOUNT_DELETED, "account.deleted");
-
-    public static final WebhookTestableEventsItem RESOLUTION_DECIDED =
-            new WebhookTestableEventsItem(Value.RESOLUTION_DECIDED, "resolution.decided");
 
     public static final WebhookTestableEventsItem AD_CAMPAIGN_DELETED =
             new WebhookTestableEventsItem(Value.AD_CAMPAIGN_DELETED, "ad_campaign.deleted");
@@ -336,14 +296,8 @@ public final class WebhookTestableEventsItem {
     public static final WebhookTestableEventsItem AD_CAMPAIGN_CLAIM_ENDED =
             new WebhookTestableEventsItem(Value.AD_CAMPAIGN_CLAIM_ENDED, "ad_campaign.claim_ended");
 
-    public static final WebhookTestableEventsItem MEMBERSHIP_EXPERIENCE_CLAIMED =
-            new WebhookTestableEventsItem(Value.MEMBERSHIP_EXPERIENCE_CLAIMED, "membership.experience_claimed");
-
     public static final WebhookTestableEventsItem PRODUCT_PUBLISHED =
             new WebhookTestableEventsItem(Value.PRODUCT_PUBLISHED, "product.published");
-
-    public static final WebhookTestableEventsItem RESOLUTION_UPDATED =
-            new WebhookTestableEventsItem(Value.RESOLUTION_UPDATED, "resolution.updated");
 
     public static final WebhookTestableEventsItem EXPORT_FAILED =
             new WebhookTestableEventsItem(Value.EXPORT_FAILED, "export.failed");
@@ -368,9 +322,6 @@ public final class WebhookTestableEventsItem {
 
     public static final WebhookTestableEventsItem PAYMENT_CANCELED =
             new WebhookTestableEventsItem(Value.PAYMENT_CANCELED, "payment.canceled");
-
-    public static final WebhookTestableEventsItem MEMBERSHIP_WENT_VALID =
-            new WebhookTestableEventsItem(Value.MEMBERSHIP_WENT_VALID, "membership.went_valid");
 
     public static final WebhookTestableEventsItem IDENTITY_PROFILE_NEEDS_ACTION =
             new WebhookTestableEventsItem(Value.IDENTITY_PROFILE_NEEDS_ACTION, "identity_profile.needs_action");
@@ -426,12 +377,8 @@ public final class WebhookTestableEventsItem {
                 return visitor.visitAdDeleted();
             case PAYOUT_CREATED:
                 return visitor.visitPayoutCreated();
-            case APP_PAYMENT_CREATED:
-                return visitor.visitAppPaymentCreated();
             case IDENTITY_PROFILE_REJECTED:
                 return visitor.visitIdentityProfileRejected();
-            case MEMBERSHIP_WENT_INVALID:
-                return visitor.visitMembershipWentInvalid();
             case TRANSFER_COMPLETED:
                 return visitor.visitTransferCompleted();
             case CARD_APPLICATION_DENIED:
@@ -466,16 +413,12 @@ public final class WebhookTestableEventsItem {
                 return visitor.visitAppInstallationCreated();
             case SETUP_INTENT_CANCELED:
                 return visitor.visitSetupIntentCanceled();
-            case APP_PAYMENT_FAILED:
-                return visitor.visitAppPaymentFailed();
             case AD_GROUP_DELETED:
                 return visitor.visitAdGroupDeleted();
             case RESOLUTION_CENTER_CASE_UPDATED:
                 return visitor.visitResolutionCenterCaseUpdated();
             case PRODUCT_UNPUBLISHED:
                 return visitor.visitProductUnpublished();
-            case APP_PAYMENT_PENDING:
-                return visitor.visitAppPaymentPending();
             case ENTRY_DELETED:
                 return visitor.visitEntryDeleted();
             case SWAP_COMPLETED:
@@ -500,8 +443,6 @@ public final class WebhookTestableEventsItem {
                 return visitor.visitShippingAddressChanged();
             case ENTRY_CREATED:
                 return visitor.visitEntryCreated();
-            case APP_MEMBERSHIP_WENT_VALID:
-                return visitor.visitAppMembershipWentValid();
             case PRODUCT_UPDATED:
                 return visitor.visitProductUpdated();
             case WITHDRAWAL_CREATED:
@@ -536,8 +477,6 @@ public final class WebhookTestableEventsItem {
                 return visitor.visitCardApplicationUpdated();
             case PAYOUT_UPDATED:
                 return visitor.visitPayoutUpdated();
-            case MEMBERSHIP_METADATA_UPDATED:
-                return visitor.visitMembershipMetadataUpdated();
             case ACCOUNT_FINANCING_DISABLED:
                 return visitor.visitAccountFinancingDisabled();
             case CARD_TRANSACTION_UPDATED:
@@ -552,20 +491,12 @@ public final class WebhookTestableEventsItem {
                 return visitor.visitCardTransactionDeclined();
             case IDENTITY_PROFILE_UPDATED:
                 return visitor.visitIdentityProfileUpdated();
-            case APP_MEMBERSHIP_WENT_INVALID:
-                return visitor.visitAppMembershipWentInvalid();
-            case PAYMENT_AFFILIATE_REWARD_CREATED:
-                return visitor.visitPaymentAffiliateRewardCreated();
             case AD_CAMPAIGN_PAYMENT_FAILED:
                 return visitor.visitAdCampaignPaymentFailed();
             case PLAN_DELETED:
                 return visitor.visitPlanDeleted();
-            case RESOLUTION_CREATED:
-                return visitor.visitResolutionCreated();
             case PAYOUT_METHOD_CREATED:
                 return visitor.visitPayoutMethodCreated();
-            case APP_PAYMENT_REQUIRES_ACTION:
-                return visitor.visitAppPaymentRequiresAction();
             case MEMBER_UPDATED:
                 return visitor.visitMemberUpdated();
             case PAYMENT_REQUIRES_ACTION:
@@ -590,10 +521,6 @@ public final class WebhookTestableEventsItem {
                 return visitor.visitAdGroupUpdated();
             case APP_INSTALLATION_DELETED:
                 return visitor.visitAppInstallationDeleted();
-            case APP_MEMBERSHIP_CANCEL_AT_PERIOD_END_CHANGED:
-                return visitor.visitAppMembershipCancelAtPeriodEndChanged();
-            case APP_PAYMENT_SUCCEEDED:
-                return visitor.visitAppPaymentSucceeded();
             case CARD_CREATED:
                 return visitor.visitCardCreated();
             case DOMAIN_UPDATED:
@@ -606,8 +533,6 @@ public final class WebhookTestableEventsItem {
                 return visitor.visitAccountFinancingApproved();
             case ACCOUNT_DELETED:
                 return visitor.visitAccountDeleted();
-            case RESOLUTION_DECIDED:
-                return visitor.visitResolutionDecided();
             case AD_CAMPAIGN_DELETED:
                 return visitor.visitAdCampaignDeleted();
             case IDENTITY_PROFILE_APPROVED:
@@ -638,12 +563,8 @@ public final class WebhookTestableEventsItem {
                 return visitor.visitDomainCreated();
             case AD_CAMPAIGN_CLAIM_ENDED:
                 return visitor.visitAdCampaignClaimEnded();
-            case MEMBERSHIP_EXPERIENCE_CLAIMED:
-                return visitor.visitMembershipExperienceClaimed();
             case PRODUCT_PUBLISHED:
                 return visitor.visitProductPublished();
-            case RESOLUTION_UPDATED:
-                return visitor.visitResolutionUpdated();
             case EXPORT_FAILED:
                 return visitor.visitExportFailed();
             case AD_CAMPAIGN_CLAIM_ENDING:
@@ -660,8 +581,6 @@ public final class WebhookTestableEventsItem {
                 return visitor.visitInvoiceCreated();
             case PAYMENT_CANCELED:
                 return visitor.visitPaymentCanceled();
-            case MEMBERSHIP_WENT_VALID:
-                return visitor.visitMembershipWentValid();
             case IDENTITY_PROFILE_NEEDS_ACTION:
                 return visitor.visitIdentityProfileNeedsAction();
             case AD_UPDATED:
@@ -687,12 +606,8 @@ public final class WebhookTestableEventsItem {
                 return AD_DELETED;
             case "payout.created":
                 return PAYOUT_CREATED;
-            case "app_payment.created":
-                return APP_PAYMENT_CREATED;
             case "identity_profile.rejected":
                 return IDENTITY_PROFILE_REJECTED;
-            case "membership.went_invalid":
-                return MEMBERSHIP_WENT_INVALID;
             case "transfer.completed":
                 return TRANSFER_COMPLETED;
             case "card_application.denied":
@@ -727,16 +642,12 @@ public final class WebhookTestableEventsItem {
                 return APP_INSTALLATION_CREATED;
             case "setup_intent.canceled":
                 return SETUP_INTENT_CANCELED;
-            case "app_payment.failed":
-                return APP_PAYMENT_FAILED;
             case "ad_group.deleted":
                 return AD_GROUP_DELETED;
             case "resolution_center_case.updated":
                 return RESOLUTION_CENTER_CASE_UPDATED;
             case "product.unpublished":
                 return PRODUCT_UNPUBLISHED;
-            case "app_payment.pending":
-                return APP_PAYMENT_PENDING;
             case "entry.deleted":
                 return ENTRY_DELETED;
             case "swap.completed":
@@ -761,8 +672,6 @@ public final class WebhookTestableEventsItem {
                 return SHIPPING_ADDRESS_CHANGED;
             case "entry.created":
                 return ENTRY_CREATED;
-            case "app_membership.went_valid":
-                return APP_MEMBERSHIP_WENT_VALID;
             case "product.updated":
                 return PRODUCT_UPDATED;
             case "withdrawal.created":
@@ -797,8 +706,6 @@ public final class WebhookTestableEventsItem {
                 return CARD_APPLICATION_UPDATED;
             case "payout.updated":
                 return PAYOUT_UPDATED;
-            case "membership.metadata_updated":
-                return MEMBERSHIP_METADATA_UPDATED;
             case "account.financing_disabled":
                 return ACCOUNT_FINANCING_DISABLED;
             case "card_transaction.updated":
@@ -813,20 +720,12 @@ public final class WebhookTestableEventsItem {
                 return CARD_TRANSACTION_DECLINED;
             case "identity_profile.updated":
                 return IDENTITY_PROFILE_UPDATED;
-            case "app_membership.went_invalid":
-                return APP_MEMBERSHIP_WENT_INVALID;
-            case "payment.affiliate_reward_created":
-                return PAYMENT_AFFILIATE_REWARD_CREATED;
             case "ad_campaign.payment_failed":
                 return AD_CAMPAIGN_PAYMENT_FAILED;
             case "plan.deleted":
                 return PLAN_DELETED;
-            case "resolution.created":
-                return RESOLUTION_CREATED;
             case "payout_method.created":
                 return PAYOUT_METHOD_CREATED;
-            case "app_payment.requires_action":
-                return APP_PAYMENT_REQUIRES_ACTION;
             case "member.updated":
                 return MEMBER_UPDATED;
             case "payment.requires_action":
@@ -851,10 +750,6 @@ public final class WebhookTestableEventsItem {
                 return AD_GROUP_UPDATED;
             case "app_installation.deleted":
                 return APP_INSTALLATION_DELETED;
-            case "app_membership.cancel_at_period_end_changed":
-                return APP_MEMBERSHIP_CANCEL_AT_PERIOD_END_CHANGED;
-            case "app_payment.succeeded":
-                return APP_PAYMENT_SUCCEEDED;
             case "card.created":
                 return CARD_CREATED;
             case "domain.updated":
@@ -867,8 +762,6 @@ public final class WebhookTestableEventsItem {
                 return ACCOUNT_FINANCING_APPROVED;
             case "account.deleted":
                 return ACCOUNT_DELETED;
-            case "resolution.decided":
-                return RESOLUTION_DECIDED;
             case "ad_campaign.deleted":
                 return AD_CAMPAIGN_DELETED;
             case "identity_profile.approved":
@@ -899,12 +792,8 @@ public final class WebhookTestableEventsItem {
                 return DOMAIN_CREATED;
             case "ad_campaign.claim_ended":
                 return AD_CAMPAIGN_CLAIM_ENDED;
-            case "membership.experience_claimed":
-                return MEMBERSHIP_EXPERIENCE_CLAIMED;
             case "product.published":
                 return PRODUCT_PUBLISHED;
-            case "resolution.updated":
-                return RESOLUTION_UPDATED;
             case "export.failed":
                 return EXPORT_FAILED;
             case "ad_campaign.claim_ending":
@@ -921,8 +810,6 @@ public final class WebhookTestableEventsItem {
                 return INVOICE_CREATED;
             case "payment.canceled":
                 return PAYMENT_CANCELED;
-            case "membership.went_valid":
-                return MEMBERSHIP_WENT_VALID;
             case "identity_profile.needs_action":
                 return IDENTITY_PROFILE_NEEDS_ACTION;
             case "ad.updated":
@@ -1157,38 +1044,6 @@ public final class WebhookTestableEventsItem {
 
         MEMBERSHIP_CANCEL_AT_PERIOD_END_CHANGED,
 
-        MEMBERSHIP_WENT_VALID,
-
-        MEMBERSHIP_WENT_INVALID,
-
-        MEMBERSHIP_METADATA_UPDATED,
-
-        RESOLUTION_CREATED,
-
-        RESOLUTION_UPDATED,
-
-        RESOLUTION_DECIDED,
-
-        PAYMENT_AFFILIATE_REWARD_CREATED,
-
-        MEMBERSHIP_EXPERIENCE_CLAIMED,
-
-        APP_MEMBERSHIP_WENT_VALID,
-
-        APP_MEMBERSHIP_WENT_INVALID,
-
-        APP_PAYMENT_CREATED,
-
-        APP_PAYMENT_SUCCEEDED,
-
-        APP_PAYMENT_FAILED,
-
-        APP_PAYMENT_PENDING,
-
-        APP_PAYMENT_REQUIRES_ACTION,
-
-        APP_MEMBERSHIP_CANCEL_AT_PERIOD_END_CHANGED,
-
         SHIPPING_ADDRESS_CHANGED,
 
         UNKNOWN
@@ -1412,38 +1267,6 @@ public final class WebhookTestableEventsItem {
         T visitDisputeAlertCreated();
 
         T visitMembershipCancelAtPeriodEndChanged();
-
-        T visitMembershipWentValid();
-
-        T visitMembershipWentInvalid();
-
-        T visitMembershipMetadataUpdated();
-
-        T visitResolutionCreated();
-
-        T visitResolutionUpdated();
-
-        T visitResolutionDecided();
-
-        T visitPaymentAffiliateRewardCreated();
-
-        T visitMembershipExperienceClaimed();
-
-        T visitAppMembershipWentValid();
-
-        T visitAppMembershipWentInvalid();
-
-        T visitAppPaymentCreated();
-
-        T visitAppPaymentSucceeded();
-
-        T visitAppPaymentFailed();
-
-        T visitAppPaymentPending();
-
-        T visitAppPaymentRequiresAction();
-
-        T visitAppMembershipCancelAtPeriodEndChanged();
 
         T visitShippingAddressChanged();
 
