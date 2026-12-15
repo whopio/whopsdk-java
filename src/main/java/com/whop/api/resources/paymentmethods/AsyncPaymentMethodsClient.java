@@ -10,6 +10,7 @@ import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.paymentmethods.requests.DeletePaymentMethodRequest;
 import com.whop.api.resources.paymentmethods.requests.ListPaymentMethodsRequest;
 import com.whop.api.resources.paymentmethods.requests.RetrievePaymentMethodsRequest;
+import com.whop.api.resources.paymentmethods.types.DeletePaymentMethodResponse;
 import com.whop.api.types.PaymentMethod;
 import com.whop.api.types.PaymentMethodListItem;
 import java.util.concurrent.CompletableFuture;
@@ -32,11 +33,7 @@ public class AsyncPaymentMethodsClient {
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public CompletableFuture<SyncPagingIterable<PaymentMethodListItem>> list() {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<PaymentMethodListItem>>> rawFuture =
@@ -52,11 +49,7 @@ public class AsyncPaymentMethodsClient {
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public CompletableFuture<SyncPagingIterable<PaymentMethodListItem>> list(RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<PaymentMethodListItem>>> rawFuture =
@@ -72,11 +65,7 @@ public class AsyncPaymentMethodsClient {
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public CompletableFuture<SyncPagingIterable<PaymentMethodListItem>> list(ListPaymentMethodsRequest request) {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<PaymentMethodListItem>>> rawFuture =
@@ -92,11 +81,7 @@ public class AsyncPaymentMethodsClient {
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public CompletableFuture<SyncPagingIterable<PaymentMethodListItem>> list(
             ListPaymentMethodsRequest request, RequestOptions requestOptions) {
@@ -113,11 +98,7 @@ public class AsyncPaymentMethodsClient {
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public CompletableFuture<PaymentMethod> retrieve(String id) {
         CompletableFuture<WhopApiHttpResponse<PaymentMethod>> rawFuture = this.rawClient.retrieve(id);
@@ -131,11 +112,7 @@ public class AsyncPaymentMethodsClient {
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public CompletableFuture<PaymentMethod> retrieve(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<PaymentMethod>> rawFuture = this.rawClient.retrieve(id, requestOptions);
@@ -149,11 +126,7 @@ public class AsyncPaymentMethodsClient {
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public CompletableFuture<PaymentMethod> retrieve(String id, RetrievePaymentMethodsRequest request) {
         CompletableFuture<WhopApiHttpResponse<PaymentMethod>> rawFuture = this.rawClient.retrieve(id, request);
@@ -167,11 +140,7 @@ public class AsyncPaymentMethodsClient {
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public CompletableFuture<PaymentMethod> retrieve(
             String id, RetrievePaymentMethodsRequest request, RequestOptions requestOptions) {
@@ -187,15 +156,12 @@ public class AsyncPaymentMethodsClient {
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public CompletableFuture<Boolean> deletePaymentMethod(String id) {
-        CompletableFuture<WhopApiHttpResponse<Boolean>> rawFuture = this.rawClient.deletePaymentMethod(id);
-        CompletableFuture<Boolean> future = rawFuture.thenApply(response -> response.body());
+    public CompletableFuture<DeletePaymentMethodResponse> deletePaymentMethod(String id) {
+        CompletableFuture<WhopApiHttpResponse<DeletePaymentMethodResponse>> rawFuture =
+                this.rawClient.deletePaymentMethod(id);
+        CompletableFuture<DeletePaymentMethodResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);
@@ -205,16 +171,13 @@ public class AsyncPaymentMethodsClient {
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public CompletableFuture<Boolean> deletePaymentMethod(String id, RequestOptions requestOptions) {
-        CompletableFuture<WhopApiHttpResponse<Boolean>> rawFuture =
+    public CompletableFuture<DeletePaymentMethodResponse> deletePaymentMethod(
+            String id, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<DeletePaymentMethodResponse>> rawFuture =
                 this.rawClient.deletePaymentMethod(id, requestOptions);
-        CompletableFuture<Boolean> future = rawFuture.thenApply(response -> response.body());
+        CompletableFuture<DeletePaymentMethodResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);
@@ -224,15 +187,13 @@ public class AsyncPaymentMethodsClient {
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public CompletableFuture<Boolean> deletePaymentMethod(String id, DeletePaymentMethodRequest request) {
-        CompletableFuture<WhopApiHttpResponse<Boolean>> rawFuture = this.rawClient.deletePaymentMethod(id, request);
-        CompletableFuture<Boolean> future = rawFuture.thenApply(response -> response.body());
+    public CompletableFuture<DeletePaymentMethodResponse> deletePaymentMethod(
+            String id, DeletePaymentMethodRequest request) {
+        CompletableFuture<WhopApiHttpResponse<DeletePaymentMethodResponse>> rawFuture =
+                this.rawClient.deletePaymentMethod(id, request);
+        CompletableFuture<DeletePaymentMethodResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);
@@ -242,17 +203,13 @@ public class AsyncPaymentMethodsClient {
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public CompletableFuture<Boolean> deletePaymentMethod(
+    public CompletableFuture<DeletePaymentMethodResponse> deletePaymentMethod(
             String id, DeletePaymentMethodRequest request, RequestOptions requestOptions) {
-        CompletableFuture<WhopApiHttpResponse<Boolean>> rawFuture =
+        CompletableFuture<WhopApiHttpResponse<DeletePaymentMethodResponse>> rawFuture =
                 this.rawClient.deletePaymentMethod(id, request, requestOptions);
-        CompletableFuture<Boolean> future = rawFuture.thenApply(response -> response.body());
+        CompletableFuture<DeletePaymentMethodResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

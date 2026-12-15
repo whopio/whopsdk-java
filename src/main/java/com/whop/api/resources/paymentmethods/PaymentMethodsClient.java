@@ -9,6 +9,7 @@ import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.paymentmethods.requests.DeletePaymentMethodRequest;
 import com.whop.api.resources.paymentmethods.requests.ListPaymentMethodsRequest;
 import com.whop.api.resources.paymentmethods.requests.RetrievePaymentMethodsRequest;
+import com.whop.api.resources.paymentmethods.types.DeletePaymentMethodResponse;
 import com.whop.api.types.PaymentMethod;
 import com.whop.api.types.PaymentMethodListItem;
 
@@ -30,44 +31,28 @@ public class PaymentMethodsClient {
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public SyncPagingIterable<PaymentMethodListItem> list() {
         return this.rawClient.list().body();
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public SyncPagingIterable<PaymentMethodListItem> list(RequestOptions requestOptions) {
         return this.rawClient.list(requestOptions).body();
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public SyncPagingIterable<PaymentMethodListItem> list(ListPaymentMethodsRequest request) {
         return this.rawClient.list(request).body();
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public SyncPagingIterable<PaymentMethodListItem> list(
             ListPaymentMethodsRequest request, RequestOptions requestOptions) {
@@ -75,90 +60,59 @@ public class PaymentMethodsClient {
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public PaymentMethod retrieve(String id) {
         return this.rawClient.retrieve(id).body();
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public PaymentMethod retrieve(String id, RequestOptions requestOptions) {
         return this.rawClient.retrieve(id, requestOptions).body();
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public PaymentMethod retrieve(String id, RetrievePaymentMethodsRequest request) {
         return this.rawClient.retrieve(id, request).body();
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public PaymentMethod retrieve(String id, RetrievePaymentMethodsRequest request, RequestOptions requestOptions) {
         return this.rawClient.retrieve(id, request, requestOptions).body();
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public boolean deletePaymentMethod(String id) {
+    public DeletePaymentMethodResponse deletePaymentMethod(String id) {
         return this.rawClient.deletePaymentMethod(id).body();
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public boolean deletePaymentMethod(String id, RequestOptions requestOptions) {
+    public DeletePaymentMethodResponse deletePaymentMethod(String id, RequestOptions requestOptions) {
         return this.rawClient.deletePaymentMethod(id, requestOptions).body();
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public boolean deletePaymentMethod(String id, DeletePaymentMethodRequest request) {
+    public DeletePaymentMethodResponse deletePaymentMethod(String id, DeletePaymentMethodRequest request) {
         return this.rawClient.deletePaymentMethod(id, request).body();
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public boolean deletePaymentMethod(String id, DeletePaymentMethodRequest request, RequestOptions requestOptions) {
+    public DeletePaymentMethodResponse deletePaymentMethod(
+            String id, DeletePaymentMethodRequest request, RequestOptions requestOptions) {
         return this.rawClient.deletePaymentMethod(id, request, requestOptions).body();
     }
 }

@@ -26,28 +26,28 @@ public final class PaymentMethod {
         return value.visit(visitor);
     }
 
-    public static PaymentMethod basePaymentMethod(PaymentMethodBasePaymentMethod value) {
+    public static PaymentMethod basePaymentMethod(BasePaymentMethod value) {
         return new PaymentMethod(new BasePaymentMethodValue(value));
     }
 
-    public static PaymentMethod cardPaymentMethod(PaymentMethodCardPaymentMethod value) {
+    public static PaymentMethod cardPaymentMethod(CardPaymentMethod value) {
         return new PaymentMethod(new CardPaymentMethodValue(value));
     }
 
-    public static PaymentMethod usBankAccountPaymentMethod(PaymentMethodUsBankAccountPaymentMethod value) {
-        return new PaymentMethod(new UsBankAccountPaymentMethodValue(value));
-    }
-
-    public static PaymentMethod cashappPaymentMethod(PaymentMethodCashappPaymentMethod value) {
+    public static PaymentMethod cashappPaymentMethod(CashappPaymentMethod value) {
         return new PaymentMethod(new CashappPaymentMethodValue(value));
     }
 
-    public static PaymentMethod idealPaymentMethod(PaymentMethodIdealPaymentMethod value) {
+    public static PaymentMethod idealPaymentMethod(IdealPaymentMethod value) {
         return new PaymentMethod(new IdealPaymentMethodValue(value));
     }
 
-    public static PaymentMethod sepaDebitPaymentMethod(PaymentMethodSepaDebitPaymentMethod value) {
+    public static PaymentMethod sepaDebitPaymentMethod(SepaDebitPaymentMethod value) {
         return new PaymentMethod(new SepaDebitPaymentMethodValue(value));
+    }
+
+    public static PaymentMethod usBankAccountPaymentMethod(UsBankAccountPaymentMethod value) {
+        return new PaymentMethod(new UsBankAccountPaymentMethodValue(value));
     }
 
     public boolean isBasePaymentMethod() {
@@ -56,10 +56,6 @@ public final class PaymentMethod {
 
     public boolean isCardPaymentMethod() {
         return value instanceof CardPaymentMethodValue;
-    }
-
-    public boolean isUsBankAccountPaymentMethod() {
-        return value instanceof UsBankAccountPaymentMethodValue;
     }
 
     public boolean isCashappPaymentMethod() {
@@ -74,48 +70,52 @@ public final class PaymentMethod {
         return value instanceof SepaDebitPaymentMethodValue;
     }
 
+    public boolean isUsBankAccountPaymentMethod() {
+        return value instanceof UsBankAccountPaymentMethodValue;
+    }
+
     public boolean _isUnknown() {
         return value instanceof _UnknownValue;
     }
 
-    public Optional<PaymentMethodBasePaymentMethod> getBasePaymentMethod() {
+    public Optional<BasePaymentMethod> getBasePaymentMethod() {
         if (isBasePaymentMethod()) {
             return Optional.of(((BasePaymentMethodValue) value).value);
         }
         return Optional.empty();
     }
 
-    public Optional<PaymentMethodCardPaymentMethod> getCardPaymentMethod() {
+    public Optional<CardPaymentMethod> getCardPaymentMethod() {
         if (isCardPaymentMethod()) {
             return Optional.of(((CardPaymentMethodValue) value).value);
         }
         return Optional.empty();
     }
 
-    public Optional<PaymentMethodUsBankAccountPaymentMethod> getUsBankAccountPaymentMethod() {
-        if (isUsBankAccountPaymentMethod()) {
-            return Optional.of(((UsBankAccountPaymentMethodValue) value).value);
-        }
-        return Optional.empty();
-    }
-
-    public Optional<PaymentMethodCashappPaymentMethod> getCashappPaymentMethod() {
+    public Optional<CashappPaymentMethod> getCashappPaymentMethod() {
         if (isCashappPaymentMethod()) {
             return Optional.of(((CashappPaymentMethodValue) value).value);
         }
         return Optional.empty();
     }
 
-    public Optional<PaymentMethodIdealPaymentMethod> getIdealPaymentMethod() {
+    public Optional<IdealPaymentMethod> getIdealPaymentMethod() {
         if (isIdealPaymentMethod()) {
             return Optional.of(((IdealPaymentMethodValue) value).value);
         }
         return Optional.empty();
     }
 
-    public Optional<PaymentMethodSepaDebitPaymentMethod> getSepaDebitPaymentMethod() {
+    public Optional<SepaDebitPaymentMethod> getSepaDebitPaymentMethod() {
         if (isSepaDebitPaymentMethod()) {
             return Optional.of(((SepaDebitPaymentMethodValue) value).value);
+        }
+        return Optional.empty();
+    }
+
+    public Optional<UsBankAccountPaymentMethod> getUsBankAccountPaymentMethod() {
+        if (isUsBankAccountPaymentMethod()) {
+            return Optional.of(((UsBankAccountPaymentMethodValue) value).value);
         }
         return Optional.empty();
     }
@@ -149,17 +149,17 @@ public final class PaymentMethod {
     }
 
     public interface Visitor<T> {
-        T visitBasePaymentMethod(PaymentMethodBasePaymentMethod basePaymentMethod);
+        T visitBasePaymentMethod(BasePaymentMethod basePaymentMethod);
 
-        T visitCardPaymentMethod(PaymentMethodCardPaymentMethod cardPaymentMethod);
+        T visitCardPaymentMethod(CardPaymentMethod cardPaymentMethod);
 
-        T visitUsBankAccountPaymentMethod(PaymentMethodUsBankAccountPaymentMethod usBankAccountPaymentMethod);
+        T visitCashappPaymentMethod(CashappPaymentMethod cashappPaymentMethod);
 
-        T visitCashappPaymentMethod(PaymentMethodCashappPaymentMethod cashappPaymentMethod);
+        T visitIdealPaymentMethod(IdealPaymentMethod idealPaymentMethod);
 
-        T visitIdealPaymentMethod(PaymentMethodIdealPaymentMethod idealPaymentMethod);
+        T visitSepaDebitPaymentMethod(SepaDebitPaymentMethod sepaDebitPaymentMethod);
 
-        T visitSepaDebitPaymentMethod(PaymentMethodSepaDebitPaymentMethod sepaDebitPaymentMethod);
+        T visitUsBankAccountPaymentMethod(UsBankAccountPaymentMethod usBankAccountPaymentMethod);
 
         T _visitUnknown(Object unknownType);
     }
@@ -168,10 +168,10 @@ public final class PaymentMethod {
     @JsonSubTypes({
         @JsonSubTypes.Type(BasePaymentMethodValue.class),
         @JsonSubTypes.Type(CardPaymentMethodValue.class),
-        @JsonSubTypes.Type(UsBankAccountPaymentMethodValue.class),
         @JsonSubTypes.Type(CashappPaymentMethodValue.class),
         @JsonSubTypes.Type(IdealPaymentMethodValue.class),
-        @JsonSubTypes.Type(SepaDebitPaymentMethodValue.class)
+        @JsonSubTypes.Type(SepaDebitPaymentMethodValue.class),
+        @JsonSubTypes.Type(UsBankAccountPaymentMethodValue.class)
     })
     @JsonIgnoreProperties(ignoreUnknown = true)
     private interface Value {
@@ -183,12 +183,12 @@ public final class PaymentMethod {
     private static final class BasePaymentMethodValue implements Value {
         @JsonUnwrapped
         @JsonIgnoreProperties(value = "typename", allowSetters = true)
-        private PaymentMethodBasePaymentMethod value;
+        private BasePaymentMethod value;
 
         @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
         private BasePaymentMethodValue() {}
 
-        private BasePaymentMethodValue(PaymentMethodBasePaymentMethod value) {
+        private BasePaymentMethodValue(BasePaymentMethod value) {
             this.value = value;
         }
 
@@ -223,12 +223,12 @@ public final class PaymentMethod {
     private static final class CardPaymentMethodValue implements Value {
         @JsonUnwrapped
         @JsonIgnoreProperties(value = "typename", allowSetters = true)
-        private PaymentMethodCardPaymentMethod value;
+        private CardPaymentMethod value;
 
         @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
         private CardPaymentMethodValue() {}
 
-        private CardPaymentMethodValue(PaymentMethodCardPaymentMethod value) {
+        private CardPaymentMethodValue(CardPaymentMethod value) {
             this.value = value;
         }
 
@@ -258,57 +258,17 @@ public final class PaymentMethod {
         }
     }
 
-    @JsonTypeName("UsBankAccountPaymentMethod")
-    @JsonIgnoreProperties("typename")
-    private static final class UsBankAccountPaymentMethodValue implements Value {
-        @JsonUnwrapped
-        @JsonIgnoreProperties(value = "typename", allowSetters = true)
-        private PaymentMethodUsBankAccountPaymentMethod value;
-
-        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
-        private UsBankAccountPaymentMethodValue() {}
-
-        private UsBankAccountPaymentMethodValue(PaymentMethodUsBankAccountPaymentMethod value) {
-            this.value = value;
-        }
-
-        @java.lang.Override
-        public <T> T visit(Visitor<T> visitor) {
-            return visitor.visitUsBankAccountPaymentMethod(value);
-        }
-
-        @java.lang.Override
-        public boolean equals(Object other) {
-            if (this == other) return true;
-            return other instanceof UsBankAccountPaymentMethodValue && equalTo((UsBankAccountPaymentMethodValue) other);
-        }
-
-        private boolean equalTo(UsBankAccountPaymentMethodValue other) {
-            return value.equals(other.value);
-        }
-
-        @java.lang.Override
-        public int hashCode() {
-            return Objects.hash(this.value);
-        }
-
-        @java.lang.Override
-        public String toString() {
-            return "PaymentMethod{" + "value: " + value + "}";
-        }
-    }
-
     @JsonTypeName("CashappPaymentMethod")
     @JsonIgnoreProperties("typename")
     private static final class CashappPaymentMethodValue implements Value {
         @JsonUnwrapped
         @JsonIgnoreProperties(value = "typename", allowSetters = true)
-        private PaymentMethodCashappPaymentMethod value;
+        private CashappPaymentMethod value;
 
         @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
         private CashappPaymentMethodValue() {}
 
-        private CashappPaymentMethodValue(PaymentMethodCashappPaymentMethod value) {
+        private CashappPaymentMethodValue(CashappPaymentMethod value) {
             this.value = value;
         }
 
@@ -343,12 +303,12 @@ public final class PaymentMethod {
     private static final class IdealPaymentMethodValue implements Value {
         @JsonUnwrapped
         @JsonIgnoreProperties(value = "typename", allowSetters = true)
-        private PaymentMethodIdealPaymentMethod value;
+        private IdealPaymentMethod value;
 
         @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
         private IdealPaymentMethodValue() {}
 
-        private IdealPaymentMethodValue(PaymentMethodIdealPaymentMethod value) {
+        private IdealPaymentMethodValue(IdealPaymentMethod value) {
             this.value = value;
         }
 
@@ -383,12 +343,12 @@ public final class PaymentMethod {
     private static final class SepaDebitPaymentMethodValue implements Value {
         @JsonUnwrapped
         @JsonIgnoreProperties(value = "typename", allowSetters = true)
-        private PaymentMethodSepaDebitPaymentMethod value;
+        private SepaDebitPaymentMethod value;
 
         @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
         private SepaDebitPaymentMethodValue() {}
 
-        private SepaDebitPaymentMethodValue(PaymentMethodSepaDebitPaymentMethod value) {
+        private SepaDebitPaymentMethodValue(SepaDebitPaymentMethod value) {
             this.value = value;
         }
 
@@ -404,6 +364,46 @@ public final class PaymentMethod {
         }
 
         private boolean equalTo(SepaDebitPaymentMethodValue other) {
+            return value.equals(other.value);
+        }
+
+        @java.lang.Override
+        public int hashCode() {
+            return Objects.hash(this.value);
+        }
+
+        @java.lang.Override
+        public String toString() {
+            return "PaymentMethod{" + "value: " + value + "}";
+        }
+    }
+
+    @JsonTypeName("UsBankAccountPaymentMethod")
+    @JsonIgnoreProperties("typename")
+    private static final class UsBankAccountPaymentMethodValue implements Value {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "typename", allowSetters = true)
+        private UsBankAccountPaymentMethod value;
+
+        @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+        private UsBankAccountPaymentMethodValue() {}
+
+        private UsBankAccountPaymentMethodValue(UsBankAccountPaymentMethod value) {
+            this.value = value;
+        }
+
+        @java.lang.Override
+        public <T> T visit(Visitor<T> visitor) {
+            return visitor.visitUsBankAccountPaymentMethod(value);
+        }
+
+        @java.lang.Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            return other instanceof UsBankAccountPaymentMethodValue && equalTo((UsBankAccountPaymentMethodValue) other);
+        }
+
+        private boolean equalTo(UsBankAccountPaymentMethodValue other) {
             return value.equals(other.value);
         }
 

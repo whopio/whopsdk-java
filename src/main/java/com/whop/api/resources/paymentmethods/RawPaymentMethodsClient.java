@@ -17,19 +17,15 @@ import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.errors.BadRequestError;
 import com.whop.api.errors.ForbiddenError;
-import com.whop.api.errors.InternalServerError;
 import com.whop.api.errors.NotFoundError;
-import com.whop.api.errors.TooManyRequestsError;
 import com.whop.api.errors.UnauthorizedError;
-import com.whop.api.errors.UnprocessableEntityError;
 import com.whop.api.resources.paymentmethods.requests.DeletePaymentMethodRequest;
 import com.whop.api.resources.paymentmethods.requests.ListPaymentMethodsRequest;
 import com.whop.api.resources.paymentmethods.requests.RetrievePaymentMethodsRequest;
+import com.whop.api.resources.paymentmethods.types.DeletePaymentMethodResponse;
 import com.whop.api.resources.paymentmethods.types.ListPaymentMethodsResponse;
-import com.whop.api.types.InternalServerErrorBody;
 import com.whop.api.types.PaymentMethod;
 import com.whop.api.types.PaymentMethodListItem;
-import com.whop.api.types.UnprocessableEntityErrorBody;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -48,73 +44,41 @@ public class RawPaymentMethodsClient {
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public WhopApiHttpResponse<SyncPagingIterable<PaymentMethodListItem>> list() {
         return list(ListPaymentMethodsRequest.builder().build());
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public WhopApiHttpResponse<SyncPagingIterable<PaymentMethodListItem>> list(RequestOptions requestOptions) {
         return list(ListPaymentMethodsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public WhopApiHttpResponse<SyncPagingIterable<PaymentMethodListItem>> list(ListPaymentMethodsRequest request) {
         return list(request, null);
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public WhopApiHttpResponse<SyncPagingIterable<PaymentMethodListItem>> list(
             ListPaymentMethodsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
                 .newBuilder()
                 .addPathSegments("payment_methods");
-        if (request.getAfter().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "after", request.getAfter().get(), false);
-        }
-        if (request.getBefore().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "before", request.getBefore().get(), false);
-        }
-        if (request.getFirst().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "first", request.getFirst().get(), false);
-        }
-        if (request.getLast().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "last", request.getLast().get(), false);
-        }
         if (request.getMemberId().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "member_id", request.getMemberId().get(), false);
         }
-        if (request.getDirection().isPresent()) {
+        if (request.getAccountId().isPresent()) {
             QueryStringMapper.addQueryParameter(
-                    httpUrl, "direction", request.getDirection().get(), false);
+                    httpUrl, "account_id", request.getAccountId().get(), false);
         }
         if (request.getCreatedBefore().isPresent()) {
             QueryStringMapper.addQueryParameter(
@@ -140,9 +104,29 @@ public class RawPaymentMethodsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "broken", request.getBroken().get(), false);
         }
-        if (request.getAccountId().isPresent()) {
+        if (request.getOrder().isPresent()) {
             QueryStringMapper.addQueryParameter(
-                    httpUrl, "account_id", request.getAccountId().get(), false);
+                    httpUrl, "order", request.getOrder().get(), false);
+        }
+        if (request.getDirection().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "direction", request.getDirection().get(), false);
+        }
+        if (request.getFirst().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "first", request.getFirst().get(), false);
+        }
+        if (request.getAfter().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "after", request.getAfter().get(), false);
+        }
+        if (request.getLast().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "last", request.getLast().get(), false);
+        }
+        if (request.getBefore().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "before", request.getBefore().get(), false);
         }
         if (request.getPaymentMethodTypes().isPresent()) {
             QueryStringMapper.addQueryParameter(
@@ -215,21 +199,6 @@ public class RawPaymentMethodsClient {
                     case 403:
                         throw new ForbiddenError(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 404:
-                        throw new NotFoundError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 422:
-                        throw new UnprocessableEntityError(
-                                ObjectMappers.JSON_MAPPER.readValue(
-                                        responseBodyString, UnprocessableEntityErrorBody.class),
-                                response);
-                    case 429:
-                        throw new TooManyRequestsError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 500:
-                        throw new InternalServerError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, InternalServerErrorBody.class),
-                                response);
                 }
             } catch (JsonProcessingException ignored) {
                 // unable to map error response, throwing generic error
@@ -245,44 +214,28 @@ public class RawPaymentMethodsClient {
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public WhopApiHttpResponse<PaymentMethod> retrieve(String id) {
         return retrieve(id, RetrievePaymentMethodsRequest.builder().build());
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public WhopApiHttpResponse<PaymentMethod> retrieve(String id, RequestOptions requestOptions) {
         return retrieve(id, RetrievePaymentMethodsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public WhopApiHttpResponse<PaymentMethod> retrieve(String id, RetrievePaymentMethodsRequest request) {
         return retrieve(id, request, null);
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public WhopApiHttpResponse<PaymentMethod> retrieve(
             String id, RetrievePaymentMethodsRequest request, RequestOptions requestOptions) {
@@ -330,31 +283,9 @@ public class RawPaymentMethodsClient {
                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PaymentMethod.class), response);
             }
             try {
-                switch (response.code()) {
-                    case 400:
-                        throw new BadRequestError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 401:
-                        throw new UnauthorizedError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 403:
-                        throw new ForbiddenError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 404:
-                        throw new NotFoundError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 422:
-                        throw new UnprocessableEntityError(
-                                ObjectMappers.JSON_MAPPER.readValue(
-                                        responseBodyString, UnprocessableEntityErrorBody.class),
-                                response);
-                    case 429:
-                        throw new TooManyRequestsError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 500:
-                        throw new InternalServerError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, InternalServerErrorBody.class),
-                                response);
+                if (response.code() == 404) {
+                    throw new NotFoundError(
+                            ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                 }
             } catch (JsonProcessingException ignored) {
                 // unable to map error response, throwing generic error
@@ -370,46 +301,32 @@ public class RawPaymentMethodsClient {
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public WhopApiHttpResponse<Boolean> deletePaymentMethod(String id) {
+    public WhopApiHttpResponse<DeletePaymentMethodResponse> deletePaymentMethod(String id) {
         return deletePaymentMethod(id, DeletePaymentMethodRequest.builder().build());
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public WhopApiHttpResponse<Boolean> deletePaymentMethod(String id, RequestOptions requestOptions) {
+    public WhopApiHttpResponse<DeletePaymentMethodResponse> deletePaymentMethod(
+            String id, RequestOptions requestOptions) {
         return deletePaymentMethod(id, DeletePaymentMethodRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public WhopApiHttpResponse<Boolean> deletePaymentMethod(String id, DeletePaymentMethodRequest request) {
+    public WhopApiHttpResponse<DeletePaymentMethodResponse> deletePaymentMethod(
+            String id, DeletePaymentMethodRequest request) {
         return deletePaymentMethod(id, request, null);
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public WhopApiHttpResponse<Boolean> deletePaymentMethod(
+    public WhopApiHttpResponse<DeletePaymentMethodResponse> deletePaymentMethod(
             String id, DeletePaymentMethodRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
                 .newBuilder()
@@ -418,10 +335,6 @@ public class RawPaymentMethodsClient {
         if (request.getMemberId().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "member_id", request.getMemberId().get(), false);
-        }
-        if (request.getAccountId().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "account_id", request.getAccountId().get(), false);
         }
         if (requestOptions != null) {
             requestOptions.getQueryParameters().forEach((_key, _value) -> {
@@ -455,34 +368,13 @@ public class RawPaymentMethodsClient {
             String responseBodyString = responseBody != null ? responseBody.string() : "{}";
             if (response.isSuccessful()) {
                 return new WhopApiHttpResponse<>(
-                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, boolean.class), response);
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, DeletePaymentMethodResponse.class),
+                        response);
             }
             try {
-                switch (response.code()) {
-                    case 400:
-                        throw new BadRequestError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 401:
-                        throw new UnauthorizedError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 403:
-                        throw new ForbiddenError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 404:
-                        throw new NotFoundError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 422:
-                        throw new UnprocessableEntityError(
-                                ObjectMappers.JSON_MAPPER.readValue(
-                                        responseBodyString, UnprocessableEntityErrorBody.class),
-                                response);
-                    case 429:
-                        throw new TooManyRequestsError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 500:
-                        throw new InternalServerError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, InternalServerErrorBody.class),
-                                response);
+                if (response.code() == 400) {
+                    throw new BadRequestError(
+                            ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                 }
             } catch (JsonProcessingException ignored) {
                 // unable to map error response, throwing generic error

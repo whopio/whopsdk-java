@@ -34,7 +34,7 @@ public final class RetrievePaymentMethodsRequest {
     }
 
     /**
-     * @return The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
+     * @return The member whose wallet holds the payment method, prefixed <code>mber_</code>. Provide this or <code>account_id</code>, not both.
      */
     @JsonProperty("member_id")
     public Optional<String> getMemberId() {
@@ -42,7 +42,7 @@ public final class RetrievePaymentMethodsRequest {
     }
 
     /**
-     * @return The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+     * @return The account whose own wallet holds the payment method, prefixed <code>biz_</code>. Provide this or <code>member_id</code>, not both.
      */
     @JsonProperty("account_id")
     public Optional<String> getAccountId() {
@@ -95,7 +95,7 @@ public final class RetrievePaymentMethodsRequest {
         }
 
         /**
-         * <p>The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.</p>
+         * <p>The member whose wallet holds the payment method, prefixed <code>mber_</code>. Provide this or <code>account_id</code>, not both.</p>
          */
         @JsonSetter(value = "member_id", nulls = Nulls.SKIP)
         public Builder memberId(Optional<String> memberId) {
@@ -109,7 +109,7 @@ public final class RetrievePaymentMethodsRequest {
         }
 
         /**
-         * <p>The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.</p>
+         * <p>The account whose own wallet holds the payment method, prefixed <code>biz_</code>. Provide this or <code>member_id</code>, not both.</p>
          */
         @JsonSetter(value = "account_id", nulls = Nulls.SKIP)
         public Builder accountId(Optional<String> accountId) {

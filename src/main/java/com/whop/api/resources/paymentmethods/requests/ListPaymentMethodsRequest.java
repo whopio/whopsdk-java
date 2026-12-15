@@ -12,10 +12,11 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.resources.paymentmethods.types.ListPaymentMethodsRequestDirection;
+import com.whop.api.resources.paymentmethods.types.ListPaymentMethodsRequestFutureUsage;
+import com.whop.api.resources.paymentmethods.types.ListPaymentMethodsRequestOrder;
 import com.whop.api.types.CardBrands;
 import com.whop.api.types.CardFundingTypes;
-import com.whop.api.types.Direction;
-import com.whop.api.types.FutureUsageTypes;
 import com.whop.api.types.PaymentMethodTypes;
 import java.time.OffsetDateTime;
 import java.util.Collections;
@@ -34,23 +35,15 @@ public final class ListPaymentMethodsRequest {
 
     private final Optional<List<CardFundingTypes>> cardFundingTypes;
 
-    private final Optional<String> after;
-
-    private final Optional<String> before;
-
-    private final Optional<Integer> first;
-
-    private final Optional<Integer> last;
-
     private final Optional<String> memberId;
 
-    private final Optional<Direction> direction;
+    private final Optional<String> accountId;
 
     private final Optional<OffsetDateTime> createdBefore;
 
     private final Optional<OffsetDateTime> createdAfter;
 
-    private final Optional<FutureUsageTypes> futureUsage;
+    private final Optional<ListPaymentMethodsRequestFutureUsage> futureUsage;
 
     private final Optional<Boolean> hasPayerDocument;
 
@@ -58,7 +51,17 @@ public final class ListPaymentMethodsRequest {
 
     private final Optional<Boolean> broken;
 
-    private final Optional<String> accountId;
+    private final Optional<ListPaymentMethodsRequestOrder> order;
+
+    private final Optional<ListPaymentMethodsRequestDirection> direction;
+
+    private final Optional<Integer> first;
+
+    private final Optional<String> after;
+
+    private final Optional<Integer> last;
+
+    private final Optional<String> before;
 
     private final Map<String, Object> additionalProperties;
 
@@ -66,41 +69,43 @@ public final class ListPaymentMethodsRequest {
             Optional<List<PaymentMethodTypes>> paymentMethodTypes,
             Optional<List<CardBrands>> cardBrands,
             Optional<List<CardFundingTypes>> cardFundingTypes,
-            Optional<String> after,
-            Optional<String> before,
-            Optional<Integer> first,
-            Optional<Integer> last,
             Optional<String> memberId,
-            Optional<Direction> direction,
+            Optional<String> accountId,
             Optional<OffsetDateTime> createdBefore,
             Optional<OffsetDateTime> createdAfter,
-            Optional<FutureUsageTypes> futureUsage,
+            Optional<ListPaymentMethodsRequestFutureUsage> futureUsage,
             Optional<Boolean> hasPayerDocument,
             Optional<Boolean> expired,
             Optional<Boolean> broken,
-            Optional<String> accountId,
+            Optional<ListPaymentMethodsRequestOrder> order,
+            Optional<ListPaymentMethodsRequestDirection> direction,
+            Optional<Integer> first,
+            Optional<String> after,
+            Optional<Integer> last,
+            Optional<String> before,
             Map<String, Object> additionalProperties) {
         this.paymentMethodTypes = paymentMethodTypes;
         this.cardBrands = cardBrands;
         this.cardFundingTypes = cardFundingTypes;
-        this.after = after;
-        this.before = before;
-        this.first = first;
-        this.last = last;
         this.memberId = memberId;
-        this.direction = direction;
+        this.accountId = accountId;
         this.createdBefore = createdBefore;
         this.createdAfter = createdAfter;
         this.futureUsage = futureUsage;
         this.hasPayerDocument = hasPayerDocument;
         this.expired = expired;
         this.broken = broken;
-        this.accountId = accountId;
+        this.order = order;
+        this.direction = direction;
+        this.first = first;
+        this.after = after;
+        this.last = last;
+        this.before = before;
         this.additionalProperties = additionalProperties;
     }
 
     /**
-     * @return Only return payment methods of these types. Pass the eligible <code>type</code> values from the payment method types catalogue so the list holds nothing the purchase cannot take. An empty list returns no payment methods.
+     * @return Only payment methods of these types. Pass the eligible <code>type</code> values from the payment method types catalogue, so the list holds only methods the purchase can take.
      */
     @JsonProperty("payment_method_types")
     public Optional<List<PaymentMethodTypes>> getPaymentMethodTypes() {
@@ -108,7 +113,7 @@ public final class ListPaymentMethodsRequest {
     }
 
     /**
-     * @return Only return cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are unaffected.
+     * @return Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered.
      */
     @JsonProperty("card_brands")
     public Optional<List<CardBrands>> getCardBrands() {
@@ -116,7 +121,7 @@ public final class ListPaymentMethodsRequest {
     }
 
     /**
-     * @return Only return cards funded this way. A card whose funding could not be determined is excluded, and payment methods that are not cards are unaffected.
+     * @return Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered.
      */
     @JsonProperty("card_funding_types")
     public Optional<List<CardFundingTypes>> getCardFundingTypes() {
@@ -124,52 +129,23 @@ public final class ListPaymentMethodsRequest {
     }
 
     /**
-     * @return <p>the elements in the list that come after the specified cursor.</p>
-     */
-    @JsonProperty("after")
-    public Optional<String> getAfter() {
-        return after;
-    }
-
-    /**
-     * @return <p>the elements in the list that come before the specified cursor.</p>
-     */
-    @JsonProperty("before")
-    public Optional<String> getBefore() {
-        return before;
-    }
-
-    /**
-     * @return <p>the first <em>n</em> elements from the list.</p>
-     */
-    @JsonProperty("first")
-    public Optional<Integer> getFirst() {
-        return first;
-    }
-
-    /**
-     * @return <p>the last <em>n</em> elements from the list.</p>
-     */
-    @JsonProperty("last")
-    public Optional<Integer> getLast() {
-        return last;
-    }
-
-    /**
-     * @return The unique identifier of the member to list payment methods for. Omit this and account_id to list your own saved payment methods.
+     * @return The member whose wallet to list, prefixed <code>mber_</code>. Provide this or <code>account_id</code>, not both.
      */
     @JsonProperty("member_id")
     public Optional<String> getMemberId() {
         return memberId;
     }
 
-    @JsonProperty("direction")
-    public Optional<Direction> getDirection() {
-        return direction;
+    /**
+     * @return The account whose own wallet to list, prefixed <code>biz_</code>. Provide this or <code>member_id</code>, not both.
+     */
+    @JsonProperty("account_id")
+    public Optional<String> getAccountId() {
+        return accountId;
     }
 
     /**
-     * @return Only return payment methods created before this timestamp.
+     * @return Only payment methods saved before this ISO 8601 timestamp.
      */
     @JsonProperty("created_before")
     public Optional<OffsetDateTime> getCreatedBefore() {
@@ -177,20 +153,23 @@ public final class ListPaymentMethodsRequest {
     }
 
     /**
-     * @return Only return payment methods created after this timestamp.
+     * @return Only payment methods saved after this ISO 8601 timestamp.
      */
     @JsonProperty("created_after")
     public Optional<OffsetDateTime> getCreatedAfter() {
         return createdAfter;
     }
 
+    /**
+     * @return Only payment methods that can be charged this way. <code>on_session</code> leaves out saved Apple Pay and Google Pay cards. They cannot be charged again while the buyer is present. <code>off_session</code> keeps every saved payment method.
+     */
     @JsonProperty("future_usage")
-    public Optional<FutureUsageTypes> getFutureUsage() {
+    public Optional<ListPaymentMethodsRequestFutureUsage> getFutureUsage() {
         return futureUsage;
     }
 
     /**
-     * @return Filter cards by whether they carry the payer identity document their payment provider requires. Payment methods that are not cards are unaffected.
+     * @return Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
      */
     @JsonProperty("has_payer_document")
     public Optional<Boolean> getHasPayerDocument() {
@@ -198,7 +177,7 @@ public final class ListPaymentMethodsRequest {
     }
 
     /**
-     * @return Filter by expiry. Only a card can expire, so <code>false</code> keeps every payment method that is not past its expiration month and <code>true</code> returns expired cards alone.
+     * @return Filter by expiry. Only a card can expire. <code>false</code> keeps every payment method that is not past its expiration month, and <code>true</code> returns only expired cards.
      */
     @JsonProperty("expired")
     public Optional<Boolean> getExpired() {
@@ -206,7 +185,7 @@ public final class ListPaymentMethodsRequest {
     }
 
     /**
-     * @return Filter by whether the stored credential has permanently stopped charging, such as a vault entry its provider closed.
+     * @return Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.
      */
     @JsonProperty("broken")
     public Optional<Boolean> getBroken() {
@@ -214,11 +193,51 @@ public final class ListPaymentMethodsRequest {
     }
 
     /**
-     * @return The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+     * @return The field to sort by.
      */
-    @JsonProperty("account_id")
-    public Optional<String> getAccountId() {
-        return accountId;
+    @JsonProperty("order")
+    public Optional<ListPaymentMethodsRequestOrder> getOrder() {
+        return order;
+    }
+
+    /**
+     * @return The sort direction.
+     */
+    @JsonProperty("direction")
+    public Optional<ListPaymentMethodsRequestDirection> getDirection() {
+        return direction;
+    }
+
+    /**
+     * @return Number of results to return from the start of the range.
+     */
+    @JsonProperty("first")
+    public Optional<Integer> getFirst() {
+        return first;
+    }
+
+    /**
+     * @return Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.
+     */
+    @JsonProperty("after")
+    public Optional<String> getAfter() {
+        return after;
+    }
+
+    /**
+     * @return Number of results to return from the end of the range.
+     */
+    @JsonProperty("last")
+    public Optional<Integer> getLast() {
+        return last;
+    }
+
+    /**
+     * @return Return results before this cursor. Use <code>page_info.start_cursor</code> from the previous response to fetch the previous page.
+     */
+    @JsonProperty("before")
+    public Optional<String> getBefore() {
+        return before;
     }
 
     @java.lang.Override
@@ -236,19 +255,20 @@ public final class ListPaymentMethodsRequest {
         return paymentMethodTypes.equals(other.paymentMethodTypes)
                 && cardBrands.equals(other.cardBrands)
                 && cardFundingTypes.equals(other.cardFundingTypes)
-                && after.equals(other.after)
-                && before.equals(other.before)
-                && first.equals(other.first)
-                && last.equals(other.last)
                 && memberId.equals(other.memberId)
-                && direction.equals(other.direction)
+                && accountId.equals(other.accountId)
                 && createdBefore.equals(other.createdBefore)
                 && createdAfter.equals(other.createdAfter)
                 && futureUsage.equals(other.futureUsage)
                 && hasPayerDocument.equals(other.hasPayerDocument)
                 && expired.equals(other.expired)
                 && broken.equals(other.broken)
-                && accountId.equals(other.accountId);
+                && order.equals(other.order)
+                && direction.equals(other.direction)
+                && first.equals(other.first)
+                && after.equals(other.after)
+                && last.equals(other.last)
+                && before.equals(other.before);
     }
 
     @java.lang.Override
@@ -257,19 +277,20 @@ public final class ListPaymentMethodsRequest {
                 this.paymentMethodTypes,
                 this.cardBrands,
                 this.cardFundingTypes,
-                this.after,
-                this.before,
-                this.first,
-                this.last,
                 this.memberId,
-                this.direction,
+                this.accountId,
                 this.createdBefore,
                 this.createdAfter,
                 this.futureUsage,
                 this.hasPayerDocument,
                 this.expired,
                 this.broken,
-                this.accountId);
+                this.order,
+                this.direction,
+                this.first,
+                this.after,
+                this.last,
+                this.before);
     }
 
     @java.lang.Override
@@ -289,23 +310,15 @@ public final class ListPaymentMethodsRequest {
 
         private Optional<List<CardFundingTypes>> cardFundingTypes = Optional.empty();
 
-        private Optional<String> after = Optional.empty();
-
-        private Optional<String> before = Optional.empty();
-
-        private Optional<Integer> first = Optional.empty();
-
-        private Optional<Integer> last = Optional.empty();
-
         private Optional<String> memberId = Optional.empty();
 
-        private Optional<Direction> direction = Optional.empty();
+        private Optional<String> accountId = Optional.empty();
 
         private Optional<OffsetDateTime> createdBefore = Optional.empty();
 
         private Optional<OffsetDateTime> createdAfter = Optional.empty();
 
-        private Optional<FutureUsageTypes> futureUsage = Optional.empty();
+        private Optional<ListPaymentMethodsRequestFutureUsage> futureUsage = Optional.empty();
 
         private Optional<Boolean> hasPayerDocument = Optional.empty();
 
@@ -313,7 +326,17 @@ public final class ListPaymentMethodsRequest {
 
         private Optional<Boolean> broken = Optional.empty();
 
-        private Optional<String> accountId = Optional.empty();
+        private Optional<ListPaymentMethodsRequestOrder> order = Optional.empty();
+
+        private Optional<ListPaymentMethodsRequestDirection> direction = Optional.empty();
+
+        private Optional<Integer> first = Optional.empty();
+
+        private Optional<String> after = Optional.empty();
+
+        private Optional<Integer> last = Optional.empty();
+
+        private Optional<String> before = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -323,24 +346,25 @@ public final class ListPaymentMethodsRequest {
             paymentMethodTypes(other.getPaymentMethodTypes());
             cardBrands(other.getCardBrands());
             cardFundingTypes(other.getCardFundingTypes());
-            after(other.getAfter());
-            before(other.getBefore());
-            first(other.getFirst());
-            last(other.getLast());
             memberId(other.getMemberId());
-            direction(other.getDirection());
+            accountId(other.getAccountId());
             createdBefore(other.getCreatedBefore());
             createdAfter(other.getCreatedAfter());
             futureUsage(other.getFutureUsage());
             hasPayerDocument(other.getHasPayerDocument());
             expired(other.getExpired());
             broken(other.getBroken());
-            accountId(other.getAccountId());
+            order(other.getOrder());
+            direction(other.getDirection());
+            first(other.getFirst());
+            after(other.getAfter());
+            last(other.getLast());
+            before(other.getBefore());
             return this;
         }
 
         /**
-         * <p>Only return payment methods of these types. Pass the eligible <code>type</code> values from the payment method types catalogue so the list holds nothing the purchase cannot take. An empty list returns no payment methods.</p>
+         * <p>Only payment methods of these types. Pass the eligible <code>type</code> values from the payment method types catalogue, so the list holds only methods the purchase can take.</p>
          */
         @JsonSetter(value = "payment_method_types", nulls = Nulls.SKIP)
         public Builder paymentMethodTypes(Optional<List<PaymentMethodTypes>> paymentMethodTypes) {
@@ -359,7 +383,7 @@ public final class ListPaymentMethodsRequest {
         }
 
         /**
-         * <p>Only return cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are unaffected.</p>
+         * <p>Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered.</p>
          */
         @JsonSetter(value = "card_brands", nulls = Nulls.SKIP)
         public Builder cardBrands(Optional<List<CardBrands>> cardBrands) {
@@ -378,7 +402,7 @@ public final class ListPaymentMethodsRequest {
         }
 
         /**
-         * <p>Only return cards funded this way. A card whose funding could not be determined is excluded, and payment methods that are not cards are unaffected.</p>
+         * <p>Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered.</p>
          */
         @JsonSetter(value = "card_funding_types", nulls = Nulls.SKIP)
         public Builder cardFundingTypes(Optional<List<CardFundingTypes>> cardFundingTypes) {
@@ -397,63 +421,7 @@ public final class ListPaymentMethodsRequest {
         }
 
         /**
-         * <p>Returns the elements in the list that come after the specified cursor.</p>
-         */
-        @JsonSetter(value = "after", nulls = Nulls.SKIP)
-        public Builder after(Optional<String> after) {
-            this.after = after;
-            return this;
-        }
-
-        public Builder after(String after) {
-            this.after = Optional.ofNullable(after);
-            return this;
-        }
-
-        /**
-         * <p>Returns the elements in the list that come before the specified cursor.</p>
-         */
-        @JsonSetter(value = "before", nulls = Nulls.SKIP)
-        public Builder before(Optional<String> before) {
-            this.before = before;
-            return this;
-        }
-
-        public Builder before(String before) {
-            this.before = Optional.ofNullable(before);
-            return this;
-        }
-
-        /**
-         * <p>Returns the first <em>n</em> elements from the list.</p>
-         */
-        @JsonSetter(value = "first", nulls = Nulls.SKIP)
-        public Builder first(Optional<Integer> first) {
-            this.first = first;
-            return this;
-        }
-
-        public Builder first(Integer first) {
-            this.first = Optional.ofNullable(first);
-            return this;
-        }
-
-        /**
-         * <p>Returns the last <em>n</em> elements from the list.</p>
-         */
-        @JsonSetter(value = "last", nulls = Nulls.SKIP)
-        public Builder last(Optional<Integer> last) {
-            this.last = last;
-            return this;
-        }
-
-        public Builder last(Integer last) {
-            this.last = Optional.ofNullable(last);
-            return this;
-        }
-
-        /**
-         * <p>The unique identifier of the member to list payment methods for. Omit this and account_id to list your own saved payment methods.</p>
+         * <p>The member whose wallet to list, prefixed <code>mber_</code>. Provide this or <code>account_id</code>, not both.</p>
          */
         @JsonSetter(value = "member_id", nulls = Nulls.SKIP)
         public Builder memberId(Optional<String> memberId) {
@@ -466,19 +434,22 @@ public final class ListPaymentMethodsRequest {
             return this;
         }
 
-        @JsonSetter(value = "direction", nulls = Nulls.SKIP)
-        public Builder direction(Optional<Direction> direction) {
-            this.direction = direction;
+        /**
+         * <p>The account whose own wallet to list, prefixed <code>biz_</code>. Provide this or <code>member_id</code>, not both.</p>
+         */
+        @JsonSetter(value = "account_id", nulls = Nulls.SKIP)
+        public Builder accountId(Optional<String> accountId) {
+            this.accountId = accountId;
             return this;
         }
 
-        public Builder direction(Direction direction) {
-            this.direction = Optional.ofNullable(direction);
+        public Builder accountId(String accountId) {
+            this.accountId = Optional.ofNullable(accountId);
             return this;
         }
 
         /**
-         * <p>Only return payment methods created before this timestamp.</p>
+         * <p>Only payment methods saved before this ISO 8601 timestamp.</p>
          */
         @JsonSetter(value = "created_before", nulls = Nulls.SKIP)
         public Builder createdBefore(Optional<OffsetDateTime> createdBefore) {
@@ -492,7 +463,7 @@ public final class ListPaymentMethodsRequest {
         }
 
         /**
-         * <p>Only return payment methods created after this timestamp.</p>
+         * <p>Only payment methods saved after this ISO 8601 timestamp.</p>
          */
         @JsonSetter(value = "created_after", nulls = Nulls.SKIP)
         public Builder createdAfter(Optional<OffsetDateTime> createdAfter) {
@@ -505,19 +476,22 @@ public final class ListPaymentMethodsRequest {
             return this;
         }
 
+        /**
+         * <p>Only payment methods that can be charged this way. <code>on_session</code> leaves out saved Apple Pay and Google Pay cards. They cannot be charged again while the buyer is present. <code>off_session</code> keeps every saved payment method.</p>
+         */
         @JsonSetter(value = "future_usage", nulls = Nulls.SKIP)
-        public Builder futureUsage(Optional<FutureUsageTypes> futureUsage) {
+        public Builder futureUsage(Optional<ListPaymentMethodsRequestFutureUsage> futureUsage) {
             this.futureUsage = futureUsage;
             return this;
         }
 
-        public Builder futureUsage(FutureUsageTypes futureUsage) {
+        public Builder futureUsage(ListPaymentMethodsRequestFutureUsage futureUsage) {
             this.futureUsage = Optional.ofNullable(futureUsage);
             return this;
         }
 
         /**
-         * <p>Filter cards by whether they carry the payer identity document their payment provider requires. Payment methods that are not cards are unaffected.</p>
+         * <p>Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.</p>
          */
         @JsonSetter(value = "has_payer_document", nulls = Nulls.SKIP)
         public Builder hasPayerDocument(Optional<Boolean> hasPayerDocument) {
@@ -531,7 +505,7 @@ public final class ListPaymentMethodsRequest {
         }
 
         /**
-         * <p>Filter by expiry. Only a card can expire, so <code>false</code> keeps every payment method that is not past its expiration month and <code>true</code> returns expired cards alone.</p>
+         * <p>Filter by expiry. Only a card can expire. <code>false</code> keeps every payment method that is not past its expiration month, and <code>true</code> returns only expired cards.</p>
          */
         @JsonSetter(value = "expired", nulls = Nulls.SKIP)
         public Builder expired(Optional<Boolean> expired) {
@@ -545,7 +519,7 @@ public final class ListPaymentMethodsRequest {
         }
 
         /**
-         * <p>Filter by whether the stored credential has permanently stopped charging, such as a vault entry its provider closed.</p>
+         * <p>Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.</p>
          */
         @JsonSetter(value = "broken", nulls = Nulls.SKIP)
         public Builder broken(Optional<Boolean> broken) {
@@ -559,16 +533,86 @@ public final class ListPaymentMethodsRequest {
         }
 
         /**
-         * <p>The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.</p>
+         * <p>The field to sort by.</p>
          */
-        @JsonSetter(value = "account_id", nulls = Nulls.SKIP)
-        public Builder accountId(Optional<String> accountId) {
-            this.accountId = accountId;
+        @JsonSetter(value = "order", nulls = Nulls.SKIP)
+        public Builder order(Optional<ListPaymentMethodsRequestOrder> order) {
+            this.order = order;
             return this;
         }
 
-        public Builder accountId(String accountId) {
-            this.accountId = Optional.ofNullable(accountId);
+        public Builder order(ListPaymentMethodsRequestOrder order) {
+            this.order = Optional.ofNullable(order);
+            return this;
+        }
+
+        /**
+         * <p>The sort direction.</p>
+         */
+        @JsonSetter(value = "direction", nulls = Nulls.SKIP)
+        public Builder direction(Optional<ListPaymentMethodsRequestDirection> direction) {
+            this.direction = direction;
+            return this;
+        }
+
+        public Builder direction(ListPaymentMethodsRequestDirection direction) {
+            this.direction = Optional.ofNullable(direction);
+            return this;
+        }
+
+        /**
+         * <p>Number of results to return from the start of the range.</p>
+         */
+        @JsonSetter(value = "first", nulls = Nulls.SKIP)
+        public Builder first(Optional<Integer> first) {
+            this.first = first;
+            return this;
+        }
+
+        public Builder first(Integer first) {
+            this.first = Optional.ofNullable(first);
+            return this;
+        }
+
+        /**
+         * <p>Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.</p>
+         */
+        @JsonSetter(value = "after", nulls = Nulls.SKIP)
+        public Builder after(Optional<String> after) {
+            this.after = after;
+            return this;
+        }
+
+        public Builder after(String after) {
+            this.after = Optional.ofNullable(after);
+            return this;
+        }
+
+        /**
+         * <p>Number of results to return from the end of the range.</p>
+         */
+        @JsonSetter(value = "last", nulls = Nulls.SKIP)
+        public Builder last(Optional<Integer> last) {
+            this.last = last;
+            return this;
+        }
+
+        public Builder last(Integer last) {
+            this.last = Optional.ofNullable(last);
+            return this;
+        }
+
+        /**
+         * <p>Return results before this cursor. Use <code>page_info.start_cursor</code> from the previous response to fetch the previous page.</p>
+         */
+        @JsonSetter(value = "before", nulls = Nulls.SKIP)
+        public Builder before(Optional<String> before) {
+            this.before = before;
+            return this;
+        }
+
+        public Builder before(String before) {
+            this.before = Optional.ofNullable(before);
             return this;
         }
 
@@ -577,19 +621,20 @@ public final class ListPaymentMethodsRequest {
                     paymentMethodTypes,
                     cardBrands,
                     cardFundingTypes,
-                    after,
-                    before,
-                    first,
-                    last,
                     memberId,
-                    direction,
+                    accountId,
                     createdBefore,
                     createdAfter,
                     futureUsage,
                     hasPayerDocument,
                     expired,
                     broken,
-                    accountId,
+                    order,
+                    direction,
+                    first,
+                    after,
+                    last,
+                    before,
                     additionalProperties);
         }
 
@@ -598,19 +643,20 @@ public final class ListPaymentMethodsRequest {
             if (key.equalsIgnoreCase("payment_method_types")
                     || key.equalsIgnoreCase("card_brands")
                     || key.equalsIgnoreCase("card_funding_types")
-                    || key.equalsIgnoreCase("after")
-                    || key.equalsIgnoreCase("before")
-                    || key.equalsIgnoreCase("first")
-                    || key.equalsIgnoreCase("last")
                     || key.equalsIgnoreCase("member_id")
-                    || key.equalsIgnoreCase("direction")
+                    || key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("created_before")
                     || key.equalsIgnoreCase("created_after")
                     || key.equalsIgnoreCase("future_usage")
                     || key.equalsIgnoreCase("has_payer_document")
                     || key.equalsIgnoreCase("expired")
                     || key.equalsIgnoreCase("broken")
-                    || key.equalsIgnoreCase("account_id")) {
+                    || key.equalsIgnoreCase("order")
+                    || key.equalsIgnoreCase("direction")
+                    || key.equalsIgnoreCase("first")
+                    || key.equalsIgnoreCase("after")
+                    || key.equalsIgnoreCase("last")
+                    || key.equalsIgnoreCase("before")) {
                 return;
             }
             this.additionalProperties.put(key, value);

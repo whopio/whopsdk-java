@@ -22,31 +22,19 @@ import java.util.Optional;
 public final class DeletePaymentMethodRequest {
     private final Optional<String> memberId;
 
-    private final Optional<String> accountId;
-
     private final Map<String, Object> additionalProperties;
 
-    private DeletePaymentMethodRequest(
-            Optional<String> memberId, Optional<String> accountId, Map<String, Object> additionalProperties) {
+    private DeletePaymentMethodRequest(Optional<String> memberId, Map<String, Object> additionalProperties) {
         this.memberId = memberId;
-        this.accountId = accountId;
         this.additionalProperties = additionalProperties;
     }
 
     /**
-     * @return The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
+     * @return The member whose wallet to remove the payment method from, prefixed <code>mber_</code>.
      */
     @JsonProperty("member_id")
     public Optional<String> getMemberId() {
         return memberId;
-    }
-
-    /**
-     * @return The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
-     */
-    @JsonProperty("account_id")
-    public Optional<String> getAccountId() {
-        return accountId;
     }
 
     @java.lang.Override
@@ -61,12 +49,12 @@ public final class DeletePaymentMethodRequest {
     }
 
     private boolean equalTo(DeletePaymentMethodRequest other) {
-        return memberId.equals(other.memberId) && accountId.equals(other.accountId);
+        return memberId.equals(other.memberId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.memberId, this.accountId);
+        return Objects.hash(this.memberId);
     }
 
     @java.lang.Override
@@ -82,20 +70,17 @@ public final class DeletePaymentMethodRequest {
     public static final class Builder {
         private Optional<String> memberId = Optional.empty();
 
-        private Optional<String> accountId = Optional.empty();
-
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         public Builder from(DeletePaymentMethodRequest other) {
             memberId(other.getMemberId());
-            accountId(other.getAccountId());
             return this;
         }
 
         /**
-         * <p>The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.</p>
+         * <p>The member whose wallet to remove the payment method from, prefixed <code>mber_</code>.</p>
          */
         @JsonSetter(value = "member_id", nulls = Nulls.SKIP)
         public Builder memberId(Optional<String> memberId) {
@@ -108,27 +93,13 @@ public final class DeletePaymentMethodRequest {
             return this;
         }
 
-        /**
-         * <p>The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.</p>
-         */
-        @JsonSetter(value = "account_id", nulls = Nulls.SKIP)
-        public Builder accountId(Optional<String> accountId) {
-            this.accountId = accountId;
-            return this;
-        }
-
-        public Builder accountId(String accountId) {
-            this.accountId = Optional.ofNullable(accountId);
-            return this;
-        }
-
         public DeletePaymentMethodRequest build() {
-            return new DeletePaymentMethodRequest(memberId, accountId, additionalProperties);
+            return new DeletePaymentMethodRequest(memberId, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("member_id") || key.equalsIgnoreCase("account_id")) {
+            if (key.equalsIgnoreCase("member_id")) {
                 return;
             }
             this.additionalProperties.put(key, value);

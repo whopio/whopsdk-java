@@ -31516,7 +31516,7 @@ client.paymentMethodTypes().createCardPresentSession(
 </dl>
 </details>
 
-## PaymentMethods
+## Payment Methods
 <details><summary><code>client.paymentMethods.list() -> SyncPagingIterable&amp;lt;PaymentMethodListItem&amp;gt;</code></summary>
 <dl>
 <dd>
@@ -31529,10 +31529,7 @@ client.paymentMethodTypes().createCardPresentSession(
 <dl>
 <dd>
 
-Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-
-Required permissions:
- - `member:payment_methods:read`
+Lists saved payment methods, newest first. Pass `member_id` for a member's wallet, or `account_id` for the account's own wallet. Pass neither to list your own saved payment methods.
 </dd>
 </dl>
 </dd>
@@ -31550,12 +31547,6 @@ Required permissions:
 client.paymentMethods().list(
     ListPaymentMethodsRequest
         .builder()
-        .first(42)
-        .last(42)
-        .memberId("mber_xxxxxxxxxxxxx")
-        .createdBefore(OffsetDateTime.parse("2023-12-01T05:00:00Z"))
-        .createdAfter(OffsetDateTime.parse("2023-12-01T05:00:00Z"))
-        .accountId("biz_xxxxxxxxxxxxxx")
         .build()
 );
 ```
@@ -31572,7 +31563,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**after:** `Optional<String>` — Returns the elements in the list that come after the specified cursor.
+**memberId:** `Optional<String>` — The member whose wallet to list, prefixed `mber_`. Provide this or `account_id`, not both.
     
 </dd>
 </dl>
@@ -31580,7 +31571,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**before:** `Optional<String>` — Returns the elements in the list that come before the specified cursor.
+**accountId:** `Optional<String>` — The account whose own wallet to list, prefixed `biz_`. Provide this or `member_id`, not both.
     
 </dd>
 </dl>
@@ -31588,7 +31579,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**first:** `Optional<Integer>` — Returns the first _n_ elements from the list.
+**createdBefore:** `Optional<OffsetDateTime>` — Only payment methods saved before this ISO 8601 timestamp.
     
 </dd>
 </dl>
@@ -31596,7 +31587,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**last:** `Optional<Integer>` — Returns the last _n_ elements from the list.
+**createdAfter:** `Optional<OffsetDateTime>` — Only payment methods saved after this ISO 8601 timestamp.
     
 </dd>
 </dl>
@@ -31604,7 +31595,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**memberId:** `Optional<String>` — The unique identifier of the member to list payment methods for. Omit this and account_id to list your own saved payment methods.
+**futureUsage:** `Optional<ListPaymentMethodsRequestFutureUsage>` — Only payment methods that can be charged this way. `on_session` leaves out saved Apple Pay and Google Pay cards. They cannot be charged again while the buyer is present. `off_session` keeps every saved payment method.
     
 </dd>
 </dl>
@@ -31612,7 +31603,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**direction:** `Optional<Direction>` 
+**paymentMethodTypes:** `Optional<PaymentMethodTypes>` — Only payment methods of these types. Pass the eligible `type` values from the payment method types catalogue, so the list holds only methods the purchase can take.
     
 </dd>
 </dl>
@@ -31620,7 +31611,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**createdBefore:** `Optional<OffsetDateTime>` — Only return payment methods created before this timestamp.
+**cardBrands:** `Optional<CardBrands>` — Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
@@ -31628,7 +31619,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**createdAfter:** `Optional<OffsetDateTime>` — Only return payment methods created after this timestamp.
+**cardFundingTypes:** `Optional<CardFundingTypes>` — Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
@@ -31636,7 +31627,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**futureUsage:** `Optional<FutureUsageTypes>` 
+**hasPayerDocument:** `Optional<Boolean>` — Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
@@ -31644,7 +31635,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**paymentMethodTypes:** `Optional<PaymentMethodTypes>` — Only return payment methods of these types. Pass the eligible `type` values from the payment method types catalogue so the list holds nothing the purchase cannot take. An empty list returns no payment methods.
+**expired:** `Optional<Boolean>` — Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
     
 </dd>
 </dl>
@@ -31652,7 +31643,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**cardBrands:** `Optional<CardBrands>` — Only return cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are unaffected.
+**broken:** `Optional<Boolean>` — Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.
     
 </dd>
 </dl>
@@ -31660,7 +31651,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**cardFundingTypes:** `Optional<CardFundingTypes>` — Only return cards funded this way. A card whose funding could not be determined is excluded, and payment methods that are not cards are unaffected.
+**order:** `Optional<ListPaymentMethodsRequestOrder>` — The field to sort by.
     
 </dd>
 </dl>
@@ -31668,7 +31659,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**hasPayerDocument:** `Optional<Boolean>` — Filter cards by whether they carry the payer identity document their payment provider requires. Payment methods that are not cards are unaffected.
+**direction:** `Optional<ListPaymentMethodsRequestDirection>` — The sort direction.
     
 </dd>
 </dl>
@@ -31676,7 +31667,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**expired:** `Optional<Boolean>` — Filter by expiry. Only a card can expire, so `false` keeps every payment method that is not past its expiration month and `true` returns expired cards alone.
+**first:** `Optional<Integer>` — Number of results to return from the start of the range.
     
 </dd>
 </dl>
@@ -31684,7 +31675,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**broken:** `Optional<Boolean>` — Filter by whether the stored credential has permanently stopped charging, such as a vault entry its provider closed.
+**after:** `Optional<String>` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     
 </dd>
 </dl>
@@ -31692,7 +31683,15 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-**accountId:** `Optional<String>` — The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+**last:** `Optional<Integer>` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `Optional<String>` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     
 </dd>
 </dl>
@@ -31716,10 +31715,7 @@ client.paymentMethods().list(
 <dl>
 <dd>
 
-Retrieves a saved payment method from a member's wallet when you pass `member_id` or `account_id`, or from your own otherwise.
-
-Required permissions:
- - `member:payment_methods:read`
+Retrieves a saved payment method. Pass `member_id` or `account_id` to look in that wallet. Pass neither to look in your own saved payment methods.
 </dd>
 </dl>
 </dd>
@@ -31735,11 +31731,9 @@ Required permissions:
 
 ```java
 client.paymentMethods().retrieve(
-    "payt_xxxxxxxxxxxxx",
+    "id",
     RetrievePaymentMethodsRequest
         .builder()
-        .memberId("mber_xxxxxxxxxxxxx")
-        .accountId("biz_xxxxxxxxxxxxxx")
         .build()
 );
 ```
@@ -31756,7 +31750,7 @@ client.paymentMethods().retrieve(
 <dl>
 <dd>
 
-**id:** `String` — The unique identifier of the payment method.
+**id:** `String` — The ID of the payment method, prefixed `payt_`.
     
 </dd>
 </dl>
@@ -31764,7 +31758,7 @@ client.paymentMethods().retrieve(
 <dl>
 <dd>
 
-**memberId:** `Optional<String>` — The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
+**memberId:** `Optional<String>` — The member whose wallet holds the payment method, prefixed `mber_`. Provide this or `account_id`, not both.
     
 </dd>
 </dl>
@@ -31772,7 +31766,7 @@ client.paymentMethods().retrieve(
 <dl>
 <dd>
 
-**accountId:** `Optional<String>` — The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+**accountId:** `Optional<String>` — The account whose own wallet holds the payment method, prefixed `biz_`. Provide this or `member_id`, not both.
     
 </dd>
 </dl>
@@ -31784,7 +31778,7 @@ client.paymentMethods().retrieve(
 </dl>
 </details>
 
-<details><summary><code>client.paymentMethods.deletePaymentMethod(id) -> Boolean</code></summary>
+<details><summary><code>client.paymentMethods.deletePaymentMethod(id) -> DeletePaymentMethodResponse</code></summary>
 <dl>
 <dd>
 
@@ -31796,10 +31790,7 @@ client.paymentMethods().retrieve(
 <dl>
 <dd>
 
-Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-
-Required permissions:
- - `member:payment_methods:manage`
+Deletes a saved payment method. Pass `member_id` to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
 </dd>
 </dl>
 </dd>
@@ -31815,11 +31806,9 @@ Required permissions:
 
 ```java
 client.paymentMethods().deletePaymentMethod(
-    "payt_xxxxxxxxxxxxx",
+    "id",
     DeletePaymentMethodRequest
         .builder()
-        .memberId("mber_xxxxxxxxxxxxx")
-        .accountId("biz_xxxxxxxxxxxxxx")
         .build()
 );
 ```
@@ -31836,7 +31825,7 @@ client.paymentMethods().deletePaymentMethod(
 <dl>
 <dd>
 
-**id:** `String` — The unique identifier of the payment method to delete.
+**id:** `String` — The ID of the payment method, prefixed `payt_`.
     
 </dd>
 </dl>
@@ -31844,15 +31833,7 @@ client.paymentMethods().deletePaymentMethod(
 <dl>
 <dd>
 
-**memberId:** `Optional<String>` — The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**accountId:** `Optional<String>` — The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+**memberId:** `Optional<String>` — The member whose wallet to remove the payment method from, prefixed `mber_`.
     
 </dd>
 </dl>

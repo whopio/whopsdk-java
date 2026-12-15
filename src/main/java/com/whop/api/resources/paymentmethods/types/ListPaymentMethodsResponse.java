@@ -12,7 +12,6 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
-import com.whop.api.types.PageInfo;
 import com.whop.api.types.PaymentMethodListItem;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -26,30 +25,26 @@ import org.jetbrains.annotations.NotNull;
 public final class ListPaymentMethodsResponse {
     private final List<PaymentMethodListItem> data;
 
-    private final PageInfo pageInfo;
+    private final ListPaymentMethodsResponsePageInfo pageInfo;
 
     private final Map<String, Object> additionalProperties;
 
     private ListPaymentMethodsResponse(
-            List<PaymentMethodListItem> data, PageInfo pageInfo, Map<String, Object> additionalProperties) {
+            List<PaymentMethodListItem> data,
+            ListPaymentMethodsResponsePageInfo pageInfo,
+            Map<String, Object> additionalProperties) {
         this.data = data;
         this.pageInfo = pageInfo;
         this.additionalProperties = additionalProperties;
     }
 
-    /**
-     * @return A list of nodes.
-     */
     @JsonProperty("data")
     public List<PaymentMethodListItem> getData() {
         return data;
     }
 
-    /**
-     * @return Information to aid in pagination.
-     */
     @JsonProperty("page_info")
-    public PageInfo getPageInfo() {
+    public ListPaymentMethodsResponsePageInfo getPageInfo() {
         return pageInfo;
     }
 
@@ -83,10 +78,7 @@ public final class ListPaymentMethodsResponse {
     }
 
     public interface PageInfoStage {
-        /**
-         * <p>Information to aid in pagination.</p>
-         */
-        _FinalStage pageInfo(@NotNull PageInfo pageInfo);
+        _FinalStage pageInfo(@NotNull ListPaymentMethodsResponsePageInfo pageInfo);
 
         Builder from(ListPaymentMethodsResponse other);
     }
@@ -98,9 +90,6 @@ public final class ListPaymentMethodsResponse {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
-        /**
-         * <p>A list of nodes.</p>
-         */
         _FinalStage data(List<PaymentMethodListItem> data);
 
         _FinalStage addData(PaymentMethodListItem data);
@@ -110,7 +99,7 @@ public final class ListPaymentMethodsResponse {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements PageInfoStage, _FinalStage {
-        private PageInfo pageInfo;
+        private ListPaymentMethodsResponsePageInfo pageInfo;
 
         private List<PaymentMethodListItem> data = new ArrayList<>();
 
@@ -125,21 +114,13 @@ public final class ListPaymentMethodsResponse {
             return this;
         }
 
-        /**
-         * <p>Information to aid in pagination.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
         @java.lang.Override
         @JsonSetter("page_info")
-        public _FinalStage pageInfo(@NotNull PageInfo pageInfo) {
+        public _FinalStage pageInfo(@NotNull ListPaymentMethodsResponsePageInfo pageInfo) {
             this.pageInfo = Objects.requireNonNull(pageInfo, "pageInfo must not be null");
             return this;
         }
 
-        /**
-         * <p>A list of nodes.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
         @java.lang.Override
         public _FinalStage addAllData(List<PaymentMethodListItem> data) {
             if (data != null) {
@@ -148,19 +129,12 @@ public final class ListPaymentMethodsResponse {
             return this;
         }
 
-        /**
-         * <p>A list of nodes.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
         @java.lang.Override
         public _FinalStage addData(PaymentMethodListItem data) {
             this.data.add(data);
             return this;
         }
 
-        /**
-         * <p>A list of nodes.</p>
-         */
         @java.lang.Override
         @JsonSetter(value = "data", nulls = Nulls.SKIP)
         public _FinalStage data(List<PaymentMethodListItem> data) {

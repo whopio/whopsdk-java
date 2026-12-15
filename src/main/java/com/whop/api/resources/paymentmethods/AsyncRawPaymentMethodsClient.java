@@ -17,19 +17,15 @@ import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.errors.BadRequestError;
 import com.whop.api.errors.ForbiddenError;
-import com.whop.api.errors.InternalServerError;
 import com.whop.api.errors.NotFoundError;
-import com.whop.api.errors.TooManyRequestsError;
 import com.whop.api.errors.UnauthorizedError;
-import com.whop.api.errors.UnprocessableEntityError;
 import com.whop.api.resources.paymentmethods.requests.DeletePaymentMethodRequest;
 import com.whop.api.resources.paymentmethods.requests.ListPaymentMethodsRequest;
 import com.whop.api.resources.paymentmethods.requests.RetrievePaymentMethodsRequest;
+import com.whop.api.resources.paymentmethods.types.DeletePaymentMethodResponse;
 import com.whop.api.resources.paymentmethods.types.ListPaymentMethodsResponse;
-import com.whop.api.types.InternalServerErrorBody;
 import com.whop.api.types.PaymentMethod;
 import com.whop.api.types.PaymentMethodListItem;
-import com.whop.api.types.UnprocessableEntityErrorBody;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -53,22 +49,14 @@ public class AsyncRawPaymentMethodsClient {
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<PaymentMethodListItem>>> list() {
         return list(ListPaymentMethodsRequest.builder().build());
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<PaymentMethodListItem>>> list(
             RequestOptions requestOptions) {
@@ -76,11 +64,7 @@ public class AsyncRawPaymentMethodsClient {
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<PaymentMethodListItem>>> list(
             ListPaymentMethodsRequest request) {
@@ -88,40 +72,20 @@ public class AsyncRawPaymentMethodsClient {
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Lists saved payment methods, newest first. Pass <code>member_id</code> for a member's wallet, or <code>account_id</code> for the account's own wallet. Pass neither to list your own saved payment methods.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<PaymentMethodListItem>>> list(
             ListPaymentMethodsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
                 .newBuilder()
                 .addPathSegments("payment_methods");
-        if (request.getAfter().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "after", request.getAfter().get(), false);
-        }
-        if (request.getBefore().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "before", request.getBefore().get(), false);
-        }
-        if (request.getFirst().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "first", request.getFirst().get(), false);
-        }
-        if (request.getLast().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "last", request.getLast().get(), false);
-        }
         if (request.getMemberId().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "member_id", request.getMemberId().get(), false);
         }
-        if (request.getDirection().isPresent()) {
+        if (request.getAccountId().isPresent()) {
             QueryStringMapper.addQueryParameter(
-                    httpUrl, "direction", request.getDirection().get(), false);
+                    httpUrl, "account_id", request.getAccountId().get(), false);
         }
         if (request.getCreatedBefore().isPresent()) {
             QueryStringMapper.addQueryParameter(
@@ -147,9 +111,29 @@ public class AsyncRawPaymentMethodsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "broken", request.getBroken().get(), false);
         }
-        if (request.getAccountId().isPresent()) {
+        if (request.getOrder().isPresent()) {
             QueryStringMapper.addQueryParameter(
-                    httpUrl, "account_id", request.getAccountId().get(), false);
+                    httpUrl, "order", request.getOrder().get(), false);
+        }
+        if (request.getDirection().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "direction", request.getDirection().get(), false);
+        }
+        if (request.getFirst().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "first", request.getFirst().get(), false);
+        }
+        if (request.getAfter().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "after", request.getAfter().get(), false);
+        }
+        if (request.getLast().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "last", request.getLast().get(), false);
+        }
+        if (request.getBefore().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "before", request.getBefore().get(), false);
         }
         if (request.getPaymentMethodTypes().isPresent()) {
             QueryStringMapper.addQueryParameter(
@@ -243,28 +227,6 @@ public class AsyncRawPaymentMethodsClient {
                                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
                                         response));
                                 return;
-                            case 404:
-                                future.completeExceptionally(new NotFoundError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 422:
-                                future.completeExceptionally(new UnprocessableEntityError(
-                                        ObjectMappers.JSON_MAPPER.readValue(
-                                                responseBodyString, UnprocessableEntityErrorBody.class),
-                                        response));
-                                return;
-                            case 429:
-                                future.completeExceptionally(new TooManyRequestsError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 500:
-                                future.completeExceptionally(new InternalServerError(
-                                        ObjectMappers.JSON_MAPPER.readValue(
-                                                responseBodyString, InternalServerErrorBody.class),
-                                        response));
-                                return;
                         }
                     } catch (JsonProcessingException ignored) {
                         // unable to map error response, throwing generic error
@@ -295,33 +257,21 @@ public class AsyncRawPaymentMethodsClient {
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public CompletableFuture<WhopApiHttpResponse<PaymentMethod>> retrieve(String id) {
         return retrieve(id, RetrievePaymentMethodsRequest.builder().build());
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public CompletableFuture<WhopApiHttpResponse<PaymentMethod>> retrieve(String id, RequestOptions requestOptions) {
         return retrieve(id, RetrievePaymentMethodsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public CompletableFuture<WhopApiHttpResponse<PaymentMethod>> retrieve(
             String id, RetrievePaymentMethodsRequest request) {
@@ -329,11 +279,7 @@ public class AsyncRawPaymentMethodsClient {
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass <code>member_id</code> or <code>account_id</code>, or from your own otherwise.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:read</code></li>
-     * </ul>
+     * Retrieves a saved payment method. Pass <code>member_id</code> or <code>account_id</code> to look in that wallet. Pass neither to look in your own saved payment methods.
      */
     public CompletableFuture<WhopApiHttpResponse<PaymentMethod>> retrieve(
             String id, RetrievePaymentMethodsRequest request, RequestOptions requestOptions) {
@@ -387,44 +333,10 @@ public class AsyncRawPaymentMethodsClient {
                         return;
                     }
                     try {
-                        switch (response.code()) {
-                            case 400:
-                                future.completeExceptionally(new BadRequestError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 401:
-                                future.completeExceptionally(new UnauthorizedError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 403:
-                                future.completeExceptionally(new ForbiddenError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 404:
-                                future.completeExceptionally(new NotFoundError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 422:
-                                future.completeExceptionally(new UnprocessableEntityError(
-                                        ObjectMappers.JSON_MAPPER.readValue(
-                                                responseBodyString, UnprocessableEntityErrorBody.class),
-                                        response));
-                                return;
-                            case 429:
-                                future.completeExceptionally(new TooManyRequestsError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 500:
-                                future.completeExceptionally(new InternalServerError(
-                                        ObjectMappers.JSON_MAPPER.readValue(
-                                                responseBodyString, InternalServerErrorBody.class),
-                                        response));
-                                return;
+                        if (response.code() == 404) {
+                            future.completeExceptionally(new NotFoundError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response));
+                            return;
                         }
                     } catch (JsonProcessingException ignored) {
                         // unable to map error response, throwing generic error
@@ -455,48 +367,32 @@ public class AsyncRawPaymentMethodsClient {
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public CompletableFuture<WhopApiHttpResponse<Boolean>> deletePaymentMethod(String id) {
+    public CompletableFuture<WhopApiHttpResponse<DeletePaymentMethodResponse>> deletePaymentMethod(String id) {
         return deletePaymentMethod(id, DeletePaymentMethodRequest.builder().build());
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public CompletableFuture<WhopApiHttpResponse<Boolean>> deletePaymentMethod(
+    public CompletableFuture<WhopApiHttpResponse<DeletePaymentMethodResponse>> deletePaymentMethod(
             String id, RequestOptions requestOptions) {
         return deletePaymentMethod(id, DeletePaymentMethodRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public CompletableFuture<WhopApiHttpResponse<Boolean>> deletePaymentMethod(
+    public CompletableFuture<WhopApiHttpResponse<DeletePaymentMethodResponse>> deletePaymentMethod(
             String id, DeletePaymentMethodRequest request) {
         return deletePaymentMethod(id, request, null);
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     * <p>Required permissions:</p>
-     * <ul>
-     * <li><code>member:payment_methods:manage</code></li>
-     * </ul>
+     * Deletes a saved payment method. Pass <code>member_id</code> to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      */
-    public CompletableFuture<WhopApiHttpResponse<Boolean>> deletePaymentMethod(
+    public CompletableFuture<WhopApiHttpResponse<DeletePaymentMethodResponse>> deletePaymentMethod(
             String id, DeletePaymentMethodRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
                 .newBuilder()
@@ -505,10 +401,6 @@ public class AsyncRawPaymentMethodsClient {
         if (request.getMemberId().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "member_id", request.getMemberId().get(), false);
-        }
-        if (request.getAccountId().isPresent()) {
-            QueryStringMapper.addQueryParameter(
-                    httpUrl, "account_id", request.getAccountId().get(), false);
         }
         if (requestOptions != null) {
             requestOptions.getQueryParameters().forEach((_key, _value) -> {
@@ -537,7 +429,7 @@ public class AsyncRawPaymentMethodsClient {
                                     requestOptions.getMaxRetries().get()))
                     .build();
         }
-        CompletableFuture<WhopApiHttpResponse<Boolean>> future = new CompletableFuture<>();
+        CompletableFuture<WhopApiHttpResponse<DeletePaymentMethodResponse>> future = new CompletableFuture<>();
         RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
         okhttpCall.enqueue(new Callback() {
             @Override
@@ -546,48 +438,16 @@ public class AsyncRawPaymentMethodsClient {
                     String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                     if (response.isSuccessful()) {
                         future.complete(new WhopApiHttpResponse<>(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, boolean.class), response));
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, DeletePaymentMethodResponse.class),
+                                response));
                         return;
                     }
                     try {
-                        switch (response.code()) {
-                            case 400:
-                                future.completeExceptionally(new BadRequestError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 401:
-                                future.completeExceptionally(new UnauthorizedError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 403:
-                                future.completeExceptionally(new ForbiddenError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 404:
-                                future.completeExceptionally(new NotFoundError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 422:
-                                future.completeExceptionally(new UnprocessableEntityError(
-                                        ObjectMappers.JSON_MAPPER.readValue(
-                                                responseBodyString, UnprocessableEntityErrorBody.class),
-                                        response));
-                                return;
-                            case 429:
-                                future.completeExceptionally(new TooManyRequestsError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 500:
-                                future.completeExceptionally(new InternalServerError(
-                                        ObjectMappers.JSON_MAPPER.readValue(
-                                                responseBodyString, InternalServerErrorBody.class),
-                                        response));
-                                return;
+                        if (response.code() == 400) {
+                            future.completeExceptionally(new BadRequestError(
+                                    ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response));
+                            return;
                         }
                     } catch (JsonProcessingException ignored) {
                         // unable to map error response, throwing generic error
