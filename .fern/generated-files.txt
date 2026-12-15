@@ -1886,11 +1886,6 @@ src/main/java/com/whop/api/resources/messages/types/ListReactionsMessagesRespons
 src/main/java/com/whop/api/resources/messages/types/ListReactionsMessagesResponsePageInfo.java
 src/main/java/com/whop/api/resources/messages/types/PostChatMessageCreatedPayload.java
 src/main/java/com/whop/api/resources/messages/types/PostChatMessageCreatedPayloadApiVersion.java
-src/main/java/com/whop/api/resources/messages/types/PostChatMessageCreatedPayloadData.java
-src/main/java/com/whop/api/resources/messages/types/PostChatMessageCreatedPayloadDataAudience.java
-src/main/java/com/whop/api/resources/messages/types/PostChatMessageCreatedPayloadDataAudienceType.java
-src/main/java/com/whop/api/resources/messages/types/PostChatMessageCreatedPayloadDataChannel.java
-src/main/java/com/whop/api/resources/messages/types/PostChatMessageCreatedPayloadDataChannelType.java
 src/main/java/com/whop/api/resources/messages/types/PostChatMessageCreatedPayloadType.java
 src/main/java/com/whop/api/resources/messages/types/SearchMessagesRequestContentTypesItem.java
 src/main/java/com/whop/api/resources/messages/types/SearchMessagesRequestDirection.java

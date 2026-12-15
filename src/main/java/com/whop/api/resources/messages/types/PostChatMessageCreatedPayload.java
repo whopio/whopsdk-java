@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.types.ChatMessage;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
@@ -31,7 +32,7 @@ public final class PostChatMessageCreatedPayload {
 
     private final Optional<String> apiVersionDate;
 
-    private final PostChatMessageCreatedPayloadData data;
+    private final ChatMessage data;
 
     private final String id;
 
@@ -47,7 +48,7 @@ public final class PostChatMessageCreatedPayload {
             Optional<String> accountId,
             PostChatMessageCreatedPayloadApiVersion apiVersion,
             Optional<String> apiVersionDate,
-            PostChatMessageCreatedPayloadData data,
+            ChatMessage data,
             String id,
             Optional<Map<String, Object>> previousAttributes,
             OffsetDateTime timestamp,
@@ -95,7 +96,7 @@ public final class PostChatMessageCreatedPayload {
     }
 
     @JsonProperty("data")
-    public PostChatMessageCreatedPayloadData getData() {
+    public ChatMessage getData() {
         return data;
     }
 
@@ -197,7 +198,7 @@ public final class PostChatMessageCreatedPayload {
     }
 
     public interface DataStage {
-        IdStage data(@NotNull PostChatMessageCreatedPayloadData data);
+        IdStage data(@NotNull ChatMessage data);
     }
 
     public interface IdStage {
@@ -259,7 +260,7 @@ public final class PostChatMessageCreatedPayload {
             implements ApiVersionStage, DataStage, IdStage, TimestampStage, TypeStage, _FinalStage {
         private PostChatMessageCreatedPayloadApiVersion apiVersion;
 
-        private PostChatMessageCreatedPayloadData data;
+        private ChatMessage data;
 
         private String id;
 
@@ -303,7 +304,7 @@ public final class PostChatMessageCreatedPayload {
 
         @java.lang.Override
         @JsonSetter("data")
-        public IdStage data(@NotNull PostChatMessageCreatedPayloadData data) {
+        public IdStage data(@NotNull ChatMessage data) {
             this.data = Objects.requireNonNull(data, "data must not be null");
             return this;
         }
