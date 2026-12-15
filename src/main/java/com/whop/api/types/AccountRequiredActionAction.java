@@ -26,6 +26,9 @@ public final class AccountRequiredActionAction {
     public static final AccountRequiredActionAction CARD_USAGE_REVIEW =
             new AccountRequiredActionAction(Value.CARD_USAGE_REVIEW, "card_usage_review");
 
+    public static final AccountRequiredActionAction NEGATIVE_BALANCE_REPAYMENT =
+            new AccountRequiredActionAction(Value.NEGATIVE_BALANCE_REPAYMENT, "negative_balance_repayment");
+
     public static final AccountRequiredActionAction UPDATE_EXTERNAL_ACCOUNT =
             new AccountRequiredActionAction(Value.UPDATE_EXTERNAL_ACCOUNT, "update_external_account");
 
@@ -107,6 +110,8 @@ public final class AccountRequiredActionAction {
                 return visitor.visitRespondToAbuseReport();
             case CARD_USAGE_REVIEW:
                 return visitor.visitCardUsageReview();
+            case NEGATIVE_BALANCE_REPAYMENT:
+                return visitor.visitNegativeBalanceRepayment();
             case UPDATE_EXTERNAL_ACCOUNT:
                 return visitor.visitUpdateExternalAccount();
             case VERIFY_IDENTITY:
@@ -152,6 +157,8 @@ public final class AccountRequiredActionAction {
                 return RESPOND_TO_ABUSE_REPORT;
             case "card_usage_review":
                 return CARD_USAGE_REVIEW;
+            case "negative_balance_repayment":
+                return NEGATIVE_BALANCE_REPAYMENT;
             case "update_external_account":
                 return UPDATE_EXTERNAL_ACCOUNT;
             case "verify_identity":
@@ -218,6 +225,8 @@ public final class AccountRequiredActionAction {
 
         UPDATE_EXTERNAL_ACCOUNT,
 
+        NEGATIVE_BALANCE_REPAYMENT,
+
         UNKNOWN
     }
 
@@ -257,6 +266,8 @@ public final class AccountRequiredActionAction {
         T visitRespondToAbuseReport();
 
         T visitUpdateExternalAccount();
+
+        T visitNegativeBalanceRepayment();
 
         T visitUnknown(String unknownType);
     }
