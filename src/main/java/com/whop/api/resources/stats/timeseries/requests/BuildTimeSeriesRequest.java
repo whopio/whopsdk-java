@@ -172,7 +172,6 @@ public final class BuildTimeSeriesRequest {
      * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
      * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
      * | <code>payment_attribution</code> | Whether a cost is linked to a payment (direct) or has no linked payment (unattributed). |
-     * | <code>product</code> | Product that was sold. |
      * | <code>product_category</code> | Category of the product that was sold. |
      * | <code>psp</code> | Processor account associated with the payment or fee. |
      * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
@@ -358,7 +357,6 @@ public final class BuildTimeSeriesRequest {
          * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
          * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
          * | <code>payment_attribution</code> | Whether a cost is linked to a payment (direct) or has no linked payment (unattributed). |
-         * | <code>product</code> | Product that was sold. |
          * | <code>product_category</code> | Category of the product that was sold. |
          * | <code>psp</code> | Processor account associated with the payment or fee. |
          * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
@@ -502,7 +500,6 @@ public final class BuildTimeSeriesRequest {
          * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
          * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
          * | <code>payment_attribution</code> | Whether a cost is linked to a payment (direct) or has no linked payment (unattributed). |
-         * | <code>product</code> | Product that was sold. |
          * | <code>product_category</code> | Category of the product that was sold. |
          * | <code>psp</code> | Processor account associated with the payment or fee. |
          * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
@@ -533,7 +530,6 @@ public final class BuildTimeSeriesRequest {
          * | <code>member</code> | Member of the team of a partner organization, prefixed <code>mber_</code>. |
          * | <code>metadata_key</code> | Key in the metadata of the records that a metric counts, such as members. |
          * | <code>payment_attribution</code> | Whether a cost is linked to a payment (direct) or has no linked payment (unattributed). |
-         * | <code>product</code> | Product that was sold. |
          * | <code>product_category</code> | Category of the product that was sold. |
          * | <code>psp</code> | Processor account associated with the payment or fee. |
          * | <code>source</code> | Kind of money movement, such as <code>payments</code>, <code>withdrawals</code> or <code>card_spend</code>. |
