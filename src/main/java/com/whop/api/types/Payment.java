@@ -644,7 +644,7 @@ public final class Payment {
     }
 
     /**
-     * @return Your own key-value data attached when the payment was created. Null when you read the payment as its buyer.
+     * @return Your own key-value data on the payment, as it is now. You set it when you create the payment and change it with Update Payment. Null when you read the payment as its buyer.
      */
     @JsonIgnore
     public Optional<Map<String, Object>> getMetadata() {
@@ -1938,7 +1938,7 @@ public final class Payment {
         _FinalStage membershipId(Nullable<String> membershipId);
 
         /**
-         * <p>Your own key-value data attached when the payment was created. Null when you read the payment as its buyer.</p>
+         * <p>Your own key-value data on the payment, as it is now. You set it when you create the payment and change it with Update Payment. Null when you read the payment as its buyer.</p>
          */
         _FinalStage metadata(Optional<Map<String, Object>> metadata);
 
@@ -3830,7 +3830,7 @@ public final class Payment {
         }
 
         /**
-         * <p>Your own key-value data attached when the payment was created. Null when you read the payment as its buyer.</p>
+         * <p>Your own key-value data on the payment, as it is now. You set it when you create the payment and change it with Update Payment. Null when you read the payment as its buyer.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3846,7 +3846,7 @@ public final class Payment {
         }
 
         /**
-         * <p>Your own key-value data attached when the payment was created. Null when you read the payment as its buyer.</p>
+         * <p>Your own key-value data on the payment, as it is now. You set it when you create the payment and change it with Update Payment. Null when you read the payment as its buyer.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3856,7 +3856,7 @@ public final class Payment {
         }
 
         /**
-         * <p>Your own key-value data attached when the payment was created. Null when you read the payment as its buyer.</p>
+         * <p>Your own key-value data on the payment, as it is now. You set it when you create the payment and change it with Update Payment. Null when you read the payment as its buyer.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "metadata", nulls = Nulls.SKIP)

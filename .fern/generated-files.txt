@@ -2277,6 +2277,7 @@ src/main/java/com/whop/api/resources/payments/types/SummaryPaymentsResponseGroup
 src/main/java/com/whop/api/resources/payments/types/UpdatePaymentsRequestLineItemsItem.java
 src/main/java/com/whop/api/resources/payments/types/UpdatePaymentsRequestLineItemsItemVariant.java
 src/main/java/com/whop/api/resources/payments/types/UpdatePaymentsRequestLineItemsItemVariantProduct.java
+src/main/java/com/whop/api/resources/payments/types/UpdatePaymentsRequestMetadataValue.java
 src/main/java/com/whop/api/resources/payments/types/UpdatePaymentsRequestShippingAddress.java
 src/main/java/com/whop/api/resources/payoutaccounts/AsyncPayoutAccountsClient.java
 src/main/java/com/whop/api/resources/payoutaccounts/AsyncRawPayoutAccountsClient.java

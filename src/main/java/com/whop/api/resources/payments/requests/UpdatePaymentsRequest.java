@@ -16,6 +16,7 @@ import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.payments.types.UpdatePaymentsRequestLineItemsItem;
+import com.whop.api.resources.payments.types.UpdatePaymentsRequestMetadataValue;
 import com.whop.api.resources.payments.types.UpdatePaymentsRequestShippingAddress;
 import java.util.HashMap;
 import java.util.List;
@@ -28,6 +29,8 @@ import java.util.Optional;
 public final class UpdatePaymentsRequest {
     private final Optional<List<UpdatePaymentsRequestLineItemsItem>> lineItems;
 
+    private final Optional<Map<String, Optional<UpdatePaymentsRequestMetadataValue>>> metadata;
+
     private final Optional<String> returnUrl;
 
     private final Optional<UpdatePaymentsRequestShippingAddress> shippingAddress;
@@ -36,10 +39,12 @@ public final class UpdatePaymentsRequest {
 
     private UpdatePaymentsRequest(
             Optional<List<UpdatePaymentsRequestLineItemsItem>> lineItems,
+            Optional<Map<String, Optional<UpdatePaymentsRequestMetadataValue>>> metadata,
             Optional<String> returnUrl,
             Optional<UpdatePaymentsRequestShippingAddress> shippingAddress,
             Map<String, Object> additionalProperties) {
         this.lineItems = lineItems;
+        this.metadata = metadata;
         this.returnUrl = returnUrl;
         this.shippingAddress = shippingAddress;
         this.additionalProperties = additionalProperties;
@@ -51,6 +56,14 @@ public final class UpdatePaymentsRequest {
     @JsonProperty("line_items")
     public Optional<List<UpdatePaymentsRequestLineItemsItem>> getLineItems() {
         return lineItems;
+    }
+
+    /**
+     * @return Changes to the payment's own key-value data, merged key by key: a value sets the key and null removes it. Keys left out are unchanged. At most 50 keys, with keys up to 100 characters and text values up to 500. Keys Whop manages are refused.
+     */
+    @JsonProperty("metadata")
+    public Optional<Map<String, Optional<UpdatePaymentsRequestMetadataValue>>> getMetadata() {
+        return metadata;
     }
 
     /**
@@ -91,13 +104,14 @@ public final class UpdatePaymentsRequest {
 
     private boolean equalTo(UpdatePaymentsRequest other) {
         return lineItems.equals(other.lineItems)
+                && metadata.equals(other.metadata)
                 && returnUrl.equals(other.returnUrl)
                 && shippingAddress.equals(other.shippingAddress);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.lineItems, this.returnUrl, this.shippingAddress);
+        return Objects.hash(this.lineItems, this.metadata, this.returnUrl, this.shippingAddress);
     }
 
     @java.lang.Override
@@ -113,6 +127,8 @@ public final class UpdatePaymentsRequest {
     public static final class Builder {
         private Optional<List<UpdatePaymentsRequestLineItemsItem>> lineItems = Optional.empty();
 
+        private Optional<Map<String, Optional<UpdatePaymentsRequestMetadataValue>>> metadata = Optional.empty();
+
         private Optional<String> returnUrl = Optional.empty();
 
         private Optional<UpdatePaymentsRequestShippingAddress> shippingAddress = Optional.empty();
@@ -123,6 +139,7 @@ public final class UpdatePaymentsRequest {
 
         public Builder from(UpdatePaymentsRequest other) {
             lineItems(other.getLineItems());
+            metadata(other.getMetadata());
             returnUrl(other.getReturnUrl());
             shippingAddress(other.getShippingAddress());
             return this;
@@ -139,6 +156,20 @@ public final class UpdatePaymentsRequest {
 
         public Builder lineItems(List<UpdatePaymentsRequestLineItemsItem> lineItems) {
             this.lineItems = Optional.ofNullable(lineItems);
+            return this;
+        }
+
+        /**
+         * <p>Changes to the payment's own key-value data, merged key by key: a value sets the key and null removes it. Keys left out are unchanged. At most 50 keys, with keys up to 100 characters and text values up to 500. Keys Whop manages are refused.</p>
+         */
+        @JsonSetter(value = "metadata", nulls = Nulls.SKIP)
+        public Builder metadata(Optional<Map<String, Optional<UpdatePaymentsRequestMetadataValue>>> metadata) {
+            this.metadata = metadata;
+            return this;
+        }
+
+        public Builder metadata(Map<String, Optional<UpdatePaymentsRequestMetadataValue>> metadata) {
+            this.metadata = Optional.ofNullable(metadata);
             return this;
         }
 
@@ -182,12 +213,13 @@ public final class UpdatePaymentsRequest {
         }
 
         public UpdatePaymentsRequest build() {
-            return new UpdatePaymentsRequest(lineItems, returnUrl, shippingAddress, additionalProperties);
+            return new UpdatePaymentsRequest(lineItems, metadata, returnUrl, shippingAddress, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("line_items")
+                    || key.equalsIgnoreCase("metadata")
                     || key.equalsIgnoreCase("return_url")
                     || key.equalsIgnoreCase("shipping_address")) {
                 return;
