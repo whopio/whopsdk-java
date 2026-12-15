@@ -7,14 +7,23 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class RecommendedActionType {
+    public static final RecommendedActionType RESPOND_TO_DISPUTES =
+            new RecommendedActionType(Value.RESPOND_TO_DISPUTES, "respond_to_disputes");
+
     public static final RecommendedActionType NURTURE_CAPTURED_LEADS =
             new RecommendedActionType(Value.NURTURE_CAPTURED_LEADS, "nurture_captured_leads");
+
+    public static final RecommendedActionType FOLLOW_UP_REFUNDS =
+            new RecommendedActionType(Value.FOLLOW_UP_REFUNDS, "follow_up_refunds");
 
     public static final RecommendedActionType MAKE_CHECKOUT_ONBRAND =
             new RecommendedActionType(Value.MAKE_CHECKOUT_ONBRAND, "make_checkout_onbrand");
 
     public static final RecommendedActionType REFRESH_AD_CREATIVE =
             new RecommendedActionType(Value.REFRESH_AD_CREATIVE, "refresh_ad_creative");
+
+    public static final RecommendedActionType WELCOME_NEW_MEMBERS =
+            new RecommendedActionType(Value.WELCOME_NEW_MEMBERS, "welcome_new_members");
 
     public static final RecommendedActionType ADD_ANNUAL_PLAN =
             new RecommendedActionType(Value.ADD_ANNUAL_PLAN, "add_annual_plan");
@@ -24,6 +33,9 @@ public final class RecommendedActionType {
 
     public static final RecommendedActionType ADD_SEASONAL_CAMPAIGN =
             new RecommendedActionType(Value.ADD_SEASONAL_CAMPAIGN, "add_seasonal_campaign");
+
+    public static final RecommendedActionType FOLLOW_UP_DECIDED_CASES =
+            new RecommendedActionType(Value.FOLLOW_UP_DECIDED_CASES, "follow_up_decided_cases");
 
     public static final RecommendedActionType CREATE_AND_LAUNCH_AD_CAMPAIGN =
             new RecommendedActionType(Value.CREATE_AND_LAUNCH_AD_CAMPAIGN, "create_and_launch_ad_campaign");
@@ -39,11 +51,17 @@ public final class RecommendedActionType {
     public static final RecommendedActionType CREATE_MESSAGE_AUTOMATION =
             new RecommendedActionType(Value.CREATE_MESSAGE_AUTOMATION, "create_message_automation");
 
+    public static final RecommendedActionType ACKNOWLEDGE_RESOLUTION_CASES =
+            new RecommendedActionType(Value.ACKNOWLEDGE_RESOLUTION_CASES, "acknowledge_resolution_cases");
+
     public static final RecommendedActionType CREATE_WEBSITE =
             new RecommendedActionType(Value.CREATE_WEBSITE, "create_website");
 
     public static final RecommendedActionType OPTIMIZE_EMAIL_AUTOMATION =
             new RecommendedActionType(Value.OPTIMIZE_EMAIL_AUTOMATION, "optimize_email_automation");
+
+    public static final RecommendedActionType THANK_INVOICE_PAYERS =
+            new RecommendedActionType(Value.THANK_INVOICE_PAYERS, "thank_invoice_payers");
 
     public static final RecommendedActionType ADD_ORDER_BUMP =
             new RecommendedActionType(Value.ADD_ORDER_BUMP, "add_order_bump");
@@ -63,6 +81,12 @@ public final class RecommendedActionType {
     public static final RecommendedActionType SEND_EMAIL_BLAST =
             new RecommendedActionType(Value.SEND_EMAIL_BLAST, "send_email_blast");
 
+    public static final RecommendedActionType ENCOURAGE_LESSON_PROGRESS =
+            new RecommendedActionType(Value.ENCOURAGE_LESSON_PROGRESS, "encourage_lesson_progress");
+
+    public static final RecommendedActionType ANNOUNCE_NEW_INVOICES =
+            new RecommendedActionType(Value.ANNOUNCE_NEW_INVOICES, "announce_new_invoices");
+
     public static final RecommendedActionType ADD_PAYMENT_PLAN =
             new RecommendedActionType(Value.ADD_PAYMENT_PLAN, "add_payment_plan");
 
@@ -71,6 +95,9 @@ public final class RecommendedActionType {
 
     public static final RecommendedActionType ADD_LEAD_CAPTURE =
             new RecommendedActionType(Value.ADD_LEAD_CAPTURE, "add_lead_capture");
+
+    public static final RecommendedActionType COLLECT_PAST_DUE_INVOICES =
+            new RecommendedActionType(Value.COLLECT_PAST_DUE_INVOICES, "collect_past_due_invoices");
 
     public static final RecommendedActionType ADD_COMPETITOR_COMPARISON =
             new RecommendedActionType(Value.ADD_COMPETITOR_COMPARISON, "add_competitor_comparison");
@@ -126,18 +153,26 @@ public final class RecommendedActionType {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case RESPOND_TO_DISPUTES:
+                return visitor.visitRespondToDisputes();
             case NURTURE_CAPTURED_LEADS:
                 return visitor.visitNurtureCapturedLeads();
+            case FOLLOW_UP_REFUNDS:
+                return visitor.visitFollowUpRefunds();
             case MAKE_CHECKOUT_ONBRAND:
                 return visitor.visitMakeCheckoutOnbrand();
             case REFRESH_AD_CREATIVE:
                 return visitor.visitRefreshAdCreative();
+            case WELCOME_NEW_MEMBERS:
+                return visitor.visitWelcomeNewMembers();
             case ADD_ANNUAL_PLAN:
                 return visitor.visitAddAnnualPlan();
             case FIX_BROKEN_WEBSITE:
                 return visitor.visitFixBrokenWebsite();
             case ADD_SEASONAL_CAMPAIGN:
                 return visitor.visitAddSeasonalCampaign();
+            case FOLLOW_UP_DECIDED_CASES:
+                return visitor.visitFollowUpDecidedCases();
             case CREATE_AND_LAUNCH_AD_CAMPAIGN:
                 return visitor.visitCreateAndLaunchAdCampaign();
             case IMPROVE_SITE_SPEED:
@@ -148,10 +183,14 @@ public final class RecommendedActionType {
                 return visitor.visitRecoverFailedRenewals();
             case CREATE_MESSAGE_AUTOMATION:
                 return visitor.visitCreateMessageAutomation();
+            case ACKNOWLEDGE_RESOLUTION_CASES:
+                return visitor.visitAcknowledgeResolutionCases();
             case CREATE_WEBSITE:
                 return visitor.visitCreateWebsite();
             case OPTIMIZE_EMAIL_AUTOMATION:
                 return visitor.visitOptimizeEmailAutomation();
+            case THANK_INVOICE_PAYERS:
+                return visitor.visitThankInvoicePayers();
             case ADD_ORDER_BUMP:
                 return visitor.visitAddOrderBump();
             case OPTIMIZE_MESSAGE_AUTOMATION:
@@ -164,12 +203,18 @@ public final class RecommendedActionType {
                 return visitor.visitImproveLandingPage();
             case SEND_EMAIL_BLAST:
                 return visitor.visitSendEmailBlast();
+            case ENCOURAGE_LESSON_PROGRESS:
+                return visitor.visitEncourageLessonProgress();
+            case ANNOUNCE_NEW_INVOICES:
+                return visitor.visitAnnounceNewInvoices();
             case ADD_PAYMENT_PLAN:
                 return visitor.visitAddPaymentPlan();
             case CREATE_EMAIL_AUTOMATION:
                 return visitor.visitCreateEmailAutomation();
             case ADD_LEAD_CAPTURE:
                 return visitor.visitAddLeadCapture();
+            case COLLECT_PAST_DUE_INVOICES:
+                return visitor.visitCollectPastDueInvoices();
             case ADD_COMPETITOR_COMPARISON:
                 return visitor.visitAddCompetitorComparison();
             case ADD_SOCIAL_PROOF:
@@ -193,18 +238,26 @@ public final class RecommendedActionType {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static RecommendedActionType valueOf(String value) {
         switch (value) {
+            case "respond_to_disputes":
+                return RESPOND_TO_DISPUTES;
             case "nurture_captured_leads":
                 return NURTURE_CAPTURED_LEADS;
+            case "follow_up_refunds":
+                return FOLLOW_UP_REFUNDS;
             case "make_checkout_onbrand":
                 return MAKE_CHECKOUT_ONBRAND;
             case "refresh_ad_creative":
                 return REFRESH_AD_CREATIVE;
+            case "welcome_new_members":
+                return WELCOME_NEW_MEMBERS;
             case "add_annual_plan":
                 return ADD_ANNUAL_PLAN;
             case "fix_broken_website":
                 return FIX_BROKEN_WEBSITE;
             case "add_seasonal_campaign":
                 return ADD_SEASONAL_CAMPAIGN;
+            case "follow_up_decided_cases":
+                return FOLLOW_UP_DECIDED_CASES;
             case "create_and_launch_ad_campaign":
                 return CREATE_AND_LAUNCH_AD_CAMPAIGN;
             case "improve_site_speed":
@@ -215,10 +268,14 @@ public final class RecommendedActionType {
                 return RECOVER_FAILED_RENEWALS;
             case "create_message_automation":
                 return CREATE_MESSAGE_AUTOMATION;
+            case "acknowledge_resolution_cases":
+                return ACKNOWLEDGE_RESOLUTION_CASES;
             case "create_website":
                 return CREATE_WEBSITE;
             case "optimize_email_automation":
                 return OPTIMIZE_EMAIL_AUTOMATION;
+            case "thank_invoice_payers":
+                return THANK_INVOICE_PAYERS;
             case "add_order_bump":
                 return ADD_ORDER_BUMP;
             case "optimize_message_automation":
@@ -231,12 +288,18 @@ public final class RecommendedActionType {
                 return IMPROVE_LANDING_PAGE;
             case "send_email_blast":
                 return SEND_EMAIL_BLAST;
+            case "encourage_lesson_progress":
+                return ENCOURAGE_LESSON_PROGRESS;
+            case "announce_new_invoices":
+                return ANNOUNCE_NEW_INVOICES;
             case "add_payment_plan":
                 return ADD_PAYMENT_PLAN;
             case "create_email_automation":
                 return CREATE_EMAIL_AUTOMATION;
             case "add_lead_capture":
                 return ADD_LEAD_CAPTURE;
+            case "collect_past_due_invoices":
+                return COLLECT_PAST_DUE_INVOICES;
             case "add_competitor_comparison":
                 return ADD_COMPETITOR_COMPARISON;
             case "add_social_proof":
@@ -278,6 +341,24 @@ public final class RecommendedActionType {
         CROSS_SELL_AFTER_FIRST_PURCHASE,
 
         NURTURE_CAPTURED_LEADS,
+
+        WELCOME_NEW_MEMBERS,
+
+        ENCOURAGE_LESSON_PROGRESS,
+
+        FOLLOW_UP_REFUNDS,
+
+        RESPOND_TO_DISPUTES,
+
+        ACKNOWLEDGE_RESOLUTION_CASES,
+
+        FOLLOW_UP_DECIDED_CASES,
+
+        ANNOUNCE_NEW_INVOICES,
+
+        COLLECT_PAST_DUE_INVOICES,
+
+        THANK_INVOICE_PAYERS,
 
         IMPROVE_LANDING_PAGE,
 
@@ -340,6 +421,24 @@ public final class RecommendedActionType {
         T visitCrossSellAfterFirstPurchase();
 
         T visitNurtureCapturedLeads();
+
+        T visitWelcomeNewMembers();
+
+        T visitEncourageLessonProgress();
+
+        T visitFollowUpRefunds();
+
+        T visitRespondToDisputes();
+
+        T visitAcknowledgeResolutionCases();
+
+        T visitFollowUpDecidedCases();
+
+        T visitAnnounceNewInvoices();
+
+        T visitCollectPastDueInvoices();
+
+        T visitThankInvoicePayers();
 
         T visitImproveLandingPage();
 
