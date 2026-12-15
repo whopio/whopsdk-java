@@ -28,11 +28,15 @@ import org.jetbrains.annotations.NotNull;
 public final class RecommendedActionWebsitePreview {
     private final String appId;
 
+    private final Optional<String> arm;
+
     private final Optional<String> baseBuildId;
 
     private final List<RecommendedActionChangedResource> changedResources;
 
     private final String draftBuildId;
+
+    private final Optional<String> flagKey;
 
     private final List<String> pagePaths;
 
@@ -42,16 +46,20 @@ public final class RecommendedActionWebsitePreview {
 
     private RecommendedActionWebsitePreview(
             String appId,
+            Optional<String> arm,
             Optional<String> baseBuildId,
             List<RecommendedActionChangedResource> changedResources,
             String draftBuildId,
+            Optional<String> flagKey,
             List<String> pagePaths,
             Optional<Integer> trafficPercent,
             Map<String, Object> additionalProperties) {
         this.appId = appId;
+        this.arm = arm;
         this.baseBuildId = baseBuildId;
         this.changedResources = changedResources;
         this.draftBuildId = draftBuildId;
+        this.flagKey = flagKey;
         this.pagePaths = pagePaths;
         this.trafficPercent = trafficPercent;
         this.additionalProperties = additionalProperties;
@@ -63,6 +71,17 @@ public final class RecommendedActionWebsitePreview {
     @JsonProperty("app_id")
     public String getAppId() {
         return appId;
+    }
+
+    /**
+     * @return Name of the arm the drafted build shows its change under. <code>null</code> when the change shows to every visitor.
+     */
+    @JsonIgnore
+    public Optional<String> getArm() {
+        if (arm == null) {
+            return Optional.empty();
+        }
+        return arm;
     }
 
     /**
@@ -89,6 +108,17 @@ public final class RecommendedActionWebsitePreview {
         return draftBuildId;
     }
 
+    /**
+     * @return Flag key of the experiment the drafted build gates its change on. <code>null</code> when the change shows to every visitor.
+     */
+    @JsonIgnore
+    public Optional<String> getFlagKey() {
+        if (flagKey == null) {
+            return Optional.empty();
+        }
+        return flagKey;
+    }
+
     @JsonProperty("page_paths")
     public List<String> getPagePaths() {
         return pagePaths;
@@ -106,9 +136,21 @@ public final class RecommendedActionWebsitePreview {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("arm")
+    private Optional<String> _getArm() {
+        return arm;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("base_build_id")
     private Optional<String> _getBaseBuildId() {
         return baseBuildId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("flag_key")
+    private Optional<String> _getFlagKey() {
+        return flagKey;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -130,9 +172,11 @@ public final class RecommendedActionWebsitePreview {
 
     private boolean equalTo(RecommendedActionWebsitePreview other) {
         return appId.equals(other.appId)
+                && arm.equals(other.arm)
                 && baseBuildId.equals(other.baseBuildId)
                 && changedResources.equals(other.changedResources)
                 && draftBuildId.equals(other.draftBuildId)
+                && flagKey.equals(other.flagKey)
                 && pagePaths.equals(other.pagePaths)
                 && trafficPercent.equals(other.trafficPercent);
     }
@@ -141,9 +185,11 @@ public final class RecommendedActionWebsitePreview {
     public int hashCode() {
         return Objects.hash(
                 this.appId,
+                this.arm,
                 this.baseBuildId,
                 this.changedResources,
                 this.draftBuildId,
+                this.flagKey,
                 this.pagePaths,
                 this.trafficPercent);
     }
@@ -181,6 +227,15 @@ public final class RecommendedActionWebsitePreview {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>Name of the arm the drafted build shows its change under. <code>null</code> when the change shows to every visitor.</p>
+         */
+        _FinalStage arm(Optional<String> arm);
+
+        _FinalStage arm(String arm);
+
+        _FinalStage arm(Nullable<String> arm);
+
+        /**
          * <p>App build ID of the live build the draft was made from, prefixed <code>apbu_</code>. <code>null</code> when the website has no live build.</p>
          */
         _FinalStage baseBuildId(Optional<String> baseBuildId);
@@ -194,6 +249,15 @@ public final class RecommendedActionWebsitePreview {
         _FinalStage addChangedResources(RecommendedActionChangedResource changedResources);
 
         _FinalStage addAllChangedResources(List<RecommendedActionChangedResource> changedResources);
+
+        /**
+         * <p>Flag key of the experiment the drafted build gates its change on. <code>null</code> when the change shows to every visitor.</p>
+         */
+        _FinalStage flagKey(Optional<String> flagKey);
+
+        _FinalStage flagKey(String flagKey);
+
+        _FinalStage flagKey(Nullable<String> flagKey);
 
         _FinalStage pagePaths(List<String> pagePaths);
 
@@ -221,9 +285,13 @@ public final class RecommendedActionWebsitePreview {
 
         private List<String> pagePaths = new ArrayList<>();
 
+        private Optional<String> flagKey = Optional.empty();
+
         private List<RecommendedActionChangedResource> changedResources = new ArrayList<>();
 
         private Optional<String> baseBuildId = Optional.empty();
+
+        private Optional<String> arm = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -232,9 +300,11 @@ public final class RecommendedActionWebsitePreview {
         @java.lang.Override
         public Builder from(RecommendedActionWebsitePreview other) {
             appId(other.getAppId());
+            arm(other.getArm());
             baseBuildId(other.getBaseBuildId());
             changedResources(other.getChangedResources());
             draftBuildId(other.getDraftBuildId());
+            flagKey(other.getFlagKey());
             pagePaths(other.getPagePaths());
             trafficPercent(other.getTrafficPercent());
             return this;
@@ -322,6 +392,42 @@ public final class RecommendedActionWebsitePreview {
             return this;
         }
 
+        /**
+         * <p>Flag key of the experiment the drafted build gates its change on. <code>null</code> when the change shows to every visitor.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage flagKey(Nullable<String> flagKey) {
+            if (flagKey.isNull()) {
+                this.flagKey = null;
+            } else if (flagKey.isEmpty()) {
+                this.flagKey = Optional.empty();
+            } else {
+                this.flagKey = Optional.of(flagKey.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Flag key of the experiment the drafted build gates its change on. <code>null</code> when the change shows to every visitor.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage flagKey(String flagKey) {
+            this.flagKey = Optional.ofNullable(flagKey);
+            return this;
+        }
+
+        /**
+         * <p>Flag key of the experiment the drafted build gates its change on. <code>null</code> when the change shows to every visitor.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "flag_key", nulls = Nulls.SKIP)
+        public _FinalStage flagKey(Optional<String> flagKey) {
+            this.flagKey = flagKey;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage addAllChangedResources(List<RecommendedActionChangedResource> changedResources) {
             if (changedResources != null) {
@@ -382,13 +488,51 @@ public final class RecommendedActionWebsitePreview {
             return this;
         }
 
+        /**
+         * <p>Name of the arm the drafted build shows its change under. <code>null</code> when the change shows to every visitor.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage arm(Nullable<String> arm) {
+            if (arm.isNull()) {
+                this.arm = null;
+            } else if (arm.isEmpty()) {
+                this.arm = Optional.empty();
+            } else {
+                this.arm = Optional.of(arm.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Name of the arm the drafted build shows its change under. <code>null</code> when the change shows to every visitor.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage arm(String arm) {
+            this.arm = Optional.ofNullable(arm);
+            return this;
+        }
+
+        /**
+         * <p>Name of the arm the drafted build shows its change under. <code>null</code> when the change shows to every visitor.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "arm", nulls = Nulls.SKIP)
+        public _FinalStage arm(Optional<String> arm) {
+            this.arm = arm;
+            return this;
+        }
+
         @java.lang.Override
         public RecommendedActionWebsitePreview build() {
             return new RecommendedActionWebsitePreview(
                     appId,
+                    arm,
                     baseBuildId,
                     changedResources,
                     draftBuildId,
+                    flagKey,
                     pagePaths,
                     trafficPercent,
                     additionalProperties);
@@ -397,9 +541,11 @@ public final class RecommendedActionWebsitePreview {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("app_id")
+                    || key.equalsIgnoreCase("arm")
                     || key.equalsIgnoreCase("base_build_id")
                     || key.equalsIgnoreCase("changed_resources")
                     || key.equalsIgnoreCase("draft_build_id")
+                    || key.equalsIgnoreCase("flag_key")
                     || key.equalsIgnoreCase("page_paths")
                     || key.equalsIgnoreCase("traffic_percent")) {
                 return;
