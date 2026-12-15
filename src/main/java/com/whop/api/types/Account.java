@@ -97,6 +97,8 @@ public final class Account {
 
     private final Map<String, Object> metadata;
 
+    private final Optional<AccountNegativeBalanceLiability> negativeBalanceLiability;
+
     private final Optional<AccountOnboardingType> onboardingType;
 
     private final Optional<String> opengraphImageUrl;
@@ -235,6 +237,7 @@ public final class Account {
             Optional<String> logoUrl,
             Optional<AccountMerchantOfRecord> merchantOfRecord,
             Map<String, Object> metadata,
+            Optional<AccountNegativeBalanceLiability> negativeBalanceLiability,
             Optional<AccountOnboardingType> onboardingType,
             Optional<String> opengraphImageUrl,
             Optional<AccountOpengraphImageVariant> opengraphImageVariant,
@@ -321,6 +324,7 @@ public final class Account {
         this.logoUrl = logoUrl;
         this.merchantOfRecord = merchantOfRecord;
         this.metadata = metadata;
+        this.negativeBalanceLiability = negativeBalanceLiability;
         this.onboardingType = onboardingType;
         this.opengraphImageUrl = opengraphImageUrl;
         this.opengraphImageVariant = opengraphImageVariant;
@@ -715,6 +719,17 @@ public final class Account {
     @JsonProperty("metadata")
     public Map<String, Object> getMetadata() {
         return metadata;
+    }
+
+    /**
+     * @return Who is responsible for payment-related negative balances on this subaccount. <code>platform</code>: the platform is liable when this subaccount can't pay back negative balances resulting from payments, and holds them as a reserve. <code>whop</code>: Whop is liable when this subaccount can't pay back negative balances resulting from payments. The platform sets it when it creates the subaccount, and after that only Whop can change it. Null for an account that isn't a subaccount.
+     */
+    @JsonIgnore
+    public Optional<AccountNegativeBalanceLiability> getNegativeBalanceLiability() {
+        if (negativeBalanceLiability == null) {
+            return Optional.empty();
+        }
+        return negativeBalanceLiability;
     }
 
     /**
@@ -1337,6 +1352,12 @@ public final class Account {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("negative_balance_liability")
+    private Optional<AccountNegativeBalanceLiability> _getNegativeBalanceLiability() {
+        return negativeBalanceLiability;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("onboarding_type")
     private Optional<AccountOnboardingType> _getOnboardingType() {
         return onboardingType;
@@ -1569,6 +1590,7 @@ public final class Account {
                 && logoUrl.equals(other.logoUrl)
                 && merchantOfRecord.equals(other.merchantOfRecord)
                 && metadata.equals(other.metadata)
+                && negativeBalanceLiability.equals(other.negativeBalanceLiability)
                 && onboardingType.equals(other.onboardingType)
                 && opengraphImageUrl.equals(other.opengraphImageUrl)
                 && opengraphImageVariant.equals(other.opengraphImageVariant)
@@ -1659,6 +1681,7 @@ public final class Account {
                 this.logoUrl,
                 this.merchantOfRecord,
                 this.metadata,
+                this.negativeBalanceLiability,
                 this.onboardingType,
                 this.opengraphImageUrl,
                 this.opengraphImageVariant,
@@ -2102,6 +2125,15 @@ public final class Account {
         _FinalStage putAllMetadata(Map<String, Object> metadata);
 
         _FinalStage metadata(String key, Object value);
+
+        /**
+         * <p>Who is responsible for payment-related negative balances on this subaccount. <code>platform</code>: the platform is liable when this subaccount can't pay back negative balances resulting from payments, and holds them as a reserve. <code>whop</code>: Whop is liable when this subaccount can't pay back negative balances resulting from payments. The platform sets it when it creates the subaccount, and after that only Whop can change it. Null for an account that isn't a subaccount.</p>
+         */
+        _FinalStage negativeBalanceLiability(Optional<AccountNegativeBalanceLiability> negativeBalanceLiability);
+
+        _FinalStage negativeBalanceLiability(AccountNegativeBalanceLiability negativeBalanceLiability);
+
+        _FinalStage negativeBalanceLiability(Nullable<AccountNegativeBalanceLiability> negativeBalanceLiability);
 
         /**
          * <p>Type of onboarding the account has completed.</p>
@@ -2565,6 +2597,8 @@ public final class Account {
 
         private Optional<AccountOnboardingType> onboardingType = Optional.empty();
 
+        private Optional<AccountNegativeBalanceLiability> negativeBalanceLiability = Optional.empty();
+
         private Map<String, Object> metadata = new LinkedHashMap<>();
 
         private Optional<AccountMerchantOfRecord> merchantOfRecord = Optional.empty();
@@ -2660,6 +2694,7 @@ public final class Account {
             logoUrl(other.getLogoUrl());
             merchantOfRecord(other.getMerchantOfRecord());
             metadata(other.getMetadata());
+            negativeBalanceLiability(other.getNegativeBalanceLiability());
             onboardingType(other.getOnboardingType());
             opengraphImageUrl(other.getOpengraphImageUrl());
             opengraphImageVariant(other.getOpengraphImageVariant());
@@ -4206,6 +4241,44 @@ public final class Account {
         }
 
         /**
+         * <p>Who is responsible for payment-related negative balances on this subaccount. <code>platform</code>: the platform is liable when this subaccount can't pay back negative balances resulting from payments, and holds them as a reserve. <code>whop</code>: Whop is liable when this subaccount can't pay back negative balances resulting from payments. The platform sets it when it creates the subaccount, and after that only Whop can change it. Null for an account that isn't a subaccount.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage negativeBalanceLiability(
+                Nullable<AccountNegativeBalanceLiability> negativeBalanceLiability) {
+            if (negativeBalanceLiability.isNull()) {
+                this.negativeBalanceLiability = null;
+            } else if (negativeBalanceLiability.isEmpty()) {
+                this.negativeBalanceLiability = Optional.empty();
+            } else {
+                this.negativeBalanceLiability = Optional.of(negativeBalanceLiability.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Who is responsible for payment-related negative balances on this subaccount. <code>platform</code>: the platform is liable when this subaccount can't pay back negative balances resulting from payments, and holds them as a reserve. <code>whop</code>: Whop is liable when this subaccount can't pay back negative balances resulting from payments. The platform sets it when it creates the subaccount, and after that only Whop can change it. Null for an account that isn't a subaccount.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage negativeBalanceLiability(AccountNegativeBalanceLiability negativeBalanceLiability) {
+            this.negativeBalanceLiability = Optional.ofNullable(negativeBalanceLiability);
+            return this;
+        }
+
+        /**
+         * <p>Who is responsible for payment-related negative balances on this subaccount. <code>platform</code>: the platform is liable when this subaccount can't pay back negative balances resulting from payments, and holds them as a reserve. <code>whop</code>: Whop is liable when this subaccount can't pay back negative balances resulting from payments. The platform sets it when it creates the subaccount, and after that only Whop can change it. Null for an account that isn't a subaccount.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "negative_balance_liability", nulls = Nulls.SKIP)
+        public _FinalStage negativeBalanceLiability(
+                Optional<AccountNegativeBalanceLiability> negativeBalanceLiability) {
+            this.negativeBalanceLiability = negativeBalanceLiability;
+            return this;
+        }
+
+        /**
          * <p>Arbitrary key/value metadata supplied at account creation.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -5179,6 +5252,7 @@ public final class Account {
                     logoUrl,
                     merchantOfRecord,
                     metadata,
+                    negativeBalanceLiability,
                     onboardingType,
                     opengraphImageUrl,
                     opengraphImageVariant,
@@ -5269,6 +5343,7 @@ public final class Account {
                     || key.equalsIgnoreCase("logo_url")
                     || key.equalsIgnoreCase("merchant_of_record")
                     || key.equalsIgnoreCase("metadata")
+                    || key.equalsIgnoreCase("negative_balance_liability")
                     || key.equalsIgnoreCase("onboarding_type")
                     || key.equalsIgnoreCase("opengraph_image_url")
                     || key.equalsIgnoreCase("opengraph_image_variant")

@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.resources.accounts.types.CreateAccountsRequestNegativeBalanceLiability;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -38,6 +39,8 @@ public final class CreateAccountsRequest {
 
     private final Optional<Map<String, Object>> metadata;
 
+    private final Optional<CreateAccountsRequestNegativeBalanceLiability> negativeBalanceLiability;
+
     private final Optional<Boolean> orchestrationEnabled;
 
     private final Optional<Boolean> reassignExternalId;
@@ -60,6 +63,7 @@ public final class CreateAccountsRequest {
             Optional<String> email,
             Optional<String> externalId,
             Optional<Map<String, Object>> metadata,
+            Optional<CreateAccountsRequestNegativeBalanceLiability> negativeBalanceLiability,
             Optional<Boolean> orchestrationEnabled,
             Optional<Boolean> reassignExternalId,
             Optional<Boolean> sendCustomerEmails,
@@ -74,6 +78,7 @@ public final class CreateAccountsRequest {
         this.email = email;
         this.externalId = externalId;
         this.metadata = metadata;
+        this.negativeBalanceLiability = negativeBalanceLiability;
         this.orchestrationEnabled = orchestrationEnabled;
         this.reassignExternalId = reassignExternalId;
         this.sendCustomerEmails = sendCustomerEmails;
@@ -146,6 +151,14 @@ public final class CreateAccountsRequest {
     @JsonProperty("metadata")
     public Optional<Map<String, Object>> getMetadata() {
         return metadata;
+    }
+
+    /**
+     * @return Who is liable when this subaccount can't pay back a negative balance: <code>platform</code> or <code>whop</code>. Defaults to your platform's <code>covers_subaccount_negative_balances</code>.
+     */
+    @JsonProperty("negative_balance_liability")
+    public Optional<CreateAccountsRequestNegativeBalanceLiability> getNegativeBalanceLiability() {
+        return negativeBalanceLiability;
     }
 
     /**
@@ -242,6 +255,7 @@ public final class CreateAccountsRequest {
                 && email.equals(other.email)
                 && externalId.equals(other.externalId)
                 && metadata.equals(other.metadata)
+                && negativeBalanceLiability.equals(other.negativeBalanceLiability)
                 && orchestrationEnabled.equals(other.orchestrationEnabled)
                 && reassignExternalId.equals(other.reassignExternalId)
                 && sendCustomerEmails.equals(other.sendCustomerEmails)
@@ -260,6 +274,7 @@ public final class CreateAccountsRequest {
                 this.email,
                 this.externalId,
                 this.metadata,
+                this.negativeBalanceLiability,
                 this.orchestrationEnabled,
                 this.reassignExternalId,
                 this.sendCustomerEmails,
@@ -293,6 +308,8 @@ public final class CreateAccountsRequest {
 
         private Optional<Map<String, Object>> metadata = Optional.empty();
 
+        private Optional<CreateAccountsRequestNegativeBalanceLiability> negativeBalanceLiability = Optional.empty();
+
         private Optional<Boolean> orchestrationEnabled = Optional.empty();
 
         private Optional<Boolean> reassignExternalId = Optional.empty();
@@ -317,6 +334,7 @@ public final class CreateAccountsRequest {
             email(other.getEmail());
             externalId(other.getExternalId());
             metadata(other.getMetadata());
+            negativeBalanceLiability(other.getNegativeBalanceLiability());
             orchestrationEnabled(other.getOrchestrationEnabled());
             reassignExternalId(other.getReassignExternalId());
             sendCustomerEmails(other.getSendCustomerEmails());
@@ -458,6 +476,22 @@ public final class CreateAccountsRequest {
         }
 
         /**
+         * <p>Who is liable when this subaccount can't pay back a negative balance: <code>platform</code> or <code>whop</code>. Defaults to your platform's <code>covers_subaccount_negative_balances</code>.</p>
+         */
+        @JsonSetter(value = "negative_balance_liability", nulls = Nulls.SKIP)
+        public Builder negativeBalanceLiability(
+                Optional<CreateAccountsRequestNegativeBalanceLiability> negativeBalanceLiability) {
+            this.negativeBalanceLiability = negativeBalanceLiability;
+            return this;
+        }
+
+        public Builder negativeBalanceLiability(
+                CreateAccountsRequestNegativeBalanceLiability negativeBalanceLiability) {
+            this.negativeBalanceLiability = Optional.ofNullable(negativeBalanceLiability);
+            return this;
+        }
+
+        /**
          * <p>Whether payment orchestration is enabled for this account. Requires payout:account:update. Omit to preserve the existing setting or creation default.</p>
          */
         @JsonSetter(value = "orchestration_enabled", nulls = Nulls.SKIP)
@@ -561,6 +595,7 @@ public final class CreateAccountsRequest {
                     email,
                     externalId,
                     metadata,
+                    negativeBalanceLiability,
                     orchestrationEnabled,
                     reassignExternalId,
                     sendCustomerEmails,
@@ -579,6 +614,7 @@ public final class CreateAccountsRequest {
                     || key.equalsIgnoreCase("email")
                     || key.equalsIgnoreCase("external_id")
                     || key.equalsIgnoreCase("metadata")
+                    || key.equalsIgnoreCase("negative_balance_liability")
                     || key.equalsIgnoreCase("orchestration_enabled")
                     || key.equalsIgnoreCase("reassign_external_id")
                     || key.equalsIgnoreCase("send_customer_emails")

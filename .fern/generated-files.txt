@@ -270,6 +270,7 @@ src/main/java/com/whop/api/resources/accounts/reserves/RawReservesClient.java
 src/main/java/com/whop/api/resources/accounts/reserves/ReservesClient.java
 src/main/java/com/whop/api/resources/accounts/reserves/requests/ListReservesRequest.java
 src/main/java/com/whop/api/resources/accounts/reserves/types/ListReservesResponse.java
+src/main/java/com/whop/api/resources/accounts/types/CreateAccountsRequestNegativeBalanceLiability.java
 src/main/java/com/whop/api/resources/accounts/types/DeleteAccountsResponse.java
 src/main/java/com/whop/api/resources/accounts/types/FormCompanyAccountsRequestBusinessAddress.java
 src/main/java/com/whop/api/resources/accounts/types/FormCompanyAccountsRequestEntitySuffix.java
@@ -3579,6 +3580,7 @@ src/main/java/com/whop/api/types/AccountLevel.java
 src/main/java/com/whop/api/types/AccountLink.java
 src/main/java/com/whop/api/types/AccountLinkUseCases.java
 src/main/java/com/whop/api/types/AccountMerchantOfRecord.java
+src/main/java/com/whop/api/types/AccountNegativeBalanceLiability.java
 src/main/java/com/whop/api/types/AccountOnboardingType.java
 src/main/java/com/whop/api/types/AccountOpengraphImageVariant.java
 src/main/java/com/whop/api/types/AccountParent.java
