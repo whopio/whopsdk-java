@@ -46,6 +46,8 @@ public final class Payment {
 
     private final Optional<String> checkoutOrigin;
 
+    private final Optional<String> checkoutSessionId;
+
     private final Optional<PaymentCheckoutSurface> checkoutSurface;
 
     private final Optional<String> clientSecret;
@@ -185,6 +187,7 @@ public final class Payment {
             Optional<String> captureExpiresAt,
             Optional<String> checkoutConfigurationId,
             Optional<String> checkoutOrigin,
+            Optional<String> checkoutSessionId,
             Optional<PaymentCheckoutSurface> checkoutSurface,
             Optional<String> clientSecret,
             String createdAt,
@@ -259,6 +262,7 @@ public final class Payment {
         this.captureExpiresAt = captureExpiresAt;
         this.checkoutConfigurationId = checkoutConfigurationId;
         this.checkoutOrigin = checkoutOrigin;
+        this.checkoutSessionId = checkoutSessionId;
         this.checkoutSurface = checkoutSurface;
         this.clientSecret = clientSecret;
         this.createdAt = createdAt;
@@ -427,6 +431,17 @@ public final class Payment {
             return Optional.empty();
         }
         return checkoutOrigin;
+    }
+
+    /**
+     * @return The checkout session the buyer paid through, prefixed <code>chs_</code>. The <code>checkout_started</code> event for that session ends its <code>id</code> with this ID. Null when the payment did not come from a checkout session, such as a renewal.
+     */
+    @JsonIgnore
+    public Optional<String> getCheckoutSessionId() {
+        if (checkoutSessionId == null) {
+            return Optional.empty();
+        }
+        return checkoutSessionId;
     }
 
     /**
@@ -1118,6 +1133,12 @@ public final class Payment {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("checkout_session_id")
+    private Optional<String> _getCheckoutSessionId() {
+        return checkoutSessionId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("checkout_surface")
     private Optional<PaymentCheckoutSurface> _getCheckoutSurface() {
         return checkoutSurface;
@@ -1427,6 +1448,7 @@ public final class Payment {
                 && captureExpiresAt.equals(other.captureExpiresAt)
                 && checkoutConfigurationId.equals(other.checkoutConfigurationId)
                 && checkoutOrigin.equals(other.checkoutOrigin)
+                && checkoutSessionId.equals(other.checkoutSessionId)
                 && checkoutSurface.equals(other.checkoutSurface)
                 && clientSecret.equals(other.clientSecret)
                 && createdAt.equals(other.createdAt)
@@ -1505,6 +1527,7 @@ public final class Payment {
                 this.captureExpiresAt,
                 this.checkoutConfigurationId,
                 this.checkoutOrigin,
+                this.checkoutSessionId,
                 this.checkoutSurface,
                 this.clientSecret,
                 this.createdAt,
@@ -1757,6 +1780,15 @@ public final class Payment {
         _FinalStage checkoutOrigin(String checkoutOrigin);
 
         _FinalStage checkoutOrigin(Nullable<String> checkoutOrigin);
+
+        /**
+         * <p>The checkout session the buyer paid through, prefixed <code>chs_</code>. The <code>checkout_started</code> event for that session ends its <code>id</code> with this ID. Null when the payment did not come from a checkout session, such as a renewal.</p>
+         */
+        _FinalStage checkoutSessionId(Optional<String> checkoutSessionId);
+
+        _FinalStage checkoutSessionId(String checkoutSessionId);
+
+        _FinalStage checkoutSessionId(Nullable<String> checkoutSessionId);
 
         /**
          * <p>The checkout experience that produced this payment, such as <code>embedded_checkout</code> for a checkout on the account's own website or <code>off_session</code> for a subscription renewal. Null when the checkout was not recorded.</p>
@@ -2360,6 +2392,8 @@ public final class Payment {
 
         private Optional<PaymentCheckoutSurface> checkoutSurface = Optional.empty();
 
+        private Optional<String> checkoutSessionId = Optional.empty();
+
         private Optional<String> checkoutOrigin = Optional.empty();
 
         private Optional<String> checkoutConfigurationId = Optional.empty();
@@ -2392,6 +2426,7 @@ public final class Payment {
             captureExpiresAt(other.getCaptureExpiresAt());
             checkoutConfigurationId(other.getCheckoutConfigurationId());
             checkoutOrigin(other.getCheckoutOrigin());
+            checkoutSessionId(other.getCheckoutSessionId());
             checkoutSurface(other.getCheckoutSurface());
             clientSecret(other.getClientSecret());
             createdAt(other.getCreatedAt());
@@ -4419,6 +4454,42 @@ public final class Payment {
         }
 
         /**
+         * <p>The checkout session the buyer paid through, prefixed <code>chs_</code>. The <code>checkout_started</code> event for that session ends its <code>id</code> with this ID. Null when the payment did not come from a checkout session, such as a renewal.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage checkoutSessionId(Nullable<String> checkoutSessionId) {
+            if (checkoutSessionId.isNull()) {
+                this.checkoutSessionId = null;
+            } else if (checkoutSessionId.isEmpty()) {
+                this.checkoutSessionId = Optional.empty();
+            } else {
+                this.checkoutSessionId = Optional.of(checkoutSessionId.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The checkout session the buyer paid through, prefixed <code>chs_</code>. The <code>checkout_started</code> event for that session ends its <code>id</code> with this ID. Null when the payment did not come from a checkout session, such as a renewal.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage checkoutSessionId(String checkoutSessionId) {
+            this.checkoutSessionId = Optional.ofNullable(checkoutSessionId);
+            return this;
+        }
+
+        /**
+         * <p>The checkout session the buyer paid through, prefixed <code>chs_</code>. The <code>checkout_started</code> event for that session ends its <code>id</code> with this ID. Null when the payment did not come from a checkout session, such as a renewal.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "checkout_session_id", nulls = Nulls.SKIP)
+        public _FinalStage checkoutSessionId(Optional<String> checkoutSessionId) {
+            this.checkoutSessionId = checkoutSessionId;
+            return this;
+        }
+
+        /**
          * <p>The scheme and host of the website where the buyer opened the checkout, such as <code>https://store.example.com</code>. Use it to tell apart payments from different websites on one account. Null when the website was not recorded, including for payments made without the buyer present.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -4719,6 +4790,7 @@ public final class Payment {
                     captureExpiresAt,
                     checkoutConfigurationId,
                     checkoutOrigin,
+                    checkoutSessionId,
                     checkoutSurface,
                     clientSecret,
                     createdAt,
@@ -4797,6 +4869,7 @@ public final class Payment {
                     || key.equalsIgnoreCase("capture_expires_at")
                     || key.equalsIgnoreCase("checkout_configuration_id")
                     || key.equalsIgnoreCase("checkout_origin")
+                    || key.equalsIgnoreCase("checkout_session_id")
                     || key.equalsIgnoreCase("checkout_surface")
                     || key.equalsIgnoreCase("client_secret")
                     || key.equalsIgnoreCase("created_at")
