@@ -93,6 +93,9 @@ public final class RecommendedActionType {
     public static final RecommendedActionType CREATE_EMAIL_AUTOMATION =
             new RecommendedActionType(Value.CREATE_EMAIL_AUTOMATION, "create_email_automation");
 
+    public static final RecommendedActionType GENERATE_BLOG_POSTS =
+            new RecommendedActionType(Value.GENERATE_BLOG_POSTS, "generate_blog_posts");
+
     public static final RecommendedActionType ADD_LEAD_CAPTURE =
             new RecommendedActionType(Value.ADD_LEAD_CAPTURE, "add_lead_capture");
 
@@ -211,6 +214,8 @@ public final class RecommendedActionType {
                 return visitor.visitAddPaymentPlan();
             case CREATE_EMAIL_AUTOMATION:
                 return visitor.visitCreateEmailAutomation();
+            case GENERATE_BLOG_POSTS:
+                return visitor.visitGenerateBlogPosts();
             case ADD_LEAD_CAPTURE:
                 return visitor.visitAddLeadCapture();
             case COLLECT_PAST_DUE_INVOICES:
@@ -296,6 +301,8 @@ public final class RecommendedActionType {
                 return ADD_PAYMENT_PLAN;
             case "create_email_automation":
                 return CREATE_EMAIL_AUTOMATION;
+            case "generate_blog_posts":
+                return GENERATE_BLOG_POSTS;
             case "add_lead_capture":
                 return ADD_LEAD_CAPTURE;
             case "collect_past_due_invoices":
@@ -367,6 +374,8 @@ public final class RecommendedActionType {
         IMPROVE_SEO,
 
         IMPROVE_SITE_SPEED,
+
+        GENERATE_BLOG_POSTS,
 
         CREATE_WEBSITE,
 
@@ -447,6 +456,8 @@ public final class RecommendedActionType {
         T visitImproveSeo();
 
         T visitImproveSiteSpeed();
+
+        T visitGenerateBlogPosts();
 
         T visitCreateWebsite();
 
