@@ -26,6 +26,9 @@ public final class AccountRequiredActionAction {
     public static final AccountRequiredActionAction CARD_USAGE_REVIEW =
             new AccountRequiredActionAction(Value.CARD_USAGE_REVIEW, "card_usage_review");
 
+    public static final AccountRequiredActionAction UPDATE_EXTERNAL_ACCOUNT =
+            new AccountRequiredActionAction(Value.UPDATE_EXTERNAL_ACCOUNT, "update_external_account");
+
     public static final AccountRequiredActionAction VERIFY_IDENTITY =
             new AccountRequiredActionAction(Value.VERIFY_IDENTITY, "verify_identity");
 
@@ -104,6 +107,8 @@ public final class AccountRequiredActionAction {
                 return visitor.visitRespondToAbuseReport();
             case CARD_USAGE_REVIEW:
                 return visitor.visitCardUsageReview();
+            case UPDATE_EXTERNAL_ACCOUNT:
+                return visitor.visitUpdateExternalAccount();
             case VERIFY_IDENTITY:
                 return visitor.visitVerifyIdentity();
             case UPDATE_PAYOUT_PROFILE:
@@ -147,6 +152,8 @@ public final class AccountRequiredActionAction {
                 return RESPOND_TO_ABUSE_REPORT;
             case "card_usage_review":
                 return CARD_USAGE_REVIEW;
+            case "update_external_account":
+                return UPDATE_EXTERNAL_ACCOUNT;
             case "verify_identity":
                 return VERIFY_IDENTITY;
             case "update_payout_profile":
@@ -209,6 +216,8 @@ public final class AccountRequiredActionAction {
 
         RESPOND_TO_ABUSE_REPORT,
 
+        UPDATE_EXTERNAL_ACCOUNT,
+
         UNKNOWN
     }
 
@@ -246,6 +255,8 @@ public final class AccountRequiredActionAction {
         T visitEnableTwoFactorAuthentication();
 
         T visitRespondToAbuseReport();
+
+        T visitUpdateExternalAccount();
 
         T visitUnknown(String unknownType);
     }
