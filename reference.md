@@ -2000,7 +2000,7 @@ client.adCampaigns().create(
 <dl>
 <dd>
 
-**budgetType:** `Optional<CreateAdCampaignsRequestBudgetType>` — Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`.
+**budgetType:** `Optional<CreateAdCampaignsRequestBudgetType>` — Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the campaign launches.
     
 </dd>
 </dl>
@@ -2313,7 +2313,7 @@ client.adCampaigns().update(
 <dl>
 <dd>
 
-**budgetType:** `Optional<UpdateAdCampaignsRequestBudgetType>` — Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`.
+**budgetType:** `Optional<UpdateAdCampaignsRequestBudgetType>` — Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). You can change it only while the campaign is a draft. Send `budget_amount` in the same request, or the switch clears the budget.
     
 </dd>
 </dl>
@@ -2460,7 +2460,7 @@ client.adCampaigns().claim(
 <dl>
 <dd>
 
-Creates copies of the campaign in `duplicating` status and returns them. Each copy moves to `draft` when duplication completes. Poll each returned campaign until it leaves `duplicating`. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
+Creates copies of the campaign in `duplicating` status and returns them. Each copy moves to `draft` when duplication completes. Poll each returned campaign until it leaves `duplicating`. A copy that could not be completed is deleted and returns 404.
 </dd>
 </dl>
 </dd>
@@ -2918,7 +2918,7 @@ client.adGroups().create(
 <dl>
 <dd>
 
-**budgetType:** `Optional<CreateAdGroupsRequestBudgetType>` — Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
+**budgetType:** `Optional<CreateAdGroupsRequestBudgetType>` — Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`.
     
 </dd>
 </dl>
@@ -3271,7 +3271,7 @@ client.adGroups().update(
 <dl>
 <dd>
 
-**budgetType:** `Optional<UpdateAdGroupsRequestBudgetType>` — Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
+**budgetType:** `Optional<UpdateAdGroupsRequestBudgetType>` — Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`.
     
 </dd>
 </dl>
@@ -3399,7 +3399,7 @@ client.adGroups().update(
 <dl>
 <dd>
 
-Starts copying an ad group and returns the copies in `duplicating` status. Poll each returned ad group until it leaves `duplicating`. A copy then takes the source's `active` or `paused` status. A copy that could not be completed is deleted and returns 404. An ad group with a lifetime budget can't be duplicated.
+Starts copying an ad group and returns the copies in `duplicating` status. Poll each returned ad group until it leaves `duplicating`. A copy then takes the source's `active` or `paused` status. A copy that could not be completed is deleted and returns 404.
 </dd>
 </dl>
 </dd>

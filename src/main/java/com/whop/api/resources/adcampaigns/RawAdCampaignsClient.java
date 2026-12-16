@@ -640,28 +640,28 @@ public class RawAdCampaignsClient {
     }
 
     /**
-     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
+     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404.
      */
     public WhopApiHttpResponse<DuplicateAdCampaignsResponse> duplicate(String id) {
         return duplicate(id, DuplicateAdCampaignsRequest.builder().build());
     }
 
     /**
-     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
+     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404.
      */
     public WhopApiHttpResponse<DuplicateAdCampaignsResponse> duplicate(String id, RequestOptions requestOptions) {
         return duplicate(id, DuplicateAdCampaignsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
+     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404.
      */
     public WhopApiHttpResponse<DuplicateAdCampaignsResponse> duplicate(String id, DuplicateAdCampaignsRequest request) {
         return duplicate(id, request, null);
     }
 
     /**
-     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
+     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404.
      */
     public WhopApiHttpResponse<DuplicateAdCampaignsResponse> duplicate(
             String id, DuplicateAdCampaignsRequest request, RequestOptions requestOptions) {

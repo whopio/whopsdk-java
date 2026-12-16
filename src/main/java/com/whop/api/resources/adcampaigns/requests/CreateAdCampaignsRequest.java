@@ -135,7 +135,7 @@ public final class CreateAdCampaignsRequest {
     }
 
     /**
-     * @return Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. <code>lifetime</code> returns a <code>400</code>.
+     * @return Whether the budget is spent per day (<code>daily</code>) or over the campaign's full run (<code>lifetime</code>). Defaults to <code>daily</code>. A lifetime budget needs an <code>ends_at</code> before the campaign launches.
      */
     @JsonProperty("budget_type")
     public Optional<CreateAdCampaignsRequestBudgetType> getBudgetType() {
@@ -339,7 +339,7 @@ public final class CreateAdCampaignsRequest {
         _FinalStage budgetOptimization(CreateAdCampaignsRequestBudgetOptimization budgetOptimization);
 
         /**
-         * <p>Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. <code>lifetime</code> returns a <code>400</code>.</p>
+         * <p>Whether the budget is spent per day (<code>daily</code>) or over the campaign's full run (<code>lifetime</code>). Defaults to <code>daily</code>. A lifetime budget needs an <code>ends_at</code> before the campaign launches.</p>
          */
         _FinalStage budgetType(Optional<CreateAdCampaignsRequestBudgetType> budgetType);
 
@@ -623,7 +623,7 @@ public final class CreateAdCampaignsRequest {
         }
 
         /**
-         * <p>Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. <code>lifetime</code> returns a <code>400</code>.</p>
+         * <p>Whether the budget is spent per day (<code>daily</code>) or over the campaign's full run (<code>lifetime</code>). Defaults to <code>daily</code>. A lifetime budget needs an <code>ends_at</code> before the campaign launches.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -633,7 +633,7 @@ public final class CreateAdCampaignsRequest {
         }
 
         /**
-         * <p>Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. <code>lifetime</code> returns a <code>400</code>.</p>
+         * <p>Whether the budget is spent per day (<code>daily</code>) or over the campaign's full run (<code>lifetime</code>). Defaults to <code>daily</code>. A lifetime budget needs an <code>ends_at</code> before the campaign launches.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "budget_type", nulls = Nulls.SKIP)

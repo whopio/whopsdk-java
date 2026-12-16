@@ -360,7 +360,7 @@ public class AsyncAdCampaignsClient {
     }
 
     /**
-     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
+     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404.
      */
     public CompletableFuture<DuplicateAdCampaignsResponse> duplicate(String id) {
         CompletableFuture<WhopApiHttpResponse<DuplicateAdCampaignsResponse>> rawFuture = this.rawClient.duplicate(id);
@@ -374,7 +374,7 @@ public class AsyncAdCampaignsClient {
     }
 
     /**
-     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
+     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404.
      */
     public CompletableFuture<DuplicateAdCampaignsResponse> duplicate(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<DuplicateAdCampaignsResponse>> rawFuture =
@@ -389,7 +389,7 @@ public class AsyncAdCampaignsClient {
     }
 
     /**
-     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
+     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404.
      */
     public CompletableFuture<DuplicateAdCampaignsResponse> duplicate(String id, DuplicateAdCampaignsRequest request) {
         CompletableFuture<WhopApiHttpResponse<DuplicateAdCampaignsResponse>> rawFuture =
@@ -404,7 +404,7 @@ public class AsyncAdCampaignsClient {
     }
 
     /**
-     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
+     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404.
      */
     public CompletableFuture<DuplicateAdCampaignsResponse> duplicate(
             String id, DuplicateAdCampaignsRequest request, RequestOptions requestOptions) {

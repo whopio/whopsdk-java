@@ -122,7 +122,7 @@ public final class UpdateAdCampaignsRequest {
     }
 
     /**
-     * @return Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to <code>daily</code>. Send <code>budget_amount</code> in the same request. A switch to <code>lifetime</code> returns a <code>400</code>.
+     * @return Whether <code>budget_amount</code> is spent per day (<code>daily</code>) or over the campaign's full run (<code>lifetime</code>). You can change it only while the campaign is a draft. Send <code>budget_amount</code> in the same request, or the switch clears the budget.
      */
     @JsonProperty("budget_type")
     public Optional<UpdateAdCampaignsRequestBudgetType> getBudgetType() {
@@ -371,7 +371,7 @@ public final class UpdateAdCampaignsRequest {
         }
 
         /**
-         * <p>Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to <code>daily</code>. Send <code>budget_amount</code> in the same request. A switch to <code>lifetime</code> returns a <code>400</code>.</p>
+         * <p>Whether <code>budget_amount</code> is spent per day (<code>daily</code>) or over the campaign's full run (<code>lifetime</code>). You can change it only while the campaign is a draft. Send <code>budget_amount</code> in the same request, or the switch clears the budget.</p>
          */
         @JsonSetter(value = "budget_type", nulls = Nulls.SKIP)
         public Builder budgetType(Optional<UpdateAdCampaignsRequestBudgetType> budgetType) {

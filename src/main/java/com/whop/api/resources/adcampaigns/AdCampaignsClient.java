@@ -192,28 +192,28 @@ public class AdCampaignsClient {
     }
 
     /**
-     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
+     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404.
      */
     public DuplicateAdCampaignsResponse duplicate(String id) {
         return this.rawClient.duplicate(id).body();
     }
 
     /**
-     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
+     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404.
      */
     public DuplicateAdCampaignsResponse duplicate(String id, RequestOptions requestOptions) {
         return this.rawClient.duplicate(id, requestOptions).body();
     }
 
     /**
-     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
+     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404.
      */
     public DuplicateAdCampaignsResponse duplicate(String id, DuplicateAdCampaignsRequest request) {
         return this.rawClient.duplicate(id, request).body();
     }
 
     /**
-     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
+     * Creates copies of the campaign in <code>duplicating</code> status and returns them. Each copy moves to <code>draft</code> when duplication completes. Poll each returned campaign until it leaves <code>duplicating</code>. A copy that could not be completed is deleted and returns 404.
      */
     public DuplicateAdCampaignsResponse duplicate(
             String id, DuplicateAdCampaignsRequest request, RequestOptions requestOptions) {

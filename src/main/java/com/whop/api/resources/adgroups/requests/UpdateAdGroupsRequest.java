@@ -147,7 +147,7 @@ public final class UpdateAdGroupsRequest {
     }
 
     /**
-     * @return Deprecated: lifetime budgets have ended. Leave this out, or send <code>daily</code>. <code>lifetime</code> returns a <code>400</code> unless the ad group already has a lifetime budget.
+     * @return Whether <code>budget_amount</code> is spent per day (<code>daily</code>) or over the ad group's full run (<code>lifetime</code>). Defaults to <code>daily</code>. A lifetime budget needs an <code>ends_at</code> before the ad group runs. After launch, an ad group with a daily budget can't switch to <code>lifetime</code>.
      */
     @JsonProperty("budget_type")
     public Optional<UpdateAdGroupsRequestBudgetType> getBudgetType() {
@@ -467,7 +467,7 @@ public final class UpdateAdGroupsRequest {
         }
 
         /**
-         * <p>Deprecated: lifetime budgets have ended. Leave this out, or send <code>daily</code>. <code>lifetime</code> returns a <code>400</code> unless the ad group already has a lifetime budget.</p>
+         * <p>Whether <code>budget_amount</code> is spent per day (<code>daily</code>) or over the ad group's full run (<code>lifetime</code>). Defaults to <code>daily</code>. A lifetime budget needs an <code>ends_at</code> before the ad group runs. After launch, an ad group with a daily budget can't switch to <code>lifetime</code>.</p>
          */
         @JsonSetter(value = "budget_type", nulls = Nulls.SKIP)
         public Builder budgetType(Optional<UpdateAdGroupsRequestBudgetType> budgetType) {
