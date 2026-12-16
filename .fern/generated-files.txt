@@ -5028,6 +5028,7 @@ src/main/java/com/whop/api/types/UserRecommendedActionStatus.java
 src/main/java/com/whop/api/types/UserSocialLink.java
 src/main/java/com/whop/api/types/UserSocialLinkWebsite.java
 src/main/java/com/whop/api/types/UserSummary.java
+src/main/java/com/whop/api/types/UserSuspensionCode.java
 src/main/java/com/whop/api/types/V1ErrorResponse.java
 src/main/java/com/whop/api/types/V1ErrorResponseError.java
 src/main/java/com/whop/api/types/Variant.java

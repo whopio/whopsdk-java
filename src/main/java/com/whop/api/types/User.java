@@ -67,6 +67,10 @@ public final class User {
 
     private final Optional<String> state;
 
+    private final Optional<Boolean> suspended;
+
+    private final Optional<UserSuspensionCode> suspensionCode;
+
     private final Optional<String> totalUsd;
 
     private final Optional<TradingAccount> trading;
@@ -106,6 +110,8 @@ public final class User {
             UserProfilePicture profilePicture,
             List<UserSocialLink> socialLinks,
             Optional<String> state,
+            Optional<Boolean> suspended,
+            Optional<UserSuspensionCode> suspensionCode,
             Optional<String> totalUsd,
             Optional<TradingAccount> trading,
             String username,
@@ -135,6 +141,8 @@ public final class User {
         this.profilePicture = profilePicture;
         this.socialLinks = socialLinks;
         this.state = state;
+        this.suspended = suspended;
+        this.suspensionCode = suspensionCode;
         this.totalUsd = totalUsd;
         this.trading = trading;
         this.username = username;
@@ -337,6 +345,28 @@ public final class User {
     }
 
     /**
+     * @return Whether Whop suspended the user's account. The API refuses most writes from a suspended user. Populated only on the self view (retrieved with the reserved id <code>me</code>) for callers with the <code>user:email:read</code> scope. <code>null</code> otherwise.
+     */
+    @JsonIgnore
+    public Optional<Boolean> getSuspended() {
+        if (suspended == null) {
+            return Optional.empty();
+        }
+        return suspended;
+    }
+
+    /**
+     * @return Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id <code>me</code>) for callers with the <code>user:email:read</code> scope. <code>null</code> otherwise, when the account is not suspended, or when the suspension has no current code.
+     */
+    @JsonIgnore
+    public Optional<UserSuspensionCode> getSuspensionCode() {
+        if (suspensionCode == null) {
+            return Optional.empty();
+        }
+        return suspensionCode;
+    }
+
+    /**
      * @return Total USD value of the user's personal holdings in <code>balances</code>, across those with known exchange rates. Computed only on the self view (retrieved with the reserved id <code>me</code>) for callers with balance-read scope; <code>null</code> otherwise, when <code>include_balance=false</code>, or when the balance source is unavailable.
      */
     @JsonIgnore
@@ -497,6 +527,18 @@ public final class User {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("suspended")
+    private Optional<Boolean> _getSuspended() {
+        return suspended;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("suspension_code")
+    private Optional<UserSuspensionCode> _getSuspensionCode() {
+        return suspensionCode;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("total_usd")
     private Optional<String> _getTotalUsd() {
         return totalUsd;
@@ -564,6 +606,8 @@ public final class User {
                 && profilePicture.equals(other.profilePicture)
                 && socialLinks.equals(other.socialLinks)
                 && state.equals(other.state)
+                && suspended.equals(other.suspended)
+                && suspensionCode.equals(other.suspensionCode)
                 && totalUsd.equals(other.totalUsd)
                 && trading.equals(other.trading)
                 && username.equals(other.username)
@@ -597,6 +641,8 @@ public final class User {
                 this.profilePicture,
                 this.socialLinks,
                 this.state,
+                this.suspended,
+                this.suspensionCode,
                 this.totalUsd,
                 this.trading,
                 this.username,
@@ -796,6 +842,24 @@ public final class User {
         _FinalStage state(Nullable<String> state);
 
         /**
+         * <p>Whether Whop suspended the user's account. The API refuses most writes from a suspended user. Populated only on the self view (retrieved with the reserved id <code>me</code>) for callers with the <code>user:email:read</code> scope. <code>null</code> otherwise.</p>
+         */
+        _FinalStage suspended(Optional<Boolean> suspended);
+
+        _FinalStage suspended(Boolean suspended);
+
+        _FinalStage suspended(Nullable<Boolean> suspended);
+
+        /**
+         * <p>Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id <code>me</code>) for callers with the <code>user:email:read</code> scope. <code>null</code> otherwise, when the account is not suspended, or when the suspension has no current code.</p>
+         */
+        _FinalStage suspensionCode(Optional<UserSuspensionCode> suspensionCode);
+
+        _FinalStage suspensionCode(UserSuspensionCode suspensionCode);
+
+        _FinalStage suspensionCode(Nullable<UserSuspensionCode> suspensionCode);
+
+        /**
          * <p>Total USD value of the user's personal holdings in <code>balances</code>, across those with known exchange rates. Computed only on the self view (retrieved with the reserved id <code>me</code>) for callers with balance-read scope; <code>null</code> otherwise, when <code>include_balance=false</code>, or when the balance source is unavailable.</p>
          */
         _FinalStage totalUsd(Optional<String> totalUsd);
@@ -886,6 +950,10 @@ public final class User {
 
         private Optional<String> totalUsd = Optional.empty();
 
+        private Optional<UserSuspensionCode> suspensionCode = Optional.empty();
+
+        private Optional<Boolean> suspended = Optional.empty();
+
         private Optional<String> state = Optional.empty();
 
         private List<UserSocialLink> socialLinks = new ArrayList<>();
@@ -944,6 +1012,8 @@ public final class User {
             profilePicture(other.getProfilePicture());
             socialLinks(other.getSocialLinks());
             state(other.getState());
+            suspended(other.getSuspended());
+            suspensionCode(other.getSuspensionCode());
             totalUsd(other.getTotalUsd());
             trading(other.getTrading());
             username(other.getUsername());
@@ -1258,6 +1328,78 @@ public final class User {
         @JsonSetter(value = "total_usd", nulls = Nulls.SKIP)
         public _FinalStage totalUsd(Optional<String> totalUsd) {
             this.totalUsd = totalUsd;
+            return this;
+        }
+
+        /**
+         * <p>Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id <code>me</code>) for callers with the <code>user:email:read</code> scope. <code>null</code> otherwise, when the account is not suspended, or when the suspension has no current code.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage suspensionCode(Nullable<UserSuspensionCode> suspensionCode) {
+            if (suspensionCode.isNull()) {
+                this.suspensionCode = null;
+            } else if (suspensionCode.isEmpty()) {
+                this.suspensionCode = Optional.empty();
+            } else {
+                this.suspensionCode = Optional.of(suspensionCode.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id <code>me</code>) for callers with the <code>user:email:read</code> scope. <code>null</code> otherwise, when the account is not suspended, or when the suspension has no current code.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage suspensionCode(UserSuspensionCode suspensionCode) {
+            this.suspensionCode = Optional.ofNullable(suspensionCode);
+            return this;
+        }
+
+        /**
+         * <p>Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id <code>me</code>) for callers with the <code>user:email:read</code> scope. <code>null</code> otherwise, when the account is not suspended, or when the suspension has no current code.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "suspension_code", nulls = Nulls.SKIP)
+        public _FinalStage suspensionCode(Optional<UserSuspensionCode> suspensionCode) {
+            this.suspensionCode = suspensionCode;
+            return this;
+        }
+
+        /**
+         * <p>Whether Whop suspended the user's account. The API refuses most writes from a suspended user. Populated only on the self view (retrieved with the reserved id <code>me</code>) for callers with the <code>user:email:read</code> scope. <code>null</code> otherwise.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage suspended(Nullable<Boolean> suspended) {
+            if (suspended.isNull()) {
+                this.suspended = null;
+            } else if (suspended.isEmpty()) {
+                this.suspended = Optional.empty();
+            } else {
+                this.suspended = Optional.of(suspended.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Whether Whop suspended the user's account. The API refuses most writes from a suspended user. Populated only on the self view (retrieved with the reserved id <code>me</code>) for callers with the <code>user:email:read</code> scope. <code>null</code> otherwise.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage suspended(Boolean suspended) {
+            this.suspended = Optional.ofNullable(suspended);
+            return this;
+        }
+
+        /**
+         * <p>Whether Whop suspended the user's account. The API refuses most writes from a suspended user. Populated only on the self view (retrieved with the reserved id <code>me</code>) for callers with the <code>user:email:read</code> scope. <code>null</code> otherwise.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "suspended", nulls = Nulls.SKIP)
+        public _FinalStage suspended(Optional<Boolean> suspended) {
+            this.suspended = suspended;
             return this;
         }
 
@@ -1824,6 +1966,8 @@ public final class User {
                     profilePicture,
                     socialLinks,
                     state,
+                    suspended,
+                    suspensionCode,
                     totalUsd,
                     trading,
                     username,
@@ -1857,6 +2001,8 @@ public final class User {
                     || key.equalsIgnoreCase("profile_picture")
                     || key.equalsIgnoreCase("social_links")
                     || key.equalsIgnoreCase("state")
+                    || key.equalsIgnoreCase("suspended")
+                    || key.equalsIgnoreCase("suspension_code")
                     || key.equalsIgnoreCase("total_usd")
                     || key.equalsIgnoreCase("trading")
                     || key.equalsIgnoreCase("username")
