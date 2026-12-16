@@ -60,7 +60,7 @@ public final class AccountFeeRegionalRate {
     }
 
     /**
-     * @return The platform rate for this region before custom or inherited pricing is applied.
+     * @return The platform rate for this region before custom or inherited pricing applies. Components that depend on the payout destination are <code>null</code>.
      */
     @JsonProperty("default")
     public AccountFeeRate getDefault() {
@@ -68,7 +68,7 @@ public final class AccountFeeRegionalRate {
     }
 
     /**
-     * @return The amount charged per event in effect. <code>null</code> when the fee has no fixed component.
+     * @return The amount charged per event in effect. <code>null</code> when unavailable or when the payout destination sets the amount.
      */
     @JsonIgnore
     public Optional<Money> getFixed() {
@@ -101,7 +101,7 @@ public final class AccountFeeRegionalRate {
     }
 
     /**
-     * @return The percentage of the transaction in effect, where <code>2</code> means 2%. <code>null</code> when the fee has no percentage component.
+     * @return The percentage of the transaction in effect, where <code>2</code> means 2%. <code>null</code> when unavailable or when the payout destination sets the rate.
      */
     @JsonIgnore
     public Optional<Double> getPercentage() {
@@ -112,7 +112,7 @@ public final class AccountFeeRegionalRate {
     }
 
     /**
-     * @return The regional rate that takes effect when this account's custom rate is cleared, including inherited pricing.
+     * @return The regional rate that takes effect after you clear the custom rate. Components that depend on the payout destination are <code>null</code>.
      */
     @JsonProperty("reset")
     public AccountFeeRate getReset() {
@@ -198,7 +198,7 @@ public final class AccountFeeRegionalRate {
 
     public interface DefaultStage {
         /**
-         * <p>The platform rate for this region before custom or inherited pricing is applied.</p>
+         * <p>The platform rate for this region before custom or inherited pricing applies. Components that depend on the payout destination are <code>null</code>.</p>
          */
         ResetStage default_(@NotNull AccountFeeRate default_);
 
@@ -207,7 +207,7 @@ public final class AccountFeeRegionalRate {
 
     public interface ResetStage {
         /**
-         * <p>The regional rate that takes effect when this account's custom rate is cleared, including inherited pricing.</p>
+         * <p>The regional rate that takes effect after you clear the custom rate. Components that depend on the payout destination are <code>null</code>.</p>
          */
         _FinalStage reset(@NotNull AccountFeeRate reset);
     }
@@ -220,7 +220,7 @@ public final class AccountFeeRegionalRate {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>The amount charged per event in effect. <code>null</code> when the fee has no fixed component.</p>
+         * <p>The amount charged per event in effect. <code>null</code> when unavailable or when the payout destination sets the amount.</p>
          */
         _FinalStage fixed(Optional<Money> fixed);
 
@@ -247,7 +247,7 @@ public final class AccountFeeRegionalRate {
         _FinalStage minimum(Nullable<AccountFeeRate> minimum);
 
         /**
-         * <p>The percentage of the transaction in effect, where <code>2</code> means 2%. <code>null</code> when the fee has no percentage component.</p>
+         * <p>The percentage of the transaction in effect, where <code>2</code> means 2%. <code>null</code> when unavailable or when the payout destination sets the rate.</p>
          */
         _FinalStage percentage(Optional<Double> percentage);
 
@@ -298,7 +298,7 @@ public final class AccountFeeRegionalRate {
         }
 
         /**
-         * <p>The platform rate for this region before custom or inherited pricing is applied.</p>
+         * <p>The platform rate for this region before custom or inherited pricing applies. Components that depend on the payout destination are <code>null</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -309,7 +309,7 @@ public final class AccountFeeRegionalRate {
         }
 
         /**
-         * <p>The regional rate that takes effect when this account's custom rate is cleared, including inherited pricing.</p>
+         * <p>The regional rate that takes effect after you clear the custom rate. Components that depend on the payout destination are <code>null</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -356,7 +356,7 @@ public final class AccountFeeRegionalRate {
         }
 
         /**
-         * <p>The percentage of the transaction in effect, where <code>2</code> means 2%. <code>null</code> when the fee has no percentage component.</p>
+         * <p>The percentage of the transaction in effect, where <code>2</code> means 2%. <code>null</code> when unavailable or when the payout destination sets the rate.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -372,7 +372,7 @@ public final class AccountFeeRegionalRate {
         }
 
         /**
-         * <p>The percentage of the transaction in effect, where <code>2</code> means 2%. <code>null</code> when the fee has no percentage component.</p>
+         * <p>The percentage of the transaction in effect, where <code>2</code> means 2%. <code>null</code> when unavailable or when the payout destination sets the rate.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -382,7 +382,7 @@ public final class AccountFeeRegionalRate {
         }
 
         /**
-         * <p>The percentage of the transaction in effect, where <code>2</code> means 2%. <code>null</code> when the fee has no percentage component.</p>
+         * <p>The percentage of the transaction in effect, where <code>2</code> means 2%. <code>null</code> when unavailable or when the payout destination sets the rate.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "percentage", nulls = Nulls.SKIP)
@@ -464,7 +464,7 @@ public final class AccountFeeRegionalRate {
         }
 
         /**
-         * <p>The amount charged per event in effect. <code>null</code> when the fee has no fixed component.</p>
+         * <p>The amount charged per event in effect. <code>null</code> when unavailable or when the payout destination sets the amount.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -480,7 +480,7 @@ public final class AccountFeeRegionalRate {
         }
 
         /**
-         * <p>The amount charged per event in effect. <code>null</code> when the fee has no fixed component.</p>
+         * <p>The amount charged per event in effect. <code>null</code> when unavailable or when the payout destination sets the amount.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -490,7 +490,7 @@ public final class AccountFeeRegionalRate {
         }
 
         /**
-         * <p>The amount charged per event in effect. <code>null</code> when the fee has no fixed component.</p>
+         * <p>The amount charged per event in effect. <code>null</code> when unavailable or when the payout destination sets the amount.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "fixed", nulls = Nulls.SKIP)
