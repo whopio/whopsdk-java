@@ -103,6 +103,13 @@ public class AsyncRawPaymentMethodsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "has_payer_document", request.getHasPayerDocument().get(), false);
         }
+        if (request.getBillingAddressLevel().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl,
+                    "billing_address_level",
+                    request.getBillingAddressLevel().get(),
+                    false);
+        }
         if (request.getExpired().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "expired", request.getExpired().get(), false);

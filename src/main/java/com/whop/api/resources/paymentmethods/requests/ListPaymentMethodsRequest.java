@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.resources.paymentmethods.types.ListPaymentMethodsRequestBillingAddressLevel;
 import com.whop.api.resources.paymentmethods.types.ListPaymentMethodsRequestDirection;
 import com.whop.api.resources.paymentmethods.types.ListPaymentMethodsRequestFutureUsage;
 import com.whop.api.resources.paymentmethods.types.ListPaymentMethodsRequestOrder;
@@ -47,6 +48,8 @@ public final class ListPaymentMethodsRequest {
 
     private final Optional<Boolean> hasPayerDocument;
 
+    private final Optional<ListPaymentMethodsRequestBillingAddressLevel> billingAddressLevel;
+
     private final Optional<Boolean> expired;
 
     private final Optional<Boolean> broken;
@@ -75,6 +78,7 @@ public final class ListPaymentMethodsRequest {
             Optional<OffsetDateTime> createdAfter,
             Optional<ListPaymentMethodsRequestFutureUsage> futureUsage,
             Optional<Boolean> hasPayerDocument,
+            Optional<ListPaymentMethodsRequestBillingAddressLevel> billingAddressLevel,
             Optional<Boolean> expired,
             Optional<Boolean> broken,
             Optional<ListPaymentMethodsRequestOrder> order,
@@ -93,6 +97,7 @@ public final class ListPaymentMethodsRequest {
         this.createdAfter = createdAfter;
         this.futureUsage = futureUsage;
         this.hasPayerDocument = hasPayerDocument;
+        this.billingAddressLevel = billingAddressLevel;
         this.expired = expired;
         this.broken = broken;
         this.order = order;
@@ -174,6 +179,14 @@ public final class ListPaymentMethodsRequest {
     @JsonProperty("has_payer_document")
     public Optional<Boolean> getHasPayerDocument() {
         return hasPayerDocument;
+    }
+
+    /**
+     * @return Only cards whose saved billing address meets this level. Pass the <code>billing_address_collection</code> of the checkout session. <code>minimal</code> needs a country, and a postal code if the country uses postal codes. <code>full</code> also needs the complete address for that country. In a country where cards need no full billing address, <code>full</code> is the same as <code>minimal</code>. <code>none</code> keeps every card. Payment methods that are not cards are not filtered.
+     */
+    @JsonProperty("billing_address_level")
+    public Optional<ListPaymentMethodsRequestBillingAddressLevel> getBillingAddressLevel() {
+        return billingAddressLevel;
     }
 
     /**
@@ -261,6 +274,7 @@ public final class ListPaymentMethodsRequest {
                 && createdAfter.equals(other.createdAfter)
                 && futureUsage.equals(other.futureUsage)
                 && hasPayerDocument.equals(other.hasPayerDocument)
+                && billingAddressLevel.equals(other.billingAddressLevel)
                 && expired.equals(other.expired)
                 && broken.equals(other.broken)
                 && order.equals(other.order)
@@ -283,6 +297,7 @@ public final class ListPaymentMethodsRequest {
                 this.createdAfter,
                 this.futureUsage,
                 this.hasPayerDocument,
+                this.billingAddressLevel,
                 this.expired,
                 this.broken,
                 this.order,
@@ -322,6 +337,8 @@ public final class ListPaymentMethodsRequest {
 
         private Optional<Boolean> hasPayerDocument = Optional.empty();
 
+        private Optional<ListPaymentMethodsRequestBillingAddressLevel> billingAddressLevel = Optional.empty();
+
         private Optional<Boolean> expired = Optional.empty();
 
         private Optional<Boolean> broken = Optional.empty();
@@ -352,6 +369,7 @@ public final class ListPaymentMethodsRequest {
             createdAfter(other.getCreatedAfter());
             futureUsage(other.getFutureUsage());
             hasPayerDocument(other.getHasPayerDocument());
+            billingAddressLevel(other.getBillingAddressLevel());
             expired(other.getExpired());
             broken(other.getBroken());
             order(other.getOrder());
@@ -505,6 +523,20 @@ public final class ListPaymentMethodsRequest {
         }
 
         /**
+         * <p>Only cards whose saved billing address meets this level. Pass the <code>billing_address_collection</code> of the checkout session. <code>minimal</code> needs a country, and a postal code if the country uses postal codes. <code>full</code> also needs the complete address for that country. In a country where cards need no full billing address, <code>full</code> is the same as <code>minimal</code>. <code>none</code> keeps every card. Payment methods that are not cards are not filtered.</p>
+         */
+        @JsonSetter(value = "billing_address_level", nulls = Nulls.SKIP)
+        public Builder billingAddressLevel(Optional<ListPaymentMethodsRequestBillingAddressLevel> billingAddressLevel) {
+            this.billingAddressLevel = billingAddressLevel;
+            return this;
+        }
+
+        public Builder billingAddressLevel(ListPaymentMethodsRequestBillingAddressLevel billingAddressLevel) {
+            this.billingAddressLevel = Optional.ofNullable(billingAddressLevel);
+            return this;
+        }
+
+        /**
          * <p>Filter by expiry. Only a card can expire. <code>false</code> keeps every payment method that is not past its expiration month, and <code>true</code> returns only expired cards.</p>
          */
         @JsonSetter(value = "expired", nulls = Nulls.SKIP)
@@ -627,6 +659,7 @@ public final class ListPaymentMethodsRequest {
                     createdAfter,
                     futureUsage,
                     hasPayerDocument,
+                    billingAddressLevel,
                     expired,
                     broken,
                     order,
@@ -649,6 +682,7 @@ public final class ListPaymentMethodsRequest {
                     || key.equalsIgnoreCase("created_after")
                     || key.equalsIgnoreCase("future_usage")
                     || key.equalsIgnoreCase("has_payer_document")
+                    || key.equalsIgnoreCase("billing_address_level")
                     || key.equalsIgnoreCase("expired")
                     || key.equalsIgnoreCase("broken")
                     || key.equalsIgnoreCase("order")

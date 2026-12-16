@@ -2106,6 +2106,7 @@ src/main/java/com/whop/api/resources/paymentmethods/requests/DeletePaymentMethod
 src/main/java/com/whop/api/resources/paymentmethods/requests/ListPaymentMethodsRequest.java
 src/main/java/com/whop/api/resources/paymentmethods/requests/RetrievePaymentMethodsRequest.java
 src/main/java/com/whop/api/resources/paymentmethods/types/DeletePaymentMethodResponse.java
+src/main/java/com/whop/api/resources/paymentmethods/types/ListPaymentMethodsRequestBillingAddressLevel.java
 src/main/java/com/whop/api/resources/paymentmethods/types/ListPaymentMethodsRequestDirection.java
 src/main/java/com/whop/api/resources/paymentmethods/types/ListPaymentMethodsRequestFutureUsage.java
 src/main/java/com/whop/api/resources/paymentmethods/types/ListPaymentMethodsRequestOrder.java
