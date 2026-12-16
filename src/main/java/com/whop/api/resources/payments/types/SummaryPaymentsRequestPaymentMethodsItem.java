@@ -160,6 +160,9 @@ public final class SummaryPaymentsRequestPaymentMethodsItem {
     public static final SummaryPaymentsRequestPaymentMethodsItem YAPE =
             new SummaryPaymentsRequestPaymentMethodsItem(Value.YAPE, "yape");
 
+    public static final SummaryPaymentsRequestPaymentMethodsItem WERO =
+            new SummaryPaymentsRequestPaymentMethodsItem(Value.WERO, "wero");
+
     public static final SummaryPaymentsRequestPaymentMethodsItem GIROPAY =
             new SummaryPaymentsRequestPaymentMethodsItem(Value.GIROPAY, "giropay");
 
@@ -715,6 +718,8 @@ public final class SummaryPaymentsRequestPaymentMethodsItem {
                 return visitor.visitPaypalExpress();
             case YAPE:
                 return visitor.visitYape();
+            case WERO:
+                return visitor.visitWero();
             case GIROPAY:
                 return visitor.visitGiropay();
             case CMI:
@@ -1106,6 +1111,8 @@ public final class SummaryPaymentsRequestPaymentMethodsItem {
                 return PAYPAL_EXPRESS;
             case "yape":
                 return YAPE;
+            case "wero":
+                return WERO;
             case "giropay":
                 return GIROPAY;
             case "cmi":
@@ -1764,6 +1771,8 @@ public final class SummaryPaymentsRequestPaymentMethodsItem {
 
         WECHAT_PAY,
 
+        WERO,
+
         WHOP_PAY,
 
         YAPE,
@@ -2149,6 +2158,8 @@ public final class SummaryPaymentsRequestPaymentMethodsItem {
         T visitWebpay();
 
         T visitWechatPay();
+
+        T visitWero();
 
         T visitWhopPay();
 

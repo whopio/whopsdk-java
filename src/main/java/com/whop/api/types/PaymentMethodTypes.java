@@ -95,6 +95,8 @@ public final class PaymentMethodTypes {
 
     public static final PaymentMethodTypes YAPE = new PaymentMethodTypes(Value.YAPE, "yape");
 
+    public static final PaymentMethodTypes WERO = new PaymentMethodTypes(Value.WERO, "wero");
+
     public static final PaymentMethodTypes GIROPAY = new PaymentMethodTypes(Value.GIROPAY, "giropay");
 
     public static final PaymentMethodTypes PAYTO_BANK_ACCOUNT =
@@ -430,6 +432,8 @@ public final class PaymentMethodTypes {
                 return visitor.visitPaypalExpress();
             case YAPE:
                 return visitor.visitYape();
+            case WERO:
+                return visitor.visitWero();
             case GIROPAY:
                 return visitor.visitGiropay();
             case PAYTO_BANK_ACCOUNT:
@@ -725,6 +729,8 @@ public final class PaymentMethodTypes {
                 return PAYPAL_EXPRESS;
             case "yape":
                 return YAPE;
+            case "wero":
+                return WERO;
             case "giropay":
                 return GIROPAY;
             case "payto_bank_account":
@@ -1213,6 +1219,8 @@ public final class PaymentMethodTypes {
 
         WECHAT_PAY,
 
+        WERO,
+
         WHOP_PAY,
 
         YAPE,
@@ -1502,6 +1510,8 @@ public final class PaymentMethodTypes {
         T visitWebpay();
 
         T visitWechatPay();
+
+        T visitWero();
 
         T visitWhopPay();
 
