@@ -20,6 +20,7 @@ import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesReques
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestAdsTripleWhaleIntegration;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestAffiliateProgram;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestAppleIapFeePayer;
+import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestCardApplicationImage;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestCardSurcharge;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestCustomerTracking;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestDisputeInsurance;
@@ -53,6 +54,8 @@ public final class UpdatePreferencesRequest {
     private final Optional<UpdatePreferencesRequestAppleIapFeePayer> appleIapFeePayer;
 
     private final Optional<Boolean> cancellationEmails;
+
+    private final Optional<UpdatePreferencesRequestCardApplicationImage> cardApplicationImage;
 
     private final Optional<Boolean> cardPresentEnabled;
 
@@ -111,6 +114,7 @@ public final class UpdatePreferencesRequest {
             Optional<UpdatePreferencesRequestAffiliateProgram> affiliateProgram,
             Optional<UpdatePreferencesRequestAppleIapFeePayer> appleIapFeePayer,
             Optional<Boolean> cancellationEmails,
+            Optional<UpdatePreferencesRequestCardApplicationImage> cardApplicationImage,
             Optional<Boolean> cardPresentEnabled,
             Optional<UpdatePreferencesRequestCardSurcharge> cardSurcharge,
             Optional<Boolean> cardsAutoTopUp,
@@ -143,6 +147,7 @@ public final class UpdatePreferencesRequest {
         this.affiliateProgram = affiliateProgram;
         this.appleIapFeePayer = appleIapFeePayer;
         this.cancellationEmails = cancellationEmails;
+        this.cardApplicationImage = cardApplicationImage;
         this.cardPresentEnabled = cardPresentEnabled;
         this.cardSurcharge = cardSurcharge;
         this.cardsAutoTopUp = cardsAutoTopUp;
@@ -231,6 +236,17 @@ public final class UpdatePreferencesRequest {
     @JsonProperty("cancellation_emails")
     public Optional<Boolean> getCancellationEmails() {
         return cancellationEmails;
+    }
+
+    /**
+     * @return The card image on the hosted card application of this account and its subaccounts, in place of the Whop Card, replaced as a whole. Pass a JSON object containing an <code>id</code> from <a href="/api-reference/files/create-file">Create File</a>. Use a PNG, JPEG or WebP of at most 5 MB. It is cropped to the card's 330:208 shape, so 1320 × 832 pixels fits best. Pass <code>null</code> to remove it, so the account shows its parent's image or the Whop Card. The account needs custom cards turned on by Whop first. Until then, setting an image is refused. Requires the <code>payout:account:update</code> scope on your API key.
+     */
+    @JsonIgnore
+    public Optional<UpdatePreferencesRequestCardApplicationImage> getCardApplicationImage() {
+        if (cardApplicationImage == null) {
+            return Optional.empty();
+        }
+        return cardApplicationImage;
     }
 
     /**
@@ -424,6 +440,12 @@ public final class UpdatePreferencesRequest {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("card_application_image")
+    private Optional<UpdatePreferencesRequestCardApplicationImage> _getCardApplicationImage() {
+        return cardApplicationImage;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("customer_tracking")
     private Optional<UpdatePreferencesRequestCustomerTracking> _getCustomerTracking() {
         return customerTracking;
@@ -455,6 +477,7 @@ public final class UpdatePreferencesRequest {
                 && affiliateProgram.equals(other.affiliateProgram)
                 && appleIapFeePayer.equals(other.appleIapFeePayer)
                 && cancellationEmails.equals(other.cancellationEmails)
+                && cardApplicationImage.equals(other.cardApplicationImage)
                 && cardPresentEnabled.equals(other.cardPresentEnabled)
                 && cardSurcharge.equals(other.cardSurcharge)
                 && cardsAutoTopUp.equals(other.cardsAutoTopUp)
@@ -491,6 +514,7 @@ public final class UpdatePreferencesRequest {
                 this.affiliateProgram,
                 this.appleIapFeePayer,
                 this.cancellationEmails,
+                this.cardApplicationImage,
                 this.cardPresentEnabled,
                 this.cardSurcharge,
                 this.cardsAutoTopUp,
@@ -544,6 +568,8 @@ public final class UpdatePreferencesRequest {
         private Optional<UpdatePreferencesRequestAppleIapFeePayer> appleIapFeePayer = Optional.empty();
 
         private Optional<Boolean> cancellationEmails = Optional.empty();
+
+        private Optional<UpdatePreferencesRequestCardApplicationImage> cardApplicationImage = Optional.empty();
 
         private Optional<Boolean> cardPresentEnabled = Optional.empty();
 
@@ -607,6 +633,7 @@ public final class UpdatePreferencesRequest {
             affiliateProgram(other.getAffiliateProgram());
             appleIapFeePayer(other.getAppleIapFeePayer());
             cancellationEmails(other.getCancellationEmails());
+            cardApplicationImage(other.getCardApplicationImage());
             cardPresentEnabled(other.getCardPresentEnabled());
             cardSurcharge(other.getCardSurcharge());
             cardsAutoTopUp(other.getCardsAutoTopUp());
@@ -746,6 +773,33 @@ public final class UpdatePreferencesRequest {
 
         public Builder cancellationEmails(Boolean cancellationEmails) {
             this.cancellationEmails = Optional.ofNullable(cancellationEmails);
+            return this;
+        }
+
+        /**
+         * <p>The card image on the hosted card application of this account and its subaccounts, in place of the Whop Card, replaced as a whole. Pass a JSON object containing an <code>id</code> from <a href="/api-reference/files/create-file">Create File</a>. Use a PNG, JPEG or WebP of at most 5 MB. It is cropped to the card's 330:208 shape, so 1320 × 832 pixels fits best. Pass <code>null</code> to remove it, so the account shows its parent's image or the Whop Card. The account needs custom cards turned on by Whop first. Until then, setting an image is refused. Requires the <code>payout:account:update</code> scope on your API key.</p>
+         */
+        @JsonSetter(value = "card_application_image", nulls = Nulls.SKIP)
+        public Builder cardApplicationImage(
+                Optional<UpdatePreferencesRequestCardApplicationImage> cardApplicationImage) {
+            this.cardApplicationImage = cardApplicationImage;
+            return this;
+        }
+
+        public Builder cardApplicationImage(UpdatePreferencesRequestCardApplicationImage cardApplicationImage) {
+            this.cardApplicationImage = Optional.ofNullable(cardApplicationImage);
+            return this;
+        }
+
+        public Builder cardApplicationImage(
+                Nullable<UpdatePreferencesRequestCardApplicationImage> cardApplicationImage) {
+            if (cardApplicationImage.isNull()) {
+                this.cardApplicationImage = null;
+            } else if (cardApplicationImage.isEmpty()) {
+                this.cardApplicationImage = Optional.empty();
+            } else {
+                this.cardApplicationImage = Optional.of(cardApplicationImage.get());
+            }
             return this;
         }
 
@@ -1110,6 +1164,7 @@ public final class UpdatePreferencesRequest {
                     affiliateProgram,
                     appleIapFeePayer,
                     cancellationEmails,
+                    cardApplicationImage,
                     cardPresentEnabled,
                     cardSurcharge,
                     cardsAutoTopUp,
@@ -1146,6 +1201,7 @@ public final class UpdatePreferencesRequest {
                     || key.equalsIgnoreCase("affiliate_program")
                     || key.equalsIgnoreCase("apple_iap_fee_payer")
                     || key.equalsIgnoreCase("cancellation_emails")
+                    || key.equalsIgnoreCase("card_application_image")
                     || key.equalsIgnoreCase("card_present_enabled")
                     || key.equalsIgnoreCase("card_surcharge")
                     || key.equalsIgnoreCase("cards_auto_top_up")

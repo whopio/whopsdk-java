@@ -213,6 +213,7 @@ src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreference
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestAffiliateProgramApplicationQuestionsItem.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestAffiliateProgramApplicationQuestionsItemFieldType.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestAppleIapFeePayer.java
+src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestCardApplicationImage.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestCardSurcharge.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestCustomerTracking.java
 src/main/java/com/whop/api/resources/accounts/preferences/types/UpdatePreferencesRequestDisputeInsurance.java

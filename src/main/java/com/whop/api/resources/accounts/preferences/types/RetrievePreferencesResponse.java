@@ -49,6 +49,10 @@ public final class RetrievePreferencesResponse {
 
     private final boolean cancellationEmails;
 
+    private final Optional<String> cardApplicationImageAccountId;
+
+    private final Optional<String> cardApplicationImageUrl;
+
     private final boolean cardPresentEnabled;
 
     private final CardSurchargePreferences cardSurcharge;
@@ -124,6 +128,8 @@ public final class RetrievePreferencesResponse {
             AccountAffiliateProgram affiliateProgram,
             RetrievePreferencesResponseAppleIapFeePayer appleIapFeePayer,
             boolean cancellationEmails,
+            Optional<String> cardApplicationImageAccountId,
+            Optional<String> cardApplicationImageUrl,
             boolean cardPresentEnabled,
             CardSurchargePreferences cardSurcharge,
             boolean cardsAutoTopUp,
@@ -165,6 +171,8 @@ public final class RetrievePreferencesResponse {
         this.affiliateProgram = affiliateProgram;
         this.appleIapFeePayer = appleIapFeePayer;
         this.cancellationEmails = cancellationEmails;
+        this.cardApplicationImageAccountId = cardApplicationImageAccountId;
+        this.cardApplicationImageUrl = cardApplicationImageUrl;
         this.cardPresentEnabled = cardPresentEnabled;
         this.cardSurcharge = cardSurcharge;
         this.cardsAutoTopUp = cardsAutoTopUp;
@@ -272,6 +280,28 @@ public final class RetrievePreferencesResponse {
     @JsonProperty("cancellation_emails")
     public boolean getCancellationEmails() {
         return cancellationEmails;
+    }
+
+    /**
+     * @return ID of the account whose card image <code>card_application_image_url</code> shows: this account, or its parent when it has no image of its own. Show that account's name and logo beside the image. <code>null</code> when the application shows the Whop Card.
+     */
+    @JsonIgnore
+    public Optional<String> getCardApplicationImageAccountId() {
+        if (cardApplicationImageAccountId == null) {
+            return Optional.empty();
+        }
+        return cardApplicationImageAccountId;
+    }
+
+    /**
+     * @return URL of the card image on this account's hosted card application, in place of the Whop Card. Set it with <code>card_application_image</code>. An account without its own image shows its parent's, so a platform's image reaches its subaccounts. <code>null</code> when the application shows the Whop Card.
+     */
+    @JsonIgnore
+    public Optional<String> getCardApplicationImageUrl() {
+        if (cardApplicationImageUrl == null) {
+            return Optional.empty();
+        }
+        return cardApplicationImageUrl;
     }
 
     /**
@@ -566,6 +596,18 @@ public final class RetrievePreferencesResponse {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("card_application_image_account_id")
+    private Optional<String> _getCardApplicationImageAccountId() {
+        return cardApplicationImageAccountId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("card_application_image_url")
+    private Optional<String> _getCardApplicationImageUrl() {
+        return cardApplicationImageUrl;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("covers_subaccount_negative_balances")
     private Optional<Boolean> _getCoversSubaccountNegativeBalances() {
         return coversSubaccountNegativeBalances;
@@ -659,6 +701,8 @@ public final class RetrievePreferencesResponse {
                 && affiliateProgram.equals(other.affiliateProgram)
                 && appleIapFeePayer.equals(other.appleIapFeePayer)
                 && cancellationEmails == other.cancellationEmails
+                && cardApplicationImageAccountId.equals(other.cardApplicationImageAccountId)
+                && cardApplicationImageUrl.equals(other.cardApplicationImageUrl)
                 && cardPresentEnabled == other.cardPresentEnabled
                 && cardSurcharge.equals(other.cardSurcharge)
                 && cardsAutoTopUp == other.cardsAutoTopUp
@@ -704,6 +748,8 @@ public final class RetrievePreferencesResponse {
                 this.affiliateProgram,
                 this.appleIapFeePayer,
                 this.cancellationEmails,
+                this.cardApplicationImageAccountId,
+                this.cardApplicationImageUrl,
                 this.cardPresentEnabled,
                 this.cardSurcharge,
                 this.cardsAutoTopUp,
@@ -942,6 +988,24 @@ public final class RetrievePreferencesResponse {
         _FinalStage adsPaymentMethods(RetrievePreferencesResponseAdsPaymentMethods adsPaymentMethods);
 
         _FinalStage adsPaymentMethods(Nullable<RetrievePreferencesResponseAdsPaymentMethods> adsPaymentMethods);
+
+        /**
+         * <p>ID of the account whose card image <code>card_application_image_url</code> shows: this account, or its parent when it has no image of its own. Show that account's name and logo beside the image. <code>null</code> when the application shows the Whop Card.</p>
+         */
+        _FinalStage cardApplicationImageAccountId(Optional<String> cardApplicationImageAccountId);
+
+        _FinalStage cardApplicationImageAccountId(String cardApplicationImageAccountId);
+
+        _FinalStage cardApplicationImageAccountId(Nullable<String> cardApplicationImageAccountId);
+
+        /**
+         * <p>URL of the card image on this account's hosted card application, in place of the Whop Card. Set it with <code>card_application_image</code>. An account without its own image shows its parent's, so a platform's image reaches its subaccounts. <code>null</code> when the application shows the Whop Card.</p>
+         */
+        _FinalStage cardApplicationImageUrl(Optional<String> cardApplicationImageUrl);
+
+        _FinalStage cardApplicationImageUrl(String cardApplicationImageUrl);
+
+        _FinalStage cardApplicationImageUrl(Nullable<String> cardApplicationImageUrl);
 
         /**
          * <p>Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released back to this account when the subaccount's balance is back to zero. A reserve still held 180 days later is paid to the subaccount and never comes back to this account. The 180 days start when the subaccount went negative or when this was turned on, whichever is later. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. <code>null</code> when the account has no subaccounts.</p>
@@ -1187,6 +1251,10 @@ public final class RetrievePreferencesResponse {
 
         private Optional<Boolean> coversSubaccountNegativeBalances = Optional.empty();
 
+        private Optional<String> cardApplicationImageUrl = Optional.empty();
+
+        private Optional<String> cardApplicationImageAccountId = Optional.empty();
+
         private Optional<RetrievePreferencesResponseAdsPaymentMethods> adsPaymentMethods = Optional.empty();
 
         private List<RetrievePreferencesResponseAdsCertificationsItem> adsCertifications = new ArrayList<>();
@@ -1206,6 +1274,8 @@ public final class RetrievePreferencesResponse {
             affiliateProgram(other.getAffiliateProgram());
             appleIapFeePayer(other.getAppleIapFeePayer());
             cancellationEmails(other.getCancellationEmails());
+            cardApplicationImageAccountId(other.getCardApplicationImageAccountId());
+            cardApplicationImageUrl(other.getCardApplicationImageUrl());
             cardPresentEnabled(other.getCardPresentEnabled());
             cardSurcharge(other.getCardSurcharge());
             cardsAutoTopUp(other.getCardsAutoTopUp());
@@ -2030,6 +2100,78 @@ public final class RetrievePreferencesResponse {
         }
 
         /**
+         * <p>URL of the card image on this account's hosted card application, in place of the Whop Card. Set it with <code>card_application_image</code>. An account without its own image shows its parent's, so a platform's image reaches its subaccounts. <code>null</code> when the application shows the Whop Card.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cardApplicationImageUrl(Nullable<String> cardApplicationImageUrl) {
+            if (cardApplicationImageUrl.isNull()) {
+                this.cardApplicationImageUrl = null;
+            } else if (cardApplicationImageUrl.isEmpty()) {
+                this.cardApplicationImageUrl = Optional.empty();
+            } else {
+                this.cardApplicationImageUrl = Optional.of(cardApplicationImageUrl.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>URL of the card image on this account's hosted card application, in place of the Whop Card. Set it with <code>card_application_image</code>. An account without its own image shows its parent's, so a platform's image reaches its subaccounts. <code>null</code> when the application shows the Whop Card.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cardApplicationImageUrl(String cardApplicationImageUrl) {
+            this.cardApplicationImageUrl = Optional.ofNullable(cardApplicationImageUrl);
+            return this;
+        }
+
+        /**
+         * <p>URL of the card image on this account's hosted card application, in place of the Whop Card. Set it with <code>card_application_image</code>. An account without its own image shows its parent's, so a platform's image reaches its subaccounts. <code>null</code> when the application shows the Whop Card.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "card_application_image_url", nulls = Nulls.SKIP)
+        public _FinalStage cardApplicationImageUrl(Optional<String> cardApplicationImageUrl) {
+            this.cardApplicationImageUrl = cardApplicationImageUrl;
+            return this;
+        }
+
+        /**
+         * <p>ID of the account whose card image <code>card_application_image_url</code> shows: this account, or its parent when it has no image of its own. Show that account's name and logo beside the image. <code>null</code> when the application shows the Whop Card.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cardApplicationImageAccountId(Nullable<String> cardApplicationImageAccountId) {
+            if (cardApplicationImageAccountId.isNull()) {
+                this.cardApplicationImageAccountId = null;
+            } else if (cardApplicationImageAccountId.isEmpty()) {
+                this.cardApplicationImageAccountId = Optional.empty();
+            } else {
+                this.cardApplicationImageAccountId = Optional.of(cardApplicationImageAccountId.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>ID of the account whose card image <code>card_application_image_url</code> shows: this account, or its parent when it has no image of its own. Show that account's name and logo beside the image. <code>null</code> when the application shows the Whop Card.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cardApplicationImageAccountId(String cardApplicationImageAccountId) {
+            this.cardApplicationImageAccountId = Optional.ofNullable(cardApplicationImageAccountId);
+            return this;
+        }
+
+        /**
+         * <p>ID of the account whose card image <code>card_application_image_url</code> shows: this account, or its parent when it has no image of its own. Show that account's name and logo beside the image. <code>null</code> when the application shows the Whop Card.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "card_application_image_account_id", nulls = Nulls.SKIP)
+        public _FinalStage cardApplicationImageAccountId(Optional<String> cardApplicationImageAccountId) {
+            this.cardApplicationImageAccountId = cardApplicationImageAccountId;
+            return this;
+        }
+
+        /**
          * <p>How the account pays for Whop Ads spend. <code>primary</code> is charged first; <code>backup</code> covers the charge when the primary fails. <code>null</code> until ads billing has been configured.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -2113,6 +2255,8 @@ public final class RetrievePreferencesResponse {
                     affiliateProgram,
                     appleIapFeePayer,
                     cancellationEmails,
+                    cardApplicationImageAccountId,
+                    cardApplicationImageUrl,
                     cardPresentEnabled,
                     cardSurcharge,
                     cardsAutoTopUp,
@@ -2158,6 +2302,8 @@ public final class RetrievePreferencesResponse {
                     || key.equalsIgnoreCase("affiliate_program")
                     || key.equalsIgnoreCase("apple_iap_fee_payer")
                     || key.equalsIgnoreCase("cancellation_emails")
+                    || key.equalsIgnoreCase("card_application_image_account_id")
+                    || key.equalsIgnoreCase("card_application_image_url")
                     || key.equalsIgnoreCase("card_present_enabled")
                     || key.equalsIgnoreCase("card_surcharge")
                     || key.equalsIgnoreCase("cards_auto_top_up")
