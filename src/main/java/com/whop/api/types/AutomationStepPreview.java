@@ -15,7 +15,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -25,6 +27,8 @@ import org.jetbrains.annotations.NotNull;
 @JsonDeserialize(builder = AutomationStepPreview.Builder.class)
 public final class AutomationStepPreview {
     private final AutomationStepPreviewActionType actionType;
+
+    private final List<File> attachments;
 
     private final Optional<String> branch;
 
@@ -44,6 +48,7 @@ public final class AutomationStepPreview {
 
     private AutomationStepPreview(
             AutomationStepPreviewActionType actionType,
+            List<File> attachments,
             Optional<String> branch,
             Optional<String> html,
             AutomationStepPreviewOutcome outcome,
@@ -53,6 +58,7 @@ public final class AutomationStepPreview {
             Optional<String> text,
             Map<String, Object> additionalProperties) {
         this.actionType = actionType;
+        this.attachments = attachments;
         this.branch = branch;
         this.html = html;
         this.outcome = outcome;
@@ -69,6 +75,11 @@ public final class AutomationStepPreview {
     @JsonProperty("action_type")
     public AutomationStepPreviewActionType getActionType() {
         return actionType;
+    }
+
+    @JsonProperty("attachments")
+    public List<File> getAttachments() {
+        return attachments;
     }
 
     /**
@@ -194,6 +205,7 @@ public final class AutomationStepPreview {
 
     private boolean equalTo(AutomationStepPreview other) {
         return actionType.equals(other.actionType)
+                && attachments.equals(other.attachments)
                 && branch.equals(other.branch)
                 && html.equals(other.html)
                 && outcome.equals(other.outcome)
@@ -207,6 +219,7 @@ public final class AutomationStepPreview {
     public int hashCode() {
         return Objects.hash(
                 this.actionType,
+                this.attachments,
                 this.branch,
                 this.html,
                 this.outcome,
@@ -247,6 +260,12 @@ public final class AutomationStepPreview {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        _FinalStage attachments(List<File> attachments);
+
+        _FinalStage addAttachments(File attachments);
+
+        _FinalStage addAllAttachments(List<File> attachments);
 
         /**
          * <p>The branch the member takes. <code>null</code> unless a <code>logic_branch</code> step branched.</p>
@@ -321,6 +340,8 @@ public final class AutomationStepPreview {
 
         private Optional<String> branch = Optional.empty();
 
+        private List<File> attachments = new ArrayList<>();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -328,6 +349,7 @@ public final class AutomationStepPreview {
         @java.lang.Override
         public Builder from(AutomationStepPreview other) {
             actionType(other.getActionType());
+            attachments(other.getAttachments());
             branch(other.getBranch());
             html(other.getHtml());
             outcome(other.getOutcome());
@@ -577,14 +599,48 @@ public final class AutomationStepPreview {
         }
 
         @java.lang.Override
+        public _FinalStage addAllAttachments(List<File> attachments) {
+            if (attachments != null) {
+                this.attachments.addAll(attachments);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addAttachments(File attachments) {
+            this.attachments.add(attachments);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "attachments", nulls = Nulls.SKIP)
+        public _FinalStage attachments(List<File> attachments) {
+            this.attachments.clear();
+            if (attachments != null) {
+                this.attachments.addAll(attachments);
+            }
+            return this;
+        }
+
+        @java.lang.Override
         public AutomationStepPreview build() {
             return new AutomationStepPreview(
-                    actionType, branch, html, outcome, preheader, reason, subject, text, additionalProperties);
+                    actionType,
+                    attachments,
+                    branch,
+                    html,
+                    outcome,
+                    preheader,
+                    reason,
+                    subject,
+                    text,
+                    additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("action_type")
+                    || key.equalsIgnoreCase("attachments")
                     || key.equalsIgnoreCase("branch")
                     || key.equalsIgnoreCase("html")
                     || key.equalsIgnoreCase("outcome")
