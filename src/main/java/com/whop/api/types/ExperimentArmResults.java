@@ -130,7 +130,7 @@ public final class ExperimentArmResults {
     }
 
     /**
-     * @return Whether <code>lift_confidence_interval</code> excludes zero, so the lift is unlikely to be noise. <code>false</code> while the interval is unknown. <code>null</code> on the control.
+     * @return Whether the change is statistically significant. If the control has no conversions, this tests the absolute change in conversion rate. Otherwise, <code>lift_confidence_interval</code> must exclude zero. <code>false</code> for insufficient data. <code>null</code> on the control.
      */
     @JsonIgnore
     public Optional<Boolean> getStatisticallySignificant() {
@@ -428,7 +428,7 @@ public final class ExperimentArmResults {
         }
 
         /**
-         * <p>Whether <code>lift_confidence_interval</code> excludes zero, so the lift is unlikely to be noise. <code>false</code> while the interval is unknown. <code>null</code> on the control.</p>
+         * <p>Whether the change is statistically significant. If the control has no conversions, this tests the absolute change in conversion rate. Otherwise, <code>lift_confidence_interval</code> must exclude zero. <code>false</code> for insufficient data. <code>null</code> on the control.</p>
          */
         @JsonSetter(value = "statistically_significant", nulls = Nulls.SKIP)
         public Builder statisticallySignificant(Optional<Boolean> statisticallySignificant) {
