@@ -95,6 +95,8 @@ public final class Invoice {
 
     private final Optional<String> scheduledSendAt;
 
+    private final Optional<InvoiceScheduledSendError> scheduledSendError;
+
     private final boolean sendsOnDueDate;
 
     private final InvoiceStatus status;
@@ -150,6 +152,7 @@ public final class Invoice {
             Optional<String> scheduledChargeAt,
             Optional<InvoiceScheduledCollectionMethod> scheduledCollectionMethod,
             Optional<String> scheduledSendAt,
+            Optional<InvoiceScheduledSendError> scheduledSendError,
             boolean sendsOnDueDate,
             InvoiceStatus status,
             Optional<String> subscriptionStartsAt,
@@ -194,6 +197,7 @@ public final class Invoice {
         this.scheduledChargeAt = scheduledChargeAt;
         this.scheduledCollectionMethod = scheduledCollectionMethod;
         this.scheduledSendAt = scheduledSendAt;
+        this.scheduledSendError = scheduledSendError;
         this.sendsOnDueDate = sendsOnDueDate;
         this.status = status;
         this.subscriptionStartsAt = subscriptionStartsAt;
@@ -473,7 +477,18 @@ public final class Invoice {
     }
 
     /**
-     * @return Whether this draft is issued automatically when its <code>due_at</code> arrives. Issuing it charges its <code>payment_method_id</code>, or emails its payment link to its <code>recipient_emails</code>. <code>false</code> for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. <code>false</code> while sending the draft would fail for missing recipients or an unavailable payment link. <code>false</code> for a draft that had no future <code>due_at</code> when it was last saved. <code>false</code> for a draft created before 2026-11-12T22:00:00Z.
+     * @return Why a scheduled draft could not be sent. Null without invoice read permission, before failure, after issuance, or after scheduling it again.
+     */
+    @JsonIgnore
+    public Optional<InvoiceScheduledSendError> getScheduledSendError() {
+        if (scheduledSendError == null) {
+            return Optional.empty();
+        }
+        return scheduledSendError;
+    }
+
+    /**
+     * @return Whether this draft is issued automatically when its <code>due_at</code> arrives. Issuing it charges its <code>payment_method_id</code>, or emails its payment link to its <code>recipient_emails</code>. <code>false</code> for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. <code>false</code> while sending the draft would fail for missing recipients or an unavailable payment link. <code>false</code> after a scheduled send fails, until you send the draft or schedule it again. <code>false</code> for a draft that had no future <code>due_at</code> when it was last saved. <code>false</code> for a draft created before 2026-11-12T22:00:00Z.
      */
     @JsonProperty("sends_on_due_date")
     public boolean getSendsOnDueDate() {
@@ -653,6 +668,12 @@ public final class Invoice {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("scheduled_send_error")
+    private Optional<InvoiceScheduledSendError> _getScheduledSendError() {
+        return scheduledSendError;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("subscription_starts_at")
     private Optional<String> _getSubscriptionStartsAt() {
         return subscriptionStartsAt;
@@ -710,6 +731,7 @@ public final class Invoice {
                 && scheduledChargeAt.equals(other.scheduledChargeAt)
                 && scheduledCollectionMethod.equals(other.scheduledCollectionMethod)
                 && scheduledSendAt.equals(other.scheduledSendAt)
+                && scheduledSendError.equals(other.scheduledSendError)
                 && sendsOnDueDate == other.sendsOnDueDate
                 && status.equals(other.status)
                 && subscriptionStartsAt.equals(other.subscriptionStartsAt)
@@ -758,6 +780,7 @@ public final class Invoice {
                 this.scheduledChargeAt,
                 this.scheduledCollectionMethod,
                 this.scheduledSendAt,
+                this.scheduledSendError,
                 this.sendsOnDueDate,
                 this.status,
                 this.subscriptionStartsAt,
@@ -839,7 +862,7 @@ public final class Invoice {
 
     public interface SendsOnDueDateStage {
         /**
-         * <p>Whether this draft is issued automatically when its <code>due_at</code> arrives. Issuing it charges its <code>payment_method_id</code>, or emails its payment link to its <code>recipient_emails</code>. <code>false</code> for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. <code>false</code> while sending the draft would fail for missing recipients or an unavailable payment link. <code>false</code> for a draft that had no future <code>due_at</code> when it was last saved. <code>false</code> for a draft created before 2026-11-12T22:00:00Z.</p>
+         * <p>Whether this draft is issued automatically when its <code>due_at</code> arrives. Issuing it charges its <code>payment_method_id</code>, or emails its payment link to its <code>recipient_emails</code>. <code>false</code> for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. <code>false</code> while sending the draft would fail for missing recipients or an unavailable payment link. <code>false</code> after a scheduled send fails, until you send the draft or schedule it again. <code>false</code> for a draft that had no future <code>due_at</code> when it was last saved. <code>false</code> for a draft created before 2026-11-12T22:00:00Z.</p>
          */
         StatusStage sendsOnDueDate(boolean sendsOnDueDate);
     }
@@ -1046,6 +1069,15 @@ public final class Invoice {
         _FinalStage scheduledSendAt(Nullable<String> scheduledSendAt);
 
         /**
+         * <p>Why a scheduled draft could not be sent. Null without invoice read permission, before failure, after issuance, or after scheduling it again.</p>
+         */
+        _FinalStage scheduledSendError(Optional<InvoiceScheduledSendError> scheduledSendError);
+
+        _FinalStage scheduledSendError(InvoiceScheduledSendError scheduledSendError);
+
+        _FinalStage scheduledSendError(Nullable<InvoiceScheduledSendError> scheduledSendError);
+
+        /**
          * <p>When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp. Renewals count from this moment. <code>null</code> starts the period when the invoice is paid, and so does a time that has passed by then. An invoice with a start date skips its variants' free trial. With <code>charge_at_subscription_start</code>, the subscription and its access begin at this moment instead.</p>
          */
         _FinalStage subscriptionStartsAt(Optional<String> subscriptionStartsAt);
@@ -1127,6 +1159,8 @@ public final class Invoice {
         private Optional<Money> taxAmount = Optional.empty();
 
         private Optional<String> subscriptionStartsAt = Optional.empty();
+
+        private Optional<InvoiceScheduledSendError> scheduledSendError = Optional.empty();
 
         private Optional<String> scheduledSendAt = Optional.empty();
 
@@ -1212,6 +1246,7 @@ public final class Invoice {
             scheduledChargeAt(other.getScheduledChargeAt());
             scheduledCollectionMethod(other.getScheduledCollectionMethod());
             scheduledSendAt(other.getScheduledSendAt());
+            scheduledSendError(other.getScheduledSendError());
             sendsOnDueDate(other.getSendsOnDueDate());
             status(other.getStatus());
             subscriptionStartsAt(other.getSubscriptionStartsAt());
@@ -1321,7 +1356,7 @@ public final class Invoice {
         }
 
         /**
-         * <p>Whether this draft is issued automatically when its <code>due_at</code> arrives. Issuing it charges its <code>payment_method_id</code>, or emails its payment link to its <code>recipient_emails</code>. <code>false</code> for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. <code>false</code> while sending the draft would fail for missing recipients or an unavailable payment link. <code>false</code> for a draft that had no future <code>due_at</code> when it was last saved. <code>false</code> for a draft created before 2026-11-12T22:00:00Z.</p>
+         * <p>Whether this draft is issued automatically when its <code>due_at</code> arrives. Issuing it charges its <code>payment_method_id</code>, or emails its payment link to its <code>recipient_emails</code>. <code>false</code> for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. <code>false</code> while sending the draft would fail for missing recipients or an unavailable payment link. <code>false</code> after a scheduled send fails, until you send the draft or schedule it again. <code>false</code> for a draft that had no future <code>due_at</code> when it was last saved. <code>false</code> for a draft created before 2026-11-12T22:00:00Z.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1450,6 +1485,42 @@ public final class Invoice {
         @JsonSetter(value = "subscription_starts_at", nulls = Nulls.SKIP)
         public _FinalStage subscriptionStartsAt(Optional<String> subscriptionStartsAt) {
             this.subscriptionStartsAt = subscriptionStartsAt;
+            return this;
+        }
+
+        /**
+         * <p>Why a scheduled draft could not be sent. Null without invoice read permission, before failure, after issuance, or after scheduling it again.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage scheduledSendError(Nullable<InvoiceScheduledSendError> scheduledSendError) {
+            if (scheduledSendError.isNull()) {
+                this.scheduledSendError = null;
+            } else if (scheduledSendError.isEmpty()) {
+                this.scheduledSendError = Optional.empty();
+            } else {
+                this.scheduledSendError = Optional.of(scheduledSendError.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Why a scheduled draft could not be sent. Null without invoice read permission, before failure, after issuance, or after scheduling it again.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage scheduledSendError(InvoiceScheduledSendError scheduledSendError) {
+            this.scheduledSendError = Optional.ofNullable(scheduledSendError);
+            return this;
+        }
+
+        /**
+         * <p>Why a scheduled draft could not be sent. Null without invoice read permission, before failure, after issuance, or after scheduling it again.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "scheduled_send_error", nulls = Nulls.SKIP)
+        public _FinalStage scheduledSendError(Optional<InvoiceScheduledSendError> scheduledSendError) {
+            this.scheduledSendError = scheduledSendError;
             return this;
         }
 
@@ -2152,6 +2223,7 @@ public final class Invoice {
                     scheduledChargeAt,
                     scheduledCollectionMethod,
                     scheduledSendAt,
+                    scheduledSendError,
                     sendsOnDueDate,
                     status,
                     subscriptionStartsAt,
@@ -2200,6 +2272,7 @@ public final class Invoice {
                     || key.equalsIgnoreCase("scheduled_charge_at")
                     || key.equalsIgnoreCase("scheduled_collection_method")
                     || key.equalsIgnoreCase("scheduled_send_at")
+                    || key.equalsIgnoreCase("scheduled_send_error")
                     || key.equalsIgnoreCase("sends_on_due_date")
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("subscription_starts_at")

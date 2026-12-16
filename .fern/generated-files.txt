@@ -4271,6 +4271,7 @@ src/main/java/com/whop/api/types/InvoiceObject.java
 src/main/java/com/whop/api/types/InvoicePdf.java
 src/main/java/com/whop/api/types/InvoiceQuote.java
 src/main/java/com/whop/api/types/InvoiceScheduledCollectionMethod.java
+src/main/java/com/whop/api/types/InvoiceScheduledSendError.java
 src/main/java/com/whop/api/types/InvoiceSend.java
 src/main/java/com/whop/api/types/InvoiceSendKind.java
 src/main/java/com/whop/api/types/InvoiceStatus.java
