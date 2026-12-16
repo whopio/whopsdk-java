@@ -28,7 +28,7 @@ public class AsyncPaypalLinkSessionsClient {
     }
 
     /**
-     * Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to <code>authorize_url</code>. After they log in, PayPal returns them to Whop, and Whop redirects the browser to your <code>return_url</code>. The redirect adds a <code>paypal_link_token</code> query parameter to pass to <code>POST /payouts/methods</code>. If the login fails or is canceled, <code>return_url</code> receives an <code>error</code> query parameter (<code>paypal_login_canceled</code> or <code>paypal_login_failed</code>) instead. The payout method saved this way pays the email on the PayPal account. Its holder name must match the name on the account's payout setup.
+     * Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to <code>authorize_url</code>. After they log in, PayPal returns them to Whop, and Whop redirects the browser to your <code>return_url</code>. The redirect adds a <code>paypal_link_token</code> query parameter to pass to <code>POST /payouts/methods</code>. If the login fails or is canceled, <code>return_url</code> receives an <code>error</code> query parameter (<code>paypal_login_canceled</code> or <code>paypal_login_failed</code>) instead. The payout method sends funds to the confirmed PayPal email address. A name match is required for personal balances and accounts with <code>require_paypal_payout_name_match</code> on.
      */
     public CompletableFuture<CreatePaypalLinkSessionsResponse> create(CreatePaypalLinkSessionsRequest request) {
         CompletableFuture<WhopApiHttpResponse<CreatePaypalLinkSessionsResponse>> rawFuture =
@@ -43,7 +43,7 @@ public class AsyncPaypalLinkSessionsClient {
     }
 
     /**
-     * Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to <code>authorize_url</code>. After they log in, PayPal returns them to Whop, and Whop redirects the browser to your <code>return_url</code>. The redirect adds a <code>paypal_link_token</code> query parameter to pass to <code>POST /payouts/methods</code>. If the login fails or is canceled, <code>return_url</code> receives an <code>error</code> query parameter (<code>paypal_login_canceled</code> or <code>paypal_login_failed</code>) instead. The payout method saved this way pays the email on the PayPal account. Its holder name must match the name on the account's payout setup.
+     * Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to <code>authorize_url</code>. After they log in, PayPal returns them to Whop, and Whop redirects the browser to your <code>return_url</code>. The redirect adds a <code>paypal_link_token</code> query parameter to pass to <code>POST /payouts/methods</code>. If the login fails or is canceled, <code>return_url</code> receives an <code>error</code> query parameter (<code>paypal_login_canceled</code> or <code>paypal_login_failed</code>) instead. The payout method sends funds to the confirmed PayPal email address. A name match is required for personal balances and accounts with <code>require_paypal_payout_name_match</code> on.
      */
     public CompletableFuture<CreatePaypalLinkSessionsResponse> create(
             CreatePaypalLinkSessionsRequest request, RequestOptions requestOptions) {

@@ -92,6 +92,8 @@ public final class UpdatePreferencesRequest {
 
     private final Optional<Boolean> renewalReminderEmails;
 
+    private final Optional<Boolean> requirePaypalPayoutNameMatch;
+
     private final Optional<Boolean> reviewRequestEmails;
 
     private final Optional<Boolean> subaccountNotifications;
@@ -130,6 +132,7 @@ public final class UpdatePreferencesRequest {
             Optional<UpdatePreferencesRequestPosReceipt> posReceipt,
             Optional<UpdatePreferencesRequestPreferredSettlementCurrency> preferredSettlementCurrency,
             Optional<Boolean> renewalReminderEmails,
+            Optional<Boolean> requirePaypalPayoutNameMatch,
             Optional<Boolean> reviewRequestEmails,
             Optional<Boolean> subaccountNotifications,
             Optional<Boolean> subaccountTeamViewOnly,
@@ -162,6 +165,7 @@ public final class UpdatePreferencesRequest {
         this.posReceipt = posReceipt;
         this.preferredSettlementCurrency = preferredSettlementCurrency;
         this.renewalReminderEmails = renewalReminderEmails;
+        this.requirePaypalPayoutNameMatch = requirePaypalPayoutNameMatch;
         this.reviewRequestEmails = reviewRequestEmails;
         this.subaccountNotifications = subaccountNotifications;
         this.subaccountTeamViewOnly = subaccountTeamViewOnly;
@@ -392,6 +396,14 @@ public final class UpdatePreferencesRequest {
     }
 
     /**
+     * @return Require matching names when connecting payout methods with PayPal login. Set this preference on the platform account. It applies to the platform and its subaccounts. Requires the <code>payout:account:update</code> scope.
+     */
+    @JsonProperty("require_paypal_payout_name_match")
+    public Optional<Boolean> getRequirePaypalPayoutNameMatch() {
+        return requirePaypalPayoutNameMatch;
+    }
+
+    /**
      * @return Whether Whop emails customers after a purchase asking them to leave a review. Set it to <code>false</code> to stop these emails, including ones already scheduled. Requires the <code>company:update</code> scope on your API key.
      */
     @JsonProperty("review_request_emails")
@@ -474,6 +486,7 @@ public final class UpdatePreferencesRequest {
                 && posReceipt.equals(other.posReceipt)
                 && preferredSettlementCurrency.equals(other.preferredSettlementCurrency)
                 && renewalReminderEmails.equals(other.renewalReminderEmails)
+                && requirePaypalPayoutNameMatch.equals(other.requirePaypalPayoutNameMatch)
                 && reviewRequestEmails.equals(other.reviewRequestEmails)
                 && subaccountNotifications.equals(other.subaccountNotifications)
                 && subaccountTeamViewOnly.equals(other.subaccountTeamViewOnly)
@@ -510,6 +523,7 @@ public final class UpdatePreferencesRequest {
                 this.posReceipt,
                 this.preferredSettlementCurrency,
                 this.renewalReminderEmails,
+                this.requirePaypalPayoutNameMatch,
                 this.reviewRequestEmails,
                 this.subaccountNotifications,
                 this.subaccountTeamViewOnly,
@@ -585,6 +599,8 @@ public final class UpdatePreferencesRequest {
 
         private Optional<Boolean> renewalReminderEmails = Optional.empty();
 
+        private Optional<Boolean> requirePaypalPayoutNameMatch = Optional.empty();
+
         private Optional<Boolean> reviewRequestEmails = Optional.empty();
 
         private Optional<Boolean> subaccountNotifications = Optional.empty();
@@ -626,6 +642,7 @@ public final class UpdatePreferencesRequest {
             posReceipt(other.getPosReceipt());
             preferredSettlementCurrency(other.getPreferredSettlementCurrency());
             renewalReminderEmails(other.getRenewalReminderEmails());
+            requirePaypalPayoutNameMatch(other.getRequirePaypalPayoutNameMatch());
             reviewRequestEmails(other.getReviewRequestEmails());
             subaccountNotifications(other.getSubaccountNotifications());
             subaccountTeamViewOnly(other.getSubaccountTeamViewOnly());
@@ -1043,6 +1060,20 @@ public final class UpdatePreferencesRequest {
         }
 
         /**
+         * <p>Require matching names when connecting payout methods with PayPal login. Set this preference on the platform account. It applies to the platform and its subaccounts. Requires the <code>payout:account:update</code> scope.</p>
+         */
+        @JsonSetter(value = "require_paypal_payout_name_match", nulls = Nulls.SKIP)
+        public Builder requirePaypalPayoutNameMatch(Optional<Boolean> requirePaypalPayoutNameMatch) {
+            this.requirePaypalPayoutNameMatch = requirePaypalPayoutNameMatch;
+            return this;
+        }
+
+        public Builder requirePaypalPayoutNameMatch(Boolean requirePaypalPayoutNameMatch) {
+            this.requirePaypalPayoutNameMatch = Optional.ofNullable(requirePaypalPayoutNameMatch);
+            return this;
+        }
+
+        /**
          * <p>Whether Whop emails customers after a purchase asking them to leave a review. Set it to <code>false</code> to stop these emails, including ones already scheduled. Requires the <code>company:update</code> scope on your API key.</p>
          */
         @JsonSetter(value = "review_request_emails", nulls = Nulls.SKIP)
@@ -1129,6 +1160,7 @@ public final class UpdatePreferencesRequest {
                     posReceipt,
                     preferredSettlementCurrency,
                     renewalReminderEmails,
+                    requirePaypalPayoutNameMatch,
                     reviewRequestEmails,
                     subaccountNotifications,
                     subaccountTeamViewOnly,
@@ -1165,6 +1197,7 @@ public final class UpdatePreferencesRequest {
                     || key.equalsIgnoreCase("pos_receipt")
                     || key.equalsIgnoreCase("preferred_settlement_currency")
                     || key.equalsIgnoreCase("renewal_reminder_emails")
+                    || key.equalsIgnoreCase("require_paypal_payout_name_match")
                     || key.equalsIgnoreCase("review_request_emails")
                     || key.equalsIgnoreCase("subaccount_notifications")
                     || key.equalsIgnoreCase("subaccount_team_view_only")
