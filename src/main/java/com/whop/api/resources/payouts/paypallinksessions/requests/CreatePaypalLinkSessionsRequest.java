@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.resources.payouts.paypallinksessions.types.CreatePaypalLinkSessionsRequestNameMatch;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -25,6 +26,8 @@ public final class CreatePaypalLinkSessionsRequest {
 
     private final Optional<String> destinationCurrency;
 
+    private final Optional<CreatePaypalLinkSessionsRequestNameMatch> nameMatch;
+
     private final String returnUrl;
 
     private final String supportedPayoutMethodId;
@@ -36,12 +39,14 @@ public final class CreatePaypalLinkSessionsRequest {
     private CreatePaypalLinkSessionsRequest(
             Optional<String> accountId,
             Optional<String> destinationCurrency,
+            Optional<CreatePaypalLinkSessionsRequestNameMatch> nameMatch,
             String returnUrl,
             String supportedPayoutMethodId,
             Optional<String> userId,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
         this.destinationCurrency = destinationCurrency;
+        this.nameMatch = nameMatch;
         this.returnUrl = returnUrl;
         this.supportedPayoutMethodId = supportedPayoutMethodId;
         this.userId = userId;
@@ -62,6 +67,14 @@ public final class CreatePaypalLinkSessionsRequest {
     @JsonProperty("destination_currency")
     public Optional<String> getDestinationCurrency() {
         return destinationCurrency;
+    }
+
+    /**
+     * @return Name matching for this PayPal login session on a business account.
+     */
+    @JsonProperty("name_match")
+    public Optional<CreatePaypalLinkSessionsRequestNameMatch> getNameMatch() {
+        return nameMatch;
     }
 
     /**
@@ -102,6 +115,7 @@ public final class CreatePaypalLinkSessionsRequest {
     private boolean equalTo(CreatePaypalLinkSessionsRequest other) {
         return accountId.equals(other.accountId)
                 && destinationCurrency.equals(other.destinationCurrency)
+                && nameMatch.equals(other.nameMatch)
                 && returnUrl.equals(other.returnUrl)
                 && supportedPayoutMethodId.equals(other.supportedPayoutMethodId)
                 && userId.equals(other.userId);
@@ -110,7 +124,12 @@ public final class CreatePaypalLinkSessionsRequest {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.accountId, this.destinationCurrency, this.returnUrl, this.supportedPayoutMethodId, this.userId);
+                this.accountId,
+                this.destinationCurrency,
+                this.nameMatch,
+                this.returnUrl,
+                this.supportedPayoutMethodId,
+                this.userId);
     }
 
     @java.lang.Override
@@ -160,6 +179,13 @@ public final class CreatePaypalLinkSessionsRequest {
         _FinalStage destinationCurrency(String destinationCurrency);
 
         /**
+         * <p>Name matching for this PayPal login session on a business account.</p>
+         */
+        _FinalStage nameMatch(Optional<CreatePaypalLinkSessionsRequestNameMatch> nameMatch);
+
+        _FinalStage nameMatch(CreatePaypalLinkSessionsRequestNameMatch nameMatch);
+
+        /**
          * <p>The user who will own the PayPal payout method, prefixed <code>user_</code>. Provide this or <code>account_id</code>.</p>
          */
         _FinalStage userId(Optional<String> userId);
@@ -175,6 +201,8 @@ public final class CreatePaypalLinkSessionsRequest {
 
         private Optional<String> userId = Optional.empty();
 
+        private Optional<CreatePaypalLinkSessionsRequestNameMatch> nameMatch = Optional.empty();
+
         private Optional<String> destinationCurrency = Optional.empty();
 
         private Optional<String> accountId = Optional.empty();
@@ -187,6 +215,7 @@ public final class CreatePaypalLinkSessionsRequest {
         public Builder from(CreatePaypalLinkSessionsRequest other) {
             accountId(other.getAccountId());
             destinationCurrency(other.getDestinationCurrency());
+            nameMatch(other.getNameMatch());
             returnUrl(other.getReturnUrl());
             supportedPayoutMethodId(other.getSupportedPayoutMethodId());
             userId(other.getUserId());
@@ -237,6 +266,26 @@ public final class CreatePaypalLinkSessionsRequest {
         }
 
         /**
+         * <p>Name matching for this PayPal login session on a business account.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage nameMatch(CreatePaypalLinkSessionsRequestNameMatch nameMatch) {
+            this.nameMatch = Optional.ofNullable(nameMatch);
+            return this;
+        }
+
+        /**
+         * <p>Name matching for this PayPal login session on a business account.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "name_match", nulls = Nulls.SKIP)
+        public _FinalStage nameMatch(Optional<CreatePaypalLinkSessionsRequestNameMatch> nameMatch) {
+            this.nameMatch = nameMatch;
+            return this;
+        }
+
+        /**
          * <p>Currency the PayPal payout method will deliver payouts in.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -279,13 +328,20 @@ public final class CreatePaypalLinkSessionsRequest {
         @java.lang.Override
         public CreatePaypalLinkSessionsRequest build() {
             return new CreatePaypalLinkSessionsRequest(
-                    accountId, destinationCurrency, returnUrl, supportedPayoutMethodId, userId, additionalProperties);
+                    accountId,
+                    destinationCurrency,
+                    nameMatch,
+                    returnUrl,
+                    supportedPayoutMethodId,
+                    userId,
+                    additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("destination_currency")
+                    || key.equalsIgnoreCase("name_match")
                     || key.equalsIgnoreCase("return_url")
                     || key.equalsIgnoreCase("supported_payout_method_id")
                     || key.equalsIgnoreCase("user_id")) {

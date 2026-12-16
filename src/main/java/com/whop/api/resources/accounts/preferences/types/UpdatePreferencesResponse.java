@@ -104,8 +104,6 @@ public final class UpdatePreferencesResponse {
 
     private final boolean renewalReminderEmails;
 
-    private final boolean requirePaypalPayoutNameMatch;
-
     private final boolean reviewRequestEmails;
 
     private final Optional<Boolean> subaccountNotifications;
@@ -153,7 +151,6 @@ public final class UpdatePreferencesResponse {
             Optional<UpdatePreferencesResponsePreferredSettlementCurrency> preferredSettlementCurrency,
             Optional<String> preferredSettlementCurrencyChangeableAt,
             boolean renewalReminderEmails,
-            boolean requirePaypalPayoutNameMatch,
             boolean reviewRequestEmails,
             Optional<Boolean> subaccountNotifications,
             Optional<Boolean> subaccountTeamViewOnly,
@@ -195,7 +192,6 @@ public final class UpdatePreferencesResponse {
         this.preferredSettlementCurrency = preferredSettlementCurrency;
         this.preferredSettlementCurrencyChangeableAt = preferredSettlementCurrencyChangeableAt;
         this.renewalReminderEmails = renewalReminderEmails;
-        this.requirePaypalPayoutNameMatch = requirePaypalPayoutNameMatch;
         this.reviewRequestEmails = reviewRequestEmails;
         this.subaccountNotifications = subaccountNotifications;
         this.subaccountTeamViewOnly = subaccountTeamViewOnly;
@@ -526,14 +522,6 @@ public final class UpdatePreferencesResponse {
     }
 
     /**
-     * @return Whether a name match is required when connecting a payout method with PayPal login. The default is <code>false</code>. Subaccounts inherit this preference from their platform.
-     */
-    @JsonProperty("require_paypal_payout_name_match")
-    public boolean getRequirePaypalPayoutNameMatch() {
-        return requirePaypalPayoutNameMatch;
-    }
-
-    /**
      * @return Whether Whop emails customers after a purchase asking them to leave a review. <code>true</code> by default. Set it to <code>false</code> to stop these emails, including ones already scheduled. They also stop while the account's <code>send_customer_emails</code> is <code>false</code>.
      */
     @JsonProperty("review_request_emails")
@@ -698,7 +686,6 @@ public final class UpdatePreferencesResponse {
                 && preferredSettlementCurrency.equals(other.preferredSettlementCurrency)
                 && preferredSettlementCurrencyChangeableAt.equals(other.preferredSettlementCurrencyChangeableAt)
                 && renewalReminderEmails == other.renewalReminderEmails
-                && requirePaypalPayoutNameMatch == other.requirePaypalPayoutNameMatch
                 && reviewRequestEmails == other.reviewRequestEmails
                 && subaccountNotifications.equals(other.subaccountNotifications)
                 && subaccountTeamViewOnly.equals(other.subaccountTeamViewOnly)
@@ -744,7 +731,6 @@ public final class UpdatePreferencesResponse {
                 this.preferredSettlementCurrency,
                 this.preferredSettlementCurrencyChangeableAt,
                 this.renewalReminderEmails,
-                this.requirePaypalPayoutNameMatch,
                 this.reviewRequestEmails,
                 this.subaccountNotifications,
                 this.subaccountTeamViewOnly,
@@ -914,14 +900,7 @@ public final class UpdatePreferencesResponse {
         /**
          * <p>Whether Whop emails members the day before their membership renews or their free trial converts. <code>true</code> by default. Set it to <code>false</code> to stop that reminder. Members still get the reminders card networks require. They go out 7 days before a trial over 7 days converts, and 30 days before a 6-month or longer plan renews. All stop while <code>send_customer_emails</code> is <code>false</code>.</p>
          */
-        RequirePaypalPayoutNameMatchStage renewalReminderEmails(boolean renewalReminderEmails);
-    }
-
-    public interface RequirePaypalPayoutNameMatchStage {
-        /**
-         * <p>Whether a name match is required when connecting a payout method with PayPal login. The default is <code>false</code>. Subaccounts inherit this preference from their platform.</p>
-         */
-        ReviewRequestEmailsStage requirePaypalPayoutNameMatch(boolean requirePaypalPayoutNameMatch);
+        ReviewRequestEmailsStage renewalReminderEmails(boolean renewalReminderEmails);
     }
 
     public interface ReviewRequestEmailsStage {
@@ -1126,7 +1105,6 @@ public final class UpdatePreferencesResponse {
                     OffSessionPaymentRulesStage,
                     PosReceiptStage,
                     RenewalReminderEmailsStage,
-                    RequirePaypalPayoutNameMatchStage,
                     ReviewRequestEmailsStage,
                     SubscriptionFailureBehaviorStage,
                     _FinalStage {
@@ -1173,8 +1151,6 @@ public final class UpdatePreferencesResponse {
         private PosReceiptPreferences posReceipt;
 
         private boolean renewalReminderEmails;
-
-        private boolean requirePaypalPayoutNameMatch;
 
         private boolean reviewRequestEmails;
 
@@ -1257,7 +1233,6 @@ public final class UpdatePreferencesResponse {
             preferredSettlementCurrency(other.getPreferredSettlementCurrency());
             preferredSettlementCurrencyChangeableAt(other.getPreferredSettlementCurrencyChangeableAt());
             renewalReminderEmails(other.getRenewalReminderEmails());
-            requirePaypalPayoutNameMatch(other.getRequirePaypalPayoutNameMatch());
             reviewRequestEmails(other.getReviewRequestEmails());
             subaccountNotifications(other.getSubaccountNotifications());
             subaccountTeamViewOnly(other.getSubaccountTeamViewOnly());
@@ -1509,19 +1484,8 @@ public final class UpdatePreferencesResponse {
          */
         @java.lang.Override
         @JsonSetter("renewal_reminder_emails")
-        public RequirePaypalPayoutNameMatchStage renewalReminderEmails(boolean renewalReminderEmails) {
+        public ReviewRequestEmailsStage renewalReminderEmails(boolean renewalReminderEmails) {
             this.renewalReminderEmails = renewalReminderEmails;
-            return this;
-        }
-
-        /**
-         * <p>Whether a name match is required when connecting a payout method with PayPal login. The default is <code>false</code>. Subaccounts inherit this preference from their platform.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("require_paypal_payout_name_match")
-        public ReviewRequestEmailsStage requirePaypalPayoutNameMatch(boolean requirePaypalPayoutNameMatch) {
-            this.requirePaypalPayoutNameMatch = requirePaypalPayoutNameMatch;
             return this;
         }
 
@@ -2176,7 +2140,6 @@ public final class UpdatePreferencesResponse {
                     preferredSettlementCurrency,
                     preferredSettlementCurrencyChangeableAt,
                     renewalReminderEmails,
-                    requirePaypalPayoutNameMatch,
                     reviewRequestEmails,
                     subaccountNotifications,
                     subaccountTeamViewOnly,
@@ -2222,7 +2185,6 @@ public final class UpdatePreferencesResponse {
                     || key.equalsIgnoreCase("preferred_settlement_currency")
                     || key.equalsIgnoreCase("preferred_settlement_currency_changeable_at")
                     || key.equalsIgnoreCase("renewal_reminder_emails")
-                    || key.equalsIgnoreCase("require_paypal_payout_name_match")
                     || key.equalsIgnoreCase("review_request_emails")
                     || key.equalsIgnoreCase("subaccount_notifications")
                     || key.equalsIgnoreCase("subaccount_team_view_only")

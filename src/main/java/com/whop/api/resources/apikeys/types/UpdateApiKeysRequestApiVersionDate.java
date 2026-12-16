@@ -337,6 +337,9 @@ public final class UpdateApiKeysRequestApiVersionDate {
     public static final UpdateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX09224 =
             new UpdateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX09224, "2026-09-22-4");
 
+    public static final UpdateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX12162 =
+            new UpdateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX12162, "2026-12-16-2");
+
     public static final UpdateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX0929 =
             new UpdateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX0929, "2026-09-29");
 
@@ -701,6 +704,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
                 return visitor.visitTwoThousandTwentySix11192();
             case TWO_THOUSAND_TWENTY_SIX09224:
                 return visitor.visitTwoThousandTwentySix09224();
+            case TWO_THOUSAND_TWENTY_SIX12162:
+                return visitor.visitTwoThousandTwentySix12162();
             case TWO_THOUSAND_TWENTY_SIX0929:
                 return visitor.visitTwoThousandTwentySix0929();
             case TWO_THOUSAND_TWENTY_SIX0904:
@@ -1004,6 +1009,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
                 return TWO_THOUSAND_TWENTY_SIX11192;
             case "2026-09-22-4":
                 return TWO_THOUSAND_TWENTY_SIX09224;
+            case "2026-12-16-2":
+                return TWO_THOUSAND_TWENTY_SIX12162;
             case "2026-09-29":
                 return TWO_THOUSAND_TWENTY_SIX0929;
             case "2026-09-04":
@@ -1378,6 +1385,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
 
         TWO_THOUSAND_TWENTY_SIX12161,
 
+        TWO_THOUSAND_TWENTY_SIX12162,
+
         UNKNOWN
     }
 
@@ -1675,6 +1684,8 @@ public final class UpdateApiKeysRequestApiVersionDate {
         T visitTwoThousandTwentySix1215();
 
         T visitTwoThousandTwentySix12161();
+
+        T visitTwoThousandTwentySix12162();
 
         T visitUnknown(String unknownType);
     }

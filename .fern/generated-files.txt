@@ -2368,6 +2368,8 @@ src/main/java/com/whop/api/resources/payouts/paypallinksessions/AsyncRawPaypalLi
 src/main/java/com/whop/api/resources/payouts/paypallinksessions/PaypalLinkSessionsClient.java
 src/main/java/com/whop/api/resources/payouts/paypallinksessions/RawPaypalLinkSessionsClient.java
 src/main/java/com/whop/api/resources/payouts/paypallinksessions/requests/CreatePaypalLinkSessionsRequest.java
+src/main/java/com/whop/api/resources/payouts/paypallinksessions/types/CreatePaypalLinkSessionsRequestNameMatch.java
+src/main/java/com/whop/api/resources/payouts/paypallinksessions/types/CreatePaypalLinkSessionsRequestNameMatchOnMismatch.java
 src/main/java/com/whop/api/resources/payouts/paypallinksessions/types/CreatePaypalLinkSessionsResponse.java
 src/main/java/com/whop/api/resources/payouts/requests/CancelPayoutsRequest.java
 src/main/java/com/whop/api/resources/payouts/requests/CreatePayoutsRequest.java

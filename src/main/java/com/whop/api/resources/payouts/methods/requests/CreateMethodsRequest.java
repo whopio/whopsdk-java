@@ -106,7 +106,7 @@ public final class CreateMethodsRequest {
     }
 
     /**
-     * @return The token your <code>return_url</code> received after a Log in with PayPal session started with <code>POST /payouts/paypal_link_sessions</code>. Use it for a PayPal supported payout method instead of <code>fields</code>. Sending <code>fields</code> or <code>plaid_public_token</code> alongside it is rejected, and <code>nickname</code> is ignored because Whop names the method after the PayPal email. The PayPal email address must be confirmed. A name match is required for personal balances and accounts with <code>require_paypal_payout_name_match</code> on. Whop can save an account that PayPal reports as unverified and records that status on the payout method's log. Single use. Expires 15 minutes after the login.
+     * @return The token your <code>return_url</code> received after a Log in with PayPal session started with <code>POST /payouts/paypal_link_sessions</code>. Use it for a PayPal supported payout method instead of <code>fields</code>. Sending <code>fields</code> or <code>plaid_public_token</code> alongside it is rejected, and <code>nickname</code> is ignored because Whop names the method after the PayPal email. The PayPal email address must be confirmed. A name match is required for personal balances and business sessions created with <code>name_match.on_mismatch</code> set to <code>reject</code>. Whop can save an account that PayPal reports as unverified and records that status on the payout method's log. Single use. Expires 15 minutes after the login.
      */
     @JsonProperty("paypal_link_token")
     public Optional<String> getPaypalLinkToken() {
@@ -235,7 +235,7 @@ public final class CreateMethodsRequest {
         _FinalStage nickname(String nickname);
 
         /**
-         * <p>The token your <code>return_url</code> received after a Log in with PayPal session started with <code>POST /payouts/paypal_link_sessions</code>. Use it for a PayPal supported payout method instead of <code>fields</code>. Sending <code>fields</code> or <code>plaid_public_token</code> alongside it is rejected, and <code>nickname</code> is ignored because Whop names the method after the PayPal email. The PayPal email address must be confirmed. A name match is required for personal balances and accounts with <code>require_paypal_payout_name_match</code> on. Whop can save an account that PayPal reports as unverified and records that status on the payout method's log. Single use. Expires 15 minutes after the login.</p>
+         * <p>The token your <code>return_url</code> received after a Log in with PayPal session started with <code>POST /payouts/paypal_link_sessions</code>. Use it for a PayPal supported payout method instead of <code>fields</code>. Sending <code>fields</code> or <code>plaid_public_token</code> alongside it is rejected, and <code>nickname</code> is ignored because Whop names the method after the PayPal email. The PayPal email address must be confirmed. A name match is required for personal balances and business sessions created with <code>name_match.on_mismatch</code> set to <code>reject</code>. Whop can save an account that PayPal reports as unverified and records that status on the payout method's log. Single use. Expires 15 minutes after the login.</p>
          */
         _FinalStage paypalLinkToken(Optional<String> paypalLinkToken);
 
@@ -347,7 +347,7 @@ public final class CreateMethodsRequest {
         }
 
         /**
-         * <p>The token your <code>return_url</code> received after a Log in with PayPal session started with <code>POST /payouts/paypal_link_sessions</code>. Use it for a PayPal supported payout method instead of <code>fields</code>. Sending <code>fields</code> or <code>plaid_public_token</code> alongside it is rejected, and <code>nickname</code> is ignored because Whop names the method after the PayPal email. The PayPal email address must be confirmed. A name match is required for personal balances and accounts with <code>require_paypal_payout_name_match</code> on. Whop can save an account that PayPal reports as unverified and records that status on the payout method's log. Single use. Expires 15 minutes after the login.</p>
+         * <p>The token your <code>return_url</code> received after a Log in with PayPal session started with <code>POST /payouts/paypal_link_sessions</code>. Use it for a PayPal supported payout method instead of <code>fields</code>. Sending <code>fields</code> or <code>plaid_public_token</code> alongside it is rejected, and <code>nickname</code> is ignored because Whop names the method after the PayPal email. The PayPal email address must be confirmed. A name match is required for personal balances and business sessions created with <code>name_match.on_mismatch</code> set to <code>reject</code>. Whop can save an account that PayPal reports as unverified and records that status on the payout method's log. Single use. Expires 15 minutes after the login.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -357,7 +357,7 @@ public final class CreateMethodsRequest {
         }
 
         /**
-         * <p>The token your <code>return_url</code> received after a Log in with PayPal session started with <code>POST /payouts/paypal_link_sessions</code>. Use it for a PayPal supported payout method instead of <code>fields</code>. Sending <code>fields</code> or <code>plaid_public_token</code> alongside it is rejected, and <code>nickname</code> is ignored because Whop names the method after the PayPal email. The PayPal email address must be confirmed. A name match is required for personal balances and accounts with <code>require_paypal_payout_name_match</code> on. Whop can save an account that PayPal reports as unverified and records that status on the payout method's log. Single use. Expires 15 minutes after the login.</p>
+         * <p>The token your <code>return_url</code> received after a Log in with PayPal session started with <code>POST /payouts/paypal_link_sessions</code>. Use it for a PayPal supported payout method instead of <code>fields</code>. Sending <code>fields</code> or <code>plaid_public_token</code> alongside it is rejected, and <code>nickname</code> is ignored because Whop names the method after the PayPal email. The PayPal email address must be confirmed. A name match is required for personal balances and business sessions created with <code>name_match.on_mismatch</code> set to <code>reject</code>. Whop can save an account that PayPal reports as unverified and records that status on the payout method's log. Single use. Expires 15 minutes after the login.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "paypal_link_token", nulls = Nulls.SKIP)
