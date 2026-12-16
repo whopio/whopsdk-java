@@ -17,6 +17,7 @@ import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -53,6 +54,8 @@ public final class LedgerActivitySource {
 
     private final Optional<String> fromCurrency;
 
+    private final Optional<Boolean> hasMorePaymentIds;
+
     private final String id;
 
     private final Optional<String> notes;
@@ -62,6 +65,8 @@ public final class LedgerActivitySource {
     private final Optional<String> payerName;
 
     private final Optional<Money> paymentAmount;
+
+    private final Optional<List<String>> paymentIds;
 
     private final Optional<String> paymentMethodType;
 
@@ -108,11 +113,13 @@ public final class LedgerActivitySource {
             Optional<LedgerActivitySourceFeeType> feeType,
             Optional<String> fromAmount,
             Optional<String> fromCurrency,
+            Optional<Boolean> hasMorePaymentIds,
             String id,
             Optional<String> notes,
             String object,
             Optional<String> payerName,
             Optional<Money> paymentAmount,
+            Optional<List<String>> paymentIds,
             Optional<String> paymentMethodType,
             Optional<String> paymentProcessor,
             Optional<Money> payoutAmount,
@@ -142,11 +149,13 @@ public final class LedgerActivitySource {
         this.feeType = feeType;
         this.fromAmount = fromAmount;
         this.fromCurrency = fromCurrency;
+        this.hasMorePaymentIds = hasMorePaymentIds;
         this.id = id;
         this.notes = notes;
         this.object = object;
         this.payerName = payerName;
         this.paymentAmount = paymentAmount;
+        this.paymentIds = paymentIds;
         this.paymentMethodType = paymentMethodType;
         this.paymentProcessor = paymentProcessor;
         this.payoutAmount = payoutAmount;
@@ -315,6 +324,14 @@ public final class LedgerActivitySource {
         return fromCurrency;
     }
 
+    /**
+     * @return Whether the settlement moved more payments than <code>payment_ids</code> lists. Present only on settlement sources in <code>financial_activity.funds_available</code>.
+     */
+    @JsonProperty("has_more_payment_ids")
+    public Optional<Boolean> getHasMorePaymentIds() {
+        return hasMorePaymentIds;
+    }
+
     @JsonProperty("id")
     public String getId() {
         return id;
@@ -356,6 +373,14 @@ public final class LedgerActivitySource {
             return Optional.empty();
         }
         return paymentAmount;
+    }
+
+    /**
+     * @return IDs of the payments whose funds this settlement moved to the available balance, prefixed <code>pay_</code>, up to 1,000. Present only on settlement sources in <code>financial_activity.funds_available</code>.
+     */
+    @JsonProperty("payment_ids")
+    public Optional<List<String>> getPaymentIds() {
+        return paymentIds;
     }
 
     /**
@@ -718,11 +743,13 @@ public final class LedgerActivitySource {
                 && feeType.equals(other.feeType)
                 && fromAmount.equals(other.fromAmount)
                 && fromCurrency.equals(other.fromCurrency)
+                && hasMorePaymentIds.equals(other.hasMorePaymentIds)
                 && id.equals(other.id)
                 && notes.equals(other.notes)
                 && object.equals(other.object)
                 && payerName.equals(other.payerName)
                 && paymentAmount.equals(other.paymentAmount)
+                && paymentIds.equals(other.paymentIds)
                 && paymentMethodType.equals(other.paymentMethodType)
                 && paymentProcessor.equals(other.paymentProcessor)
                 && payoutAmount.equals(other.payoutAmount)
@@ -756,11 +783,13 @@ public final class LedgerActivitySource {
                 this.feeType,
                 this.fromAmount,
                 this.fromCurrency,
+                this.hasMorePaymentIds,
                 this.id,
                 this.notes,
                 this.object,
                 this.payerName,
                 this.paymentAmount,
+                this.paymentIds,
                 this.paymentMethodType,
                 this.paymentProcessor,
                 this.payoutAmount,
@@ -928,6 +957,13 @@ public final class LedgerActivitySource {
         _FinalStage fromCurrency(Nullable<String> fromCurrency);
 
         /**
+         * <p>Whether the settlement moved more payments than <code>payment_ids</code> lists. Present only on settlement sources in <code>financial_activity.funds_available</code>.</p>
+         */
+        _FinalStage hasMorePaymentIds(Optional<Boolean> hasMorePaymentIds);
+
+        _FinalStage hasMorePaymentIds(Boolean hasMorePaymentIds);
+
+        /**
          * <p>Memo attached to the transfer, payout, or bank_deposit source, or null when none was provided (on payout sources requires payout:withdrawal:read).</p>
          */
         _FinalStage notes(Optional<String> notes);
@@ -953,6 +989,13 @@ public final class LedgerActivitySource {
         _FinalStage paymentAmount(Money paymentAmount);
 
         _FinalStage paymentAmount(Nullable<Money> paymentAmount);
+
+        /**
+         * <p>IDs of the payments whose funds this settlement moved to the available balance, prefixed <code>pay_</code>, up to 1,000. Present only on settlement sources in <code>financial_activity.funds_available</code>.</p>
+         */
+        _FinalStage paymentIds(Optional<List<String>> paymentIds);
+
+        _FinalStage paymentIds(List<String> paymentIds);
 
         /**
          * <p>Payment method used by the payment source. On bank_deposit sources, the transfer rail: <code>wire</code>, <code>ach</code>, or <code>rtp</code>.</p>
@@ -1115,11 +1158,15 @@ public final class LedgerActivitySource {
 
         private Optional<String> paymentMethodType = Optional.empty();
 
+        private Optional<List<String>> paymentIds = Optional.empty();
+
         private Optional<Money> paymentAmount = Optional.empty();
 
         private Optional<String> payerName = Optional.empty();
 
         private Optional<String> notes = Optional.empty();
+
+        private Optional<Boolean> hasMorePaymentIds = Optional.empty();
 
         private Optional<String> fromCurrency = Optional.empty();
 
@@ -1169,11 +1216,13 @@ public final class LedgerActivitySource {
             feeType(other.getFeeType());
             fromAmount(other.getFromAmount());
             fromCurrency(other.getFromCurrency());
+            hasMorePaymentIds(other.getHasMorePaymentIds());
             id(other.getId());
             notes(other.getNotes());
             object(other.getObject());
             payerName(other.getPayerName());
             paymentAmount(other.getPaymentAmount());
+            paymentIds(other.getPaymentIds());
             paymentMethodType(other.getPaymentMethodType());
             paymentProcessor(other.getPaymentProcessor());
             payoutAmount(other.getPayoutAmount());
@@ -1710,6 +1759,26 @@ public final class LedgerActivitySource {
         }
 
         /**
+         * <p>IDs of the payments whose funds this settlement moved to the available balance, prefixed <code>pay_</code>, up to 1,000. Present only on settlement sources in <code>financial_activity.funds_available</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage paymentIds(List<String> paymentIds) {
+            this.paymentIds = Optional.ofNullable(paymentIds);
+            return this;
+        }
+
+        /**
+         * <p>IDs of the payments whose funds this settlement moved to the available balance, prefixed <code>pay_</code>, up to 1,000. Present only on settlement sources in <code>financial_activity.funds_available</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "payment_ids", nulls = Nulls.SKIP)
+        public _FinalStage paymentIds(Optional<List<String>> paymentIds) {
+            this.paymentIds = paymentIds;
+            return this;
+        }
+
+        /**
          * <p>Total charged by the payment source.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -1814,6 +1883,26 @@ public final class LedgerActivitySource {
         @JsonSetter(value = "notes", nulls = Nulls.SKIP)
         public _FinalStage notes(Optional<String> notes) {
             this.notes = notes;
+            return this;
+        }
+
+        /**
+         * <p>Whether the settlement moved more payments than <code>payment_ids</code> lists. Present only on settlement sources in <code>financial_activity.funds_available</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage hasMorePaymentIds(Boolean hasMorePaymentIds) {
+            this.hasMorePaymentIds = Optional.ofNullable(hasMorePaymentIds);
+            return this;
+        }
+
+        /**
+         * <p>Whether the settlement moved more payments than <code>payment_ids</code> lists. Present only on settlement sources in <code>financial_activity.funds_available</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "has_more_payment_ids", nulls = Nulls.SKIP)
+        public _FinalStage hasMorePaymentIds(Optional<Boolean> hasMorePaymentIds) {
+            this.hasMorePaymentIds = hasMorePaymentIds;
             return this;
         }
 
@@ -2322,11 +2411,13 @@ public final class LedgerActivitySource {
                     feeType,
                     fromAmount,
                     fromCurrency,
+                    hasMorePaymentIds,
                     id,
                     notes,
                     object,
                     payerName,
                     paymentAmount,
+                    paymentIds,
                     paymentMethodType,
                     paymentProcessor,
                     payoutAmount,
@@ -2360,11 +2451,13 @@ public final class LedgerActivitySource {
                     || key.equalsIgnoreCase("fee_type")
                     || key.equalsIgnoreCase("from_amount")
                     || key.equalsIgnoreCase("from_currency")
+                    || key.equalsIgnoreCase("has_more_payment_ids")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("notes")
                     || key.equalsIgnoreCase("object")
                     || key.equalsIgnoreCase("payer_name")
                     || key.equalsIgnoreCase("payment_amount")
+                    || key.equalsIgnoreCase("payment_ids")
                     || key.equalsIgnoreCase("payment_method_type")
                     || key.equalsIgnoreCase("payment_processor")
                     || key.equalsIgnoreCase("payout_amount")
