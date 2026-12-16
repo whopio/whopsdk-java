@@ -66,7 +66,7 @@ public final class CreateDepositsRequest {
     }
 
     /**
-     * @return Bank account currency to set up for the destination. A USD account is always set up. Pass <code>cad</code> once to also set up a CAD account. After that, every request returns the details of all set-up currencies.
+     * @return Bank account currency to set up for the destination. A USD account is always set up. Pass <code>cad</code> or <code>mxn</code> once to also set up an account in that currency. After that, every request returns the details of all set-up currencies.
      */
     @JsonProperty("currency")
     public Optional<CreateDepositsRequestCurrency> getCurrency() {
@@ -173,7 +173,7 @@ public final class CreateDepositsRequest {
         _FinalStage amount(Double amount);
 
         /**
-         * <p>Bank account currency to set up for the destination. A USD account is always set up. Pass <code>cad</code> once to also set up a CAD account. After that, every request returns the details of all set-up currencies.</p>
+         * <p>Bank account currency to set up for the destination. A USD account is always set up. Pass <code>cad</code> or <code>mxn</code> once to also set up an account in that currency. After that, every request returns the details of all set-up currencies.</p>
          */
         _FinalStage currency(Optional<CreateDepositsRequestCurrency> currency);
 
@@ -320,7 +320,7 @@ public final class CreateDepositsRequest {
         }
 
         /**
-         * <p>Bank account currency to set up for the destination. A USD account is always set up. Pass <code>cad</code> once to also set up a CAD account. After that, every request returns the details of all set-up currencies.</p>
+         * <p>Bank account currency to set up for the destination. A USD account is always set up. Pass <code>cad</code> or <code>mxn</code> once to also set up an account in that currency. After that, every request returns the details of all set-up currencies.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -330,7 +330,7 @@ public final class CreateDepositsRequest {
         }
 
         /**
-         * <p>Bank account currency to set up for the destination. A USD account is always set up. Pass <code>cad</code> once to also set up a CAD account. After that, every request returns the details of all set-up currencies.</p>
+         * <p>Bank account currency to set up for the destination. A USD account is always set up. Pass <code>cad</code> or <code>mxn</code> once to also set up an account in that currency. After that, every request returns the details of all set-up currencies.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "currency", nulls = Nulls.SKIP)

@@ -7,6 +7,9 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class CreateDepositsResponseMethodsBankCurrenciesItemRailsItem {
+    public static final CreateDepositsResponseMethodsBankCurrenciesItemRailsItem SPEI =
+            new CreateDepositsResponseMethodsBankCurrenciesItemRailsItem(Value.SPEI, "spei");
+
     public static final CreateDepositsResponseMethodsBankCurrenciesItemRailsItem ACH =
             new CreateDepositsResponseMethodsBankCurrenciesItemRailsItem(Value.ACH, "ach");
 
@@ -59,6 +62,8 @@ public final class CreateDepositsResponseMethodsBankCurrenciesItemRailsItem {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case SPEI:
+                return visitor.visitSpei();
             case ACH:
                 return visitor.visitAch();
             case SWIFT:
@@ -80,6 +85,8 @@ public final class CreateDepositsResponseMethodsBankCurrenciesItemRailsItem {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static CreateDepositsResponseMethodsBankCurrenciesItemRailsItem valueOf(String value) {
         switch (value) {
+            case "spei":
+                return SPEI;
             case "ach":
                 return ACH;
             case "swift":
@@ -110,6 +117,8 @@ public final class CreateDepositsResponseMethodsBankCurrenciesItemRailsItem {
 
         SWIFT,
 
+        SPEI,
+
         UNKNOWN
     }
 
@@ -125,6 +134,8 @@ public final class CreateDepositsResponseMethodsBankCurrenciesItemRailsItem {
         T visitChaps();
 
         T visitSwift();
+
+        T visitSpei();
 
         T visitUnknown(String unknownType);
     }

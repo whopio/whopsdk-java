@@ -9,6 +9,8 @@ import com.fasterxml.jackson.annotation.JsonValue;
 public final class CreateDepositsRequestCurrency {
     public static final CreateDepositsRequestCurrency USD = new CreateDepositsRequestCurrency(Value.USD, "usd");
 
+    public static final CreateDepositsRequestCurrency MXN = new CreateDepositsRequestCurrency(Value.MXN, "mxn");
+
     public static final CreateDepositsRequestCurrency CAD = new CreateDepositsRequestCurrency(Value.CAD, "cad");
 
     private final Value value;
@@ -46,6 +48,8 @@ public final class CreateDepositsRequestCurrency {
         switch (value) {
             case USD:
                 return visitor.visitUsd();
+            case MXN:
+                return visitor.visitMxn();
             case CAD:
                 return visitor.visitCad();
             case UNKNOWN:
@@ -59,6 +63,8 @@ public final class CreateDepositsRequestCurrency {
         switch (value) {
             case "usd":
                 return USD;
+            case "mxn":
+                return MXN;
             case "cad":
                 return CAD;
             default:
@@ -71,6 +77,8 @@ public final class CreateDepositsRequestCurrency {
 
         CAD,
 
+        MXN,
+
         UNKNOWN
     }
 
@@ -78,6 +86,8 @@ public final class CreateDepositsRequestCurrency {
         T visitUsd();
 
         T visitCad();
+
+        T visitMxn();
 
         T visitUnknown(String unknownType);
     }
