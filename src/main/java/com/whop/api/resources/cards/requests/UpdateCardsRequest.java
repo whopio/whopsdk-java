@@ -37,6 +37,8 @@ public final class UpdateCardsRequest {
 
     private final Optional<String> pin;
 
+    private final Optional<String> pinToken;
+
     private final Optional<Boolean> removeLimit;
 
     private final Optional<Double> spendLimit;
@@ -57,6 +59,7 @@ public final class UpdateCardsRequest {
             Optional<Boolean> frozen,
             Optional<String> name,
             Optional<String> pin,
+            Optional<String> pinToken,
             Optional<Boolean> removeLimit,
             Optional<Double> spendLimit,
             Optional<UpdateCardsRequestSpendLimitFrequency> spendLimitFrequency,
@@ -70,6 +73,7 @@ public final class UpdateCardsRequest {
         this.frozen = frozen;
         this.name = name;
         this.pin = pin;
+        this.pinToken = pinToken;
         this.removeLimit = removeLimit;
         this.spendLimit = spendLimit;
         this.spendLimitFrequency = spendLimitFrequency;
@@ -135,6 +139,14 @@ public final class UpdateCardsRequest {
     }
 
     /**
+     * @return The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as <code>pin</code> and the second entry of the PIN as <code>confirmation</code>. Create the token in a container under <code>/card-pin/</code>, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as <code>pin</code> applies. Cannot be combined with <code>pin</code>.
+     */
+    @JsonProperty("pin_token")
+    public Optional<String> getPinToken() {
+        return pinToken;
+    }
+
+    /**
      * @return Pass <code>true</code> to remove the spending limit (make the card unlimited).
      */
     @JsonProperty("remove_limit")
@@ -193,6 +205,7 @@ public final class UpdateCardsRequest {
                 && frozen.equals(other.frozen)
                 && name.equals(other.name)
                 && pin.equals(other.pin)
+                && pinToken.equals(other.pinToken)
                 && removeLimit.equals(other.removeLimit)
                 && spendLimit.equals(other.spendLimit)
                 && spendLimitFrequency.equals(other.spendLimitFrequency)
@@ -210,6 +223,7 @@ public final class UpdateCardsRequest {
                 this.frozen,
                 this.name,
                 this.pin,
+                this.pinToken,
                 this.removeLimit,
                 this.spendLimit,
                 this.spendLimitFrequency,
@@ -242,6 +256,8 @@ public final class UpdateCardsRequest {
 
         private Optional<String> pin = Optional.empty();
 
+        private Optional<String> pinToken = Optional.empty();
+
         private Optional<Boolean> removeLimit = Optional.empty();
 
         private Optional<Double> spendLimit = Optional.empty();
@@ -264,6 +280,7 @@ public final class UpdateCardsRequest {
             frozen(other.getFrozen());
             name(other.getName());
             pin(other.getPin());
+            pinToken(other.getPinToken());
             removeLimit(other.getRemoveLimit());
             spendLimit(other.getSpendLimit());
             spendLimitFrequency(other.getSpendLimitFrequency());
@@ -371,6 +388,20 @@ public final class UpdateCardsRequest {
         }
 
         /**
+         * <p>The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as <code>pin</code> and the second entry of the PIN as <code>confirmation</code>. Create the token in a container under <code>/card-pin/</code>, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as <code>pin</code> applies. Cannot be combined with <code>pin</code>.</p>
+         */
+        @JsonSetter(value = "pin_token", nulls = Nulls.SKIP)
+        public Builder pinToken(Optional<String> pinToken) {
+            this.pinToken = pinToken;
+            return this;
+        }
+
+        public Builder pinToken(String pinToken) {
+            this.pinToken = Optional.ofNullable(pinToken);
+            return this;
+        }
+
+        /**
          * <p>Pass <code>true</code> to remove the spending limit (make the card unlimited).</p>
          */
         @JsonSetter(value = "remove_limit", nulls = Nulls.SKIP)
@@ -449,6 +480,7 @@ public final class UpdateCardsRequest {
                     frozen,
                     name,
                     pin,
+                    pinToken,
                     removeLimit,
                     spendLimit,
                     spendLimitFrequency,
@@ -466,6 +498,7 @@ public final class UpdateCardsRequest {
                     || key.equalsIgnoreCase("frozen")
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("pin")
+                    || key.equalsIgnoreCase("pin_token")
                     || key.equalsIgnoreCase("remove_limit")
                     || key.equalsIgnoreCase("spend_limit")
                     || key.equalsIgnoreCase("spend_limit_frequency")
