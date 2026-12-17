@@ -10,6 +10,12 @@ public final class PlatformTrendsReportsResponseDataColumnsItemUnit {
     public static final PlatformTrendsReportsResponseDataColumnsItemUnit MONEY =
             new PlatformTrendsReportsResponseDataColumnsItemUnit(Value.MONEY, "money");
 
+    public static final PlatformTrendsReportsResponseDataColumnsItemUnit WEEKS =
+            new PlatformTrendsReportsResponseDataColumnsItemUnit(Value.WEEKS, "weeks");
+
+    public static final PlatformTrendsReportsResponseDataColumnsItemUnit SECONDS =
+            new PlatformTrendsReportsResponseDataColumnsItemUnit(Value.SECONDS, "seconds");
+
     public static final PlatformTrendsReportsResponseDataColumnsItemUnit YEARS =
             new PlatformTrendsReportsResponseDataColumnsItemUnit(Value.YEARS, "years");
 
@@ -18,6 +24,9 @@ public final class PlatformTrendsReportsResponseDataColumnsItemUnit {
 
     public static final PlatformTrendsReportsResponseDataColumnsItemUnit MONTHS =
             new PlatformTrendsReportsResponseDataColumnsItemUnit(Value.MONTHS, "months");
+
+    public static final PlatformTrendsReportsResponseDataColumnsItemUnit DAYS =
+            new PlatformTrendsReportsResponseDataColumnsItemUnit(Value.DAYS, "days");
 
     public static final PlatformTrendsReportsResponseDataColumnsItemUnit COUNT =
             new PlatformTrendsReportsResponseDataColumnsItemUnit(Value.COUNT, "count");
@@ -57,12 +66,18 @@ public final class PlatformTrendsReportsResponseDataColumnsItemUnit {
         switch (value) {
             case MONEY:
                 return visitor.visitMoney();
+            case WEEKS:
+                return visitor.visitWeeks();
+            case SECONDS:
+                return visitor.visitSeconds();
             case YEARS:
                 return visitor.visitYears();
             case RATE:
                 return visitor.visitRate();
             case MONTHS:
                 return visitor.visitMonths();
+            case DAYS:
+                return visitor.visitDays();
             case COUNT:
                 return visitor.visitCount();
             case UNKNOWN:
@@ -76,12 +91,18 @@ public final class PlatformTrendsReportsResponseDataColumnsItemUnit {
         switch (value) {
             case "money":
                 return MONEY;
+            case "weeks":
+                return WEEKS;
+            case "seconds":
+                return SECONDS;
             case "years":
                 return YEARS;
             case "rate":
                 return RATE;
             case "months":
                 return MONTHS;
+            case "days":
+                return DAYS;
             case "count":
                 return COUNT;
             default:
@@ -96,6 +117,12 @@ public final class PlatformTrendsReportsResponseDataColumnsItemUnit {
 
         RATE,
 
+        SECONDS,
+
+        DAYS,
+
+        WEEKS,
+
         MONTHS,
 
         YEARS,
@@ -109,6 +136,12 @@ public final class PlatformTrendsReportsResponseDataColumnsItemUnit {
         T visitCount();
 
         T visitRate();
+
+        T visitSeconds();
+
+        T visitDays();
+
+        T visitWeeks();
 
         T visitMonths();
 
