@@ -55,6 +55,8 @@ public final class ListMembersRequest {
 
     private final Optional<ListMembersRequestSupportStatus> supportStatus;
 
+    private final Optional<Boolean> banned;
+
     private final Optional<String> query;
 
     private final Optional<String> createdAfter;
@@ -91,6 +93,7 @@ public final class ListMembersRequest {
             Optional<String> affiliateId,
             Optional<String> metadata,
             Optional<ListMembersRequestSupportStatus> supportStatus,
+            Optional<Boolean> banned,
             Optional<String> query,
             Optional<String> createdAfter,
             Optional<String> createdBefore,
@@ -115,6 +118,7 @@ public final class ListMembersRequest {
         this.affiliateId = affiliateId;
         this.metadata = metadata;
         this.supportStatus = supportStatus;
+        this.banned = banned;
         this.query = query;
         this.createdAfter = createdAfter;
         this.createdBefore = createdBefore;
@@ -233,6 +237,14 @@ public final class ListMembersRequest {
     }
 
     /**
+     * @return <code>true</code> returns only members banned from the whole account. <code>false</code> returns only members without such a ban. A ban from one product does not count.
+     */
+    @JsonProperty("banned")
+    public Optional<Boolean> getBanned() {
+        return banned;
+    }
+
+    /**
      * @return Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
      */
     @JsonProperty("query")
@@ -337,6 +349,7 @@ public final class ListMembersRequest {
                 && affiliateId.equals(other.affiliateId)
                 && metadata.equals(other.metadata)
                 && supportStatus.equals(other.supportStatus)
+                && banned.equals(other.banned)
                 && query.equals(other.query)
                 && createdAfter.equals(other.createdAfter)
                 && createdBefore.equals(other.createdBefore)
@@ -365,6 +378,7 @@ public final class ListMembersRequest {
                 this.affiliateId,
                 this.metadata,
                 this.supportStatus,
+                this.banned,
                 this.query,
                 this.createdAfter,
                 this.createdBefore,
@@ -414,6 +428,8 @@ public final class ListMembersRequest {
 
         private Optional<ListMembersRequestSupportStatus> supportStatus = Optional.empty();
 
+        private Optional<Boolean> banned = Optional.empty();
+
         private Optional<String> query = Optional.empty();
 
         private Optional<String> createdAfter = Optional.empty();
@@ -452,6 +468,7 @@ public final class ListMembersRequest {
             affiliateId(other.getAffiliateId());
             metadata(other.getMetadata());
             supportStatus(other.getSupportStatus());
+            banned(other.getBanned());
             query(other.getQuery());
             createdAfter(other.getCreatedAfter());
             createdBefore(other.getCreatedBefore());
@@ -678,6 +695,20 @@ public final class ListMembersRequest {
         }
 
         /**
+         * <p><code>true</code> returns only members banned from the whole account. <code>false</code> returns only members without such a ban. A ban from one product does not count.</p>
+         */
+        @JsonSetter(value = "banned", nulls = Nulls.SKIP)
+        public Builder banned(Optional<Boolean> banned) {
+            this.banned = banned;
+            return this;
+        }
+
+        public Builder banned(Boolean banned) {
+            this.banned = Optional.ofNullable(banned);
+            return this;
+        }
+
+        /**
          * <p>Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.</p>
          */
         @JsonSetter(value = "query", nulls = Nulls.SKIP)
@@ -832,6 +863,7 @@ public final class ListMembersRequest {
                     affiliateId,
                     metadata,
                     supportStatus,
+                    banned,
                     query,
                     createdAfter,
                     createdBefore,
@@ -860,6 +892,7 @@ public final class ListMembersRequest {
                     || key.equalsIgnoreCase("affiliate_id")
                     || key.equalsIgnoreCase("metadata")
                     || key.equalsIgnoreCase("support_status")
+                    || key.equalsIgnoreCase("banned")
                     || key.equalsIgnoreCase("query")
                     || key.equalsIgnoreCase("created_after")
                     || key.equalsIgnoreCase("created_before")

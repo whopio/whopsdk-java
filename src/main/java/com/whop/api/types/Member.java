@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,6 +29,12 @@ public final class Member {
     private final MemberAccessLevel accessLevel;
 
     private final String accountId;
+
+    private final Optional<MemberBanReason> banReason;
+
+    private final Optional<String> bannedAt;
+
+    private final List<String> bannedProductIds;
 
     private final Optional<String> buyerAccountId;
 
@@ -76,6 +83,9 @@ public final class Member {
     private Member(
             MemberAccessLevel accessLevel,
             String accountId,
+            Optional<MemberBanReason> banReason,
+            Optional<String> bannedAt,
+            List<String> bannedProductIds,
             Optional<String> buyerAccountId,
             String createdAt,
             String displayName,
@@ -100,6 +110,9 @@ public final class Member {
             Map<String, Object> additionalProperties) {
         this.accessLevel = accessLevel;
         this.accountId = accountId;
+        this.banReason = banReason;
+        this.bannedAt = bannedAt;
+        this.bannedProductIds = bannedProductIds;
         this.buyerAccountId = buyerAccountId;
         this.createdAt = createdAt;
         this.displayName = displayName;
@@ -138,6 +151,33 @@ public final class Member {
     @JsonProperty("account_id")
     public String getAccountId() {
         return accountId;
+    }
+
+    /**
+     * @return Why the account banned this member. <code>null</code> when <code>banned_at</code> is <code>null</code>.
+     */
+    @JsonIgnore
+    public Optional<MemberBanReason> getBanReason() {
+        if (banReason == null) {
+            return Optional.empty();
+        }
+        return banReason;
+    }
+
+    /**
+     * @return When the account banned this member, as an ISO 8601 timestamp. <code>null</code> when the member is not banned from the whole account. A ban from one product does not set it.
+     */
+    @JsonIgnore
+    public Optional<String> getBannedAt() {
+        if (bannedAt == null) {
+            return Optional.empty();
+        }
+        return bannedAt;
+    }
+
+    @JsonProperty("banned_product_ids")
+    public List<String> getBannedProductIds() {
+        return bannedProductIds;
     }
 
     /**
@@ -348,6 +388,18 @@ public final class Member {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("ban_reason")
+    private Optional<MemberBanReason> _getBanReason() {
+        return banReason;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("banned_at")
+    private Optional<String> _getBannedAt() {
+        return bannedAt;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("buyer_account_id")
     private Optional<String> _getBuyerAccountId() {
         return buyerAccountId;
@@ -445,6 +497,9 @@ public final class Member {
     private boolean equalTo(Member other) {
         return accessLevel.equals(other.accessLevel)
                 && accountId.equals(other.accountId)
+                && banReason.equals(other.banReason)
+                && bannedAt.equals(other.bannedAt)
+                && bannedProductIds.equals(other.bannedProductIds)
                 && buyerAccountId.equals(other.buyerAccountId)
                 && createdAt.equals(other.createdAt)
                 && displayName.equals(other.displayName)
@@ -473,6 +528,9 @@ public final class Member {
         return Objects.hash(
                 this.accessLevel,
                 this.accountId,
+                this.banReason,
+                this.bannedAt,
+                this.bannedProductIds,
                 this.buyerAccountId,
                 this.createdAt,
                 this.displayName,
@@ -576,6 +634,30 @@ public final class Member {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>Why the account banned this member. <code>null</code> when <code>banned_at</code> is <code>null</code>.</p>
+         */
+        _FinalStage banReason(Optional<MemberBanReason> banReason);
+
+        _FinalStage banReason(MemberBanReason banReason);
+
+        _FinalStage banReason(Nullable<MemberBanReason> banReason);
+
+        /**
+         * <p>When the account banned this member, as an ISO 8601 timestamp. <code>null</code> when the member is not banned from the whole account. A ban from one product does not set it.</p>
+         */
+        _FinalStage bannedAt(Optional<String> bannedAt);
+
+        _FinalStage bannedAt(String bannedAt);
+
+        _FinalStage bannedAt(Nullable<String> bannedAt);
+
+        _FinalStage bannedProductIds(List<String> bannedProductIds);
+
+        _FinalStage addBannedProductIds(String bannedProductIds);
+
+        _FinalStage addAllBannedProductIds(List<String> bannedProductIds);
 
         /**
          * <p>The business that bought, prefixed <code>biz_</code>. <code>null</code> when the buyer is a person.</p>
@@ -759,6 +841,12 @@ public final class Member {
 
         private Optional<String> buyerAccountId = Optional.empty();
 
+        private List<String> bannedProductIds = new ArrayList<>();
+
+        private Optional<String> bannedAt = Optional.empty();
+
+        private Optional<MemberBanReason> banReason = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -767,6 +855,9 @@ public final class Member {
         public Builder from(Member other) {
             accessLevel(other.getAccessLevel());
             accountId(other.getAccountId());
+            banReason(other.getBanReason());
+            bannedAt(other.getBannedAt());
+            bannedProductIds(other.getBannedProductIds());
             buyerAccountId(other.getBuyerAccountId());
             createdAt(other.getCreatedAt());
             displayName(other.getDisplayName());
@@ -1384,10 +1475,109 @@ public final class Member {
         }
 
         @java.lang.Override
+        public _FinalStage addAllBannedProductIds(List<String> bannedProductIds) {
+            if (bannedProductIds != null) {
+                this.bannedProductIds.addAll(bannedProductIds);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addBannedProductIds(String bannedProductIds) {
+            this.bannedProductIds.add(bannedProductIds);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "banned_product_ids", nulls = Nulls.SKIP)
+        public _FinalStage bannedProductIds(List<String> bannedProductIds) {
+            this.bannedProductIds.clear();
+            if (bannedProductIds != null) {
+                this.bannedProductIds.addAll(bannedProductIds);
+            }
+            return this;
+        }
+
+        /**
+         * <p>When the account banned this member, as an ISO 8601 timestamp. <code>null</code> when the member is not banned from the whole account. A ban from one product does not set it.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage bannedAt(Nullable<String> bannedAt) {
+            if (bannedAt.isNull()) {
+                this.bannedAt = null;
+            } else if (bannedAt.isEmpty()) {
+                this.bannedAt = Optional.empty();
+            } else {
+                this.bannedAt = Optional.of(bannedAt.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>When the account banned this member, as an ISO 8601 timestamp. <code>null</code> when the member is not banned from the whole account. A ban from one product does not set it.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage bannedAt(String bannedAt) {
+            this.bannedAt = Optional.ofNullable(bannedAt);
+            return this;
+        }
+
+        /**
+         * <p>When the account banned this member, as an ISO 8601 timestamp. <code>null</code> when the member is not banned from the whole account. A ban from one product does not set it.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "banned_at", nulls = Nulls.SKIP)
+        public _FinalStage bannedAt(Optional<String> bannedAt) {
+            this.bannedAt = bannedAt;
+            return this;
+        }
+
+        /**
+         * <p>Why the account banned this member. <code>null</code> when <code>banned_at</code> is <code>null</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage banReason(Nullable<MemberBanReason> banReason) {
+            if (banReason.isNull()) {
+                this.banReason = null;
+            } else if (banReason.isEmpty()) {
+                this.banReason = Optional.empty();
+            } else {
+                this.banReason = Optional.of(banReason.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Why the account banned this member. <code>null</code> when <code>banned_at</code> is <code>null</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage banReason(MemberBanReason banReason) {
+            this.banReason = Optional.ofNullable(banReason);
+            return this;
+        }
+
+        /**
+         * <p>Why the account banned this member. <code>null</code> when <code>banned_at</code> is <code>null</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "ban_reason", nulls = Nulls.SKIP)
+        public _FinalStage banReason(Optional<MemberBanReason> banReason) {
+            this.banReason = banReason;
+            return this;
+        }
+
+        @java.lang.Override
         public Member build() {
             return new Member(
                     accessLevel,
                     accountId,
+                    banReason,
+                    bannedAt,
+                    bannedProductIds,
                     buyerAccountId,
                     createdAt,
                     displayName,
@@ -1416,6 +1606,9 @@ public final class Member {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("access_level")
                     || key.equalsIgnoreCase("account_id")
+                    || key.equalsIgnoreCase("ban_reason")
+                    || key.equalsIgnoreCase("banned_at")
+                    || key.equalsIgnoreCase("banned_product_ids")
                     || key.equalsIgnoreCase("buyer_account_id")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("display_name")

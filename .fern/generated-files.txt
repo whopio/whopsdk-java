@@ -1797,11 +1797,14 @@ src/main/java/com/whop/api/resources/members/notes/requests/ListNotesRequest.jav
 src/main/java/com/whop/api/resources/members/notes/types/DeleteNotesResponse.java
 src/main/java/com/whop/api/resources/members/notes/types/ListNotesResponse.java
 src/main/java/com/whop/api/resources/members/notes/types/ListNotesResponsePageInfo.java
+src/main/java/com/whop/api/resources/members/requests/BanMembersRequest.java
 src/main/java/com/whop/api/resources/members/requests/CreateMembersRequest.java
 src/main/java/com/whop/api/resources/members/requests/ListMembersRequest.java
 src/main/java/com/whop/api/resources/members/requests/RetrieveMembersRequest.java
+src/main/java/com/whop/api/resources/members/requests/UnbanMembersRequest.java
 src/main/java/com/whop/api/resources/members/requests/UnsubscribeMembersRequest.java
 src/main/java/com/whop/api/resources/members/requests/UpdateMembersRequest.java
+src/main/java/com/whop/api/resources/members/types/BanMembersRequestReason.java
 src/main/java/com/whop/api/resources/members/types/ListMembersRequestAccessLevel.java
 src/main/java/com/whop/api/resources/members/types/ListMembersRequestDirection.java
 src/main/java/com/whop/api/resources/members/types/ListMembersRequestMembershipStatus.java
@@ -4373,6 +4376,7 @@ src/main/java/com/whop/api/types/MediaAssetStatus.java
 src/main/java/com/whop/api/types/MediaAssetsAdVideo.java
 src/main/java/com/whop/api/types/Member.java
 src/main/java/com/whop/api/types/MemberAccessLevel.java
+src/main/java/com/whop/api/types/MemberBanReason.java
 src/main/java/com/whop/api/types/MemberExternalResource.java
 src/main/java/com/whop/api/types/MemberExternalResourceType.java
 src/main/java/com/whop/api/types/MemberLastActivity.java

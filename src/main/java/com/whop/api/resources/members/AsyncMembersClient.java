@@ -10,9 +10,11 @@ import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.members.logs.AsyncLogsClient;
 import com.whop.api.resources.members.notes.AsyncNotesClient;
+import com.whop.api.resources.members.requests.BanMembersRequest;
 import com.whop.api.resources.members.requests.CreateMembersRequest;
 import com.whop.api.resources.members.requests.ListMembersRequest;
 import com.whop.api.resources.members.requests.RetrieveMembersRequest;
+import com.whop.api.resources.members.requests.UnbanMembersRequest;
 import com.whop.api.resources.members.requests.UnsubscribeMembersRequest;
 import com.whop.api.resources.members.requests.UpdateMembersRequest;
 import com.whop.api.types.Member;
@@ -233,6 +235,118 @@ public class AsyncMembersClient {
      */
     public CompletableFuture<Member> update(String id, UpdateMembersRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Member>> rawFuture = this.rawClient.update(id, request, requestOptions);
+        CompletableFuture<Member> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show <code>status: joined</code>. Retrieve the member to see <code>status</code> change to <code>left</code> once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+     */
+    public CompletableFuture<Member> ban(String id) {
+        CompletableFuture<WhopApiHttpResponse<Member>> rawFuture = this.rawClient.ban(id);
+        CompletableFuture<Member> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show <code>status: joined</code>. Retrieve the member to see <code>status</code> change to <code>left</code> once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+     */
+    public CompletableFuture<Member> ban(String id, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Member>> rawFuture = this.rawClient.ban(id, requestOptions);
+        CompletableFuture<Member> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show <code>status: joined</code>. Retrieve the member to see <code>status</code> change to <code>left</code> once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+     */
+    public CompletableFuture<Member> ban(String id, BanMembersRequest request) {
+        CompletableFuture<WhopApiHttpResponse<Member>> rawFuture = this.rawClient.ban(id, request);
+        CompletableFuture<Member> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show <code>status: joined</code>. Retrieve the member to see <code>status</code> change to <code>left</code> once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+     */
+    public CompletableFuture<Member> ban(String id, BanMembersRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Member>> rawFuture = this.rawClient.ban(id, request, requestOptions);
+        CompletableFuture<Member> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+     */
+    public CompletableFuture<Member> unban(String id) {
+        CompletableFuture<WhopApiHttpResponse<Member>> rawFuture = this.rawClient.unban(id);
+        CompletableFuture<Member> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+     */
+    public CompletableFuture<Member> unban(String id, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Member>> rawFuture = this.rawClient.unban(id, requestOptions);
+        CompletableFuture<Member> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+     */
+    public CompletableFuture<Member> unban(String id, UnbanMembersRequest request) {
+        CompletableFuture<WhopApiHttpResponse<Member>> rawFuture = this.rawClient.unban(id, request);
+        CompletableFuture<Member> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+     */
+    public CompletableFuture<Member> unban(String id, UnbanMembersRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Member>> rawFuture = this.rawClient.unban(id, request, requestOptions);
         CompletableFuture<Member> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {

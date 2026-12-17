@@ -27157,6 +27157,14 @@ client.members().list(
 <dl>
 <dd>
 
+**banned:** `Optional<Boolean>` — `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **query:** `Optional<String>` — Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
     
 </dd>
@@ -27455,6 +27463,166 @@ client.members().update(
 <dd>
 
 **unsubscribeStatus:** `Optional<UpdateMembersRequestUnsubscribeStatus>` — `unsubscribed` to opt out of the account's marketing, `null` to opt back in. Only the member can set it, with `user:notifications:update`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.members.ban(id, request) -> Member</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show `status: joined`. Retrieve the member to see `status` change to `left` once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.members().ban(
+    "id",
+    BanMembersRequest
+        .builder()
+        .customReason("Posted the same link in every channel.")
+        .reason(BanMembersRequestReason.SPAMMING)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Member ID, prefixed `mber_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**customReason:** `Optional<String>` — A note about the ban, in your own words.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**deletePosts:** `Optional<Boolean>` — Whether to delete the member's posts on the account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**productId:** `Optional<String>` — Ban the member from this product only, prefixed `prod_`. The member keeps their other memberships. Leave it out to ban the member from the whole account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reason:** `Optional<BanMembersRequestReason>` — Why the member is banned.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.members.unban(id, request) -> Member</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.members().unban(
+    "id",
+    UnbanMembersRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Member ID, prefixed `mber_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**productId:** `Optional<String>` — Remove only the ban from this product, prefixed `prod_`. Leave it out to remove every ban the member has on the account.
     
 </dd>
 </dl>
