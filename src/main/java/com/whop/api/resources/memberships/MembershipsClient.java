@@ -10,6 +10,7 @@ import com.whop.api.resources.memberships.requests.ApplyPromoCodeMembershipsRequ
 import com.whop.api.resources.memberships.requests.AssignAffiliateMembershipsRequest;
 import com.whop.api.resources.memberships.requests.CancelMembershipsRequest;
 import com.whop.api.resources.memberships.requests.ChangeVariantMembershipsRequest;
+import com.whop.api.resources.memberships.requests.CreateMembershipsRequest;
 import com.whop.api.resources.memberships.requests.ExtendMembershipsRequest;
 import com.whop.api.resources.memberships.requests.InviteMembershipsRequest;
 import com.whop.api.resources.memberships.requests.ListMembershipsRequest;
@@ -67,6 +68,20 @@ public class MembershipsClient {
      */
     public SyncPagingIterable<Membership> list(ListMembershipsRequest request, RequestOptions requestOptions) {
         return this.rawClient.list(request, requestOptions).body();
+    }
+
+    /**
+     * Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+     */
+    public Membership create(CreateMembershipsRequest request) {
+        return this.rawClient.create(request).body();
+    }
+
+    /**
+     * Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+     */
+    public Membership create(CreateMembershipsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.create(request, requestOptions).body();
     }
 
     /**

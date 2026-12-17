@@ -1829,6 +1829,7 @@ src/main/java/com/whop/api/resources/memberships/requests/ApplyPromoCodeMembersh
 src/main/java/com/whop/api/resources/memberships/requests/AssignAffiliateMembershipsRequest.java
 src/main/java/com/whop/api/resources/memberships/requests/CancelMembershipsRequest.java
 src/main/java/com/whop/api/resources/memberships/requests/ChangeVariantMembershipsRequest.java
+src/main/java/com/whop/api/resources/memberships/requests/CreateMembershipsRequest.java
 src/main/java/com/whop/api/resources/memberships/requests/ExtendMembershipsRequest.java
 src/main/java/com/whop/api/resources/memberships/requests/InviteMembershipsRequest.java
 src/main/java/com/whop/api/resources/memberships/requests/ListMembershipsRequest.java

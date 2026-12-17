@@ -11,6 +11,7 @@ import com.whop.api.resources.memberships.requests.ApplyPromoCodeMembershipsRequ
 import com.whop.api.resources.memberships.requests.AssignAffiliateMembershipsRequest;
 import com.whop.api.resources.memberships.requests.CancelMembershipsRequest;
 import com.whop.api.resources.memberships.requests.ChangeVariantMembershipsRequest;
+import com.whop.api.resources.memberships.requests.CreateMembershipsRequest;
 import com.whop.api.resources.memberships.requests.ExtendMembershipsRequest;
 import com.whop.api.resources.memberships.requests.InviteMembershipsRequest;
 import com.whop.api.resources.memberships.requests.ListMembershipsRequest;
@@ -94,6 +95,34 @@ public class AsyncMembershipsClient {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Membership>>> rawFuture =
                 this.rawClient.list(request, requestOptions);
         CompletableFuture<SyncPagingIterable<Membership>> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+     */
+    public CompletableFuture<Membership> create(CreateMembershipsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<Membership>> rawFuture = this.rawClient.create(request);
+        CompletableFuture<Membership> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+     */
+    public CompletableFuture<Membership> create(CreateMembershipsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Membership>> rawFuture = this.rawClient.create(request, requestOptions);
+        CompletableFuture<Membership> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

@@ -27723,6 +27723,74 @@ client.memberships().list(
 </dl>
 </details>
 
+<details><summary><code>client.memberships.create(request) -> Membership</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.memberships().create(
+    CreateMembershipsRequest
+        .builder()
+        .userId("user_xxxxxxxxxxxxxx")
+        .variantId("plan_xxxxxxxxxxxxxx")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**userId:** `String` — The ID of the user to add, prefixed `user_`. The user must already be a member of the variant's account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**variantId:** `String` — The ID of the free variant to grant, prefixed `plan_`. Its initial and renewal prices must both be zero.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.memberships.invite(request) -> InviteMembershipsResponse</code></summary>
 <dl>
 <dd>
@@ -28223,6 +28291,14 @@ client.memberships().cancel(
 <dd>
 
 **reason:** `Optional<String>` — Free-form note recording why the membership was canceled.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sendEmail:** `Optional<Boolean>` — Whether to email the customer about the cancellation. Defaults to `true`. `false` skips the email only for a free membership and a caller with `member:manage`. In other cases the customer gets the email.
     
 </dd>
 </dl>

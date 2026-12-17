@@ -26,16 +26,20 @@ public final class CancelMembershipsRequest {
 
     private final Optional<String> reason;
 
+    private final Optional<Boolean> sendEmail;
+
     private final Map<String, Object> additionalProperties;
 
     private CancelMembershipsRequest(
             Optional<Boolean> cancelAtPeriodEnd,
             Optional<String> feedbackOptionId,
             Optional<String> reason,
+            Optional<Boolean> sendEmail,
             Map<String, Object> additionalProperties) {
         this.cancelAtPeriodEnd = cancelAtPeriodEnd;
         this.feedbackOptionId = feedbackOptionId;
         this.reason = reason;
+        this.sendEmail = sendEmail;
         this.additionalProperties = additionalProperties;
     }
 
@@ -63,6 +67,14 @@ public final class CancelMembershipsRequest {
         return reason;
     }
 
+    /**
+     * @return Whether to email the customer about the cancellation. Defaults to <code>true</code>. <code>false</code> skips the email only for a free membership and a caller with <code>member:manage</code>. In other cases the customer gets the email.
+     */
+    @JsonProperty("send_email")
+    public Optional<Boolean> getSendEmail() {
+        return sendEmail;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -77,12 +89,13 @@ public final class CancelMembershipsRequest {
     private boolean equalTo(CancelMembershipsRequest other) {
         return cancelAtPeriodEnd.equals(other.cancelAtPeriodEnd)
                 && feedbackOptionId.equals(other.feedbackOptionId)
-                && reason.equals(other.reason);
+                && reason.equals(other.reason)
+                && sendEmail.equals(other.sendEmail);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.cancelAtPeriodEnd, this.feedbackOptionId, this.reason);
+        return Objects.hash(this.cancelAtPeriodEnd, this.feedbackOptionId, this.reason, this.sendEmail);
     }
 
     @java.lang.Override
@@ -102,6 +115,8 @@ public final class CancelMembershipsRequest {
 
         private Optional<String> reason = Optional.empty();
 
+        private Optional<Boolean> sendEmail = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -110,6 +125,7 @@ public final class CancelMembershipsRequest {
             cancelAtPeriodEnd(other.getCancelAtPeriodEnd());
             feedbackOptionId(other.getFeedbackOptionId());
             reason(other.getReason());
+            sendEmail(other.getSendEmail());
             return this;
         }
 
@@ -155,15 +171,31 @@ public final class CancelMembershipsRequest {
             return this;
         }
 
+        /**
+         * <p>Whether to email the customer about the cancellation. Defaults to <code>true</code>. <code>false</code> skips the email only for a free membership and a caller with <code>member:manage</code>. In other cases the customer gets the email.</p>
+         */
+        @JsonSetter(value = "send_email", nulls = Nulls.SKIP)
+        public Builder sendEmail(Optional<Boolean> sendEmail) {
+            this.sendEmail = sendEmail;
+            return this;
+        }
+
+        public Builder sendEmail(Boolean sendEmail) {
+            this.sendEmail = Optional.ofNullable(sendEmail);
+            return this;
+        }
+
         public CancelMembershipsRequest build() {
-            return new CancelMembershipsRequest(cancelAtPeriodEnd, feedbackOptionId, reason, additionalProperties);
+            return new CancelMembershipsRequest(
+                    cancelAtPeriodEnd, feedbackOptionId, reason, sendEmail, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("cancel_at_period_end")
                     || key.equalsIgnoreCase("feedback_option_id")
-                    || key.equalsIgnoreCase("reason")) {
+                    || key.equalsIgnoreCase("reason")
+                    || key.equalsIgnoreCase("send_email")) {
                 return;
             }
             this.additionalProperties.put(key, value);
