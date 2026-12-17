@@ -153,28 +153,28 @@ public class PaymentsClient {
     }
 
     /**
-     * Updates a payment's <code>shipping_address</code>, <code>return_url</code>, <code>line_items</code> or <code>metadata</code>. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment.
+     * Updates a payment's <code>shipping_address</code>, <code>return_url</code>, <code>line_items</code> or <code>metadata</code>. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment. An in-person payment that the reader has not collected adds new text <code>metadata</code> keys, such as the file of the buyer's signature, with only <code>payment:charge</code>.
      */
     public Payment update(String id) {
         return this.rawClient.update(id).body();
     }
 
     /**
-     * Updates a payment's <code>shipping_address</code>, <code>return_url</code>, <code>line_items</code> or <code>metadata</code>. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment.
+     * Updates a payment's <code>shipping_address</code>, <code>return_url</code>, <code>line_items</code> or <code>metadata</code>. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment. An in-person payment that the reader has not collected adds new text <code>metadata</code> keys, such as the file of the buyer's signature, with only <code>payment:charge</code>.
      */
     public Payment update(String id, RequestOptions requestOptions) {
         return this.rawClient.update(id, requestOptions).body();
     }
 
     /**
-     * Updates a payment's <code>shipping_address</code>, <code>return_url</code>, <code>line_items</code> or <code>metadata</code>. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment.
+     * Updates a payment's <code>shipping_address</code>, <code>return_url</code>, <code>line_items</code> or <code>metadata</code>. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment. An in-person payment that the reader has not collected adds new text <code>metadata</code> keys, such as the file of the buyer's signature, with only <code>payment:charge</code>.
      */
     public Payment update(String id, UpdatePaymentsRequest request) {
         return this.rawClient.update(id, request).body();
     }
 
     /**
-     * Updates a payment's <code>shipping_address</code>, <code>return_url</code>, <code>line_items</code> or <code>metadata</code>. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment.
+     * Updates a payment's <code>shipping_address</code>, <code>return_url</code>, <code>line_items</code> or <code>metadata</code>. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment. An in-person payment that the reader has not collected adds new text <code>metadata</code> keys, such as the file of the buyer's signature, with only <code>payment:charge</code>.
      */
     public Payment update(String id, UpdatePaymentsRequest request, RequestOptions requestOptions) {
         return this.rawClient.update(id, request, requestOptions).body();
