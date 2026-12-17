@@ -16,6 +16,9 @@ public final class RecommendedActionType {
     public static final RecommendedActionType FOLLOW_UP_REFUNDS =
             new RecommendedActionType(Value.FOLLOW_UP_REFUNDS, "follow_up_refunds");
 
+    public static final RecommendedActionType PRESERVE_AD_ATTRIBUTION =
+            new RecommendedActionType(Value.PRESERVE_AD_ATTRIBUTION, "preserve_ad_attribution");
+
     public static final RecommendedActionType MAKE_CHECKOUT_ONBRAND =
             new RecommendedActionType(Value.MAKE_CHECKOUT_ONBRAND, "make_checkout_onbrand");
 
@@ -81,6 +84,9 @@ public final class RecommendedActionType {
     public static final RecommendedActionType SEND_EMAIL_BLAST =
             new RecommendedActionType(Value.SEND_EMAIL_BLAST, "send_email_blast");
 
+    public static final RecommendedActionType TRACK_BUYER_INTENT =
+            new RecommendedActionType(Value.TRACK_BUYER_INTENT, "track_buyer_intent");
+
     public static final RecommendedActionType ENCOURAGE_LESSON_PROGRESS =
             new RecommendedActionType(Value.ENCOURAGE_LESSON_PROGRESS, "encourage_lesson_progress");
 
@@ -119,6 +125,9 @@ public final class RecommendedActionType {
 
     public static final RecommendedActionType ADD_FREE_TRIAL =
             new RecommendedActionType(Value.ADD_FREE_TRIAL, "add_free_trial");
+
+    public static final RecommendedActionType FIX_CONVERSION_TRACKING =
+            new RecommendedActionType(Value.FIX_CONVERSION_TRACKING, "fix_conversion_tracking");
 
     public static final RecommendedActionType ADD_PAYMENT_METHOD =
             new RecommendedActionType(Value.ADD_PAYMENT_METHOD, "add_payment_method");
@@ -162,6 +171,8 @@ public final class RecommendedActionType {
                 return visitor.visitNurtureCapturedLeads();
             case FOLLOW_UP_REFUNDS:
                 return visitor.visitFollowUpRefunds();
+            case PRESERVE_AD_ATTRIBUTION:
+                return visitor.visitPreserveAdAttribution();
             case MAKE_CHECKOUT_ONBRAND:
                 return visitor.visitMakeCheckoutOnbrand();
             case REFRESH_AD_CREATIVE:
@@ -206,6 +217,8 @@ public final class RecommendedActionType {
                 return visitor.visitImproveLandingPage();
             case SEND_EMAIL_BLAST:
                 return visitor.visitSendEmailBlast();
+            case TRACK_BUYER_INTENT:
+                return visitor.visitTrackBuyerIntent();
             case ENCOURAGE_LESSON_PROGRESS:
                 return visitor.visitEncourageLessonProgress();
             case ANNOUNCE_NEW_INVOICES:
@@ -232,6 +245,8 @@ public final class RecommendedActionType {
                 return visitor.visitSendMessageBlast();
             case ADD_FREE_TRIAL:
                 return visitor.visitAddFreeTrial();
+            case FIX_CONVERSION_TRACKING:
+                return visitor.visitFixConversionTracking();
             case ADD_PAYMENT_METHOD:
                 return visitor.visitAddPaymentMethod();
             case UNKNOWN:
@@ -249,6 +264,8 @@ public final class RecommendedActionType {
                 return NURTURE_CAPTURED_LEADS;
             case "follow_up_refunds":
                 return FOLLOW_UP_REFUNDS;
+            case "preserve_ad_attribution":
+                return PRESERVE_AD_ATTRIBUTION;
             case "make_checkout_onbrand":
                 return MAKE_CHECKOUT_ONBRAND;
             case "refresh_ad_creative":
@@ -293,6 +310,8 @@ public final class RecommendedActionType {
                 return IMPROVE_LANDING_PAGE;
             case "send_email_blast":
                 return SEND_EMAIL_BLAST;
+            case "track_buyer_intent":
+                return TRACK_BUYER_INTENT;
             case "encourage_lesson_progress":
                 return ENCOURAGE_LESSON_PROGRESS;
             case "announce_new_invoices":
@@ -319,6 +338,8 @@ public final class RecommendedActionType {
                 return SEND_MESSAGE_BLAST;
             case "add_free_trial":
                 return ADD_FREE_TRIAL;
+            case "fix_conversion_tracking":
+                return FIX_CONVERSION_TRACKING;
             case "add_payment_method":
                 return ADD_PAYMENT_METHOD;
             default:
@@ -370,6 +391,12 @@ public final class RecommendedActionType {
         IMPROVE_LANDING_PAGE,
 
         FIX_BROKEN_WEBSITE,
+
+        FIX_CONVERSION_TRACKING,
+
+        TRACK_BUYER_INTENT,
+
+        PRESERVE_AD_ATTRIBUTION,
 
         IMPROVE_SEO,
 
@@ -452,6 +479,12 @@ public final class RecommendedActionType {
         T visitImproveLandingPage();
 
         T visitFixBrokenWebsite();
+
+        T visitFixConversionTracking();
+
+        T visitTrackBuyerIntent();
+
+        T visitPreserveAdAttribution();
 
         T visitImproveSeo();
 
