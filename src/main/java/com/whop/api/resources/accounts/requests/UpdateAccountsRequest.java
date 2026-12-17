@@ -620,7 +620,7 @@ public final class UpdateAccountsRequest {
     }
 
     /**
-     * @return US state codes (50 states plus <code>DC</code>) where the account collects tax. Replaces the full set on update. Only settable when <code>tax_remitted_by</code> is <code>self</code>.
+     * @return US state codes (50 states plus <code>DC</code>) where the account collects tax. Replaces the full set on update. Only settable when <code>tax_remitted_by</code> is <code>self</code>. Send it with <code>tax_remitted_by</code> <code>self</code> to choose the states.
      */
     @JsonProperty("tax_collection_enabled_states")
     public Optional<List<UpdateAccountsRequestTaxCollectionEnabledStatesItem>> getTaxCollectionEnabledStates() {
@@ -1957,7 +1957,7 @@ public final class UpdateAccountsRequest {
         }
 
         /**
-         * <p>US state codes (50 states plus <code>DC</code>) where the account collects tax. Replaces the full set on update. Only settable when <code>tax_remitted_by</code> is <code>self</code>.</p>
+         * <p>US state codes (50 states plus <code>DC</code>) where the account collects tax. Replaces the full set on update. Only settable when <code>tax_remitted_by</code> is <code>self</code>. Send it with <code>tax_remitted_by</code> <code>self</code> to choose the states.</p>
          */
         @JsonSetter(value = "tax_collection_enabled_states", nulls = Nulls.SKIP)
         public Builder taxCollectionEnabledStates(
