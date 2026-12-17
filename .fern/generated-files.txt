@@ -4626,6 +4626,7 @@ src/main/java/com/whop/api/types/PaymentNextActionDisplayInstructionsRenderItem.
 src/main/java/com/whop/api/types/PaymentNextActionRedirect.java
 src/main/java/com/whop/api/types/PaymentNextActionRedirectData.java
 src/main/java/com/whop/api/types/PaymentNextActionRedirectRenderItem.java
+src/main/java/com/whop/api/types/PaymentPaymentMethodDetails.java
 src/main/java/com/whop/api/types/PaymentPdf.java
 src/main/java/com/whop/api/types/PaymentProcessingDetails.java
 src/main/java/com/whop/api/types/PaymentProviders.java
@@ -4645,6 +4646,7 @@ src/main/java/com/whop/api/types/PaymentRequiredErrorBody.java
 src/main/java/com/whop/api/types/PaymentRequiredErrorBodyError.java
 src/main/java/com/whop/api/types/PaymentRequiredErrorBodyErrorType.java
 src/main/java/com/whop/api/types/PaymentResolutionCenterIneligibleReason.java
+src/main/java/com/whop/api/types/PaymentRiskAnalysis.java
 src/main/java/com/whop/api/types/PaymentRule.java
 src/main/java/com/whop/api/types/PaymentRuleAction.java
 src/main/java/com/whop/api/types/PaymentRuleCondition.java

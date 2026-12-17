@@ -100,6 +100,8 @@ public final class Payment {
 
     private final Optional<PaymentInstrument> paymentInstrument;
 
+    private final Optional<PaymentPaymentMethodDetails> paymentMethodDetails;
+
     private final Optional<String> paymentMethodId;
 
     private final Optional<PaymentMethodTypes> paymentMethodType;
@@ -131,6 +133,8 @@ public final class Payment {
     private final Optional<String> responseDueAt;
 
     private final boolean retryable;
+
+    private final Optional<PaymentRiskAnalysis> riskAnalysis;
 
     private final Optional<Double> riskScore;
 
@@ -214,6 +218,7 @@ public final class Payment {
             Optional<String> nextPaymentAttemptAt,
             Optional<String> paidAt,
             Optional<PaymentInstrument> paymentInstrument,
+            Optional<PaymentPaymentMethodDetails> paymentMethodDetails,
             Optional<String> paymentMethodId,
             Optional<PaymentMethodTypes> paymentMethodType,
             List<PaymentRuleMatch> paymentRuleMatches,
@@ -230,6 +235,7 @@ public final class Payment {
             Optional<PaymentResolutionCenterIneligibleReason> resolutionCenterIneligibleReason,
             Optional<String> responseDueAt,
             boolean retryable,
+            Optional<PaymentRiskAnalysis> riskAnalysis,
             Optional<Double> riskScore,
             Optional<Map<String, Object>> riskSignals,
             Optional<String> settlementTimeAt,
@@ -289,6 +295,7 @@ public final class Payment {
         this.nextPaymentAttemptAt = nextPaymentAttemptAt;
         this.paidAt = paidAt;
         this.paymentInstrument = paymentInstrument;
+        this.paymentMethodDetails = paymentMethodDetails;
         this.paymentMethodId = paymentMethodId;
         this.paymentMethodType = paymentMethodType;
         this.paymentRuleMatches = paymentRuleMatches;
@@ -305,6 +312,7 @@ public final class Payment {
         this.resolutionCenterIneligibleReason = resolutionCenterIneligibleReason;
         this.responseDueAt = responseDueAt;
         this.retryable = retryable;
+        this.riskAnalysis = riskAnalysis;
         this.riskScore = riskScore;
         this.riskSignals = riskSignals;
         this.settlementTimeAt = settlementTimeAt;
@@ -710,6 +718,14 @@ public final class Payment {
     }
 
     /**
+     * @return Card facts for the payment method and the charge's 3D Secure result. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.
+     */
+    @JsonProperty("payment_method_details")
+    public Optional<PaymentPaymentMethodDetails> getPaymentMethodDetails() {
+        return paymentMethodDetails;
+    }
+
+    /**
      * @return The stored payment method that was charged, prefixed <code>payt_</code>. Null when the method was not saved.
      */
     @JsonIgnore
@@ -868,6 +884,14 @@ public final class Payment {
     @JsonProperty("retryable")
     public boolean getRetryable() {
         return retryable;
+    }
+
+    /**
+     * @return This payment's customer and location risk facts for the account. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.
+     */
+    @JsonProperty("risk_analysis")
+    public Optional<PaymentRiskAnalysis> getRiskAnalysis() {
+        return riskAnalysis;
     }
 
     /**
@@ -1475,6 +1499,7 @@ public final class Payment {
                 && nextPaymentAttemptAt.equals(other.nextPaymentAttemptAt)
                 && paidAt.equals(other.paidAt)
                 && paymentInstrument.equals(other.paymentInstrument)
+                && paymentMethodDetails.equals(other.paymentMethodDetails)
                 && paymentMethodId.equals(other.paymentMethodId)
                 && paymentMethodType.equals(other.paymentMethodType)
                 && paymentRuleMatches.equals(other.paymentRuleMatches)
@@ -1491,6 +1516,7 @@ public final class Payment {
                 && resolutionCenterIneligibleReason.equals(other.resolutionCenterIneligibleReason)
                 && responseDueAt.equals(other.responseDueAt)
                 && retryable == other.retryable
+                && riskAnalysis.equals(other.riskAnalysis)
                 && riskScore.equals(other.riskScore)
                 && riskSignals.equals(other.riskSignals)
                 && settlementTimeAt.equals(other.settlementTimeAt)
@@ -1554,6 +1580,7 @@ public final class Payment {
                 this.nextPaymentAttemptAt,
                 this.paidAt,
                 this.paymentInstrument,
+                this.paymentMethodDetails,
                 this.paymentMethodId,
                 this.paymentMethodType,
                 this.paymentRuleMatches,
@@ -1570,6 +1597,7 @@ public final class Payment {
                 this.resolutionCenterIneligibleReason,
                 this.responseDueAt,
                 this.retryable,
+                this.riskAnalysis,
                 this.riskScore,
                 this.riskSignals,
                 this.settlementTimeAt,
@@ -1992,6 +2020,13 @@ public final class Payment {
         _FinalStage paymentInstrument(Nullable<PaymentInstrument> paymentInstrument);
 
         /**
+         * <p>Card facts for the payment method and the charge's 3D Secure result. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.</p>
+         */
+        _FinalStage paymentMethodDetails(Optional<PaymentPaymentMethodDetails> paymentMethodDetails);
+
+        _FinalStage paymentMethodDetails(PaymentPaymentMethodDetails paymentMethodDetails);
+
+        /**
          * <p>The stored payment method that was charged, prefixed <code>payt_</code>. Null when the method was not saved.</p>
          */
         _FinalStage paymentMethodId(Optional<String> paymentMethodId);
@@ -2107,6 +2142,13 @@ public final class Payment {
         _FinalStage responseDueAt(String responseDueAt);
 
         _FinalStage responseDueAt(Nullable<String> responseDueAt);
+
+        /**
+         * <p>This payment's customer and location risk facts for the account. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.</p>
+         */
+        _FinalStage riskAnalysis(Optional<PaymentRiskAnalysis> riskAnalysis);
+
+        _FinalStage riskAnalysis(PaymentRiskAnalysis riskAnalysis);
 
         /**
          * <p>Whop's published risk index from 0 (lowest) to 100 (highest), including enforced decision floors. This is not a fraud probability. Null when no score is available or you read the payment as its buyer.</p>
@@ -2320,6 +2362,8 @@ public final class Payment {
 
         private Optional<Double> riskScore = Optional.empty();
 
+        private Optional<PaymentRiskAnalysis> riskAnalysis = Optional.empty();
+
         private Optional<String> responseDueAt = Optional.empty();
 
         private Optional<PaymentResolutionCenterIneligibleReason> resolutionCenterIneligibleReason = Optional.empty();
@@ -2345,6 +2389,8 @@ public final class Payment {
         private Optional<PaymentMethodTypes> paymentMethodType = Optional.empty();
 
         private Optional<String> paymentMethodId = Optional.empty();
+
+        private Optional<PaymentPaymentMethodDetails> paymentMethodDetails = Optional.empty();
 
         private Optional<PaymentInstrument> paymentInstrument = Optional.empty();
 
@@ -2453,6 +2499,7 @@ public final class Payment {
             nextPaymentAttemptAt(other.getNextPaymentAttemptAt());
             paidAt(other.getPaidAt());
             paymentInstrument(other.getPaymentInstrument());
+            paymentMethodDetails(other.getPaymentMethodDetails());
             paymentMethodId(other.getPaymentMethodId());
             paymentMethodType(other.getPaymentMethodType());
             paymentRuleMatches(other.getPaymentRuleMatches());
@@ -2469,6 +2516,7 @@ public final class Payment {
             resolutionCenterIneligibleReason(other.getResolutionCenterIneligibleReason());
             responseDueAt(other.getResponseDueAt());
             retryable(other.getRetryable());
+            riskAnalysis(other.getRiskAnalysis());
             riskScore(other.getRiskScore());
             riskSignals(other.getRiskSignals());
             settlementTimeAt(other.getSettlementTimeAt());
@@ -3191,6 +3239,26 @@ public final class Payment {
         }
 
         /**
+         * <p>This payment's customer and location risk facts for the account. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage riskAnalysis(PaymentRiskAnalysis riskAnalysis) {
+            this.riskAnalysis = Optional.ofNullable(riskAnalysis);
+            return this;
+        }
+
+        /**
+         * <p>This payment's customer and location risk facts for the account. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "risk_analysis", nulls = Nulls.SKIP)
+        public _FinalStage riskAnalysis(Optional<PaymentRiskAnalysis> riskAnalysis) {
+            this.riskAnalysis = riskAnalysis;
+            return this;
+        }
+
+        /**
          * <p>When the earliest response is due on a dispute or Resolution Center case awaiting the account's response, as an ISO 8601 timestamp. Null when nothing awaits a response, or without the permission to read that dispute or case.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -3646,6 +3714,26 @@ public final class Payment {
         @JsonSetter(value = "payment_method_id", nulls = Nulls.SKIP)
         public _FinalStage paymentMethodId(Optional<String> paymentMethodId) {
             this.paymentMethodId = paymentMethodId;
+            return this;
+        }
+
+        /**
+         * <p>Card facts for the payment method and the charge's 3D Secure result. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage paymentMethodDetails(PaymentPaymentMethodDetails paymentMethodDetails) {
+            this.paymentMethodDetails = Optional.ofNullable(paymentMethodDetails);
+            return this;
+        }
+
+        /**
+         * <p>Card facts for the payment method and the charge's 3D Secure result. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "payment_method_details", nulls = Nulls.SKIP)
+        public _FinalStage paymentMethodDetails(Optional<PaymentPaymentMethodDetails> paymentMethodDetails) {
+            this.paymentMethodDetails = paymentMethodDetails;
             return this;
         }
 
@@ -4817,6 +4905,7 @@ public final class Payment {
                     nextPaymentAttemptAt,
                     paidAt,
                     paymentInstrument,
+                    paymentMethodDetails,
                     paymentMethodId,
                     paymentMethodType,
                     paymentRuleMatches,
@@ -4833,6 +4922,7 @@ public final class Payment {
                     resolutionCenterIneligibleReason,
                     responseDueAt,
                     retryable,
+                    riskAnalysis,
                     riskScore,
                     riskSignals,
                     settlementTimeAt,
@@ -4896,6 +4986,7 @@ public final class Payment {
                     || key.equalsIgnoreCase("next_payment_attempt_at")
                     || key.equalsIgnoreCase("paid_at")
                     || key.equalsIgnoreCase("payment_instrument")
+                    || key.equalsIgnoreCase("payment_method_details")
                     || key.equalsIgnoreCase("payment_method_id")
                     || key.equalsIgnoreCase("payment_method_type")
                     || key.equalsIgnoreCase("payment_rule_matches")
@@ -4912,6 +5003,7 @@ public final class Payment {
                     || key.equalsIgnoreCase("resolution_center_ineligible_reason")
                     || key.equalsIgnoreCase("response_due_at")
                     || key.equalsIgnoreCase("retryable")
+                    || key.equalsIgnoreCase("risk_analysis")
                     || key.equalsIgnoreCase("risk_score")
                     || key.equalsIgnoreCase("risk_signals")
                     || key.equalsIgnoreCase("settlement_time_at")
