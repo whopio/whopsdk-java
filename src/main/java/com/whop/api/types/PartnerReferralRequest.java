@@ -44,6 +44,8 @@ public final class PartnerReferralRequest {
 
     private final Optional<String> memberId;
 
+    private final Optional<String> message;
+
     private final Optional<String> name;
 
     private final UserSummary partner;
@@ -74,6 +76,7 @@ public final class PartnerReferralRequest {
             Optional<PartnerReferralRequestLead> lead,
             Optional<Integer> maxRedemptions,
             Optional<String> memberId,
+            Optional<String> message,
             Optional<String> name,
             UserSummary partner,
             Optional<AccountSummary> referringAccount,
@@ -93,6 +96,7 @@ public final class PartnerReferralRequest {
         this.lead = lead;
         this.maxRedemptions = maxRedemptions;
         this.memberId = memberId;
+        this.message = message;
         this.name = name;
         this.partner = partner;
         this.referringAccount = referringAccount;
@@ -196,6 +200,17 @@ public final class PartnerReferralRequest {
             return Optional.empty();
         }
         return memberId;
+    }
+
+    /**
+     * @return Message from the partner to the business owner, sent with an attribution request. <code>null</code> when the partner sent no message.
+     */
+    @JsonIgnore
+    public Optional<String> getMessage() {
+        if (message == null) {
+            return Optional.empty();
+        }
+        return message;
     }
 
     /**
@@ -326,6 +341,12 @@ public final class PartnerReferralRequest {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("message")
+    private Optional<String> _getMessage() {
+        return message;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("name")
     private Optional<String> _getName() {
         return name;
@@ -376,6 +397,7 @@ public final class PartnerReferralRequest {
                 && lead.equals(other.lead)
                 && maxRedemptions.equals(other.maxRedemptions)
                 && memberId.equals(other.memberId)
+                && message.equals(other.message)
                 && name.equals(other.name)
                 && partner.equals(other.partner)
                 && referringAccount.equals(other.referringAccount)
@@ -399,6 +421,7 @@ public final class PartnerReferralRequest {
                 this.lead,
                 this.maxRedemptions,
                 this.memberId,
+                this.message,
                 this.name,
                 this.partner,
                 this.referringAccount,
@@ -527,6 +550,15 @@ public final class PartnerReferralRequest {
         _FinalStage memberId(Nullable<String> memberId);
 
         /**
+         * <p>Message from the partner to the business owner, sent with an attribution request. <code>null</code> when the partner sent no message.</p>
+         */
+        _FinalStage message(Optional<String> message);
+
+        _FinalStage message(String message);
+
+        _FinalStage message(Nullable<String> message);
+
+        /**
          * <p>Name of the referral link, up to 255 characters. <code>null</code> when the link has no name or the request is not a link.</p>
          */
         _FinalStage name(Optional<String> name);
@@ -604,6 +636,8 @@ public final class PartnerReferralRequest {
 
         private Optional<String> name = Optional.empty();
 
+        private Optional<String> message = Optional.empty();
+
         private Optional<String> memberId = Optional.empty();
 
         private Optional<Integer> maxRedemptions = Optional.empty();
@@ -633,6 +667,7 @@ public final class PartnerReferralRequest {
             lead(other.getLead());
             maxRedemptions(other.getMaxRedemptions());
             memberId(other.getMemberId());
+            message(other.getMessage());
             name(other.getName());
             partner(other.getPartner());
             referringAccount(other.getReferringAccount());
@@ -908,6 +943,42 @@ public final class PartnerReferralRequest {
         }
 
         /**
+         * <p>Message from the partner to the business owner, sent with an attribution request. <code>null</code> when the partner sent no message.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage message(Nullable<String> message) {
+            if (message.isNull()) {
+                this.message = null;
+            } else if (message.isEmpty()) {
+                this.message = Optional.empty();
+            } else {
+                this.message = Optional.of(message.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Message from the partner to the business owner, sent with an attribution request. <code>null</code> when the partner sent no message.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage message(String message) {
+            this.message = Optional.ofNullable(message);
+            return this;
+        }
+
+        /**
+         * <p>Message from the partner to the business owner, sent with an attribution request. <code>null</code> when the partner sent no message.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "message", nulls = Nulls.SKIP)
+        public _FinalStage message(Optional<String> message) {
+            this.message = message;
+            return this;
+        }
+
+        /**
          * <p>The partner's member record this referral was created for, prefixed <code>mber_</code>, when their role on that business is held on their member record. <code>null</code> otherwise.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -1171,6 +1242,7 @@ public final class PartnerReferralRequest {
                     lead,
                     maxRedemptions,
                     memberId,
+                    message,
                     name,
                     partner,
                     referringAccount,
@@ -1194,6 +1266,7 @@ public final class PartnerReferralRequest {
                     || key.equalsIgnoreCase("lead")
                     || key.equalsIgnoreCase("max_redemptions")
                     || key.equalsIgnoreCase("member_id")
+                    || key.equalsIgnoreCase("message")
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("partner")
                     || key.equalsIgnoreCase("referring_account")

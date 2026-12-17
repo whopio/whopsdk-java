@@ -27,16 +27,20 @@ public final class CreatePartnerReferralRequestsRequestBodyAccountUrl {
 
     private final Optional<String> memberId;
 
+    private final Optional<String> message;
+
     private final Map<String, Object> additionalProperties;
 
     private CreatePartnerReferralRequestsRequestBodyAccountUrl(
             String accountUrl,
             Optional<String> authorizedUserId,
             Optional<String> memberId,
+            Optional<String> message,
             Map<String, Object> additionalProperties) {
         this.accountUrl = accountUrl;
         this.authorizedUserId = authorizedUserId;
         this.memberId = memberId;
+        this.message = message;
         this.additionalProperties = additionalProperties;
     }
 
@@ -64,6 +68,14 @@ public final class CreatePartnerReferralRequestsRequestBodyAccountUrl {
         return memberId;
     }
 
+    /**
+     * @return Message to the business owner, up to 500 characters. The API removes surrounding spaces and saves a blank message as <code>null</code>.
+     */
+    @JsonProperty("message")
+    public Optional<String> getMessage() {
+        return message;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -79,12 +91,13 @@ public final class CreatePartnerReferralRequestsRequestBodyAccountUrl {
     private boolean equalTo(CreatePartnerReferralRequestsRequestBodyAccountUrl other) {
         return accountUrl.equals(other.accountUrl)
                 && authorizedUserId.equals(other.authorizedUserId)
-                && memberId.equals(other.memberId);
+                && memberId.equals(other.memberId)
+                && message.equals(other.message);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.accountUrl, this.authorizedUserId, this.memberId);
+        return Objects.hash(this.accountUrl, this.authorizedUserId, this.memberId, this.message);
     }
 
     @java.lang.Override
@@ -125,11 +138,20 @@ public final class CreatePartnerReferralRequestsRequestBodyAccountUrl {
         _FinalStage memberId(Optional<String> memberId);
 
         _FinalStage memberId(String memberId);
+
+        /**
+         * <p>Message to the business owner, up to 500 characters. The API removes surrounding spaces and saves a blank message as <code>null</code>.</p>
+         */
+        _FinalStage message(Optional<String> message);
+
+        _FinalStage message(String message);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements AccountUrlStage, _FinalStage {
         private String accountUrl;
+
+        private Optional<String> message = Optional.empty();
 
         private Optional<String> memberId = Optional.empty();
 
@@ -144,6 +166,7 @@ public final class CreatePartnerReferralRequestsRequestBodyAccountUrl {
             accountUrl(other.getAccountUrl());
             authorizedUserId(other.getAuthorizedUserId());
             memberId(other.getMemberId());
+            message(other.getMessage());
             return this;
         }
 
@@ -155,6 +178,26 @@ public final class CreatePartnerReferralRequestsRequestBodyAccountUrl {
         @JsonSetter("account_url")
         public _FinalStage accountUrl(@NotNull String accountUrl) {
             this.accountUrl = Objects.requireNonNull(accountUrl, "accountUrl must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Message to the business owner, up to 500 characters. The API removes surrounding spaces and saves a blank message as <code>null</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage message(String message) {
+            this.message = Optional.ofNullable(message);
+            return this;
+        }
+
+        /**
+         * <p>Message to the business owner, up to 500 characters. The API removes surrounding spaces and saves a blank message as <code>null</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "message", nulls = Nulls.SKIP)
+        public _FinalStage message(Optional<String> message) {
+            this.message = message;
             return this;
         }
 
@@ -201,14 +244,15 @@ public final class CreatePartnerReferralRequestsRequestBodyAccountUrl {
         @java.lang.Override
         public CreatePartnerReferralRequestsRequestBodyAccountUrl build() {
             return new CreatePartnerReferralRequestsRequestBodyAccountUrl(
-                    accountUrl, authorizedUserId, memberId, additionalProperties);
+                    accountUrl, authorizedUserId, memberId, message, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_url")
                     || key.equalsIgnoreCase("authorized_user_id")
-                    || key.equalsIgnoreCase("member_id")) {
+                    || key.equalsIgnoreCase("member_id")
+                    || key.equalsIgnoreCase("message")) {
                 return;
             }
             this.additionalProperties.put(key, value);
