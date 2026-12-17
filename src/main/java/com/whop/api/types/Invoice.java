@@ -89,6 +89,8 @@ public final class Invoice {
 
     private final List<String> recipientEmails;
 
+    private final boolean remindersEnabled;
+
     private final Optional<String> scheduledChargeAt;
 
     private final Optional<InvoiceScheduledCollectionMethod> scheduledCollectionMethod;
@@ -149,6 +151,7 @@ public final class Invoice {
             Optional<String> pdfDownloadUrl,
             Optional<InvoiceQuote> quote,
             List<String> recipientEmails,
+            boolean remindersEnabled,
             Optional<String> scheduledChargeAt,
             Optional<InvoiceScheduledCollectionMethod> scheduledCollectionMethod,
             Optional<String> scheduledSendAt,
@@ -194,6 +197,7 @@ public final class Invoice {
         this.pdfDownloadUrl = pdfDownloadUrl;
         this.quote = quote;
         this.recipientEmails = recipientEmails;
+        this.remindersEnabled = remindersEnabled;
         this.scheduledChargeAt = scheduledChargeAt;
         this.scheduledCollectionMethod = scheduledCollectionMethod;
         this.scheduledSendAt = scheduledSendAt;
@@ -444,6 +448,14 @@ public final class Invoice {
     @JsonProperty("recipient_emails")
     public List<String> getRecipientEmails() {
         return recipientEmails;
+    }
+
+    /**
+     * @return Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. <code>true</code> by default. <code>false</code> stops them, including ones already scheduled. Reminders go out only while this and the account's <code>invoice_reminder_emails</code> preference are both <code>true</code>. The invoice itself is still sent.
+     */
+    @JsonProperty("reminders_enabled")
+    public boolean getRemindersEnabled() {
+        return remindersEnabled;
     }
 
     /**
@@ -728,6 +740,7 @@ public final class Invoice {
                 && pdfDownloadUrl.equals(other.pdfDownloadUrl)
                 && quote.equals(other.quote)
                 && recipientEmails.equals(other.recipientEmails)
+                && remindersEnabled == other.remindersEnabled
                 && scheduledChargeAt.equals(other.scheduledChargeAt)
                 && scheduledCollectionMethod.equals(other.scheduledCollectionMethod)
                 && scheduledSendAt.equals(other.scheduledSendAt)
@@ -777,6 +790,7 @@ public final class Invoice {
                 this.pdfDownloadUrl,
                 this.quote,
                 this.recipientEmails,
+                this.remindersEnabled,
                 this.scheduledChargeAt,
                 this.scheduledCollectionMethod,
                 this.scheduledSendAt,
@@ -857,7 +871,14 @@ public final class Invoice {
     }
 
     public interface OverdueStage {
-        SendsOnDueDateStage overdue(boolean overdue);
+        RemindersEnabledStage overdue(boolean overdue);
+    }
+
+    public interface RemindersEnabledStage {
+        /**
+         * <p>Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. <code>true</code> by default. <code>false</code> stops them, including ones already scheduled. Reminders go out only while this and the account's <code>invoice_reminder_emails</code> preference are both <code>true</code>. The invoice itself is still sent.</p>
+         */
+        SendsOnDueDateStage remindersEnabled(boolean remindersEnabled);
     }
 
     public interface SendsOnDueDateStage {
@@ -1110,6 +1131,7 @@ public final class Invoice {
                     NumberStage,
                     ObjectStage,
                     OverdueStage,
+                    RemindersEnabledStage,
                     SendsOnDueDateStage,
                     StatusStage,
                     SubtotalStage,
@@ -1141,6 +1163,8 @@ public final class Invoice {
         private InvoiceObject object;
 
         private boolean overdue;
+
+        private boolean remindersEnabled;
 
         private boolean sendsOnDueDate;
 
@@ -1243,6 +1267,7 @@ public final class Invoice {
             pdfDownloadUrl(other.getPdfDownloadUrl());
             quote(other.getQuote());
             recipientEmails(other.getRecipientEmails());
+            remindersEnabled(other.getRemindersEnabled());
             scheduledChargeAt(other.getScheduledChargeAt());
             scheduledCollectionMethod(other.getScheduledCollectionMethod());
             scheduledSendAt(other.getScheduledSendAt());
@@ -1350,8 +1375,19 @@ public final class Invoice {
 
         @java.lang.Override
         @JsonSetter("overdue")
-        public SendsOnDueDateStage overdue(boolean overdue) {
+        public RemindersEnabledStage overdue(boolean overdue) {
             this.overdue = overdue;
+            return this;
+        }
+
+        /**
+         * <p>Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. <code>true</code> by default. <code>false</code> stops them, including ones already scheduled. Reminders go out only while this and the account's <code>invoice_reminder_emails</code> preference are both <code>true</code>. The invoice itself is still sent.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("reminders_enabled")
+        public SendsOnDueDateStage remindersEnabled(boolean remindersEnabled) {
+            this.remindersEnabled = remindersEnabled;
             return this;
         }
 
@@ -2220,6 +2256,7 @@ public final class Invoice {
                     pdfDownloadUrl,
                     quote,
                     recipientEmails,
+                    remindersEnabled,
                     scheduledChargeAt,
                     scheduledCollectionMethod,
                     scheduledSendAt,
@@ -2269,6 +2306,7 @@ public final class Invoice {
                     || key.equalsIgnoreCase("pdf_download_url")
                     || key.equalsIgnoreCase("quote")
                     || key.equalsIgnoreCase("recipient_emails")
+                    || key.equalsIgnoreCase("reminders_enabled")
                     || key.equalsIgnoreCase("scheduled_charge_at")
                     || key.equalsIgnoreCase("scheduled_collection_method")
                     || key.equalsIgnoreCase("scheduled_send_at")

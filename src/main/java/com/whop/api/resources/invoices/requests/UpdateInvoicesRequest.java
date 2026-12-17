@@ -52,6 +52,8 @@ public final class UpdateInvoicesRequest {
 
     private final Optional<List<String>> recipientEmails;
 
+    private final Optional<Boolean> remindersEnabled;
+
     private final Optional<OffsetDateTime> subscriptionStartsAt;
 
     private final Optional<String> timeZone;
@@ -71,6 +73,7 @@ public final class UpdateInvoicesRequest {
             Optional<UpdateInvoicesRequestPaymentMethodConfiguration> paymentMethodConfiguration,
             Optional<String> paymentMethodId,
             Optional<List<String>> recipientEmails,
+            Optional<Boolean> remindersEnabled,
             Optional<OffsetDateTime> subscriptionStartsAt,
             Optional<String> timeZone,
             Map<String, Object> additionalProperties) {
@@ -86,6 +89,7 @@ public final class UpdateInvoicesRequest {
         this.paymentMethodConfiguration = paymentMethodConfiguration;
         this.paymentMethodId = paymentMethodId;
         this.recipientEmails = recipientEmails;
+        this.remindersEnabled = remindersEnabled;
         this.subscriptionStartsAt = subscriptionStartsAt;
         this.timeZone = timeZone;
         this.additionalProperties = additionalProperties;
@@ -209,6 +213,14 @@ public final class UpdateInvoicesRequest {
     }
 
     /**
+     * @return Whether past due reminders are on for this invoice. Defaults to <code>true</code>. Set it to <code>false</code> to stop them, including ones already scheduled. Reminders go out only while this and the account's <code>invoice_reminder_emails</code> preference are both <code>true</code>. The invoice itself is still sent. Can be updated on draft, open, or uncollectible invoices.
+     */
+    @JsonProperty("reminders_enabled")
+    public Optional<Boolean> getRemindersEnabled() {
+        return remindersEnabled;
+    }
+
+    /**
      * @return When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp in the future. Renewals count from this moment. <code>null</code> starts the period when the invoice is paid. Needs a recurring item. Can be updated on drafts. A start date replaces a variant's free trial, and the invoice bills the full price. With <code>charge_at_subscription_start</code>, the subscription, its first renewal charge and its access begin at this moment instead.
      */
     @JsonIgnore
@@ -308,6 +320,7 @@ public final class UpdateInvoicesRequest {
                 && paymentMethodConfiguration.equals(other.paymentMethodConfiguration)
                 && paymentMethodId.equals(other.paymentMethodId)
                 && recipientEmails.equals(other.recipientEmails)
+                && remindersEnabled.equals(other.remindersEnabled)
                 && subscriptionStartsAt.equals(other.subscriptionStartsAt)
                 && timeZone.equals(other.timeZone);
     }
@@ -327,6 +340,7 @@ public final class UpdateInvoicesRequest {
                 this.paymentMethodConfiguration,
                 this.paymentMethodId,
                 this.recipientEmails,
+                this.remindersEnabled,
                 this.subscriptionStartsAt,
                 this.timeZone);
     }
@@ -366,6 +380,8 @@ public final class UpdateInvoicesRequest {
 
         private Optional<List<String>> recipientEmails = Optional.empty();
 
+        private Optional<Boolean> remindersEnabled = Optional.empty();
+
         private Optional<OffsetDateTime> subscriptionStartsAt = Optional.empty();
 
         private Optional<String> timeZone = Optional.empty();
@@ -387,6 +403,7 @@ public final class UpdateInvoicesRequest {
             paymentMethodConfiguration(other.getPaymentMethodConfiguration());
             paymentMethodId(other.getPaymentMethodId());
             recipientEmails(other.getRecipientEmails());
+            remindersEnabled(other.getRemindersEnabled());
             subscriptionStartsAt(other.getSubscriptionStartsAt());
             timeZone(other.getTimeZone());
             return this;
@@ -641,6 +658,20 @@ public final class UpdateInvoicesRequest {
         }
 
         /**
+         * <p>Whether past due reminders are on for this invoice. Defaults to <code>true</code>. Set it to <code>false</code> to stop them, including ones already scheduled. Reminders go out only while this and the account's <code>invoice_reminder_emails</code> preference are both <code>true</code>. The invoice itself is still sent. Can be updated on draft, open, or uncollectible invoices.</p>
+         */
+        @JsonSetter(value = "reminders_enabled", nulls = Nulls.SKIP)
+        public Builder remindersEnabled(Optional<Boolean> remindersEnabled) {
+            this.remindersEnabled = remindersEnabled;
+            return this;
+        }
+
+        public Builder remindersEnabled(Boolean remindersEnabled) {
+            this.remindersEnabled = Optional.ofNullable(remindersEnabled);
+            return this;
+        }
+
+        /**
          * <p>When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp in the future. Renewals count from this moment. <code>null</code> starts the period when the invoice is paid. Needs a recurring item. Can be updated on drafts. A start date replaces a variant's free trial, and the invoice bills the full price. With <code>charge_at_subscription_start</code>, the subscription, its first renewal charge and its access begin at this moment instead.</p>
          */
         @JsonSetter(value = "subscription_starts_at", nulls = Nulls.SKIP)
@@ -704,6 +735,7 @@ public final class UpdateInvoicesRequest {
                     paymentMethodConfiguration,
                     paymentMethodId,
                     recipientEmails,
+                    remindersEnabled,
                     subscriptionStartsAt,
                     timeZone,
                     additionalProperties);
@@ -723,6 +755,7 @@ public final class UpdateInvoicesRequest {
                     || key.equalsIgnoreCase("payment_method_configuration")
                     || key.equalsIgnoreCase("payment_method_id")
                     || key.equalsIgnoreCase("recipient_emails")
+                    || key.equalsIgnoreCase("reminders_enabled")
                     || key.equalsIgnoreCase("subscription_starts_at")
                     || key.equalsIgnoreCase("time_zone")) {
                 return;

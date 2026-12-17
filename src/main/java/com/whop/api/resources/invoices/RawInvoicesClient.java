@@ -495,28 +495,28 @@ public class RawInvoicesClient {
     }
 
     /**
-     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code> and <code>memo</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>; every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
+     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code>, <code>memo</code>, and <code>reminders_enabled</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>. Every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
      */
     public WhopApiHttpResponse<Invoice> update(String id) {
         return update(id, UpdateInvoicesRequest.builder().build());
     }
 
     /**
-     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code> and <code>memo</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>; every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
+     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code>, <code>memo</code>, and <code>reminders_enabled</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>. Every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
      */
     public WhopApiHttpResponse<Invoice> update(String id, RequestOptions requestOptions) {
         return update(id, UpdateInvoicesRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code> and <code>memo</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>; every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
+     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code>, <code>memo</code>, and <code>reminders_enabled</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>. Every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
      */
     public WhopApiHttpResponse<Invoice> update(String id, UpdateInvoicesRequest request) {
         return update(id, request, null);
     }
 
     /**
-     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code> and <code>memo</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>; every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
+     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code>, <code>memo</code>, and <code>reminders_enabled</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>. Every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
      */
     public WhopApiHttpResponse<Invoice> update(
             String id, UpdateInvoicesRequest request, RequestOptions requestOptions) {
