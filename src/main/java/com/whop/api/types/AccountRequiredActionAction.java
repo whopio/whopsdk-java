@@ -29,6 +29,9 @@ public final class AccountRequiredActionAction {
     public static final AccountRequiredActionAction NEGATIVE_BALANCE_REPAYMENT =
             new AccountRequiredActionAction(Value.NEGATIVE_BALANCE_REPAYMENT, "negative_balance_repayment");
 
+    public static final AccountRequiredActionAction REVIEW_SALES_TAX_THRESHOLDS =
+            new AccountRequiredActionAction(Value.REVIEW_SALES_TAX_THRESHOLDS, "review_sales_tax_thresholds");
+
     public static final AccountRequiredActionAction UPDATE_EXTERNAL_ACCOUNT =
             new AccountRequiredActionAction(Value.UPDATE_EXTERNAL_ACCOUNT, "update_external_account");
 
@@ -112,6 +115,8 @@ public final class AccountRequiredActionAction {
                 return visitor.visitCardUsageReview();
             case NEGATIVE_BALANCE_REPAYMENT:
                 return visitor.visitNegativeBalanceRepayment();
+            case REVIEW_SALES_TAX_THRESHOLDS:
+                return visitor.visitReviewSalesTaxThresholds();
             case UPDATE_EXTERNAL_ACCOUNT:
                 return visitor.visitUpdateExternalAccount();
             case VERIFY_IDENTITY:
@@ -159,6 +164,8 @@ public final class AccountRequiredActionAction {
                 return CARD_USAGE_REVIEW;
             case "negative_balance_repayment":
                 return NEGATIVE_BALANCE_REPAYMENT;
+            case "review_sales_tax_thresholds":
+                return REVIEW_SALES_TAX_THRESHOLDS;
             case "update_external_account":
                 return UPDATE_EXTERNAL_ACCOUNT;
             case "verify_identity":
@@ -227,6 +234,8 @@ public final class AccountRequiredActionAction {
 
         NEGATIVE_BALANCE_REPAYMENT,
 
+        REVIEW_SALES_TAX_THRESHOLDS,
+
         UNKNOWN
     }
 
@@ -268,6 +277,8 @@ public final class AccountRequiredActionAction {
         T visitUpdateExternalAccount();
 
         T visitNegativeBalanceRepayment();
+
+        T visitReviewSalesTaxThresholds();
 
         T visitUnknown(String unknownType);
     }
