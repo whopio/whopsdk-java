@@ -25,6 +25,8 @@ import java.util.Optional;
 public final class UpdateInvoicesRequestItemsItem {
     private final Optional<String> description;
 
+    private final Optional<Double> discountAmount;
+
     private final Optional<Integer> quantity;
 
     private final Optional<UpdateInvoicesRequestItemsItemVariant> variant;
@@ -35,11 +37,13 @@ public final class UpdateInvoicesRequestItemsItem {
 
     private UpdateInvoicesRequestItemsItem(
             Optional<String> description,
+            Optional<Double> discountAmount,
             Optional<Integer> quantity,
             Optional<UpdateInvoicesRequestItemsItemVariant> variant,
             Optional<String> variantId,
             Map<String, Object> additionalProperties) {
         this.description = description;
+        this.discountAmount = discountAmount;
         this.quantity = quantity;
         this.variant = variant;
         this.variantId = variantId;
@@ -55,6 +59,17 @@ public final class UpdateInvoicesRequestItemsItem {
             return Optional.empty();
         }
         return description;
+    }
+
+    /**
+     * @return An amount taken off this item, in its currency. It can't be more than the item comes to. The invoice's own <code>discount_amount</code> is then shared over what the items have left. It applies to this invoice only, never to renewals. Omitted, <code>null</code> or <code>0</code> means none. Sending <code>items</code> again replaces every item's discount. Setting or raising one requires plan:create. So does keeping one while items are added or removed, on an item that now comes to less, or while the first charge moves.
+     */
+    @JsonIgnore
+    public Optional<Double> getDiscountAmount() {
+        if (discountAmount == null) {
+            return Optional.empty();
+        }
+        return discountAmount;
     }
 
     @JsonProperty("quantity")
@@ -84,6 +99,12 @@ public final class UpdateInvoicesRequestItemsItem {
         return description;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("discount_amount")
+    private Optional<Double> _getDiscountAmount() {
+        return discountAmount;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -97,6 +118,7 @@ public final class UpdateInvoicesRequestItemsItem {
 
     private boolean equalTo(UpdateInvoicesRequestItemsItem other) {
         return description.equals(other.description)
+                && discountAmount.equals(other.discountAmount)
                 && quantity.equals(other.quantity)
                 && variant.equals(other.variant)
                 && variantId.equals(other.variantId);
@@ -104,7 +126,7 @@ public final class UpdateInvoicesRequestItemsItem {
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.description, this.quantity, this.variant, this.variantId);
+        return Objects.hash(this.description, this.discountAmount, this.quantity, this.variant, this.variantId);
     }
 
     @java.lang.Override
@@ -120,6 +142,8 @@ public final class UpdateInvoicesRequestItemsItem {
     public static final class Builder {
         private Optional<String> description = Optional.empty();
 
+        private Optional<Double> discountAmount = Optional.empty();
+
         private Optional<Integer> quantity = Optional.empty();
 
         private Optional<UpdateInvoicesRequestItemsItemVariant> variant = Optional.empty();
@@ -132,6 +156,7 @@ public final class UpdateInvoicesRequestItemsItem {
 
         public Builder from(UpdateInvoicesRequestItemsItem other) {
             description(other.getDescription());
+            discountAmount(other.getDiscountAmount());
             quantity(other.getQuantity());
             variant(other.getVariant());
             variantId(other.getVariantId());
@@ -159,6 +184,31 @@ public final class UpdateInvoicesRequestItemsItem {
                 this.description = Optional.empty();
             } else {
                 this.description = Optional.of(description.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>An amount taken off this item, in its currency. It can't be more than the item comes to. The invoice's own <code>discount_amount</code> is then shared over what the items have left. It applies to this invoice only, never to renewals. Omitted, <code>null</code> or <code>0</code> means none. Sending <code>items</code> again replaces every item's discount. Setting or raising one requires plan:create. So does keeping one while items are added or removed, on an item that now comes to less, or while the first charge moves.</p>
+         */
+        @JsonSetter(value = "discount_amount", nulls = Nulls.SKIP)
+        public Builder discountAmount(Optional<Double> discountAmount) {
+            this.discountAmount = discountAmount;
+            return this;
+        }
+
+        public Builder discountAmount(Double discountAmount) {
+            this.discountAmount = Optional.ofNullable(discountAmount);
+            return this;
+        }
+
+        public Builder discountAmount(Nullable<Double> discountAmount) {
+            if (discountAmount.isNull()) {
+                this.discountAmount = null;
+            } else if (discountAmount.isEmpty()) {
+                this.discountAmount = Optional.empty();
+            } else {
+                this.discountAmount = Optional.of(discountAmount.get());
             }
             return this;
         }
@@ -203,12 +253,14 @@ public final class UpdateInvoicesRequestItemsItem {
         }
 
         public UpdateInvoicesRequestItemsItem build() {
-            return new UpdateInvoicesRequestItemsItem(description, quantity, variant, variantId, additionalProperties);
+            return new UpdateInvoicesRequestItemsItem(
+                    description, discountAmount, quantity, variant, variantId, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("description")
+                    || key.equalsIgnoreCase("discount_amount")
                     || key.equalsIgnoreCase("quantity")
                     || key.equalsIgnoreCase("variant")
                     || key.equalsIgnoreCase("variant_id")) {

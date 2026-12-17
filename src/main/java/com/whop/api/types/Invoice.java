@@ -49,6 +49,8 @@ public final class Invoice {
 
     private final boolean deletable;
 
+    private final Money discountAmount;
+
     private final Optional<String> dueAt;
 
     private final Optional<String> emailAddress;
@@ -131,6 +133,7 @@ public final class Invoice {
             String createdAt,
             Optional<String> customerName,
             boolean deletable,
+            Money discountAmount,
             Optional<String> dueAt,
             Optional<String> emailAddress,
             String id,
@@ -177,6 +180,7 @@ public final class Invoice {
         this.createdAt = createdAt;
         this.customerName = customerName;
         this.deletable = deletable;
+        this.discountAmount = discountAmount;
         this.dueAt = dueAt;
         this.emailAddress = emailAddress;
         this.id = id;
@@ -288,6 +292,14 @@ public final class Invoice {
     @JsonProperty("deletable")
     public boolean getDeletable() {
         return deletable;
+    }
+
+    /**
+     * @return The invoice's own discount, as written with <code>discount_amount</code>, before it is shared across the line items. Each line item's <code>item_discount_amount</code> is taken off on top of it. On a renewal invoice, what the subscription's promo code takes off. <code>0</code> when there is none.
+     */
+    @JsonProperty("discount_amount")
+    public Money getDiscountAmount() {
+        return discountAmount;
     }
 
     @JsonIgnore
@@ -720,6 +732,7 @@ public final class Invoice {
                 && createdAt.equals(other.createdAt)
                 && customerName.equals(other.customerName)
                 && deletable == other.deletable
+                && discountAmount.equals(other.discountAmount)
                 && dueAt.equals(other.dueAt)
                 && emailAddress.equals(other.emailAddress)
                 && id.equals(other.id)
@@ -770,6 +783,7 @@ public final class Invoice {
                 this.createdAt,
                 this.customerName,
                 this.deletable,
+                this.discountAmount,
                 this.dueAt,
                 this.emailAddress,
                 this.id,
@@ -855,7 +869,14 @@ public final class Invoice {
         /**
          * <p>True when <code>DELETE /invoices/{id}</code> can delete this invoice. A draft qualifies unless it is scheduled or bills a subscription. A void invoice qualifies unless it collected money or still awaits a bank wire.</p>
          */
-        IdStage deletable(boolean deletable);
+        DiscountAmountStage deletable(boolean deletable);
+    }
+
+    public interface DiscountAmountStage {
+        /**
+         * <p>The invoice's own discount, as written with <code>discount_amount</code>, before it is shared across the line items. Each line item's <code>item_discount_amount</code> is taken off on top of it. On a renewal invoice, what the subscription's promo code takes off. <code>0</code> when there is none.</p>
+         */
+        IdStage discountAmount(@NotNull Money discountAmount);
     }
 
     public interface IdStage {
@@ -1127,6 +1148,7 @@ public final class Invoice {
                     ChargeAtSubscriptionStartStage,
                     CreatedAtStage,
                     DeletableStage,
+                    DiscountAmountStage,
                     IdStage,
                     NumberStage,
                     ObjectStage,
@@ -1155,6 +1177,8 @@ public final class Invoice {
         private String createdAt;
 
         private boolean deletable;
+
+        private Money discountAmount;
 
         private String id;
 
@@ -1247,6 +1271,7 @@ public final class Invoice {
             createdAt(other.getCreatedAt());
             customerName(other.getCustomerName());
             deletable(other.getDeletable());
+            discountAmount(other.getDiscountAmount());
             dueAt(other.getDueAt());
             emailAddress(other.getEmailAddress());
             id(other.getId());
@@ -1347,8 +1372,19 @@ public final class Invoice {
          */
         @java.lang.Override
         @JsonSetter("deletable")
-        public IdStage deletable(boolean deletable) {
+        public DiscountAmountStage deletable(boolean deletable) {
             this.deletable = deletable;
+            return this;
+        }
+
+        /**
+         * <p>The invoice's own discount, as written with <code>discount_amount</code>, before it is shared across the line items. Each line item's <code>item_discount_amount</code> is taken off on top of it. On a renewal invoice, what the subscription's promo code takes off. <code>0</code> when there is none.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("discount_amount")
+        public IdStage discountAmount(@NotNull Money discountAmount) {
+            this.discountAmount = Objects.requireNonNull(discountAmount, "discountAmount must not be null");
             return this;
         }
 
@@ -2236,6 +2272,7 @@ public final class Invoice {
                     createdAt,
                     customerName,
                     deletable,
+                    discountAmount,
                     dueAt,
                     emailAddress,
                     id,
@@ -2286,6 +2323,7 @@ public final class Invoice {
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("customer_name")
                     || key.equalsIgnoreCase("deletable")
+                    || key.equalsIgnoreCase("discount_amount")
                     || key.equalsIgnoreCase("due_at")
                     || key.equalsIgnoreCase("email_address")
                     || key.equalsIgnoreCase("id")

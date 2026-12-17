@@ -19,6 +19,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = InvoiceLineItem.Builder.class)
@@ -30,6 +31,8 @@ public final class InvoiceLineItem {
     private final Optional<String> id;
 
     private final Optional<Money> initialPrice;
+
+    private final Money itemDiscountAmount;
 
     private final Optional<String> label;
 
@@ -54,6 +57,7 @@ public final class InvoiceLineItem {
             Optional<Money> discountAmount,
             Optional<String> id,
             Optional<Money> initialPrice,
+            Money itemDiscountAmount,
             Optional<String> label,
             Optional<String> productId,
             double quantity,
@@ -67,6 +71,7 @@ public final class InvoiceLineItem {
         this.discountAmount = discountAmount;
         this.id = id;
         this.initialPrice = initialPrice;
+        this.itemDiscountAmount = itemDiscountAmount;
         this.label = label;
         this.productId = productId;
         this.quantity = quantity;
@@ -90,7 +95,7 @@ public final class InvoiceLineItem {
     }
 
     /**
-     * @return The promo discount applied to this item, in the payment's <code>currency</code>. Null when no discount was recorded.
+     * @return Everything taken off this item, in the payment's <code>currency</code>: its <code>item_discount_amount</code> plus its share of the invoice's own discount. Null when no discount was recorded.
      */
     @JsonIgnore
     public Optional<Money> getDiscountAmount() {
@@ -120,6 +125,14 @@ public final class InvoiceLineItem {
             return Optional.empty();
         }
         return initialPrice;
+    }
+
+    /**
+     * @return The amount taken off this item by itself, set with the item's <code>discount_amount</code> when the invoice was written, in the payment's <code>currency</code>. <code>0</code> when the item has none.
+     */
+    @JsonProperty("item_discount_amount")
+    public Money getItemDiscountAmount() {
+        return itemDiscountAmount;
     }
 
     /**
@@ -289,6 +302,7 @@ public final class InvoiceLineItem {
                 && discountAmount.equals(other.discountAmount)
                 && id.equals(other.id)
                 && initialPrice.equals(other.initialPrice)
+                && itemDiscountAmount.equals(other.itemDiscountAmount)
                 && label.equals(other.label)
                 && productId.equals(other.productId)
                 && quantity == other.quantity
@@ -306,6 +320,7 @@ public final class InvoiceLineItem {
                 this.discountAmount,
                 this.id,
                 this.initialPrice,
+                this.itemDiscountAmount,
                 this.label,
                 this.productId,
                 this.quantity,
@@ -321,8 +336,17 @@ public final class InvoiceLineItem {
         return ObjectMappers.stringify(this);
     }
 
-    public static QuantityStage builder() {
+    public static ItemDiscountAmountStage builder() {
         return new Builder();
+    }
+
+    public interface ItemDiscountAmountStage {
+        /**
+         * <p>The amount taken off this item by itself, set with the item's <code>discount_amount</code> when the invoice was written, in the payment's <code>currency</code>. <code>0</code> when the item has none.</p>
+         */
+        QuantityStage itemDiscountAmount(@NotNull Money itemDiscountAmount);
+
+        Builder from(InvoiceLineItem other);
     }
 
     public interface QuantityStage {
@@ -330,8 +354,6 @@ public final class InvoiceLineItem {
          * <p>How many units were bought.</p>
          */
         _FinalStage quantity(double quantity);
-
-        Builder from(InvoiceLineItem other);
     }
 
     public interface _FinalStage {
@@ -351,7 +373,7 @@ public final class InvoiceLineItem {
         _FinalStage description(Nullable<String> description);
 
         /**
-         * <p>The promo discount applied to this item, in the payment's <code>currency</code>. Null when no discount was recorded.</p>
+         * <p>Everything taken off this item, in the payment's <code>currency</code>: its <code>item_discount_amount</code> plus its share of the invoice's own discount. Null when no discount was recorded.</p>
          */
         _FinalStage discountAmount(Optional<Money> discountAmount);
 
@@ -442,7 +464,9 @@ public final class InvoiceLineItem {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements QuantityStage, _FinalStage {
+    public static final class Builder implements ItemDiscountAmountStage, QuantityStage, _FinalStage {
+        private Money itemDiscountAmount;
+
         private double quantity;
 
         private Optional<String> variantId = Optional.empty();
@@ -477,6 +501,7 @@ public final class InvoiceLineItem {
             discountAmount(other.getDiscountAmount());
             id(other.getId());
             initialPrice(other.getInitialPrice());
+            itemDiscountAmount(other.getItemDiscountAmount());
             label(other.getLabel());
             productId(other.getProductId());
             quantity(other.getQuantity());
@@ -485,6 +510,17 @@ public final class InvoiceLineItem {
             trialPeriodDays(other.getTrialPeriodDays());
             unitAmount(other.getUnitAmount());
             variantId(other.getVariantId());
+            return this;
+        }
+
+        /**
+         * <p>The amount taken off this item by itself, set with the item's <code>discount_amount</code> when the invoice was written, in the payment's <code>currency</code>. <code>0</code> when the item has none.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("item_discount_amount")
+        public QuantityStage itemDiscountAmount(@NotNull Money itemDiscountAmount) {
+            this.itemDiscountAmount = Objects.requireNonNull(itemDiscountAmount, "itemDiscountAmount must not be null");
             return this;
         }
 
@@ -824,7 +860,7 @@ public final class InvoiceLineItem {
         }
 
         /**
-         * <p>The promo discount applied to this item, in the payment's <code>currency</code>. Null when no discount was recorded.</p>
+         * <p>Everything taken off this item, in the payment's <code>currency</code>: its <code>item_discount_amount</code> plus its share of the invoice's own discount. Null when no discount was recorded.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -840,7 +876,7 @@ public final class InvoiceLineItem {
         }
 
         /**
-         * <p>The promo discount applied to this item, in the payment's <code>currency</code>. Null when no discount was recorded.</p>
+         * <p>Everything taken off this item, in the payment's <code>currency</code>: its <code>item_discount_amount</code> plus its share of the invoice's own discount. Null when no discount was recorded.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -850,7 +886,7 @@ public final class InvoiceLineItem {
         }
 
         /**
-         * <p>The promo discount applied to this item, in the payment's <code>currency</code>. Null when no discount was recorded.</p>
+         * <p>Everything taken off this item, in the payment's <code>currency</code>: its <code>item_discount_amount</code> plus its share of the invoice's own discount. Null when no discount was recorded.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "discount_amount", nulls = Nulls.SKIP)
@@ -902,6 +938,7 @@ public final class InvoiceLineItem {
                     discountAmount,
                     id,
                     initialPrice,
+                    itemDiscountAmount,
                     label,
                     productId,
                     quantity,
@@ -919,6 +956,7 @@ public final class InvoiceLineItem {
                     || key.equalsIgnoreCase("discount_amount")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("initial_price")
+                    || key.equalsIgnoreCase("item_discount_amount")
                     || key.equalsIgnoreCase("label")
                     || key.equalsIgnoreCase("product_id")
                     || key.equalsIgnoreCase("quantity")

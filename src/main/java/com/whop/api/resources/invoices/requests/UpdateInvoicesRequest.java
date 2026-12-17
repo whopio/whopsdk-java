@@ -34,6 +34,8 @@ public final class UpdateInvoicesRequest {
 
     private final Optional<Boolean> chargeAtSubscriptionStart;
 
+    private final Optional<Double> discountAmount;
+
     private final Optional<OffsetDateTime> dueAt;
 
     private final Optional<List<UpdateInvoicesRequestItemsItem>> items;
@@ -64,6 +66,7 @@ public final class UpdateInvoicesRequest {
             Optional<UpdateInvoicesRequestBillingAddress> billingAddress,
             Optional<Double> buyerFeePercentage,
             Optional<Boolean> chargeAtSubscriptionStart,
+            Optional<Double> discountAmount,
             Optional<OffsetDateTime> dueAt,
             Optional<List<UpdateInvoicesRequestItemsItem>> items,
             Optional<String> mailingAddressId,
@@ -80,6 +83,7 @@ public final class UpdateInvoicesRequest {
         this.billingAddress = billingAddress;
         this.buyerFeePercentage = buyerFeePercentage;
         this.chargeAtSubscriptionStart = chargeAtSubscriptionStart;
+        this.discountAmount = discountAmount;
         this.dueAt = dueAt;
         this.items = items;
         this.mailingAddressId = mailingAddressId;
@@ -120,6 +124,17 @@ public final class UpdateInvoicesRequest {
     @JsonProperty("charge_at_subscription_start")
     public Optional<Boolean> getChargeAtSubscriptionStart() {
         return chargeAtSubscriptionStart;
+    }
+
+    /**
+     * @return An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own <code>discount_amount</code>, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. <code>null</code> or <code>0</code> removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.
+     */
+    @JsonIgnore
+    public Optional<Double> getDiscountAmount() {
+        if (discountAmount == null) {
+            return Optional.empty();
+        }
+        return discountAmount;
     }
 
     /**
@@ -249,6 +264,12 @@ public final class UpdateInvoicesRequest {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("discount_amount")
+    private Optional<Double> _getDiscountAmount() {
+        return discountAmount;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("due_at")
     private Optional<OffsetDateTime> _getDueAt() {
         return dueAt;
@@ -311,6 +332,7 @@ public final class UpdateInvoicesRequest {
         return billingAddress.equals(other.billingAddress)
                 && buyerFeePercentage.equals(other.buyerFeePercentage)
                 && chargeAtSubscriptionStart.equals(other.chargeAtSubscriptionStart)
+                && discountAmount.equals(other.discountAmount)
                 && dueAt.equals(other.dueAt)
                 && items.equals(other.items)
                 && mailingAddressId.equals(other.mailingAddressId)
@@ -331,6 +353,7 @@ public final class UpdateInvoicesRequest {
                 this.billingAddress,
                 this.buyerFeePercentage,
                 this.chargeAtSubscriptionStart,
+                this.discountAmount,
                 this.dueAt,
                 this.items,
                 this.mailingAddressId,
@@ -361,6 +384,8 @@ public final class UpdateInvoicesRequest {
         private Optional<Double> buyerFeePercentage = Optional.empty();
 
         private Optional<Boolean> chargeAtSubscriptionStart = Optional.empty();
+
+        private Optional<Double> discountAmount = Optional.empty();
 
         private Optional<OffsetDateTime> dueAt = Optional.empty();
 
@@ -394,6 +419,7 @@ public final class UpdateInvoicesRequest {
             billingAddress(other.getBillingAddress());
             buyerFeePercentage(other.getBuyerFeePercentage());
             chargeAtSubscriptionStart(other.getChargeAtSubscriptionStart());
+            discountAmount(other.getDiscountAmount());
             dueAt(other.getDueAt());
             items(other.getItems());
             mailingAddressId(other.getMailingAddressId());
@@ -459,6 +485,31 @@ public final class UpdateInvoicesRequest {
 
         public Builder chargeAtSubscriptionStart(Boolean chargeAtSubscriptionStart) {
             this.chargeAtSubscriptionStart = Optional.ofNullable(chargeAtSubscriptionStart);
+            return this;
+        }
+
+        /**
+         * <p>An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own <code>discount_amount</code>, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. <code>null</code> or <code>0</code> removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.</p>
+         */
+        @JsonSetter(value = "discount_amount", nulls = Nulls.SKIP)
+        public Builder discountAmount(Optional<Double> discountAmount) {
+            this.discountAmount = discountAmount;
+            return this;
+        }
+
+        public Builder discountAmount(Double discountAmount) {
+            this.discountAmount = Optional.ofNullable(discountAmount);
+            return this;
+        }
+
+        public Builder discountAmount(Nullable<Double> discountAmount) {
+            if (discountAmount.isNull()) {
+                this.discountAmount = null;
+            } else if (discountAmount.isEmpty()) {
+                this.discountAmount = Optional.empty();
+            } else {
+                this.discountAmount = Optional.of(discountAmount.get());
+            }
             return this;
         }
 
@@ -726,6 +777,7 @@ public final class UpdateInvoicesRequest {
                     billingAddress,
                     buyerFeePercentage,
                     chargeAtSubscriptionStart,
+                    discountAmount,
                     dueAt,
                     items,
                     mailingAddressId,
@@ -746,6 +798,7 @@ public final class UpdateInvoicesRequest {
             if (key.equalsIgnoreCase("billing_address")
                     || key.equalsIgnoreCase("buyer_fee_percentage")
                     || key.equalsIgnoreCase("charge_at_subscription_start")
+                    || key.equalsIgnoreCase("discount_amount")
                     || key.equalsIgnoreCase("due_at")
                     || key.equalsIgnoreCase("items")
                     || key.equalsIgnoreCase("mailing_address_id")

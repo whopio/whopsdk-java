@@ -40,6 +40,8 @@ public final class CreateInvoicesRequest {
 
     private final Optional<String> customerName;
 
+    private final Optional<Double> discountAmount;
+
     private final Optional<OffsetDateTime> dueAt;
 
     private final Optional<String> emailAddress;
@@ -74,6 +76,7 @@ public final class CreateInvoicesRequest {
             Optional<Double> buyerFeePercentage,
             Optional<Boolean> chargeAtSubscriptionStart,
             Optional<String> customerName,
+            Optional<Double> discountAmount,
             Optional<OffsetDateTime> dueAt,
             Optional<String> emailAddress,
             List<CreateInvoicesRequestItemsItem> items,
@@ -93,6 +96,7 @@ public final class CreateInvoicesRequest {
         this.buyerFeePercentage = buyerFeePercentage;
         this.chargeAtSubscriptionStart = chargeAtSubscriptionStart;
         this.customerName = customerName;
+        this.discountAmount = discountAmount;
         this.dueAt = dueAt;
         this.emailAddress = emailAddress;
         this.items = items;
@@ -153,6 +157,17 @@ public final class CreateInvoicesRequest {
             return Optional.empty();
         }
         return customerName;
+    }
+
+    /**
+     * @return An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own <code>discount_amount</code>, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. <code>null</code> or <code>0</code> removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.
+     */
+    @JsonIgnore
+    public Optional<Double> getDiscountAmount() {
+        if (discountAmount == null) {
+            return Optional.empty();
+        }
+        return discountAmount;
     }
 
     /**
@@ -299,6 +314,12 @@ public final class CreateInvoicesRequest {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("discount_amount")
+    private Optional<Double> _getDiscountAmount() {
+        return discountAmount;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("due_at")
     private Optional<OffsetDateTime> _getDueAt() {
         return dueAt;
@@ -369,6 +390,7 @@ public final class CreateInvoicesRequest {
                 && buyerFeePercentage.equals(other.buyerFeePercentage)
                 && chargeAtSubscriptionStart.equals(other.chargeAtSubscriptionStart)
                 && customerName.equals(other.customerName)
+                && discountAmount.equals(other.discountAmount)
                 && dueAt.equals(other.dueAt)
                 && emailAddress.equals(other.emailAddress)
                 && items.equals(other.items)
@@ -392,6 +414,7 @@ public final class CreateInvoicesRequest {
                 this.buyerFeePercentage,
                 this.chargeAtSubscriptionStart,
                 this.customerName,
+                this.discountAmount,
                 this.dueAt,
                 this.emailAddress,
                 this.items,
@@ -463,6 +486,15 @@ public final class CreateInvoicesRequest {
         _FinalStage customerName(String customerName);
 
         _FinalStage customerName(Nullable<String> customerName);
+
+        /**
+         * <p>An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own <code>discount_amount</code>, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. <code>null</code> or <code>0</code> removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.</p>
+         */
+        _FinalStage discountAmount(Optional<Double> discountAmount);
+
+        _FinalStage discountAmount(Double discountAmount);
+
+        _FinalStage discountAmount(Nullable<Double> discountAmount);
 
         /**
          * <p>When payment is due, as an ISO 8601 timestamp.</p>
@@ -609,6 +641,8 @@ public final class CreateInvoicesRequest {
 
         private Optional<OffsetDateTime> dueAt = Optional.empty();
 
+        private Optional<Double> discountAmount = Optional.empty();
+
         private Optional<String> customerName = Optional.empty();
 
         private Optional<Boolean> chargeAtSubscriptionStart = Optional.empty();
@@ -628,6 +662,7 @@ public final class CreateInvoicesRequest {
             buyerFeePercentage(other.getBuyerFeePercentage());
             chargeAtSubscriptionStart(other.getChargeAtSubscriptionStart());
             customerName(other.getCustomerName());
+            discountAmount(other.getDiscountAmount());
             dueAt(other.getDueAt());
             emailAddress(other.getEmailAddress());
             items(other.getItems());
@@ -1078,6 +1113,42 @@ public final class CreateInvoicesRequest {
         }
 
         /**
+         * <p>An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own <code>discount_amount</code>, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. <code>null</code> or <code>0</code> removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage discountAmount(Nullable<Double> discountAmount) {
+            if (discountAmount.isNull()) {
+                this.discountAmount = null;
+            } else if (discountAmount.isEmpty()) {
+                this.discountAmount = Optional.empty();
+            } else {
+                this.discountAmount = Optional.of(discountAmount.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own <code>discount_amount</code>, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. <code>null</code> or <code>0</code> removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage discountAmount(Double discountAmount) {
+            this.discountAmount = Optional.ofNullable(discountAmount);
+            return this;
+        }
+
+        /**
+         * <p>An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own <code>discount_amount</code>, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. <code>null</code> or <code>0</code> removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "discount_amount", nulls = Nulls.SKIP)
+        public _FinalStage discountAmount(Optional<Double> discountAmount) {
+            this.discountAmount = discountAmount;
+            return this;
+        }
+
+        /**
          * <p>The contact name when creating an email-only member.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -1197,6 +1268,7 @@ public final class CreateInvoicesRequest {
                     buyerFeePercentage,
                     chargeAtSubscriptionStart,
                     customerName,
+                    discountAmount,
                     dueAt,
                     emailAddress,
                     items,
@@ -1220,6 +1292,7 @@ public final class CreateInvoicesRequest {
                     || key.equalsIgnoreCase("buyer_fee_percentage")
                     || key.equalsIgnoreCase("charge_at_subscription_start")
                     || key.equalsIgnoreCase("customer_name")
+                    || key.equalsIgnoreCase("discount_amount")
                     || key.equalsIgnoreCase("due_at")
                     || key.equalsIgnoreCase("email_address")
                     || key.equalsIgnoreCase("items")
