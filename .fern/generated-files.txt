@@ -341,6 +341,7 @@ src/main/java/com/whop/api/resources/adcampaigns/requests/PauseAdCampaignsReques
 src/main/java/com/whop/api/resources/adcampaigns/requests/RetrieveAdCampaignsRequest.java
 src/main/java/com/whop/api/resources/adcampaigns/requests/UnpauseAdCampaignsRequest.java
 src/main/java/com/whop/api/resources/adcampaigns/requests/UpdateAdCampaignsRequest.java
+src/main/java/com/whop/api/resources/adcampaigns/types/CreateAdCampaignsRequestBidType.java
 src/main/java/com/whop/api/resources/adcampaigns/types/CreateAdCampaignsRequestBudgetOptimization.java
 src/main/java/com/whop/api/resources/adcampaigns/types/CreateAdCampaignsRequestBudgetType.java
 src/main/java/com/whop/api/resources/adcampaigns/types/CreateAdCampaignsRequestCampaignType.java
@@ -366,6 +367,7 @@ src/main/java/com/whop/api/resources/adcampaigns/types/ListAdCampaignsResponsePa
 src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignPaymentFailedPayload.java
 src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignPaymentFailedPayloadApiVersion.java
 src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignPaymentFailedPayloadData.java
+src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignPaymentFailedPayloadDataBidType.java
 src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignPaymentFailedPayloadDataBudgetOptimization.java
 src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignPaymentFailedPayloadDataBudgetType.java
 src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignPaymentFailedPayloadDataCampaignType.java
@@ -377,6 +379,7 @@ src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignPaymentFail
 src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignUpdatedPayload.java
 src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignUpdatedPayloadApiVersion.java
 src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignUpdatedPayloadData.java
+src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignUpdatedPayloadDataBidType.java
 src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignUpdatedPayloadDataBudgetOptimization.java
 src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignUpdatedPayloadDataBudgetType.java
 src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignUpdatedPayloadDataCampaignType.java
@@ -386,6 +389,7 @@ src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignUpdatedPayl
 src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignUpdatedPayloadDataStatus.java
 src/main/java/com/whop/api/resources/adcampaigns/types/PostAdCampaignUpdatedPayloadType.java
 src/main/java/com/whop/api/resources/adcampaigns/types/RetrieveAdCampaignsRequestAttributionModel.java
+src/main/java/com/whop/api/resources/adcampaigns/types/UpdateAdCampaignsRequestBidType.java
 src/main/java/com/whop/api/resources/adcampaigns/types/UpdateAdCampaignsRequestBudgetOptimization.java
 src/main/java/com/whop/api/resources/adcampaigns/types/UpdateAdCampaignsRequestBudgetType.java
 src/main/java/com/whop/api/resources/adcampaigns/types/UpdateAdCampaignsRequestCampaignType.java
@@ -519,10 +523,12 @@ src/main/java/com/whop/api/resources/ads/types/ReportIssuesAdsRequestIssuesItem.
 src/main/java/com/whop/api/resources/ads/types/ReportIssuesAdsRequestIssuesItemPolicy.java
 src/main/java/com/whop/api/resources/ads/types/ReportIssuesAdsRequestIssuesItemReason.java
 src/main/java/com/whop/api/resources/ads/types/ReportIssuesAdsResponse.java
+src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestBidCap.java
 src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestBreakdownsItem.java
 src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestBreakdownsItemDimension.java
 src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestBreakdownsItemImpressions.java
 src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestBreakdownsItemSpend.java
+src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestCostCap.java
 src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestImpressions.java
 src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestSpend.java
 src/main/java/com/whop/api/resources/ads/types/RetrieveAdsRequestAttributionModel.java
@@ -3648,6 +3654,7 @@ src/main/java/com/whop/api/types/AccountWithdrawalScheduleControlFrequency.java
 src/main/java/com/whop/api/types/Ad.java
 src/main/java/com/whop/api/types/AdCallToAction.java
 src/main/java/com/whop/api/types/AdCampaign.java
+src/main/java/com/whop/api/types/AdCampaignBidType.java
 src/main/java/com/whop/api/types/AdCampaignBudgetOptimization.java
 src/main/java/com/whop/api/types/AdCampaignBudgetType.java
 src/main/java/com/whop/api/types/AdCampaignCampaignType.java

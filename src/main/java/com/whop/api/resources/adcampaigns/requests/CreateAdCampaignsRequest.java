@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.resources.adcampaigns.types.CreateAdCampaignsRequestBidType;
 import com.whop.api.resources.adcampaigns.types.CreateAdCampaignsRequestBudgetOptimization;
 import com.whop.api.resources.adcampaigns.types.CreateAdCampaignsRequestBudgetType;
 import com.whop.api.resources.adcampaigns.types.CreateAdCampaignsRequestCampaignType;
@@ -34,6 +35,8 @@ public final class CreateAdCampaignsRequest {
     private final Optional<String> accountId;
 
     private final Optional<Boolean> allowsOptimizations;
+
+    private final Optional<CreateAdCampaignsRequestBidType> bidType;
 
     private final Optional<Double> budgetAmount;
 
@@ -64,6 +67,7 @@ public final class CreateAdCampaignsRequest {
     private CreateAdCampaignsRequest(
             Optional<String> accountId,
             Optional<Boolean> allowsOptimizations,
+            Optional<CreateAdCampaignsRequestBidType> bidType,
             Optional<Double> budgetAmount,
             Optional<Double> budgetAmountLocal,
             Optional<CreateAdCampaignsRequestBudgetOptimization> budgetOptimization,
@@ -79,6 +83,7 @@ public final class CreateAdCampaignsRequest {
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
         this.allowsOptimizations = allowsOptimizations;
+        this.bidType = bidType;
         this.budgetAmount = budgetAmount;
         this.budgetAmountLocal = budgetAmountLocal;
         this.budgetOptimization = budgetOptimization;
@@ -108,6 +113,14 @@ public final class CreateAdCampaignsRequest {
     @JsonProperty("allows_optimizations")
     public Optional<Boolean> getAllowsOptimizations() {
         return allowsOptimizations;
+    }
+
+    /**
+     * @return How a campaign with its own budget bids. <code>minimum_cost</code> gets the most results for the budget. <code>average_target</code> is a cost cap: it holds the average cost per result to <code>desired_cost_per_result</code>. <code>maximum_target</code> is a bid cap: it never bids more than <code>desired_cost_per_result</code>. Defaults to <code>minimum_cost</code>. Ignored when <code>budget_optimization</code> is <code>ad_group</code>, where each ad group sets its own <code>bid_type</code>. An <code>awareness</code> campaign takes only <code>minimum_cost</code>.
+     */
+    @JsonProperty("bid_type")
+    public Optional<CreateAdCampaignsRequestBidType> getBidType() {
+        return bidType;
     }
 
     /**
@@ -162,7 +175,7 @@ public final class CreateAdCampaignsRequest {
     }
 
     /**
-     * @return The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. Omit or send <code>null</code> for no target.
+     * @return The cost per result, in USD, you want this campaign to achieve. A target only, unless <code>bid_type</code> makes it a cost cap or a bid cap. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. Omit or send <code>null</code> for no target.
      */
     @JsonIgnore
     public Optional<Double> getDesiredCostPerResult() {
@@ -238,6 +251,7 @@ public final class CreateAdCampaignsRequest {
     private boolean equalTo(CreateAdCampaignsRequest other) {
         return accountId.equals(other.accountId)
                 && allowsOptimizations.equals(other.allowsOptimizations)
+                && bidType.equals(other.bidType)
                 && budgetAmount.equals(other.budgetAmount)
                 && budgetAmountLocal.equals(other.budgetAmountLocal)
                 && budgetOptimization.equals(other.budgetOptimization)
@@ -257,6 +271,7 @@ public final class CreateAdCampaignsRequest {
         return Objects.hash(
                 this.accountId,
                 this.allowsOptimizations,
+                this.bidType,
                 this.budgetAmount,
                 this.budgetAmountLocal,
                 this.budgetOptimization,
@@ -318,6 +333,13 @@ public final class CreateAdCampaignsRequest {
         _FinalStage allowsOptimizations(Boolean allowsOptimizations);
 
         /**
+         * <p>How a campaign with its own budget bids. <code>minimum_cost</code> gets the most results for the budget. <code>average_target</code> is a cost cap: it holds the average cost per result to <code>desired_cost_per_result</code>. <code>maximum_target</code> is a bid cap: it never bids more than <code>desired_cost_per_result</code>. Defaults to <code>minimum_cost</code>. Ignored when <code>budget_optimization</code> is <code>ad_group</code>, where each ad group sets its own <code>bid_type</code>. An <code>awareness</code> campaign takes only <code>minimum_cost</code>.</p>
+         */
+        _FinalStage bidType(Optional<CreateAdCampaignsRequestBidType> bidType);
+
+        _FinalStage bidType(CreateAdCampaignsRequestBidType bidType);
+
+        /**
          * <p>The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is <code>ad_campaign</code> (or send budget_amount_local instead); omit when each ad group sets its own budget.</p>
          */
         _FinalStage budgetAmount(Optional<Double> budgetAmount);
@@ -362,7 +384,7 @@ public final class CreateAdCampaignsRequest {
         _FinalStage deliverySchedule(Nullable<CreateAdCampaignsRequestDeliverySchedule> deliverySchedule);
 
         /**
-         * <p>The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. Omit or send <code>null</code> for no target.</p>
+         * <p>The cost per result, in USD, you want this campaign to achieve. A target only, unless <code>bid_type</code> makes it a cost cap or a bid cap. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. Omit or send <code>null</code> for no target.</p>
          */
         _FinalStage desiredCostPerResult(Optional<Double> desiredCostPerResult);
 
@@ -419,6 +441,8 @@ public final class CreateAdCampaignsRequest {
 
         private Optional<Double> budgetAmount = Optional.empty();
 
+        private Optional<CreateAdCampaignsRequestBidType> bidType = Optional.empty();
+
         private Optional<Boolean> allowsOptimizations = Optional.empty();
 
         private Optional<String> accountId = Optional.empty();
@@ -431,6 +455,7 @@ public final class CreateAdCampaignsRequest {
         public Builder from(CreateAdCampaignsRequest other) {
             accountId(other.getAccountId());
             allowsOptimizations(other.getAllowsOptimizations());
+            bidType(other.getBidType());
             budgetAmount(other.getBudgetAmount());
             budgetAmountLocal(other.getBudgetAmountLocal());
             budgetOptimization(other.getBudgetOptimization());
@@ -531,7 +556,7 @@ public final class CreateAdCampaignsRequest {
         }
 
         /**
-         * <p>The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. Omit or send <code>null</code> for no target.</p>
+         * <p>The cost per result, in USD, you want this campaign to achieve. A target only, unless <code>bid_type</code> makes it a cost cap or a bid cap. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. Omit or send <code>null</code> for no target.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -547,7 +572,7 @@ public final class CreateAdCampaignsRequest {
         }
 
         /**
-         * <p>The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. Omit or send <code>null</code> for no target.</p>
+         * <p>The cost per result, in USD, you want this campaign to achieve. A target only, unless <code>bid_type</code> makes it a cost cap or a bid cap. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. Omit or send <code>null</code> for no target.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -557,7 +582,7 @@ public final class CreateAdCampaignsRequest {
         }
 
         /**
-         * <p>The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. Omit or send <code>null</code> for no target.</p>
+         * <p>The cost per result, in USD, you want this campaign to achieve. A target only, unless <code>bid_type</code> makes it a cost cap or a bid cap. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. Omit or send <code>null</code> for no target.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "desired_cost_per_result", nulls = Nulls.SKIP)
@@ -703,6 +728,26 @@ public final class CreateAdCampaignsRequest {
         }
 
         /**
+         * <p>How a campaign with its own budget bids. <code>minimum_cost</code> gets the most results for the budget. <code>average_target</code> is a cost cap: it holds the average cost per result to <code>desired_cost_per_result</code>. <code>maximum_target</code> is a bid cap: it never bids more than <code>desired_cost_per_result</code>. Defaults to <code>minimum_cost</code>. Ignored when <code>budget_optimization</code> is <code>ad_group</code>, where each ad group sets its own <code>bid_type</code>. An <code>awareness</code> campaign takes only <code>minimum_cost</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage bidType(CreateAdCampaignsRequestBidType bidType) {
+            this.bidType = Optional.ofNullable(bidType);
+            return this;
+        }
+
+        /**
+         * <p>How a campaign with its own budget bids. <code>minimum_cost</code> gets the most results for the budget. <code>average_target</code> is a cost cap: it holds the average cost per result to <code>desired_cost_per_result</code>. <code>maximum_target</code> is a bid cap: it never bids more than <code>desired_cost_per_result</code>. Defaults to <code>minimum_cost</code>. Ignored when <code>budget_optimization</code> is <code>ad_group</code>, where each ad group sets its own <code>bid_type</code>. An <code>awareness</code> campaign takes only <code>minimum_cost</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "bid_type", nulls = Nulls.SKIP)
+        public _FinalStage bidType(Optional<CreateAdCampaignsRequestBidType> bidType) {
+            this.bidType = bidType;
+            return this;
+        }
+
+        /**
          * <p>Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -747,6 +792,7 @@ public final class CreateAdCampaignsRequest {
             return new CreateAdCampaignsRequest(
                     accountId,
                     allowsOptimizations,
+                    bidType,
                     budgetAmount,
                     budgetAmountLocal,
                     budgetOptimization,
@@ -766,6 +812,7 @@ public final class CreateAdCampaignsRequest {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("allows_optimizations")
+                    || key.equalsIgnoreCase("bid_type")
                     || key.equalsIgnoreCase("budget_amount")
                     || key.equalsIgnoreCase("budget_amount_local")
                     || key.equalsIgnoreCase("budget_optimization")

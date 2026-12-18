@@ -5,18 +5,22 @@ package com.whop.api.types;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.whop.api.core.Nullable;
+import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
@@ -28,9 +32,13 @@ public final class AdStat {
 
     private final String adId;
 
+    private final Optional<Money> bidCap;
+
     private final List<AdStatBreakdown> breakdowns;
 
     private final int clicks;
+
+    private final Optional<Money> costCap;
 
     private final String hourStartedAt;
 
@@ -44,8 +52,10 @@ public final class AdStat {
             String adCampaignId,
             String adGroupId,
             String adId,
+            Optional<Money> bidCap,
             List<AdStatBreakdown> breakdowns,
             int clicks,
+            Optional<Money> costCap,
             String hourStartedAt,
             int impressions,
             Money spend,
@@ -53,8 +63,10 @@ public final class AdStat {
         this.adCampaignId = adCampaignId;
         this.adGroupId = adGroupId;
         this.adId = adId;
+        this.bidCap = bidCap;
         this.breakdowns = breakdowns;
         this.clicks = clicks;
+        this.costCap = costCap;
         this.hourStartedAt = hourStartedAt;
         this.impressions = impressions;
         this.spend = spend;
@@ -85,6 +97,17 @@ public final class AdStat {
         return adId;
     }
 
+    /**
+     * @return The bid cap the runner last reported for the ad. <code>null</code> when it reported none.
+     */
+    @JsonIgnore
+    public Optional<Money> getBidCap() {
+        if (bidCap == null) {
+            return Optional.empty();
+        }
+        return bidCap;
+    }
+
     @JsonProperty("breakdowns")
     public List<AdStatBreakdown> getBreakdowns() {
         return breakdowns;
@@ -96,6 +119,17 @@ public final class AdStat {
     @JsonProperty("clicks")
     public int getClicks() {
         return clicks;
+    }
+
+    /**
+     * @return The cost cap the runner last reported for the ad. <code>null</code> when it reported none.
+     */
+    @JsonIgnore
+    public Optional<Money> getCostCap() {
+        if (costCap == null) {
+            return Optional.empty();
+        }
+        return costCap;
     }
 
     /**
@@ -122,6 +156,18 @@ public final class AdStat {
         return spend;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("bid_cap")
+    private Optional<Money> _getBidCap() {
+        return bidCap;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("cost_cap")
+    private Optional<Money> _getCostCap() {
+        return costCap;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -137,8 +183,10 @@ public final class AdStat {
         return adCampaignId.equals(other.adCampaignId)
                 && adGroupId.equals(other.adGroupId)
                 && adId.equals(other.adId)
+                && bidCap.equals(other.bidCap)
                 && breakdowns.equals(other.breakdowns)
                 && clicks == other.clicks
+                && costCap.equals(other.costCap)
                 && hourStartedAt.equals(other.hourStartedAt)
                 && impressions == other.impressions
                 && spend.equals(other.spend);
@@ -150,8 +198,10 @@ public final class AdStat {
                 this.adCampaignId,
                 this.adGroupId,
                 this.adId,
+                this.bidCap,
                 this.breakdowns,
                 this.clicks,
+                this.costCap,
                 this.hourStartedAt,
                 this.impressions,
                 this.spend);
@@ -224,11 +274,29 @@ public final class AdStat {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+        /**
+         * <p>The bid cap the runner last reported for the ad. <code>null</code> when it reported none.</p>
+         */
+        _FinalStage bidCap(Optional<Money> bidCap);
+
+        _FinalStage bidCap(Money bidCap);
+
+        _FinalStage bidCap(Nullable<Money> bidCap);
+
         _FinalStage breakdowns(List<AdStatBreakdown> breakdowns);
 
         _FinalStage addBreakdowns(AdStatBreakdown breakdowns);
 
         _FinalStage addAllBreakdowns(List<AdStatBreakdown> breakdowns);
+
+        /**
+         * <p>The cost cap the runner last reported for the ad. <code>null</code> when it reported none.</p>
+         */
+        _FinalStage costCap(Optional<Money> costCap);
+
+        _FinalStage costCap(Money costCap);
+
+        _FinalStage costCap(Nullable<Money> costCap);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -255,7 +323,11 @@ public final class AdStat {
 
         private Money spend;
 
+        private Optional<Money> costCap = Optional.empty();
+
         private List<AdStatBreakdown> breakdowns = new ArrayList<>();
+
+        private Optional<Money> bidCap = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -266,8 +338,10 @@ public final class AdStat {
             adCampaignId(other.getAdCampaignId());
             adGroupId(other.getAdGroupId());
             adId(other.getAdId());
+            bidCap(other.getBidCap());
             breakdowns(other.getBreakdowns());
             clicks(other.getClicks());
+            costCap(other.getCostCap());
             hourStartedAt(other.getHourStartedAt());
             impressions(other.getImpressions());
             spend(other.getSpend());
@@ -351,6 +425,42 @@ public final class AdStat {
             return this;
         }
 
+        /**
+         * <p>The cost cap the runner last reported for the ad. <code>null</code> when it reported none.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage costCap(Nullable<Money> costCap) {
+            if (costCap.isNull()) {
+                this.costCap = null;
+            } else if (costCap.isEmpty()) {
+                this.costCap = Optional.empty();
+            } else {
+                this.costCap = Optional.of(costCap.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The cost cap the runner last reported for the ad. <code>null</code> when it reported none.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage costCap(Money costCap) {
+            this.costCap = Optional.ofNullable(costCap);
+            return this;
+        }
+
+        /**
+         * <p>The cost cap the runner last reported for the ad. <code>null</code> when it reported none.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "cost_cap", nulls = Nulls.SKIP)
+        public _FinalStage costCap(Optional<Money> costCap) {
+            this.costCap = costCap;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage addAllBreakdowns(List<AdStatBreakdown> breakdowns) {
             if (breakdowns != null) {
@@ -375,14 +485,52 @@ public final class AdStat {
             return this;
         }
 
+        /**
+         * <p>The bid cap the runner last reported for the ad. <code>null</code> when it reported none.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage bidCap(Nullable<Money> bidCap) {
+            if (bidCap.isNull()) {
+                this.bidCap = null;
+            } else if (bidCap.isEmpty()) {
+                this.bidCap = Optional.empty();
+            } else {
+                this.bidCap = Optional.of(bidCap.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The bid cap the runner last reported for the ad. <code>null</code> when it reported none.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage bidCap(Money bidCap) {
+            this.bidCap = Optional.ofNullable(bidCap);
+            return this;
+        }
+
+        /**
+         * <p>The bid cap the runner last reported for the ad. <code>null</code> when it reported none.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "bid_cap", nulls = Nulls.SKIP)
+        public _FinalStage bidCap(Optional<Money> bidCap) {
+            this.bidCap = bidCap;
+            return this;
+        }
+
         @java.lang.Override
         public AdStat build() {
             return new AdStat(
                     adCampaignId,
                     adGroupId,
                     adId,
+                    bidCap,
                     breakdowns,
                     clicks,
+                    costCap,
                     hourStartedAt,
                     impressions,
                     spend,
@@ -394,8 +542,10 @@ public final class AdStat {
             if (key.equalsIgnoreCase("ad_campaign_id")
                     || key.equalsIgnoreCase("ad_group_id")
                     || key.equalsIgnoreCase("ad_id")
+                    || key.equalsIgnoreCase("bid_cap")
                     || key.equalsIgnoreCase("breakdowns")
                     || key.equalsIgnoreCase("clicks")
+                    || key.equalsIgnoreCase("cost_cap")
                     || key.equalsIgnoreCase("hour_started_at")
                     || key.equalsIgnoreCase("impressions")
                     || key.equalsIgnoreCase("spend")) {

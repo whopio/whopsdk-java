@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.resources.adcampaigns.types.UpdateAdCampaignsRequestBidType;
 import com.whop.api.resources.adcampaigns.types.UpdateAdCampaignsRequestBudgetOptimization;
 import com.whop.api.resources.adcampaigns.types.UpdateAdCampaignsRequestBudgetType;
 import com.whop.api.resources.adcampaigns.types.UpdateAdCampaignsRequestCampaignType;
@@ -31,6 +32,8 @@ import java.util.Optional;
 @JsonDeserialize(builder = UpdateAdCampaignsRequest.Builder.class)
 public final class UpdateAdCampaignsRequest {
     private final Optional<Boolean> allowsOptimizations;
+
+    private final Optional<UpdateAdCampaignsRequestBidType> bidType;
 
     private final Optional<Double> budgetAmount;
 
@@ -60,6 +63,7 @@ public final class UpdateAdCampaignsRequest {
 
     private UpdateAdCampaignsRequest(
             Optional<Boolean> allowsOptimizations,
+            Optional<UpdateAdCampaignsRequestBidType> bidType,
             Optional<Double> budgetAmount,
             Optional<Double> budgetAmountLocal,
             Optional<UpdateAdCampaignsRequestBudgetOptimization> budgetOptimization,
@@ -74,6 +78,7 @@ public final class UpdateAdCampaignsRequest {
             Optional<String> title,
             Map<String, Object> additionalProperties) {
         this.allowsOptimizations = allowsOptimizations;
+        this.bidType = bidType;
         this.budgetAmount = budgetAmount;
         this.budgetAmountLocal = budgetAmountLocal;
         this.budgetOptimization = budgetOptimization;
@@ -95,6 +100,14 @@ public final class UpdateAdCampaignsRequest {
     @JsonProperty("allows_optimizations")
     public Optional<Boolean> getAllowsOptimizations() {
         return allowsOptimizations;
+    }
+
+    /**
+     * @return How a campaign with its own budget bids. <code>minimum_cost</code> gets the most results for the budget. <code>average_target</code> is a cost cap: it holds the average cost per result to <code>desired_cost_per_result</code>. <code>maximum_target</code> is a bid cap: it never bids more than <code>desired_cost_per_result</code>. Defaults to <code>minimum_cost</code>. Ignored when <code>budget_optimization</code> is <code>ad_group</code>, where each ad group sets its own <code>bid_type</code>. An <code>awareness</code> campaign takes only <code>minimum_cost</code>.
+     */
+    @JsonProperty("bid_type")
+    public Optional<UpdateAdCampaignsRequestBidType> getBidType() {
+        return bidType;
     }
 
     /**
@@ -149,7 +162,7 @@ public final class UpdateAdCampaignsRequest {
     }
 
     /**
-     * @return The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> clears it.
+     * @return The cost per result, in USD, you want this campaign to achieve. A target only, unless <code>bid_type</code> makes it a cost cap or a bid cap. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> clears it.
      */
     @JsonIgnore
     public Optional<Double> getDesiredCostPerResult() {
@@ -224,6 +237,7 @@ public final class UpdateAdCampaignsRequest {
 
     private boolean equalTo(UpdateAdCampaignsRequest other) {
         return allowsOptimizations.equals(other.allowsOptimizations)
+                && bidType.equals(other.bidType)
                 && budgetAmount.equals(other.budgetAmount)
                 && budgetAmountLocal.equals(other.budgetAmountLocal)
                 && budgetOptimization.equals(other.budgetOptimization)
@@ -242,6 +256,7 @@ public final class UpdateAdCampaignsRequest {
     public int hashCode() {
         return Objects.hash(
                 this.allowsOptimizations,
+                this.bidType,
                 this.budgetAmount,
                 this.budgetAmountLocal,
                 this.budgetOptimization,
@@ -268,6 +283,8 @@ public final class UpdateAdCampaignsRequest {
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
         private Optional<Boolean> allowsOptimizations = Optional.empty();
+
+        private Optional<UpdateAdCampaignsRequestBidType> bidType = Optional.empty();
 
         private Optional<Double> budgetAmount = Optional.empty();
 
@@ -299,6 +316,7 @@ public final class UpdateAdCampaignsRequest {
 
         public Builder from(UpdateAdCampaignsRequest other) {
             allowsOptimizations(other.getAllowsOptimizations());
+            bidType(other.getBidType());
             budgetAmount(other.getBudgetAmount());
             budgetAmountLocal(other.getBudgetAmountLocal());
             budgetOptimization(other.getBudgetOptimization());
@@ -325,6 +343,20 @@ public final class UpdateAdCampaignsRequest {
 
         public Builder allowsOptimizations(Boolean allowsOptimizations) {
             this.allowsOptimizations = Optional.ofNullable(allowsOptimizations);
+            return this;
+        }
+
+        /**
+         * <p>How a campaign with its own budget bids. <code>minimum_cost</code> gets the most results for the budget. <code>average_target</code> is a cost cap: it holds the average cost per result to <code>desired_cost_per_result</code>. <code>maximum_target</code> is a bid cap: it never bids more than <code>desired_cost_per_result</code>. Defaults to <code>minimum_cost</code>. Ignored when <code>budget_optimization</code> is <code>ad_group</code>, where each ad group sets its own <code>bid_type</code>. An <code>awareness</code> campaign takes only <code>minimum_cost</code>.</p>
+         */
+        @JsonSetter(value = "bid_type", nulls = Nulls.SKIP)
+        public Builder bidType(Optional<UpdateAdCampaignsRequestBidType> bidType) {
+            this.bidType = bidType;
+            return this;
+        }
+
+        public Builder bidType(UpdateAdCampaignsRequestBidType bidType) {
+            this.bidType = Optional.ofNullable(bidType);
             return this;
         }
 
@@ -424,7 +456,7 @@ public final class UpdateAdCampaignsRequest {
         }
 
         /**
-         * <p>The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> clears it.</p>
+         * <p>The cost per result, in USD, you want this campaign to achieve. A target only, unless <code>bid_type</code> makes it a cost cap or a bid cap. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> clears it.</p>
          */
         @JsonSetter(value = "desired_cost_per_result", nulls = Nulls.SKIP)
         public Builder desiredCostPerResult(Optional<Double> desiredCostPerResult) {
@@ -522,6 +554,7 @@ public final class UpdateAdCampaignsRequest {
         public UpdateAdCampaignsRequest build() {
             return new UpdateAdCampaignsRequest(
                     allowsOptimizations,
+                    bidType,
                     budgetAmount,
                     budgetAmountLocal,
                     budgetOptimization,
@@ -540,6 +573,7 @@ public final class UpdateAdCampaignsRequest {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("allows_optimizations")
+                    || key.equalsIgnoreCase("bid_type")
                     || key.equalsIgnoreCase("budget_amount")
                     || key.equalsIgnoreCase("budget_amount_local")
                     || key.equalsIgnoreCase("budget_optimization")

@@ -5,14 +5,19 @@ package com.whop.api.resources.ads.requests;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.whop.api.core.Nullable;
+import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.resources.ads.types.ReportStatsAdsRequestBidCap;
 import com.whop.api.resources.ads.types.ReportStatsAdsRequestBreakdownsItem;
+import com.whop.api.resources.ads.types.ReportStatsAdsRequestCostCap;
 import com.whop.api.resources.ads.types.ReportStatsAdsRequestImpressions;
 import com.whop.api.resources.ads.types.ReportStatsAdsRequestSpend;
 import java.time.OffsetDateTime;
@@ -28,7 +33,11 @@ import org.jetbrains.annotations.NotNull;
 public final class ReportStatsAdsRequest {
     private final String adId;
 
+    private final Optional<ReportStatsAdsRequestBidCap> bidCap;
+
     private final Optional<List<ReportStatsAdsRequestBreakdownsItem>> breakdowns;
+
+    private final Optional<ReportStatsAdsRequestCostCap> costCap;
 
     private final OffsetDateTime hourStartedAt;
 
@@ -40,13 +49,17 @@ public final class ReportStatsAdsRequest {
 
     private ReportStatsAdsRequest(
             String adId,
+            Optional<ReportStatsAdsRequestBidCap> bidCap,
             Optional<List<ReportStatsAdsRequestBreakdownsItem>> breakdowns,
+            Optional<ReportStatsAdsRequestCostCap> costCap,
             OffsetDateTime hourStartedAt,
             Optional<ReportStatsAdsRequestImpressions> impressions,
             ReportStatsAdsRequestSpend spend,
             Map<String, Object> additionalProperties) {
         this.adId = adId;
+        this.bidCap = bidCap;
         this.breakdowns = breakdowns;
+        this.costCap = costCap;
         this.hourStartedAt = hourStartedAt;
         this.impressions = impressions;
         this.spend = spend;
@@ -62,11 +75,33 @@ public final class ReportStatsAdsRequest {
     }
 
     /**
+     * @return The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send <code>null</code> when it runs without one.
+     */
+    @JsonIgnore
+    public Optional<ReportStatsAdsRequestBidCap> getBidCap() {
+        if (bidCap == null) {
+            return Optional.empty();
+        }
+        return bidCap;
+    }
+
+    /**
      * @return The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.
      */
     @JsonProperty("breakdowns")
     public Optional<List<ReportStatsAdsRequestBreakdownsItem>> getBreakdowns() {
         return breakdowns;
+    }
+
+    /**
+     * @return The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send <code>null</code> when it runs without one.
+     */
+    @JsonIgnore
+    public Optional<ReportStatsAdsRequestCostCap> getCostCap() {
+        if (costCap == null) {
+            return Optional.empty();
+        }
+        return costCap;
     }
 
     /**
@@ -93,6 +128,18 @@ public final class ReportStatsAdsRequest {
         return spend;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("bid_cap")
+    private Optional<ReportStatsAdsRequestBidCap> _getBidCap() {
+        return bidCap;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("cost_cap")
+    private Optional<ReportStatsAdsRequestCostCap> _getCostCap() {
+        return costCap;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -106,7 +153,9 @@ public final class ReportStatsAdsRequest {
 
     private boolean equalTo(ReportStatsAdsRequest other) {
         return adId.equals(other.adId)
+                && bidCap.equals(other.bidCap)
                 && breakdowns.equals(other.breakdowns)
+                && costCap.equals(other.costCap)
                 && hourStartedAt.equals(other.hourStartedAt)
                 && impressions.equals(other.impressions)
                 && spend.equals(other.spend);
@@ -114,7 +163,14 @@ public final class ReportStatsAdsRequest {
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.adId, this.breakdowns, this.hourStartedAt, this.impressions, this.spend);
+        return Objects.hash(
+                this.adId,
+                this.bidCap,
+                this.breakdowns,
+                this.costCap,
+                this.hourStartedAt,
+                this.impressions,
+                this.spend);
     }
 
     @java.lang.Override
@@ -157,11 +213,29 @@ public final class ReportStatsAdsRequest {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send <code>null</code> when it runs without one.</p>
+         */
+        _FinalStage bidCap(Optional<ReportStatsAdsRequestBidCap> bidCap);
+
+        _FinalStage bidCap(ReportStatsAdsRequestBidCap bidCap);
+
+        _FinalStage bidCap(Nullable<ReportStatsAdsRequestBidCap> bidCap);
+
+        /**
          * <p>The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.</p>
          */
         _FinalStage breakdowns(Optional<List<ReportStatsAdsRequestBreakdownsItem>> breakdowns);
 
         _FinalStage breakdowns(List<ReportStatsAdsRequestBreakdownsItem> breakdowns);
+
+        /**
+         * <p>The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send <code>null</code> when it runs without one.</p>
+         */
+        _FinalStage costCap(Optional<ReportStatsAdsRequestCostCap> costCap);
+
+        _FinalStage costCap(ReportStatsAdsRequestCostCap costCap);
+
+        _FinalStage costCap(Nullable<ReportStatsAdsRequestCostCap> costCap);
 
         /**
          * <p>The ad's impressions in the hour so far. Zero when left out.</p>
@@ -181,7 +255,11 @@ public final class ReportStatsAdsRequest {
 
         private Optional<ReportStatsAdsRequestImpressions> impressions = Optional.empty();
 
+        private Optional<ReportStatsAdsRequestCostCap> costCap = Optional.empty();
+
         private Optional<List<ReportStatsAdsRequestBreakdownsItem>> breakdowns = Optional.empty();
+
+        private Optional<ReportStatsAdsRequestBidCap> bidCap = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -190,7 +268,9 @@ public final class ReportStatsAdsRequest {
         @java.lang.Override
         public Builder from(ReportStatsAdsRequest other) {
             adId(other.getAdId());
+            bidCap(other.getBidCap());
             breakdowns(other.getBreakdowns());
+            costCap(other.getCostCap());
             hourStartedAt(other.getHourStartedAt());
             impressions(other.getImpressions());
             spend(other.getSpend());
@@ -251,6 +331,42 @@ public final class ReportStatsAdsRequest {
         }
 
         /**
+         * <p>The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send <code>null</code> when it runs without one.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage costCap(Nullable<ReportStatsAdsRequestCostCap> costCap) {
+            if (costCap.isNull()) {
+                this.costCap = null;
+            } else if (costCap.isEmpty()) {
+                this.costCap = Optional.empty();
+            } else {
+                this.costCap = Optional.of(costCap.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send <code>null</code> when it runs without one.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage costCap(ReportStatsAdsRequestCostCap costCap) {
+            this.costCap = Optional.ofNullable(costCap);
+            return this;
+        }
+
+        /**
+         * <p>The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send <code>null</code> when it runs without one.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "cost_cap", nulls = Nulls.SKIP)
+        public _FinalStage costCap(Optional<ReportStatsAdsRequestCostCap> costCap) {
+            this.costCap = costCap;
+            return this;
+        }
+
+        /**
          * <p>The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -270,15 +386,54 @@ public final class ReportStatsAdsRequest {
             return this;
         }
 
+        /**
+         * <p>The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send <code>null</code> when it runs without one.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage bidCap(Nullable<ReportStatsAdsRequestBidCap> bidCap) {
+            if (bidCap.isNull()) {
+                this.bidCap = null;
+            } else if (bidCap.isEmpty()) {
+                this.bidCap = Optional.empty();
+            } else {
+                this.bidCap = Optional.of(bidCap.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send <code>null</code> when it runs without one.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage bidCap(ReportStatsAdsRequestBidCap bidCap) {
+            this.bidCap = Optional.ofNullable(bidCap);
+            return this;
+        }
+
+        /**
+         * <p>The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send <code>null</code> when it runs without one.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "bid_cap", nulls = Nulls.SKIP)
+        public _FinalStage bidCap(Optional<ReportStatsAdsRequestBidCap> bidCap) {
+            this.bidCap = bidCap;
+            return this;
+        }
+
         @java.lang.Override
         public ReportStatsAdsRequest build() {
-            return new ReportStatsAdsRequest(adId, breakdowns, hourStartedAt, impressions, spend, additionalProperties);
+            return new ReportStatsAdsRequest(
+                    adId, bidCap, breakdowns, costCap, hourStartedAt, impressions, spend, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("ad_id")
+                    || key.equalsIgnoreCase("bid_cap")
                     || key.equalsIgnoreCase("breakdowns")
+                    || key.equalsIgnoreCase("cost_cap")
                     || key.equalsIgnoreCase("hour_started_at")
                     || key.equalsIgnoreCase("impressions")
                     || key.equalsIgnoreCase("spend")) {

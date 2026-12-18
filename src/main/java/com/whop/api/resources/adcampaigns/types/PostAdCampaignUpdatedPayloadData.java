@@ -36,6 +36,8 @@ public final class PostAdCampaignUpdatedPayloadData {
 
     private final boolean allowsOptimizations;
 
+    private final Optional<PostAdCampaignUpdatedPayloadDataBidType> bidType;
+
     private final Optional<Double> budgetAmount;
 
     private final Optional<Double> budgetAmountLocal;
@@ -86,6 +88,7 @@ public final class PostAdCampaignUpdatedPayloadData {
             Optional<StorefrontAccount> account,
             List<AdsCertification> accountAdsCertifications,
             boolean allowsOptimizations,
+            Optional<PostAdCampaignUpdatedPayloadDataBidType> bidType,
             Optional<Double> budgetAmount,
             Optional<Double> budgetAmountLocal,
             String budgetCurrency,
@@ -112,6 +115,7 @@ public final class PostAdCampaignUpdatedPayloadData {
         this.account = account;
         this.accountAdsCertifications = accountAdsCertifications;
         this.allowsOptimizations = allowsOptimizations;
+        this.bidType = bidType;
         this.budgetAmount = budgetAmount;
         this.budgetAmountLocal = budgetAmountLocal;
         this.budgetCurrency = budgetCurrency;
@@ -159,6 +163,17 @@ public final class PostAdCampaignUpdatedPayloadData {
     @JsonProperty("allows_optimizations")
     public boolean getAllowsOptimizations() {
         return allowsOptimizations;
+    }
+
+    /**
+     * @return How a campaign with its own budget bids. <code>minimum_cost</code> gets the most results for the budget. <code>average_target</code> is a cost cap: it holds the average cost per result to <code>desired_cost_per_result</code>. <code>maximum_target</code> is a bid cap: it never bids more than <code>desired_cost_per_result</code>. <code>null</code> when <code>budget_optimization</code> is <code>ad_group</code>, where each ad group bids by its own <code>bid_type</code>.
+     */
+    @JsonIgnore
+    public Optional<PostAdCampaignUpdatedPayloadDataBidType> getBidType() {
+        if (bidType == null) {
+            return Optional.empty();
+        }
+        return bidType;
     }
 
     /**
@@ -249,7 +264,7 @@ public final class PostAdCampaignUpdatedPayloadData {
     }
 
     /**
-     * @return The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> when no target is set.
+     * @return The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless <code>bid_type</code> makes it a cost cap or a bid cap. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> when no target is set.
      */
     @JsonIgnore
     public Optional<Double> getDesiredCostPerResult() {
@@ -374,6 +389,12 @@ public final class PostAdCampaignUpdatedPayloadData {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("bid_type")
+    private Optional<PostAdCampaignUpdatedPayloadDataBidType> _getBidType() {
+        return bidType;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("budget_amount")
     private Optional<Double> _getBudgetAmount() {
         return budgetAmount;
@@ -460,6 +481,7 @@ public final class PostAdCampaignUpdatedPayloadData {
         return account.equals(other.account)
                 && accountAdsCertifications.equals(other.accountAdsCertifications)
                 && allowsOptimizations == other.allowsOptimizations
+                && bidType.equals(other.bidType)
                 && budgetAmount.equals(other.budgetAmount)
                 && budgetAmountLocal.equals(other.budgetAmountLocal)
                 && budgetCurrency.equals(other.budgetCurrency)
@@ -490,6 +512,7 @@ public final class PostAdCampaignUpdatedPayloadData {
                 this.account,
                 this.accountAdsCertifications,
                 this.allowsOptimizations,
+                this.bidType,
                 this.budgetAmount,
                 this.budgetAmountLocal,
                 this.budgetCurrency,
@@ -611,6 +634,15 @@ public final class PostAdCampaignUpdatedPayloadData {
         _FinalStage addAllAccountAdsCertifications(List<AdsCertification> accountAdsCertifications);
 
         /**
+         * <p>How a campaign with its own budget bids. <code>minimum_cost</code> gets the most results for the budget. <code>average_target</code> is a cost cap: it holds the average cost per result to <code>desired_cost_per_result</code>. <code>maximum_target</code> is a bid cap: it never bids more than <code>desired_cost_per_result</code>. <code>null</code> when <code>budget_optimization</code> is <code>ad_group</code>, where each ad group bids by its own <code>bid_type</code>.</p>
+         */
+        _FinalStage bidType(Optional<PostAdCampaignUpdatedPayloadDataBidType> bidType);
+
+        _FinalStage bidType(PostAdCampaignUpdatedPayloadDataBidType bidType);
+
+        _FinalStage bidType(Nullable<PostAdCampaignUpdatedPayloadDataBidType> bidType);
+
+        /**
          * <p>The campaign's budget in USD, which is what it is stored and billed in. <code>null</code> when each ad group sets its own budget instead.</p>
          */
         _FinalStage budgetAmount(Optional<Double> budgetAmount);
@@ -656,7 +688,7 @@ public final class PostAdCampaignUpdatedPayloadData {
         _FinalStage deliverySchedule(Nullable<AdGroupDeliverySchedule> deliverySchedule);
 
         /**
-         * <p>The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> when no target is set.</p>
+         * <p>The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless <code>bid_type</code> makes it a cost cap or a bid cap. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> when no target is set.</p>
          */
         _FinalStage desiredCostPerResult(Optional<Double> desiredCostPerResult);
 
@@ -791,6 +823,8 @@ public final class PostAdCampaignUpdatedPayloadData {
 
         private Optional<Double> budgetAmount = Optional.empty();
 
+        private Optional<PostAdCampaignUpdatedPayloadDataBidType> bidType = Optional.empty();
+
         private List<AdsCertification> accountAdsCertifications = new ArrayList<>();
 
         private Optional<StorefrontAccount> account = Optional.empty();
@@ -804,6 +838,7 @@ public final class PostAdCampaignUpdatedPayloadData {
             account(other.getAccount());
             accountAdsCertifications(other.getAccountAdsCertifications());
             allowsOptimizations(other.getAllowsOptimizations());
+            bidType(other.getBidType());
             budgetAmount(other.getBudgetAmount());
             budgetAmountLocal(other.getBudgetAmountLocal());
             budgetCurrency(other.getBudgetCurrency());
@@ -1196,7 +1231,7 @@ public final class PostAdCampaignUpdatedPayloadData {
         }
 
         /**
-         * <p>The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> when no target is set.</p>
+         * <p>The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless <code>bid_type</code> makes it a cost cap or a bid cap. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> when no target is set.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1212,7 +1247,7 @@ public final class PostAdCampaignUpdatedPayloadData {
         }
 
         /**
-         * <p>The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> when no target is set.</p>
+         * <p>The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless <code>bid_type</code> makes it a cost cap or a bid cap. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> when no target is set.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1222,7 +1257,7 @@ public final class PostAdCampaignUpdatedPayloadData {
         }
 
         /**
-         * <p>The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> when no target is set.</p>
+         * <p>The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless <code>bid_type</code> makes it a cost cap or a bid cap. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> when no target is set.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "desired_cost_per_result", nulls = Nulls.SKIP)
@@ -1413,6 +1448,42 @@ public final class PostAdCampaignUpdatedPayloadData {
             return this;
         }
 
+        /**
+         * <p>How a campaign with its own budget bids. <code>minimum_cost</code> gets the most results for the budget. <code>average_target</code> is a cost cap: it holds the average cost per result to <code>desired_cost_per_result</code>. <code>maximum_target</code> is a bid cap: it never bids more than <code>desired_cost_per_result</code>. <code>null</code> when <code>budget_optimization</code> is <code>ad_group</code>, where each ad group bids by its own <code>bid_type</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage bidType(Nullable<PostAdCampaignUpdatedPayloadDataBidType> bidType) {
+            if (bidType.isNull()) {
+                this.bidType = null;
+            } else if (bidType.isEmpty()) {
+                this.bidType = Optional.empty();
+            } else {
+                this.bidType = Optional.of(bidType.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>How a campaign with its own budget bids. <code>minimum_cost</code> gets the most results for the budget. <code>average_target</code> is a cost cap: it holds the average cost per result to <code>desired_cost_per_result</code>. <code>maximum_target</code> is a bid cap: it never bids more than <code>desired_cost_per_result</code>. <code>null</code> when <code>budget_optimization</code> is <code>ad_group</code>, where each ad group bids by its own <code>bid_type</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage bidType(PostAdCampaignUpdatedPayloadDataBidType bidType) {
+            this.bidType = Optional.ofNullable(bidType);
+            return this;
+        }
+
+        /**
+         * <p>How a campaign with its own budget bids. <code>minimum_cost</code> gets the most results for the budget. <code>average_target</code> is a cost cap: it holds the average cost per result to <code>desired_cost_per_result</code>. <code>maximum_target</code> is a bid cap: it never bids more than <code>desired_cost_per_result</code>. <code>null</code> when <code>budget_optimization</code> is <code>ad_group</code>, where each ad group bids by its own <code>bid_type</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "bid_type", nulls = Nulls.SKIP)
+        public _FinalStage bidType(Optional<PostAdCampaignUpdatedPayloadDataBidType> bidType) {
+            this.bidType = bidType;
+            return this;
+        }
+
         @java.lang.Override
         public _FinalStage addAllAccountAdsCertifications(List<AdsCertification> accountAdsCertifications) {
             if (accountAdsCertifications != null) {
@@ -1479,6 +1550,7 @@ public final class PostAdCampaignUpdatedPayloadData {
                     account,
                     accountAdsCertifications,
                     allowsOptimizations,
+                    bidType,
                     budgetAmount,
                     budgetAmountLocal,
                     budgetCurrency,
@@ -1509,6 +1581,7 @@ public final class PostAdCampaignUpdatedPayloadData {
             if (key.equalsIgnoreCase("account")
                     || key.equalsIgnoreCase("account_ads_certifications")
                     || key.equalsIgnoreCase("allows_optimizations")
+                    || key.equalsIgnoreCase("bid_type")
                     || key.equalsIgnoreCase("budget_amount")
                     || key.equalsIgnoreCase("budget_amount_local")
                     || key.equalsIgnoreCase("budget_currency")
