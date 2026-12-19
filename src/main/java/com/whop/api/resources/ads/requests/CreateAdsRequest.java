@@ -147,7 +147,7 @@ public final class CreateAdsRequest {
     }
 
     /**
-     * @return Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad.
+     * @return Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad.
      */
     @JsonProperty("reference_files")
     public Optional<List<CreateAdsRequestReferenceFilesItem>> getReferenceFiles() {
@@ -389,7 +389,7 @@ public final class CreateAdsRequest {
         }
 
         /**
-         * <p>Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad.</p>
+         * <p>Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad.</p>
          */
         @JsonSetter(value = "reference_files", nulls = Nulls.SKIP)
         public Builder referenceFiles(Optional<List<CreateAdsRequestReferenceFilesItem>> referenceFiles) {

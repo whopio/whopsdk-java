@@ -111,7 +111,7 @@ public final class UpdateAdsRequest {
     }
 
     /**
-     * @return Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them.
+     * @return Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them.
      */
     @JsonProperty("reference_files")
     public Optional<List<UpdateAdsRequestReferenceFilesItem>> getReferenceFiles() {
@@ -296,7 +296,7 @@ public final class UpdateAdsRequest {
         }
 
         /**
-         * <p>Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them.</p>
+         * <p>Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them.</p>
          */
         @JsonSetter(value = "reference_files", nulls = Nulls.SKIP)
         public Builder referenceFiles(Optional<List<UpdateAdsRequestReferenceFilesItem>> referenceFiles) {

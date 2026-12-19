@@ -7,15 +7,27 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class AccountFeeRegion {
+    public static final AccountFeeRegion UG = new AccountFeeRegion(Value.UG, "ug");
+
     public static final AccountFeeRegion BR = new AccountFeeRegion(Value.BR, "br");
 
     public static final AccountFeeRegion KE = new AccountFeeRegion(Value.KE, "ke");
+
+    public static final AccountFeeRegion HK = new AccountFeeRegion(Value.HK, "hk");
 
     public static final AccountFeeRegion GT = new AccountFeeRegion(Value.GT, "gt");
 
     public static final AccountFeeRegion PH = new AccountFeeRegion(Value.PH, "ph");
 
+    public static final AccountFeeRegion JP = new AccountFeeRegion(Value.JP, "jp");
+
+    public static final AccountFeeRegion AE = new AccountFeeRegion(Value.AE, "ae");
+
     public static final AccountFeeRegion CL = new AccountFeeRegion(Value.CL, "cl");
+
+    public static final AccountFeeRegion ID = new AccountFeeRegion(Value.ID, "id");
+
+    public static final AccountFeeRegion TR = new AccountFeeRegion(Value.TR, "tr");
 
     public static final AccountFeeRegion HN = new AccountFeeRegion(Value.HN, "hn");
 
@@ -23,25 +35,47 @@ public final class AccountFeeRegion {
 
     public static final AccountFeeRegion NG = new AccountFeeRegion(Value.NG, "ng");
 
+    public static final AccountFeeRegion PK = new AccountFeeRegion(Value.PK, "pk");
+
+    public static final AccountFeeRegion SG = new AccountFeeRegion(Value.SG, "sg");
+
     public static final AccountFeeRegion DO = new AccountFeeRegion(Value.DO, "do");
 
     public static final AccountFeeRegion CO = new AccountFeeRegion(Value.CO, "co");
+
+    public static final AccountFeeRegion BD = new AccountFeeRegion(Value.BD, "bd");
 
     public static final AccountFeeRegion EU = new AccountFeeRegion(Value.EU, "eu");
 
     public static final AccountFeeRegion CR = new AccountFeeRegion(Value.CR, "cr");
 
+    public static final AccountFeeRegion IL = new AccountFeeRegion(Value.IL, "il");
+
     public static final AccountFeeRegion EC = new AccountFeeRegion(Value.EC, "ec");
+
+    public static final AccountFeeRegion GH = new AccountFeeRegion(Value.GH, "gh");
+
+    public static final AccountFeeRegion RW = new AccountFeeRegion(Value.RW, "rw");
 
     public static final AccountFeeRegion MX = new AccountFeeRegion(Value.MX, "mx");
 
     public static final AccountFeeRegion AR = new AccountFeeRegion(Value.AR, "ar");
 
+    public static final AccountFeeRegion LK = new AccountFeeRegion(Value.LK, "lk");
+
+    public static final AccountFeeRegion IN = new AccountFeeRegion(Value.IN, "in");
+
     public static final AccountFeeRegion ZA = new AccountFeeRegion(Value.ZA, "za");
+
+    public static final AccountFeeRegion VN = new AccountFeeRegion(Value.VN, "vn");
 
     public static final AccountFeeRegion CA = new AccountFeeRegion(Value.CA, "ca");
 
     public static final AccountFeeRegion MY = new AccountFeeRegion(Value.MY, "my");
+
+    public static final AccountFeeRegion NP = new AccountFeeRegion(Value.NP, "np");
+
+    public static final AccountFeeRegion TH = new AccountFeeRegion(Value.TH, "th");
 
     public static final AccountFeeRegion AU = new AccountFeeRegion(Value.AU, "au");
 
@@ -89,42 +123,76 @@ public final class AccountFeeRegion {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case UG:
+                return visitor.visitUg();
             case BR:
                 return visitor.visitBr();
             case KE:
                 return visitor.visitKe();
+            case HK:
+                return visitor.visitHk();
             case GT:
                 return visitor.visitGt();
             case PH:
                 return visitor.visitPh();
+            case JP:
+                return visitor.visitJp();
+            case AE:
+                return visitor.visitAe();
             case CL:
                 return visitor.visitCl();
+            case ID:
+                return visitor.visitId();
+            case TR:
+                return visitor.visitTr();
             case HN:
                 return visitor.visitHn();
             case UK:
                 return visitor.visitUk();
             case NG:
                 return visitor.visitNg();
+            case PK:
+                return visitor.visitPk();
+            case SG:
+                return visitor.visitSg();
             case DO:
                 return visitor.visitDo();
             case CO:
                 return visitor.visitCo();
+            case BD:
+                return visitor.visitBd();
             case EU:
                 return visitor.visitEu();
             case CR:
                 return visitor.visitCr();
+            case IL:
+                return visitor.visitIl();
             case EC:
                 return visitor.visitEc();
+            case GH:
+                return visitor.visitGh();
+            case RW:
+                return visitor.visitRw();
             case MX:
                 return visitor.visitMx();
             case AR:
                 return visitor.visitAr();
+            case LK:
+                return visitor.visitLk();
+            case IN:
+                return visitor.visitIn();
             case ZA:
                 return visitor.visitZa();
+            case VN:
+                return visitor.visitVn();
             case CA:
                 return visitor.visitCa();
             case MY:
                 return visitor.visitMy();
+            case NP:
+                return visitor.visitNp();
+            case TH:
+                return visitor.visitTh();
             case AU:
                 return visitor.visitAu();
             case UY:
@@ -148,42 +216,76 @@ public final class AccountFeeRegion {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static AccountFeeRegion valueOf(String value) {
         switch (value) {
+            case "ug":
+                return UG;
             case "br":
                 return BR;
             case "ke":
                 return KE;
+            case "hk":
+                return HK;
             case "gt":
                 return GT;
             case "ph":
                 return PH;
+            case "jp":
+                return JP;
+            case "ae":
+                return AE;
             case "cl":
                 return CL;
+            case "id":
+                return ID;
+            case "tr":
+                return TR;
             case "hn":
                 return HN;
             case "uk":
                 return UK;
             case "ng":
                 return NG;
+            case "pk":
+                return PK;
+            case "sg":
+                return SG;
             case "do":
                 return DO;
             case "co":
                 return CO;
+            case "bd":
+                return BD;
             case "eu":
                 return EU;
             case "cr":
                 return CR;
+            case "il":
+                return IL;
             case "ec":
                 return EC;
+            case "gh":
+                return GH;
+            case "rw":
+                return RW;
             case "mx":
                 return MX;
             case "ar":
                 return AR;
+            case "lk":
+                return LK;
+            case "in":
+                return IN;
             case "za":
                 return ZA;
+            case "vn":
+                return VN;
             case "ca":
                 return CA;
             case "my":
                 return MY;
+            case "np":
+                return NP;
+            case "th":
+                return TH;
             case "au":
                 return AU;
             case "uy":
@@ -254,6 +356,40 @@ public final class AccountFeeRegion {
 
         ZA,
 
+        IN,
+
+        ID,
+
+        PK,
+
+        AE,
+
+        HK,
+
+        NP,
+
+        TR,
+
+        BD,
+
+        VN,
+
+        GH,
+
+        UG,
+
+        RW,
+
+        TH,
+
+        JP,
+
+        SG,
+
+        IL,
+
+        LK,
+
         UNKNOWN
     }
 
@@ -307,6 +443,40 @@ public final class AccountFeeRegion {
         T visitBo();
 
         T visitZa();
+
+        T visitIn();
+
+        T visitId();
+
+        T visitPk();
+
+        T visitAe();
+
+        T visitHk();
+
+        T visitNp();
+
+        T visitTr();
+
+        T visitBd();
+
+        T visitVn();
+
+        T visitGh();
+
+        T visitUg();
+
+        T visitRw();
+
+        T visitTh();
+
+        T visitJp();
+
+        T visitSg();
+
+        T visitIl();
+
+        T visitLk();
 
         T visitUnknown(String unknownType);
     }
