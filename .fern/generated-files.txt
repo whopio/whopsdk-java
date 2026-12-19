@@ -4197,6 +4197,7 @@ src/main/java/com/whop/api/types/FinancingAccessChangeObject.java
 src/main/java/com/whop/api/types/FinancingAccessChangeProvider.java
 src/main/java/com/whop/api/types/FinancingAccessChangeReason.java
 src/main/java/com/whop/api/types/FinancingApplication.java
+src/main/java/com/whop/api/types/FinancingApplicationAlsoAppliedForItem.java
 src/main/java/com/whop/api/types/FinancingApplicationStatus.java
 src/main/java/com/whop/api/types/FinancingProvider.java
 src/main/java/com/whop/api/types/FinancingProviderAction.java

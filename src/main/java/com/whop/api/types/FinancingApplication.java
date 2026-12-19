@@ -27,6 +27,8 @@ import org.jetbrains.annotations.NotNull;
 public final class FinancingApplication {
     private final String accountId;
 
+    private final Optional<List<FinancingApplicationAlsoAppliedForItem>> alsoAppliedFor;
+
     private final String createdAt;
 
     private final Optional<String> feedback;
@@ -45,6 +47,7 @@ public final class FinancingApplication {
 
     private FinancingApplication(
             String accountId,
+            Optional<List<FinancingApplicationAlsoAppliedForItem>> alsoAppliedFor,
             String createdAt,
             Optional<String> feedback,
             String id,
@@ -54,6 +57,7 @@ public final class FinancingApplication {
             String updatedAt,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
+        this.alsoAppliedFor = alsoAppliedFor;
         this.createdAt = createdAt;
         this.feedback = feedback;
         this.id = id;
@@ -70,6 +74,11 @@ public final class FinancingApplication {
     @JsonProperty("account_id")
     public String getAccountId() {
         return accountId;
+    }
+
+    @JsonProperty("also_applied_for")
+    public Optional<List<FinancingApplicationAlsoAppliedForItem>> getAlsoAppliedFor() {
+        return alsoAppliedFor;
     }
 
     /**
@@ -147,6 +156,7 @@ public final class FinancingApplication {
 
     private boolean equalTo(FinancingApplication other) {
         return accountId.equals(other.accountId)
+                && alsoAppliedFor.equals(other.alsoAppliedFor)
                 && createdAt.equals(other.createdAt)
                 && feedback.equals(other.feedback)
                 && id.equals(other.id)
@@ -160,6 +170,7 @@ public final class FinancingApplication {
     public int hashCode() {
         return Objects.hash(
                 this.accountId,
+                this.alsoAppliedFor,
                 this.createdAt,
                 this.feedback,
                 this.id,
@@ -222,6 +233,10 @@ public final class FinancingApplication {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+        _FinalStage alsoAppliedFor(Optional<List<FinancingApplicationAlsoAppliedForItem>> alsoAppliedFor);
+
+        _FinalStage alsoAppliedFor(List<FinancingApplicationAlsoAppliedForItem> alsoAppliedFor);
+
         /**
          * <p>Public review feedback when more information is requested or the application is denied. Internal notes are never included.</p>
          */
@@ -262,6 +277,8 @@ public final class FinancingApplication {
 
         private Optional<String> feedback = Optional.empty();
 
+        private Optional<List<FinancingApplicationAlsoAppliedForItem>> alsoAppliedFor = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -269,6 +286,7 @@ public final class FinancingApplication {
         @java.lang.Override
         public Builder from(FinancingApplication other) {
             accountId(other.getAccountId());
+            alsoAppliedFor(other.getAlsoAppliedFor());
             createdAt(other.getCreatedAt());
             feedback(other.getFeedback());
             id(other.getId());
@@ -404,14 +422,37 @@ public final class FinancingApplication {
         }
 
         @java.lang.Override
+        public _FinalStage alsoAppliedFor(List<FinancingApplicationAlsoAppliedForItem> alsoAppliedFor) {
+            this.alsoAppliedFor = Optional.ofNullable(alsoAppliedFor);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "also_applied_for", nulls = Nulls.SKIP)
+        public _FinalStage alsoAppliedFor(Optional<List<FinancingApplicationAlsoAppliedForItem>> alsoAppliedFor) {
+            this.alsoAppliedFor = alsoAppliedFor;
+            return this;
+        }
+
+        @java.lang.Override
         public FinancingApplication build() {
             return new FinancingApplication(
-                    accountId, createdAt, feedback, id, requirements, status, terms, updatedAt, additionalProperties);
+                    accountId,
+                    alsoAppliedFor,
+                    createdAt,
+                    feedback,
+                    id,
+                    requirements,
+                    status,
+                    terms,
+                    updatedAt,
+                    additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_id")
+                    || key.equalsIgnoreCase("also_applied_for")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("feedback")
                     || key.equalsIgnoreCase("id")

@@ -57,7 +57,7 @@ public final class UpdateFinancingApplicationsRequestAnswersItem {
     }
 
     /**
-     * @return Price answer, such as <code>max_product_price</code>. <code>null</code> clears the price.
+     * @return Price answer, such as <code>max_product_price</code>. At least 2,500 USD, or the same in another currency. <code>null</code> clears the price.
      */
     @JsonIgnore
     public Optional<UpdateFinancingApplicationsRequestAnswersItemMoney> getMoney() {
@@ -146,7 +146,7 @@ public final class UpdateFinancingApplicationsRequestAnswersItem {
         _FinalStage fileIds(List<String> fileIds);
 
         /**
-         * <p>Price answer, such as <code>max_product_price</code>. <code>null</code> clears the price.</p>
+         * <p>Price answer, such as <code>max_product_price</code>. At least 2,500 USD, or the same in another currency. <code>null</code> clears the price.</p>
          */
         _FinalStage money(Optional<UpdateFinancingApplicationsRequestAnswersItemMoney> money);
 
@@ -217,7 +217,7 @@ public final class UpdateFinancingApplicationsRequestAnswersItem {
         }
 
         /**
-         * <p>Price answer, such as <code>max_product_price</code>. <code>null</code> clears the price.</p>
+         * <p>Price answer, such as <code>max_product_price</code>. At least 2,500 USD, or the same in another currency. <code>null</code> clears the price.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -233,7 +233,7 @@ public final class UpdateFinancingApplicationsRequestAnswersItem {
         }
 
         /**
-         * <p>Price answer, such as <code>max_product_price</code>. <code>null</code> clears the price.</p>
+         * <p>Price answer, such as <code>max_product_price</code>. At least 2,500 USD, or the same in another currency. <code>null</code> clears the price.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -243,7 +243,7 @@ public final class UpdateFinancingApplicationsRequestAnswersItem {
         }
 
         /**
-         * <p>Price answer, such as <code>max_product_price</code>. <code>null</code> clears the price.</p>
+         * <p>Price answer, such as <code>max_product_price</code>. At least 2,500 USD, or the same in another currency. <code>null</code> clears the price.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "money", nulls = Nulls.SKIP)
