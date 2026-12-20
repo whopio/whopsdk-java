@@ -31,6 +31,12 @@ import java.util.Optional;
 public final class ListMembersRequest {
     private final Optional<List<String>> userIds;
 
+    private final Optional<List<String>> countries;
+
+    private final Optional<List<String>> states;
+
+    private final Optional<List<String>> cities;
+
     private final Optional<List<ListMembersRequestMostRecentActionsItem>> mostRecentActions;
 
     private final Optional<List<String>> productIds;
@@ -46,6 +52,16 @@ public final class ListMembersRequest {
     private final Optional<ListMembersRequestAccessLevel> accessLevel;
 
     private final Optional<ListMembersRequestStatus> status;
+
+    private final Optional<String> timeZone;
+
+    private final Optional<String> locale;
+
+    private final Optional<Double> usdTotalSpent;
+
+    private final Optional<Double> usdTotalSpentMin;
+
+    private final Optional<Double> usdTotalSpentMax;
 
     private final Optional<ListMembersRequestMembershipStatus> membershipStatus;
 
@@ -81,6 +97,9 @@ public final class ListMembersRequest {
 
     private ListMembersRequest(
             Optional<List<String>> userIds,
+            Optional<List<String>> countries,
+            Optional<List<String>> states,
+            Optional<List<String>> cities,
             Optional<List<ListMembersRequestMostRecentActionsItem>> mostRecentActions,
             Optional<List<String>> productIds,
             Optional<List<String>> variantIds,
@@ -89,6 +108,11 @@ public final class ListMembersRequest {
             Optional<String> accountId,
             Optional<ListMembersRequestAccessLevel> accessLevel,
             Optional<ListMembersRequestStatus> status,
+            Optional<String> timeZone,
+            Optional<String> locale,
+            Optional<Double> usdTotalSpent,
+            Optional<Double> usdTotalSpentMin,
+            Optional<Double> usdTotalSpentMax,
             Optional<ListMembersRequestMembershipStatus> membershipStatus,
             Optional<String> affiliateId,
             Optional<String> metadata,
@@ -106,6 +130,9 @@ public final class ListMembersRequest {
             Optional<Boolean> includeTotalCount,
             Map<String, Object> additionalProperties) {
         this.userIds = userIds;
+        this.countries = countries;
+        this.states = states;
+        this.cities = cities;
         this.mostRecentActions = mostRecentActions;
         this.productIds = productIds;
         this.variantIds = variantIds;
@@ -114,6 +141,11 @@ public final class ListMembersRequest {
         this.accountId = accountId;
         this.accessLevel = accessLevel;
         this.status = status;
+        this.timeZone = timeZone;
+        this.locale = locale;
+        this.usdTotalSpent = usdTotalSpent;
+        this.usdTotalSpentMin = usdTotalSpentMin;
+        this.usdTotalSpentMax = usdTotalSpentMax;
         this.membershipStatus = membershipStatus;
         this.affiliateId = affiliateId;
         this.metadata = metadata;
@@ -138,6 +170,30 @@ public final class ListMembersRequest {
     @JsonProperty("user_ids")
     public Optional<List<String>> getUserIds() {
         return userIds;
+    }
+
+    /**
+     * @return Match any of these ISO 3166-1 alpha-2 country codes. For example, <code>countries=CR&amp;countries=MX</code> matches Costa Rica or Mexico.
+     */
+    @JsonProperty("countries")
+    public Optional<List<String>> getCountries() {
+        return countries;
+    }
+
+    /**
+     * @return Match any of these state or region codes. Use <code>countries</code> to narrow the match.
+     */
+    @JsonProperty("states")
+    public Optional<List<String>> getStates() {
+        return states;
+    }
+
+    /**
+     * @return Match any of these full city names. Repeat <code>cities</code> for multiple names. Commas are part of the name. Use <code>countries</code> and <code>states</code> to distinguish cities with the same name.
+     */
+    @JsonProperty("cities")
+    public Optional<List<String>> getCities() {
+        return cities;
     }
 
     /**
@@ -202,6 +258,46 @@ public final class ListMembersRequest {
     @JsonProperty("status")
     public Optional<ListMembersRequestStatus> getStatus() {
         return status;
+    }
+
+    /**
+     * @return Match the user's stored IANA time zone, such as <code>America/Costa_Rica</code>.
+     */
+    @JsonProperty("time_zone")
+    public Optional<String> getTimeZone() {
+        return timeZone;
+    }
+
+    /**
+     * @return Match the user's saved Whop language code, such as <code>es</code> for Spanish.
+     */
+    @JsonProperty("locale")
+    public Optional<String> getLocale() {
+        return locale;
+    }
+
+    /**
+     * @return Exact USD total spent on this account, with up to two decimal places. Use <code>0</code> for zero spend. Omit both spending bounds.
+     */
+    @JsonProperty("usd_total_spent")
+    public Optional<Double> getUsdTotalSpent() {
+        return usdTotalSpent;
+    }
+
+    /**
+     * @return Minimum USD total spent on this account, inclusive, with up to two decimal places. Omit <code>usd_total_spent</code>.
+     */
+    @JsonProperty("usd_total_spent_min")
+    public Optional<Double> getUsdTotalSpentMin() {
+        return usdTotalSpentMin;
+    }
+
+    /**
+     * @return Maximum USD total spent on this account, inclusive, with up to two decimal places. Omit <code>usd_total_spent</code>.
+     */
+    @JsonProperty("usd_total_spent_max")
+    public Optional<Double> getUsdTotalSpentMax() {
+        return usdTotalSpentMax;
     }
 
     /**
@@ -337,6 +433,9 @@ public final class ListMembersRequest {
 
     private boolean equalTo(ListMembersRequest other) {
         return userIds.equals(other.userIds)
+                && countries.equals(other.countries)
+                && states.equals(other.states)
+                && cities.equals(other.cities)
                 && mostRecentActions.equals(other.mostRecentActions)
                 && productIds.equals(other.productIds)
                 && variantIds.equals(other.variantIds)
@@ -345,6 +444,11 @@ public final class ListMembersRequest {
                 && accountId.equals(other.accountId)
                 && accessLevel.equals(other.accessLevel)
                 && status.equals(other.status)
+                && timeZone.equals(other.timeZone)
+                && locale.equals(other.locale)
+                && usdTotalSpent.equals(other.usdTotalSpent)
+                && usdTotalSpentMin.equals(other.usdTotalSpentMin)
+                && usdTotalSpentMax.equals(other.usdTotalSpentMax)
                 && membershipStatus.equals(other.membershipStatus)
                 && affiliateId.equals(other.affiliateId)
                 && metadata.equals(other.metadata)
@@ -366,6 +470,9 @@ public final class ListMembersRequest {
     public int hashCode() {
         return Objects.hash(
                 this.userIds,
+                this.countries,
+                this.states,
+                this.cities,
                 this.mostRecentActions,
                 this.productIds,
                 this.variantIds,
@@ -374,6 +481,11 @@ public final class ListMembersRequest {
                 this.accountId,
                 this.accessLevel,
                 this.status,
+                this.timeZone,
+                this.locale,
+                this.usdTotalSpent,
+                this.usdTotalSpentMin,
+                this.usdTotalSpentMax,
                 this.membershipStatus,
                 this.affiliateId,
                 this.metadata,
@@ -404,6 +516,12 @@ public final class ListMembersRequest {
     public static final class Builder {
         private Optional<List<String>> userIds = Optional.empty();
 
+        private Optional<List<String>> countries = Optional.empty();
+
+        private Optional<List<String>> states = Optional.empty();
+
+        private Optional<List<String>> cities = Optional.empty();
+
         private Optional<List<ListMembersRequestMostRecentActionsItem>> mostRecentActions = Optional.empty();
 
         private Optional<List<String>> productIds = Optional.empty();
@@ -419,6 +537,16 @@ public final class ListMembersRequest {
         private Optional<ListMembersRequestAccessLevel> accessLevel = Optional.empty();
 
         private Optional<ListMembersRequestStatus> status = Optional.empty();
+
+        private Optional<String> timeZone = Optional.empty();
+
+        private Optional<String> locale = Optional.empty();
+
+        private Optional<Double> usdTotalSpent = Optional.empty();
+
+        private Optional<Double> usdTotalSpentMin = Optional.empty();
+
+        private Optional<Double> usdTotalSpentMax = Optional.empty();
 
         private Optional<ListMembersRequestMembershipStatus> membershipStatus = Optional.empty();
 
@@ -456,6 +584,9 @@ public final class ListMembersRequest {
 
         public Builder from(ListMembersRequest other) {
             userIds(other.getUserIds());
+            countries(other.getCountries());
+            states(other.getStates());
+            cities(other.getCities());
             mostRecentActions(other.getMostRecentActions());
             productIds(other.getProductIds());
             variantIds(other.getVariantIds());
@@ -464,6 +595,11 @@ public final class ListMembersRequest {
             accountId(other.getAccountId());
             accessLevel(other.getAccessLevel());
             status(other.getStatus());
+            timeZone(other.getTimeZone());
+            locale(other.getLocale());
+            usdTotalSpent(other.getUsdTotalSpent());
+            usdTotalSpentMin(other.getUsdTotalSpentMin());
+            usdTotalSpentMax(other.getUsdTotalSpentMax());
             membershipStatus(other.getMembershipStatus());
             affiliateId(other.getAffiliateId());
             metadata(other.getMetadata());
@@ -498,6 +634,63 @@ public final class ListMembersRequest {
 
         public Builder userIds(String userIds) {
             this.userIds = Optional.of(Collections.singletonList(userIds));
+            return this;
+        }
+
+        /**
+         * <p>Match any of these ISO 3166-1 alpha-2 country codes. For example, <code>countries=CR&amp;countries=MX</code> matches Costa Rica or Mexico.</p>
+         */
+        @JsonSetter(value = "countries", nulls = Nulls.SKIP)
+        public Builder countries(Optional<List<String>> countries) {
+            this.countries = countries;
+            return this;
+        }
+
+        public Builder countries(List<String> countries) {
+            this.countries = Optional.ofNullable(countries);
+            return this;
+        }
+
+        public Builder countries(String countries) {
+            this.countries = Optional.of(Collections.singletonList(countries));
+            return this;
+        }
+
+        /**
+         * <p>Match any of these state or region codes. Use <code>countries</code> to narrow the match.</p>
+         */
+        @JsonSetter(value = "states", nulls = Nulls.SKIP)
+        public Builder states(Optional<List<String>> states) {
+            this.states = states;
+            return this;
+        }
+
+        public Builder states(List<String> states) {
+            this.states = Optional.ofNullable(states);
+            return this;
+        }
+
+        public Builder states(String states) {
+            this.states = Optional.of(Collections.singletonList(states));
+            return this;
+        }
+
+        /**
+         * <p>Match any of these full city names. Repeat <code>cities</code> for multiple names. Commas are part of the name. Use <code>countries</code> and <code>states</code> to distinguish cities with the same name.</p>
+         */
+        @JsonSetter(value = "cities", nulls = Nulls.SKIP)
+        public Builder cities(Optional<List<String>> cities) {
+            this.cities = cities;
+            return this;
+        }
+
+        public Builder cities(List<String> cities) {
+            this.cities = Optional.ofNullable(cities);
+            return this;
+        }
+
+        public Builder cities(String cities) {
+            this.cities = Optional.of(Collections.singletonList(cities));
             return this;
         }
 
@@ -635,6 +828,76 @@ public final class ListMembersRequest {
 
         public Builder status(ListMembersRequestStatus status) {
             this.status = Optional.ofNullable(status);
+            return this;
+        }
+
+        /**
+         * <p>Match the user's stored IANA time zone, such as <code>America/Costa_Rica</code>.</p>
+         */
+        @JsonSetter(value = "time_zone", nulls = Nulls.SKIP)
+        public Builder timeZone(Optional<String> timeZone) {
+            this.timeZone = timeZone;
+            return this;
+        }
+
+        public Builder timeZone(String timeZone) {
+            this.timeZone = Optional.ofNullable(timeZone);
+            return this;
+        }
+
+        /**
+         * <p>Match the user's saved Whop language code, such as <code>es</code> for Spanish.</p>
+         */
+        @JsonSetter(value = "locale", nulls = Nulls.SKIP)
+        public Builder locale(Optional<String> locale) {
+            this.locale = locale;
+            return this;
+        }
+
+        public Builder locale(String locale) {
+            this.locale = Optional.ofNullable(locale);
+            return this;
+        }
+
+        /**
+         * <p>Exact USD total spent on this account, with up to two decimal places. Use <code>0</code> for zero spend. Omit both spending bounds.</p>
+         */
+        @JsonSetter(value = "usd_total_spent", nulls = Nulls.SKIP)
+        public Builder usdTotalSpent(Optional<Double> usdTotalSpent) {
+            this.usdTotalSpent = usdTotalSpent;
+            return this;
+        }
+
+        public Builder usdTotalSpent(Double usdTotalSpent) {
+            this.usdTotalSpent = Optional.ofNullable(usdTotalSpent);
+            return this;
+        }
+
+        /**
+         * <p>Minimum USD total spent on this account, inclusive, with up to two decimal places. Omit <code>usd_total_spent</code>.</p>
+         */
+        @JsonSetter(value = "usd_total_spent_min", nulls = Nulls.SKIP)
+        public Builder usdTotalSpentMin(Optional<Double> usdTotalSpentMin) {
+            this.usdTotalSpentMin = usdTotalSpentMin;
+            return this;
+        }
+
+        public Builder usdTotalSpentMin(Double usdTotalSpentMin) {
+            this.usdTotalSpentMin = Optional.ofNullable(usdTotalSpentMin);
+            return this;
+        }
+
+        /**
+         * <p>Maximum USD total spent on this account, inclusive, with up to two decimal places. Omit <code>usd_total_spent</code>.</p>
+         */
+        @JsonSetter(value = "usd_total_spent_max", nulls = Nulls.SKIP)
+        public Builder usdTotalSpentMax(Optional<Double> usdTotalSpentMax) {
+            this.usdTotalSpentMax = usdTotalSpentMax;
+            return this;
+        }
+
+        public Builder usdTotalSpentMax(Double usdTotalSpentMax) {
+            this.usdTotalSpentMax = Optional.ofNullable(usdTotalSpentMax);
             return this;
         }
 
@@ -851,6 +1114,9 @@ public final class ListMembersRequest {
         public ListMembersRequest build() {
             return new ListMembersRequest(
                     userIds,
+                    countries,
+                    states,
+                    cities,
                     mostRecentActions,
                     productIds,
                     variantIds,
@@ -859,6 +1125,11 @@ public final class ListMembersRequest {
                     accountId,
                     accessLevel,
                     status,
+                    timeZone,
+                    locale,
+                    usdTotalSpent,
+                    usdTotalSpentMin,
+                    usdTotalSpentMax,
                     membershipStatus,
                     affiliateId,
                     metadata,
@@ -880,6 +1151,9 @@ public final class ListMembersRequest {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("user_ids")
+                    || key.equalsIgnoreCase("countries")
+                    || key.equalsIgnoreCase("states")
+                    || key.equalsIgnoreCase("cities")
                     || key.equalsIgnoreCase("most_recent_actions")
                     || key.equalsIgnoreCase("product_ids")
                     || key.equalsIgnoreCase("variant_ids")
@@ -888,6 +1162,11 @@ public final class ListMembersRequest {
                     || key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("access_level")
                     || key.equalsIgnoreCase("status")
+                    || key.equalsIgnoreCase("time_zone")
+                    || key.equalsIgnoreCase("locale")
+                    || key.equalsIgnoreCase("usd_total_spent")
+                    || key.equalsIgnoreCase("usd_total_spent_min")
+                    || key.equalsIgnoreCase("usd_total_spent_max")
                     || key.equalsIgnoreCase("membership_status")
                     || key.equalsIgnoreCase("affiliate_id")
                     || key.equalsIgnoreCase("metadata")

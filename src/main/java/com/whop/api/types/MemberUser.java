@@ -34,11 +34,15 @@ public final class MemberUser {
 
     private final String id;
 
+    private final Optional<String> locale;
+
     private final Optional<String> name;
 
     private final UserProfilePicture profilePicture;
 
     private final Optional<String> state;
+
+    private final Optional<String> timeZone;
 
     private final String username;
 
@@ -49,18 +53,22 @@ public final class MemberUser {
             Optional<String> city,
             Optional<String> country,
             String id,
+            Optional<String> locale,
             Optional<String> name,
             UserProfilePicture profilePicture,
             Optional<String> state,
+            Optional<String> timeZone,
             String username,
             Map<String, Object> additionalProperties) {
         this.badges = badges;
         this.city = city;
         this.country = country;
         this.id = id;
+        this.locale = locale;
         this.name = name;
         this.profilePicture = profilePicture;
         this.state = state;
+        this.timeZone = timeZone;
         this.username = username;
         this.additionalProperties = additionalProperties;
     }
@@ -101,6 +109,17 @@ public final class MemberUser {
     }
 
     /**
+     * @return The user's saved Whop language code, such as <code>es</code>. <code>null</code> when unset. Omitted in webhooks and without <code>member:basic:read</code> on the account.
+     */
+    @JsonIgnore
+    public Optional<String> getLocale() {
+        if (locale == null) {
+            return Optional.empty();
+        }
+        return locale;
+    }
+
+    /**
      * @return Display name.
      */
     @JsonIgnore
@@ -131,6 +150,17 @@ public final class MemberUser {
     }
 
     /**
+     * @return The user's IP-based IANA time zone, such as <code>America/Costa_Rica</code>. <code>null</code> when unknown or the user hides their location. Omitted in webhooks and without <code>member:basic:read</code> on the account.
+     */
+    @JsonIgnore
+    public Optional<String> getTimeZone() {
+        if (timeZone == null) {
+            return Optional.empty();
+        }
+        return timeZone;
+    }
+
+    /**
      * @return Public username.
      */
     @JsonProperty("username")
@@ -151,6 +181,12 @@ public final class MemberUser {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("locale")
+    private Optional<String> _getLocale() {
+        return locale;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("name")
     private Optional<String> _getName() {
         return name;
@@ -160,6 +196,12 @@ public final class MemberUser {
     @JsonProperty("state")
     private Optional<String> _getState() {
         return state;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("time_zone")
+    private Optional<String> _getTimeZone() {
+        return timeZone;
     }
 
     @java.lang.Override
@@ -178,9 +220,11 @@ public final class MemberUser {
                 && city.equals(other.city)
                 && country.equals(other.country)
                 && id.equals(other.id)
+                && locale.equals(other.locale)
                 && name.equals(other.name)
                 && profilePicture.equals(other.profilePicture)
                 && state.equals(other.state)
+                && timeZone.equals(other.timeZone)
                 && username.equals(other.username);
     }
 
@@ -191,9 +235,11 @@ public final class MemberUser {
                 this.city,
                 this.country,
                 this.id,
+                this.locale,
                 this.name,
                 this.profilePicture,
                 this.state,
+                this.timeZone,
                 this.username);
     }
 
@@ -261,6 +307,15 @@ public final class MemberUser {
         _FinalStage country(Nullable<String> country);
 
         /**
+         * <p>The user's saved Whop language code, such as <code>es</code>. <code>null</code> when unset. Omitted in webhooks and without <code>member:basic:read</code> on the account.</p>
+         */
+        _FinalStage locale(Optional<String> locale);
+
+        _FinalStage locale(String locale);
+
+        _FinalStage locale(Nullable<String> locale);
+
+        /**
          * <p>Display name.</p>
          */
         _FinalStage name(Optional<String> name);
@@ -277,6 +332,15 @@ public final class MemberUser {
         _FinalStage state(String state);
 
         _FinalStage state(Nullable<String> state);
+
+        /**
+         * <p>The user's IP-based IANA time zone, such as <code>America/Costa_Rica</code>. <code>null</code> when unknown or the user hides their location. Omitted in webhooks and without <code>member:basic:read</code> on the account.</p>
+         */
+        _FinalStage timeZone(Optional<String> timeZone);
+
+        _FinalStage timeZone(String timeZone);
+
+        _FinalStage timeZone(Nullable<String> timeZone);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -287,9 +351,13 @@ public final class MemberUser {
 
         private String username;
 
+        private Optional<String> timeZone = Optional.empty();
+
         private Optional<String> state = Optional.empty();
 
         private Optional<String> name = Optional.empty();
+
+        private Optional<String> locale = Optional.empty();
 
         private Optional<String> country = Optional.empty();
 
@@ -307,9 +375,11 @@ public final class MemberUser {
             city(other.getCity());
             country(other.getCountry());
             id(other.getId());
+            locale(other.getLocale());
             name(other.getName());
             profilePicture(other.getProfilePicture());
             state(other.getState());
+            timeZone(other.getTimeZone());
             username(other.getUsername());
             return this;
         }
@@ -344,6 +414,42 @@ public final class MemberUser {
         @JsonSetter("username")
         public _FinalStage username(@NotNull String username) {
             this.username = Objects.requireNonNull(username, "username must not be null");
+            return this;
+        }
+
+        /**
+         * <p>The user's IP-based IANA time zone, such as <code>America/Costa_Rica</code>. <code>null</code> when unknown or the user hides their location. Omitted in webhooks and without <code>member:basic:read</code> on the account.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage timeZone(Nullable<String> timeZone) {
+            if (timeZone.isNull()) {
+                this.timeZone = null;
+            } else if (timeZone.isEmpty()) {
+                this.timeZone = Optional.empty();
+            } else {
+                this.timeZone = Optional.of(timeZone.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The user's IP-based IANA time zone, such as <code>America/Costa_Rica</code>. <code>null</code> when unknown or the user hides their location. Omitted in webhooks and without <code>member:basic:read</code> on the account.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage timeZone(String timeZone) {
+            this.timeZone = Optional.ofNullable(timeZone);
+            return this;
+        }
+
+        /**
+         * <p>The user's IP-based IANA time zone, such as <code>America/Costa_Rica</code>. <code>null</code> when unknown or the user hides their location. Omitted in webhooks and without <code>member:basic:read</code> on the account.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "time_zone", nulls = Nulls.SKIP)
+        public _FinalStage timeZone(Optional<String> timeZone) {
+            this.timeZone = timeZone;
             return this;
         }
 
@@ -416,6 +522,42 @@ public final class MemberUser {
         @JsonSetter(value = "name", nulls = Nulls.SKIP)
         public _FinalStage name(Optional<String> name) {
             this.name = name;
+            return this;
+        }
+
+        /**
+         * <p>The user's saved Whop language code, such as <code>es</code>. <code>null</code> when unset. Omitted in webhooks and without <code>member:basic:read</code> on the account.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage locale(Nullable<String> locale) {
+            if (locale.isNull()) {
+                this.locale = null;
+            } else if (locale.isEmpty()) {
+                this.locale = Optional.empty();
+            } else {
+                this.locale = Optional.of(locale.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The user's saved Whop language code, such as <code>es</code>. <code>null</code> when unset. Omitted in webhooks and without <code>member:basic:read</code> on the account.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage locale(String locale) {
+            this.locale = Optional.ofNullable(locale);
+            return this;
+        }
+
+        /**
+         * <p>The user's saved Whop language code, such as <code>es</code>. <code>null</code> when unset. Omitted in webhooks and without <code>member:basic:read</code> on the account.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "locale", nulls = Nulls.SKIP)
+        public _FinalStage locale(Optional<String> locale) {
+            this.locale = locale;
             return this;
         }
 
@@ -518,7 +660,17 @@ public final class MemberUser {
         @java.lang.Override
         public MemberUser build() {
             return new MemberUser(
-                    badges, city, country, id, name, profilePicture, state, username, additionalProperties);
+                    badges,
+                    city,
+                    country,
+                    id,
+                    locale,
+                    name,
+                    profilePicture,
+                    state,
+                    timeZone,
+                    username,
+                    additionalProperties);
         }
 
         @JsonAnySetter
@@ -527,9 +679,11 @@ public final class MemberUser {
                     || key.equalsIgnoreCase("city")
                     || key.equalsIgnoreCase("country")
                     || key.equalsIgnoreCase("id")
+                    || key.equalsIgnoreCase("locale")
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("profile_picture")
                     || key.equalsIgnoreCase("state")
+                    || key.equalsIgnoreCase("time_zone")
                     || key.equalsIgnoreCase("username")) {
                 return;
             }

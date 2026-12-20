@@ -54,28 +54,28 @@ public class AsyncRawMembersClient {
     }
 
     /**
-     * Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+     * Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Member>>> list() {
         return list(ListMembersRequest.builder().build());
     }
 
     /**
-     * Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+     * Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Member>>> list(RequestOptions requestOptions) {
         return list(ListMembersRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+     * Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Member>>> list(ListMembersRequest request) {
         return list(request, null);
     }
 
     /**
-     * Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+     * Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Member>>> list(
             ListMembersRequest request, RequestOptions requestOptions) {
@@ -93,6 +93,32 @@ public class AsyncRawMembersClient {
         if (request.getStatus().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "status", request.getStatus().get(), false);
+        }
+        if (request.getTimeZone().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "time_zone", request.getTimeZone().get(), false);
+        }
+        if (request.getLocale().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "locale", request.getLocale().get(), false);
+        }
+        if (request.getUsdTotalSpent().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "usd_total_spent", request.getUsdTotalSpent().get(), false);
+        }
+        if (request.getUsdTotalSpentMin().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl,
+                    "usd_total_spent_min",
+                    request.getUsdTotalSpentMin().get(),
+                    false);
+        }
+        if (request.getUsdTotalSpentMax().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl,
+                    "usd_total_spent_max",
+                    request.getUsdTotalSpentMax().get(),
+                    false);
         }
         if (request.getMembershipStatus().isPresent()) {
             QueryStringMapper.addQueryParameter(
@@ -160,6 +186,18 @@ public class AsyncRawMembersClient {
         if (request.getUserIds().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "user_ids", request.getUserIds().get(), true);
+        }
+        if (request.getCountries().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "countries", request.getCountries().get(), true);
+        }
+        if (request.getStates().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "states", request.getStates().get(), true);
+        }
+        if (request.getCities().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "cities", request.getCities().get(), true);
         }
         if (request.getMostRecentActions().isPresent()) {
             QueryStringMapper.addQueryParameter(

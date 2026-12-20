@@ -45,7 +45,7 @@ public class AsyncMembersClient {
     }
 
     /**
-     * Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+     * Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
      */
     public CompletableFuture<SyncPagingIterable<Member>> list() {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Member>>> rawFuture = this.rawClient.list();
@@ -59,7 +59,7 @@ public class AsyncMembersClient {
     }
 
     /**
-     * Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+     * Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
      */
     public CompletableFuture<SyncPagingIterable<Member>> list(RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Member>>> rawFuture =
@@ -74,7 +74,7 @@ public class AsyncMembersClient {
     }
 
     /**
-     * Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+     * Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
      */
     public CompletableFuture<SyncPagingIterable<Member>> list(ListMembersRequest request) {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Member>>> rawFuture = this.rawClient.list(request);
@@ -88,7 +88,7 @@ public class AsyncMembersClient {
     }
 
     /**
-     * Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+     * Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
      */
     public CompletableFuture<SyncPagingIterable<Member>> list(
             ListMembersRequest request, RequestOptions requestOptions) {
