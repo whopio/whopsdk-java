@@ -102,6 +102,9 @@ public final class RecommendedActionType {
     public static final RecommendedActionType GENERATE_BLOG_POSTS =
             new RecommendedActionType(Value.GENERATE_BLOG_POSTS, "generate_blog_posts");
 
+    public static final RecommendedActionType CHANGE_AD_CONVERSION_EVENT =
+            new RecommendedActionType(Value.CHANGE_AD_CONVERSION_EVENT, "change_ad_conversion_event");
+
     public static final RecommendedActionType ADD_LEAD_CAPTURE =
             new RecommendedActionType(Value.ADD_LEAD_CAPTURE, "add_lead_capture");
 
@@ -229,6 +232,8 @@ public final class RecommendedActionType {
                 return visitor.visitCreateEmailAutomation();
             case GENERATE_BLOG_POSTS:
                 return visitor.visitGenerateBlogPosts();
+            case CHANGE_AD_CONVERSION_EVENT:
+                return visitor.visitChangeAdConversionEvent();
             case ADD_LEAD_CAPTURE:
                 return visitor.visitAddLeadCapture();
             case COLLECT_PAST_DUE_INVOICES:
@@ -322,6 +327,8 @@ public final class RecommendedActionType {
                 return CREATE_EMAIL_AUTOMATION;
             case "generate_blog_posts":
                 return GENERATE_BLOG_POSTS;
+            case "change_ad_conversion_event":
+                return CHANGE_AD_CONVERSION_EVENT;
             case "add_lead_capture":
                 return ADD_LEAD_CAPTURE;
             case "collect_past_due_invoices":
@@ -432,6 +439,8 @@ public final class RecommendedActionType {
 
         REFRESH_AD_CREATIVE,
 
+        CHANGE_AD_CONVERSION_EVENT,
+
         UNKNOWN
     }
 
@@ -519,6 +528,8 @@ public final class RecommendedActionType {
         T visitCreateAndLaunchAdCampaign();
 
         T visitRefreshAdCreative();
+
+        T visitChangeAdConversionEvent();
 
         T visitUnknown(String unknownType);
     }

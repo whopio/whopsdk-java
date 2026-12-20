@@ -44,6 +44,8 @@ public final class RecommendedActionPreview {
             return visitor.visit((RecommendedActionAdVideoPreview) this.value);
         } else if (this.type == 5) {
             return visitor.visit((RecommendedActionAutomationPreview) this.value);
+        } else if (this.type == 6) {
+            return visitor.visit((RecommendedActionAdConversionEventPreview) this.value);
         }
         throw new IllegalStateException("Failed to visit value. This should never happen.");
     }
@@ -92,6 +94,10 @@ public final class RecommendedActionPreview {
         return new RecommendedActionPreview(value, 5);
     }
 
+    public static RecommendedActionPreview of(RecommendedActionAdConversionEventPreview value) {
+        return new RecommendedActionPreview(value, 6);
+    }
+
     public interface Visitor<T> {
         T visit(RecommendedActionWebsitePreview value);
 
@@ -104,6 +110,8 @@ public final class RecommendedActionPreview {
         T visit(RecommendedActionAdVideoPreview value);
 
         T visit(RecommendedActionAutomationPreview value);
+
+        T visit(RecommendedActionAdConversionEventPreview value);
     }
 
     static final class Deserializer extends StdDeserializer<RecommendedActionPreview> {
@@ -163,6 +171,16 @@ public final class RecommendedActionPreview {
             if (value instanceof Map<?, ?> && ((Map<?, ?>) value).containsKey("automation_id")) {
                 try {
                     return of(ObjectMappers.JSON_MAPPER.convertValue(value, RecommendedActionAutomationPreview.class));
+                } catch (RuntimeException e) {
+                }
+            }
+            if (value instanceof Map<?, ?>
+                    && ((Map<?, ?>) value).containsKey("ad_group_id")
+                    && ((Map<?, ?>) value).containsKey("funnel")
+                    && ((Map<?, ?>) value).containsKey("previous_conversion_event")) {
+                try {
+                    return of(ObjectMappers.JSON_MAPPER.convertValue(
+                            value, RecommendedActionAdConversionEventPreview.class));
                 } catch (RuntimeException e) {
                 }
             }
