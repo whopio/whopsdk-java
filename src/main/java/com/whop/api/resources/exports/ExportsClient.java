@@ -57,14 +57,14 @@ public class ExportsClient {
     }
 
     /**
-     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>. Poll <code>GET /exports/:id</code> until <code>status</code> is <code>completed</code> or <code>failed</code>, then check <code>download_url</code>. The <code>tax_reports</code> resource is not available to all accounts yet.
+     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>. Poll <code>GET /exports/:id</code> until <code>status</code> is <code>completed</code> or <code>failed</code>, then check <code>download_url</code>.
      */
     public Export create(CreateExportsRequest request) {
         return this.rawClient.create(request).body();
     }
 
     /**
-     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>. Poll <code>GET /exports/:id</code> until <code>status</code> is <code>completed</code> or <code>failed</code>, then check <code>download_url</code>. The <code>tax_reports</code> resource is not available to all accounts yet.
+     * Starts an asynchronous export of a resource for an account. Returns the export in <code>pending</code>. Poll <code>GET /exports/:id</code> until <code>status</code> is <code>completed</code> or <code>failed</code>, then check <code>download_url</code>.
      */
     public Export create(CreateExportsRequest request, RequestOptions requestOptions) {
         return this.rawClient.create(request, requestOptions).body();
