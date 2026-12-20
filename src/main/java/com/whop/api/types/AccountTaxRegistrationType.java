@@ -6,347 +6,244 @@ package com.whop.api.types;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
-public final class AccountTaxIdentifierTaxIdType {
-    public static final AccountTaxIdentifierTaxIdType TW_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.TW_VAT, "tw_vat");
+public final class AccountTaxRegistrationType {
+    public static final AccountTaxRegistrationType TW_VAT = new AccountTaxRegistrationType(Value.TW_VAT, "tw_vat");
 
-    public static final AccountTaxIdentifierTaxIdType VE_RIF =
-            new AccountTaxIdentifierTaxIdType(Value.VE_RIF, "ve_rif");
+    public static final AccountTaxRegistrationType VE_RIF = new AccountTaxRegistrationType(Value.VE_RIF, "ve_rif");
 
-    public static final AccountTaxIdentifierTaxIdType KR_BRN =
-            new AccountTaxIdentifierTaxIdType(Value.KR_BRN, "kr_brn");
+    public static final AccountTaxRegistrationType KR_BRN = new AccountTaxRegistrationType(Value.KR_BRN, "kr_brn");
 
-    public static final AccountTaxIdentifierTaxIdType SN_NINEA =
-            new AccountTaxIdentifierTaxIdType(Value.SN_NINEA, "sn_ninea");
+    public static final AccountTaxRegistrationType SN_NINEA =
+            new AccountTaxRegistrationType(Value.SN_NINEA, "sn_ninea");
 
-    public static final AccountTaxIdentifierTaxIdType AU_ABN =
-            new AccountTaxIdentifierTaxIdType(Value.AU_ABN, "au_abn");
+    public static final AccountTaxRegistrationType AU_ABN = new AccountTaxRegistrationType(Value.AU_ABN, "au_abn");
 
-    public static final AccountTaxIdentifierTaxIdType MY_SST =
-            new AccountTaxIdentifierTaxIdType(Value.MY_SST, "my_sst");
+    public static final AccountTaxRegistrationType MY_SST = new AccountTaxRegistrationType(Value.MY_SST, "my_sst");
 
-    public static final AccountTaxIdentifierTaxIdType EU_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.EU_VAT, "eu_vat");
+    public static final AccountTaxRegistrationType EU_VAT = new AccountTaxRegistrationType(Value.EU_VAT, "eu_vat");
 
-    public static final AccountTaxIdentifierTaxIdType IN_GST =
-            new AccountTaxIdentifierTaxIdType(Value.IN_GST, "in_gst");
+    public static final AccountTaxRegistrationType IN_GST = new AccountTaxRegistrationType(Value.IN_GST, "in_gst");
 
-    public static final AccountTaxIdentifierTaxIdType CA_QST =
-            new AccountTaxIdentifierTaxIdType(Value.CA_QST, "ca_qst");
+    public static final AccountTaxRegistrationType CA_QST = new AccountTaxRegistrationType(Value.CA_QST, "ca_qst");
 
-    public static final AccountTaxIdentifierTaxIdType MA_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.MA_VAT, "ma_vat");
+    public static final AccountTaxRegistrationType MA_VAT = new AccountTaxRegistrationType(Value.MA_VAT, "ma_vat");
 
-    public static final AccountTaxIdentifierTaxIdType MK_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.MK_VAT, "mk_vat");
+    public static final AccountTaxRegistrationType MK_VAT = new AccountTaxRegistrationType(Value.MK_VAT, "mk_vat");
 
-    public static final AccountTaxIdentifierTaxIdType UA_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.UA_VAT, "ua_vat");
+    public static final AccountTaxRegistrationType UA_VAT = new AccountTaxRegistrationType(Value.UA_VAT, "ua_vat");
 
-    public static final AccountTaxIdentifierTaxIdType CN_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.CN_TIN, "cn_tin");
+    public static final AccountTaxRegistrationType CN_TIN = new AccountTaxRegistrationType(Value.CN_TIN, "cn_tin");
 
-    public static final AccountTaxIdentifierTaxIdType MX_RFC =
-            new AccountTaxIdentifierTaxIdType(Value.MX_RFC, "mx_rfc");
+    public static final AccountTaxRegistrationType MX_RFC = new AccountTaxRegistrationType(Value.MX_RFC, "mx_rfc");
 
-    public static final AccountTaxIdentifierTaxIdType BY_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.BY_TIN, "by_tin");
+    public static final AccountTaxRegistrationType BY_TIN = new AccountTaxRegistrationType(Value.BY_TIN, "by_tin");
 
-    public static final AccountTaxIdentifierTaxIdType CA_PST_BC =
-            new AccountTaxIdentifierTaxIdType(Value.CA_PST_BC, "ca_pst_bc");
+    public static final AccountTaxRegistrationType CA_PST_BC =
+            new AccountTaxRegistrationType(Value.CA_PST_BC, "ca_pst_bc");
 
-    public static final AccountTaxIdentifierTaxIdType ID_NPWP =
-            new AccountTaxIdentifierTaxIdType(Value.ID_NPWP, "id_npwp");
+    public static final AccountTaxRegistrationType ID_NPWP = new AccountTaxRegistrationType(Value.ID_NPWP, "id_npwp");
 
-    public static final AccountTaxIdentifierTaxIdType PH_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.PH_TIN, "ph_tin");
+    public static final AccountTaxRegistrationType PH_TIN = new AccountTaxRegistrationType(Value.PH_TIN, "ph_tin");
 
-    public static final AccountTaxIdentifierTaxIdType AE_TRN =
-            new AccountTaxIdentifierTaxIdType(Value.AE_TRN, "ae_trn");
+    public static final AccountTaxRegistrationType AE_TRN = new AccountTaxRegistrationType(Value.AE_TRN, "ae_trn");
 
-    public static final AccountTaxIdentifierTaxIdType EC_RUC =
-            new AccountTaxIdentifierTaxIdType(Value.EC_RUC, "ec_ruc");
+    public static final AccountTaxRegistrationType EC_RUC = new AccountTaxRegistrationType(Value.EC_RUC, "ec_ruc");
 
-    public static final AccountTaxIdentifierTaxIdType XI_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.XI_VAT, "xi_vat");
+    public static final AccountTaxRegistrationType XI_VAT = new AccountTaxRegistrationType(Value.XI_VAT, "xi_vat");
 
-    public static final AccountTaxIdentifierTaxIdType DE_STN =
-            new AccountTaxIdentifierTaxIdType(Value.DE_STN, "de_stn");
+    public static final AccountTaxRegistrationType DE_STN = new AccountTaxRegistrationType(Value.DE_STN, "de_stn");
 
-    public static final AccountTaxIdentifierTaxIdType US_EIN =
-            new AccountTaxIdentifierTaxIdType(Value.US_EIN, "us_ein");
+    public static final AccountTaxRegistrationType US_EIN = new AccountTaxRegistrationType(Value.US_EIN, "us_ein");
 
-    public static final AccountTaxIdentifierTaxIdType CM_NIU =
-            new AccountTaxIdentifierTaxIdType(Value.CM_NIU, "cm_niu");
+    public static final AccountTaxRegistrationType CM_NIU = new AccountTaxRegistrationType(Value.CM_NIU, "cm_niu");
 
-    public static final AccountTaxIdentifierTaxIdType ET_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.ET_TIN, "et_tin");
+    public static final AccountTaxRegistrationType ET_TIN = new AccountTaxRegistrationType(Value.ET_TIN, "et_tin");
 
-    public static final AccountTaxIdentifierTaxIdType IS_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.IS_VAT, "is_vat");
+    public static final AccountTaxRegistrationType IS_VAT = new AccountTaxRegistrationType(Value.IS_VAT, "is_vat");
 
-    public static final AccountTaxIdentifierTaxIdType MY_FRP =
-            new AccountTaxIdentifierTaxIdType(Value.MY_FRP, "my_frp");
+    public static final AccountTaxRegistrationType MY_FRP = new AccountTaxRegistrationType(Value.MY_FRP, "my_frp");
 
-    public static final AccountTaxIdentifierTaxIdType SG_UEN =
-            new AccountTaxIdentifierTaxIdType(Value.SG_UEN, "sg_uen");
+    public static final AccountTaxRegistrationType SG_UEN = new AccountTaxRegistrationType(Value.SG_UEN, "sg_uen");
 
-    public static final AccountTaxIdentifierTaxIdType HU_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.HU_TIN, "hu_tin");
+    public static final AccountTaxRegistrationType HU_TIN = new AccountTaxRegistrationType(Value.HU_TIN, "hu_tin");
 
-    public static final AccountTaxIdentifierTaxIdType CO_NIT =
-            new AccountTaxIdentifierTaxIdType(Value.CO_NIT, "co_nit");
+    public static final AccountTaxRegistrationType CO_NIT = new AccountTaxRegistrationType(Value.CO_NIT, "co_nit");
 
-    public static final AccountTaxIdentifierTaxIdType JP_CN = new AccountTaxIdentifierTaxIdType(Value.JP_CN, "jp_cn");
+    public static final AccountTaxRegistrationType JP_CN = new AccountTaxRegistrationType(Value.JP_CN, "jp_cn");
 
-    public static final AccountTaxIdentifierTaxIdType MY_ITN =
-            new AccountTaxIdentifierTaxIdType(Value.MY_ITN, "my_itn");
+    public static final AccountTaxRegistrationType MY_ITN = new AccountTaxRegistrationType(Value.MY_ITN, "my_itn");
 
-    public static final AccountTaxIdentifierTaxIdType RU_KPP =
-            new AccountTaxIdentifierTaxIdType(Value.RU_KPP, "ru_kpp");
+    public static final AccountTaxRegistrationType RU_KPP = new AccountTaxRegistrationType(Value.RU_KPP, "ru_kpp");
 
-    public static final AccountTaxIdentifierTaxIdType KE_PIN =
-            new AccountTaxIdentifierTaxIdType(Value.KE_PIN, "ke_pin");
+    public static final AccountTaxRegistrationType KE_PIN = new AccountTaxRegistrationType(Value.KE_PIN, "ke_pin");
 
-    public static final AccountTaxIdentifierTaxIdType AR_CUIT =
-            new AccountTaxIdentifierTaxIdType(Value.AR_CUIT, "ar_cuit");
+    public static final AccountTaxRegistrationType AR_CUIT = new AccountTaxRegistrationType(Value.AR_CUIT, "ar_cuit");
 
-    public static final AccountTaxIdentifierTaxIdType PE_RUC =
-            new AccountTaxIdentifierTaxIdType(Value.PE_RUC, "pe_ruc");
+    public static final AccountTaxRegistrationType PE_RUC = new AccountTaxRegistrationType(Value.PE_RUC, "pe_ruc");
 
-    public static final AccountTaxIdentifierTaxIdType CA_PST_MB =
-            new AccountTaxIdentifierTaxIdType(Value.CA_PST_MB, "ca_pst_mb");
+    public static final AccountTaxRegistrationType CA_PST_MB =
+            new AccountTaxRegistrationType(Value.CA_PST_MB, "ca_pst_mb");
 
-    public static final AccountTaxIdentifierTaxIdType AM_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.AM_TIN, "am_tin");
+    public static final AccountTaxRegistrationType AM_TIN = new AccountTaxRegistrationType(Value.AM_TIN, "am_tin");
 
-    public static final AccountTaxIdentifierTaxIdType DO_RCN =
-            new AccountTaxIdentifierTaxIdType(Value.DO_RCN, "do_rcn");
+    public static final AccountTaxRegistrationType DO_RCN = new AccountTaxRegistrationType(Value.DO_RCN, "do_rcn");
 
-    public static final AccountTaxIdentifierTaxIdType BB_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.BB_TIN, "bb_tin");
+    public static final AccountTaxRegistrationType BB_TIN = new AccountTaxRegistrationType(Value.BB_TIN, "bb_tin");
 
-    public static final AccountTaxIdentifierTaxIdType JP_TRN =
-            new AccountTaxIdentifierTaxIdType(Value.JP_TRN, "jp_trn");
+    public static final AccountTaxRegistrationType JP_TRN = new AccountTaxRegistrationType(Value.JP_TRN, "jp_trn");
 
-    public static final AccountTaxIdentifierTaxIdType HK_BR = new AccountTaxIdentifierTaxIdType(Value.HK_BR, "hk_br");
+    public static final AccountTaxRegistrationType HK_BR = new AccountTaxRegistrationType(Value.HK_BR, "hk_br");
 
-    public static final AccountTaxIdentifierTaxIdType UZ_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.UZ_TIN, "uz_tin");
+    public static final AccountTaxRegistrationType UZ_TIN = new AccountTaxRegistrationType(Value.UZ_TIN, "uz_tin");
 
-    public static final AccountTaxIdentifierTaxIdType ME_PIB =
-            new AccountTaxIdentifierTaxIdType(Value.ME_PIB, "me_pib");
+    public static final AccountTaxRegistrationType ME_PIB = new AccountTaxRegistrationType(Value.ME_PIB, "me_pib");
 
-    public static final AccountTaxIdentifierTaxIdType BS_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.BS_TIN, "bs_tin");
+    public static final AccountTaxRegistrationType BS_TIN = new AccountTaxRegistrationType(Value.BS_TIN, "bs_tin");
 
-    public static final AccountTaxIdentifierTaxIdType GN_NIF =
-            new AccountTaxIdentifierTaxIdType(Value.GN_NIF, "gn_nif");
+    public static final AccountTaxRegistrationType GN_NIF = new AccountTaxRegistrationType(Value.GN_NIF, "gn_nif");
 
-    public static final AccountTaxIdentifierTaxIdType KH_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.KH_TIN, "kh_tin");
+    public static final AccountTaxRegistrationType KH_TIN = new AccountTaxRegistrationType(Value.KH_TIN, "kh_tin");
 
-    public static final AccountTaxIdentifierTaxIdType CD_NIF =
-            new AccountTaxIdentifierTaxIdType(Value.CD_NIF, "cd_nif");
+    public static final AccountTaxRegistrationType CD_NIF = new AccountTaxRegistrationType(Value.CD_NIF, "cd_nif");
 
-    public static final AccountTaxIdentifierTaxIdType NZ_GST =
-            new AccountTaxIdentifierTaxIdType(Value.NZ_GST, "nz_gst");
+    public static final AccountTaxRegistrationType NZ_GST = new AccountTaxRegistrationType(Value.NZ_GST, "nz_gst");
 
-    public static final AccountTaxIdentifierTaxIdType TH_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.TH_VAT, "th_vat");
+    public static final AccountTaxRegistrationType TH_VAT = new AccountTaxRegistrationType(Value.TH_VAT, "th_vat");
 
-    public static final AccountTaxIdentifierTaxIdType JP_RN = new AccountTaxIdentifierTaxIdType(Value.JP_RN, "jp_rn");
+    public static final AccountTaxRegistrationType JP_RN = new AccountTaxRegistrationType(Value.JP_RN, "jp_rn");
 
-    public static final AccountTaxIdentifierTaxIdType RU_INN =
-            new AccountTaxIdentifierTaxIdType(Value.RU_INN, "ru_inn");
+    public static final AccountTaxRegistrationType RU_INN = new AccountTaxRegistrationType(Value.RU_INN, "ru_inn");
 
-    public static final AccountTaxIdentifierTaxIdType SG_GST =
-            new AccountTaxIdentifierTaxIdType(Value.SG_GST, "sg_gst");
+    public static final AccountTaxRegistrationType SG_GST = new AccountTaxRegistrationType(Value.SG_GST, "sg_gst");
 
-    public static final AccountTaxIdentifierTaxIdType NO_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.NO_VAT, "no_vat");
+    public static final AccountTaxRegistrationType NO_VAT = new AccountTaxRegistrationType(Value.NO_VAT, "no_vat");
 
-    public static final AccountTaxIdentifierTaxIdType BA_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.BA_TIN, "ba_tin");
+    public static final AccountTaxRegistrationType BA_TIN = new AccountTaxRegistrationType(Value.BA_TIN, "ba_tin");
 
-    public static final AccountTaxIdentifierTaxIdType KZ_BIN =
-            new AccountTaxIdentifierTaxIdType(Value.KZ_BIN, "kz_bin");
+    public static final AccountTaxRegistrationType KZ_BIN = new AccountTaxRegistrationType(Value.KZ_BIN, "kz_bin");
 
-    public static final AccountTaxIdentifierTaxIdType AL_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.AL_TIN, "al_tin");
+    public static final AccountTaxRegistrationType AL_TIN = new AccountTaxRegistrationType(Value.AL_TIN, "al_tin");
 
-    public static final AccountTaxIdentifierTaxIdType EG_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.EG_TIN, "eg_tin");
+    public static final AccountTaxRegistrationType EG_TIN = new AccountTaxRegistrationType(Value.EG_TIN, "eg_tin");
 
-    public static final AccountTaxIdentifierTaxIdType NP_PAN =
-            new AccountTaxIdentifierTaxIdType(Value.NP_PAN, "np_pan");
+    public static final AccountTaxRegistrationType NP_PAN = new AccountTaxRegistrationType(Value.NP_PAN, "np_pan");
 
-    public static final AccountTaxIdentifierTaxIdType CH_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.CH_VAT, "ch_vat");
+    public static final AccountTaxRegistrationType CH_VAT = new AccountTaxRegistrationType(Value.CH_VAT, "ch_vat");
 
-    public static final AccountTaxIdentifierTaxIdType NO_VOEC =
-            new AccountTaxIdentifierTaxIdType(Value.NO_VOEC, "no_voec");
+    public static final AccountTaxRegistrationType NO_VOEC = new AccountTaxRegistrationType(Value.NO_VOEC, "no_voec");
 
-    public static final AccountTaxIdentifierTaxIdType UZ_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.UZ_VAT, "uz_vat");
+    public static final AccountTaxRegistrationType UZ_VAT = new AccountTaxRegistrationType(Value.UZ_VAT, "uz_vat");
 
-    public static final AccountTaxIdentifierTaxIdType SR_FIN =
-            new AccountTaxIdentifierTaxIdType(Value.SR_FIN, "sr_fin");
+    public static final AccountTaxRegistrationType SR_FIN = new AccountTaxRegistrationType(Value.SR_FIN, "sr_fin");
 
-    public static final AccountTaxIdentifierTaxIdType BG_UIC =
-            new AccountTaxIdentifierTaxIdType(Value.BG_UIC, "bg_uic");
+    public static final AccountTaxRegistrationType BG_UIC = new AccountTaxRegistrationType(Value.BG_UIC, "bg_uic");
 
-    public static final AccountTaxIdentifierTaxIdType AU_ARN =
-            new AccountTaxIdentifierTaxIdType(Value.AU_ARN, "au_arn");
+    public static final AccountTaxRegistrationType AU_ARN = new AccountTaxRegistrationType(Value.AU_ARN, "au_arn");
 
-    public static final AccountTaxIdentifierTaxIdType BR_CNPJ =
-            new AccountTaxIdentifierTaxIdType(Value.BR_CNPJ, "br_cnpj");
+    public static final AccountTaxRegistrationType BR_CNPJ = new AccountTaxRegistrationType(Value.BR_CNPJ, "br_cnpj");
 
-    public static final AccountTaxIdentifierTaxIdType UG_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.UG_TIN, "ug_tin");
+    public static final AccountTaxRegistrationType UG_TIN = new AccountTaxRegistrationType(Value.UG_TIN, "ug_tin");
 
-    public static final AccountTaxIdentifierTaxIdType CA_PST_SK =
-            new AccountTaxIdentifierTaxIdType(Value.CA_PST_SK, "ca_pst_sk");
+    public static final AccountTaxRegistrationType CA_PST_SK =
+            new AccountTaxRegistrationType(Value.CA_PST_SK, "ca_pst_sk");
 
-    public static final AccountTaxIdentifierTaxIdType OM_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.OM_VAT, "om_vat");
+    public static final AccountTaxRegistrationType OM_VAT = new AccountTaxRegistrationType(Value.OM_VAT, "om_vat");
 
-    public static final AccountTaxIdentifierTaxIdType BR_CPF =
-            new AccountTaxIdentifierTaxIdType(Value.BR_CPF, "br_cpf");
+    public static final AccountTaxRegistrationType BR_CPF = new AccountTaxRegistrationType(Value.BR_CPF, "br_cpf");
 
-    public static final AccountTaxIdentifierTaxIdType MR_NIF =
-            new AccountTaxIdentifierTaxIdType(Value.MR_NIF, "mr_nif");
+    public static final AccountTaxRegistrationType MR_NIF = new AccountTaxRegistrationType(Value.MR_NIF, "mr_nif");
 
-    public static final AccountTaxIdentifierTaxIdType TR_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.TR_TIN, "tr_tin");
+    public static final AccountTaxRegistrationType TR_TIN = new AccountTaxRegistrationType(Value.TR_TIN, "tr_tin");
 
-    public static final AccountTaxIdentifierTaxIdType BJ_IFU =
-            new AccountTaxIdentifierTaxIdType(Value.BJ_IFU, "bj_ifu");
+    public static final AccountTaxRegistrationType BJ_IFU = new AccountTaxRegistrationType(Value.BJ_IFU, "bj_ifu");
 
-    public static final AccountTaxIdentifierTaxIdType ZW_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.ZW_TIN, "zw_tin");
+    public static final AccountTaxRegistrationType ZW_TIN = new AccountTaxRegistrationType(Value.ZW_TIN, "zw_tin");
 
-    public static final AccountTaxIdentifierTaxIdType LI_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.LI_VAT, "li_vat");
+    public static final AccountTaxRegistrationType LI_VAT = new AccountTaxRegistrationType(Value.LI_VAT, "li_vat");
 
-    public static final AccountTaxIdentifierTaxIdType ZM_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.ZM_TIN, "zm_tin");
+    public static final AccountTaxRegistrationType ZM_TIN = new AccountTaxRegistrationType(Value.ZM_TIN, "zm_tin");
 
-    public static final AccountTaxIdentifierTaxIdType SI_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.SI_TIN, "si_tin");
+    public static final AccountTaxRegistrationType SI_TIN = new AccountTaxRegistrationType(Value.SI_TIN, "si_tin");
 
-    public static final AccountTaxIdentifierTaxIdType CV_NIF =
-            new AccountTaxIdentifierTaxIdType(Value.CV_NIF, "cv_nif");
+    public static final AccountTaxRegistrationType CV_NIF = new AccountTaxRegistrationType(Value.CV_NIF, "cv_nif");
 
-    public static final AccountTaxIdentifierTaxIdType LI_UID =
-            new AccountTaxIdentifierTaxIdType(Value.LI_UID, "li_uid");
+    public static final AccountTaxRegistrationType LI_UID = new AccountTaxRegistrationType(Value.LI_UID, "li_uid");
 
-    public static final AccountTaxIdentifierTaxIdType RS_PIB =
-            new AccountTaxIdentifierTaxIdType(Value.RS_PIB, "rs_pib");
+    public static final AccountTaxRegistrationType RS_PIB = new AccountTaxRegistrationType(Value.RS_PIB, "rs_pib");
 
-    public static final AccountTaxIdentifierTaxIdType IL_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.IL_VAT, "il_vat");
+    public static final AccountTaxRegistrationType IL_VAT = new AccountTaxRegistrationType(Value.IL_VAT, "il_vat");
 
-    public static final AccountTaxIdentifierTaxIdType TZ_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.TZ_VAT, "tz_vat");
+    public static final AccountTaxRegistrationType TZ_VAT = new AccountTaxRegistrationType(Value.TZ_VAT, "tz_vat");
 
-    public static final AccountTaxIdentifierTaxIdType BH_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.BH_VAT, "bh_vat");
+    public static final AccountTaxRegistrationType BH_VAT = new AccountTaxRegistrationType(Value.BH_VAT, "bh_vat");
 
-    public static final AccountTaxIdentifierTaxIdType HR_OIB =
-            new AccountTaxIdentifierTaxIdType(Value.HR_OIB, "hr_oib");
+    public static final AccountTaxRegistrationType HR_OIB = new AccountTaxRegistrationType(Value.HR_OIB, "hr_oib");
 
-    public static final AccountTaxIdentifierTaxIdType NG_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.NG_TIN, "ng_tin");
+    public static final AccountTaxRegistrationType NG_TIN = new AccountTaxRegistrationType(Value.NG_TIN, "ng_tin");
 
-    public static final AccountTaxIdentifierTaxIdType ZA_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.ZA_VAT, "za_vat");
+    public static final AccountTaxRegistrationType ZA_VAT = new AccountTaxRegistrationType(Value.ZA_VAT, "za_vat");
 
-    public static final AccountTaxIdentifierTaxIdType AO_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.AO_TIN, "ao_tin");
+    public static final AccountTaxRegistrationType AO_TIN = new AccountTaxRegistrationType(Value.AO_TIN, "ao_tin");
 
-    public static final AccountTaxIdentifierTaxIdType MD_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.MD_VAT, "md_vat");
+    public static final AccountTaxRegistrationType MD_VAT = new AccountTaxRegistrationType(Value.MD_VAT, "md_vat");
 
-    public static final AccountTaxIdentifierTaxIdType UY_RUC =
-            new AccountTaxIdentifierTaxIdType(Value.UY_RUC, "uy_ruc");
+    public static final AccountTaxRegistrationType UY_RUC = new AccountTaxRegistrationType(Value.UY_RUC, "uy_ruc");
 
-    public static final AccountTaxIdentifierTaxIdType AD_NRT =
-            new AccountTaxIdentifierTaxIdType(Value.AD_NRT, "ad_nrt");
+    public static final AccountTaxRegistrationType AD_NRT = new AccountTaxRegistrationType(Value.AD_NRT, "ad_nrt");
 
-    public static final AccountTaxIdentifierTaxIdType BF_IFU =
-            new AccountTaxIdentifierTaxIdType(Value.BF_IFU, "bf_ifu");
+    public static final AccountTaxRegistrationType BF_IFU = new AccountTaxRegistrationType(Value.BF_IFU, "bf_ifu");
 
-    public static final AccountTaxIdentifierTaxIdType VN_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.VN_TIN, "vn_tin");
+    public static final AccountTaxRegistrationType VN_TIN = new AccountTaxRegistrationType(Value.VN_TIN, "vn_tin");
 
-    public static final AccountTaxIdentifierTaxIdType CL_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.CL_TIN, "cl_tin");
+    public static final AccountTaxRegistrationType CL_TIN = new AccountTaxRegistrationType(Value.CL_TIN, "cl_tin");
 
-    public static final AccountTaxIdentifierTaxIdType LA_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.LA_TIN, "la_tin");
+    public static final AccountTaxRegistrationType LA_TIN = new AccountTaxRegistrationType(Value.LA_TIN, "la_tin");
 
-    public static final AccountTaxIdentifierTaxIdType KG_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.KG_TIN, "kg_tin");
+    public static final AccountTaxRegistrationType KG_TIN = new AccountTaxRegistrationType(Value.KG_TIN, "kg_tin");
 
-    public static final AccountTaxIdentifierTaxIdType CA_BN = new AccountTaxIdentifierTaxIdType(Value.CA_BN, "ca_bn");
+    public static final AccountTaxRegistrationType CA_BN = new AccountTaxRegistrationType(Value.CA_BN, "ca_bn");
 
-    public static final AccountTaxIdentifierTaxIdType SA_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.SA_VAT, "sa_vat");
+    public static final AccountTaxRegistrationType SA_VAT = new AccountTaxRegistrationType(Value.SA_VAT, "sa_vat");
 
-    public static final AccountTaxIdentifierTaxIdType EU_OSS_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.EU_OSS_VAT, "eu_oss_vat");
+    public static final AccountTaxRegistrationType EU_OSS_VAT =
+            new AccountTaxRegistrationType(Value.EU_OSS_VAT, "eu_oss_vat");
 
-    public static final AccountTaxIdentifierTaxIdType BD_BIN =
-            new AccountTaxIdentifierTaxIdType(Value.BD_BIN, "bd_bin");
+    public static final AccountTaxRegistrationType BD_BIN = new AccountTaxRegistrationType(Value.BD_BIN, "bd_bin");
 
-    public static final AccountTaxIdentifierTaxIdType SV_NIT =
-            new AccountTaxIdentifierTaxIdType(Value.SV_NIT, "sv_nit");
+    public static final AccountTaxRegistrationType SV_NIT = new AccountTaxRegistrationType(Value.SV_NIT, "sv_nit");
 
-    public static final AccountTaxIdentifierTaxIdType BO_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.BO_TIN, "bo_tin");
+    public static final AccountTaxRegistrationType BO_TIN = new AccountTaxRegistrationType(Value.BO_TIN, "bo_tin");
 
-    public static final AccountTaxIdentifierTaxIdType GE_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.GE_VAT, "ge_vat");
+    public static final AccountTaxRegistrationType GE_VAT = new AccountTaxRegistrationType(Value.GE_VAT, "ge_vat");
 
-    public static final AccountTaxIdentifierTaxIdType AZ_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.AZ_TIN, "az_tin");
+    public static final AccountTaxRegistrationType AZ_TIN = new AccountTaxRegistrationType(Value.AZ_TIN, "az_tin");
 
-    public static final AccountTaxIdentifierTaxIdType CH_UID =
-            new AccountTaxIdentifierTaxIdType(Value.CH_UID, "ch_uid");
+    public static final AccountTaxRegistrationType CH_UID = new AccountTaxRegistrationType(Value.CH_UID, "ch_uid");
 
-    public static final AccountTaxIdentifierTaxIdType RO_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.RO_TIN, "ro_tin");
+    public static final AccountTaxRegistrationType RO_TIN = new AccountTaxRegistrationType(Value.RO_TIN, "ro_tin");
 
-    public static final AccountTaxIdentifierTaxIdType TJ_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.TJ_TIN, "tj_tin");
+    public static final AccountTaxRegistrationType TJ_TIN = new AccountTaxRegistrationType(Value.TJ_TIN, "tj_tin");
 
-    public static final AccountTaxIdentifierTaxIdType AW_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.AW_TIN, "aw_tin");
+    public static final AccountTaxRegistrationType AW_TIN = new AccountTaxRegistrationType(Value.AW_TIN, "aw_tin");
 
-    public static final AccountTaxIdentifierTaxIdType CR_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.CR_TIN, "cr_tin");
+    public static final AccountTaxRegistrationType CR_TIN = new AccountTaxRegistrationType(Value.CR_TIN, "cr_tin");
 
-    public static final AccountTaxIdentifierTaxIdType GB_VAT =
-            new AccountTaxIdentifierTaxIdType(Value.GB_VAT, "gb_vat");
+    public static final AccountTaxRegistrationType GB_VAT = new AccountTaxRegistrationType(Value.GB_VAT, "gb_vat");
 
-    public static final AccountTaxIdentifierTaxIdType ES_CIF =
-            new AccountTaxIdentifierTaxIdType(Value.ES_CIF, "es_cif");
+    public static final AccountTaxRegistrationType ES_CIF = new AccountTaxRegistrationType(Value.ES_CIF, "es_cif");
 
-    public static final AccountTaxIdentifierTaxIdType PL_NIP =
-            new AccountTaxIdentifierTaxIdType(Value.PL_NIP, "pl_nip");
+    public static final AccountTaxRegistrationType PL_NIP = new AccountTaxRegistrationType(Value.PL_NIP, "pl_nip");
 
-    public static final AccountTaxIdentifierTaxIdType GH_TIN =
-            new AccountTaxIdentifierTaxIdType(Value.GH_TIN, "gh_tin");
+    public static final AccountTaxRegistrationType GH_TIN = new AccountTaxRegistrationType(Value.GH_TIN, "gh_tin");
 
-    public static final AccountTaxIdentifierTaxIdType CA_GST_HST =
-            new AccountTaxIdentifierTaxIdType(Value.CA_GST_HST, "ca_gst_hst");
+    public static final AccountTaxRegistrationType CA_GST_HST =
+            new AccountTaxRegistrationType(Value.CA_GST_HST, "ca_gst_hst");
 
     private final Value value;
 
     private final String string;
 
-    AccountTaxIdentifierTaxIdType(Value value, String string) {
+    AccountTaxRegistrationType(Value value, String string) {
         this.value = value;
         this.string = string;
     }
@@ -364,8 +261,8 @@ public final class AccountTaxIdentifierTaxIdType {
     @java.lang.Override
     public boolean equals(Object other) {
         return (this == other)
-                || (other instanceof AccountTaxIdentifierTaxIdType
-                        && this.string.equals(((AccountTaxIdentifierTaxIdType) other).string));
+                || (other instanceof AccountTaxRegistrationType
+                        && this.string.equals(((AccountTaxRegistrationType) other).string));
     }
 
     @java.lang.Override
@@ -608,7 +505,7 @@ public final class AccountTaxIdentifierTaxIdType {
     }
 
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-    public static AccountTaxIdentifierTaxIdType valueOf(String value) {
+    public static AccountTaxRegistrationType valueOf(String value) {
         switch (value) {
             case "tw_vat":
                 return TW_VAT;
@@ -837,7 +734,7 @@ public final class AccountTaxIdentifierTaxIdType {
             case "ca_gst_hst":
                 return CA_GST_HST;
             default:
-                return new AccountTaxIdentifierTaxIdType(Value.UNKNOWN, value);
+                return new AccountTaxRegistrationType(Value.UNKNOWN, value);
         }
     }
 

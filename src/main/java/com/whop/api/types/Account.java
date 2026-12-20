@@ -51,8 +51,6 @@ public final class Account {
 
     private final Optional<AccountCards> cards;
 
-    private final boolean collectVatId;
-
     private final AccountCompanyFormation companyFormation;
 
     private final Optional<String> country;
@@ -125,8 +123,6 @@ public final class Account {
 
     private final Optional<File> privacyPolicy;
 
-    private final Optional<Map<String, Object>> productTaxCode;
-
     private final int publishedReviewsCount;
 
     private final Optional<List<AccountRecommendedAction>> recommendedActions;
@@ -165,13 +161,7 @@ public final class Account {
 
     private final Optional<String> targetAudience;
 
-    private final List<String> taxCollectionEnabledStates;
-
-    private final List<AccountTaxIdentifier> taxIdentifiers;
-
-    private final Optional<AccountTaxRemittedBy> taxRemittedBy;
-
-    private final Optional<AccountTaxType> taxType;
+    private final AccountTax tax;
 
     private final Optional<File> termsOfService;
 
@@ -214,7 +204,6 @@ public final class Account {
             Optional<AccountCapabilities> capabilities,
             Optional<List<AccountCardPresentReadiness>> cardPresentReadiness,
             Optional<AccountCards> cards,
-            boolean collectVatId,
             AccountCompanyFormation companyFormation,
             Optional<String> country,
             String createdAt,
@@ -251,7 +240,6 @@ public final class Account {
             Optional<CheckoutSessionPaymentMethodConfiguration> paymentMethodConfiguration,
             List<Money> platformCredits,
             Optional<File> privacyPolicy,
-            Optional<Map<String, Object>> productTaxCode,
             int publishedReviewsCount,
             Optional<List<AccountRecommendedAction>> recommendedActions,
             Optional<TeamReports> reports,
@@ -271,10 +259,7 @@ public final class Account {
             Optional<String> statusReason,
             AccountStorePageConfig storePageConfig,
             Optional<String> targetAudience,
-            List<String> taxCollectionEnabledStates,
-            List<AccountTaxIdentifier> taxIdentifiers,
-            Optional<AccountTaxRemittedBy> taxRemittedBy,
-            Optional<AccountTaxType> taxType,
+            AccountTax tax,
             Optional<File> termsOfService,
             Optional<AccountThreeDsLevel> threeDsLevel,
             String title,
@@ -301,7 +286,6 @@ public final class Account {
         this.capabilities = capabilities;
         this.cardPresentReadiness = cardPresentReadiness;
         this.cards = cards;
-        this.collectVatId = collectVatId;
         this.companyFormation = companyFormation;
         this.country = country;
         this.createdAt = createdAt;
@@ -338,7 +322,6 @@ public final class Account {
         this.paymentMethodConfiguration = paymentMethodConfiguration;
         this.platformCredits = platformCredits;
         this.privacyPolicy = privacyPolicy;
-        this.productTaxCode = productTaxCode;
         this.publishedReviewsCount = publishedReviewsCount;
         this.recommendedActions = recommendedActions;
         this.reports = reports;
@@ -358,10 +341,7 @@ public final class Account {
         this.statusReason = statusReason;
         this.storePageConfig = storePageConfig;
         this.targetAudience = targetAudience;
-        this.taxCollectionEnabledStates = taxCollectionEnabledStates;
-        this.taxIdentifiers = taxIdentifiers;
-        this.taxRemittedBy = taxRemittedBy;
-        this.taxType = taxType;
+        this.tax = tax;
         this.termsOfService = termsOfService;
         this.threeDsLevel = threeDsLevel;
         this.title = title;
@@ -493,14 +473,6 @@ public final class Account {
             return Optional.empty();
         }
         return cards;
-    }
-
-    /**
-     * @return The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase.
-     */
-    @JsonProperty("collect_vat_id")
-    public boolean getCollectVatId() {
-        return collectVatId;
     }
 
     /**
@@ -864,17 +836,6 @@ public final class Account {
     }
 
     /**
-     * @return Default tax code for the account's products. <code>null</code> when the account has no default tax code.
-     */
-    @JsonIgnore
-    public Optional<Map<String, Object>> getProductTaxCode() {
-        if (productTaxCode == null) {
-            return Optional.empty();
-        }
-        return productTaxCode;
-    }
-
-    /**
      * @return Published customer reviews across this account's products.
      */
     @JsonProperty("published_reviews_count")
@@ -1041,36 +1002,12 @@ public final class Account {
         return targetAudience;
     }
 
-    @JsonProperty("tax_collection_enabled_states")
-    public List<String> getTaxCollectionEnabledStates() {
-        return taxCollectionEnabledStates;
-    }
-
-    @JsonProperty("tax_identifiers")
-    public List<AccountTaxIdentifier> getTaxIdentifiers() {
-        return taxIdentifiers;
-    }
-
     /**
-     * @return Who calculates and remits tax for the account. <code>whop</code> means Whop calculates and remits. <code>self</code> means Whop calculates, and the account collects and remits. <code>none</code> means neither, and the account is responsible. New businesses start on <code>whop</code>, and new connected accounts start on <code>none</code>. <code>null</code> means the account has no setting yet.
+     * @return Tax settings and registrations for this account.
      */
-    @JsonIgnore
-    public Optional<AccountTaxRemittedBy> getTaxRemittedBy() {
-        if (taxRemittedBy == null) {
-            return Optional.empty();
-        }
-        return taxRemittedBy;
-    }
-
-    /**
-     * @return How tax is applied to the account's prices: <code>inclusive</code> (tax included in the listed price) or <code>exclusive</code> (tax added on top). Defaults to <code>exclusive</code> when unset; <code>null</code> only when the account has no payment connection.
-     */
-    @JsonIgnore
-    public Optional<AccountTaxType> getTaxType() {
-        if (taxType == null) {
-            return Optional.empty();
-        }
-        return taxType;
+    @JsonProperty("tax")
+    public AccountTax getTax() {
+        return tax;
     }
 
     /**
@@ -1418,12 +1355,6 @@ public final class Account {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("product_tax_code")
-    private Optional<Map<String, Object>> _getProductTaxCode() {
-        return productTaxCode;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("recommended_actions")
     private Optional<List<AccountRecommendedAction>> _getRecommendedActions() {
         return recommendedActions;
@@ -1469,18 +1400,6 @@ public final class Account {
     @JsonProperty("target_audience")
     private Optional<String> _getTargetAudience() {
         return targetAudience;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("tax_remitted_by")
-    private Optional<AccountTaxRemittedBy> _getTaxRemittedBy() {
-        return taxRemittedBy;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("tax_type")
-    private Optional<AccountTaxType> _getTaxType() {
-        return taxType;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -1567,7 +1486,6 @@ public final class Account {
                 && capabilities.equals(other.capabilities)
                 && cardPresentReadiness.equals(other.cardPresentReadiness)
                 && cards.equals(other.cards)
-                && collectVatId == other.collectVatId
                 && companyFormation.equals(other.companyFormation)
                 && country.equals(other.country)
                 && createdAt.equals(other.createdAt)
@@ -1604,7 +1522,6 @@ public final class Account {
                 && paymentMethodConfiguration.equals(other.paymentMethodConfiguration)
                 && platformCredits.equals(other.platformCredits)
                 && privacyPolicy.equals(other.privacyPolicy)
-                && productTaxCode.equals(other.productTaxCode)
                 && publishedReviewsCount == other.publishedReviewsCount
                 && recommendedActions.equals(other.recommendedActions)
                 && reports.equals(other.reports)
@@ -1624,10 +1541,7 @@ public final class Account {
                 && statusReason.equals(other.statusReason)
                 && storePageConfig.equals(other.storePageConfig)
                 && targetAudience.equals(other.targetAudience)
-                && taxCollectionEnabledStates.equals(other.taxCollectionEnabledStates)
-                && taxIdentifiers.equals(other.taxIdentifiers)
-                && taxRemittedBy.equals(other.taxRemittedBy)
-                && taxType.equals(other.taxType)
+                && tax.equals(other.tax)
                 && termsOfService.equals(other.termsOfService)
                 && threeDsLevel.equals(other.threeDsLevel)
                 && title.equals(other.title)
@@ -1658,7 +1572,6 @@ public final class Account {
                 this.capabilities,
                 this.cardPresentReadiness,
                 this.cards,
-                this.collectVatId,
                 this.companyFormation,
                 this.country,
                 this.createdAt,
@@ -1695,7 +1608,6 @@ public final class Account {
                 this.paymentMethodConfiguration,
                 this.platformCredits,
                 this.privacyPolicy,
-                this.productTaxCode,
                 this.publishedReviewsCount,
                 this.recommendedActions,
                 this.reports,
@@ -1715,10 +1627,7 @@ public final class Account {
                 this.statusReason,
                 this.storePageConfig,
                 this.targetAudience,
-                this.taxCollectionEnabledStates,
-                this.taxIdentifiers,
-                this.taxRemittedBy,
-                this.taxType,
+                this.tax,
                 this.termsOfService,
                 this.threeDsLevel,
                 this.title,
@@ -1756,14 +1665,7 @@ public final class Account {
         /**
          * <p>Whether pending funds may be transferred from this platform account to its subaccounts.</p>
          */
-        CollectVatIdStage canTransferPendingBalanceToChildren(boolean canTransferPendingBalanceToChildren);
-    }
-
-    public interface CollectVatIdStage {
-        /**
-         * <p>The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase.</p>
-         */
-        CompanyFormationStage collectVatId(boolean collectVatId);
+        CompanyFormationStage canTransferPendingBalanceToChildren(boolean canTransferPendingBalanceToChildren);
     }
 
     public interface CompanyFormationStage {
@@ -1868,7 +1770,14 @@ public final class Account {
         /**
          * <p>Account store page display configuration.</p>
          */
-        TitleStage storePageConfig(@NotNull AccountStorePageConfig storePageConfig);
+        TaxStage storePageConfig(@NotNull AccountStorePageConfig storePageConfig);
+    }
+
+    public interface TaxStage {
+        /**
+         * <p>Tax settings and registrations for this account.</p>
+         */
+        TitleStage tax(@NotNull AccountTax tax);
     }
 
     public interface TitleStage {
@@ -2234,15 +2143,6 @@ public final class Account {
         _FinalStage privacyPolicy(Nullable<File> privacyPolicy);
 
         /**
-         * <p>Default tax code for the account's products. <code>null</code> when the account has no default tax code.</p>
-         */
-        _FinalStage productTaxCode(Optional<Map<String, Object>> productTaxCode);
-
-        _FinalStage productTaxCode(Map<String, Object> productTaxCode);
-
-        _FinalStage productTaxCode(Nullable<Map<String, Object>> productTaxCode);
-
-        /**
          * <p>DEPRECATED: Use the <code>GET /economic_intelligence?account_id={account_id}</code> endpoint instead.</p>
          */
         _FinalStage recommendedActions(Optional<List<AccountRecommendedAction>> recommendedActions);
@@ -2327,36 +2227,6 @@ public final class Account {
         _FinalStage targetAudience(String targetAudience);
 
         _FinalStage targetAudience(Nullable<String> targetAudience);
-
-        _FinalStage taxCollectionEnabledStates(List<String> taxCollectionEnabledStates);
-
-        _FinalStage addTaxCollectionEnabledStates(String taxCollectionEnabledStates);
-
-        _FinalStage addAllTaxCollectionEnabledStates(List<String> taxCollectionEnabledStates);
-
-        _FinalStage taxIdentifiers(List<AccountTaxIdentifier> taxIdentifiers);
-
-        _FinalStage addTaxIdentifiers(AccountTaxIdentifier taxIdentifiers);
-
-        _FinalStage addAllTaxIdentifiers(List<AccountTaxIdentifier> taxIdentifiers);
-
-        /**
-         * <p>Who calculates and remits tax for the account. <code>whop</code> means Whop calculates and remits. <code>self</code> means Whop calculates, and the account collects and remits. <code>none</code> means neither, and the account is responsible. New businesses start on <code>whop</code>, and new connected accounts start on <code>none</code>. <code>null</code> means the account has no setting yet.</p>
-         */
-        _FinalStage taxRemittedBy(Optional<AccountTaxRemittedBy> taxRemittedBy);
-
-        _FinalStage taxRemittedBy(AccountTaxRemittedBy taxRemittedBy);
-
-        _FinalStage taxRemittedBy(Nullable<AccountTaxRemittedBy> taxRemittedBy);
-
-        /**
-         * <p>How tax is applied to the account's prices: <code>inclusive</code> (tax included in the listed price) or <code>exclusive</code> (tax added on top). Defaults to <code>exclusive</code> when unset; <code>null</code> only when the account has no payment connection.</p>
-         */
-        _FinalStage taxType(Optional<AccountTaxType> taxType);
-
-        _FinalStage taxType(AccountTaxType taxType);
-
-        _FinalStage taxType(Nullable<AccountTaxType> taxType);
 
         /**
          * <p>The account's terms of service document, or <code>null</code> if they have not published one.</p>
@@ -2462,7 +2332,6 @@ public final class Account {
     public static final class Builder
             implements AverageReviewRatingStage,
                     CanTransferPendingBalanceToChildrenStage,
-                    CollectVatIdStage,
                     CompanyFormationStage,
                     CreatedAtStage,
                     DisputeFighterEnabledStage,
@@ -2478,14 +2347,13 @@ public final class Account {
                     ShowReviewsDtcStage,
                     ShowUserDirectoryStage,
                     StorePageConfigStage,
+                    TaxStage,
                     TitleStage,
                     UseLogoAsOpengraphImageFallbackStage,
                     _FinalStage {
         private double averageReviewRating;
 
         private boolean canTransferPendingBalanceToChildren;
-
-        private boolean collectVatId;
 
         private AccountCompanyFormation companyFormation;
 
@@ -2517,6 +2385,8 @@ public final class Account {
 
         private AccountStorePageConfig storePageConfig;
 
+        private AccountTax tax;
+
         private String title;
 
         private boolean useLogoAsOpengraphImageFallback;
@@ -2543,14 +2413,6 @@ public final class Account {
 
         private Optional<File> termsOfService = Optional.empty();
 
-        private Optional<AccountTaxType> taxType = Optional.empty();
-
-        private Optional<AccountTaxRemittedBy> taxRemittedBy = Optional.empty();
-
-        private List<AccountTaxIdentifier> taxIdentifiers = new ArrayList<>();
-
-        private List<String> taxCollectionEnabledStates = new ArrayList<>();
-
         private Optional<String> targetAudience = Optional.empty();
 
         private Optional<String> statusReason = Optional.empty();
@@ -2572,8 +2434,6 @@ public final class Account {
         private Optional<TeamReports> reports = Optional.empty();
 
         private Optional<List<AccountRecommendedAction>> recommendedActions = Optional.empty();
-
-        private Optional<Map<String, Object>> productTaxCode = Optional.empty();
 
         private Optional<File> privacyPolicy = Optional.empty();
 
@@ -2671,7 +2531,6 @@ public final class Account {
             capabilities(other.getCapabilities());
             cardPresentReadiness(other.getCardPresentReadiness());
             cards(other.getCards());
-            collectVatId(other.getCollectVatId());
             companyFormation(other.getCompanyFormation());
             country(other.getCountry());
             createdAt(other.getCreatedAt());
@@ -2708,7 +2567,6 @@ public final class Account {
             paymentMethodConfiguration(other.getPaymentMethodConfiguration());
             platformCredits(other.getPlatformCredits());
             privacyPolicy(other.getPrivacyPolicy());
-            productTaxCode(other.getProductTaxCode());
             publishedReviewsCount(other.getPublishedReviewsCount());
             recommendedActions(other.getRecommendedActions());
             reports(other.getReports());
@@ -2728,10 +2586,7 @@ public final class Account {
             statusReason(other.getStatusReason());
             storePageConfig(other.getStorePageConfig());
             targetAudience(other.getTargetAudience());
-            taxCollectionEnabledStates(other.getTaxCollectionEnabledStates());
-            taxIdentifiers(other.getTaxIdentifiers());
-            taxRemittedBy(other.getTaxRemittedBy());
-            taxType(other.getTaxType());
+            tax(other.getTax());
             termsOfService(other.getTermsOfService());
             threeDsLevel(other.getThreeDsLevel());
             title(other.getTitle());
@@ -2765,19 +2620,8 @@ public final class Account {
          */
         @java.lang.Override
         @JsonSetter("can_transfer_pending_balance_to_children")
-        public CollectVatIdStage canTransferPendingBalanceToChildren(boolean canTransferPendingBalanceToChildren) {
+        public CompanyFormationStage canTransferPendingBalanceToChildren(boolean canTransferPendingBalanceToChildren) {
             this.canTransferPendingBalanceToChildren = canTransferPendingBalanceToChildren;
-            return this;
-        }
-
-        /**
-         * <p>The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("collect_vat_id")
-        public CompanyFormationStage collectVatId(boolean collectVatId) {
-            this.collectVatId = collectVatId;
             return this;
         }
 
@@ -2941,8 +2785,19 @@ public final class Account {
          */
         @java.lang.Override
         @JsonSetter("store_page_config")
-        public TitleStage storePageConfig(@NotNull AccountStorePageConfig storePageConfig) {
+        public TaxStage storePageConfig(@NotNull AccountStorePageConfig storePageConfig) {
             this.storePageConfig = Objects.requireNonNull(storePageConfig, "storePageConfig must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Tax settings and registrations for this account.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("tax")
+        public TitleStage tax(@NotNull AccountTax tax) {
+            this.tax = Objects.requireNonNull(tax, "tax must not be null");
             return this;
         }
 
@@ -3364,126 +3219,6 @@ public final class Account {
         }
 
         /**
-         * <p>How tax is applied to the account's prices: <code>inclusive</code> (tax included in the listed price) or <code>exclusive</code> (tax added on top). Defaults to <code>exclusive</code> when unset; <code>null</code> only when the account has no payment connection.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage taxType(Nullable<AccountTaxType> taxType) {
-            if (taxType.isNull()) {
-                this.taxType = null;
-            } else if (taxType.isEmpty()) {
-                this.taxType = Optional.empty();
-            } else {
-                this.taxType = Optional.of(taxType.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>How tax is applied to the account's prices: <code>inclusive</code> (tax included in the listed price) or <code>exclusive</code> (tax added on top). Defaults to <code>exclusive</code> when unset; <code>null</code> only when the account has no payment connection.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage taxType(AccountTaxType taxType) {
-            this.taxType = Optional.ofNullable(taxType);
-            return this;
-        }
-
-        /**
-         * <p>How tax is applied to the account's prices: <code>inclusive</code> (tax included in the listed price) or <code>exclusive</code> (tax added on top). Defaults to <code>exclusive</code> when unset; <code>null</code> only when the account has no payment connection.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "tax_type", nulls = Nulls.SKIP)
-        public _FinalStage taxType(Optional<AccountTaxType> taxType) {
-            this.taxType = taxType;
-            return this;
-        }
-
-        /**
-         * <p>Who calculates and remits tax for the account. <code>whop</code> means Whop calculates and remits. <code>self</code> means Whop calculates, and the account collects and remits. <code>none</code> means neither, and the account is responsible. New businesses start on <code>whop</code>, and new connected accounts start on <code>none</code>. <code>null</code> means the account has no setting yet.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage taxRemittedBy(Nullable<AccountTaxRemittedBy> taxRemittedBy) {
-            if (taxRemittedBy.isNull()) {
-                this.taxRemittedBy = null;
-            } else if (taxRemittedBy.isEmpty()) {
-                this.taxRemittedBy = Optional.empty();
-            } else {
-                this.taxRemittedBy = Optional.of(taxRemittedBy.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>Who calculates and remits tax for the account. <code>whop</code> means Whop calculates and remits. <code>self</code> means Whop calculates, and the account collects and remits. <code>none</code> means neither, and the account is responsible. New businesses start on <code>whop</code>, and new connected accounts start on <code>none</code>. <code>null</code> means the account has no setting yet.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage taxRemittedBy(AccountTaxRemittedBy taxRemittedBy) {
-            this.taxRemittedBy = Optional.ofNullable(taxRemittedBy);
-            return this;
-        }
-
-        /**
-         * <p>Who calculates and remits tax for the account. <code>whop</code> means Whop calculates and remits. <code>self</code> means Whop calculates, and the account collects and remits. <code>none</code> means neither, and the account is responsible. New businesses start on <code>whop</code>, and new connected accounts start on <code>none</code>. <code>null</code> means the account has no setting yet.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "tax_remitted_by", nulls = Nulls.SKIP)
-        public _FinalStage taxRemittedBy(Optional<AccountTaxRemittedBy> taxRemittedBy) {
-            this.taxRemittedBy = taxRemittedBy;
-            return this;
-        }
-
-        @java.lang.Override
-        public _FinalStage addAllTaxIdentifiers(List<AccountTaxIdentifier> taxIdentifiers) {
-            if (taxIdentifiers != null) {
-                this.taxIdentifiers.addAll(taxIdentifiers);
-            }
-            return this;
-        }
-
-        @java.lang.Override
-        public _FinalStage addTaxIdentifiers(AccountTaxIdentifier taxIdentifiers) {
-            this.taxIdentifiers.add(taxIdentifiers);
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter(value = "tax_identifiers", nulls = Nulls.SKIP)
-        public _FinalStage taxIdentifiers(List<AccountTaxIdentifier> taxIdentifiers) {
-            this.taxIdentifiers.clear();
-            if (taxIdentifiers != null) {
-                this.taxIdentifiers.addAll(taxIdentifiers);
-            }
-            return this;
-        }
-
-        @java.lang.Override
-        public _FinalStage addAllTaxCollectionEnabledStates(List<String> taxCollectionEnabledStates) {
-            if (taxCollectionEnabledStates != null) {
-                this.taxCollectionEnabledStates.addAll(taxCollectionEnabledStates);
-            }
-            return this;
-        }
-
-        @java.lang.Override
-        public _FinalStage addTaxCollectionEnabledStates(String taxCollectionEnabledStates) {
-            this.taxCollectionEnabledStates.add(taxCollectionEnabledStates);
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter(value = "tax_collection_enabled_states", nulls = Nulls.SKIP)
-        public _FinalStage taxCollectionEnabledStates(List<String> taxCollectionEnabledStates) {
-            this.taxCollectionEnabledStates.clear();
-            if (taxCollectionEnabledStates != null) {
-                this.taxCollectionEnabledStates.addAll(taxCollectionEnabledStates);
-            }
-            return this;
-        }
-
-        /**
          * <p>Target audience for this account.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -3814,42 +3549,6 @@ public final class Account {
         @JsonSetter(value = "recommended_actions", nulls = Nulls.SKIP)
         public _FinalStage recommendedActions(Optional<List<AccountRecommendedAction>> recommendedActions) {
             this.recommendedActions = recommendedActions;
-            return this;
-        }
-
-        /**
-         * <p>Default tax code for the account's products. <code>null</code> when the account has no default tax code.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage productTaxCode(Nullable<Map<String, Object>> productTaxCode) {
-            if (productTaxCode.isNull()) {
-                this.productTaxCode = null;
-            } else if (productTaxCode.isEmpty()) {
-                this.productTaxCode = Optional.empty();
-            } else {
-                this.productTaxCode = Optional.of(productTaxCode.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>Default tax code for the account's products. <code>null</code> when the account has no default tax code.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage productTaxCode(Map<String, Object> productTaxCode) {
-            this.productTaxCode = Optional.ofNullable(productTaxCode);
-            return this;
-        }
-
-        /**
-         * <p>Default tax code for the account's products. <code>null</code> when the account has no default tax code.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "product_tax_code", nulls = Nulls.SKIP)
-        public _FinalStage productTaxCode(Optional<Map<String, Object>> productTaxCode) {
-            this.productTaxCode = productTaxCode;
             return this;
         }
 
@@ -5229,7 +4928,6 @@ public final class Account {
                     capabilities,
                     cardPresentReadiness,
                     cards,
-                    collectVatId,
                     companyFormation,
                     country,
                     createdAt,
@@ -5266,7 +4964,6 @@ public final class Account {
                     paymentMethodConfiguration,
                     platformCredits,
                     privacyPolicy,
-                    productTaxCode,
                     publishedReviewsCount,
                     recommendedActions,
                     reports,
@@ -5286,10 +4983,7 @@ public final class Account {
                     statusReason,
                     storePageConfig,
                     targetAudience,
-                    taxCollectionEnabledStates,
-                    taxIdentifiers,
-                    taxRemittedBy,
-                    taxType,
+                    tax,
                     termsOfService,
                     threeDsLevel,
                     title,
@@ -5320,7 +5014,6 @@ public final class Account {
                     || key.equalsIgnoreCase("capabilities")
                     || key.equalsIgnoreCase("card_present_readiness")
                     || key.equalsIgnoreCase("cards")
-                    || key.equalsIgnoreCase("collect_vat_id")
                     || key.equalsIgnoreCase("company_formation")
                     || key.equalsIgnoreCase("country")
                     || key.equalsIgnoreCase("created_at")
@@ -5357,7 +5050,6 @@ public final class Account {
                     || key.equalsIgnoreCase("payment_method_configuration")
                     || key.equalsIgnoreCase("platform_credits")
                     || key.equalsIgnoreCase("privacy_policy")
-                    || key.equalsIgnoreCase("product_tax_code")
                     || key.equalsIgnoreCase("published_reviews_count")
                     || key.equalsIgnoreCase("recommended_actions")
                     || key.equalsIgnoreCase("reports")
@@ -5377,10 +5069,7 @@ public final class Account {
                     || key.equalsIgnoreCase("status_reason")
                     || key.equalsIgnoreCase("store_page_config")
                     || key.equalsIgnoreCase("target_audience")
-                    || key.equalsIgnoreCase("tax_collection_enabled_states")
-                    || key.equalsIgnoreCase("tax_identifiers")
-                    || key.equalsIgnoreCase("tax_remitted_by")
-                    || key.equalsIgnoreCase("tax_type")
+                    || key.equalsIgnoreCase("tax")
                     || key.equalsIgnoreCase("terms_of_service")
                     || key.equalsIgnoreCase("three_ds_level")
                     || key.equalsIgnoreCase("title")

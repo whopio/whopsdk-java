@@ -3568,6 +3568,8 @@ src/main/java/com/whop/api/types/AccountCompanyFormationStatus.java
 src/main/java/com/whop/api/types/AccountCoveredPayoutFees.java
 src/main/java/com/whop/api/types/AccountCustomerTracking.java
 src/main/java/com/whop/api/types/AccountCustomerTrackingButtonTextColor.java
+src/main/java/com/whop/api/types/AccountDefaultProductTaxCode.java
+src/main/java/com/whop/api/types/AccountDefaultProductTaxCodeProductType.java
 src/main/java/com/whop/api/types/AccountDisputeAlertAutoRefundControl.java
 src/main/java/com/whop/api/types/AccountDisputeInsurance.java
 src/main/java/com/whop/api/types/AccountDisputeInsuranceStatus.java
@@ -3639,13 +3641,15 @@ src/main/java/com/whop/api/types/AccountSubaccountFeeModeAvailableModesItem.java
 src/main/java/com/whop/api/types/AccountSubaccountFeeModeMode.java
 src/main/java/com/whop/api/types/AccountSubaccountFeeModeUnadjustableReason.java
 src/main/java/com/whop/api/types/AccountSummary.java
-src/main/java/com/whop/api/types/AccountTaxIdentifier.java
-src/main/java/com/whop/api/types/AccountTaxIdentifierTaxIdType.java
+src/main/java/com/whop/api/types/AccountTax.java
+src/main/java/com/whop/api/types/AccountTaxPriceBehavior.java
+src/main/java/com/whop/api/types/AccountTaxRegistration.java
+src/main/java/com/whop/api/types/AccountTaxRegistrationType.java
 src/main/java/com/whop/api/types/AccountTaxRemittedBy.java
-src/main/java/com/whop/api/types/AccountTaxType.java
 src/main/java/com/whop/api/types/AccountTaxValidation.java
 src/main/java/com/whop/api/types/AccountTaxValidationReason.java
 src/main/java/com/whop/api/types/AccountTaxValidationStatus.java
+src/main/java/com/whop/api/types/AccountTaxVatRegistrationStatus.java
 src/main/java/com/whop/api/types/AccountThreeDsLevel.java
 src/main/java/com/whop/api/types/AccountWallet.java
 src/main/java/com/whop/api/types/AccountWalletNetwork.java

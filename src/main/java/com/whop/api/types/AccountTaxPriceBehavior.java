@@ -6,16 +6,16 @@ package com.whop.api.types;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
-public final class AccountTaxType {
-    public static final AccountTaxType EXCLUSIVE = new AccountTaxType(Value.EXCLUSIVE, "exclusive");
+public final class AccountTaxPriceBehavior {
+    public static final AccountTaxPriceBehavior EXCLUSIVE = new AccountTaxPriceBehavior(Value.EXCLUSIVE, "exclusive");
 
-    public static final AccountTaxType INCLUSIVE = new AccountTaxType(Value.INCLUSIVE, "inclusive");
+    public static final AccountTaxPriceBehavior INCLUSIVE = new AccountTaxPriceBehavior(Value.INCLUSIVE, "inclusive");
 
     private final Value value;
 
     private final String string;
 
-    AccountTaxType(Value value, String string) {
+    AccountTaxPriceBehavior(Value value, String string) {
         this.value = value;
         this.string = string;
     }
@@ -33,7 +33,8 @@ public final class AccountTaxType {
     @java.lang.Override
     public boolean equals(Object other) {
         return (this == other)
-                || (other instanceof AccountTaxType && this.string.equals(((AccountTaxType) other).string));
+                || (other instanceof AccountTaxPriceBehavior
+                        && this.string.equals(((AccountTaxPriceBehavior) other).string));
     }
 
     @java.lang.Override
@@ -54,14 +55,14 @@ public final class AccountTaxType {
     }
 
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-    public static AccountTaxType valueOf(String value) {
+    public static AccountTaxPriceBehavior valueOf(String value) {
         switch (value) {
             case "exclusive":
                 return EXCLUSIVE;
             case "inclusive":
                 return INCLUSIVE;
             default:
-                return new AccountTaxType(Value.UNKNOWN, value);
+                return new AccountTaxPriceBehavior(Value.UNKNOWN, value);
         }
     }
 

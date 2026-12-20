@@ -289,6 +289,9 @@ public final class CreateApiKeysRequestApiVersionDate {
     public static final CreateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX08211 =
             new CreateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX08211, "2026-08-21-1");
 
+    public static final CreateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX1218 =
+            new CreateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX1218, "2026-12-18");
+
     public static final CreateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX12085 =
             new CreateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX12085, "2026-12-08-5");
 
@@ -672,6 +675,8 @@ public final class CreateApiKeysRequestApiVersionDate {
                 return visitor.visitTwoThousandTwentySix0803();
             case TWO_THOUSAND_TWENTY_SIX08211:
                 return visitor.visitTwoThousandTwentySix08211();
+            case TWO_THOUSAND_TWENTY_SIX1218:
+                return visitor.visitTwoThousandTwentySix1218();
             case TWO_THOUSAND_TWENTY_SIX12085:
                 return visitor.visitTwoThousandTwentySix12085();
             case TWO_THOUSAND_TWENTY_FIVE0101:
@@ -977,6 +982,8 @@ public final class CreateApiKeysRequestApiVersionDate {
                 return TWO_THOUSAND_TWENTY_SIX0803;
             case "2026-08-21-1":
                 return TWO_THOUSAND_TWENTY_SIX08211;
+            case "2026-12-18":
+                return TWO_THOUSAND_TWENTY_SIX1218;
             case "2026-12-08-5":
                 return TWO_THOUSAND_TWENTY_SIX12085;
             case "2025-01-01":
@@ -1387,6 +1394,8 @@ public final class CreateApiKeysRequestApiVersionDate {
 
         TWO_THOUSAND_TWENTY_SIX12162,
 
+        TWO_THOUSAND_TWENTY_SIX1218,
+
         UNKNOWN
     }
 
@@ -1686,6 +1695,8 @@ public final class CreateApiKeysRequestApiVersionDate {
         T visitTwoThousandTwentySix12161();
 
         T visitTwoThousandTwentySix12162();
+
+        T visitTwoThousandTwentySix1218();
 
         T visitUnknown(String unknownType);
     }
