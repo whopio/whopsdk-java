@@ -96,6 +96,8 @@ public final class Product {
 
     private final String title;
 
+    private final boolean transferable;
+
     private final String updatedAt;
 
     private final Optional<Map<String, Object>> variantAttributes;
@@ -146,6 +148,7 @@ public final class Product {
             Optional<ProductTaxCategory> taxCategory,
             Optional<ProductTaxCategorySetBy> taxCategorySetBy,
             String title,
+            boolean transferable,
             String updatedAt,
             Optional<Map<String, Object>> variantAttributes,
             Optional<List<VariantListItem>> variants,
@@ -188,6 +191,7 @@ public final class Product {
         this.taxCategory = taxCategory;
         this.taxCategorySetBy = taxCategorySetBy;
         this.title = title;
+        this.transferable = transferable;
         this.updatedAt = updatedAt;
         this.variantAttributes = variantAttributes;
         this.variants = variants;
@@ -529,6 +533,14 @@ public final class Product {
     }
 
     /**
+     * @return Whether customers can transfer their memberships to another user. When <code>false</code>, buyers cannot create transfer links. Sellers can still transfer on their behalf.
+     */
+    @JsonProperty("transferable")
+    public boolean getTransferable() {
+        return transferable;
+    }
+
+    /**
      * @return When the product was last updated, as an ISO 8601 timestamp.
      */
     @JsonProperty("updated_at")
@@ -782,6 +794,7 @@ public final class Product {
                 && taxCategory.equals(other.taxCategory)
                 && taxCategorySetBy.equals(other.taxCategorySetBy)
                 && title.equals(other.title)
+                && transferable == other.transferable
                 && updatedAt.equals(other.updatedAt)
                 && variantAttributes.equals(other.variantAttributes)
                 && variants.equals(other.variants)
@@ -828,6 +841,7 @@ public final class Product {
                 this.taxCategory,
                 this.taxCategorySetBy,
                 this.title,
+                this.transferable,
                 this.updatedAt,
                 this.variantAttributes,
                 this.variants,
@@ -914,7 +928,14 @@ public final class Product {
         /**
          * <p>Product display name shown to customers.</p>
          */
-        UpdatedAtStage title(@NotNull String title);
+        TransferableStage title(@NotNull String title);
+    }
+
+    public interface TransferableStage {
+        /**
+         * <p>Whether customers can transfer their memberships to another user. When <code>false</code>, buyers cannot create transfer links. Sellers can still transfer on their behalf.</p>
+         */
+        UpdatedAtStage transferable(boolean transferable);
     }
 
     public interface UpdatedAtStage {
@@ -1197,6 +1218,7 @@ public final class Product {
                     PublishedReviewsCountStage,
                     RouteStage,
                     TitleStage,
+                    TransferableStage,
                     UpdatedAtStage,
                     VerifiedStage,
                     _FinalStage {
@@ -1219,6 +1241,8 @@ public final class Product {
         private String route;
 
         private String title;
+
+        private boolean transferable;
 
         private String updatedAt;
 
@@ -1323,6 +1347,7 @@ public final class Product {
             taxCategory(other.getTaxCategory());
             taxCategorySetBy(other.getTaxCategorySetBy());
             title(other.getTitle());
+            transferable(other.getTransferable());
             updatedAt(other.getUpdatedAt());
             variantAttributes(other.getVariantAttributes());
             variants(other.getVariants());
@@ -1437,8 +1462,19 @@ public final class Product {
          */
         @java.lang.Override
         @JsonSetter("title")
-        public UpdatedAtStage title(@NotNull String title) {
+        public TransferableStage title(@NotNull String title) {
             this.title = Objects.requireNonNull(title, "title must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether customers can transfer their memberships to another user. When <code>false</code>, buyers cannot create transfer links. Sellers can still transfer on their behalf.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("transferable")
+        public UpdatedAtStage transferable(boolean transferable) {
+            this.transferable = transferable;
             return this;
         }
 
@@ -2487,6 +2523,7 @@ public final class Product {
                     taxCategory,
                     taxCategorySetBy,
                     title,
+                    transferable,
                     updatedAt,
                     variantAttributes,
                     variants,
@@ -2533,6 +2570,7 @@ public final class Product {
                     || key.equalsIgnoreCase("tax_category")
                     || key.equalsIgnoreCase("tax_category_set_by")
                     || key.equalsIgnoreCase("title")
+                    || key.equalsIgnoreCase("transferable")
                     || key.equalsIgnoreCase("updated_at")
                     || key.equalsIgnoreCase("variant_attributes")
                     || key.equalsIgnoreCase("variants")

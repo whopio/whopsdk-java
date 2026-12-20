@@ -74,6 +74,8 @@ public final class CreateProductsRequest {
 
     private final String title;
 
+    private final Optional<Boolean> transferable;
+
     private final Optional<String> visibility;
 
     private final Optional<CreateProductsRequestWeight> weight;
@@ -102,6 +104,7 @@ public final class CreateProductsRequest {
             Optional<Boolean> sendWelcomeMessage,
             Optional<CreateProductsRequestTaxCategory> taxCategory,
             String title,
+            Optional<Boolean> transferable,
             Optional<String> visibility,
             Optional<CreateProductsRequestWeight> weight,
             Map<String, Object> additionalProperties) {
@@ -126,6 +129,7 @@ public final class CreateProductsRequest {
         this.sendWelcomeMessage = sendWelcomeMessage;
         this.taxCategory = taxCategory;
         this.title = title;
+        this.transferable = transferable;
         this.visibility = visibility;
         this.weight = weight;
         this.additionalProperties = additionalProperties;
@@ -348,6 +352,14 @@ public final class CreateProductsRequest {
     }
 
     /**
+     * @return Whether customers can transfer their memberships to another user from their billing portal. Defaults to <code>true</code>. When <code>false</code>, buyers cannot create transfer links. You can still transfer memberships on their behalf.
+     */
+    @JsonProperty("transferable")
+    public Optional<Boolean> getTransferable() {
+        return transferable;
+    }
+
+    /**
      * @return Whether the product is visible to customers.
      */
     @JsonProperty("visibility")
@@ -501,6 +513,7 @@ public final class CreateProductsRequest {
                 && sendWelcomeMessage.equals(other.sendWelcomeMessage)
                 && taxCategory.equals(other.taxCategory)
                 && title.equals(other.title)
+                && transferable.equals(other.transferable)
                 && visibility.equals(other.visibility)
                 && weight.equals(other.weight);
     }
@@ -529,6 +542,7 @@ public final class CreateProductsRequest {
                 this.sendWelcomeMessage,
                 this.taxCategory,
                 this.title,
+                this.transferable,
                 this.visibility,
                 this.weight);
     }
@@ -731,6 +745,13 @@ public final class CreateProductsRequest {
         _FinalStage taxCategory(CreateProductsRequestTaxCategory taxCategory);
 
         /**
+         * <p>Whether customers can transfer their memberships to another user from their billing portal. Defaults to <code>true</code>. When <code>false</code>, buyers cannot create transfer links. You can still transfer memberships on their behalf.</p>
+         */
+        _FinalStage transferable(Optional<Boolean> transferable);
+
+        _FinalStage transferable(Boolean transferable);
+
+        /**
          * <p>Whether the product is visible to customers.</p>
          */
         _FinalStage visibility(Optional<String> visibility);
@@ -754,6 +775,8 @@ public final class CreateProductsRequest {
         private Optional<CreateProductsRequestWeight> weight = Optional.empty();
 
         private Optional<String> visibility = Optional.empty();
+
+        private Optional<Boolean> transferable = Optional.empty();
 
         private Optional<CreateProductsRequestTaxCategory> taxCategory = Optional.empty();
 
@@ -822,6 +845,7 @@ public final class CreateProductsRequest {
             sendWelcomeMessage(other.getSendWelcomeMessage());
             taxCategory(other.getTaxCategory());
             title(other.getTitle());
+            transferable(other.getTransferable());
             visibility(other.getVisibility());
             weight(other.getWeight());
             return this;
@@ -891,6 +915,26 @@ public final class CreateProductsRequest {
         @JsonSetter(value = "visibility", nulls = Nulls.SKIP)
         public _FinalStage visibility(Optional<String> visibility) {
             this.visibility = visibility;
+            return this;
+        }
+
+        /**
+         * <p>Whether customers can transfer their memberships to another user from their billing portal. Defaults to <code>true</code>. When <code>false</code>, buyers cannot create transfer links. You can still transfer memberships on their behalf.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage transferable(Boolean transferable) {
+            this.transferable = Optional.ofNullable(transferable);
+            return this;
+        }
+
+        /**
+         * <p>Whether customers can transfer their memberships to another user from their billing portal. Defaults to <code>true</code>. When <code>false</code>, buyers cannot create transfer links. You can still transfer memberships on their behalf.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "transferable", nulls = Nulls.SKIP)
+        public _FinalStage transferable(Optional<Boolean> transferable) {
+            this.transferable = transferable;
             return this;
         }
 
@@ -1576,6 +1620,7 @@ public final class CreateProductsRequest {
                     sendWelcomeMessage,
                     taxCategory,
                     title,
+                    transferable,
                     visibility,
                     weight,
                     additionalProperties);
@@ -1604,6 +1649,7 @@ public final class CreateProductsRequest {
                     || key.equalsIgnoreCase("send_welcome_message")
                     || key.equalsIgnoreCase("tax_category")
                     || key.equalsIgnoreCase("title")
+                    || key.equalsIgnoreCase("transferable")
                     || key.equalsIgnoreCase("visibility")
                     || key.equalsIgnoreCase("weight")) {
                 return;

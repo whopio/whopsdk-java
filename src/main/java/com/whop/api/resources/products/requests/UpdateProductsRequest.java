@@ -51,6 +51,8 @@ public final class UpdateProductsRequest {
 
     private final Optional<String> title;
 
+    private final Optional<Boolean> transferable;
+
     private final Optional<String> visibility;
 
     private final Optional<UpdateProductsRequestWeight> weight;
@@ -69,6 +71,7 @@ public final class UpdateProductsRequest {
             Optional<Boolean> sendWelcomeMessage,
             Optional<UpdateProductsRequestTaxCategory> taxCategory,
             Optional<String> title,
+            Optional<Boolean> transferable,
             Optional<String> visibility,
             Optional<UpdateProductsRequestWeight> weight,
             Map<String, Object> additionalProperties) {
@@ -83,6 +86,7 @@ public final class UpdateProductsRequest {
         this.sendWelcomeMessage = sendWelcomeMessage;
         this.taxCategory = taxCategory;
         this.title = title;
+        this.transferable = transferable;
         this.visibility = visibility;
         this.weight = weight;
         this.additionalProperties = additionalProperties;
@@ -204,6 +208,14 @@ public final class UpdateProductsRequest {
     }
 
     /**
+     * @return Whether customers can transfer their memberships to another user from their billing portal. Defaults to <code>true</code>. When <code>false</code>, buyers cannot create transfer links. You can still transfer memberships on their behalf.
+     */
+    @JsonProperty("transferable")
+    public Optional<Boolean> getTransferable() {
+        return transferable;
+    }
+
+    /**
      * @return Whether the product is visible to customers.
      */
     @JsonProperty("visibility")
@@ -305,6 +317,7 @@ public final class UpdateProductsRequest {
                 && sendWelcomeMessage.equals(other.sendWelcomeMessage)
                 && taxCategory.equals(other.taxCategory)
                 && title.equals(other.title)
+                && transferable.equals(other.transferable)
                 && visibility.equals(other.visibility)
                 && weight.equals(other.weight);
     }
@@ -323,6 +336,7 @@ public final class UpdateProductsRequest {
                 this.sendWelcomeMessage,
                 this.taxCategory,
                 this.title,
+                this.transferable,
                 this.visibility,
                 this.weight);
     }
@@ -360,6 +374,8 @@ public final class UpdateProductsRequest {
 
         private Optional<String> title = Optional.empty();
 
+        private Optional<Boolean> transferable = Optional.empty();
+
         private Optional<String> visibility = Optional.empty();
 
         private Optional<UpdateProductsRequestWeight> weight = Optional.empty();
@@ -380,6 +396,7 @@ public final class UpdateProductsRequest {
             sendWelcomeMessage(other.getSendWelcomeMessage());
             taxCategory(other.getTaxCategory());
             title(other.getTitle());
+            transferable(other.getTransferable());
             visibility(other.getVisibility());
             weight(other.getWeight());
             return this;
@@ -639,6 +656,20 @@ public final class UpdateProductsRequest {
         }
 
         /**
+         * <p>Whether customers can transfer their memberships to another user from their billing portal. Defaults to <code>true</code>. When <code>false</code>, buyers cannot create transfer links. You can still transfer memberships on their behalf.</p>
+         */
+        @JsonSetter(value = "transferable", nulls = Nulls.SKIP)
+        public Builder transferable(Optional<Boolean> transferable) {
+            this.transferable = transferable;
+            return this;
+        }
+
+        public Builder transferable(Boolean transferable) {
+            this.transferable = Optional.ofNullable(transferable);
+            return this;
+        }
+
+        /**
          * <p>Whether the product is visible to customers.</p>
          */
         @JsonSetter(value = "visibility", nulls = Nulls.SKIP)
@@ -690,6 +721,7 @@ public final class UpdateProductsRequest {
                     sendWelcomeMessage,
                     taxCategory,
                     title,
+                    transferable,
                     visibility,
                     weight,
                     additionalProperties);
@@ -708,6 +740,7 @@ public final class UpdateProductsRequest {
                     || key.equalsIgnoreCase("send_welcome_message")
                     || key.equalsIgnoreCase("tax_category")
                     || key.equalsIgnoreCase("title")
+                    || key.equalsIgnoreCase("transferable")
                     || key.equalsIgnoreCase("visibility")
                     || key.equalsIgnoreCase("weight")) {
                 return;
