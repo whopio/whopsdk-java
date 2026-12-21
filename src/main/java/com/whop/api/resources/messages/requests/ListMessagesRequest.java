@@ -103,7 +103,7 @@ public final class ListMessagesRequest {
     }
 
     /**
-     * @return Filter by public channel ID. An experience ID is also accepted for experience chat.
+     * @return Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed <code>lfeed_</code>, returns the chat messages of that livestream.
      */
     @JsonProperty("channel_id")
     public String getChannelId() {
@@ -312,7 +312,7 @@ public final class ListMessagesRequest {
 
     public interface ChannelIdStage {
         /**
-         * <p>Filter by public channel ID. An experience ID is also accepted for experience chat.</p>
+         * <p>Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed <code>lfeed_</code>, returns the chat messages of that livestream.</p>
          */
         _FinalStage channelId(@NotNull String channelId);
 
@@ -512,7 +512,7 @@ public final class ListMessagesRequest {
         }
 
         /**
-         * <p>Filter by public channel ID. An experience ID is also accepted for experience chat.</p>
+         * <p>Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed <code>lfeed_</code>, returns the chat messages of that livestream.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

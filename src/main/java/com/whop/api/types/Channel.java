@@ -137,6 +137,9 @@ public final class Channel {
         return deletedAt;
     }
 
+    /**
+     * @return Experience ID, prefixed <code>exp_</code>. Community and livestream channels have one. <code>null</code> for private and support channels, and for a livestream without an experience.
+     */
     @JsonIgnore
     public Optional<String> getExperienceId() {
         if (experienceId == null) {
@@ -157,7 +160,7 @@ public final class Channel {
     }
 
     /**
-     * @return The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.
+     * @return The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. <code>null</code> for one-to-one private channels or when the channel has no image.
      */
     @JsonIgnore
     public Optional<File> getIcon() {
@@ -181,7 +184,7 @@ public final class Channel {
     }
 
     /**
-     * @return When the channel last recorded message activity, as an ISO 8601 timestamp. Null when no message activity is recorded.
+     * @return When the channel last recorded message activity, as an ISO 8601 timestamp. For livestream channels, it matches the creation time of the message in <code>last_message_id</code>. <code>null</code> when the channel has no recorded message activity.
      */
     @JsonIgnore
     public Optional<String> getLastMessageAt() {
@@ -207,6 +210,9 @@ public final class Channel {
         return membership;
     }
 
+    /**
+     * @return Moderation settings of a community or livestream channel. <code>null</code> for private and support channels.
+     */
     @JsonIgnore
     public Optional<ChannelModeration> getModeration() {
         if (moderation == null) {
@@ -215,6 +221,9 @@ public final class Channel {
         return moderation;
     }
 
+    /**
+     * @return Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. <code>null</code> when the channel has no name.
+     */
     @JsonIgnore
     public Optional<String> getName() {
         if (name == null) {
@@ -224,7 +233,7 @@ public final class Channel {
     }
 
     /**
-     * @return Whether app notifications are on. Webhooks fire either way.
+     * @return Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always <code>false</code> for livestream channels, which send no message notifications or webhooks.
      */
     @JsonProperty("notifications_enabled")
     public boolean getNotificationsEnabled() {
@@ -403,7 +412,7 @@ public final class Channel {
 
     public interface NotificationsEnabledStage {
         /**
-         * <p>Whether app notifications are on. Webhooks fire either way.</p>
+         * <p>Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always <code>false</code> for livestream channels, which send no message notifications or webhooks.</p>
          */
         UpdatedAtStage notificationsEnabled(boolean notificationsEnabled);
     }
@@ -446,6 +455,9 @@ public final class Channel {
 
         _FinalStage deletedAt(Nullable<String> deletedAt);
 
+        /**
+         * <p>Experience ID, prefixed <code>exp_</code>. Community and livestream channels have one. <code>null</code> for private and support channels, and for a livestream without an experience.</p>
+         */
         _FinalStage experienceId(Optional<String> experienceId);
 
         _FinalStage experienceId(String experienceId);
@@ -462,7 +474,7 @@ public final class Channel {
         _FinalStage externalId(Nullable<String> externalId);
 
         /**
-         * <p>The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.</p>
+         * <p>The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. <code>null</code> for one-to-one private channels or when the channel has no image.</p>
          */
         _FinalStage icon(Optional<File> icon);
 
@@ -471,7 +483,7 @@ public final class Channel {
         _FinalStage icon(Nullable<File> icon);
 
         /**
-         * <p>When the channel last recorded message activity, as an ISO 8601 timestamp. Null when no message activity is recorded.</p>
+         * <p>When the channel last recorded message activity, as an ISO 8601 timestamp. For livestream channels, it matches the creation time of the message in <code>last_message_id</code>. <code>null</code> when the channel has no recorded message activity.</p>
          */
         _FinalStage lastMessageAt(Optional<String> lastMessageAt);
 
@@ -491,12 +503,18 @@ public final class Channel {
 
         _FinalStage membership(Nullable<ChannelMember> membership);
 
+        /**
+         * <p>Moderation settings of a community or livestream channel. <code>null</code> for private and support channels.</p>
+         */
         _FinalStage moderation(Optional<ChannelModeration> moderation);
 
         _FinalStage moderation(ChannelModeration moderation);
 
         _FinalStage moderation(Nullable<ChannelModeration> moderation);
 
+        /**
+         * <p>Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. <code>null</code> when the channel has no name.</p>
+         */
         _FinalStage name(Optional<String> name);
 
         _FinalStage name(String name);
@@ -603,7 +621,7 @@ public final class Channel {
         }
 
         /**
-         * <p>Whether app notifications are on. Webhooks fire either way.</p>
+         * <p>Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always <code>false</code> for livestream channels, which send no message notifications or webhooks.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -649,6 +667,10 @@ public final class Channel {
             return this;
         }
 
+        /**
+         * <p>Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. <code>null</code> when the channel has no name.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage name(Nullable<String> name) {
             if (name.isNull()) {
@@ -661,12 +683,19 @@ public final class Channel {
             return this;
         }
 
+        /**
+         * <p>Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. <code>null</code> when the channel has no name.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage name(String name) {
             this.name = Optional.ofNullable(name);
             return this;
         }
 
+        /**
+         * <p>Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. <code>null</code> when the channel has no name.</p>
+         */
         @java.lang.Override
         @JsonSetter(value = "name", nulls = Nulls.SKIP)
         public _FinalStage name(Optional<String> name) {
@@ -674,6 +703,10 @@ public final class Channel {
             return this;
         }
 
+        /**
+         * <p>Moderation settings of a community or livestream channel. <code>null</code> for private and support channels.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage moderation(Nullable<ChannelModeration> moderation) {
             if (moderation.isNull()) {
@@ -686,12 +719,19 @@ public final class Channel {
             return this;
         }
 
+        /**
+         * <p>Moderation settings of a community or livestream channel. <code>null</code> for private and support channels.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage moderation(ChannelModeration moderation) {
             this.moderation = Optional.ofNullable(moderation);
             return this;
         }
 
+        /**
+         * <p>Moderation settings of a community or livestream channel. <code>null</code> for private and support channels.</p>
+         */
         @java.lang.Override
         @JsonSetter(value = "moderation", nulls = Nulls.SKIP)
         public _FinalStage moderation(Optional<ChannelModeration> moderation) {
@@ -750,7 +790,7 @@ public final class Channel {
         }
 
         /**
-         * <p>When the channel last recorded message activity, as an ISO 8601 timestamp. Null when no message activity is recorded.</p>
+         * <p>When the channel last recorded message activity, as an ISO 8601 timestamp. For livestream channels, it matches the creation time of the message in <code>last_message_id</code>. <code>null</code> when the channel has no recorded message activity.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -766,7 +806,7 @@ public final class Channel {
         }
 
         /**
-         * <p>When the channel last recorded message activity, as an ISO 8601 timestamp. Null when no message activity is recorded.</p>
+         * <p>When the channel last recorded message activity, as an ISO 8601 timestamp. For livestream channels, it matches the creation time of the message in <code>last_message_id</code>. <code>null</code> when the channel has no recorded message activity.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -776,7 +816,7 @@ public final class Channel {
         }
 
         /**
-         * <p>When the channel last recorded message activity, as an ISO 8601 timestamp. Null when no message activity is recorded.</p>
+         * <p>When the channel last recorded message activity, as an ISO 8601 timestamp. For livestream channels, it matches the creation time of the message in <code>last_message_id</code>. <code>null</code> when the channel has no recorded message activity.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "last_message_at", nulls = Nulls.SKIP)
@@ -786,7 +826,7 @@ public final class Channel {
         }
 
         /**
-         * <p>The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.</p>
+         * <p>The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. <code>null</code> for one-to-one private channels or when the channel has no image.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -802,7 +842,7 @@ public final class Channel {
         }
 
         /**
-         * <p>The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.</p>
+         * <p>The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. <code>null</code> for one-to-one private channels or when the channel has no image.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -812,7 +852,7 @@ public final class Channel {
         }
 
         /**
-         * <p>The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.</p>
+         * <p>The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. <code>null</code> for one-to-one private channels or when the channel has no image.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "icon", nulls = Nulls.SKIP)
@@ -857,6 +897,10 @@ public final class Channel {
             return this;
         }
 
+        /**
+         * <p>Experience ID, prefixed <code>exp_</code>. Community and livestream channels have one. <code>null</code> for private and support channels, and for a livestream without an experience.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage experienceId(Nullable<String> experienceId) {
             if (experienceId.isNull()) {
@@ -869,12 +913,19 @@ public final class Channel {
             return this;
         }
 
+        /**
+         * <p>Experience ID, prefixed <code>exp_</code>. Community and livestream channels have one. <code>null</code> for private and support channels, and for a livestream without an experience.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
         @java.lang.Override
         public _FinalStage experienceId(String experienceId) {
             this.experienceId = Optional.ofNullable(experienceId);
             return this;
         }
 
+        /**
+         * <p>Experience ID, prefixed <code>exp_</code>. Community and livestream channels have one. <code>null</code> for private and support channels, and for a livestream without an experience.</p>
+         */
         @java.lang.Override
         @JsonSetter(value = "experience_id", nulls = Nulls.SKIP)
         public _FinalStage experienceId(Optional<String> experienceId) {

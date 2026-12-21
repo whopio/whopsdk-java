@@ -159,7 +159,7 @@ public final class ChatMessage {
     }
 
     /**
-     * @return <code>true</code> if the author is a team member of the account that owns this community channel. <code>false</code> for partners, private and support channels, and deleted messages.
+     * @return <code>true</code> if the author is a team member of the account that owns this community channel. <code>false</code> for partners and deleted messages, and in private, support, and livestream channels.
      */
     @JsonProperty("author_is_team_member")
     public boolean getAuthorIsTeamMember() {
@@ -353,7 +353,7 @@ public final class ChatMessage {
     }
 
     /**
-     * @return Experience view count. <code>null</code> for DM-backed channels.
+     * @return Experience view count. <code>null</code> for private, support, and livestream channels.
      */
     @JsonIgnore
     public Optional<Integer> getViewCount() {
@@ -527,7 +527,7 @@ public final class ChatMessage {
 
     public interface AuthorIsTeamMemberStage {
         /**
-         * <p><code>true</code> if the author is a team member of the account that owns this community channel. <code>false</code> for partners, private and support channels, and deleted messages.</p>
+         * <p><code>true</code> if the author is a team member of the account that owns this community channel. <code>false</code> for partners and deleted messages, and in private, support, and livestream channels.</p>
          */
         ChannelIdStage authorIsTeamMember(boolean authorIsTeamMember);
 
@@ -715,7 +715,7 @@ public final class ChatMessage {
         _FinalStage replyingToUserId(Nullable<String> replyingToUserId);
 
         /**
-         * <p>Experience view count. <code>null</code> for DM-backed channels.</p>
+         * <p>Experience view count. <code>null</code> for private, support, and livestream channels.</p>
          */
         _FinalStage viewCount(Optional<Integer> viewCount);
 
@@ -830,7 +830,7 @@ public final class ChatMessage {
         }
 
         /**
-         * <p><code>true</code> if the author is a team member of the account that owns this community channel. <code>false</code> for partners, private and support channels, and deleted messages.</p>
+         * <p><code>true</code> if the author is a team member of the account that owns this community channel. <code>false</code> for partners and deleted messages, and in private, support, and livestream channels.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -913,7 +913,7 @@ public final class ChatMessage {
         }
 
         /**
-         * <p>Experience view count. <code>null</code> for DM-backed channels.</p>
+         * <p>Experience view count. <code>null</code> for private, support, and livestream channels.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -929,7 +929,7 @@ public final class ChatMessage {
         }
 
         /**
-         * <p>Experience view count. <code>null</code> for DM-backed channels.</p>
+         * <p>Experience view count. <code>null</code> for private, support, and livestream channels.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -939,7 +939,7 @@ public final class ChatMessage {
         }
 
         /**
-         * <p>Experience view count. <code>null</code> for DM-backed channels.</p>
+         * <p>Experience view count. <code>null</code> for private, support, and livestream channels.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "view_count", nulls = Nulls.SKIP)

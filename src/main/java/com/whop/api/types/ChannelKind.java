@@ -9,6 +9,8 @@ import com.fasterxml.jackson.annotation.JsonValue;
 public final class ChannelKind {
     public static final ChannelKind COMMUNITY = new ChannelKind(Value.COMMUNITY, "community");
 
+    public static final ChannelKind LIVESTREAM = new ChannelKind(Value.LIVESTREAM, "livestream");
+
     public static final ChannelKind PRIVATE = new ChannelKind(Value.PRIVATE, "private");
 
     public static final ChannelKind SUPPORT = new ChannelKind(Value.SUPPORT, "support");
@@ -46,6 +48,8 @@ public final class ChannelKind {
         switch (value) {
             case COMMUNITY:
                 return visitor.visitCommunity();
+            case LIVESTREAM:
+                return visitor.visitLivestream();
             case PRIVATE:
                 return visitor.visitPrivate();
             case SUPPORT:
@@ -61,6 +65,8 @@ public final class ChannelKind {
         switch (value) {
             case "community":
                 return COMMUNITY;
+            case "livestream":
+                return LIVESTREAM;
             case "private":
                 return PRIVATE;
             case "support":
@@ -77,6 +83,8 @@ public final class ChannelKind {
 
         SUPPORT,
 
+        LIVESTREAM,
+
         UNKNOWN
     }
 
@@ -86,6 +94,8 @@ public final class ChannelKind {
         T visitCommunity();
 
         T visitSupport();
+
+        T visitLivestream();
 
         T visitUnknown(String unknownType);
     }

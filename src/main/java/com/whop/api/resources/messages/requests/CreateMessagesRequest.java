@@ -90,7 +90,7 @@ public final class CreateMessagesRequest {
     }
 
     /**
-     * @return Public channel ID, or an experience ID for experience chat.
+     * @return Public channel ID, or an experience ID for experience chat. A livestream ID, prefixed <code>lfeed_</code>, sends the message to the chat of that livestream.
      */
     @JsonProperty("channel_id")
     public String getChannelId() {
@@ -200,7 +200,7 @@ public final class CreateMessagesRequest {
 
     public interface ChannelIdStage {
         /**
-         * <p>Public channel ID, or an experience ID for experience chat.</p>
+         * <p>Public channel ID, or an experience ID for experience chat. A livestream ID, prefixed <code>lfeed_</code>, sends the message to the chat of that livestream.</p>
          */
         ContentStage channelId(@NotNull String channelId);
 
@@ -317,7 +317,7 @@ public final class CreateMessagesRequest {
         }
 
         /**
-         * <p>Public channel ID, or an experience ID for experience chat.</p>
+         * <p>Public channel ID, or an experience ID for experience chat. A livestream ID, prefixed <code>lfeed_</code>, sends the message to the chat of that livestream.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

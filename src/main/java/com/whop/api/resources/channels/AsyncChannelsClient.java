@@ -135,7 +135,7 @@ public class AsyncChannelsClient {
     }
 
     /**
-     * Retrieve a channel.
+     * Retrieve a channel. Pass a livestream ID, prefixed <code>lfeed_</code>, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
      */
     public CompletableFuture<Channel> retrieve(String id) {
         CompletableFuture<WhopApiHttpResponse<Channel>> rawFuture = this.rawClient.retrieve(id);
@@ -149,7 +149,7 @@ public class AsyncChannelsClient {
     }
 
     /**
-     * Retrieve a channel.
+     * Retrieve a channel. Pass a livestream ID, prefixed <code>lfeed_</code>, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
      */
     public CompletableFuture<Channel> retrieve(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Channel>> rawFuture = this.rawClient.retrieve(id, requestOptions);
@@ -163,7 +163,7 @@ public class AsyncChannelsClient {
     }
 
     /**
-     * Retrieve a channel.
+     * Retrieve a channel. Pass a livestream ID, prefixed <code>lfeed_</code>, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
      */
     public CompletableFuture<Channel> retrieve(String id, RetrieveChannelsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Channel>> rawFuture = this.rawClient.retrieve(id, request);
@@ -177,7 +177,7 @@ public class AsyncChannelsClient {
     }
 
     /**
-     * Retrieve a channel.
+     * Retrieve a channel. Pass a livestream ID, prefixed <code>lfeed_</code>, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
      */
     public CompletableFuture<Channel> retrieve(
             String id, RetrieveChannelsRequest request, RequestOptions requestOptions) {

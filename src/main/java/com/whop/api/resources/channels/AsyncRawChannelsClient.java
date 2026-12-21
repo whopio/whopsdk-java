@@ -404,28 +404,28 @@ public class AsyncRawChannelsClient {
     }
 
     /**
-     * Retrieve a channel.
+     * Retrieve a channel. Pass a livestream ID, prefixed <code>lfeed_</code>, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
      */
     public CompletableFuture<WhopApiHttpResponse<Channel>> retrieve(String id) {
         return retrieve(id, RetrieveChannelsRequest.builder().build());
     }
 
     /**
-     * Retrieve a channel.
+     * Retrieve a channel. Pass a livestream ID, prefixed <code>lfeed_</code>, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
      */
     public CompletableFuture<WhopApiHttpResponse<Channel>> retrieve(String id, RequestOptions requestOptions) {
         return retrieve(id, RetrieveChannelsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Retrieve a channel.
+     * Retrieve a channel. Pass a livestream ID, prefixed <code>lfeed_</code>, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
      */
     public CompletableFuture<WhopApiHttpResponse<Channel>> retrieve(String id, RetrieveChannelsRequest request) {
         return retrieve(id, request, null);
     }
 
     /**
-     * Retrieve a channel.
+     * Retrieve a channel. Pass a livestream ID, prefixed <code>lfeed_</code>, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
      */
     public CompletableFuture<WhopApiHttpResponse<Channel>> retrieve(
             String id, RetrieveChannelsRequest request, RequestOptions requestOptions) {

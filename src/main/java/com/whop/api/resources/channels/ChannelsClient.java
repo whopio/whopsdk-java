@@ -83,28 +83,28 @@ public class ChannelsClient {
     }
 
     /**
-     * Retrieve a channel.
+     * Retrieve a channel. Pass a livestream ID, prefixed <code>lfeed_</code>, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
      */
     public Channel retrieve(String id) {
         return this.rawClient.retrieve(id).body();
     }
 
     /**
-     * Retrieve a channel.
+     * Retrieve a channel. Pass a livestream ID, prefixed <code>lfeed_</code>, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
      */
     public Channel retrieve(String id, RequestOptions requestOptions) {
         return this.rawClient.retrieve(id, requestOptions).body();
     }
 
     /**
-     * Retrieve a channel.
+     * Retrieve a channel. Pass a livestream ID, prefixed <code>lfeed_</code>, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
      */
     public Channel retrieve(String id, RetrieveChannelsRequest request) {
         return this.rawClient.retrieve(id, request).body();
     }
 
     /**
-     * Retrieve a channel.
+     * Retrieve a channel. Pass a livestream ID, prefixed <code>lfeed_</code>, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
      */
     public Channel retrieve(String id, RetrieveChannelsRequest request, RequestOptions requestOptions) {
         return this.rawClient.retrieve(id, request, requestOptions).body();
