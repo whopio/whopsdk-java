@@ -48,7 +48,7 @@ public final class PaymentMethodDisplayPreview {
     }
 
     /**
-     * @return Uniquely identifies this particular card number. Matches the <code>fingerprint</code> on any payment method saved from this token, so you can recognize a card across attempts. For a wallet, this identifies the network token rather than the underlying card.
+     * @return Identifies the card, so you can recognize it across attempts. For a card, it matches the <code>fingerprint</code> on any payment method saved from this token. For an Apple Pay wallet, it identifies the account number Apple Pay supplied, so one card can have more than one value. An Apple Pay value does not match the saved payment method. Absent for a Google Pay wallet, whose card number is not readable before the payment.
      */
     @JsonProperty("fingerprint")
     public Optional<String> getFingerprint() {
@@ -126,7 +126,7 @@ public final class PaymentMethodDisplayPreview {
         }
 
         /**
-         * <p>Uniquely identifies this particular card number. Matches the <code>fingerprint</code> on any payment method saved from this token, so you can recognize a card across attempts. For a wallet, this identifies the network token rather than the underlying card.</p>
+         * <p>Identifies the card, so you can recognize it across attempts. For a card, it matches the <code>fingerprint</code> on any payment method saved from this token. For an Apple Pay wallet, it identifies the account number Apple Pay supplied, so one card can have more than one value. An Apple Pay value does not match the saved payment method. Absent for a Google Pay wallet, whose card number is not readable before the payment.</p>
          */
         @JsonSetter(value = "fingerprint", nulls = Nulls.SKIP)
         public Builder fingerprint(Optional<String> fingerprint) {
