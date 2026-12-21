@@ -26,7 +26,11 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = DomainPixelAuditFix.Builder.class)
 public final class DomainPixelAuditFix {
+    private final Optional<DomainPixelAuditFixAction> action;
+
     private final List<String> campaignIds;
+
+    private final boolean done;
 
     private final Optional<String> lastSpendDate;
 
@@ -45,7 +49,9 @@ public final class DomainPixelAuditFix {
     private final Map<String, Object> additionalProperties;
 
     private DomainPixelAuditFix(
+            Optional<DomainPixelAuditFixAction> action,
             List<String> campaignIds,
+            boolean done,
             Optional<String> lastSpendDate,
             Optional<String> recordingId,
             Optional<Double> recordingSeconds,
@@ -54,7 +60,9 @@ public final class DomainPixelAuditFix {
             Optional<Money> spend,
             String title,
             Map<String, Object> additionalProperties) {
+        this.action = action;
         this.campaignIds = campaignIds;
+        this.done = done;
         this.lastSpendDate = lastSpendDate;
         this.recordingId = recordingId;
         this.recordingSeconds = recordingSeconds;
@@ -65,9 +73,28 @@ public final class DomainPixelAuditFix {
         this.additionalProperties = additionalProperties;
     }
 
+    /**
+     * @return The change in the ads dashboard that makes the whole fix in one click, while it still applies to the account's campaigns. <code>null</code> when the fix is on the site, needs more than one change, or you can't read the account's ad campaigns.
+     */
+    @JsonIgnore
+    public Optional<DomainPixelAuditFixAction> getAction() {
+        if (action == null) {
+            return Optional.empty();
+        }
+        return action;
+    }
+
     @JsonProperty("campaign_ids")
     public List<String> getCampaignIds() {
         return campaignIds;
+    }
+
+    /**
+     * @return Whether the account's campaigns already have the change <code>action</code> makes: the daily budget is the recommended amount, or the ad group is paused. A done fix has no <code>action</code>. <code>false</code> when you can't read the account's ad campaigns.
+     */
+    @JsonProperty("done")
+    public boolean getDone() {
+        return done;
     }
 
     /**
@@ -142,6 +169,12 @@ public final class DomainPixelAuditFix {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("action")
+    private Optional<DomainPixelAuditFixAction> _getAction() {
+        return action;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("last_spend_date")
     private Optional<String> _getLastSpendDate() {
         return lastSpendDate;
@@ -183,7 +216,9 @@ public final class DomainPixelAuditFix {
     }
 
     private boolean equalTo(DomainPixelAuditFix other) {
-        return campaignIds.equals(other.campaignIds)
+        return action.equals(other.action)
+                && campaignIds.equals(other.campaignIds)
+                && done == other.done
                 && lastSpendDate.equals(other.lastSpendDate)
                 && recordingId.equals(other.recordingId)
                 && recordingSeconds.equals(other.recordingSeconds)
@@ -196,7 +231,9 @@ public final class DomainPixelAuditFix {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.action,
                 this.campaignIds,
+                this.done,
                 this.lastSpendDate,
                 this.recordingId,
                 this.recordingSeconds,
@@ -211,8 +248,17 @@ public final class DomainPixelAuditFix {
         return ObjectMappers.stringify(this);
     }
 
-    public static SentenceStage builder() {
+    public static DoneStage builder() {
         return new Builder();
+    }
+
+    public interface DoneStage {
+        /**
+         * <p>Whether the account's campaigns already have the change <code>action</code> makes: the daily budget is the recommended amount, or the ad group is paused. A done fix has no <code>action</code>. <code>false</code> when you can't read the account's ad campaigns.</p>
+         */
+        SentenceStage done(boolean done);
+
+        Builder from(DomainPixelAuditFix other);
     }
 
     public interface SentenceStage {
@@ -220,8 +266,6 @@ public final class DomainPixelAuditFix {
          * <p>What goes wrong and how big it is, in one plain sentence with the account's own numbers.</p>
          */
         TitleStage sentence(@NotNull String sentence);
-
-        Builder from(DomainPixelAuditFix other);
     }
 
     public interface TitleStage {
@@ -237,6 +281,15 @@ public final class DomainPixelAuditFix {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>The change in the ads dashboard that makes the whole fix in one click, while it still applies to the account's campaigns. <code>null</code> when the fix is on the site, needs more than one change, or you can't read the account's ad campaigns.</p>
+         */
+        _FinalStage action(Optional<DomainPixelAuditFixAction> action);
+
+        _FinalStage action(DomainPixelAuditFixAction action);
+
+        _FinalStage action(Nullable<DomainPixelAuditFixAction> action);
 
         _FinalStage campaignIds(List<String> campaignIds);
 
@@ -291,7 +344,9 @@ public final class DomainPixelAuditFix {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements SentenceStage, TitleStage, _FinalStage {
+    public static final class Builder implements DoneStage, SentenceStage, TitleStage, _FinalStage {
+        private boolean done;
+
         private String sentence;
 
         private String title;
@@ -308,13 +363,17 @@ public final class DomainPixelAuditFix {
 
         private List<String> campaignIds = new ArrayList<>();
 
+        private Optional<DomainPixelAuditFixAction> action = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(DomainPixelAuditFix other) {
+            action(other.getAction());
             campaignIds(other.getCampaignIds());
+            done(other.getDone());
             lastSpendDate(other.getLastSpendDate());
             recordingId(other.getRecordingId());
             recordingSeconds(other.getRecordingSeconds());
@@ -322,6 +381,17 @@ public final class DomainPixelAuditFix {
             sentence(other.getSentence());
             spend(other.getSpend());
             title(other.getTitle());
+            return this;
+        }
+
+        /**
+         * <p>Whether the account's campaigns already have the change <code>action</code> makes: the daily budget is the recommended amount, or the ad group is paused. A done fix has no <code>action</code>. <code>false</code> when you can't read the account's ad campaigns.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("done")
+        public SentenceStage done(boolean done) {
+            this.done = done;
             return this;
         }
 
@@ -551,10 +621,48 @@ public final class DomainPixelAuditFix {
             return this;
         }
 
+        /**
+         * <p>The change in the ads dashboard that makes the whole fix in one click, while it still applies to the account's campaigns. <code>null</code> when the fix is on the site, needs more than one change, or you can't read the account's ad campaigns.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage action(Nullable<DomainPixelAuditFixAction> action) {
+            if (action.isNull()) {
+                this.action = null;
+            } else if (action.isEmpty()) {
+                this.action = Optional.empty();
+            } else {
+                this.action = Optional.of(action.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The change in the ads dashboard that makes the whole fix in one click, while it still applies to the account's campaigns. <code>null</code> when the fix is on the site, needs more than one change, or you can't read the account's ad campaigns.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage action(DomainPixelAuditFixAction action) {
+            this.action = Optional.ofNullable(action);
+            return this;
+        }
+
+        /**
+         * <p>The change in the ads dashboard that makes the whole fix in one click, while it still applies to the account's campaigns. <code>null</code> when the fix is on the site, needs more than one change, or you can't read the account's ad campaigns.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "action", nulls = Nulls.SKIP)
+        public _FinalStage action(Optional<DomainPixelAuditFixAction> action) {
+            this.action = action;
+            return this;
+        }
+
         @java.lang.Override
         public DomainPixelAuditFix build() {
             return new DomainPixelAuditFix(
+                    action,
                     campaignIds,
+                    done,
                     lastSpendDate,
                     recordingId,
                     recordingSeconds,
@@ -567,7 +675,9 @@ public final class DomainPixelAuditFix {
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("campaign_ids")
+            if (key.equalsIgnoreCase("action")
+                    || key.equalsIgnoreCase("campaign_ids")
+                    || key.equalsIgnoreCase("done")
                     || key.equalsIgnoreCase("last_spend_date")
                     || key.equalsIgnoreCase("recording_id")
                     || key.equalsIgnoreCase("recording_seconds")
