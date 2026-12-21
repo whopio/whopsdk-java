@@ -106,7 +106,7 @@ public final class CreateSuspensionAppealsRequestSuspensionAppealSubmission {
     }
 
     /**
-     * @return Private file IDs uploaded by the caller, at most 10 MB each.
+     * @return Private file IDs uploaded by the caller, at most 10 MB each. A signed-in caller must include at least one when the context returns receipts.
      */
     @JsonProperty("evidence_file_ids")
     public Optional<List<String>> getEvidenceFileIds() {
@@ -122,7 +122,7 @@ public final class CreateSuspensionAppealsRequestSuspensionAppealSubmission {
     }
 
     /**
-     * @return Optional fulfillment proofs for receipts returned by the context. May be empty.
+     * @return Fulfillment proofs for receipts returned by the context. A signed-in caller must include one for every receipt. An API key caller may omit them.
      */
     @JsonProperty("proofs")
     public Optional<List<CreateSuspensionAppealsRequestSuspensionAppealSubmissionProofsItem>> getProofs() {
@@ -304,7 +304,7 @@ public final class CreateSuspensionAppealsRequestSuspensionAppealSubmission {
         }
 
         /**
-         * <p>Private file IDs uploaded by the caller, at most 10 MB each.</p>
+         * <p>Private file IDs uploaded by the caller, at most 10 MB each. A signed-in caller must include at least one when the context returns receipts.</p>
          */
         @JsonSetter(value = "evidence_file_ids", nulls = Nulls.SKIP)
         public Builder evidenceFileIds(Optional<List<String>> evidenceFileIds) {
@@ -332,7 +332,7 @@ public final class CreateSuspensionAppealsRequestSuspensionAppealSubmission {
         }
 
         /**
-         * <p>Optional fulfillment proofs for receipts returned by the context. May be empty.</p>
+         * <p>Fulfillment proofs for receipts returned by the context. A signed-in caller must include one for every receipt. An API key caller may omit them.</p>
          */
         @JsonSetter(value = "proofs", nulls = Nulls.SKIP)
         public Builder proofs(
