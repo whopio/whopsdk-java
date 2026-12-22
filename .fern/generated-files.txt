@@ -2159,6 +2159,7 @@ src/main/java/com/whop/api/resources/paymentrules/requests/DeletePaymentRulesReq
 src/main/java/com/whop/api/resources/paymentrules/requests/ListFieldsPaymentRulesRequest.java
 src/main/java/com/whop/api/resources/paymentrules/requests/ListPaymentRulesRequest.java
 src/main/java/com/whop/api/resources/paymentrules/requests/ReplacePaymentRulesRequest.java
+src/main/java/com/whop/api/resources/paymentrules/requests/RetrieveCheckSharesPaymentRulesRequest.java
 src/main/java/com/whop/api/resources/paymentrules/requests/RetrievePaymentRulesRequest.java
 src/main/java/com/whop/api/resources/paymentrules/requests/UpdatePaymentRulesRequest.java
 src/main/java/com/whop/api/resources/paymentrules/types/CreatePaymentRulesRequestAction.java
@@ -4675,6 +4676,8 @@ src/main/java/com/whop/api/types/PaymentResolutionCenterIneligibleReason.java
 src/main/java/com/whop/api/types/PaymentRiskAnalysis.java
 src/main/java/com/whop/api/types/PaymentRule.java
 src/main/java/com/whop/api/types/PaymentRuleAction.java
+src/main/java/com/whop/api/types/PaymentRuleCheckShare.java
+src/main/java/com/whop/api/types/PaymentRuleCheckShares.java
 src/main/java/com/whop/api/types/PaymentRuleCondition.java
 src/main/java/com/whop/api/types/PaymentRuleConditionField.java
 src/main/java/com/whop/api/types/PaymentRuleConditionOperator.java

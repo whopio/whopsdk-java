@@ -27,11 +27,13 @@ import com.whop.api.resources.paymentrules.requests.DeletePaymentRulesRequest;
 import com.whop.api.resources.paymentrules.requests.ListFieldsPaymentRulesRequest;
 import com.whop.api.resources.paymentrules.requests.ListPaymentRulesRequest;
 import com.whop.api.resources.paymentrules.requests.ReplacePaymentRulesRequest;
+import com.whop.api.resources.paymentrules.requests.RetrieveCheckSharesPaymentRulesRequest;
 import com.whop.api.resources.paymentrules.requests.RetrievePaymentRulesRequest;
 import com.whop.api.resources.paymentrules.requests.UpdatePaymentRulesRequest;
 import com.whop.api.resources.paymentrules.types.ListFieldsPaymentRulesResponse;
 import com.whop.api.resources.paymentrules.types.ListPaymentRulesResponse;
 import com.whop.api.types.PaymentRule;
+import com.whop.api.types.PaymentRuleCheckShares;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -247,6 +249,84 @@ public class RawPaymentRulesClient {
                 }
             } catch (JsonProcessingException ignored) {
                 // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new WhopApiApiException(
+                    "Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new WhopApiException("Network error executing HTTP request", e);
+        }
+    }
+
+    /**
+     * Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+     */
+    public WhopApiHttpResponse<PaymentRuleCheckShares> retrieveCheckShares() {
+        return retrieveCheckShares(
+                RetrieveCheckSharesPaymentRulesRequest.builder().build());
+    }
+
+    /**
+     * Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+     */
+    public WhopApiHttpResponse<PaymentRuleCheckShares> retrieveCheckShares(RequestOptions requestOptions) {
+        return retrieveCheckShares(
+                RetrieveCheckSharesPaymentRulesRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+     */
+    public WhopApiHttpResponse<PaymentRuleCheckShares> retrieveCheckShares(
+            RetrieveCheckSharesPaymentRulesRequest request) {
+        return retrieveCheckShares(request, null);
+    }
+
+    /**
+     * Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+     */
+    public WhopApiHttpResponse<PaymentRuleCheckShares> retrieveCheckShares(
+            RetrieveCheckSharesPaymentRulesRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("payment_rules/check_shares");
+        if (request.getAccountId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "account_id", request.getAccountId().get(), false);
+        }
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method("GET", null)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new WhopApiHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PaymentRuleCheckShares.class),
+                        response);
             }
             Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
             throw new WhopApiApiException(

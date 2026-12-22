@@ -32753,6 +32753,64 @@ client.paymentRules().create(
 </dl>
 </details>
 
+<details><summary><code>client.paymentRules.retrieveCheckShares() -> PaymentRuleCheckShares</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.paymentRules().retrieveCheckShares(
+    RetrieveCheckSharesPaymentRulesRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `Optional<String>` — The account to read. Defaults to the account the request is acting for.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.paymentRules.listFields() -> ListFieldsPaymentRulesResponse</code></summary>
 <dl>
 <dd>

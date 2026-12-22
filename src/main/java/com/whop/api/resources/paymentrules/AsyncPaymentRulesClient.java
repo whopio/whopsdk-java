@@ -14,10 +14,12 @@ import com.whop.api.resources.paymentrules.requests.DeletePaymentRulesRequest;
 import com.whop.api.resources.paymentrules.requests.ListFieldsPaymentRulesRequest;
 import com.whop.api.resources.paymentrules.requests.ListPaymentRulesRequest;
 import com.whop.api.resources.paymentrules.requests.ReplacePaymentRulesRequest;
+import com.whop.api.resources.paymentrules.requests.RetrieveCheckSharesPaymentRulesRequest;
 import com.whop.api.resources.paymentrules.requests.RetrievePaymentRulesRequest;
 import com.whop.api.resources.paymentrules.requests.UpdatePaymentRulesRequest;
 import com.whop.api.resources.paymentrules.types.ListFieldsPaymentRulesResponse;
 import com.whop.api.types.PaymentRule;
+import com.whop.api.types.PaymentRuleCheckShares;
 import java.util.concurrent.CompletableFuture;
 
 public class AsyncPaymentRulesClient {
@@ -117,6 +119,67 @@ public class AsyncPaymentRulesClient {
     public CompletableFuture<PaymentRule> create(CreatePaymentRulesRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<PaymentRule>> rawFuture = this.rawClient.create(request, requestOptions);
         CompletableFuture<PaymentRule> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+     */
+    public CompletableFuture<PaymentRuleCheckShares> retrieveCheckShares() {
+        CompletableFuture<WhopApiHttpResponse<PaymentRuleCheckShares>> rawFuture = this.rawClient.retrieveCheckShares();
+        CompletableFuture<PaymentRuleCheckShares> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+     */
+    public CompletableFuture<PaymentRuleCheckShares> retrieveCheckShares(RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<PaymentRuleCheckShares>> rawFuture =
+                this.rawClient.retrieveCheckShares(requestOptions);
+        CompletableFuture<PaymentRuleCheckShares> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+     */
+    public CompletableFuture<PaymentRuleCheckShares> retrieveCheckShares(
+            RetrieveCheckSharesPaymentRulesRequest request) {
+        CompletableFuture<WhopApiHttpResponse<PaymentRuleCheckShares>> rawFuture =
+                this.rawClient.retrieveCheckShares(request);
+        CompletableFuture<PaymentRuleCheckShares> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+     */
+    public CompletableFuture<PaymentRuleCheckShares> retrieveCheckShares(
+            RetrieveCheckSharesPaymentRulesRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<PaymentRuleCheckShares>> rawFuture =
+                this.rawClient.retrieveCheckShares(request, requestOptions);
+        CompletableFuture<PaymentRuleCheckShares> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

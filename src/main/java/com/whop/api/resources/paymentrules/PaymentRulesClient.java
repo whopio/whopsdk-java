@@ -13,10 +13,12 @@ import com.whop.api.resources.paymentrules.requests.DeletePaymentRulesRequest;
 import com.whop.api.resources.paymentrules.requests.ListFieldsPaymentRulesRequest;
 import com.whop.api.resources.paymentrules.requests.ListPaymentRulesRequest;
 import com.whop.api.resources.paymentrules.requests.ReplacePaymentRulesRequest;
+import com.whop.api.resources.paymentrules.requests.RetrieveCheckSharesPaymentRulesRequest;
 import com.whop.api.resources.paymentrules.requests.RetrievePaymentRulesRequest;
 import com.whop.api.resources.paymentrules.requests.UpdatePaymentRulesRequest;
 import com.whop.api.resources.paymentrules.types.ListFieldsPaymentRulesResponse;
 import com.whop.api.types.PaymentRule;
+import com.whop.api.types.PaymentRuleCheckShares;
 
 public class PaymentRulesClient {
     protected final ClientOptions clientOptions;
@@ -75,6 +77,35 @@ public class PaymentRulesClient {
      */
     public PaymentRule create(CreatePaymentRulesRequest request, RequestOptions requestOptions) {
         return this.rawClient.create(request, requestOptions).body();
+    }
+
+    /**
+     * Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+     */
+    public PaymentRuleCheckShares retrieveCheckShares() {
+        return this.rawClient.retrieveCheckShares().body();
+    }
+
+    /**
+     * Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+     */
+    public PaymentRuleCheckShares retrieveCheckShares(RequestOptions requestOptions) {
+        return this.rawClient.retrieveCheckShares(requestOptions).body();
+    }
+
+    /**
+     * Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+     */
+    public PaymentRuleCheckShares retrieveCheckShares(RetrieveCheckSharesPaymentRulesRequest request) {
+        return this.rawClient.retrieveCheckShares(request).body();
+    }
+
+    /**
+     * Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+     */
+    public PaymentRuleCheckShares retrieveCheckShares(
+            RetrieveCheckSharesPaymentRulesRequest request, RequestOptions requestOptions) {
+        return this.rawClient.retrieveCheckShares(request, requestOptions).body();
     }
 
     /**
