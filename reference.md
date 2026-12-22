@@ -48068,7 +48068,7 @@ client.webhooks().list(
 <dl>
 <dd>
 
-**accountId:** `Optional<String>` — The unique identifier of the account to list webhooks for.
+**accountId:** `Optional<String>` — The unique identifier of the account to list webhooks for. Omit it with a user API key to list the webhooks of the user who owns the key.
     
 </dd>
 </dl>
@@ -48215,7 +48215,7 @@ client.webhooks().create(
 <dl>
 <dd>
 
-**resourceId:** `Optional<String>` — The account or app to create the webhook for. Defaults to the current account.
+**resourceId:** `Optional<String>` — The account or app to create the webhook for. Defaults to the current account. With a user API key, this can only be the user who owns the key, which is also the default.
     
 </dd>
 </dl>

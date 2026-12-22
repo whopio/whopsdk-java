@@ -263,6 +263,9 @@ public final class PermissionAction {
     public static final PermissionAction INCORPORATION_WRITE =
             new PermissionAction(Value.INCORPORATION_WRITE, "incorporation:write");
 
+    public static final PermissionAction USER_WEBHOOK_CREATE =
+            new PermissionAction(Value.USER_WEBHOOK_CREATE, "user:webhook:create");
+
     public static final PermissionAction MEMBER_MANAGE = new PermissionAction(Value.MEMBER_MANAGE, "member:manage");
 
     public static final PermissionAction MEMBER_BASIC_READ =
@@ -1117,6 +1120,8 @@ public final class PermissionAction {
                 return visitor.visitForumPostCreate();
             case INCORPORATION_WRITE:
                 return visitor.visitIncorporationWrite();
+            case USER_WEBHOOK_CREATE:
+                return visitor.visitUserWebhookCreate();
             case MEMBER_MANAGE:
                 return visitor.visitMemberManage();
             case MEMBER_BASIC_READ:
@@ -1754,6 +1759,8 @@ public final class PermissionAction {
                 return FORUM_POST_CREATE;
             case "incorporation:write":
                 return INCORPORATION_WRITE;
+            case "user:webhook:create":
+                return USER_WEBHOOK_CREATE;
             case "member:manage":
                 return MEMBER_MANAGE;
             case "member:basic:read":
@@ -2752,6 +2759,8 @@ public final class PermissionAction {
 
         USER_STAFF_READ,
 
+        USER_WEBHOOK_CREATE,
+
         WAITLIST_ENTRY_CANCEL,
 
         WAITLIST_ENTRY_CREATE,
@@ -3383,6 +3392,8 @@ public final class PermissionAction {
         T visitUserProfileUpdate();
 
         T visitUserStaffRead();
+
+        T visitUserWebhookCreate();
 
         T visitWaitlistEntryCancel();
 

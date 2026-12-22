@@ -52,6 +52,8 @@ public final class Webhook {
 
     private final String resourceId;
 
+    private final Optional<String> testPassedAt;
+
     private final List<WebhookTestableEventsItem> testableEvents;
 
     private final Optional<String> title;
@@ -76,6 +78,7 @@ public final class Webhook {
             String id,
             Optional<String> lastFailureAt,
             String resourceId,
+            Optional<String> testPassedAt,
             List<WebhookTestableEventsItem> testableEvents,
             Optional<String> title,
             String url,
@@ -94,6 +97,7 @@ public final class Webhook {
         this.id = id;
         this.lastFailureAt = lastFailureAt;
         this.resourceId = resourceId;
+        this.testPassedAt = testPassedAt;
         this.testableEvents = testableEvents;
         this.title = title;
         this.url = url;
@@ -210,11 +214,22 @@ public final class Webhook {
     }
 
     /**
-     * @return ID of the resource (account or app) this webhook is attached to.
+     * @return ID of the resource (account, app or user) this webhook is attached to.
      */
     @JsonProperty("resource_id")
     public String getResourceId() {
         return resourceId;
+    }
+
+    /**
+     * @return When the endpoint last answered a test event with a 2xx response, as an ISO 8601 timestamp. A new <code>url</code> resets it. <code>null</code> when no passed test is recorded for the current <code>url</code>.
+     */
+    @JsonIgnore
+    public Optional<String> getTestPassedAt() {
+        if (testPassedAt == null) {
+            return Optional.empty();
+        }
+        return testPassedAt;
     }
 
     @JsonProperty("testable_events")
@@ -283,6 +298,12 @@ public final class Webhook {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("test_passed_at")
+    private Optional<String> _getTestPassedAt() {
+        return testPassedAt;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("title")
     private Optional<String> _getTitle() {
         return title;
@@ -319,6 +340,7 @@ public final class Webhook {
                 && id.equals(other.id)
                 && lastFailureAt.equals(other.lastFailureAt)
                 && resourceId.equals(other.resourceId)
+                && testPassedAt.equals(other.testPassedAt)
                 && testableEvents.equals(other.testableEvents)
                 && title.equals(other.title)
                 && url.equals(other.url)
@@ -341,6 +363,7 @@ public final class Webhook {
                 this.id,
                 this.lastFailureAt,
                 this.resourceId,
+                this.testPassedAt,
                 this.testableEvents,
                 this.title,
                 this.url,
@@ -402,7 +425,7 @@ public final class Webhook {
 
     public interface ResourceIdStage {
         /**
-         * <p>ID of the resource (account or app) this webhook is attached to.</p>
+         * <p>ID of the resource (account, app or user) this webhook is attached to.</p>
          */
         UrlStage resourceId(@NotNull String resourceId);
     }
@@ -472,6 +495,15 @@ public final class Webhook {
 
         _FinalStage lastFailureAt(Nullable<String> lastFailureAt);
 
+        /**
+         * <p>When the endpoint last answered a test event with a 2xx response, as an ISO 8601 timestamp. A new <code>url</code> resets it. <code>null</code> when no passed test is recorded for the current <code>url</code>.</p>
+         */
+        _FinalStage testPassedAt(Optional<String> testPassedAt);
+
+        _FinalStage testPassedAt(String testPassedAt);
+
+        _FinalStage testPassedAt(Nullable<String> testPassedAt);
+
         _FinalStage testableEvents(List<WebhookTestableEventsItem> testableEvents);
 
         _FinalStage addTestableEvents(WebhookTestableEventsItem testableEvents);
@@ -530,6 +562,8 @@ public final class Webhook {
 
         private List<WebhookTestableEventsItem> testableEvents = new ArrayList<>();
 
+        private Optional<String> testPassedAt = Optional.empty();
+
         private Optional<String> lastFailureAt = Optional.empty();
 
         private Optional<String> failingSince = Optional.empty();
@@ -561,6 +595,7 @@ public final class Webhook {
             id(other.getId());
             lastFailureAt(other.getLastFailureAt());
             resourceId(other.getResourceId());
+            testPassedAt(other.getTestPassedAt());
             testableEvents(other.getTestableEvents());
             title(other.getTitle());
             url(other.getUrl());
@@ -635,7 +670,7 @@ public final class Webhook {
         }
 
         /**
-         * <p>ID of the resource (account or app) this webhook is attached to.</p>
+         * <p>ID of the resource (account, app or user) this webhook is attached to.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -749,6 +784,42 @@ public final class Webhook {
             if (testableEvents != null) {
                 this.testableEvents.addAll(testableEvents);
             }
+            return this;
+        }
+
+        /**
+         * <p>When the endpoint last answered a test event with a 2xx response, as an ISO 8601 timestamp. A new <code>url</code> resets it. <code>null</code> when no passed test is recorded for the current <code>url</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage testPassedAt(Nullable<String> testPassedAt) {
+            if (testPassedAt.isNull()) {
+                this.testPassedAt = null;
+            } else if (testPassedAt.isEmpty()) {
+                this.testPassedAt = Optional.empty();
+            } else {
+                this.testPassedAt = Optional.of(testPassedAt.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>When the endpoint last answered a test event with a 2xx response, as an ISO 8601 timestamp. A new <code>url</code> resets it. <code>null</code> when no passed test is recorded for the current <code>url</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage testPassedAt(String testPassedAt) {
+            this.testPassedAt = Optional.ofNullable(testPassedAt);
+            return this;
+        }
+
+        /**
+         * <p>When the endpoint last answered a test event with a 2xx response, as an ISO 8601 timestamp. A new <code>url</code> resets it. <code>null</code> when no passed test is recorded for the current <code>url</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "test_passed_at", nulls = Nulls.SKIP)
+        public _FinalStage testPassedAt(Optional<String> testPassedAt) {
+            this.testPassedAt = testPassedAt;
             return this;
         }
 
@@ -972,6 +1043,7 @@ public final class Webhook {
                     id,
                     lastFailureAt,
                     resourceId,
+                    testPassedAt,
                     testableEvents,
                     title,
                     url,
@@ -994,6 +1066,7 @@ public final class Webhook {
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("last_failure_at")
                     || key.equalsIgnoreCase("resource_id")
+                    || key.equalsIgnoreCase("test_passed_at")
                     || key.equalsIgnoreCase("testable_events")
                     || key.equalsIgnoreCase("title")
                     || key.equalsIgnoreCase("url")

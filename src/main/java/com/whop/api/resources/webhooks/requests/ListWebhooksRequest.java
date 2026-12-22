@@ -60,7 +60,7 @@ public final class ListWebhooksRequest {
     }
 
     /**
-     * @return The unique identifier of the account to list webhooks for.
+     * @return The unique identifier of the account to list webhooks for. Omit it with a user API key to list the webhooks of the user who owns the key.
      */
     @JsonProperty("account_id")
     public Optional<String> getAccountId() {
@@ -202,7 +202,7 @@ public final class ListWebhooksRequest {
         }
 
         /**
-         * <p>The unique identifier of the account to list webhooks for.</p>
+         * <p>The unique identifier of the account to list webhooks for. Omit it with a user API key to list the webhooks of the user who owns the key.</p>
          */
         @JsonSetter(value = "account_id", nulls = Nulls.SKIP)
         public Builder accountId(Optional<String> accountId) {

@@ -97,7 +97,7 @@ public final class CreateWebhooksRequest {
     }
 
     /**
-     * @return The account or app to create the webhook for. Defaults to the current account.
+     * @return The account or app to create the webhook for. Defaults to the current account. With a user API key, this can only be the user who owns the key, which is also the default.
      */
     @JsonIgnore
     public Optional<String> getResourceId() {
@@ -233,7 +233,7 @@ public final class CreateWebhooksRequest {
         _FinalStage events(List<CreateWebhooksRequestEventsItem> events);
 
         /**
-         * <p>The account or app to create the webhook for. Defaults to the current account.</p>
+         * <p>The account or app to create the webhook for. Defaults to the current account. With a user API key, this can only be the user who owns the key, which is also the default.</p>
          */
         _FinalStage resourceId(Optional<String> resourceId);
 
@@ -331,7 +331,7 @@ public final class CreateWebhooksRequest {
         }
 
         /**
-         * <p>The account or app to create the webhook for. Defaults to the current account.</p>
+         * <p>The account or app to create the webhook for. Defaults to the current account. With a user API key, this can only be the user who owns the key, which is also the default.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -347,7 +347,7 @@ public final class CreateWebhooksRequest {
         }
 
         /**
-         * <p>The account or app to create the webhook for. Defaults to the current account.</p>
+         * <p>The account or app to create the webhook for. Defaults to the current account. With a user API key, this can only be the user who owns the key, which is also the default.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -357,7 +357,7 @@ public final class CreateWebhooksRequest {
         }
 
         /**
-         * <p>The account or app to create the webhook for. Defaults to the current account.</p>
+         * <p>The account or app to create the webhook for. Defaults to the current account. With a user API key, this can only be the user who owns the key, which is also the default.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "resource_id", nulls = Nulls.SKIP)
