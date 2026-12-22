@@ -4504,6 +4504,9 @@ src/main/java/com/whop/api/types/PartnerPayoutTier.java
 src/main/java/com/whop/api/types/PartnerPayoutTierTier.java
 src/main/java/com/whop/api/types/PartnerReferralRequest.java
 src/main/java/com/whop/api/types/PartnerReferralRequestLead.java
+src/main/java/com/whop/api/types/PartnerReferralRequestLeadSetupStep.java
+src/main/java/com/whop/api/types/PartnerReferralRequestLeadSetupStepAction.java
+src/main/java/com/whop/api/types/PartnerReferralRequestLeadSetupStepStatus.java
 src/main/java/com/whop/api/types/PartnerReferralRequestRequestType.java
 src/main/java/com/whop/api/types/PartnerReferralRequestStatus.java
 src/main/java/com/whop/api/types/PartnerReferralRequestStatusReason.java

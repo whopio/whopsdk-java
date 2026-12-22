@@ -170,7 +170,7 @@ public final class PartnerReferralRequest {
     }
 
     /**
-     * @return The business's signup answers on a lead offer. Only the partner it was offered to sees them. <code>null</code> for anyone else and for other request types.
+     * @return The business's signup answers and setup steps on a lead offer. Only the partner it was offered to sees them. <code>null</code> for anyone else and for other request types.
      */
     @JsonIgnore
     public Optional<PartnerReferralRequestLead> getLead() {
@@ -257,7 +257,7 @@ public final class PartnerReferralRequest {
     }
 
     /**
-     * @return The approval state, or <code>null</code> for requests without an approval process. A lead offer that gets no answer before <code>expires_at</code> becomes <code>cancelled</code>.
+     * @return The approval state, or <code>null</code> for requests without an approval process. A lead offer that gets no answer before <code>expires_at</code> becomes <code>cancelled</code>. A lead a partner holds is <code>not_started</code> until its business submits a setup step, then <code>pending</code>. It becomes <code>accepted</code> once a setup step is approved and the business has made sales.
      */
     @JsonIgnore
     public Optional<PartnerReferralRequestStatus> getStatus() {
@@ -523,7 +523,7 @@ public final class PartnerReferralRequest {
         _FinalStage expiresAt(Nullable<String> expiresAt);
 
         /**
-         * <p>The business's signup answers on a lead offer. Only the partner it was offered to sees them. <code>null</code> for anyone else and for other request types.</p>
+         * <p>The business's signup answers and setup steps on a lead offer. Only the partner it was offered to sees them. <code>null</code> for anyone else and for other request types.</p>
          */
         _FinalStage lead(Optional<PartnerReferralRequestLead> lead);
 
@@ -583,7 +583,7 @@ public final class PartnerReferralRequest {
         _FinalStage addAllRewards(List<PartnerReferralReward> rewards);
 
         /**
-         * <p>The approval state, or <code>null</code> for requests without an approval process. A lead offer that gets no answer before <code>expires_at</code> becomes <code>cancelled</code>.</p>
+         * <p>The approval state, or <code>null</code> for requests without an approval process. A lead offer that gets no answer before <code>expires_at</code> becomes <code>cancelled</code>. A lead a partner holds is <code>not_started</code> until its business submits a setup step, then <code>pending</code>. It becomes <code>accepted</code> once a setup step is approved and the business has made sales.</p>
          */
         _FinalStage status(Optional<PartnerReferralRequestStatus> status);
 
@@ -811,7 +811,7 @@ public final class PartnerReferralRequest {
         }
 
         /**
-         * <p>The approval state, or <code>null</code> for requests without an approval process. A lead offer that gets no answer before <code>expires_at</code> becomes <code>cancelled</code>.</p>
+         * <p>The approval state, or <code>null</code> for requests without an approval process. A lead offer that gets no answer before <code>expires_at</code> becomes <code>cancelled</code>. A lead a partner holds is <code>not_started</code> until its business submits a setup step, then <code>pending</code>. It becomes <code>accepted</code> once a setup step is approved and the business has made sales.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -827,7 +827,7 @@ public final class PartnerReferralRequest {
         }
 
         /**
-         * <p>The approval state, or <code>null</code> for requests without an approval process. A lead offer that gets no answer before <code>expires_at</code> becomes <code>cancelled</code>.</p>
+         * <p>The approval state, or <code>null</code> for requests without an approval process. A lead offer that gets no answer before <code>expires_at</code> becomes <code>cancelled</code>. A lead a partner holds is <code>not_started</code> until its business submits a setup step, then <code>pending</code>. It becomes <code>accepted</code> once a setup step is approved and the business has made sales.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -837,7 +837,7 @@ public final class PartnerReferralRequest {
         }
 
         /**
-         * <p>The approval state, or <code>null</code> for requests without an approval process. A lead offer that gets no answer before <code>expires_at</code> becomes <code>cancelled</code>.</p>
+         * <p>The approval state, or <code>null</code> for requests without an approval process. A lead offer that gets no answer before <code>expires_at</code> becomes <code>cancelled</code>. A lead a partner holds is <code>not_started</code> until its business submits a setup step, then <code>pending</code>. It becomes <code>accepted</code> once a setup step is approved and the business has made sales.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "status", nulls = Nulls.SKIP)
@@ -1051,7 +1051,7 @@ public final class PartnerReferralRequest {
         }
 
         /**
-         * <p>The business's signup answers on a lead offer. Only the partner it was offered to sees them. <code>null</code> for anyone else and for other request types.</p>
+         * <p>The business's signup answers and setup steps on a lead offer. Only the partner it was offered to sees them. <code>null</code> for anyone else and for other request types.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1067,7 +1067,7 @@ public final class PartnerReferralRequest {
         }
 
         /**
-         * <p>The business's signup answers on a lead offer. Only the partner it was offered to sees them. <code>null</code> for anyone else and for other request types.</p>
+         * <p>The business's signup answers and setup steps on a lead offer. Only the partner it was offered to sees them. <code>null</code> for anyone else and for other request types.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1077,7 +1077,7 @@ public final class PartnerReferralRequest {
         }
 
         /**
-         * <p>The business's signup answers on a lead offer. Only the partner it was offered to sees them. <code>null</code> for anyone else and for other request types.</p>
+         * <p>The business's signup answers and setup steps on a lead offer. Only the partner it was offered to sees them. <code>null</code> for anyone else and for other request types.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "lead", nulls = Nulls.SKIP)

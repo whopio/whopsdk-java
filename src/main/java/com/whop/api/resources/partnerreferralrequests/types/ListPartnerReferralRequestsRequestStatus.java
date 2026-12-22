@@ -10,6 +10,9 @@ public final class ListPartnerReferralRequestsRequestStatus {
     public static final ListPartnerReferralRequestsRequestStatus PENDING =
             new ListPartnerReferralRequestsRequestStatus(Value.PENDING, "pending");
 
+    public static final ListPartnerReferralRequestsRequestStatus NOT_STARTED =
+            new ListPartnerReferralRequestsRequestStatus(Value.NOT_STARTED, "not_started");
+
     public static final ListPartnerReferralRequestsRequestStatus DENIED =
             new ListPartnerReferralRequestsRequestStatus(Value.DENIED, "denied");
 
@@ -54,6 +57,8 @@ public final class ListPartnerReferralRequestsRequestStatus {
         switch (value) {
             case PENDING:
                 return visitor.visitPending();
+            case NOT_STARTED:
+                return visitor.visitNotStarted();
             case DENIED:
                 return visitor.visitDenied();
             case CANCELLED:
@@ -71,6 +76,8 @@ public final class ListPartnerReferralRequestsRequestStatus {
         switch (value) {
             case "pending":
                 return PENDING;
+            case "not_started":
+                return NOT_STARTED;
             case "denied":
                 return DENIED;
             case "cancelled":
@@ -83,6 +90,8 @@ public final class ListPartnerReferralRequestsRequestStatus {
     }
 
     public enum Value {
+        NOT_STARTED,
+
         PENDING,
 
         ACCEPTED,
@@ -95,6 +104,8 @@ public final class ListPartnerReferralRequestsRequestStatus {
     }
 
     public interface Visitor<T> {
+        T visitNotStarted();
+
         T visitPending();
 
         T visitAccepted();

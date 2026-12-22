@@ -15,7 +15,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -40,6 +42,8 @@ public final class PartnerReferralRequestLead {
 
     private final Optional<String> revenueBand;
 
+    private final List<PartnerReferralRequestLeadSetupStep> setupSteps;
+
     private final String signedUpAt;
 
     private final Optional<String> website;
@@ -55,6 +59,7 @@ public final class PartnerReferralRequestLead {
             Optional<String> ownerEmail,
             Optional<String> ownerPhone,
             Optional<String> revenueBand,
+            List<PartnerReferralRequestLeadSetupStep> setupSteps,
             String signedUpAt,
             Optional<String> website,
             Map<String, Object> additionalProperties) {
@@ -66,6 +71,7 @@ public final class PartnerReferralRequestLead {
         this.ownerEmail = ownerEmail;
         this.ownerPhone = ownerPhone;
         this.revenueBand = revenueBand;
+        this.setupSteps = setupSteps;
         this.signedUpAt = signedUpAt;
         this.website = website;
         this.additionalProperties = additionalProperties;
@@ -156,6 +162,11 @@ public final class PartnerReferralRequestLead {
         return revenueBand;
     }
 
+    @JsonProperty("setup_steps")
+    public List<PartnerReferralRequestLeadSetupStep> getSetupSteps() {
+        return setupSteps;
+    }
+
     /**
      * @return When the business was created, as an ISO 8601 timestamp.
      */
@@ -243,6 +254,7 @@ public final class PartnerReferralRequestLead {
                 && ownerEmail.equals(other.ownerEmail)
                 && ownerPhone.equals(other.ownerPhone)
                 && revenueBand.equals(other.revenueBand)
+                && setupSteps.equals(other.setupSteps)
                 && signedUpAt.equals(other.signedUpAt)
                 && website.equals(other.website);
     }
@@ -258,6 +270,7 @@ public final class PartnerReferralRequestLead {
                 this.ownerEmail,
                 this.ownerPhone,
                 this.revenueBand,
+                this.setupSteps,
                 this.signedUpAt,
                 this.website);
     }
@@ -357,6 +370,12 @@ public final class PartnerReferralRequestLead {
 
         _FinalStage revenueBand(Nullable<String> revenueBand);
 
+        _FinalStage setupSteps(List<PartnerReferralRequestLeadSetupStep> setupSteps);
+
+        _FinalStage addSetupSteps(PartnerReferralRequestLeadSetupStep setupSteps);
+
+        _FinalStage addAllSetupSteps(List<PartnerReferralRequestLeadSetupStep> setupSteps);
+
         /**
          * <p>The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as <code>acme.com</code>. <code>null</code> when it has neither.</p>
          */
@@ -374,6 +393,8 @@ public final class PartnerReferralRequestLead {
         private String signedUpAt;
 
         private Optional<String> website = Optional.empty();
+
+        private List<PartnerReferralRequestLeadSetupStep> setupSteps = new ArrayList<>();
 
         private Optional<String> revenueBand = Optional.empty();
 
@@ -403,6 +424,7 @@ public final class PartnerReferralRequestLead {
             ownerEmail(other.getOwnerEmail());
             ownerPhone(other.getOwnerPhone());
             revenueBand(other.getRevenueBand());
+            setupSteps(other.getSetupSteps());
             signedUpAt(other.getSignedUpAt());
             website(other.getWebsite());
             return this;
@@ -463,6 +485,30 @@ public final class PartnerReferralRequestLead {
         @JsonSetter(value = "website", nulls = Nulls.SKIP)
         public _FinalStage website(Optional<String> website) {
             this.website = website;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addAllSetupSteps(List<PartnerReferralRequestLeadSetupStep> setupSteps) {
+            if (setupSteps != null) {
+                this.setupSteps.addAll(setupSteps);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addSetupSteps(PartnerReferralRequestLeadSetupStep setupSteps) {
+            this.setupSteps.add(setupSteps);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "setup_steps", nulls = Nulls.SKIP)
+        public _FinalStage setupSteps(List<PartnerReferralRequestLeadSetupStep> setupSteps) {
+            this.setupSteps.clear();
+            if (setupSteps != null) {
+                this.setupSteps.addAll(setupSteps);
+            }
             return this;
         }
 
@@ -729,6 +775,7 @@ public final class PartnerReferralRequestLead {
                     ownerEmail,
                     ownerPhone,
                     revenueBand,
+                    setupSteps,
                     signedUpAt,
                     website,
                     additionalProperties);
@@ -744,6 +791,7 @@ public final class PartnerReferralRequestLead {
                     || key.equalsIgnoreCase("owner_email")
                     || key.equalsIgnoreCase("owner_phone")
                     || key.equalsIgnoreCase("revenue_band")
+                    || key.equalsIgnoreCase("setup_steps")
                     || key.equalsIgnoreCase("signed_up_at")
                     || key.equalsIgnoreCase("website")) {
                 return;
