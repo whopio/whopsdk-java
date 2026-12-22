@@ -32,6 +32,8 @@ import org.jetbrains.annotations.NotNull;
 public final class CreateInvoicesRequest {
     private final String accountId;
 
+    private final Optional<String> billToName;
+
     private final Optional<CreateInvoicesRequestBillingAddress> billingAddress;
 
     private final Optional<Double> buyerFeePercentage;
@@ -72,6 +74,7 @@ public final class CreateInvoicesRequest {
 
     private CreateInvoicesRequest(
             String accountId,
+            Optional<String> billToName,
             Optional<CreateInvoicesRequestBillingAddress> billingAddress,
             Optional<Double> buyerFeePercentage,
             Optional<Boolean> chargeAtSubscriptionStart,
@@ -92,6 +95,7 @@ public final class CreateInvoicesRequest {
             Optional<String> timeZone,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
+        this.billToName = billToName;
         this.billingAddress = billingAddress;
         this.buyerFeePercentage = buyerFeePercentage;
         this.chargeAtSubscriptionStart = chargeAtSubscriptionStart;
@@ -119,6 +123,17 @@ public final class CreateInvoicesRequest {
     @JsonProperty("account_id")
     public String getAccountId() {
         return accountId;
+    }
+
+    /**
+     * @return Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. <code>null</code> or a blank string removes the override. You can change it on <code>draft</code>, <code>open</code>, and <code>uncollectible</code> invoices.
+     */
+    @JsonIgnore
+    public Optional<String> getBillToName() {
+        if (billToName == null) {
+            return Optional.empty();
+        }
+        return billToName;
     }
 
     /**
@@ -302,6 +317,12 @@ public final class CreateInvoicesRequest {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("bill_to_name")
+    private Optional<String> _getBillToName() {
+        return billToName;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("billing_address")
     private Optional<CreateInvoicesRequestBillingAddress> _getBillingAddress() {
         return billingAddress;
@@ -386,6 +407,7 @@ public final class CreateInvoicesRequest {
 
     private boolean equalTo(CreateInvoicesRequest other) {
         return accountId.equals(other.accountId)
+                && billToName.equals(other.billToName)
                 && billingAddress.equals(other.billingAddress)
                 && buyerFeePercentage.equals(other.buyerFeePercentage)
                 && chargeAtSubscriptionStart.equals(other.chargeAtSubscriptionStart)
@@ -410,6 +432,7 @@ public final class CreateInvoicesRequest {
     public int hashCode() {
         return Objects.hash(
                 this.accountId,
+                this.billToName,
                 this.billingAddress,
                 this.buyerFeePercentage,
                 this.chargeAtSubscriptionStart,
@@ -454,6 +477,15 @@ public final class CreateInvoicesRequest {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. <code>null</code> or a blank string removes the override. You can change it on <code>draft</code>, <code>open</code>, and <code>uncollectible</code> invoices.</p>
+         */
+        _FinalStage billToName(Optional<String> billToName);
+
+        _FinalStage billToName(String billToName);
+
+        _FinalStage billToName(Nullable<String> billToName);
 
         /**
          * <p>Create a billing address linked to this member.</p>
@@ -651,6 +683,8 @@ public final class CreateInvoicesRequest {
 
         private Optional<CreateInvoicesRequestBillingAddress> billingAddress = Optional.empty();
 
+        private Optional<String> billToName = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -658,6 +692,7 @@ public final class CreateInvoicesRequest {
         @java.lang.Override
         public Builder from(CreateInvoicesRequest other) {
             accountId(other.getAccountId());
+            billToName(other.getBillToName());
             billingAddress(other.getBillingAddress());
             buyerFeePercentage(other.getBuyerFeePercentage());
             chargeAtSubscriptionStart(other.getChargeAtSubscriptionStart());
@@ -1260,10 +1295,47 @@ public final class CreateInvoicesRequest {
             return this;
         }
 
+        /**
+         * <p>Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. <code>null</code> or a blank string removes the override. You can change it on <code>draft</code>, <code>open</code>, and <code>uncollectible</code> invoices.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage billToName(Nullable<String> billToName) {
+            if (billToName.isNull()) {
+                this.billToName = null;
+            } else if (billToName.isEmpty()) {
+                this.billToName = Optional.empty();
+            } else {
+                this.billToName = Optional.of(billToName.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. <code>null</code> or a blank string removes the override. You can change it on <code>draft</code>, <code>open</code>, and <code>uncollectible</code> invoices.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage billToName(String billToName) {
+            this.billToName = Optional.ofNullable(billToName);
+            return this;
+        }
+
+        /**
+         * <p>Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. <code>null</code> or a blank string removes the override. You can change it on <code>draft</code>, <code>open</code>, and <code>uncollectible</code> invoices.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "bill_to_name", nulls = Nulls.SKIP)
+        public _FinalStage billToName(Optional<String> billToName) {
+            this.billToName = billToName;
+            return this;
+        }
+
         @java.lang.Override
         public CreateInvoicesRequest build() {
             return new CreateInvoicesRequest(
                     accountId,
+                    billToName,
                     billingAddress,
                     buyerFeePercentage,
                     chargeAtSubscriptionStart,
@@ -1288,6 +1360,7 @@ public final class CreateInvoicesRequest {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_id")
+                    || key.equalsIgnoreCase("bill_to_name")
                     || key.equalsIgnoreCase("billing_address")
                     || key.equalsIgnoreCase("buyer_fee_percentage")
                     || key.equalsIgnoreCase("charge_at_subscription_start")

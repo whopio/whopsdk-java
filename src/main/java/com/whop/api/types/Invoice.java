@@ -33,6 +33,8 @@ public final class Invoice {
 
     private final Money amountDue;
 
+    private final Optional<String> billToName;
+
     private final Optional<PaymentAddress> billingAddress;
 
     private final Money buyerFeeAmount;
@@ -125,6 +127,7 @@ public final class Invoice {
             AccountSummary account,
             String accountId,
             Money amountDue,
+            Optional<String> billToName,
             Optional<PaymentAddress> billingAddress,
             Money buyerFeeAmount,
             double buyerFeePercentage,
@@ -172,6 +175,7 @@ public final class Invoice {
         this.account = account;
         this.accountId = accountId;
         this.amountDue = amountDue;
+        this.billToName = billToName;
         this.billingAddress = billingAddress;
         this.buyerFeeAmount = buyerFeeAmount;
         this.buyerFeePercentage = buyerFeePercentage;
@@ -234,6 +238,17 @@ public final class Invoice {
     @JsonProperty("amount_due")
     public Money getAmountDue() {
         return amountDue;
+    }
+
+    /**
+     * @return Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. <code>null</code> when no override is set, and without the <code>member:basic:read</code> permission.
+     */
+    @JsonIgnore
+    public Optional<String> getBillToName() {
+        if (billToName == null) {
+            return Optional.empty();
+        }
+        return billToName;
     }
 
     @JsonIgnore
@@ -578,6 +593,12 @@ public final class Invoice {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("bill_to_name")
+    private Optional<String> _getBillToName() {
+        return billToName;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("billing_address")
     private Optional<PaymentAddress> _getBillingAddress() {
         return billingAddress;
@@ -724,6 +745,7 @@ public final class Invoice {
         return account.equals(other.account)
                 && accountId.equals(other.accountId)
                 && amountDue.equals(other.amountDue)
+                && billToName.equals(other.billToName)
                 && billingAddress.equals(other.billingAddress)
                 && buyerFeeAmount.equals(other.buyerFeeAmount)
                 && buyerFeePercentage == other.buyerFeePercentage
@@ -775,6 +797,7 @@ public final class Invoice {
                 this.account,
                 this.accountId,
                 this.amountDue,
+                this.billToName,
                 this.billingAddress,
                 this.buyerFeeAmount,
                 this.buyerFeePercentage,
@@ -945,6 +968,15 @@ public final class Invoice {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. <code>null</code> when no override is set, and without the <code>member:basic:read</code> permission.</p>
+         */
+        _FinalStage billToName(Optional<String> billToName);
+
+        _FinalStage billToName(String billToName);
+
+        _FinalStage billToName(Nullable<String> billToName);
 
         _FinalStage billingAddress(Optional<PaymentAddress> billingAddress);
 
@@ -1254,6 +1286,8 @@ public final class Invoice {
 
         private Optional<PaymentAddress> billingAddress = Optional.empty();
 
+        private Optional<String> billToName = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -1263,6 +1297,7 @@ public final class Invoice {
             account(other.getAccount());
             accountId(other.getAccountId());
             amountDue(other.getAmountDue());
+            billToName(other.getBillToName());
             billingAddress(other.getBillingAddress());
             buyerFeeAmount(other.getBuyerFeeAmount());
             buyerFeePercentage(other.getBuyerFeePercentage());
@@ -2258,12 +2293,49 @@ public final class Invoice {
             return this;
         }
 
+        /**
+         * <p>Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. <code>null</code> when no override is set, and without the <code>member:basic:read</code> permission.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage billToName(Nullable<String> billToName) {
+            if (billToName.isNull()) {
+                this.billToName = null;
+            } else if (billToName.isEmpty()) {
+                this.billToName = Optional.empty();
+            } else {
+                this.billToName = Optional.of(billToName.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. <code>null</code> when no override is set, and without the <code>member:basic:read</code> permission.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage billToName(String billToName) {
+            this.billToName = Optional.ofNullable(billToName);
+            return this;
+        }
+
+        /**
+         * <p>Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. <code>null</code> when no override is set, and without the <code>member:basic:read</code> permission.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "bill_to_name", nulls = Nulls.SKIP)
+        public _FinalStage billToName(Optional<String> billToName) {
+            this.billToName = billToName;
+            return this;
+        }
+
         @java.lang.Override
         public Invoice build() {
             return new Invoice(
                     account,
                     accountId,
                     amountDue,
+                    billToName,
                     billingAddress,
                     buyerFeeAmount,
                     buyerFeePercentage,
@@ -2315,6 +2387,7 @@ public final class Invoice {
             if (key.equalsIgnoreCase("account")
                     || key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("amount_due")
+                    || key.equalsIgnoreCase("bill_to_name")
                     || key.equalsIgnoreCase("billing_address")
                     || key.equalsIgnoreCase("buyer_fee_amount")
                     || key.equalsIgnoreCase("buyer_fee_percentage")

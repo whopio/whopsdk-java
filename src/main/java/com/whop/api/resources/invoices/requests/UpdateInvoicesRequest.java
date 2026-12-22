@@ -28,6 +28,8 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = UpdateInvoicesRequest.Builder.class)
 public final class UpdateInvoicesRequest {
+    private final Optional<String> billToName;
+
     private final Optional<UpdateInvoicesRequestBillingAddress> billingAddress;
 
     private final Optional<Double> buyerFeePercentage;
@@ -63,6 +65,7 @@ public final class UpdateInvoicesRequest {
     private final Map<String, Object> additionalProperties;
 
     private UpdateInvoicesRequest(
+            Optional<String> billToName,
             Optional<UpdateInvoicesRequestBillingAddress> billingAddress,
             Optional<Double> buyerFeePercentage,
             Optional<Boolean> chargeAtSubscriptionStart,
@@ -80,6 +83,7 @@ public final class UpdateInvoicesRequest {
             Optional<OffsetDateTime> subscriptionStartsAt,
             Optional<String> timeZone,
             Map<String, Object> additionalProperties) {
+        this.billToName = billToName;
         this.billingAddress = billingAddress;
         this.buyerFeePercentage = buyerFeePercentage;
         this.chargeAtSubscriptionStart = chargeAtSubscriptionStart;
@@ -97,6 +101,17 @@ public final class UpdateInvoicesRequest {
         this.subscriptionStartsAt = subscriptionStartsAt;
         this.timeZone = timeZone;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. <code>null</code> or a blank string removes the override. You can change it on <code>draft</code>, <code>open</code>, and <code>uncollectible</code> invoices.
+     */
+    @JsonIgnore
+    public Optional<String> getBillToName() {
+        if (billToName == null) {
+            return Optional.empty();
+        }
+        return billToName;
     }
 
     /**
@@ -258,6 +273,12 @@ public final class UpdateInvoicesRequest {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("bill_to_name")
+    private Optional<String> _getBillToName() {
+        return billToName;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("billing_address")
     private Optional<UpdateInvoicesRequestBillingAddress> _getBillingAddress() {
         return billingAddress;
@@ -329,7 +350,8 @@ public final class UpdateInvoicesRequest {
     }
 
     private boolean equalTo(UpdateInvoicesRequest other) {
-        return billingAddress.equals(other.billingAddress)
+        return billToName.equals(other.billToName)
+                && billingAddress.equals(other.billingAddress)
                 && buyerFeePercentage.equals(other.buyerFeePercentage)
                 && chargeAtSubscriptionStart.equals(other.chargeAtSubscriptionStart)
                 && discountAmount.equals(other.discountAmount)
@@ -350,6 +372,7 @@ public final class UpdateInvoicesRequest {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.billToName,
                 this.billingAddress,
                 this.buyerFeePercentage,
                 this.chargeAtSubscriptionStart,
@@ -379,6 +402,8 @@ public final class UpdateInvoicesRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<String> billToName = Optional.empty();
+
         private Optional<UpdateInvoicesRequestBillingAddress> billingAddress = Optional.empty();
 
         private Optional<Double> buyerFeePercentage = Optional.empty();
@@ -416,6 +441,7 @@ public final class UpdateInvoicesRequest {
         private Builder() {}
 
         public Builder from(UpdateInvoicesRequest other) {
+            billToName(other.getBillToName());
             billingAddress(other.getBillingAddress());
             buyerFeePercentage(other.getBuyerFeePercentage());
             chargeAtSubscriptionStart(other.getChargeAtSubscriptionStart());
@@ -432,6 +458,31 @@ public final class UpdateInvoicesRequest {
             remindersEnabled(other.getRemindersEnabled());
             subscriptionStartsAt(other.getSubscriptionStartsAt());
             timeZone(other.getTimeZone());
+            return this;
+        }
+
+        /**
+         * <p>Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. <code>null</code> or a blank string removes the override. You can change it on <code>draft</code>, <code>open</code>, and <code>uncollectible</code> invoices.</p>
+         */
+        @JsonSetter(value = "bill_to_name", nulls = Nulls.SKIP)
+        public Builder billToName(Optional<String> billToName) {
+            this.billToName = billToName;
+            return this;
+        }
+
+        public Builder billToName(String billToName) {
+            this.billToName = Optional.ofNullable(billToName);
+            return this;
+        }
+
+        public Builder billToName(Nullable<String> billToName) {
+            if (billToName.isNull()) {
+                this.billToName = null;
+            } else if (billToName.isEmpty()) {
+                this.billToName = Optional.empty();
+            } else {
+                this.billToName = Optional.of(billToName.get());
+            }
             return this;
         }
 
@@ -774,6 +825,7 @@ public final class UpdateInvoicesRequest {
 
         public UpdateInvoicesRequest build() {
             return new UpdateInvoicesRequest(
+                    billToName,
                     billingAddress,
                     buyerFeePercentage,
                     chargeAtSubscriptionStart,
@@ -795,7 +847,8 @@ public final class UpdateInvoicesRequest {
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("billing_address")
+            if (key.equalsIgnoreCase("bill_to_name")
+                    || key.equalsIgnoreCase("billing_address")
                     || key.equalsIgnoreCase("buyer_fee_percentage")
                     || key.equalsIgnoreCase("charge_at_subscription_start")
                     || key.equalsIgnoreCase("discount_amount")

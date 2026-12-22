@@ -252,7 +252,7 @@ public class AsyncInvoicesClient {
     }
 
     /**
-     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code>, <code>memo</code>, and <code>reminders_enabled</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>. Every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
+     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code>, <code>memo</code>, <code>bill_to_name</code>, and <code>reminders_enabled</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>. Every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
      */
     public CompletableFuture<Invoice> update(String id) {
         CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.update(id);
@@ -266,7 +266,7 @@ public class AsyncInvoicesClient {
     }
 
     /**
-     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code>, <code>memo</code>, and <code>reminders_enabled</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>. Every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
+     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code>, <code>memo</code>, <code>bill_to_name</code>, and <code>reminders_enabled</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>. Every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
      */
     public CompletableFuture<Invoice> update(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.update(id, requestOptions);
@@ -280,7 +280,7 @@ public class AsyncInvoicesClient {
     }
 
     /**
-     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code>, <code>memo</code>, and <code>reminders_enabled</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>. Every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
+     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code>, <code>memo</code>, <code>bill_to_name</code>, and <code>reminders_enabled</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>. Every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
      */
     public CompletableFuture<Invoice> update(String id, UpdateInvoicesRequest request) {
         CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.update(id, request);
@@ -294,7 +294,7 @@ public class AsyncInvoicesClient {
     }
 
     /**
-     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code>, <code>memo</code>, and <code>reminders_enabled</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>. Every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
+     * Updates draft invoice items and billing fields. Updates of only <code>recipient_emails</code>, <code>memo</code>, <code>bill_to_name</code>, and <code>reminders_enabled</code> are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>. Every other update, and setting <code>payment_method_id</code>, needs <code>payment:charge</code>.
      */
     public CompletableFuture<Invoice> update(String id, UpdateInvoicesRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.update(id, request, requestOptions);
