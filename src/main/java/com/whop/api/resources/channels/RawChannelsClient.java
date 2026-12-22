@@ -417,28 +417,28 @@ public class RawChannelsClient {
     }
 
     /**
-     * Delete a channel. Deleting a support channel requires <code>support_chat:create</code> on the account. Community channels delete their backing experience and accept account API keys with the <code>experience:delete</code> permission. Private and support channels require a user identity with channel management permission; account API keys cannot act as a channel participant.
+     * Delete a channel. Standalone community channels require <code>chat:moderate</code> on the owning account. Experience-backed channels delete their backing experience and require <code>experience:delete</code>. Deleting a support channel requires <code>support_chat:create</code> on the account. Account API keys can delete community channels only. Private and support channels require a user identity with channel management permission.
      */
     public WhopApiHttpResponse<Void> delete(String id) {
         return delete(id, DeleteChannelsRequest.builder().build());
     }
 
     /**
-     * Delete a channel. Deleting a support channel requires <code>support_chat:create</code> on the account. Community channels delete their backing experience and accept account API keys with the <code>experience:delete</code> permission. Private and support channels require a user identity with channel management permission; account API keys cannot act as a channel participant.
+     * Delete a channel. Standalone community channels require <code>chat:moderate</code> on the owning account. Experience-backed channels delete their backing experience and require <code>experience:delete</code>. Deleting a support channel requires <code>support_chat:create</code> on the account. Account API keys can delete community channels only. Private and support channels require a user identity with channel management permission.
      */
     public WhopApiHttpResponse<Void> delete(String id, RequestOptions requestOptions) {
         return delete(id, DeleteChannelsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Delete a channel. Deleting a support channel requires <code>support_chat:create</code> on the account. Community channels delete their backing experience and accept account API keys with the <code>experience:delete</code> permission. Private and support channels require a user identity with channel management permission; account API keys cannot act as a channel participant.
+     * Delete a channel. Standalone community channels require <code>chat:moderate</code> on the owning account. Experience-backed channels delete their backing experience and require <code>experience:delete</code>. Deleting a support channel requires <code>support_chat:create</code> on the account. Account API keys can delete community channels only. Private and support channels require a user identity with channel management permission.
      */
     public WhopApiHttpResponse<Void> delete(String id, DeleteChannelsRequest request) {
         return delete(id, request, null);
     }
 
     /**
-     * Delete a channel. Deleting a support channel requires <code>support_chat:create</code> on the account. Community channels delete their backing experience and accept account API keys with the <code>experience:delete</code> permission. Private and support channels require a user identity with channel management permission; account API keys cannot act as a channel participant.
+     * Delete a channel. Standalone community channels require <code>chat:moderate</code> on the owning account. Experience-backed channels delete their backing experience and require <code>experience:delete</code>. Deleting a support channel requires <code>support_chat:create</code> on the account. Account API keys can delete community channels only. Private and support channels require a user identity with channel management permission.
      */
     public WhopApiHttpResponse<Void> delete(String id, DeleteChannelsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
@@ -504,28 +504,28 @@ public class RawChannelsClient {
     }
 
     /**
-     * Update a channel. Community icon changes update the experience logo and require <code>experience:update</code>. Group private channel icon changes set the channel's own icon and require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity with channel management permission. Account API keys can update community channels only.
+     * Update a channel. Standalone community changes require <code>chat:moderate</code>. Experience-backed icon changes update the experience logo and require <code>experience:update</code>. Group private icon changes require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity. Account API keys can update community channels only.
      */
     public WhopApiHttpResponse<Channel> update(String id) {
         return update(id, UpdateChannelsRequest.builder().build());
     }
 
     /**
-     * Update a channel. Community icon changes update the experience logo and require <code>experience:update</code>. Group private channel icon changes set the channel's own icon and require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity with channel management permission. Account API keys can update community channels only.
+     * Update a channel. Standalone community changes require <code>chat:moderate</code>. Experience-backed icon changes update the experience logo and require <code>experience:update</code>. Group private icon changes require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity. Account API keys can update community channels only.
      */
     public WhopApiHttpResponse<Channel> update(String id, RequestOptions requestOptions) {
         return update(id, UpdateChannelsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Update a channel. Community icon changes update the experience logo and require <code>experience:update</code>. Group private channel icon changes set the channel's own icon and require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity with channel management permission. Account API keys can update community channels only.
+     * Update a channel. Standalone community changes require <code>chat:moderate</code>. Experience-backed icon changes update the experience logo and require <code>experience:update</code>. Group private icon changes require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity. Account API keys can update community channels only.
      */
     public WhopApiHttpResponse<Channel> update(String id, UpdateChannelsRequest request) {
         return update(id, request, null);
     }
 
     /**
-     * Update a channel. Community icon changes update the experience logo and require <code>experience:update</code>. Group private channel icon changes set the channel's own icon and require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity with channel management permission. Account API keys can update community channels only.
+     * Update a channel. Standalone community changes require <code>chat:moderate</code>. Experience-backed icon changes update the experience logo and require <code>experience:update</code>. Group private icon changes require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity. Account API keys can update community channels only.
      */
     public WhopApiHttpResponse<Channel> update(
             String id, UpdateChannelsRequest request, RequestOptions requestOptions) {

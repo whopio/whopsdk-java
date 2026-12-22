@@ -45,14 +45,14 @@ public class ChannelMembersClient {
     }
 
     /**
-     * Add a member to a direct or support channel.
+     * Add a member to a private, support, or standalone community channel.
      */
     public ChannelMember create(CreateChannelMembersRequest request) {
         return this.rawClient.create(request).body();
     }
 
     /**
-     * Add a member to a direct or support channel.
+     * Add a member to a private, support, or standalone community channel.
      */
     public ChannelMember create(CreateChannelMembersRequest request, RequestOptions requestOptions) {
         return this.rawClient.create(request, requestOptions).body();
@@ -87,42 +87,42 @@ public class ChannelMembersClient {
     }
 
     /**
-     * Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+     * Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
      */
     public void delete(String id) {
         this.rawClient.delete(id).body();
     }
 
     /**
-     * Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+     * Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
      */
     public void delete(String id, RequestOptions requestOptions) {
         this.rawClient.delete(id, requestOptions).body();
     }
 
     /**
-     * Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+     * Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
      */
     public void delete(String id, DeleteChannelMembersRequest request) {
         this.rawClient.delete(id, request).body();
     }
 
     /**
-     * Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+     * Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
      */
     public void delete(String id, DeleteChannelMembersRequest request, RequestOptions requestOptions) {
         this.rawClient.delete(id, request, requestOptions).body();
     }
 
     /**
-     * Update your notification preference using your stored membership ID in a private or support channel.
+     * Update your notification preference using your stored membership ID.
      */
     public ChannelMember update(String id, UpdateChannelMembersRequest request) {
         return this.rawClient.update(id, request).body();
     }
 
     /**
-     * Update your notification preference using your stored membership ID in a private or support channel.
+     * Update your notification preference using your stored membership ID.
      */
     public ChannelMember update(String id, UpdateChannelMembersRequest request, RequestOptions requestOptions) {
         return this.rawClient.update(id, request, requestOptions).body();

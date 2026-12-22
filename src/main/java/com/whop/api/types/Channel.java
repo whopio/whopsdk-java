@@ -138,7 +138,7 @@ public final class Channel {
     }
 
     /**
-     * @return Experience ID, prefixed <code>exp_</code>. Community and livestream channels have one. <code>null</code> for private and support channels, and for a livestream without an experience.
+     * @return Experience ID, prefixed <code>exp_</code>. Experience-backed community channels have one. <code>null</code> for standalone community, private, and support channels, and for a livestream without an experience.
      */
     @JsonIgnore
     public Optional<String> getExperienceId() {
@@ -160,7 +160,7 @@ public final class Channel {
     }
 
     /**
-     * @return The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. <code>null</code> for one-to-one private channels or when the channel has no image.
+     * @return The channel icon. Experience-backed community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Standalone community and group private channels show their own icon. <code>null</code> for one-to-one private channels or when the channel has no image.
      */
     @JsonIgnore
     public Optional<File> getIcon() {
@@ -222,7 +222,7 @@ public final class Channel {
     }
 
     /**
-     * @return Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. <code>null</code> when the channel has no name.
+     * @return Channel display name. Experience-backed community channels use the experience name. For livestream channels, it matches the livestream title. <code>null</code> when the channel has no name.
      */
     @JsonIgnore
     public Optional<String> getName() {
@@ -456,7 +456,7 @@ public final class Channel {
         _FinalStage deletedAt(Nullable<String> deletedAt);
 
         /**
-         * <p>Experience ID, prefixed <code>exp_</code>. Community and livestream channels have one. <code>null</code> for private and support channels, and for a livestream without an experience.</p>
+         * <p>Experience ID, prefixed <code>exp_</code>. Experience-backed community channels have one. <code>null</code> for standalone community, private, and support channels, and for a livestream without an experience.</p>
          */
         _FinalStage experienceId(Optional<String> experienceId);
 
@@ -474,7 +474,7 @@ public final class Channel {
         _FinalStage externalId(Nullable<String> externalId);
 
         /**
-         * <p>The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. <code>null</code> for one-to-one private channels or when the channel has no image.</p>
+         * <p>The channel icon. Experience-backed community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Standalone community and group private channels show their own icon. <code>null</code> for one-to-one private channels or when the channel has no image.</p>
          */
         _FinalStage icon(Optional<File> icon);
 
@@ -513,7 +513,7 @@ public final class Channel {
         _FinalStage moderation(Nullable<ChannelModeration> moderation);
 
         /**
-         * <p>Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. <code>null</code> when the channel has no name.</p>
+         * <p>Channel display name. Experience-backed community channels use the experience name. For livestream channels, it matches the livestream title. <code>null</code> when the channel has no name.</p>
          */
         _FinalStage name(Optional<String> name);
 
@@ -668,7 +668,7 @@ public final class Channel {
         }
 
         /**
-         * <p>Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. <code>null</code> when the channel has no name.</p>
+         * <p>Channel display name. Experience-backed community channels use the experience name. For livestream channels, it matches the livestream title. <code>null</code> when the channel has no name.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -684,7 +684,7 @@ public final class Channel {
         }
 
         /**
-         * <p>Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. <code>null</code> when the channel has no name.</p>
+         * <p>Channel display name. Experience-backed community channels use the experience name. For livestream channels, it matches the livestream title. <code>null</code> when the channel has no name.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -694,7 +694,7 @@ public final class Channel {
         }
 
         /**
-         * <p>Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. <code>null</code> when the channel has no name.</p>
+         * <p>Channel display name. Experience-backed community channels use the experience name. For livestream channels, it matches the livestream title. <code>null</code> when the channel has no name.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "name", nulls = Nulls.SKIP)
@@ -826,7 +826,7 @@ public final class Channel {
         }
 
         /**
-         * <p>The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. <code>null</code> for one-to-one private channels or when the channel has no image.</p>
+         * <p>The channel icon. Experience-backed community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Standalone community and group private channels show their own icon. <code>null</code> for one-to-one private channels or when the channel has no image.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -842,7 +842,7 @@ public final class Channel {
         }
 
         /**
-         * <p>The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. <code>null</code> for one-to-one private channels or when the channel has no image.</p>
+         * <p>The channel icon. Experience-backed community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Standalone community and group private channels show their own icon. <code>null</code> for one-to-one private channels or when the channel has no image.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -852,7 +852,7 @@ public final class Channel {
         }
 
         /**
-         * <p>The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. <code>null</code> for one-to-one private channels or when the channel has no image.</p>
+         * <p>The channel icon. Experience-backed community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Standalone community and group private channels show their own icon. <code>null</code> for one-to-one private channels or when the channel has no image.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "icon", nulls = Nulls.SKIP)
@@ -898,7 +898,7 @@ public final class Channel {
         }
 
         /**
-         * <p>Experience ID, prefixed <code>exp_</code>. Community and livestream channels have one. <code>null</code> for private and support channels, and for a livestream without an experience.</p>
+         * <p>Experience ID, prefixed <code>exp_</code>. Experience-backed community channels have one. <code>null</code> for standalone community, private, and support channels, and for a livestream without an experience.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -914,7 +914,7 @@ public final class Channel {
         }
 
         /**
-         * <p>Experience ID, prefixed <code>exp_</code>. Community and livestream channels have one. <code>null</code> for private and support channels, and for a livestream without an experience.</p>
+         * <p>Experience ID, prefixed <code>exp_</code>. Experience-backed community channels have one. <code>null</code> for standalone community, private, and support channels, and for a livestream without an experience.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -924,7 +924,7 @@ public final class Channel {
         }
 
         /**
-         * <p>Experience ID, prefixed <code>exp_</code>. Community and livestream channels have one. <code>null</code> for private and support channels, and for a livestream without an experience.</p>
+         * <p>Experience ID, prefixed <code>exp_</code>. Experience-backed community channels have one. <code>null</code> for standalone community, private, and support channels, and for a livestream without an experience.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "experience_id", nulls = Nulls.SKIP)

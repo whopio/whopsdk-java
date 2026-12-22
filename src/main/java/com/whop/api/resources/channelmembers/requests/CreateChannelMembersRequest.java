@@ -40,7 +40,7 @@ public final class CreateChannelMembersRequest {
     }
 
     /**
-     * @return The user to add.
+     * @return The user to add. A community channel accepts only members of the account that owns the channel.
      */
     @JsonProperty("user_id")
     public String getUserId() {
@@ -87,7 +87,7 @@ public final class CreateChannelMembersRequest {
 
     public interface UserIdStage {
         /**
-         * <p>The user to add.</p>
+         * <p>The user to add. A community channel accepts only members of the account that owns the channel.</p>
          */
         _FinalStage userId(@NotNull String userId);
     }
@@ -129,7 +129,7 @@ public final class CreateChannelMembersRequest {
         }
 
         /**
-         * <p>The user to add.</p>
+         * <p>The user to add. A community channel accepts only members of the account that owns the channel.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

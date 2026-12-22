@@ -191,14 +191,14 @@ public class AsyncRawChannelMembersClient {
     }
 
     /**
-     * Add a member to a direct or support channel.
+     * Add a member to a private, support, or standalone community channel.
      */
     public CompletableFuture<WhopApiHttpResponse<ChannelMember>> create(CreateChannelMembersRequest request) {
         return create(request, null);
     }
 
     /**
-     * Add a member to a direct or support channel.
+     * Add a member to a private, support, or standalone community channel.
      */
     public CompletableFuture<WhopApiHttpResponse<ChannelMember>> create(
             CreateChannelMembersRequest request, RequestOptions requestOptions) {
@@ -396,28 +396,28 @@ public class AsyncRawChannelMembersClient {
     }
 
     /**
-     * Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+     * Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
      */
     public CompletableFuture<WhopApiHttpResponse<Void>> delete(String id) {
         return delete(id, DeleteChannelMembersRequest.builder().build());
     }
 
     /**
-     * Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+     * Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
      */
     public CompletableFuture<WhopApiHttpResponse<Void>> delete(String id, RequestOptions requestOptions) {
         return delete(id, DeleteChannelMembersRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+     * Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
      */
     public CompletableFuture<WhopApiHttpResponse<Void>> delete(String id, DeleteChannelMembersRequest request) {
         return delete(id, request, null);
     }
 
     /**
-     * Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+     * Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
      */
     public CompletableFuture<WhopApiHttpResponse<Void>> delete(
             String id, DeleteChannelMembersRequest request, RequestOptions requestOptions) {
@@ -498,7 +498,7 @@ public class AsyncRawChannelMembersClient {
     }
 
     /**
-     * Update your notification preference using your stored membership ID in a private or support channel.
+     * Update your notification preference using your stored membership ID.
      */
     public CompletableFuture<WhopApiHttpResponse<ChannelMember>> update(
             String id, UpdateChannelMembersRequest request) {
@@ -506,7 +506,7 @@ public class AsyncRawChannelMembersClient {
     }
 
     /**
-     * Update your notification preference using your stored membership ID in a private or support channel.
+     * Update your notification preference using your stored membership ID.
      */
     public CompletableFuture<WhopApiHttpResponse<ChannelMember>> update(
             String id, UpdateChannelMembersRequest request, RequestOptions requestOptions) {

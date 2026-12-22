@@ -193,7 +193,7 @@ public class AsyncChannelsClient {
     }
 
     /**
-     * Delete a channel. Deleting a support channel requires <code>support_chat:create</code> on the account. Community channels delete their backing experience and accept account API keys with the <code>experience:delete</code> permission. Private and support channels require a user identity with channel management permission; account API keys cannot act as a channel participant.
+     * Delete a channel. Standalone community channels require <code>chat:moderate</code> on the owning account. Experience-backed channels delete their backing experience and require <code>experience:delete</code>. Deleting a support channel requires <code>support_chat:create</code> on the account. Account API keys can delete community channels only. Private and support channels require a user identity with channel management permission.
      */
     public CompletableFuture<Void> delete(String id) {
         CompletableFuture<WhopApiHttpResponse<Void>> rawFuture = this.rawClient.delete(id);
@@ -207,7 +207,7 @@ public class AsyncChannelsClient {
     }
 
     /**
-     * Delete a channel. Deleting a support channel requires <code>support_chat:create</code> on the account. Community channels delete their backing experience and accept account API keys with the <code>experience:delete</code> permission. Private and support channels require a user identity with channel management permission; account API keys cannot act as a channel participant.
+     * Delete a channel. Standalone community channels require <code>chat:moderate</code> on the owning account. Experience-backed channels delete their backing experience and require <code>experience:delete</code>. Deleting a support channel requires <code>support_chat:create</code> on the account. Account API keys can delete community channels only. Private and support channels require a user identity with channel management permission.
      */
     public CompletableFuture<Void> delete(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Void>> rawFuture = this.rawClient.delete(id, requestOptions);
@@ -221,7 +221,7 @@ public class AsyncChannelsClient {
     }
 
     /**
-     * Delete a channel. Deleting a support channel requires <code>support_chat:create</code> on the account. Community channels delete their backing experience and accept account API keys with the <code>experience:delete</code> permission. Private and support channels require a user identity with channel management permission; account API keys cannot act as a channel participant.
+     * Delete a channel. Standalone community channels require <code>chat:moderate</code> on the owning account. Experience-backed channels delete their backing experience and require <code>experience:delete</code>. Deleting a support channel requires <code>support_chat:create</code> on the account. Account API keys can delete community channels only. Private and support channels require a user identity with channel management permission.
      */
     public CompletableFuture<Void> delete(String id, DeleteChannelsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Void>> rawFuture = this.rawClient.delete(id, request);
@@ -235,7 +235,7 @@ public class AsyncChannelsClient {
     }
 
     /**
-     * Delete a channel. Deleting a support channel requires <code>support_chat:create</code> on the account. Community channels delete their backing experience and accept account API keys with the <code>experience:delete</code> permission. Private and support channels require a user identity with channel management permission; account API keys cannot act as a channel participant.
+     * Delete a channel. Standalone community channels require <code>chat:moderate</code> on the owning account. Experience-backed channels delete their backing experience and require <code>experience:delete</code>. Deleting a support channel requires <code>support_chat:create</code> on the account. Account API keys can delete community channels only. Private and support channels require a user identity with channel management permission.
      */
     public CompletableFuture<Void> delete(String id, DeleteChannelsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Void>> rawFuture = this.rawClient.delete(id, request, requestOptions);
@@ -249,7 +249,7 @@ public class AsyncChannelsClient {
     }
 
     /**
-     * Update a channel. Community icon changes update the experience logo and require <code>experience:update</code>. Group private channel icon changes set the channel's own icon and require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity with channel management permission. Account API keys can update community channels only.
+     * Update a channel. Standalone community changes require <code>chat:moderate</code>. Experience-backed icon changes update the experience logo and require <code>experience:update</code>. Group private icon changes require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity. Account API keys can update community channels only.
      */
     public CompletableFuture<Channel> update(String id) {
         CompletableFuture<WhopApiHttpResponse<Channel>> rawFuture = this.rawClient.update(id);
@@ -263,7 +263,7 @@ public class AsyncChannelsClient {
     }
 
     /**
-     * Update a channel. Community icon changes update the experience logo and require <code>experience:update</code>. Group private channel icon changes set the channel's own icon and require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity with channel management permission. Account API keys can update community channels only.
+     * Update a channel. Standalone community changes require <code>chat:moderate</code>. Experience-backed icon changes update the experience logo and require <code>experience:update</code>. Group private icon changes require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity. Account API keys can update community channels only.
      */
     public CompletableFuture<Channel> update(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Channel>> rawFuture = this.rawClient.update(id, requestOptions);
@@ -277,7 +277,7 @@ public class AsyncChannelsClient {
     }
 
     /**
-     * Update a channel. Community icon changes update the experience logo and require <code>experience:update</code>. Group private channel icon changes set the channel's own icon and require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity with channel management permission. Account API keys can update community channels only.
+     * Update a channel. Standalone community changes require <code>chat:moderate</code>. Experience-backed icon changes update the experience logo and require <code>experience:update</code>. Group private icon changes require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity. Account API keys can update community channels only.
      */
     public CompletableFuture<Channel> update(String id, UpdateChannelsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Channel>> rawFuture = this.rawClient.update(id, request);
@@ -291,7 +291,7 @@ public class AsyncChannelsClient {
     }
 
     /**
-     * Update a channel. Community icon changes update the experience logo and require <code>experience:update</code>. Group private channel icon changes set the channel's own icon and require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity with channel management permission. Account API keys can update community channels only.
+     * Update a channel. Standalone community changes require <code>chat:moderate</code>. Experience-backed icon changes update the experience logo and require <code>experience:update</code>. Group private icon changes require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require <code>support_chat:create</code>. Private and support writes require a user identity. Account API keys can update community channels only.
      */
     public CompletableFuture<Channel> update(String id, UpdateChannelsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Channel>> rawFuture = this.rawClient.update(id, request, requestOptions);

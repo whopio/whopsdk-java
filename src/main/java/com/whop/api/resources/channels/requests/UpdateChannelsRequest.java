@@ -64,7 +64,7 @@ public final class UpdateChannelsRequest {
     }
 
     /**
-     * @return Channel icon as a file reference, for community channels and group private channels. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo, and <code>null</code> restores the app icon. For group private channels it sets the channel's own icon, and <code>null</code> clears it. Omit to keep the current icon.
+     * @return Image file for community or group private channels. Group icons: up to 5 MB. Sets the experience logo, if any, or the channel icon. <code>null</code> restores the app icon for experience-backed channels. Otherwise, <code>null</code> clears the channel icon.
      */
     @JsonIgnore
     public Optional<UpdateChannelsRequestIcon> getIcon() {
@@ -83,7 +83,7 @@ public final class UpdateChannelsRequest {
     }
 
     /**
-     * @return Replacement display name for any channel kind. Send <code>null</code> to clear a private or support channel name. Community channels require a name and also rename the experience.
+     * @return Display name for any channel kind. Also renames the experience, if any. Use <code>null</code> to clear. Experience-backed channels require a name.
      */
     @JsonIgnore
     public Optional<String> getName() {
@@ -203,7 +203,7 @@ public final class UpdateChannelsRequest {
         }
 
         /**
-         * <p>Channel icon as a file reference, for community channels and group private channels. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo, and <code>null</code> restores the app icon. For group private channels it sets the channel's own icon, and <code>null</code> clears it. Omit to keep the current icon.</p>
+         * <p>Image file for community or group private channels. Group icons: up to 5 MB. Sets the experience logo, if any, or the channel icon. <code>null</code> restores the app icon for experience-backed channels. Otherwise, <code>null</code> clears the channel icon.</p>
          */
         @JsonSetter(value = "icon", nulls = Nulls.SKIP)
         public Builder icon(Optional<UpdateChannelsRequestIcon> icon) {
@@ -242,7 +242,7 @@ public final class UpdateChannelsRequest {
         }
 
         /**
-         * <p>Replacement display name for any channel kind. Send <code>null</code> to clear a private or support channel name. Community channels require a name and also rename the experience.</p>
+         * <p>Display name for any channel kind. Also renames the experience, if any. Use <code>null</code> to clear. Experience-backed channels require a name.</p>
          */
         @JsonSetter(value = "name", nulls = Nulls.SKIP)
         public Builder name(Optional<String> name) {

@@ -26,6 +26,8 @@ import org.jetbrains.annotations.NotNull;
 public final class CreateChannelsRequest {
     private final Optional<String> accountId;
 
+    private final Optional<Boolean> createExperience;
+
     private final Optional<String> customerUserId;
 
     private final Optional<String> externalId;
@@ -48,6 +50,7 @@ public final class CreateChannelsRequest {
 
     private CreateChannelsRequest(
             Optional<String> accountId,
+            Optional<Boolean> createExperience,
             Optional<String> customerUserId,
             Optional<String> externalId,
             Optional<CreateChannelsRequestIcon> icon,
@@ -59,6 +62,7 @@ public final class CreateChannelsRequest {
             Optional<String> senderUserId,
             Map<String, Object> additionalProperties) {
         this.accountId = accountId;
+        this.createExperience = createExperience;
         this.customerUserId = customerUserId;
         this.externalId = externalId;
         this.icon = icon;
@@ -80,6 +84,14 @@ public final class CreateChannelsRequest {
     }
 
     /**
+     * @return Create a Chat experience for the community channel. Defaults to false, or true when product_id is supplied.
+     */
+    @JsonProperty("create_experience")
+    public Optional<Boolean> getCreateExperience() {
+        return createExperience;
+    }
+
+    /**
      * @return Customer ID, prefixed <code>user_</code>. Support channels only; requires support management permission. Omit to open your own support conversation.
      */
     @JsonProperty("customer_user_id")
@@ -96,7 +108,7 @@ public final class CreateChannelsRequest {
     }
 
     /**
-     * @return Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.
+     * @return Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any.
      */
     @JsonProperty("icon")
     public Optional<CreateChannelsRequestIcon> getIcon() {
@@ -104,7 +116,7 @@ public final class CreateChannelsRequest {
     }
 
     /**
-     * @return Channel kind. <code>private</code> is a one-to-one or group conversation, <code>community</code> creates a Chat experience on the account, and <code>support</code> opens a conversation between the account and a customer.
+     * @return Channel kind. <code>private</code>: one-to-one or group chat. <code>community</code>: account-owned chat. <code>support</code>: account/customer conversation.
      */
     @JsonProperty("kind")
     public CreateChannelsRequestKind getKind() {
@@ -112,7 +124,7 @@ public final class CreateChannelsRequest {
     }
 
     /**
-     * @return Channel display name, accepted for all channel kinds. Used only when a channel is created. For community channels, names the new Chat experience; defaults to the Chat app's name.
+     * @return Display name for a new channel and its Chat experience, if any.
      */
     @JsonProperty("name")
     public Optional<String> getName() {
@@ -136,7 +148,7 @@ public final class CreateChannelsRequest {
     }
 
     /**
-     * @return Product ID, prefixed <code>prod_</code>, to attach the new community channel to. Accepted only for community channels. Must belong to the owning account and requires the <code>experience:attach</code> permission on it. Omit to leave the channel unattached.
+     * @return Product ID, prefixed <code>prod_</code>, for a community channel. Must belong to the owning account. Requires <code>experience:attach</code>. Omit for no product attachment.
      */
     @JsonProperty("product_id")
     public Optional<String> getProductId() {
@@ -164,6 +176,7 @@ public final class CreateChannelsRequest {
 
     private boolean equalTo(CreateChannelsRequest other) {
         return accountId.equals(other.accountId)
+                && createExperience.equals(other.createExperience)
                 && customerUserId.equals(other.customerUserId)
                 && externalId.equals(other.externalId)
                 && icon.equals(other.icon)
@@ -179,6 +192,7 @@ public final class CreateChannelsRequest {
     public int hashCode() {
         return Objects.hash(
                 this.accountId,
+                this.createExperience,
                 this.customerUserId,
                 this.externalId,
                 this.icon,
@@ -201,7 +215,7 @@ public final class CreateChannelsRequest {
 
     public interface KindStage {
         /**
-         * <p>Channel kind. <code>private</code> is a one-to-one or group conversation, <code>community</code> creates a Chat experience on the account, and <code>support</code> opens a conversation between the account and a customer.</p>
+         * <p>Channel kind. <code>private</code>: one-to-one or group chat. <code>community</code>: account-owned chat. <code>support</code>: account/customer conversation.</p>
          */
         _FinalStage kind(@NotNull CreateChannelsRequestKind kind);
 
@@ -223,6 +237,13 @@ public final class CreateChannelsRequest {
         _FinalStage accountId(String accountId);
 
         /**
+         * <p>Create a Chat experience for the community channel. Defaults to false, or true when product_id is supplied.</p>
+         */
+        _FinalStage createExperience(Optional<Boolean> createExperience);
+
+        _FinalStage createExperience(Boolean createExperience);
+
+        /**
          * <p>Customer ID, prefixed <code>user_</code>. Support channels only; requires support management permission. Omit to open your own support conversation.</p>
          */
         _FinalStage customerUserId(Optional<String> customerUserId);
@@ -237,14 +258,14 @@ public final class CreateChannelsRequest {
         _FinalStage externalId(String externalId);
 
         /**
-         * <p>Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.</p>
+         * <p>Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any.</p>
          */
         _FinalStage icon(Optional<CreateChannelsRequestIcon> icon);
 
         _FinalStage icon(CreateChannelsRequestIcon icon);
 
         /**
-         * <p>Channel display name, accepted for all channel kinds. Used only when a channel is created. For community channels, names the new Chat experience; defaults to the Chat app's name.</p>
+         * <p>Display name for a new channel and its Chat experience, if any.</p>
          */
         _FinalStage name(Optional<String> name);
 
@@ -265,7 +286,7 @@ public final class CreateChannelsRequest {
         _FinalStage participantUserIds(List<String> participantUserIds);
 
         /**
-         * <p>Product ID, prefixed <code>prod_</code>, to attach the new community channel to. Accepted only for community channels. Must belong to the owning account and requires the <code>experience:attach</code> permission on it. Omit to leave the channel unattached.</p>
+         * <p>Product ID, prefixed <code>prod_</code>, for a community channel. Must belong to the owning account. Requires <code>experience:attach</code>. Omit for no product attachment.</p>
          */
         _FinalStage productId(Optional<String> productId);
 
@@ -299,6 +320,8 @@ public final class CreateChannelsRequest {
 
         private Optional<String> customerUserId = Optional.empty();
 
+        private Optional<Boolean> createExperience = Optional.empty();
+
         private Optional<String> accountId = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -308,6 +331,7 @@ public final class CreateChannelsRequest {
         @java.lang.Override
         public Builder from(CreateChannelsRequest other) {
             accountId(other.getAccountId());
+            createExperience(other.getCreateExperience());
             customerUserId(other.getCustomerUserId());
             externalId(other.getExternalId());
             icon(other.getIcon());
@@ -321,7 +345,7 @@ public final class CreateChannelsRequest {
         }
 
         /**
-         * <p>Channel kind. <code>private</code> is a one-to-one or group conversation, <code>community</code> creates a Chat experience on the account, and <code>support</code> opens a conversation between the account and a customer.</p>
+         * <p>Channel kind. <code>private</code>: one-to-one or group chat. <code>community</code>: account-owned chat. <code>support</code>: account/customer conversation.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -352,7 +376,7 @@ public final class CreateChannelsRequest {
         }
 
         /**
-         * <p>Product ID, prefixed <code>prod_</code>, to attach the new community channel to. Accepted only for community channels. Must belong to the owning account and requires the <code>experience:attach</code> permission on it. Omit to leave the channel unattached.</p>
+         * <p>Product ID, prefixed <code>prod_</code>, for a community channel. Must belong to the owning account. Requires <code>experience:attach</code>. Omit for no product attachment.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -362,7 +386,7 @@ public final class CreateChannelsRequest {
         }
 
         /**
-         * <p>Product ID, prefixed <code>prod_</code>, to attach the new community channel to. Accepted only for community channels. Must belong to the owning account and requires the <code>experience:attach</code> permission on it. Omit to leave the channel unattached.</p>
+         * <p>Product ID, prefixed <code>prod_</code>, for a community channel. Must belong to the owning account. Requires <code>experience:attach</code>. Omit for no product attachment.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "product_id", nulls = Nulls.SKIP)
@@ -412,7 +436,7 @@ public final class CreateChannelsRequest {
         }
 
         /**
-         * <p>Channel display name, accepted for all channel kinds. Used only when a channel is created. For community channels, names the new Chat experience; defaults to the Chat app's name.</p>
+         * <p>Display name for a new channel and its Chat experience, if any.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -422,7 +446,7 @@ public final class CreateChannelsRequest {
         }
 
         /**
-         * <p>Channel display name, accepted for all channel kinds. Used only when a channel is created. For community channels, names the new Chat experience; defaults to the Chat app's name.</p>
+         * <p>Display name for a new channel and its Chat experience, if any.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "name", nulls = Nulls.SKIP)
@@ -432,7 +456,7 @@ public final class CreateChannelsRequest {
         }
 
         /**
-         * <p>Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.</p>
+         * <p>Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -442,7 +466,7 @@ public final class CreateChannelsRequest {
         }
 
         /**
-         * <p>Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.</p>
+         * <p>Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "icon", nulls = Nulls.SKIP)
@@ -492,6 +516,26 @@ public final class CreateChannelsRequest {
         }
 
         /**
+         * <p>Create a Chat experience for the community channel. Defaults to false, or true when product_id is supplied.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage createExperience(Boolean createExperience) {
+            this.createExperience = Optional.ofNullable(createExperience);
+            return this;
+        }
+
+        /**
+         * <p>Create a Chat experience for the community channel. Defaults to false, or true when product_id is supplied.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "create_experience", nulls = Nulls.SKIP)
+        public _FinalStage createExperience(Optional<Boolean> createExperience) {
+            this.createExperience = createExperience;
+            return this;
+        }
+
+        /**
          * <p>Owning account ID, prefixed <code>biz_</code>. Accepted for all channel kinds. Required for community and support channels unless supplied by the credential's account context.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -515,6 +559,7 @@ public final class CreateChannelsRequest {
         public CreateChannelsRequest build() {
             return new CreateChannelsRequest(
                     accountId,
+                    createExperience,
                     customerUserId,
                     externalId,
                     icon,
@@ -530,6 +575,7 @@ public final class CreateChannelsRequest {
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("account_id")
+                    || key.equalsIgnoreCase("create_experience")
                     || key.equalsIgnoreCase("customer_user_id")
                     || key.equalsIgnoreCase("external_id")
                     || key.equalsIgnoreCase("icon")
