@@ -64,6 +64,9 @@ public final class CreateApiKeysRequestApiVersionDate {
     public static final CreateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX12084 =
             new CreateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX12084, "2026-12-08-4");
 
+    public static final CreateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX1219 =
+            new CreateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX1219, "2026-12-19");
+
     public static final CreateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX1215 =
             new CreateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX1215, "2026-12-15");
 
@@ -525,6 +528,8 @@ public final class CreateApiKeysRequestApiVersionDate {
                 return visitor.visitTwoThousandTwentySix0620();
             case TWO_THOUSAND_TWENTY_SIX12084:
                 return visitor.visitTwoThousandTwentySix12084();
+            case TWO_THOUSAND_TWENTY_SIX1219:
+                return visitor.visitTwoThousandTwentySix1219();
             case TWO_THOUSAND_TWENTY_SIX1215:
                 return visitor.visitTwoThousandTwentySix1215();
             case TWO_THOUSAND_TWENTY_SIX11141:
@@ -832,6 +837,8 @@ public final class CreateApiKeysRequestApiVersionDate {
                 return TWO_THOUSAND_TWENTY_SIX0620;
             case "2026-12-08-4":
                 return TWO_THOUSAND_TWENTY_SIX12084;
+            case "2026-12-19":
+                return TWO_THOUSAND_TWENTY_SIX1219;
             case "2026-12-15":
                 return TWO_THOUSAND_TWENTY_SIX1215;
             case "2026-11-14-1":
@@ -1396,6 +1403,8 @@ public final class CreateApiKeysRequestApiVersionDate {
 
         TWO_THOUSAND_TWENTY_SIX1218,
 
+        TWO_THOUSAND_TWENTY_SIX1219,
+
         UNKNOWN
     }
 
@@ -1697,6 +1706,8 @@ public final class CreateApiKeysRequestApiVersionDate {
         T visitTwoThousandTwentySix12162();
 
         T visitTwoThousandTwentySix1218();
+
+        T visitTwoThousandTwentySix1219();
 
         T visitUnknown(String unknownType);
     }

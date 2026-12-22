@@ -10,26 +10,47 @@ public final class RecommendedActionType {
     public static final RecommendedActionType RESPOND_TO_DISPUTES =
             new RecommendedActionType(Value.RESPOND_TO_DISPUTES, "respond_to_disputes");
 
-    public static final RecommendedActionType NURTURE_CAPTURED_LEADS =
-            new RecommendedActionType(Value.NURTURE_CAPTURED_LEADS, "nurture_captured_leads");
+    public static final RecommendedActionType SEND_OVERDUE_INVOICE_REMINDER =
+            new RecommendedActionType(Value.SEND_OVERDUE_INVOICE_REMINDER, "send_overdue_invoice_reminder");
 
     public static final RecommendedActionType FOLLOW_UP_REFUNDS =
             new RecommendedActionType(Value.FOLLOW_UP_REFUNDS, "follow_up_refunds");
 
-    public static final RecommendedActionType PRESERVE_AD_ATTRIBUTION =
-            new RecommendedActionType(Value.PRESERVE_AD_ATTRIBUTION, "preserve_ad_attribution");
+    public static final RecommendedActionType TEST_REVISED_CHAT_AUTOMATION =
+            new RecommendedActionType(Value.TEST_REVISED_CHAT_AUTOMATION, "test_revised_chat_automation");
 
-    public static final RecommendedActionType MAKE_CHECKOUT_ONBRAND =
-            new RecommendedActionType(Value.MAKE_CHECKOUT_ONBRAND, "make_checkout_onbrand");
+    public static final RecommendedActionType TEST_REVISED_EMAIL_AUTOMATION =
+            new RecommendedActionType(Value.TEST_REVISED_EMAIL_AUTOMATION, "test_revised_email_automation");
 
     public static final RecommendedActionType REFRESH_AD_CREATIVE =
             new RecommendedActionType(Value.REFRESH_AD_CREATIVE, "refresh_ad_creative");
 
+    public static final RecommendedActionType REVISE_LANDING_PAGE =
+            new RecommendedActionType(Value.REVISE_LANDING_PAGE, "revise_landing_page");
+
+    public static final RecommendedActionType TEST_BRANDED_CHECKOUT =
+            new RecommendedActionType(Value.TEST_BRANDED_CHECKOUT, "test_branded_checkout");
+
+    public static final RecommendedActionType SEND_NEW_LEADS_PRODUCT_OFFER =
+            new RecommendedActionType(Value.SEND_NEW_LEADS_PRODUCT_OFFER, "send_new_leads_product_offer");
+
+    public static final RecommendedActionType REQUEST_CARD_UPDATE_AFTER_FAILED_RENEWAL = new RecommendedActionType(
+            Value.REQUEST_CARD_UPDATE_AFTER_FAILED_RENEWAL, "request_card_update_after_failed_renewal");
+
+    public static final RecommendedActionType SEND_TRIAL_ENDING_REMINDER =
+            new RecommendedActionType(Value.SEND_TRIAL_ENDING_REMINDER, "send_trial_ending_reminder");
+
     public static final RecommendedActionType WELCOME_NEW_MEMBERS =
             new RecommendedActionType(Value.WELCOME_NEW_MEMBERS, "welcome_new_members");
 
+    public static final RecommendedActionType FOLLOW_UP_AFTER_LESSON =
+            new RecommendedActionType(Value.FOLLOW_UP_AFTER_LESSON, "follow_up_after_lesson");
+
     public static final RecommendedActionType ADD_ANNUAL_PLAN =
             new RecommendedActionType(Value.ADD_ANNUAL_PLAN, "add_annual_plan");
+
+    public static final RecommendedActionType SHOW_VERIFIED_REVIEWS =
+            new RecommendedActionType(Value.SHOW_VERIFIED_REVIEWS, "show_verified_reviews");
 
     public static final RecommendedActionType FIX_BROKEN_WEBSITE =
             new RecommendedActionType(Value.FIX_BROKEN_WEBSITE, "fix_broken_website");
@@ -43,13 +64,16 @@ public final class RecommendedActionType {
     public static final RecommendedActionType CREATE_AND_LAUNCH_AD_CAMPAIGN =
             new RecommendedActionType(Value.CREATE_AND_LAUNCH_AD_CAMPAIGN, "create_and_launch_ad_campaign");
 
+    public static final RecommendedActionType ADD_EMAIL_SIGNUP_FORM =
+            new RecommendedActionType(Value.ADD_EMAIL_SIGNUP_FORM, "add_email_signup_form");
+
     public static final RecommendedActionType IMPROVE_SITE_SPEED =
             new RecommendedActionType(Value.IMPROVE_SITE_SPEED, "improve_site_speed");
 
     public static final RecommendedActionType IMPROVE_SEO = new RecommendedActionType(Value.IMPROVE_SEO, "improve_seo");
 
-    public static final RecommendedActionType RECOVER_FAILED_RENEWALS =
-            new RecommendedActionType(Value.RECOVER_FAILED_RENEWALS, "recover_failed_renewals");
+    public static final RecommendedActionType TRACK_EARLIER_PURCHASE_STEP =
+            new RecommendedActionType(Value.TRACK_EARLIER_PURCHASE_STEP, "track_earlier_purchase_step");
 
     public static final RecommendedActionType CREATE_MESSAGE_AUTOMATION =
             new RecommendedActionType(Value.CREATE_MESSAGE_AUTOMATION, "create_message_automation");
@@ -60,8 +84,8 @@ public final class RecommendedActionType {
     public static final RecommendedActionType CREATE_WEBSITE =
             new RecommendedActionType(Value.CREATE_WEBSITE, "create_website");
 
-    public static final RecommendedActionType OPTIMIZE_EMAIL_AUTOMATION =
-            new RecommendedActionType(Value.OPTIMIZE_EMAIL_AUTOMATION, "optimize_email_automation");
+    public static final RecommendedActionType ASK_WHY_SUBSCRIBERS_ARE_CANCELLING =
+            new RecommendedActionType(Value.ASK_WHY_SUBSCRIBERS_ARE_CANCELLING, "ask_why_subscribers_are_cancelling");
 
     public static final RecommendedActionType THANK_INVOICE_PAYERS =
             new RecommendedActionType(Value.THANK_INVOICE_PAYERS, "thank_invoice_payers");
@@ -69,32 +93,20 @@ public final class RecommendedActionType {
     public static final RecommendedActionType ADD_ORDER_BUMP =
             new RecommendedActionType(Value.ADD_ORDER_BUMP, "add_order_bump");
 
-    public static final RecommendedActionType OPTIMIZE_MESSAGE_AUTOMATION =
-            new RecommendedActionType(Value.OPTIMIZE_MESSAGE_AUTOMATION, "optimize_message_automation");
-
-    public static final RecommendedActionType CONVERT_TRIALS =
-            new RecommendedActionType(Value.CONVERT_TRIALS, "convert_trials");
-
-    public static final RecommendedActionType OPTIMIZE_CHECKOUT =
-            new RecommendedActionType(Value.OPTIMIZE_CHECKOUT, "optimize_checkout");
-
-    public static final RecommendedActionType IMPROVE_LANDING_PAGE =
-            new RecommendedActionType(Value.IMPROVE_LANDING_PAGE, "improve_landing_page");
-
     public static final RecommendedActionType SEND_EMAIL_BLAST =
             new RecommendedActionType(Value.SEND_EMAIL_BLAST, "send_email_blast");
 
-    public static final RecommendedActionType TRACK_BUYER_INTENT =
-            new RecommendedActionType(Value.TRACK_BUYER_INTENT, "track_buyer_intent");
-
-    public static final RecommendedActionType ENCOURAGE_LESSON_PROGRESS =
-            new RecommendedActionType(Value.ENCOURAGE_LESSON_PROGRESS, "encourage_lesson_progress");
+    public static final RecommendedActionType SEND_FIRST_PURCHASE_FOLLOW_UP_OFFER =
+            new RecommendedActionType(Value.SEND_FIRST_PURCHASE_FOLLOW_UP_OFFER, "send_first_purchase_follow_up_offer");
 
     public static final RecommendedActionType ANNOUNCE_NEW_INVOICES =
             new RecommendedActionType(Value.ANNOUNCE_NEW_INVOICES, "announce_new_invoices");
 
     public static final RecommendedActionType ADD_PAYMENT_PLAN =
             new RecommendedActionType(Value.ADD_PAYMENT_PLAN, "add_payment_plan");
+
+    public static final RecommendedActionType TEST_CHECKOUT_CHANGE =
+            new RecommendedActionType(Value.TEST_CHECKOUT_CHANGE, "test_checkout_change");
 
     public static final RecommendedActionType CREATE_EMAIL_AUTOMATION =
             new RecommendedActionType(Value.CREATE_EMAIL_AUTOMATION, "create_email_automation");
@@ -105,23 +117,8 @@ public final class RecommendedActionType {
     public static final RecommendedActionType CHANGE_AD_CONVERSION_EVENT =
             new RecommendedActionType(Value.CHANGE_AD_CONVERSION_EVENT, "change_ad_conversion_event");
 
-    public static final RecommendedActionType ADD_LEAD_CAPTURE =
-            new RecommendedActionType(Value.ADD_LEAD_CAPTURE, "add_lead_capture");
-
-    public static final RecommendedActionType COLLECT_PAST_DUE_INVOICES =
-            new RecommendedActionType(Value.COLLECT_PAST_DUE_INVOICES, "collect_past_due_invoices");
-
     public static final RecommendedActionType ADD_COMPETITOR_COMPARISON =
             new RecommendedActionType(Value.ADD_COMPETITOR_COMPARISON, "add_competitor_comparison");
-
-    public static final RecommendedActionType ADD_SOCIAL_PROOF =
-            new RecommendedActionType(Value.ADD_SOCIAL_PROOF, "add_social_proof");
-
-    public static final RecommendedActionType SAVE_CANCELLING_MEMBERS =
-            new RecommendedActionType(Value.SAVE_CANCELLING_MEMBERS, "save_cancelling_members");
-
-    public static final RecommendedActionType CROSS_SELL_AFTER_FIRST_PURCHASE =
-            new RecommendedActionType(Value.CROSS_SELL_AFTER_FIRST_PURCHASE, "cross_sell_after_first_purchase");
 
     public static final RecommendedActionType SEND_MESSAGE_BLAST =
             new RecommendedActionType(Value.SEND_MESSAGE_BLAST, "send_message_blast");
@@ -131,6 +128,9 @@ public final class RecommendedActionType {
 
     public static final RecommendedActionType FIX_CONVERSION_TRACKING =
             new RecommendedActionType(Value.FIX_CONVERSION_TRACKING, "fix_conversion_tracking");
+
+    public static final RecommendedActionType FIX_AD_TRACKING_HANDOFF =
+            new RecommendedActionType(Value.FIX_AD_TRACKING_HANDOFF, "fix_ad_tracking_handoff");
 
     public static final RecommendedActionType ADD_PAYMENT_METHOD =
             new RecommendedActionType(Value.ADD_PAYMENT_METHOD, "add_payment_method");
@@ -170,20 +170,34 @@ public final class RecommendedActionType {
         switch (value) {
             case RESPOND_TO_DISPUTES:
                 return visitor.visitRespondToDisputes();
-            case NURTURE_CAPTURED_LEADS:
-                return visitor.visitNurtureCapturedLeads();
+            case SEND_OVERDUE_INVOICE_REMINDER:
+                return visitor.visitSendOverdueInvoiceReminder();
             case FOLLOW_UP_REFUNDS:
                 return visitor.visitFollowUpRefunds();
-            case PRESERVE_AD_ATTRIBUTION:
-                return visitor.visitPreserveAdAttribution();
-            case MAKE_CHECKOUT_ONBRAND:
-                return visitor.visitMakeCheckoutOnbrand();
+            case TEST_REVISED_CHAT_AUTOMATION:
+                return visitor.visitTestRevisedChatAutomation();
+            case TEST_REVISED_EMAIL_AUTOMATION:
+                return visitor.visitTestRevisedEmailAutomation();
             case REFRESH_AD_CREATIVE:
                 return visitor.visitRefreshAdCreative();
+            case REVISE_LANDING_PAGE:
+                return visitor.visitReviseLandingPage();
+            case TEST_BRANDED_CHECKOUT:
+                return visitor.visitTestBrandedCheckout();
+            case SEND_NEW_LEADS_PRODUCT_OFFER:
+                return visitor.visitSendNewLeadsProductOffer();
+            case REQUEST_CARD_UPDATE_AFTER_FAILED_RENEWAL:
+                return visitor.visitRequestCardUpdateAfterFailedRenewal();
+            case SEND_TRIAL_ENDING_REMINDER:
+                return visitor.visitSendTrialEndingReminder();
             case WELCOME_NEW_MEMBERS:
                 return visitor.visitWelcomeNewMembers();
+            case FOLLOW_UP_AFTER_LESSON:
+                return visitor.visitFollowUpAfterLesson();
             case ADD_ANNUAL_PLAN:
                 return visitor.visitAddAnnualPlan();
+            case SHOW_VERIFIED_REVIEWS:
+                return visitor.visitShowVerifiedReviews();
             case FIX_BROKEN_WEBSITE:
                 return visitor.visitFixBrokenWebsite();
             case ADD_SEASONAL_CAMPAIGN:
@@ -192,66 +206,52 @@ public final class RecommendedActionType {
                 return visitor.visitFollowUpDecidedCases();
             case CREATE_AND_LAUNCH_AD_CAMPAIGN:
                 return visitor.visitCreateAndLaunchAdCampaign();
+            case ADD_EMAIL_SIGNUP_FORM:
+                return visitor.visitAddEmailSignupForm();
             case IMPROVE_SITE_SPEED:
                 return visitor.visitImproveSiteSpeed();
             case IMPROVE_SEO:
                 return visitor.visitImproveSeo();
-            case RECOVER_FAILED_RENEWALS:
-                return visitor.visitRecoverFailedRenewals();
+            case TRACK_EARLIER_PURCHASE_STEP:
+                return visitor.visitTrackEarlierPurchaseStep();
             case CREATE_MESSAGE_AUTOMATION:
                 return visitor.visitCreateMessageAutomation();
             case ACKNOWLEDGE_RESOLUTION_CASES:
                 return visitor.visitAcknowledgeResolutionCases();
             case CREATE_WEBSITE:
                 return visitor.visitCreateWebsite();
-            case OPTIMIZE_EMAIL_AUTOMATION:
-                return visitor.visitOptimizeEmailAutomation();
+            case ASK_WHY_SUBSCRIBERS_ARE_CANCELLING:
+                return visitor.visitAskWhySubscribersAreCancelling();
             case THANK_INVOICE_PAYERS:
                 return visitor.visitThankInvoicePayers();
             case ADD_ORDER_BUMP:
                 return visitor.visitAddOrderBump();
-            case OPTIMIZE_MESSAGE_AUTOMATION:
-                return visitor.visitOptimizeMessageAutomation();
-            case CONVERT_TRIALS:
-                return visitor.visitConvertTrials();
-            case OPTIMIZE_CHECKOUT:
-                return visitor.visitOptimizeCheckout();
-            case IMPROVE_LANDING_PAGE:
-                return visitor.visitImproveLandingPage();
             case SEND_EMAIL_BLAST:
                 return visitor.visitSendEmailBlast();
-            case TRACK_BUYER_INTENT:
-                return visitor.visitTrackBuyerIntent();
-            case ENCOURAGE_LESSON_PROGRESS:
-                return visitor.visitEncourageLessonProgress();
+            case SEND_FIRST_PURCHASE_FOLLOW_UP_OFFER:
+                return visitor.visitSendFirstPurchaseFollowUpOffer();
             case ANNOUNCE_NEW_INVOICES:
                 return visitor.visitAnnounceNewInvoices();
             case ADD_PAYMENT_PLAN:
                 return visitor.visitAddPaymentPlan();
+            case TEST_CHECKOUT_CHANGE:
+                return visitor.visitTestCheckoutChange();
             case CREATE_EMAIL_AUTOMATION:
                 return visitor.visitCreateEmailAutomation();
             case GENERATE_BLOG_POSTS:
                 return visitor.visitGenerateBlogPosts();
             case CHANGE_AD_CONVERSION_EVENT:
                 return visitor.visitChangeAdConversionEvent();
-            case ADD_LEAD_CAPTURE:
-                return visitor.visitAddLeadCapture();
-            case COLLECT_PAST_DUE_INVOICES:
-                return visitor.visitCollectPastDueInvoices();
             case ADD_COMPETITOR_COMPARISON:
                 return visitor.visitAddCompetitorComparison();
-            case ADD_SOCIAL_PROOF:
-                return visitor.visitAddSocialProof();
-            case SAVE_CANCELLING_MEMBERS:
-                return visitor.visitSaveCancellingMembers();
-            case CROSS_SELL_AFTER_FIRST_PURCHASE:
-                return visitor.visitCrossSellAfterFirstPurchase();
             case SEND_MESSAGE_BLAST:
                 return visitor.visitSendMessageBlast();
             case ADD_FREE_TRIAL:
                 return visitor.visitAddFreeTrial();
             case FIX_CONVERSION_TRACKING:
                 return visitor.visitFixConversionTracking();
+            case FIX_AD_TRACKING_HANDOFF:
+                return visitor.visitFixAdTrackingHandoff();
             case ADD_PAYMENT_METHOD:
                 return visitor.visitAddPaymentMethod();
             case UNKNOWN:
@@ -265,20 +265,34 @@ public final class RecommendedActionType {
         switch (value) {
             case "respond_to_disputes":
                 return RESPOND_TO_DISPUTES;
-            case "nurture_captured_leads":
-                return NURTURE_CAPTURED_LEADS;
+            case "send_overdue_invoice_reminder":
+                return SEND_OVERDUE_INVOICE_REMINDER;
             case "follow_up_refunds":
                 return FOLLOW_UP_REFUNDS;
-            case "preserve_ad_attribution":
-                return PRESERVE_AD_ATTRIBUTION;
-            case "make_checkout_onbrand":
-                return MAKE_CHECKOUT_ONBRAND;
+            case "test_revised_chat_automation":
+                return TEST_REVISED_CHAT_AUTOMATION;
+            case "test_revised_email_automation":
+                return TEST_REVISED_EMAIL_AUTOMATION;
             case "refresh_ad_creative":
                 return REFRESH_AD_CREATIVE;
+            case "revise_landing_page":
+                return REVISE_LANDING_PAGE;
+            case "test_branded_checkout":
+                return TEST_BRANDED_CHECKOUT;
+            case "send_new_leads_product_offer":
+                return SEND_NEW_LEADS_PRODUCT_OFFER;
+            case "request_card_update_after_failed_renewal":
+                return REQUEST_CARD_UPDATE_AFTER_FAILED_RENEWAL;
+            case "send_trial_ending_reminder":
+                return SEND_TRIAL_ENDING_REMINDER;
             case "welcome_new_members":
                 return WELCOME_NEW_MEMBERS;
+            case "follow_up_after_lesson":
+                return FOLLOW_UP_AFTER_LESSON;
             case "add_annual_plan":
                 return ADD_ANNUAL_PLAN;
+            case "show_verified_reviews":
+                return SHOW_VERIFIED_REVIEWS;
             case "fix_broken_website":
                 return FIX_BROKEN_WEBSITE;
             case "add_seasonal_campaign":
@@ -287,66 +301,52 @@ public final class RecommendedActionType {
                 return FOLLOW_UP_DECIDED_CASES;
             case "create_and_launch_ad_campaign":
                 return CREATE_AND_LAUNCH_AD_CAMPAIGN;
+            case "add_email_signup_form":
+                return ADD_EMAIL_SIGNUP_FORM;
             case "improve_site_speed":
                 return IMPROVE_SITE_SPEED;
             case "improve_seo":
                 return IMPROVE_SEO;
-            case "recover_failed_renewals":
-                return RECOVER_FAILED_RENEWALS;
+            case "track_earlier_purchase_step":
+                return TRACK_EARLIER_PURCHASE_STEP;
             case "create_message_automation":
                 return CREATE_MESSAGE_AUTOMATION;
             case "acknowledge_resolution_cases":
                 return ACKNOWLEDGE_RESOLUTION_CASES;
             case "create_website":
                 return CREATE_WEBSITE;
-            case "optimize_email_automation":
-                return OPTIMIZE_EMAIL_AUTOMATION;
+            case "ask_why_subscribers_are_cancelling":
+                return ASK_WHY_SUBSCRIBERS_ARE_CANCELLING;
             case "thank_invoice_payers":
                 return THANK_INVOICE_PAYERS;
             case "add_order_bump":
                 return ADD_ORDER_BUMP;
-            case "optimize_message_automation":
-                return OPTIMIZE_MESSAGE_AUTOMATION;
-            case "convert_trials":
-                return CONVERT_TRIALS;
-            case "optimize_checkout":
-                return OPTIMIZE_CHECKOUT;
-            case "improve_landing_page":
-                return IMPROVE_LANDING_PAGE;
             case "send_email_blast":
                 return SEND_EMAIL_BLAST;
-            case "track_buyer_intent":
-                return TRACK_BUYER_INTENT;
-            case "encourage_lesson_progress":
-                return ENCOURAGE_LESSON_PROGRESS;
+            case "send_first_purchase_follow_up_offer":
+                return SEND_FIRST_PURCHASE_FOLLOW_UP_OFFER;
             case "announce_new_invoices":
                 return ANNOUNCE_NEW_INVOICES;
             case "add_payment_plan":
                 return ADD_PAYMENT_PLAN;
+            case "test_checkout_change":
+                return TEST_CHECKOUT_CHANGE;
             case "create_email_automation":
                 return CREATE_EMAIL_AUTOMATION;
             case "generate_blog_posts":
                 return GENERATE_BLOG_POSTS;
             case "change_ad_conversion_event":
                 return CHANGE_AD_CONVERSION_EVENT;
-            case "add_lead_capture":
-                return ADD_LEAD_CAPTURE;
-            case "collect_past_due_invoices":
-                return COLLECT_PAST_DUE_INVOICES;
             case "add_competitor_comparison":
                 return ADD_COMPETITOR_COMPARISON;
-            case "add_social_proof":
-                return ADD_SOCIAL_PROOF;
-            case "save_cancelling_members":
-                return SAVE_CANCELLING_MEMBERS;
-            case "cross_sell_after_first_purchase":
-                return CROSS_SELL_AFTER_FIRST_PURCHASE;
             case "send_message_blast":
                 return SEND_MESSAGE_BLAST;
             case "add_free_trial":
                 return ADD_FREE_TRIAL;
             case "fix_conversion_tracking":
                 return FIX_CONVERSION_TRACKING;
+            case "fix_ad_tracking_handoff":
+                return FIX_AD_TRACKING_HANDOFF;
             case "add_payment_method":
                 return ADD_PAYMENT_METHOD;
             default:
@@ -363,23 +363,23 @@ public final class RecommendedActionType {
 
         SEND_EMAIL_BLAST,
 
-        OPTIMIZE_MESSAGE_AUTOMATION,
+        TEST_REVISED_CHAT_AUTOMATION,
 
-        OPTIMIZE_EMAIL_AUTOMATION,
+        TEST_REVISED_EMAIL_AUTOMATION,
 
-        RECOVER_FAILED_RENEWALS,
+        REQUEST_CARD_UPDATE_AFTER_FAILED_RENEWAL,
 
-        CONVERT_TRIALS,
+        SEND_TRIAL_ENDING_REMINDER,
 
-        SAVE_CANCELLING_MEMBERS,
+        ASK_WHY_SUBSCRIBERS_ARE_CANCELLING,
 
-        CROSS_SELL_AFTER_FIRST_PURCHASE,
+        SEND_FIRST_PURCHASE_FOLLOW_UP_OFFER,
 
-        NURTURE_CAPTURED_LEADS,
+        SEND_NEW_LEADS_PRODUCT_OFFER,
 
         WELCOME_NEW_MEMBERS,
 
-        ENCOURAGE_LESSON_PROGRESS,
+        FOLLOW_UP_AFTER_LESSON,
 
         FOLLOW_UP_REFUNDS,
 
@@ -391,19 +391,19 @@ public final class RecommendedActionType {
 
         ANNOUNCE_NEW_INVOICES,
 
-        COLLECT_PAST_DUE_INVOICES,
+        SEND_OVERDUE_INVOICE_REMINDER,
 
         THANK_INVOICE_PAYERS,
 
-        IMPROVE_LANDING_PAGE,
+        REVISE_LANDING_PAGE,
 
         FIX_BROKEN_WEBSITE,
 
         FIX_CONVERSION_TRACKING,
 
-        TRACK_BUYER_INTENT,
+        TRACK_EARLIER_PURCHASE_STEP,
 
-        PRESERVE_AD_ATTRIBUTION,
+        FIX_AD_TRACKING_HANDOFF,
 
         IMPROVE_SEO,
 
@@ -417,7 +417,7 @@ public final class RecommendedActionType {
 
         ADD_ORDER_BUMP,
 
-        ADD_LEAD_CAPTURE,
+        ADD_EMAIL_SIGNUP_FORM,
 
         ADD_COMPETITOR_COMPARISON,
 
@@ -427,13 +427,13 @@ public final class RecommendedActionType {
 
         ADD_FREE_TRIAL,
 
-        ADD_SOCIAL_PROOF,
+        SHOW_VERIFIED_REVIEWS,
 
-        OPTIMIZE_CHECKOUT,
+        TEST_CHECKOUT_CHANGE,
 
         ADD_PAYMENT_METHOD,
 
-        MAKE_CHECKOUT_ONBRAND,
+        TEST_BRANDED_CHECKOUT,
 
         CREATE_AND_LAUNCH_AD_CAMPAIGN,
 
@@ -453,23 +453,23 @@ public final class RecommendedActionType {
 
         T visitSendEmailBlast();
 
-        T visitOptimizeMessageAutomation();
+        T visitTestRevisedChatAutomation();
 
-        T visitOptimizeEmailAutomation();
+        T visitTestRevisedEmailAutomation();
 
-        T visitRecoverFailedRenewals();
+        T visitRequestCardUpdateAfterFailedRenewal();
 
-        T visitConvertTrials();
+        T visitSendTrialEndingReminder();
 
-        T visitSaveCancellingMembers();
+        T visitAskWhySubscribersAreCancelling();
 
-        T visitCrossSellAfterFirstPurchase();
+        T visitSendFirstPurchaseFollowUpOffer();
 
-        T visitNurtureCapturedLeads();
+        T visitSendNewLeadsProductOffer();
 
         T visitWelcomeNewMembers();
 
-        T visitEncourageLessonProgress();
+        T visitFollowUpAfterLesson();
 
         T visitFollowUpRefunds();
 
@@ -481,19 +481,19 @@ public final class RecommendedActionType {
 
         T visitAnnounceNewInvoices();
 
-        T visitCollectPastDueInvoices();
+        T visitSendOverdueInvoiceReminder();
 
         T visitThankInvoicePayers();
 
-        T visitImproveLandingPage();
+        T visitReviseLandingPage();
 
         T visitFixBrokenWebsite();
 
         T visitFixConversionTracking();
 
-        T visitTrackBuyerIntent();
+        T visitTrackEarlierPurchaseStep();
 
-        T visitPreserveAdAttribution();
+        T visitFixAdTrackingHandoff();
 
         T visitImproveSeo();
 
@@ -507,7 +507,7 @@ public final class RecommendedActionType {
 
         T visitAddOrderBump();
 
-        T visitAddLeadCapture();
+        T visitAddEmailSignupForm();
 
         T visitAddCompetitorComparison();
 
@@ -517,13 +517,13 @@ public final class RecommendedActionType {
 
         T visitAddFreeTrial();
 
-        T visitAddSocialProof();
+        T visitShowVerifiedReviews();
 
-        T visitOptimizeCheckout();
+        T visitTestCheckoutChange();
 
         T visitAddPaymentMethod();
 
-        T visitMakeCheckoutOnbrand();
+        T visitTestBrandedCheckout();
 
         T visitCreateAndLaunchAdCampaign();
 
