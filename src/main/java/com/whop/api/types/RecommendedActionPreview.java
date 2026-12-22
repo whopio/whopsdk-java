@@ -43,8 +43,10 @@ public final class RecommendedActionPreview {
         } else if (this.type == 4) {
             return visitor.visit((RecommendedActionAdVideoPreview) this.value);
         } else if (this.type == 5) {
-            return visitor.visit((RecommendedActionAutomationPreview) this.value);
+            return visitor.visit((RecommendedActionAdImagePreview) this.value);
         } else if (this.type == 6) {
+            return visitor.visit((RecommendedActionAutomationPreview) this.value);
+        } else if (this.type == 7) {
             return visitor.visit((RecommendedActionAdConversionEventPreview) this.value);
         }
         throw new IllegalStateException("Failed to visit value. This should never happen.");
@@ -90,12 +92,16 @@ public final class RecommendedActionPreview {
         return new RecommendedActionPreview(value, 4);
     }
 
-    public static RecommendedActionPreview of(RecommendedActionAutomationPreview value) {
+    public static RecommendedActionPreview of(RecommendedActionAdImagePreview value) {
         return new RecommendedActionPreview(value, 5);
     }
 
-    public static RecommendedActionPreview of(RecommendedActionAdConversionEventPreview value) {
+    public static RecommendedActionPreview of(RecommendedActionAutomationPreview value) {
         return new RecommendedActionPreview(value, 6);
+    }
+
+    public static RecommendedActionPreview of(RecommendedActionAdConversionEventPreview value) {
+        return new RecommendedActionPreview(value, 7);
     }
 
     public interface Visitor<T> {
@@ -108,6 +114,8 @@ public final class RecommendedActionPreview {
         T visit(RecommendedActionBlastPreview value);
 
         T visit(RecommendedActionAdVideoPreview value);
+
+        T visit(RecommendedActionAdImagePreview value);
 
         T visit(RecommendedActionAutomationPreview value);
 
@@ -165,6 +173,18 @@ public final class RecommendedActionPreview {
                     && ((Map<?, ?>) value).containsKey("video_url")) {
                 try {
                     return of(ObjectMappers.JSON_MAPPER.convertValue(value, RecommendedActionAdVideoPreview.class));
+                } catch (RuntimeException e) {
+                }
+            }
+            if (value instanceof Map<?, ?>
+                    && ((Map<?, ?>) value).containsKey("call_to_action")
+                    && ((Map<?, ?>) value).containsKey("headline")
+                    && ((Map<?, ?>) value).containsKey("image_id")
+                    && ((Map<?, ?>) value).containsKey("image_url")
+                    && ((Map<?, ?>) value).containsKey("primary_text")
+                    && ((Map<?, ?>) value).containsKey("url")) {
+                try {
+                    return of(ObjectMappers.JSON_MAPPER.convertValue(value, RecommendedActionAdImagePreview.class));
                 } catch (RuntimeException e) {
                 }
             }

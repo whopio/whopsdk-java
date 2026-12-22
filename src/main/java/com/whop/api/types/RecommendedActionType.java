@@ -61,6 +61,9 @@ public final class RecommendedActionType {
     public static final RecommendedActionType FOLLOW_UP_DECIDED_CASES =
             new RecommendedActionType(Value.FOLLOW_UP_DECIDED_CASES, "follow_up_decided_cases");
 
+    public static final RecommendedActionType CREATE_AD_VARIATION =
+            new RecommendedActionType(Value.CREATE_AD_VARIATION, "create_ad_variation");
+
     public static final RecommendedActionType CREATE_AND_LAUNCH_AD_CAMPAIGN =
             new RecommendedActionType(Value.CREATE_AND_LAUNCH_AD_CAMPAIGN, "create_and_launch_ad_campaign");
 
@@ -204,6 +207,8 @@ public final class RecommendedActionType {
                 return visitor.visitAddSeasonalCampaign();
             case FOLLOW_UP_DECIDED_CASES:
                 return visitor.visitFollowUpDecidedCases();
+            case CREATE_AD_VARIATION:
+                return visitor.visitCreateAdVariation();
             case CREATE_AND_LAUNCH_AD_CAMPAIGN:
                 return visitor.visitCreateAndLaunchAdCampaign();
             case ADD_EMAIL_SIGNUP_FORM:
@@ -299,6 +304,8 @@ public final class RecommendedActionType {
                 return ADD_SEASONAL_CAMPAIGN;
             case "follow_up_decided_cases":
                 return FOLLOW_UP_DECIDED_CASES;
+            case "create_ad_variation":
+                return CREATE_AD_VARIATION;
             case "create_and_launch_ad_campaign":
                 return CREATE_AND_LAUNCH_AD_CAMPAIGN;
             case "add_email_signup_form":
@@ -439,6 +446,8 @@ public final class RecommendedActionType {
 
         REFRESH_AD_CREATIVE,
 
+        CREATE_AD_VARIATION,
+
         CHANGE_AD_CONVERSION_EVENT,
 
         UNKNOWN
@@ -528,6 +537,8 @@ public final class RecommendedActionType {
         T visitCreateAndLaunchAdCampaign();
 
         T visitRefreshAdCreative();
+
+        T visitCreateAdVariation();
 
         T visitChangeAdConversionEvent();
 
