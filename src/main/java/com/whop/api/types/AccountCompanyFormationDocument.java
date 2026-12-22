@@ -55,7 +55,7 @@ public final class AccountCompanyFormationDocument {
     }
 
     /**
-     * @return Document category: <code>articles_of_organization</code>, <code>operating_agreement</code>, <code>ein_letter</code>, <code>signed_ss4</code>, <code>signed_form8821</code>, or <code>mail</code> for postal correspondence received on the company's behalf.
+     * @return Document category: <code>articles_of_organization</code>, <code>operating_agreement</code>, <code>ein_letter</code>, <code>signed_ss4</code>, <code>signed_form8821</code>, or <code>mail</code> for postal correspondence received on the company's behalf. <code>other</code> for a document that has no category.
      */
     @JsonProperty("type")
     public String getType() {
@@ -117,7 +117,7 @@ public final class AccountCompanyFormationDocument {
 
     public interface TypeStage {
         /**
-         * <p>Document category: <code>articles_of_organization</code>, <code>operating_agreement</code>, <code>ein_letter</code>, <code>signed_ss4</code>, <code>signed_form8821</code>, or <code>mail</code> for postal correspondence received on the company's behalf.</p>
+         * <p>Document category: <code>articles_of_organization</code>, <code>operating_agreement</code>, <code>ein_letter</code>, <code>signed_ss4</code>, <code>signed_form8821</code>, or <code>mail</code> for postal correspondence received on the company's behalf. <code>other</code> for a document that has no category.</p>
          */
         UrlStage type(@NotNull String type);
     }
@@ -183,7 +183,7 @@ public final class AccountCompanyFormationDocument {
         }
 
         /**
-         * <p>Document category: <code>articles_of_organization</code>, <code>operating_agreement</code>, <code>ein_letter</code>, <code>signed_ss4</code>, <code>signed_form8821</code>, or <code>mail</code> for postal correspondence received on the company's behalf.</p>
+         * <p>Document category: <code>articles_of_organization</code>, <code>operating_agreement</code>, <code>ein_letter</code>, <code>signed_ss4</code>, <code>signed_form8821</code>, or <code>mail</code> for postal correspondence received on the company's behalf. <code>other</code> for a document that has no category.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
