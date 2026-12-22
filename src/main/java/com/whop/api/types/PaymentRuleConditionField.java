@@ -24,11 +24,17 @@ public final class PaymentRuleConditionField {
     public static final PaymentRuleConditionField EMAIL_DOMAIN =
             new PaymentRuleConditionField(Value.EMAIL_DOMAIN, "email_domain");
 
+    public static final PaymentRuleConditionField USER_AGE_HOURS =
+            new PaymentRuleConditionField(Value.USER_AGE_HOURS, "user_age_hours");
+
     public static final PaymentRuleConditionField RISK_SCORE =
             new PaymentRuleConditionField(Value.RISK_SCORE, "risk_score");
 
     public static final PaymentRuleConditionField CVV_CHECK =
             new PaymentRuleConditionField(Value.CVV_CHECK, "cvv_check");
+
+    public static final PaymentRuleConditionField BILLING_STREET =
+            new PaymentRuleConditionField(Value.BILLING_STREET, "billing_street");
 
     public static final PaymentRuleConditionField CUSTOMER_EMAIL =
             new PaymentRuleConditionField(Value.CUSTOMER_EMAIL, "customer_email");
@@ -96,10 +102,14 @@ public final class PaymentRuleConditionField {
                 return visitor.visitBillingPostalCode();
             case EMAIL_DOMAIN:
                 return visitor.visitEmailDomain();
+            case USER_AGE_HOURS:
+                return visitor.visitUserAgeHours();
             case RISK_SCORE:
                 return visitor.visitRiskScore();
             case CVV_CHECK:
                 return visitor.visitCvvCheck();
+            case BILLING_STREET:
+                return visitor.visitBillingStreet();
             case CUSTOMER_EMAIL:
                 return visitor.visitCustomerEmail();
             case CARD_FUNDING:
@@ -135,10 +145,14 @@ public final class PaymentRuleConditionField {
                 return BILLING_POSTAL_CODE;
             case "email_domain":
                 return EMAIL_DOMAIN;
+            case "user_age_hours":
+                return USER_AGE_HOURS;
             case "risk_score":
                 return RISK_SCORE;
             case "cvv_check":
                 return CVV_CHECK;
+            case "billing_street":
+                return BILLING_STREET;
             case "customer_email":
                 return CUSTOMER_EMAIL;
             case "card_funding":
@@ -177,9 +191,13 @@ public final class PaymentRuleConditionField {
 
         BILLING_CITY,
 
+        BILLING_STREET,
+
         CUSTOMER_EMAIL,
 
         EMAIL_DOMAIN,
+
+        USER_AGE_HOURS,
 
         IP_ADDRESS,
 
@@ -211,9 +229,13 @@ public final class PaymentRuleConditionField {
 
         T visitBillingCity();
 
+        T visitBillingStreet();
+
         T visitCustomerEmail();
 
         T visitEmailDomain();
+
+        T visitUserAgeHours();
 
         T visitIpAddress();
 

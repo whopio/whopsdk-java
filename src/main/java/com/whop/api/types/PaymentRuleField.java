@@ -71,7 +71,7 @@ public final class PaymentRuleField {
     }
 
     /**
-     * @return The payment attribute this condition reads.
+     * @return The payment attribute this condition reads. A rule that reads <code>user_age_hours</code> must also have a condition on a different field.
      */
     @JsonProperty("field")
     public PaymentRuleFieldField getField() {
@@ -193,7 +193,7 @@ public final class PaymentRuleField {
 
     public interface FieldStage {
         /**
-         * <p>The payment attribute this condition reads.</p>
+         * <p>The payment attribute this condition reads. A rule that reads <code>user_age_hours</code> must also have a condition on a different field.</p>
          */
         StageStage field(@NotNull PaymentRuleFieldField field);
 
@@ -294,7 +294,7 @@ public final class PaymentRuleField {
         }
 
         /**
-         * <p>The payment attribute this condition reads.</p>
+         * <p>The payment attribute this condition reads. A rule that reads <code>user_age_hours</code> must also have a condition on a different field.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

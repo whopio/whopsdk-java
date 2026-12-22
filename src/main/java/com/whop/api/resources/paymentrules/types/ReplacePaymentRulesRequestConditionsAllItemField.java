@@ -25,11 +25,17 @@ public final class ReplacePaymentRulesRequestConditionsAllItemField {
     public static final ReplacePaymentRulesRequestConditionsAllItemField EMAIL_DOMAIN =
             new ReplacePaymentRulesRequestConditionsAllItemField(Value.EMAIL_DOMAIN, "email_domain");
 
+    public static final ReplacePaymentRulesRequestConditionsAllItemField USER_AGE_HOURS =
+            new ReplacePaymentRulesRequestConditionsAllItemField(Value.USER_AGE_HOURS, "user_age_hours");
+
     public static final ReplacePaymentRulesRequestConditionsAllItemField RISK_SCORE =
             new ReplacePaymentRulesRequestConditionsAllItemField(Value.RISK_SCORE, "risk_score");
 
     public static final ReplacePaymentRulesRequestConditionsAllItemField CVV_CHECK =
             new ReplacePaymentRulesRequestConditionsAllItemField(Value.CVV_CHECK, "cvv_check");
+
+    public static final ReplacePaymentRulesRequestConditionsAllItemField BILLING_STREET =
+            new ReplacePaymentRulesRequestConditionsAllItemField(Value.BILLING_STREET, "billing_street");
 
     public static final ReplacePaymentRulesRequestConditionsAllItemField CUSTOMER_EMAIL =
             new ReplacePaymentRulesRequestConditionsAllItemField(Value.CUSTOMER_EMAIL, "customer_email");
@@ -97,10 +103,14 @@ public final class ReplacePaymentRulesRequestConditionsAllItemField {
                 return visitor.visitBillingPostalCode();
             case EMAIL_DOMAIN:
                 return visitor.visitEmailDomain();
+            case USER_AGE_HOURS:
+                return visitor.visitUserAgeHours();
             case RISK_SCORE:
                 return visitor.visitRiskScore();
             case CVV_CHECK:
                 return visitor.visitCvvCheck();
+            case BILLING_STREET:
+                return visitor.visitBillingStreet();
             case CUSTOMER_EMAIL:
                 return visitor.visitCustomerEmail();
             case CARD_FUNDING:
@@ -136,10 +146,14 @@ public final class ReplacePaymentRulesRequestConditionsAllItemField {
                 return BILLING_POSTAL_CODE;
             case "email_domain":
                 return EMAIL_DOMAIN;
+            case "user_age_hours":
+                return USER_AGE_HOURS;
             case "risk_score":
                 return RISK_SCORE;
             case "cvv_check":
                 return CVV_CHECK;
+            case "billing_street":
+                return BILLING_STREET;
             case "customer_email":
                 return CUSTOMER_EMAIL;
             case "card_funding":
@@ -178,9 +192,13 @@ public final class ReplacePaymentRulesRequestConditionsAllItemField {
 
         BILLING_CITY,
 
+        BILLING_STREET,
+
         CUSTOMER_EMAIL,
 
         EMAIL_DOMAIN,
+
+        USER_AGE_HOURS,
 
         IP_ADDRESS,
 
@@ -212,9 +230,13 @@ public final class ReplacePaymentRulesRequestConditionsAllItemField {
 
         T visitBillingCity();
 
+        T visitBillingStreet();
+
         T visitCustomerEmail();
 
         T visitEmailDomain();
+
+        T visitUserAgeHours();
 
         T visitIpAddress();
 

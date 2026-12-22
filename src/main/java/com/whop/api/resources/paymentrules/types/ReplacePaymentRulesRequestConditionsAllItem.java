@@ -40,7 +40,7 @@ public final class ReplacePaymentRulesRequestConditionsAllItem {
     }
 
     /**
-     * @return The payment attribute this condition reads.
+     * @return The payment attribute this condition reads. A rule that reads <code>user_age_hours</code> must also have a condition on a different field.
      */
     @JsonProperty("field")
     public ReplacePaymentRulesRequestConditionsAllItemField getField() {
@@ -92,7 +92,7 @@ public final class ReplacePaymentRulesRequestConditionsAllItem {
 
     public interface FieldStage {
         /**
-         * <p>The payment attribute this condition reads.</p>
+         * <p>The payment attribute this condition reads. A rule that reads <code>user_age_hours</code> must also have a condition on a different field.</p>
          */
         OperatorStage field(@NotNull ReplacePaymentRulesRequestConditionsAllItemField field);
 
@@ -139,7 +139,7 @@ public final class ReplacePaymentRulesRequestConditionsAllItem {
         }
 
         /**
-         * <p>The payment attribute this condition reads.</p>
+         * <p>The payment attribute this condition reads. A rule that reads <code>user_age_hours</code> must also have a condition on a different field.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
