@@ -3878,9 +3878,11 @@ src/main/java/com/whop/api/types/CardPresentOnboarding.java
 src/main/java/com/whop/api/types/CardPresentOnboardingAndroid.java
 src/main/java/com/whop/api/types/CardPresentOnboardingAndroidObject.java
 src/main/java/com/whop/api/types/CardPresentOnboardingAndroidStatus.java
+src/main/java/com/whop/api/types/CardPresentOnboardingAndroidUnsupportedReason.java
 src/main/java/com/whop/api/types/CardPresentOnboardingIos.java
 src/main/java/com/whop/api/types/CardPresentOnboardingIosObject.java
 src/main/java/com/whop/api/types/CardPresentOnboardingIosStatus.java
+src/main/java/com/whop/api/types/CardPresentOnboardingIosUnsupportedReason.java
 src/main/java/com/whop/api/types/CardSurchargePreferences.java
 src/main/java/com/whop/api/types/CardTransaction.java
 src/main/java/com/whop/api/types/CardTransactionLegacy.java

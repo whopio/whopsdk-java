@@ -38,7 +38,7 @@ public class RawPaymentMethodTypesClient {
     }
 
     /**
-     * Returns whether the account can collect in-person payments with Tap to Pay on the named platform. <code>status</code> is <code>active</code> when the account can collect, and <code>needs_onboarding</code> when it is eligible but not enabled yet. It is <code>pending</code> while Whop enables card payments on the account, and <code>unsupported</code> otherwise. Tap to Pay is offered in different countries on each platform.
+     * Returns whether the account can collect in-person payments with Tap to Pay on the named platform. <code>status</code> is <code>active</code> when the account can collect, and <code>needs_onboarding</code> when it is eligible but not enabled yet. It is <code>pending</code> while Whop enables card payments on the account, and <code>unsupported</code> otherwise. When it is <code>unsupported</code>, <code>unsupported_reason</code> tells why. Tap to Pay is offered in different countries on each platform.
      */
     public WhopApiHttpResponse<CardPresentOnboarding> retrieveCardPresentOnboarding(
             RetrieveCardPresentOnboardingPaymentMethodTypesRequest request) {
@@ -46,7 +46,7 @@ public class RawPaymentMethodTypesClient {
     }
 
     /**
-     * Returns whether the account can collect in-person payments with Tap to Pay on the named platform. <code>status</code> is <code>active</code> when the account can collect, and <code>needs_onboarding</code> when it is eligible but not enabled yet. It is <code>pending</code> while Whop enables card payments on the account, and <code>unsupported</code> otherwise. Tap to Pay is offered in different countries on each platform.
+     * Returns whether the account can collect in-person payments with Tap to Pay on the named platform. <code>status</code> is <code>active</code> when the account can collect, and <code>needs_onboarding</code> when it is eligible but not enabled yet. It is <code>pending</code> while Whop enables card payments on the account, and <code>unsupported</code> otherwise. When it is <code>unsupported</code>, <code>unsupported_reason</code> tells why. Tap to Pay is offered in different countries on each platform.
      */
     public WhopApiHttpResponse<CardPresentOnboarding> retrieveCardPresentOnboarding(
             RetrieveCardPresentOnboardingPaymentMethodTypesRequest request, RequestOptions requestOptions) {

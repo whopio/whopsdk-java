@@ -5,40 +5,63 @@ package com.whop.api.types;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.whop.api.core.Nullable;
+import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = CardPresentOnboardingAndroid.Builder.class)
 public final class CardPresentOnboardingAndroid {
+    private final Optional<String> businessCountry;
+
     private final CardPresentOnboardingAndroidObject object;
 
     private final CardPresentOnboardingAndroidStatus status;
 
     private final List<String> supportedCountries;
 
+    private final Optional<CardPresentOnboardingAndroidUnsupportedReason> unsupportedReason;
+
     private final Map<String, Object> additionalProperties;
 
     private CardPresentOnboardingAndroid(
+            Optional<String> businessCountry,
             CardPresentOnboardingAndroidObject object,
             CardPresentOnboardingAndroidStatus status,
             List<String> supportedCountries,
+            Optional<CardPresentOnboardingAndroidUnsupportedReason> unsupportedReason,
             Map<String, Object> additionalProperties) {
+        this.businessCountry = businessCountry;
         this.object = object;
         this.status = status;
         this.supportedCountries = supportedCountries;
+        this.unsupportedReason = unsupportedReason;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return The country of the business address that in-person payments are taken at. A two-letter ISO 3166-1 code. Null when the account has no address or country.
+     */
+    @JsonIgnore
+    public Optional<String> getBusinessCountry() {
+        if (businessCountry == null) {
+            return Optional.empty();
+        }
+        return businessCountry;
     }
 
     /**
@@ -62,6 +85,29 @@ public final class CardPresentOnboardingAndroid {
         return supportedCountries;
     }
 
+    /**
+     * @return Why the status is <code>unsupported</code>. <code>country_unsupported</code>: Tap to Pay on Android is not offered in <code>business_country</code>. <code>business_country_mismatch</code>: the payment account cannot take in-person payments at a business address in <code>business_country</code>. <code>account_unsupported</code>: the account or its payment account does not allow it. Null when the status is not <code>unsupported</code>.
+     */
+    @JsonIgnore
+    public Optional<CardPresentOnboardingAndroidUnsupportedReason> getUnsupportedReason() {
+        if (unsupportedReason == null) {
+            return Optional.empty();
+        }
+        return unsupportedReason;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("business_country")
+    private Optional<String> _getBusinessCountry() {
+        return businessCountry;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("unsupported_reason")
+    private Optional<CardPresentOnboardingAndroidUnsupportedReason> _getUnsupportedReason() {
+        return unsupportedReason;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -74,14 +120,17 @@ public final class CardPresentOnboardingAndroid {
     }
 
     private boolean equalTo(CardPresentOnboardingAndroid other) {
-        return object.equals(other.object)
+        return businessCountry.equals(other.businessCountry)
+                && object.equals(other.object)
                 && status.equals(other.status)
-                && supportedCountries.equals(other.supportedCountries);
+                && supportedCountries.equals(other.supportedCountries)
+                && unsupportedReason.equals(other.unsupportedReason);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.object, this.status, this.supportedCountries);
+        return Objects.hash(
+                this.businessCountry, this.object, this.status, this.supportedCountries, this.unsupportedReason);
     }
 
     @java.lang.Override
@@ -116,11 +165,29 @@ public final class CardPresentOnboardingAndroid {
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+        /**
+         * <p>The country of the business address that in-person payments are taken at. A two-letter ISO 3166-1 code. Null when the account has no address or country.</p>
+         */
+        _FinalStage businessCountry(Optional<String> businessCountry);
+
+        _FinalStage businessCountry(String businessCountry);
+
+        _FinalStage businessCountry(Nullable<String> businessCountry);
+
         _FinalStage supportedCountries(List<String> supportedCountries);
 
         _FinalStage addSupportedCountries(String supportedCountries);
 
         _FinalStage addAllSupportedCountries(List<String> supportedCountries);
+
+        /**
+         * <p>Why the status is <code>unsupported</code>. <code>country_unsupported</code>: Tap to Pay on Android is not offered in <code>business_country</code>. <code>business_country_mismatch</code>: the payment account cannot take in-person payments at a business address in <code>business_country</code>. <code>account_unsupported</code>: the account or its payment account does not allow it. Null when the status is not <code>unsupported</code>.</p>
+         */
+        _FinalStage unsupportedReason(Optional<CardPresentOnboardingAndroidUnsupportedReason> unsupportedReason);
+
+        _FinalStage unsupportedReason(CardPresentOnboardingAndroidUnsupportedReason unsupportedReason);
+
+        _FinalStage unsupportedReason(Nullable<CardPresentOnboardingAndroidUnsupportedReason> unsupportedReason);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -129,7 +196,11 @@ public final class CardPresentOnboardingAndroid {
 
         private CardPresentOnboardingAndroidStatus status;
 
+        private Optional<CardPresentOnboardingAndroidUnsupportedReason> unsupportedReason = Optional.empty();
+
         private List<String> supportedCountries = new ArrayList<>();
+
+        private Optional<String> businessCountry = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -137,9 +208,11 @@ public final class CardPresentOnboardingAndroid {
 
         @java.lang.Override
         public Builder from(CardPresentOnboardingAndroid other) {
+            businessCountry(other.getBusinessCountry());
             object(other.getObject());
             status(other.getStatus());
             supportedCountries(other.getSupportedCountries());
+            unsupportedReason(other.getUnsupportedReason());
             return this;
         }
 
@@ -162,6 +235,44 @@ public final class CardPresentOnboardingAndroid {
         @JsonSetter("status")
         public _FinalStage status(@NotNull CardPresentOnboardingAndroidStatus status) {
             this.status = Objects.requireNonNull(status, "status must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Why the status is <code>unsupported</code>. <code>country_unsupported</code>: Tap to Pay on Android is not offered in <code>business_country</code>. <code>business_country_mismatch</code>: the payment account cannot take in-person payments at a business address in <code>business_country</code>. <code>account_unsupported</code>: the account or its payment account does not allow it. Null when the status is not <code>unsupported</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage unsupportedReason(
+                Nullable<CardPresentOnboardingAndroidUnsupportedReason> unsupportedReason) {
+            if (unsupportedReason.isNull()) {
+                this.unsupportedReason = null;
+            } else if (unsupportedReason.isEmpty()) {
+                this.unsupportedReason = Optional.empty();
+            } else {
+                this.unsupportedReason = Optional.of(unsupportedReason.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Why the status is <code>unsupported</code>. <code>country_unsupported</code>: Tap to Pay on Android is not offered in <code>business_country</code>. <code>business_country_mismatch</code>: the payment account cannot take in-person payments at a business address in <code>business_country</code>. <code>account_unsupported</code>: the account or its payment account does not allow it. Null when the status is not <code>unsupported</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage unsupportedReason(CardPresentOnboardingAndroidUnsupportedReason unsupportedReason) {
+            this.unsupportedReason = Optional.ofNullable(unsupportedReason);
+            return this;
+        }
+
+        /**
+         * <p>Why the status is <code>unsupported</code>. <code>country_unsupported</code>: Tap to Pay on Android is not offered in <code>business_country</code>. <code>business_country_mismatch</code>: the payment account cannot take in-person payments at a business address in <code>business_country</code>. <code>account_unsupported</code>: the account or its payment account does not allow it. Null when the status is not <code>unsupported</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "unsupported_reason", nulls = Nulls.SKIP)
+        public _FinalStage unsupportedReason(
+                Optional<CardPresentOnboardingAndroidUnsupportedReason> unsupportedReason) {
+            this.unsupportedReason = unsupportedReason;
             return this;
         }
 
@@ -189,16 +300,55 @@ public final class CardPresentOnboardingAndroid {
             return this;
         }
 
+        /**
+         * <p>The country of the business address that in-person payments are taken at. A two-letter ISO 3166-1 code. Null when the account has no address or country.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage businessCountry(Nullable<String> businessCountry) {
+            if (businessCountry.isNull()) {
+                this.businessCountry = null;
+            } else if (businessCountry.isEmpty()) {
+                this.businessCountry = Optional.empty();
+            } else {
+                this.businessCountry = Optional.of(businessCountry.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The country of the business address that in-person payments are taken at. A two-letter ISO 3166-1 code. Null when the account has no address or country.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage businessCountry(String businessCountry) {
+            this.businessCountry = Optional.ofNullable(businessCountry);
+            return this;
+        }
+
+        /**
+         * <p>The country of the business address that in-person payments are taken at. A two-letter ISO 3166-1 code. Null when the account has no address or country.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "business_country", nulls = Nulls.SKIP)
+        public _FinalStage businessCountry(Optional<String> businessCountry) {
+            this.businessCountry = businessCountry;
+            return this;
+        }
+
         @java.lang.Override
         public CardPresentOnboardingAndroid build() {
-            return new CardPresentOnboardingAndroid(object, status, supportedCountries, additionalProperties);
+            return new CardPresentOnboardingAndroid(
+                    businessCountry, object, status, supportedCountries, unsupportedReason, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("object")
+            if (key.equalsIgnoreCase("business_country")
+                    || key.equalsIgnoreCase("object")
                     || key.equalsIgnoreCase("status")
-                    || key.equalsIgnoreCase("supported_countries")) {
+                    || key.equalsIgnoreCase("supported_countries")
+                    || key.equalsIgnoreCase("unsupported_reason")) {
                 return;
             }
             this.additionalProperties.put(key, value);
