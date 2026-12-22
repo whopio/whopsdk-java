@@ -10,11 +10,13 @@ import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.audiences.requests.AddPeopleAudiencesRequest;
 import com.whop.api.resources.audiences.requests.CreateAudiencesRequest;
 import com.whop.api.resources.audiences.requests.DeleteAudiencesRequest;
+import com.whop.api.resources.audiences.requests.DownloadAudiencesRequest;
 import com.whop.api.resources.audiences.requests.ListAudiencesRequest;
 import com.whop.api.resources.audiences.requests.UpdateAudiencesRequest;
 import com.whop.api.resources.audiences.types.CreateAudiencesResponse;
 import com.whop.api.resources.audiences.types.DeleteAudiencesResponse;
 import com.whop.api.types.Audience;
+import com.whop.api.types.AudienceHashedFileDownload;
 import java.util.concurrent.CompletableFuture;
 
 public class AsyncAudiencesClient {
@@ -32,6 +34,35 @@ public class AsyncAudiencesClient {
      */
     public AsyncRawAudiencesClient withRawResponse() {
         return this.rawClient;
+    }
+
+    /**
+     * Lists an account's custom and lookalike audiences.
+     */
+    public CompletableFuture<SyncPagingIterable<Audience>> list() {
+        CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Audience>>> rawFuture = this.rawClient.list();
+        CompletableFuture<SyncPagingIterable<Audience>> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Lists an account's custom and lookalike audiences.
+     */
+    public CompletableFuture<SyncPagingIterable<Audience>> list(RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Audience>>> rawFuture =
+                this.rawClient.list(requestOptions);
+        CompletableFuture<SyncPagingIterable<Audience>> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
     }
 
     /**
@@ -232,6 +263,37 @@ public class AsyncAudiencesClient {
         CompletableFuture<WhopApiHttpResponse<Audience>> rawFuture =
                 this.rawClient.addPeople(id, request, requestOptions);
         CompletableFuture<Audience> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (<code>sha256_customer_list</code> layout). Takes a Whop session or a user API key with <code>ad_campaign:basic:read</code>. You must hold a live claim on <code>ad_campaign_id</code>, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+     */
+    public CompletableFuture<AudienceHashedFileDownload> download(String id, DownloadAudiencesRequest request) {
+        CompletableFuture<WhopApiHttpResponse<AudienceHashedFileDownload>> rawFuture =
+                this.rawClient.download(id, request);
+        CompletableFuture<AudienceHashedFileDownload> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (<code>sha256_customer_list</code> layout). Takes a Whop session or a user API key with <code>ad_campaign:basic:read</code>. You must hold a live claim on <code>ad_campaign_id</code>, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+     */
+    public CompletableFuture<AudienceHashedFileDownload> download(
+            String id, DownloadAudiencesRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<AudienceHashedFileDownload>> rawFuture =
+                this.rawClient.download(id, request, requestOptions);
+        CompletableFuture<AudienceHashedFileDownload> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

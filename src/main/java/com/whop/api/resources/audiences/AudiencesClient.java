@@ -9,11 +9,13 @@ import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.audiences.requests.AddPeopleAudiencesRequest;
 import com.whop.api.resources.audiences.requests.CreateAudiencesRequest;
 import com.whop.api.resources.audiences.requests.DeleteAudiencesRequest;
+import com.whop.api.resources.audiences.requests.DownloadAudiencesRequest;
 import com.whop.api.resources.audiences.requests.ListAudiencesRequest;
 import com.whop.api.resources.audiences.requests.UpdateAudiencesRequest;
 import com.whop.api.resources.audiences.types.CreateAudiencesResponse;
 import com.whop.api.resources.audiences.types.DeleteAudiencesResponse;
 import com.whop.api.types.Audience;
+import com.whop.api.types.AudienceHashedFileDownload;
 
 public class AudiencesClient {
     protected final ClientOptions clientOptions;
@@ -30,6 +32,20 @@ public class AudiencesClient {
      */
     public RawAudiencesClient withRawResponse() {
         return this.rawClient;
+    }
+
+    /**
+     * Lists an account's custom and lookalike audiences.
+     */
+    public SyncPagingIterable<Audience> list() {
+        return this.rawClient.list().body();
+    }
+
+    /**
+     * Lists an account's custom and lookalike audiences.
+     */
+    public SyncPagingIterable<Audience> list(RequestOptions requestOptions) {
+        return this.rawClient.list(requestOptions).body();
     }
 
     /**
@@ -128,5 +144,20 @@ public class AudiencesClient {
      */
     public Audience addPeople(String id, AddPeopleAudiencesRequest request, RequestOptions requestOptions) {
         return this.rawClient.addPeople(id, request, requestOptions).body();
+    }
+
+    /**
+     * Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (<code>sha256_customer_list</code> layout). Takes a Whop session or a user API key with <code>ad_campaign:basic:read</code>. You must hold a live claim on <code>ad_campaign_id</code>, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+     */
+    public AudienceHashedFileDownload download(String id, DownloadAudiencesRequest request) {
+        return this.rawClient.download(id, request).body();
+    }
+
+    /**
+     * Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (<code>sha256_customer_list</code> layout). Takes a Whop session or a user API key with <code>ad_campaign:basic:read</code>. You must hold a live claim on <code>ad_campaign_id</code>, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+     */
+    public AudienceHashedFileDownload download(
+            String id, DownloadAudiencesRequest request, RequestOptions requestOptions) {
+        return this.rawClient.download(id, request, requestOptions).body();
     }
 }

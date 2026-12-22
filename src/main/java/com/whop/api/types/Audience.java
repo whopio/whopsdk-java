@@ -34,6 +34,8 @@ public final class Audience {
 
     private final Optional<Map<String, Object>> filters;
 
+    private final Optional<AudienceHashedFile> hashedFile;
+
     private final String id;
 
     private final Optional<String> lastRefreshedAt;
@@ -68,6 +70,7 @@ public final class Audience {
             String createdAt,
             Optional<String> errorMessage,
             Optional<Map<String, Object>> filters,
+            Optional<AudienceHashedFile> hashedFile,
             String id,
             Optional<String> lastRefreshedAt,
             Optional<Double> lookalikeRatio,
@@ -87,6 +90,7 @@ public final class Audience {
         this.createdAt = createdAt;
         this.errorMessage = errorMessage;
         this.filters = filters;
+        this.hashedFile = hashedFile;
         this.id = id;
         this.lastRefreshedAt = lastRefreshedAt;
         this.lookalikeRatio = lookalikeRatio;
@@ -147,6 +151,14 @@ public final class Audience {
             return Optional.empty();
         }
         return filters;
+    }
+
+    /**
+     * @return Metadata for the SHA-256 hashed customer list CSV (<code>email,phone,fn,ln,ct,st,zip,country</code>). Returned only when you hold a live claim on the campaign and have signed the Runner Agreement. Call <code>POST /audiences/{id}/download</code> to mint a short-lived download URL.
+     */
+    @JsonProperty("hashed_file")
+    public Optional<AudienceHashedFile> getHashedFile() {
+        return hashedFile;
     }
 
     /**
@@ -318,6 +330,7 @@ public final class Audience {
                 && createdAt.equals(other.createdAt)
                 && errorMessage.equals(other.errorMessage)
                 && filters.equals(other.filters)
+                && hashedFile.equals(other.hashedFile)
                 && id.equals(other.id)
                 && lastRefreshedAt.equals(other.lastRefreshedAt)
                 && lookalikeRatio.equals(other.lookalikeRatio)
@@ -341,6 +354,7 @@ public final class Audience {
                 this.createdAt,
                 this.errorMessage,
                 this.filters,
+                this.hashedFile,
                 this.id,
                 this.lastRefreshedAt,
                 this.lookalikeRatio,
@@ -477,6 +491,13 @@ public final class Audience {
         _FinalStage filters(Nullable<Map<String, Object>> filters);
 
         /**
+         * <p>Metadata for the SHA-256 hashed customer list CSV (<code>email,phone,fn,ln,ct,st,zip,country</code>). Returned only when you hold a live claim on the campaign and have signed the Runner Agreement. Call <code>POST /audiences/{id}/download</code> to mint a short-lived download URL.</p>
+         */
+        _FinalStage hashedFile(Optional<AudienceHashedFile> hashedFile);
+
+        _FinalStage hashedFile(AudienceHashedFile hashedFile);
+
+        /**
          * <p>When the audience membership was last rebuilt, as an ISO 8601 timestamp. <code>null</code> until the first build completes.</p>
          */
         _FinalStage lastRefreshedAt(Optional<String> lastRefreshedAt);
@@ -560,6 +581,8 @@ public final class Audience {
 
         private Optional<String> lastRefreshedAt = Optional.empty();
 
+        private Optional<AudienceHashedFile> hashedFile = Optional.empty();
+
         private Optional<Map<String, Object>> filters = Optional.empty();
 
         private Optional<String> errorMessage = Optional.empty();
@@ -575,6 +598,7 @@ public final class Audience {
             createdAt(other.getCreatedAt());
             errorMessage(other.getErrorMessage());
             filters(other.getFilters());
+            hashedFile(other.getHashedFile());
             id(other.getId());
             lastRefreshedAt(other.getLastRefreshedAt());
             lookalikeRatio(other.getLookalikeRatio());
@@ -868,6 +892,26 @@ public final class Audience {
         }
 
         /**
+         * <p>Metadata for the SHA-256 hashed customer list CSV (<code>email,phone,fn,ln,ct,st,zip,country</code>). Returned only when you hold a live claim on the campaign and have signed the Runner Agreement. Call <code>POST /audiences/{id}/download</code> to mint a short-lived download URL.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage hashedFile(AudienceHashedFile hashedFile) {
+            this.hashedFile = Optional.ofNullable(hashedFile);
+            return this;
+        }
+
+        /**
+         * <p>Metadata for the SHA-256 hashed customer list CSV (<code>email,phone,fn,ln,ct,st,zip,country</code>). Returned only when you hold a live claim on the campaign and have signed the Runner Agreement. Call <code>POST /audiences/{id}/download</code> to mint a short-lived download URL.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "hashed_file", nulls = Nulls.SKIP)
+        public _FinalStage hashedFile(Optional<AudienceHashedFile> hashedFile) {
+            this.hashedFile = hashedFile;
+            return this;
+        }
+
+        /**
          * <p>Saved Whop People filters that define membership, using the same keys as <code>GET /people</code>. <code>null</code> for uploaded lists, engagement audiences, and lookalikes.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -947,6 +991,7 @@ public final class Audience {
                     createdAt,
                     errorMessage,
                     filters,
+                    hashedFile,
                     id,
                     lastRefreshedAt,
                     lookalikeRatio,
@@ -970,6 +1015,7 @@ public final class Audience {
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("error_message")
                     || key.equalsIgnoreCase("filters")
+                    || key.equalsIgnoreCase("hashed_file")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("last_refreshed_at")
                     || key.equalsIgnoreCase("lookalike_ratio")

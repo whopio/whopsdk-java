@@ -718,6 +718,7 @@ src/main/java/com/whop/api/resources/audiences/RawAudiencesClient.java
 src/main/java/com/whop/api/resources/audiences/requests/AddPeopleAudiencesRequest.java
 src/main/java/com/whop/api/resources/audiences/requests/CreateAudiencesRequest.java
 src/main/java/com/whop/api/resources/audiences/requests/DeleteAudiencesRequest.java
+src/main/java/com/whop/api/resources/audiences/requests/DownloadAudiencesRequest.java
 src/main/java/com/whop/api/resources/audiences/requests/ListAudiencesRequest.java
 src/main/java/com/whop/api/resources/audiences/requests/UpdateAudiencesRequest.java
 src/main/java/com/whop/api/resources/audiences/types/CreateAudiencesRequestAudienceType.java
@@ -3804,6 +3805,12 @@ src/main/java/com/whop/api/types/AppViewTypes.java
 src/main/java/com/whop/api/types/Article.java
 src/main/java/com/whop/api/types/Audience.java
 src/main/java/com/whop/api/types/AudienceAudienceType.java
+src/main/java/com/whop/api/types/AudienceHashedFile.java
+src/main/java/com/whop/api/types/AudienceHashedFileDownload.java
+src/main/java/com/whop/api/types/AudienceHashedFileDownloadFormat.java
+src/main/java/com/whop/api/types/AudienceHashedFileDownloadPurpose.java
+src/main/java/com/whop/api/types/AudienceHashedFileFormat.java
+src/main/java/com/whop/api/types/AudienceHashedFilePurpose.java
 src/main/java/com/whop/api/types/AudienceSourceType.java
 src/main/java/com/whop/api/types/AudienceStatus.java
 src/main/java/com/whop/api/types/AuthorizedUser.java

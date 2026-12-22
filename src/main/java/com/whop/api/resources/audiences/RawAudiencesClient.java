@@ -18,16 +18,19 @@ import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.errors.BadRequestError;
 import com.whop.api.errors.ConflictError;
+import com.whop.api.errors.NotFoundError;
 import com.whop.api.errors.UnauthorizedError;
 import com.whop.api.resources.audiences.requests.AddPeopleAudiencesRequest;
 import com.whop.api.resources.audiences.requests.CreateAudiencesRequest;
 import com.whop.api.resources.audiences.requests.DeleteAudiencesRequest;
+import com.whop.api.resources.audiences.requests.DownloadAudiencesRequest;
 import com.whop.api.resources.audiences.requests.ListAudiencesRequest;
 import com.whop.api.resources.audiences.requests.UpdateAudiencesRequest;
 import com.whop.api.resources.audiences.types.CreateAudiencesResponse;
 import com.whop.api.resources.audiences.types.DeleteAudiencesResponse;
 import com.whop.api.resources.audiences.types.ListAudiencesResponse;
 import com.whop.api.types.Audience;
+import com.whop.api.types.AudienceHashedFileDownload;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -49,6 +52,20 @@ public class RawAudiencesClient {
     /**
      * Lists an account's custom and lookalike audiences.
      */
+    public WhopApiHttpResponse<SyncPagingIterable<Audience>> list() {
+        return list(ListAudiencesRequest.builder().build());
+    }
+
+    /**
+     * Lists an account's custom and lookalike audiences.
+     */
+    public WhopApiHttpResponse<SyncPagingIterable<Audience>> list(RequestOptions requestOptions) {
+        return list(ListAudiencesRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Lists an account's custom and lookalike audiences.
+     */
     public WhopApiHttpResponse<SyncPagingIterable<Audience>> list(ListAudiencesRequest request) {
         return list(request, null);
     }
@@ -61,7 +78,10 @@ public class RawAudiencesClient {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
                 .newBuilder()
                 .addPathSegments("audiences");
-        QueryStringMapper.addQueryParameter(httpUrl, "account_id", request.getAccountId(), false);
+        if (request.getAccountId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "account_id", request.getAccountId().get(), false);
+        }
         if (request.getAudienceId().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "audience_id", request.getAudienceId().get(), false);
@@ -81,6 +101,10 @@ public class RawAudiencesClient {
         if (request.getAfter().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "after", request.getAfter().get(), false);
+        }
+        if (request.getAdCampaignIds().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "ad_campaign_ids", request.getAdCampaignIds().get(), true);
         }
         if (requestOptions != null) {
             requestOptions.getQueryParameters().forEach((_key, _value) -> {
@@ -453,6 +477,90 @@ public class RawAudiencesClient {
                 switch (response.code()) {
                     case 401:
                         throw new UnauthorizedError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 409:
+                        throw new ConflictError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new WhopApiApiException(
+                    "Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new WhopApiException("Network error executing HTTP request", e);
+        }
+    }
+
+    /**
+     * Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (<code>sha256_customer_list</code> layout). Takes a Whop session or a user API key with <code>ad_campaign:basic:read</code>. You must hold a live claim on <code>ad_campaign_id</code>, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+     */
+    public WhopApiHttpResponse<AudienceHashedFileDownload> download(String id, DownloadAudiencesRequest request) {
+        return download(id, request, null);
+    }
+
+    /**
+     * Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (<code>sha256_customer_list</code> layout). Takes a Whop session or a user API key with <code>ad_campaign:basic:read</code>. You must hold a live claim on <code>ad_campaign_id</code>, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+     */
+    public WhopApiHttpResponse<AudienceHashedFileDownload> download(
+            String id, DownloadAudiencesRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("audiences")
+                .addPathSegment(PathSegments.validate(id))
+                .addPathSegments("download");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(BodyProperties.merge(
+                            request, requestOptions != null ? requestOptions.getBodyProperties() : null)),
+                    MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new WhopApiHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, AudienceHashedFileDownload.class),
+                        response);
+            }
+            try {
+                switch (response.code()) {
+                    case 401:
+                        throw new UnauthorizedError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 404:
+                        throw new NotFoundError(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                     case 409:
                         throw new ConflictError(

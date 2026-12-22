@@ -14,16 +14,19 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.audiences.types.ListAudiencesRequestAudienceType;
 import com.whop.api.resources.audiences.types.ListAudiencesRequestSourceType;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ListAudiencesRequest.Builder.class)
 public final class ListAudiencesRequest {
-    private final String accountId;
+    private final Optional<List<String>> adCampaignIds;
+
+    private final Optional<String> accountId;
 
     private final Optional<String> audienceId;
 
@@ -38,13 +41,15 @@ public final class ListAudiencesRequest {
     private final Map<String, Object> additionalProperties;
 
     private ListAudiencesRequest(
-            String accountId,
+            Optional<List<String>> adCampaignIds,
+            Optional<String> accountId,
             Optional<String> audienceId,
             Optional<ListAudiencesRequestAudienceType> audienceType,
             Optional<ListAudiencesRequestSourceType> sourceType,
             Optional<Integer> first,
             Optional<String> after,
             Map<String, Object> additionalProperties) {
+        this.adCampaignIds = adCampaignIds;
         this.accountId = accountId;
         this.audienceId = audienceId;
         this.audienceType = audienceType;
@@ -55,10 +60,18 @@ public final class ListAudiencesRequest {
     }
 
     /**
-     * @return Account ID, prefixed <code>biz_</code>.
+     * @return Campaign IDs, prefixed <code>adcamp_</code>, used in place of <code>account_id</code> through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold.
+     */
+    @JsonProperty("ad_campaign_ids")
+    public Optional<List<String>> getAdCampaignIds() {
+        return adCampaignIds;
+    }
+
+    /**
+     * @return Account ID, prefixed <code>biz_</code>. Required unless you pass <code>ad_campaign_ids</code>.
      */
     @JsonProperty("account_id")
-    public String getAccountId() {
+    public Optional<String> getAccountId() {
         return accountId;
     }
 
@@ -114,7 +127,8 @@ public final class ListAudiencesRequest {
     }
 
     private boolean equalTo(ListAudiencesRequest other) {
-        return accountId.equals(other.accountId)
+        return adCampaignIds.equals(other.adCampaignIds)
+                && accountId.equals(other.accountId)
                 && audienceId.equals(other.audienceId)
                 && audienceType.equals(other.audienceType)
                 && sourceType.equals(other.sourceType)
@@ -125,7 +139,13 @@ public final class ListAudiencesRequest {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.accountId, this.audienceId, this.audienceType, this.sourceType, this.first, this.after);
+                this.adCampaignIds,
+                this.accountId,
+                this.audienceId,
+                this.audienceType,
+                this.sourceType,
+                this.first,
+                this.after);
     }
 
     @java.lang.Override
@@ -133,82 +153,32 @@ public final class ListAudiencesRequest {
         return ObjectMappers.stringify(this);
     }
 
-    public static AccountIdStage builder() {
+    public static Builder builder() {
         return new Builder();
     }
 
-    public interface AccountIdStage {
-        /**
-         * <p>Account ID, prefixed <code>biz_</code>.</p>
-         */
-        _FinalStage accountId(@NotNull String accountId);
-
-        Builder from(ListAudiencesRequest other);
-    }
-
-    public interface _FinalStage {
-        ListAudiencesRequest build();
-
-        _FinalStage additionalProperty(String key, Object value);
-
-        _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-
-        /**
-         * <p>Audience ID, prefixed <code>adaud_</code>, used to filter the response to one audience.</p>
-         */
-        _FinalStage audienceId(Optional<String> audienceId);
-
-        _FinalStage audienceId(String audienceId);
-
-        /**
-         * <p>Filter by custom or lookalike audiences.</p>
-         */
-        _FinalStage audienceType(Optional<ListAudiencesRequestAudienceType> audienceType);
-
-        _FinalStage audienceType(ListAudiencesRequestAudienceType audienceType);
-
-        /**
-         * <p>Filter by uploaded customer lists, Whop People filters, or social engagement.</p>
-         */
-        _FinalStage sourceType(Optional<ListAudiencesRequestSourceType> sourceType);
-
-        _FinalStage sourceType(ListAudiencesRequestSourceType sourceType);
-
-        /**
-         * <p>Number of results to return from the start of the range.</p>
-         */
-        _FinalStage first(Optional<Integer> first);
-
-        _FinalStage first(Integer first);
-
-        /**
-         * <p>Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.</p>
-         */
-        _FinalStage after(Optional<String> after);
-
-        _FinalStage after(String after);
-    }
-
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements AccountIdStage, _FinalStage {
-        private String accountId;
+    public static final class Builder {
+        private Optional<List<String>> adCampaignIds = Optional.empty();
 
-        private Optional<String> after = Optional.empty();
+        private Optional<String> accountId = Optional.empty();
 
-        private Optional<Integer> first = Optional.empty();
-
-        private Optional<ListAudiencesRequestSourceType> sourceType = Optional.empty();
+        private Optional<String> audienceId = Optional.empty();
 
         private Optional<ListAudiencesRequestAudienceType> audienceType = Optional.empty();
 
-        private Optional<String> audienceId = Optional.empty();
+        private Optional<ListAudiencesRequestSourceType> sourceType = Optional.empty();
+
+        private Optional<Integer> first = Optional.empty();
+
+        private Optional<String> after = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
-        @java.lang.Override
         public Builder from(ListAudiencesRequest other) {
+            adCampaignIds(other.getAdCampaignIds());
             accountId(other.getAccountId());
             audienceId(other.getAudienceId());
             audienceType(other.getAudienceType());
@@ -219,125 +189,117 @@ public final class ListAudiencesRequest {
         }
 
         /**
-         * <p>Account ID, prefixed <code>biz_</code>.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
+         * <p>Campaign IDs, prefixed <code>adcamp_</code>, used in place of <code>account_id</code> through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold.</p>
          */
-        @java.lang.Override
-        @JsonSetter("account_id")
-        public _FinalStage accountId(@NotNull String accountId) {
-            this.accountId = Objects.requireNonNull(accountId, "accountId must not be null");
+        @JsonSetter(value = "ad_campaign_ids", nulls = Nulls.SKIP)
+        public Builder adCampaignIds(Optional<List<String>> adCampaignIds) {
+            this.adCampaignIds = adCampaignIds;
+            return this;
+        }
+
+        public Builder adCampaignIds(List<String> adCampaignIds) {
+            this.adCampaignIds = Optional.ofNullable(adCampaignIds);
+            return this;
+        }
+
+        public Builder adCampaignIds(String adCampaignIds) {
+            this.adCampaignIds = Optional.of(Collections.singletonList(adCampaignIds));
             return this;
         }
 
         /**
-         * <p>Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
+         * <p>Account ID, prefixed <code>biz_</code>. Required unless you pass <code>ad_campaign_ids</code>.</p>
          */
-        @java.lang.Override
-        public _FinalStage after(String after) {
-            this.after = Optional.ofNullable(after);
+        @JsonSetter(value = "account_id", nulls = Nulls.SKIP)
+        public Builder accountId(Optional<String> accountId) {
+            this.accountId = accountId;
             return this;
         }
 
-        /**
-         * <p>Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "after", nulls = Nulls.SKIP)
-        public _FinalStage after(Optional<String> after) {
-            this.after = after;
-            return this;
-        }
-
-        /**
-         * <p>Number of results to return from the start of the range.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage first(Integer first) {
-            this.first = Optional.ofNullable(first);
-            return this;
-        }
-
-        /**
-         * <p>Number of results to return from the start of the range.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "first", nulls = Nulls.SKIP)
-        public _FinalStage first(Optional<Integer> first) {
-            this.first = first;
-            return this;
-        }
-
-        /**
-         * <p>Filter by uploaded customer lists, Whop People filters, or social engagement.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage sourceType(ListAudiencesRequestSourceType sourceType) {
-            this.sourceType = Optional.ofNullable(sourceType);
-            return this;
-        }
-
-        /**
-         * <p>Filter by uploaded customer lists, Whop People filters, or social engagement.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "source_type", nulls = Nulls.SKIP)
-        public _FinalStage sourceType(Optional<ListAudiencesRequestSourceType> sourceType) {
-            this.sourceType = sourceType;
-            return this;
-        }
-
-        /**
-         * <p>Filter by custom or lookalike audiences.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage audienceType(ListAudiencesRequestAudienceType audienceType) {
-            this.audienceType = Optional.ofNullable(audienceType);
-            return this;
-        }
-
-        /**
-         * <p>Filter by custom or lookalike audiences.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "audience_type", nulls = Nulls.SKIP)
-        public _FinalStage audienceType(Optional<ListAudiencesRequestAudienceType> audienceType) {
-            this.audienceType = audienceType;
+        public Builder accountId(String accountId) {
+            this.accountId = Optional.ofNullable(accountId);
             return this;
         }
 
         /**
          * <p>Audience ID, prefixed <code>adaud_</code>, used to filter the response to one audience.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
          */
-        @java.lang.Override
-        public _FinalStage audienceId(String audienceId) {
+        @JsonSetter(value = "audience_id", nulls = Nulls.SKIP)
+        public Builder audienceId(Optional<String> audienceId) {
+            this.audienceId = audienceId;
+            return this;
+        }
+
+        public Builder audienceId(String audienceId) {
             this.audienceId = Optional.ofNullable(audienceId);
             return this;
         }
 
         /**
-         * <p>Audience ID, prefixed <code>adaud_</code>, used to filter the response to one audience.</p>
+         * <p>Filter by custom or lookalike audiences.</p>
          */
-        @java.lang.Override
-        @JsonSetter(value = "audience_id", nulls = Nulls.SKIP)
-        public _FinalStage audienceId(Optional<String> audienceId) {
-            this.audienceId = audienceId;
+        @JsonSetter(value = "audience_type", nulls = Nulls.SKIP)
+        public Builder audienceType(Optional<ListAudiencesRequestAudienceType> audienceType) {
+            this.audienceType = audienceType;
             return this;
         }
 
-        @java.lang.Override
+        public Builder audienceType(ListAudiencesRequestAudienceType audienceType) {
+            this.audienceType = Optional.ofNullable(audienceType);
+            return this;
+        }
+
+        /**
+         * <p>Filter by uploaded customer lists, Whop People filters, or social engagement.</p>
+         */
+        @JsonSetter(value = "source_type", nulls = Nulls.SKIP)
+        public Builder sourceType(Optional<ListAudiencesRequestSourceType> sourceType) {
+            this.sourceType = sourceType;
+            return this;
+        }
+
+        public Builder sourceType(ListAudiencesRequestSourceType sourceType) {
+            this.sourceType = Optional.ofNullable(sourceType);
+            return this;
+        }
+
+        /**
+         * <p>Number of results to return from the start of the range.</p>
+         */
+        @JsonSetter(value = "first", nulls = Nulls.SKIP)
+        public Builder first(Optional<Integer> first) {
+            this.first = first;
+            return this;
+        }
+
+        public Builder first(Integer first) {
+            this.first = Optional.ofNullable(first);
+            return this;
+        }
+
+        /**
+         * <p>Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.</p>
+         */
+        @JsonSetter(value = "after", nulls = Nulls.SKIP)
+        public Builder after(Optional<String> after) {
+            this.after = after;
+            return this;
+        }
+
+        public Builder after(String after) {
+            this.after = Optional.ofNullable(after);
+            return this;
+        }
+
         public ListAudiencesRequest build() {
             return new ListAudiencesRequest(
-                    accountId, audienceId, audienceType, sourceType, first, after, additionalProperties);
+                    adCampaignIds, accountId, audienceId, audienceType, sourceType, first, after, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("account_id")
+            if (key.equalsIgnoreCase("ad_campaign_ids")
+                    || key.equalsIgnoreCase("account_id")
                     || key.equalsIgnoreCase("audience_id")
                     || key.equalsIgnoreCase("audience_type")
                     || key.equalsIgnoreCase("source_type")
@@ -348,13 +310,11 @@ public final class ListAudiencesRequest {
             this.additionalProperties.put(key, value);
         }
 
-        @java.lang.Override
         public Builder additionalProperty(String key, Object value) {
             this.additionalProperties.put(key, value);
             return this;
         }
 
-        @java.lang.Override
         public Builder additionalProperties(Map<String, Object> additionalProperties) {
             this.additionalProperties.putAll(additionalProperties);
             return this;

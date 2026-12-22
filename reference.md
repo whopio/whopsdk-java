@@ -8882,7 +8882,6 @@ Lists an account's custom and lookalike audiences.
 client.audiences().list(
     ListAudiencesRequest
         .builder()
-        .accountId("account_id")
         .build()
 );
 ```
@@ -8899,7 +8898,7 @@ client.audiences().list(
 <dl>
 <dd>
 
-**accountId:** `String` — Account ID, prefixed `biz_`.
+**accountId:** `Optional<String>` — Account ID, prefixed `biz_`. Required unless you pass `ad_campaign_ids`.
     
 </dd>
 </dl>
@@ -8924,6 +8923,14 @@ client.audiences().list(
 <dd>
 
 **sourceType:** `Optional<ListAudiencesRequestSourceType>` — Filter by uploaded customer lists, Whop People filters, or social engagement.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**adCampaignIds:** `Optional<String>` — Campaign IDs, prefixed `adcamp_`, used in place of `account_id` through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold.
     
 </dd>
 </dl>
@@ -9281,6 +9288,74 @@ client.audiences().addPeople(
 <dd>
 
 **fileId:** `String` — The new customer CSV — a file id (`file_...`) returned by `POST /files`. Its headers must match the audience's saved column mapping.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.download(id, request) -> AudienceHashedFileDownload</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (`sha256_customer_list` layout). Takes a Whop session or a user API key with `ad_campaign:basic:read`. You must hold a live claim on `ad_campaign_id`, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.audiences().download(
+    "id",
+    DownloadAudiencesRequest
+        .builder()
+        .adCampaignId("adcamp_xxxxxxxxxxxxxx")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Audience ID, prefixed `adaud_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**adCampaignId:** `String` — The claimed ad campaign ID, prefixed `adcamp_`.
     
 </dd>
 </dl>
