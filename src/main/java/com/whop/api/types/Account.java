@@ -119,6 +119,8 @@ public final class Account {
 
     private final Optional<CheckoutSessionPaymentMethodConfiguration> paymentMethodConfiguration;
 
+    private final Optional<Boolean> payoutsEnabled;
+
     private final List<Money> platformCredits;
 
     private final Optional<File> privacyPolicy;
@@ -238,6 +240,7 @@ public final class Account {
             Optional<AccountPartner> partner,
             Optional<AccountPaymentControls> paymentControls,
             Optional<CheckoutSessionPaymentMethodConfiguration> paymentMethodConfiguration,
+            Optional<Boolean> payoutsEnabled,
             List<Money> platformCredits,
             Optional<File> privacyPolicy,
             int publishedReviewsCount,
@@ -320,6 +323,7 @@ public final class Account {
         this.partner = partner;
         this.paymentControls = paymentControls;
         this.paymentMethodConfiguration = paymentMethodConfiguration;
+        this.payoutsEnabled = payoutsEnabled;
         this.platformCredits = platformCredits;
         this.privacyPolicy = privacyPolicy;
         this.publishedReviewsCount = publishedReviewsCount;
@@ -817,6 +821,17 @@ public final class Account {
             return Optional.empty();
         }
         return paymentMethodConfiguration;
+    }
+
+    /**
+     * @return Whether money can leave the account now. It is <code>true</code> when a payout account is set up and no hold, block, or open request stops withdrawals. It does not depend on which verification owns the default payout account. Computed on <code>retrieve</code> and <code>me</code> for callers with <code>payout:account:read</code>. <code>null</code> otherwise.
+     */
+    @JsonIgnore
+    public Optional<Boolean> getPayoutsEnabled() {
+        if (payoutsEnabled == null) {
+            return Optional.empty();
+        }
+        return payoutsEnabled;
     }
 
     @JsonProperty("platform_credits")
@@ -1349,6 +1364,12 @@ public final class Account {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("payouts_enabled")
+    private Optional<Boolean> _getPayoutsEnabled() {
+        return payoutsEnabled;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("privacy_policy")
     private Optional<File> _getPrivacyPolicy() {
         return privacyPolicy;
@@ -1520,6 +1541,7 @@ public final class Account {
                 && partner.equals(other.partner)
                 && paymentControls.equals(other.paymentControls)
                 && paymentMethodConfiguration.equals(other.paymentMethodConfiguration)
+                && payoutsEnabled.equals(other.payoutsEnabled)
                 && platformCredits.equals(other.platformCredits)
                 && privacyPolicy.equals(other.privacyPolicy)
                 && publishedReviewsCount == other.publishedReviewsCount
@@ -1606,6 +1628,7 @@ public final class Account {
                 this.partner,
                 this.paymentControls,
                 this.paymentMethodConfiguration,
+                this.payoutsEnabled,
                 this.platformCredits,
                 this.privacyPolicy,
                 this.publishedReviewsCount,
@@ -2127,6 +2150,15 @@ public final class Account {
         _FinalStage paymentMethodConfiguration(
                 Nullable<CheckoutSessionPaymentMethodConfiguration> paymentMethodConfiguration);
 
+        /**
+         * <p>Whether money can leave the account now. It is <code>true</code> when a payout account is set up and no hold, block, or open request stops withdrawals. It does not depend on which verification owns the default payout account. Computed on <code>retrieve</code> and <code>me</code> for callers with <code>payout:account:read</code>. <code>null</code> otherwise.</p>
+         */
+        _FinalStage payoutsEnabled(Optional<Boolean> payoutsEnabled);
+
+        _FinalStage payoutsEnabled(Boolean payoutsEnabled);
+
+        _FinalStage payoutsEnabled(Nullable<Boolean> payoutsEnabled);
+
         _FinalStage platformCredits(List<Money> platformCredits);
 
         _FinalStage addPlatformCredits(Money platformCredits);
@@ -2439,6 +2471,8 @@ public final class Account {
 
         private List<Money> platformCredits = new ArrayList<>();
 
+        private Optional<Boolean> payoutsEnabled = Optional.empty();
+
         private Optional<CheckoutSessionPaymentMethodConfiguration> paymentMethodConfiguration = Optional.empty();
 
         private Optional<AccountPaymentControls> paymentControls = Optional.empty();
@@ -2565,6 +2599,7 @@ public final class Account {
             partner(other.getPartner());
             paymentControls(other.getPaymentControls());
             paymentMethodConfiguration(other.getPaymentMethodConfiguration());
+            payoutsEnabled(other.getPayoutsEnabled());
             platformCredits(other.getPlatformCredits());
             privacyPolicy(other.getPrivacyPolicy());
             publishedReviewsCount(other.getPublishedReviewsCount());
@@ -3609,6 +3644,42 @@ public final class Account {
             if (platformCredits != null) {
                 this.platformCredits.addAll(platformCredits);
             }
+            return this;
+        }
+
+        /**
+         * <p>Whether money can leave the account now. It is <code>true</code> when a payout account is set up and no hold, block, or open request stops withdrawals. It does not depend on which verification owns the default payout account. Computed on <code>retrieve</code> and <code>me</code> for callers with <code>payout:account:read</code>. <code>null</code> otherwise.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage payoutsEnabled(Nullable<Boolean> payoutsEnabled) {
+            if (payoutsEnabled.isNull()) {
+                this.payoutsEnabled = null;
+            } else if (payoutsEnabled.isEmpty()) {
+                this.payoutsEnabled = Optional.empty();
+            } else {
+                this.payoutsEnabled = Optional.of(payoutsEnabled.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Whether money can leave the account now. It is <code>true</code> when a payout account is set up and no hold, block, or open request stops withdrawals. It does not depend on which verification owns the default payout account. Computed on <code>retrieve</code> and <code>me</code> for callers with <code>payout:account:read</code>. <code>null</code> otherwise.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage payoutsEnabled(Boolean payoutsEnabled) {
+            this.payoutsEnabled = Optional.ofNullable(payoutsEnabled);
+            return this;
+        }
+
+        /**
+         * <p>Whether money can leave the account now. It is <code>true</code> when a payout account is set up and no hold, block, or open request stops withdrawals. It does not depend on which verification owns the default payout account. Computed on <code>retrieve</code> and <code>me</code> for callers with <code>payout:account:read</code>. <code>null</code> otherwise.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "payouts_enabled", nulls = Nulls.SKIP)
+        public _FinalStage payoutsEnabled(Optional<Boolean> payoutsEnabled) {
+            this.payoutsEnabled = payoutsEnabled;
             return this;
         }
 
@@ -4962,6 +5033,7 @@ public final class Account {
                     partner,
                     paymentControls,
                     paymentMethodConfiguration,
+                    payoutsEnabled,
                     platformCredits,
                     privacyPolicy,
                     publishedReviewsCount,
@@ -5048,6 +5120,7 @@ public final class Account {
                     || key.equalsIgnoreCase("partner")
                     || key.equalsIgnoreCase("payment_controls")
                     || key.equalsIgnoreCase("payment_method_configuration")
+                    || key.equalsIgnoreCase("payouts_enabled")
                     || key.equalsIgnoreCase("platform_credits")
                     || key.equalsIgnoreCase("privacy_policy")
                     || key.equalsIgnoreCase("published_reviews_count")
