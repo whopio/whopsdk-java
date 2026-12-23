@@ -7,42 +7,111 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem MONDU =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.MONDU, "mondu");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PIX =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PIX, "pix");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem AFTERPAY_CLEARPAY =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.AFTERPAY_CLEARPAY, "afterpay_clearpay");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SOFORT =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SOFORT, "sofort");
 
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem FLEX_PAY =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.FLEX_PAY, "flex_pay");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SEPA_DEBIT =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SEPA_DEBIT, "sepa_debit");
-
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CARD_MASTERCARD =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.CARD_MASTERCARD, "card_mastercard");
-
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CARD_INSTALLMENTS_TWELVE =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(
-                    Value.CARD_INSTALLMENTS_TWELVE, "card_installments_twelve");
-
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SUNBIT =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SUNBIT, "sunbit");
-
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PAYTO =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PAYTO, "payto");
-
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ALMA4X =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ALMA4X, "alma_4x");
-
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ALMA =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ALMA, "alma");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CRYPTO_SUBSCRIPTION =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.CRYPTO_SUBSCRIPTION, "crypto_subscription");
 
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem US_BANK_ACCOUNT =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.US_BANK_ACCOUNT, "us_bank_account");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem AFFIRM =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.AFFIRM, "affirm");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SPEI =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SPEI, "spei");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SOUTH_KOREA_MARKET =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SOUTH_KOREA_MARKET, "south_korea_market");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem KLARNA_PAY_LATER =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.KLARNA_PAY_LATER, "klarna_pay_later");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CASHAPP =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.CASHAPP, "cashapp");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem GRABPAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.GRABPAY, "grabpay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SERVIPAG =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SERVIPAG, "servipag");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem EPS =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.EPS, "eps");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem NZ_BANK_ACCOUNT =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.NZ_BANK_ACCOUNT, "nz_bank_account");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SEQURA =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SEQURA, "sequra");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ALIPAYHK =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ALIPAYHK, "alipayhk");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem IDEAL =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.IDEAL, "ideal");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem KR_MARKET =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.KR_MARKET, "kr_market");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem RAPIPAGO =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.RAPIPAGO, "rapipago");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ZIP =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ZIP, "zip");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem NG_USSD =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.NG_USSD, "ng_ussd");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CARD_INSTALLMENTS_THREE =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(
+                    Value.CARD_INSTALLMENTS_THREE, "card_installments_three");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem WECHAT_PAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.WECHAT_PAY, "wechat_pay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem OPAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.OPAY, "opay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SENCILLITO =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SENCILLITO, "sencillito");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem BANCOLOMBIA =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.BANCOLOMBIA, "bancolombia");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem GB_BANK_TRANSFER =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.GB_BANK_TRANSFER, "gb_bank_transfer");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ONEY3X =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ONEY3X, "oney_3x");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PAYPAL =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PAYPAL, "paypal");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ALIPAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ALIPAY, "alipay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem COINBASE =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.COINBASE, "coinbase");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CAPCHASE_PAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.CAPCHASE_PAY, "capchase_pay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem KAKAO_PAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.KAKAO_PAY, "kakao_pay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SEPA_DEBIT =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SEPA_DEBIT, "sepa_debit");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem EFECTY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.EFECTY, "efecty");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CARD_MASTERCARD =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.CARD_MASTERCARD, "card_mastercard");
 
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem AMAZON_PAY =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.AMAZON_PAY, "amazon_pay");
@@ -50,62 +119,60 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem ONEY4X =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ONEY4X, "oney_4x");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CASHAPP =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.CASHAPP, "cashapp");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem YAPE =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.YAPE, "yape");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem BILLIE =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.BILLIE, "billie");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem WERO =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.WERO, "wero");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem KRIYA =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.KRIYA, "kriya");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem GIROPAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.GIROPAY, "giropay");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SEQURA =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SEQURA, "sequra");
-
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CARD_DISCOVER_GLOBAL_NETWORK =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(
-                    Value.CARD_DISCOVER_GLOBAL_NETWORK, "card_discover_global_network");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PAYTO_BANK_ACCOUNT =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PAYTO_BANK_ACCOUNT, "payto_bank_account");
 
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem TAMARA =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.TAMARA, "tamara");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CARD_VISA =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.CARD_VISA, "card_visa");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PAYCO =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PAYCO, "payco");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem NG_BANK =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.NG_BANK, "ng_bank");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem NG_MARKET =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.NG_MARKET, "ng_market");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PAYTO_EMAIL =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PAYTO_EMAIL, "payto_email");
 
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem BACS_DEBIT =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.BACS_DEBIT, "bacs_debit");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ADDI =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ADDI, "addi");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem TOUCH_N_GO =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.TOUCH_N_GO, "touch_n_go");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ACSS_DEBIT =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ACSS_DEBIT, "acss_debit");
-
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CLARITYPAY =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.CLARITYPAY, "claritypay");
-
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ZIP =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ZIP, "zip");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem AU_BANK_TRANSFER =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.AU_BANK_TRANSFER, "au_bank_transfer");
 
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem CARD_INSTALLMENTS_SIX =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(
                     Value.CARD_INSTALLMENTS_SIX, "card_installments_six");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CARD_INSTALLMENTS_THREE =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(
-                    Value.CARD_INSTALLMENTS_THREE, "card_installments_three");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SWISH =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SWISH, "swish");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem KLARNA_PAY_NOW =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.KLARNA_PAY_NOW, "klarna_pay_now");
-
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem WECHAT_PAY =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.WECHAT_PAY, "wechat_pay");
-
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PAY_BY_BANK =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PAY_BY_BANK, "pay_by_bank");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem NG_CARD =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.NG_CARD, "ng_card");
 
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem VENMO =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.VENMO, "venmo");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PAYTO_PHONE =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PAYTO_PHONE, "payto_phone");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem QRIS =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.QRIS, "qris");
 
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem SPLITIT =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SPLITIT, "splitit");
@@ -113,42 +180,240 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem SEZZLE =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SEZZLE, "sezzle");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ALMA3X =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ALMA3X, "alma_3x");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ONEY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ONEY, "oney");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem KONBINI =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.KONBINI, "konbini");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem AFTERPAY_CLEARPAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.AFTERPAY_CLEARPAY, "afterpay_clearpay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PAGO_EFECTIVO =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PAGO_EFECTIVO, "pago_efectivo");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SUNBIT =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SUNBIT, "sunbit");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ALMA4X =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ALMA4X, "alma_4x");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem AFFIRM =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.AFFIRM, "affirm");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CA_BANK_TRANSFER =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.CA_BANK_TRANSFER, "ca_bank_transfer");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem MODO =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.MODO, "modo");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem NG_BANK_TRANSFER =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.NG_BANK_TRANSFER, "ng_bank_transfer");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem P24 =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.P24, "p24");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem MULTIBANCO =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.MULTIBANCO, "multibanco");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PAYPAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PAYPAY, "paypay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CRYPTO =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.CRYPTO, "crypto");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem TWINT =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.TWINT, "twint");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CLARITYPAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.CLARITYPAY, "claritypay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ID_BANK_TRANSFER =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ID_BANK_TRANSFER, "id_bank_transfer");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SHOP_PAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SHOP_PAY, "shop_pay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem US_BANK_TRANSFER =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.US_BANK_TRANSFER, "us_bank_transfer");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem MERCADO_PAGO_MX =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.MERCADO_PAGO_MX, "mercado_pago_mx");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem NAVER_PAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.NAVER_PAY, "naver_pay");
 
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem AU_BECS_DEBIT =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.AU_BECS_DEBIT, "au_becs_debit");
 
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem MERCADO_PAGO =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.MERCADO_PAGO, "mercado_pago");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem OXXO =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.OXXO, "oxxo");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem REVOLUT_PAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.REVOLUT_PAY, "revolut_pay");
+
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem SCALAPAY =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SCALAPAY, "scalapay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem BANCONTACT =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.BANCONTACT, "bancontact");
 
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem TABBY =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.TABBY, "tabby");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ONEY3X =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ONEY3X, "oney_3x");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem GOPAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.GOPAY, "gopay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SHOPEEPAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SHOPEEPAY, "shopeepay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem KUESKI =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.KUESKI, "kueski");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem BANK_WIRE =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.BANK_WIRE, "bank_wire");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem BLIK =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.BLIK, "blik");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem MONDU =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.MONDU, "mondu");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem UPI =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.UPI, "upi");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PIX_AUTOMATICO =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PIX_AUTOMATICO, "pix_automatico");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem NG_WALLET =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.NG_WALLET, "ng_wallet");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CARD_INSTALLMENTS_TWELVE =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(
+                    Value.CARD_INSTALLMENTS_TWELVE, "card_installments_twelve");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PSE =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PSE, "pse");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem DUITNOW_QR =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.DUITNOW_QR, "duitnow_qr");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PAYTO =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PAYTO, "payto");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ALMA =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ALMA, "alma");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem BIZUM =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.BIZUM, "bizum");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem RECHNUNG =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.RECHNUNG, "rechnung");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem NETBANKING =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.NETBANKING, "netbanking");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem MOBILEPAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.MOBILEPAY, "mobilepay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem M_PESA =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.M_PESA, "m_pesa");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem VIPPS =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.VIPPS, "vipps");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem WEBPAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.WEBPAY, "webpay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem BOLETO =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.BOLETO, "boleto");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem MB_WAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.MB_WAY, "mb_way");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem BILLIE =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.BILLIE, "billie");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem KRIYA =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.KRIYA, "kriya");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CARD_DISCOVER_GLOBAL_NETWORK =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(
+                    Value.CARD_DISCOVER_GLOBAL_NETWORK, "card_discover_global_network");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SAMSUNG_PAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SAMSUNG_PAY, "samsung_pay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CARD_VISA =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.CARD_VISA, "card_visa");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem INTERNATIONAL_BANK_WIRE =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(
+                    Value.INTERNATIONAL_BANK_WIRE, "international_bank_wire");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem NUPAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.NUPAY, "nupay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ADDI =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ADDI, "addi");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ACSS_DEBIT =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ACSS_DEBIT, "acss_debit");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PAYNOW =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PAYNOW, "paynow");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem KR_CARD =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.KR_CARD, "kr_card");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem KLARNA_PAY_NOW =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.KLARNA_PAY_NOW, "klarna_pay_now");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem INTERAC =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.INTERAC, "interac");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem BRE_B =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.BRE_B, "bre_b");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem MERCADO_PAGO_AR =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.MERCADO_PAGO_AR, "mercado_pago_ar");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PAY_BY_BANK =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PAY_BY_BANK, "pay_by_bank");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem NEQUI =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.NEQUI, "nequi");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ALMA3X =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ALMA3X, "alma_3x");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem SATISPAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.SATISPAY, "satispay");
 
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem CARD_AMERICAN_EXPRESS =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(
                     Value.CARD_AMERICAN_EXPRESS, "card_american_express");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem ONEY =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.ONEY, "oney");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PROMPTPAY =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PROMPTPAY, "promptpay");
+
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem FPX =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.FPX, "fpx");
 
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem KLARNA =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.KLARNA, "klarna");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem PAYPAL =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.PAYPAL, "paypal");
-
     public static final AccountPaymentControlsRestrictedPaymentMethodsItem LINK =
             new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.LINK, "link");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem KUESKI =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.KUESKI, "kueski");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem GCASH =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.GCASH, "gcash");
 
-    public static final AccountPaymentControlsRestrictedPaymentMethodsItem CAPCHASE_PAY =
-            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.CAPCHASE_PAY, "capchase_pay");
+    public static final AccountPaymentControlsRestrictedPaymentMethodsItem EU_BANK_TRANSFER =
+            new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.EU_BANK_TRANSFER, "eu_bank_transfer");
 
     private final Value value;
 
@@ -183,98 +448,274 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case MONDU:
-                return visitor.visitMondu();
-            case AFTERPAY_CLEARPAY:
-                return visitor.visitAfterpayClearpay();
+            case PIX:
+                return visitor.visitPix();
+            case SOFORT:
+                return visitor.visitSofort();
             case FLEX_PAY:
                 return visitor.visitFlexPay();
-            case SEPA_DEBIT:
-                return visitor.visitSepaDebit();
-            case CARD_MASTERCARD:
-                return visitor.visitCardMastercard();
-            case CARD_INSTALLMENTS_TWELVE:
-                return visitor.visitCardInstallmentsTwelve();
-            case SUNBIT:
-                return visitor.visitSunbit();
-            case PAYTO:
-                return visitor.visitPayto();
-            case ALMA4X:
-                return visitor.visitAlma4X();
-            case ALMA:
-                return visitor.visitAlma();
+            case CRYPTO_SUBSCRIPTION:
+                return visitor.visitCryptoSubscription();
             case US_BANK_ACCOUNT:
                 return visitor.visitUsBankAccount();
-            case AFFIRM:
-                return visitor.visitAffirm();
+            case SPEI:
+                return visitor.visitSpei();
+            case SOUTH_KOREA_MARKET:
+                return visitor.visitSouthKoreaMarket();
+            case KLARNA_PAY_LATER:
+                return visitor.visitKlarnaPayLater();
+            case CASHAPP:
+                return visitor.visitCashapp();
+            case GRABPAY:
+                return visitor.visitGrabpay();
+            case SERVIPAG:
+                return visitor.visitServipag();
+            case EPS:
+                return visitor.visitEps();
+            case NZ_BANK_ACCOUNT:
+                return visitor.visitNzBankAccount();
+            case SEQURA:
+                return visitor.visitSequra();
+            case ALIPAYHK:
+                return visitor.visitAlipayhk();
+            case IDEAL:
+                return visitor.visitIdeal();
+            case KR_MARKET:
+                return visitor.visitKrMarket();
+            case RAPIPAGO:
+                return visitor.visitRapipago();
+            case ZIP:
+                return visitor.visitZip();
+            case NG_USSD:
+                return visitor.visitNgUssd();
+            case CARD_INSTALLMENTS_THREE:
+                return visitor.visitCardInstallmentsThree();
+            case WECHAT_PAY:
+                return visitor.visitWechatPay();
+            case OPAY:
+                return visitor.visitOpay();
+            case SENCILLITO:
+                return visitor.visitSencillito();
+            case BANCOLOMBIA:
+                return visitor.visitBancolombia();
+            case GB_BANK_TRANSFER:
+                return visitor.visitGbBankTransfer();
+            case ONEY3X:
+                return visitor.visitOney3X();
+            case PAYPAL:
+                return visitor.visitPaypal();
+            case ALIPAY:
+                return visitor.visitAlipay();
+            case COINBASE:
+                return visitor.visitCoinbase();
+            case CAPCHASE_PAY:
+                return visitor.visitCapchasePay();
+            case KAKAO_PAY:
+                return visitor.visitKakaoPay();
+            case SEPA_DEBIT:
+                return visitor.visitSepaDebit();
+            case EFECTY:
+                return visitor.visitEfecty();
+            case CARD_MASTERCARD:
+                return visitor.visitCardMastercard();
             case AMAZON_PAY:
                 return visitor.visitAmazonPay();
             case ONEY4X:
                 return visitor.visitOney4X();
-            case CASHAPP:
-                return visitor.visitCashapp();
-            case BILLIE:
-                return visitor.visitBillie();
-            case KRIYA:
-                return visitor.visitKriya();
-            case SEQURA:
-                return visitor.visitSequra();
-            case CARD_DISCOVER_GLOBAL_NETWORK:
-                return visitor.visitCardDiscoverGlobalNetwork();
+            case YAPE:
+                return visitor.visitYape();
+            case WERO:
+                return visitor.visitWero();
+            case GIROPAY:
+                return visitor.visitGiropay();
+            case PAYTO_BANK_ACCOUNT:
+                return visitor.visitPaytoBankAccount();
             case TAMARA:
                 return visitor.visitTamara();
-            case CARD_VISA:
-                return visitor.visitCardVisa();
+            case PAYCO:
+                return visitor.visitPayco();
+            case NG_BANK:
+                return visitor.visitNgBank();
+            case NG_MARKET:
+                return visitor.visitNgMarket();
+            case PAYTO_EMAIL:
+                return visitor.visitPaytoEmail();
             case BACS_DEBIT:
                 return visitor.visitBacsDebit();
-            case ADDI:
-                return visitor.visitAddi();
-            case ACSS_DEBIT:
-                return visitor.visitAcssDebit();
-            case CLARITYPAY:
-                return visitor.visitClaritypay();
-            case ZIP:
-                return visitor.visitZip();
+            case TOUCH_N_GO:
+                return visitor.visitTouchNGo();
+            case AU_BANK_TRANSFER:
+                return visitor.visitAuBankTransfer();
             case CARD_INSTALLMENTS_SIX:
                 return visitor.visitCardInstallmentsSix();
-            case CARD_INSTALLMENTS_THREE:
-                return visitor.visitCardInstallmentsThree();
-            case KLARNA_PAY_NOW:
-                return visitor.visitKlarnaPayNow();
-            case WECHAT_PAY:
-                return visitor.visitWechatPay();
-            case PAY_BY_BANK:
-                return visitor.visitPayByBank();
+            case SWISH:
+                return visitor.visitSwish();
+            case NG_CARD:
+                return visitor.visitNgCard();
             case VENMO:
                 return visitor.visitVenmo();
+            case PAYTO_PHONE:
+                return visitor.visitPaytoPhone();
+            case QRIS:
+                return visitor.visitQris();
             case SPLITIT:
                 return visitor.visitSplitit();
             case SEZZLE:
                 return visitor.visitSezzle();
-            case ALMA3X:
-                return visitor.visitAlma3X();
-            case AU_BECS_DEBIT:
-                return visitor.visitAuBecsDebit();
-            case SCALAPAY:
-                return visitor.visitScalapay();
-            case TABBY:
-                return visitor.visitTabby();
-            case ONEY3X:
-                return visitor.visitOney3X();
-            case CARD_AMERICAN_EXPRESS:
-                return visitor.visitCardAmericanExpress();
             case ONEY:
                 return visitor.visitOney();
-            case KLARNA:
-                return visitor.visitKlarna();
-            case PAYPAL:
-                return visitor.visitPaypal();
-            case LINK:
-                return visitor.visitLink();
+            case KONBINI:
+                return visitor.visitKonbini();
+            case AFTERPAY_CLEARPAY:
+                return visitor.visitAfterpayClearpay();
+            case PAGO_EFECTIVO:
+                return visitor.visitPagoEfectivo();
+            case SUNBIT:
+                return visitor.visitSunbit();
+            case ALMA4X:
+                return visitor.visitAlma4X();
+            case AFFIRM:
+                return visitor.visitAffirm();
+            case CA_BANK_TRANSFER:
+                return visitor.visitCaBankTransfer();
+            case MODO:
+                return visitor.visitModo();
+            case NG_BANK_TRANSFER:
+                return visitor.visitNgBankTransfer();
+            case P24:
+                return visitor.visitP24();
+            case MULTIBANCO:
+                return visitor.visitMultibanco();
+            case PAYPAY:
+                return visitor.visitPaypay();
+            case CRYPTO:
+                return visitor.visitCrypto();
+            case TWINT:
+                return visitor.visitTwint();
+            case CLARITYPAY:
+                return visitor.visitClaritypay();
+            case ID_BANK_TRANSFER:
+                return visitor.visitIdBankTransfer();
+            case SHOP_PAY:
+                return visitor.visitShopPay();
+            case US_BANK_TRANSFER:
+                return visitor.visitUsBankTransfer();
+            case MERCADO_PAGO_MX:
+                return visitor.visitMercadoPagoMx();
+            case NAVER_PAY:
+                return visitor.visitNaverPay();
+            case AU_BECS_DEBIT:
+                return visitor.visitAuBecsDebit();
+            case MERCADO_PAGO:
+                return visitor.visitMercadoPago();
+            case OXXO:
+                return visitor.visitOxxo();
+            case REVOLUT_PAY:
+                return visitor.visitRevolutPay();
+            case SCALAPAY:
+                return visitor.visitScalapay();
+            case BANCONTACT:
+                return visitor.visitBancontact();
+            case TABBY:
+                return visitor.visitTabby();
+            case GOPAY:
+                return visitor.visitGopay();
+            case SHOPEEPAY:
+                return visitor.visitShopeepay();
             case KUESKI:
                 return visitor.visitKueski();
-            case CAPCHASE_PAY:
-                return visitor.visitCapchasePay();
+            case BANK_WIRE:
+                return visitor.visitBankWire();
+            case BLIK:
+                return visitor.visitBlik();
+            case MONDU:
+                return visitor.visitMondu();
+            case UPI:
+                return visitor.visitUpi();
+            case PIX_AUTOMATICO:
+                return visitor.visitPixAutomatico();
+            case NG_WALLET:
+                return visitor.visitNgWallet();
+            case CARD_INSTALLMENTS_TWELVE:
+                return visitor.visitCardInstallmentsTwelve();
+            case PSE:
+                return visitor.visitPse();
+            case DUITNOW_QR:
+                return visitor.visitDuitnowQr();
+            case PAYTO:
+                return visitor.visitPayto();
+            case ALMA:
+                return visitor.visitAlma();
+            case BIZUM:
+                return visitor.visitBizum();
+            case RECHNUNG:
+                return visitor.visitRechnung();
+            case NETBANKING:
+                return visitor.visitNetbanking();
+            case MOBILEPAY:
+                return visitor.visitMobilepay();
+            case M_PESA:
+                return visitor.visitMPesa();
+            case VIPPS:
+                return visitor.visitVipps();
+            case WEBPAY:
+                return visitor.visitWebpay();
+            case BOLETO:
+                return visitor.visitBoleto();
+            case MB_WAY:
+                return visitor.visitMbWay();
+            case BILLIE:
+                return visitor.visitBillie();
+            case KRIYA:
+                return visitor.visitKriya();
+            case CARD_DISCOVER_GLOBAL_NETWORK:
+                return visitor.visitCardDiscoverGlobalNetwork();
+            case SAMSUNG_PAY:
+                return visitor.visitSamsungPay();
+            case CARD_VISA:
+                return visitor.visitCardVisa();
+            case INTERNATIONAL_BANK_WIRE:
+                return visitor.visitInternationalBankWire();
+            case NUPAY:
+                return visitor.visitNupay();
+            case ADDI:
+                return visitor.visitAddi();
+            case ACSS_DEBIT:
+                return visitor.visitAcssDebit();
+            case PAYNOW:
+                return visitor.visitPaynow();
+            case KR_CARD:
+                return visitor.visitKrCard();
+            case KLARNA_PAY_NOW:
+                return visitor.visitKlarnaPayNow();
+            case INTERAC:
+                return visitor.visitInterac();
+            case BRE_B:
+                return visitor.visitBreB();
+            case MERCADO_PAGO_AR:
+                return visitor.visitMercadoPagoAr();
+            case PAY_BY_BANK:
+                return visitor.visitPayByBank();
+            case NEQUI:
+                return visitor.visitNequi();
+            case ALMA3X:
+                return visitor.visitAlma3X();
+            case SATISPAY:
+                return visitor.visitSatispay();
+            case CARD_AMERICAN_EXPRESS:
+                return visitor.visitCardAmericanExpress();
+            case PROMPTPAY:
+                return visitor.visitPromptpay();
+            case FPX:
+                return visitor.visitFpx();
+            case KLARNA:
+                return visitor.visitKlarna();
+            case LINK:
+                return visitor.visitLink();
+            case GCASH:
+                return visitor.visitGcash();
+            case EU_BANK_TRANSFER:
+                return visitor.visitEuBankTransfer();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -284,98 +725,274 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static AccountPaymentControlsRestrictedPaymentMethodsItem valueOf(String value) {
         switch (value) {
-            case "mondu":
-                return MONDU;
-            case "afterpay_clearpay":
-                return AFTERPAY_CLEARPAY;
+            case "pix":
+                return PIX;
+            case "sofort":
+                return SOFORT;
             case "flex_pay":
                 return FLEX_PAY;
-            case "sepa_debit":
-                return SEPA_DEBIT;
-            case "card_mastercard":
-                return CARD_MASTERCARD;
-            case "card_installments_twelve":
-                return CARD_INSTALLMENTS_TWELVE;
-            case "sunbit":
-                return SUNBIT;
-            case "payto":
-                return PAYTO;
-            case "alma_4x":
-                return ALMA4X;
-            case "alma":
-                return ALMA;
+            case "crypto_subscription":
+                return CRYPTO_SUBSCRIPTION;
             case "us_bank_account":
                 return US_BANK_ACCOUNT;
-            case "affirm":
-                return AFFIRM;
+            case "spei":
+                return SPEI;
+            case "south_korea_market":
+                return SOUTH_KOREA_MARKET;
+            case "klarna_pay_later":
+                return KLARNA_PAY_LATER;
+            case "cashapp":
+                return CASHAPP;
+            case "grabpay":
+                return GRABPAY;
+            case "servipag":
+                return SERVIPAG;
+            case "eps":
+                return EPS;
+            case "nz_bank_account":
+                return NZ_BANK_ACCOUNT;
+            case "sequra":
+                return SEQURA;
+            case "alipayhk":
+                return ALIPAYHK;
+            case "ideal":
+                return IDEAL;
+            case "kr_market":
+                return KR_MARKET;
+            case "rapipago":
+                return RAPIPAGO;
+            case "zip":
+                return ZIP;
+            case "ng_ussd":
+                return NG_USSD;
+            case "card_installments_three":
+                return CARD_INSTALLMENTS_THREE;
+            case "wechat_pay":
+                return WECHAT_PAY;
+            case "opay":
+                return OPAY;
+            case "sencillito":
+                return SENCILLITO;
+            case "bancolombia":
+                return BANCOLOMBIA;
+            case "gb_bank_transfer":
+                return GB_BANK_TRANSFER;
+            case "oney_3x":
+                return ONEY3X;
+            case "paypal":
+                return PAYPAL;
+            case "alipay":
+                return ALIPAY;
+            case "coinbase":
+                return COINBASE;
+            case "capchase_pay":
+                return CAPCHASE_PAY;
+            case "kakao_pay":
+                return KAKAO_PAY;
+            case "sepa_debit":
+                return SEPA_DEBIT;
+            case "efecty":
+                return EFECTY;
+            case "card_mastercard":
+                return CARD_MASTERCARD;
             case "amazon_pay":
                 return AMAZON_PAY;
             case "oney_4x":
                 return ONEY4X;
-            case "cashapp":
-                return CASHAPP;
-            case "billie":
-                return BILLIE;
-            case "kriya":
-                return KRIYA;
-            case "sequra":
-                return SEQURA;
-            case "card_discover_global_network":
-                return CARD_DISCOVER_GLOBAL_NETWORK;
+            case "yape":
+                return YAPE;
+            case "wero":
+                return WERO;
+            case "giropay":
+                return GIROPAY;
+            case "payto_bank_account":
+                return PAYTO_BANK_ACCOUNT;
             case "tamara":
                 return TAMARA;
-            case "card_visa":
-                return CARD_VISA;
+            case "payco":
+                return PAYCO;
+            case "ng_bank":
+                return NG_BANK;
+            case "ng_market":
+                return NG_MARKET;
+            case "payto_email":
+                return PAYTO_EMAIL;
             case "bacs_debit":
                 return BACS_DEBIT;
-            case "addi":
-                return ADDI;
-            case "acss_debit":
-                return ACSS_DEBIT;
-            case "claritypay":
-                return CLARITYPAY;
-            case "zip":
-                return ZIP;
+            case "touch_n_go":
+                return TOUCH_N_GO;
+            case "au_bank_transfer":
+                return AU_BANK_TRANSFER;
             case "card_installments_six":
                 return CARD_INSTALLMENTS_SIX;
-            case "card_installments_three":
-                return CARD_INSTALLMENTS_THREE;
-            case "klarna_pay_now":
-                return KLARNA_PAY_NOW;
-            case "wechat_pay":
-                return WECHAT_PAY;
-            case "pay_by_bank":
-                return PAY_BY_BANK;
+            case "swish":
+                return SWISH;
+            case "ng_card":
+                return NG_CARD;
             case "venmo":
                 return VENMO;
+            case "payto_phone":
+                return PAYTO_PHONE;
+            case "qris":
+                return QRIS;
             case "splitit":
                 return SPLITIT;
             case "sezzle":
                 return SEZZLE;
-            case "alma_3x":
-                return ALMA3X;
-            case "au_becs_debit":
-                return AU_BECS_DEBIT;
-            case "scalapay":
-                return SCALAPAY;
-            case "tabby":
-                return TABBY;
-            case "oney_3x":
-                return ONEY3X;
-            case "card_american_express":
-                return CARD_AMERICAN_EXPRESS;
             case "oney":
                 return ONEY;
-            case "klarna":
-                return KLARNA;
-            case "paypal":
-                return PAYPAL;
-            case "link":
-                return LINK;
+            case "konbini":
+                return KONBINI;
+            case "afterpay_clearpay":
+                return AFTERPAY_CLEARPAY;
+            case "pago_efectivo":
+                return PAGO_EFECTIVO;
+            case "sunbit":
+                return SUNBIT;
+            case "alma_4x":
+                return ALMA4X;
+            case "affirm":
+                return AFFIRM;
+            case "ca_bank_transfer":
+                return CA_BANK_TRANSFER;
+            case "modo":
+                return MODO;
+            case "ng_bank_transfer":
+                return NG_BANK_TRANSFER;
+            case "p24":
+                return P24;
+            case "multibanco":
+                return MULTIBANCO;
+            case "paypay":
+                return PAYPAY;
+            case "crypto":
+                return CRYPTO;
+            case "twint":
+                return TWINT;
+            case "claritypay":
+                return CLARITYPAY;
+            case "id_bank_transfer":
+                return ID_BANK_TRANSFER;
+            case "shop_pay":
+                return SHOP_PAY;
+            case "us_bank_transfer":
+                return US_BANK_TRANSFER;
+            case "mercado_pago_mx":
+                return MERCADO_PAGO_MX;
+            case "naver_pay":
+                return NAVER_PAY;
+            case "au_becs_debit":
+                return AU_BECS_DEBIT;
+            case "mercado_pago":
+                return MERCADO_PAGO;
+            case "oxxo":
+                return OXXO;
+            case "revolut_pay":
+                return REVOLUT_PAY;
+            case "scalapay":
+                return SCALAPAY;
+            case "bancontact":
+                return BANCONTACT;
+            case "tabby":
+                return TABBY;
+            case "gopay":
+                return GOPAY;
+            case "shopeepay":
+                return SHOPEEPAY;
             case "kueski":
                 return KUESKI;
-            case "capchase_pay":
-                return CAPCHASE_PAY;
+            case "bank_wire":
+                return BANK_WIRE;
+            case "blik":
+                return BLIK;
+            case "mondu":
+                return MONDU;
+            case "upi":
+                return UPI;
+            case "pix_automatico":
+                return PIX_AUTOMATICO;
+            case "ng_wallet":
+                return NG_WALLET;
+            case "card_installments_twelve":
+                return CARD_INSTALLMENTS_TWELVE;
+            case "pse":
+                return PSE;
+            case "duitnow_qr":
+                return DUITNOW_QR;
+            case "payto":
+                return PAYTO;
+            case "alma":
+                return ALMA;
+            case "bizum":
+                return BIZUM;
+            case "rechnung":
+                return RECHNUNG;
+            case "netbanking":
+                return NETBANKING;
+            case "mobilepay":
+                return MOBILEPAY;
+            case "m_pesa":
+                return M_PESA;
+            case "vipps":
+                return VIPPS;
+            case "webpay":
+                return WEBPAY;
+            case "boleto":
+                return BOLETO;
+            case "mb_way":
+                return MB_WAY;
+            case "billie":
+                return BILLIE;
+            case "kriya":
+                return KRIYA;
+            case "card_discover_global_network":
+                return CARD_DISCOVER_GLOBAL_NETWORK;
+            case "samsung_pay":
+                return SAMSUNG_PAY;
+            case "card_visa":
+                return CARD_VISA;
+            case "international_bank_wire":
+                return INTERNATIONAL_BANK_WIRE;
+            case "nupay":
+                return NUPAY;
+            case "addi":
+                return ADDI;
+            case "acss_debit":
+                return ACSS_DEBIT;
+            case "paynow":
+                return PAYNOW;
+            case "kr_card":
+                return KR_CARD;
+            case "klarna_pay_now":
+                return KLARNA_PAY_NOW;
+            case "interac":
+                return INTERAC;
+            case "bre_b":
+                return BRE_B;
+            case "mercado_pago_ar":
+                return MERCADO_PAGO_AR;
+            case "pay_by_bank":
+                return PAY_BY_BANK;
+            case "nequi":
+                return NEQUI;
+            case "alma_3x":
+                return ALMA3X;
+            case "satispay":
+                return SATISPAY;
+            case "card_american_express":
+                return CARD_AMERICAN_EXPRESS;
+            case "promptpay":
+                return PROMPTPAY;
+            case "fpx":
+                return FPX;
+            case "klarna":
+                return KLARNA;
+            case "link":
+                return LINK;
+            case "gcash":
+                return GCASH;
+            case "eu_bank_transfer":
+                return EU_BANK_TRANSFER;
             default:
                 return new AccountPaymentControlsRestrictedPaymentMethodsItem(Value.UNKNOWN, value);
         }
@@ -390,47 +1007,51 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
 
         CARD_DISCOVER_GLOBAL_NETWORK,
 
+        ACSS_DEBIT,
+
         ADDI,
 
         AFFIRM,
 
         AFTERPAY_CLEARPAY,
 
+        ALIPAY,
+
+        ALIPAYHK,
+
         ALMA,
+
+        ALMA3X,
+
+        ALMA4X,
+
+        AMAZON_PAY,
+
+        AU_BANK_TRANSFER,
+
+        AU_BECS_DEBIT,
+
+        BACS_DEBIT,
+
+        BANCOLOMBIA,
+
+        BANCONTACT,
+
+        BANK_WIRE,
 
         BILLIE,
 
+        BIZUM,
+
+        BLIK,
+
+        BOLETO,
+
+        BRE_B,
+
+        CA_BANK_TRANSFER,
+
         CAPCHASE_PAY,
-
-        CLARITYPAY,
-
-        FLEX_PAY,
-
-        KLARNA,
-
-        KRIYA,
-
-        KUESKI,
-
-        MONDU,
-
-        ONEY,
-
-        SCALAPAY,
-
-        SEQURA,
-
-        SEZZLE,
-
-        SPLITIT,
-
-        SUNBIT,
-
-        TABBY,
-
-        TAMARA,
-
-        ZIP,
 
         CARD_INSTALLMENTS_THREE,
 
@@ -438,41 +1059,213 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
 
         CARD_INSTALLMENTS_TWELVE,
 
+        CASHAPP,
+
+        CLARITYPAY,
+
+        COINBASE,
+
+        CRYPTO,
+
+        CRYPTO_SUBSCRIPTION,
+
+        DUITNOW_QR,
+
+        EFECTY,
+
+        EPS,
+
+        EU_BANK_TRANSFER,
+
+        FPX,
+
+        FLEX_PAY,
+
+        GB_BANK_TRANSFER,
+
+        GCASH,
+
+        GIROPAY,
+
+        GOPAY,
+
+        GRABPAY,
+
+        ID_BANK_TRANSFER,
+
+        IDEAL,
+
+        INTERAC,
+
+        INTERNATIONAL_BANK_WIRE,
+
+        KAKAO_PAY,
+
+        KLARNA,
+
+        KLARNA_PAY_LATER,
+
+        KLARNA_PAY_NOW,
+
+        KONBINI,
+
+        KR_CARD,
+
+        KR_MARKET,
+
+        KRIYA,
+
+        KUESKI,
+
+        LINK,
+
+        MB_WAY,
+
+        M_PESA,
+
+        MERCADO_PAGO,
+
+        MERCADO_PAGO_AR,
+
+        MERCADO_PAGO_MX,
+
+        MOBILEPAY,
+
+        MODO,
+
+        MONDU,
+
+        MULTIBANCO,
+
+        NAVER_PAY,
+
+        NEQUI,
+
+        NETBANKING,
+
+        NG_BANK,
+
+        NG_BANK_TRANSFER,
+
+        NG_CARD,
+
+        NG_MARKET,
+
+        NG_USSD,
+
+        NG_WALLET,
+
+        NUPAY,
+
+        NZ_BANK_ACCOUNT,
+
+        ONEY,
+
         ONEY3X,
 
         ONEY4X,
 
-        ALMA3X,
+        OPAY,
 
-        ALMA4X,
+        OXXO,
 
-        KLARNA_PAY_NOW,
+        P24,
 
-        US_BANK_ACCOUNT,
+        PAGO_EFECTIVO,
 
-        SEPA_DEBIT,
-
-        BACS_DEBIT,
-
-        AU_BECS_DEBIT,
-
-        ACSS_DEBIT,
+        PSE,
 
         PAY_BY_BANK,
 
-        PAYTO,
+        PAYCO,
+
+        PAYNOW,
 
         PAYPAL,
 
-        CASHAPP,
+        PAYPAY,
+
+        PAYTO,
+
+        PAYTO_EMAIL,
+
+        PAYTO_PHONE,
+
+        PAYTO_BANK_ACCOUNT,
+
+        PIX,
+
+        PIX_AUTOMATICO,
+
+        PROMPTPAY,
+
+        QRIS,
+
+        RAPIPAGO,
+
+        RECHNUNG,
+
+        REVOLUT_PAY,
+
+        SAMSUNG_PAY,
+
+        SATISPAY,
+
+        SCALAPAY,
+
+        SENCILLITO,
+
+        SEPA_DEBIT,
+
+        SEQURA,
+
+        SERVIPAG,
+
+        SEZZLE,
+
+        SHOP_PAY,
+
+        SHOPEEPAY,
+
+        SOFORT,
+
+        SOUTH_KOREA_MARKET,
+
+        SPEI,
+
+        SPLITIT,
+
+        SUNBIT,
+
+        SWISH,
+
+        TABBY,
+
+        TAMARA,
+
+        TOUCH_N_GO,
+
+        TWINT,
+
+        UPI,
+
+        US_BANK_ACCOUNT,
+
+        US_BANK_TRANSFER,
 
         VENMO,
 
-        AMAZON_PAY,
+        VIPPS,
 
-        LINK,
+        WEBPAY,
 
         WECHAT_PAY,
+
+        WERO,
+
+        YAPE,
+
+        ZIP,
 
         UNKNOWN
     }
@@ -486,47 +1279,51 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
 
         T visitCardDiscoverGlobalNetwork();
 
+        T visitAcssDebit();
+
         T visitAddi();
 
         T visitAffirm();
 
         T visitAfterpayClearpay();
 
+        T visitAlipay();
+
+        T visitAlipayhk();
+
         T visitAlma();
+
+        T visitAlma3X();
+
+        T visitAlma4X();
+
+        T visitAmazonPay();
+
+        T visitAuBankTransfer();
+
+        T visitAuBecsDebit();
+
+        T visitBacsDebit();
+
+        T visitBancolombia();
+
+        T visitBancontact();
+
+        T visitBankWire();
 
         T visitBillie();
 
+        T visitBizum();
+
+        T visitBlik();
+
+        T visitBoleto();
+
+        T visitBreB();
+
+        T visitCaBankTransfer();
+
         T visitCapchasePay();
-
-        T visitClaritypay();
-
-        T visitFlexPay();
-
-        T visitKlarna();
-
-        T visitKriya();
-
-        T visitKueski();
-
-        T visitMondu();
-
-        T visitOney();
-
-        T visitScalapay();
-
-        T visitSequra();
-
-        T visitSezzle();
-
-        T visitSplitit();
-
-        T visitSunbit();
-
-        T visitTabby();
-
-        T visitTamara();
-
-        T visitZip();
 
         T visitCardInstallmentsThree();
 
@@ -534,41 +1331,213 @@ public final class AccountPaymentControlsRestrictedPaymentMethodsItem {
 
         T visitCardInstallmentsTwelve();
 
+        T visitCashapp();
+
+        T visitClaritypay();
+
+        T visitCoinbase();
+
+        T visitCrypto();
+
+        T visitCryptoSubscription();
+
+        T visitDuitnowQr();
+
+        T visitEfecty();
+
+        T visitEps();
+
+        T visitEuBankTransfer();
+
+        T visitFpx();
+
+        T visitFlexPay();
+
+        T visitGbBankTransfer();
+
+        T visitGcash();
+
+        T visitGiropay();
+
+        T visitGopay();
+
+        T visitGrabpay();
+
+        T visitIdBankTransfer();
+
+        T visitIdeal();
+
+        T visitInterac();
+
+        T visitInternationalBankWire();
+
+        T visitKakaoPay();
+
+        T visitKlarna();
+
+        T visitKlarnaPayLater();
+
+        T visitKlarnaPayNow();
+
+        T visitKonbini();
+
+        T visitKrCard();
+
+        T visitKrMarket();
+
+        T visitKriya();
+
+        T visitKueski();
+
+        T visitLink();
+
+        T visitMbWay();
+
+        T visitMPesa();
+
+        T visitMercadoPago();
+
+        T visitMercadoPagoAr();
+
+        T visitMercadoPagoMx();
+
+        T visitMobilepay();
+
+        T visitModo();
+
+        T visitMondu();
+
+        T visitMultibanco();
+
+        T visitNaverPay();
+
+        T visitNequi();
+
+        T visitNetbanking();
+
+        T visitNgBank();
+
+        T visitNgBankTransfer();
+
+        T visitNgCard();
+
+        T visitNgMarket();
+
+        T visitNgUssd();
+
+        T visitNgWallet();
+
+        T visitNupay();
+
+        T visitNzBankAccount();
+
+        T visitOney();
+
         T visitOney3X();
 
         T visitOney4X();
 
-        T visitAlma3X();
+        T visitOpay();
 
-        T visitAlma4X();
+        T visitOxxo();
 
-        T visitKlarnaPayNow();
+        T visitP24();
 
-        T visitUsBankAccount();
+        T visitPagoEfectivo();
 
-        T visitSepaDebit();
-
-        T visitBacsDebit();
-
-        T visitAuBecsDebit();
-
-        T visitAcssDebit();
+        T visitPse();
 
         T visitPayByBank();
 
-        T visitPayto();
+        T visitPayco();
+
+        T visitPaynow();
 
         T visitPaypal();
 
-        T visitCashapp();
+        T visitPaypay();
+
+        T visitPayto();
+
+        T visitPaytoEmail();
+
+        T visitPaytoPhone();
+
+        T visitPaytoBankAccount();
+
+        T visitPix();
+
+        T visitPixAutomatico();
+
+        T visitPromptpay();
+
+        T visitQris();
+
+        T visitRapipago();
+
+        T visitRechnung();
+
+        T visitRevolutPay();
+
+        T visitSamsungPay();
+
+        T visitSatispay();
+
+        T visitScalapay();
+
+        T visitSencillito();
+
+        T visitSepaDebit();
+
+        T visitSequra();
+
+        T visitServipag();
+
+        T visitSezzle();
+
+        T visitShopPay();
+
+        T visitShopeepay();
+
+        T visitSofort();
+
+        T visitSouthKoreaMarket();
+
+        T visitSpei();
+
+        T visitSplitit();
+
+        T visitSunbit();
+
+        T visitSwish();
+
+        T visitTabby();
+
+        T visitTamara();
+
+        T visitTouchNGo();
+
+        T visitTwint();
+
+        T visitUpi();
+
+        T visitUsBankAccount();
+
+        T visitUsBankTransfer();
 
         T visitVenmo();
 
-        T visitAmazonPay();
+        T visitVipps();
 
-        T visitLink();
+        T visitWebpay();
 
         T visitWechatPay();
+
+        T visitWero();
+
+        T visitYape();
+
+        T visitZip();
 
         T visitUnknown(String unknownType);
     }
