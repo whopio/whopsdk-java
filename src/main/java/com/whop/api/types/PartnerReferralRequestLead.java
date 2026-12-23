@@ -32,6 +32,8 @@ public final class PartnerReferralRequestLead {
 
     private final Optional<IndustryTypeReference> industryType;
 
+    private final Optional<ChatMessage> lastMessage;
+
     private final Optional<String> migratingFrom;
 
     private final UserSummary owner;
@@ -54,6 +56,7 @@ public final class PartnerReferralRequestLead {
             Optional<String> businessType,
             Optional<String> country,
             Optional<IndustryTypeReference> industryType,
+            Optional<ChatMessage> lastMessage,
             Optional<String> migratingFrom,
             UserSummary owner,
             Optional<String> ownerEmail,
@@ -66,6 +69,7 @@ public final class PartnerReferralRequestLead {
         this.businessType = businessType;
         this.country = country;
         this.industryType = industryType;
+        this.lastMessage = lastMessage;
         this.migratingFrom = migratingFrom;
         this.owner = owner;
         this.ownerEmail = ownerEmail;
@@ -108,6 +112,17 @@ public final class PartnerReferralRequestLead {
             return Optional.empty();
         }
         return industryType;
+    }
+
+    /**
+     * @return Newest message between the partner and the business owner since the partner received the lead. Present when <code>include_last_message</code> is <code>true</code>. <code>null</code> when neither has written since then, or when the caller cannot read the chat.
+     */
+    @JsonIgnore
+    public Optional<ChatMessage> getLastMessage() {
+        if (lastMessage == null) {
+            return Optional.empty();
+        }
+        return lastMessage;
     }
 
     /**
@@ -205,6 +220,12 @@ public final class PartnerReferralRequestLead {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("last_message")
+    private Optional<ChatMessage> _getLastMessage() {
+        return lastMessage;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("migrating_from")
     private Optional<String> _getMigratingFrom() {
         return migratingFrom;
@@ -249,6 +270,7 @@ public final class PartnerReferralRequestLead {
         return businessType.equals(other.businessType)
                 && country.equals(other.country)
                 && industryType.equals(other.industryType)
+                && lastMessage.equals(other.lastMessage)
                 && migratingFrom.equals(other.migratingFrom)
                 && owner.equals(other.owner)
                 && ownerEmail.equals(other.ownerEmail)
@@ -265,6 +287,7 @@ public final class PartnerReferralRequestLead {
                 this.businessType,
                 this.country,
                 this.industryType,
+                this.lastMessage,
                 this.migratingFrom,
                 this.owner,
                 this.ownerEmail,
@@ -333,6 +356,15 @@ public final class PartnerReferralRequestLead {
         _FinalStage industryType(IndustryTypeReference industryType);
 
         _FinalStage industryType(Nullable<IndustryTypeReference> industryType);
+
+        /**
+         * <p>Newest message between the partner and the business owner since the partner received the lead. Present when <code>include_last_message</code> is <code>true</code>. <code>null</code> when neither has written since then, or when the caller cannot read the chat.</p>
+         */
+        _FinalStage lastMessage(Optional<ChatMessage> lastMessage);
+
+        _FinalStage lastMessage(ChatMessage lastMessage);
+
+        _FinalStage lastMessage(Nullable<ChatMessage> lastMessage);
 
         /**
          * <p>The platform the owner said they are moving from, such as <code>stripe</code>, or <code>none</code>. <code>null</code> when the form did not ask.</p>
@@ -404,6 +436,8 @@ public final class PartnerReferralRequestLead {
 
         private Optional<String> migratingFrom = Optional.empty();
 
+        private Optional<ChatMessage> lastMessage = Optional.empty();
+
         private Optional<IndustryTypeReference> industryType = Optional.empty();
 
         private Optional<String> country = Optional.empty();
@@ -419,6 +453,7 @@ public final class PartnerReferralRequestLead {
             businessType(other.getBusinessType());
             country(other.getCountry());
             industryType(other.getIndustryType());
+            lastMessage(other.getLastMessage());
             migratingFrom(other.getMigratingFrom());
             owner(other.getOwner());
             ownerEmail(other.getOwnerEmail());
@@ -657,6 +692,42 @@ public final class PartnerReferralRequestLead {
         }
 
         /**
+         * <p>Newest message between the partner and the business owner since the partner received the lead. Present when <code>include_last_message</code> is <code>true</code>. <code>null</code> when neither has written since then, or when the caller cannot read the chat.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage lastMessage(Nullable<ChatMessage> lastMessage) {
+            if (lastMessage.isNull()) {
+                this.lastMessage = null;
+            } else if (lastMessage.isEmpty()) {
+                this.lastMessage = Optional.empty();
+            } else {
+                this.lastMessage = Optional.of(lastMessage.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Newest message between the partner and the business owner since the partner received the lead. Present when <code>include_last_message</code> is <code>true</code>. <code>null</code> when neither has written since then, or when the caller cannot read the chat.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage lastMessage(ChatMessage lastMessage) {
+            this.lastMessage = Optional.ofNullable(lastMessage);
+            return this;
+        }
+
+        /**
+         * <p>Newest message between the partner and the business owner since the partner received the lead. Present when <code>include_last_message</code> is <code>true</code>. <code>null</code> when neither has written since then, or when the caller cannot read the chat.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "last_message", nulls = Nulls.SKIP)
+        public _FinalStage lastMessage(Optional<ChatMessage> lastMessage) {
+            this.lastMessage = lastMessage;
+            return this;
+        }
+
+        /**
          * <p>The industry type Whop classified the business into, the same one the account's <code>industry_type</code> names. <code>null</code> until the business is classified, or when no industry type fits.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -770,6 +841,7 @@ public final class PartnerReferralRequestLead {
                     businessType,
                     country,
                     industryType,
+                    lastMessage,
                     migratingFrom,
                     owner,
                     ownerEmail,
@@ -786,6 +858,7 @@ public final class PartnerReferralRequestLead {
             if (key.equalsIgnoreCase("business_type")
                     || key.equalsIgnoreCase("country")
                     || key.equalsIgnoreCase("industry_type")
+                    || key.equalsIgnoreCase("last_message")
                     || key.equalsIgnoreCase("migrating_from")
                     || key.equalsIgnoreCase("owner")
                     || key.equalsIgnoreCase("owner_email")

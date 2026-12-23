@@ -30888,6 +30888,14 @@ client.partnerReferralRequests().list(
 <dl>
 <dd>
 
+**includeLastMessage:** `Optional<Boolean>` — Whether to include `last_message` in the `lead` of each lead offer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **order:** `Optional<ListPartnerReferralRequestsRequestOrder>` — Field used to sort requests.
     
 </dd>

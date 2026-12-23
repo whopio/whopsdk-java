@@ -123,6 +123,13 @@ public class AsyncRawPartnerReferralRequestsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "personal", request.getPersonal().get(), false);
         }
+        if (request.getIncludeLastMessage().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl,
+                    "include_last_message",
+                    request.getIncludeLastMessage().get(),
+                    false);
+        }
         if (request.getOrder().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "order", request.getOrder().get(), false);

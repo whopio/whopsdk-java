@@ -42,6 +42,8 @@ public final class ListPartnerReferralRequestsRequest {
 
     private final Optional<Boolean> personal;
 
+    private final Optional<Boolean> includeLastMessage;
+
     private final Optional<ListPartnerReferralRequestsRequestOrder> order;
 
     private final Optional<ListPartnerReferralRequestsRequestDirection> direction;
@@ -66,6 +68,7 @@ public final class ListPartnerReferralRequestsRequest {
             Optional<String> authorizedUserId,
             Optional<String> memberId,
             Optional<Boolean> personal,
+            Optional<Boolean> includeLastMessage,
             Optional<ListPartnerReferralRequestsRequestOrder> order,
             Optional<ListPartnerReferralRequestsRequestDirection> direction,
             Optional<Integer> first,
@@ -82,6 +85,7 @@ public final class ListPartnerReferralRequestsRequest {
         this.authorizedUserId = authorizedUserId;
         this.memberId = memberId;
         this.personal = personal;
+        this.includeLastMessage = includeLastMessage;
         this.order = order;
         this.direction = direction;
         this.first = first;
@@ -164,6 +168,14 @@ public final class ListPartnerReferralRequestsRequest {
     }
 
     /**
+     * @return Whether to include <code>last_message</code> in the <code>lead</code> of each lead offer.
+     */
+    @JsonProperty("include_last_message")
+    public Optional<Boolean> getIncludeLastMessage() {
+        return includeLastMessage;
+    }
+
+    /**
      * @return Field used to sort requests.
      */
     @JsonProperty("order")
@@ -233,6 +245,7 @@ public final class ListPartnerReferralRequestsRequest {
                 && authorizedUserId.equals(other.authorizedUserId)
                 && memberId.equals(other.memberId)
                 && personal.equals(other.personal)
+                && includeLastMessage.equals(other.includeLastMessage)
                 && order.equals(other.order)
                 && direction.equals(other.direction)
                 && first.equals(other.first)
@@ -253,6 +266,7 @@ public final class ListPartnerReferralRequestsRequest {
                 this.authorizedUserId,
                 this.memberId,
                 this.personal,
+                this.includeLastMessage,
                 this.order,
                 this.direction,
                 this.first,
@@ -290,6 +304,8 @@ public final class ListPartnerReferralRequestsRequest {
 
         private Optional<Boolean> personal = Optional.empty();
 
+        private Optional<Boolean> includeLastMessage = Optional.empty();
+
         private Optional<ListPartnerReferralRequestsRequestOrder> order = Optional.empty();
 
         private Optional<ListPartnerReferralRequestsRequestDirection> direction = Optional.empty();
@@ -316,6 +332,7 @@ public final class ListPartnerReferralRequestsRequest {
             authorizedUserId(other.getAuthorizedUserId());
             memberId(other.getMemberId());
             personal(other.getPersonal());
+            includeLastMessage(other.getIncludeLastMessage());
             order(other.getOrder());
             direction(other.getDirection());
             first(other.getFirst());
@@ -452,6 +469,20 @@ public final class ListPartnerReferralRequestsRequest {
         }
 
         /**
+         * <p>Whether to include <code>last_message</code> in the <code>lead</code> of each lead offer.</p>
+         */
+        @JsonSetter(value = "include_last_message", nulls = Nulls.SKIP)
+        public Builder includeLastMessage(Optional<Boolean> includeLastMessage) {
+            this.includeLastMessage = includeLastMessage;
+            return this;
+        }
+
+        public Builder includeLastMessage(Boolean includeLastMessage) {
+            this.includeLastMessage = Optional.ofNullable(includeLastMessage);
+            return this;
+        }
+
+        /**
          * <p>Field used to sort requests.</p>
          */
         @JsonSetter(value = "order", nulls = Nulls.SKIP)
@@ -546,6 +577,7 @@ public final class ListPartnerReferralRequestsRequest {
                     authorizedUserId,
                     memberId,
                     personal,
+                    includeLastMessage,
                     order,
                     direction,
                     first,
@@ -566,6 +598,7 @@ public final class ListPartnerReferralRequestsRequest {
                     || key.equalsIgnoreCase("authorized_user_id")
                     || key.equalsIgnoreCase("member_id")
                     || key.equalsIgnoreCase("personal")
+                    || key.equalsIgnoreCase("include_last_message")
                     || key.equalsIgnoreCase("order")
                     || key.equalsIgnoreCase("direction")
                     || key.equalsIgnoreCase("first")
