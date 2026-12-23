@@ -18,6 +18,9 @@ public final class PermissionAction {
     public static final PermissionAction DEVELOPER_MANAGE_OIDC_TRUST =
             new PermissionAction(Value.DEVELOPER_MANAGE_OIDC_TRUST, "developer:manage_oidc_trust");
 
+    public static final PermissionAction MEMBER_TEAM_NAME_UPDATE =
+            new PermissionAction(Value.MEMBER_TEAM_NAME_UPDATE, "member:team_name:update");
+
     public static final PermissionAction MEMBER_STATS_EXPORT =
             new PermissionAction(Value.MEMBER_STATS_EXPORT, "member:stats:export");
 
@@ -255,6 +258,9 @@ public final class PermissionAction {
     public static final PermissionAction MEMBER_PHONE_READ =
             new PermissionAction(Value.MEMBER_PHONE_READ, "member:phone:read");
 
+    public static final PermissionAction MEMBER_ROLE_UPDATE =
+            new PermissionAction(Value.MEMBER_ROLE_UPDATE, "member:role:update");
+
     public static final PermissionAction DOMAIN_MANAGE = new PermissionAction(Value.DOMAIN_MANAGE, "domain:manage");
 
     public static final PermissionAction FORUM_POST_CREATE =
@@ -479,6 +485,9 @@ public final class PermissionAction {
     public static final PermissionAction AIRDROP_LINK_BASIC_READ =
             new PermissionAction(Value.AIRDROP_LINK_BASIC_READ, "airdrop_link:basic:read");
 
+    public static final PermissionAction MEMBER_REPORTS_TO_UPDATE =
+            new PermissionAction(Value.MEMBER_REPORTS_TO_UPDATE, "member:reports_to:update");
+
     public static final PermissionAction CHECKOUT_CONFIGURATION_BASIC_READ =
             new PermissionAction(Value.CHECKOUT_CONFIGURATION_BASIC_READ, "checkout_configuration:basic:read");
 
@@ -691,6 +700,9 @@ public final class PermissionAction {
     public static final PermissionAction AD_CAMPAIGN_STATS_READ =
             new PermissionAction(Value.AD_CAMPAIGN_STATS_READ, "ad_campaign:stats:read");
 
+    public static final PermissionAction AUTHORIZED_ROLE_MANAGE =
+            new PermissionAction(Value.AUTHORIZED_ROLE_MANAGE, "authorized_role:manage");
+
     public static final PermissionAction CALENDAR_EVENT_CREATE =
             new PermissionAction(Value.CALENDAR_EVENT_CREATE, "calendar_event:create");
 
@@ -795,6 +807,9 @@ public final class PermissionAction {
 
     public static final PermissionAction AUTHORIZED_USER_CREATE =
             new PermissionAction(Value.AUTHORIZED_USER_CREATE, "authorized_user:create");
+
+    public static final PermissionAction MEMBER_PAYOUT_SHARE_UPDATE =
+            new PermissionAction(Value.MEMBER_PAYOUT_SHARE_UPDATE, "member:payout_share:update");
 
     public static final PermissionAction CHECKOUT_REQUEST_BASIC_READ =
             new PermissionAction(Value.CHECKOUT_REQUEST_BASIC_READ, "checkout_request:basic:read");
@@ -946,6 +961,8 @@ public final class PermissionAction {
                 return visitor.visitCompanyTokenTransactionRead();
             case DEVELOPER_MANAGE_OIDC_TRUST:
                 return visitor.visitDeveloperManageOidcTrust();
+            case MEMBER_TEAM_NAME_UPDATE:
+                return visitor.visitMemberTeamNameUpdate();
             case MEMBER_STATS_EXPORT:
                 return visitor.visitMemberStatsExport();
             case LIVESTREAM_MODERATE:
@@ -1114,6 +1131,8 @@ public final class PermissionAction {
                 return visitor.visitPartnerBasicRead();
             case MEMBER_PHONE_READ:
                 return visitor.visitMemberPhoneRead();
+            case MEMBER_ROLE_UPDATE:
+                return visitor.visitMemberRoleUpdate();
             case DOMAIN_MANAGE:
                 return visitor.visitDomainManage();
             case FORUM_POST_CREATE:
@@ -1272,6 +1291,8 @@ public final class PermissionAction {
                 return visitor.visitPayoutCreateDestination();
             case AIRDROP_LINK_BASIC_READ:
                 return visitor.visitAirdropLinkBasicRead();
+            case MEMBER_REPORTS_TO_UPDATE:
+                return visitor.visitMemberReportsToUpdate();
             case CHECKOUT_CONFIGURATION_BASIC_READ:
                 return visitor.visitCheckoutConfigurationBasicRead();
             case AD_CAMPAIGN_CONVERSION_CREATE:
@@ -1420,6 +1441,8 @@ public final class PermissionAction {
                 return visitor.visitPaymentManage();
             case AD_CAMPAIGN_STATS_READ:
                 return visitor.visitAdCampaignStatsRead();
+            case AUTHORIZED_ROLE_MANAGE:
+                return visitor.visitAuthorizedRoleManage();
             case CALENDAR_EVENT_CREATE:
                 return visitor.visitCalendarEventCreate();
             case PAYOUT_DESTINATION_READ:
@@ -1492,6 +1515,8 @@ public final class PermissionAction {
                 return visitor.visitAuthorizedRoleUpdate();
             case AUTHORIZED_USER_CREATE:
                 return visitor.visitAuthorizedUserCreate();
+            case MEMBER_PAYOUT_SHARE_UPDATE:
+                return visitor.visitMemberPayoutShareUpdate();
             case CHECKOUT_REQUEST_BASIC_READ:
                 return visitor.visitCheckoutRequestBasicRead();
             case AIRDROP_LINK_MANAGE:
@@ -1585,6 +1610,8 @@ public final class PermissionAction {
                 return COMPANY_TOKEN_TRANSACTION_READ;
             case "developer:manage_oidc_trust":
                 return DEVELOPER_MANAGE_OIDC_TRUST;
+            case "member:team_name:update":
+                return MEMBER_TEAM_NAME_UPDATE;
             case "member:stats:export":
                 return MEMBER_STATS_EXPORT;
             case "livestream:moderate":
@@ -1753,6 +1780,8 @@ public final class PermissionAction {
                 return PARTNER_BASIC_READ;
             case "member:phone:read":
                 return MEMBER_PHONE_READ;
+            case "member:role:update":
+                return MEMBER_ROLE_UPDATE;
             case "domain:manage":
                 return DOMAIN_MANAGE;
             case "forum:post:create":
@@ -1911,6 +1940,8 @@ public final class PermissionAction {
                 return PAYOUT_CREATE_DESTINATION;
             case "airdrop_link:basic:read":
                 return AIRDROP_LINK_BASIC_READ;
+            case "member:reports_to:update":
+                return MEMBER_REPORTS_TO_UPDATE;
             case "checkout_configuration:basic:read":
                 return CHECKOUT_CONFIGURATION_BASIC_READ;
             case "ad_campaign:conversion:create":
@@ -2059,6 +2090,8 @@ public final class PermissionAction {
                 return PAYMENT_MANAGE;
             case "ad_campaign:stats:read":
                 return AD_CAMPAIGN_STATS_READ;
+            case "authorized_role:manage":
+                return AUTHORIZED_ROLE_MANAGE;
             case "calendar_event:create":
                 return CALENDAR_EVENT_CREATE;
             case "payout:destination:read":
@@ -2131,6 +2164,8 @@ public final class PermissionAction {
                 return AUTHORIZED_ROLE_UPDATE;
             case "authorized_user:create":
                 return AUTHORIZED_USER_CREATE;
+            case "member:payout_share:update":
+                return MEMBER_PAYOUT_SHARE_UPDATE;
             case "checkout_request:basic:read":
                 return CHECKOUT_REQUEST_BASIC_READ;
             case "airdrop_link:manage":
@@ -2298,6 +2333,8 @@ public final class PermissionAction {
         AUTHORIZED_ROLE_DELETE,
 
         AUTHORIZED_ROLE_DETACH,
+
+        AUTHORIZED_ROLE_MANAGE,
 
         AUTHORIZED_ROLE_UPDATE,
 
@@ -2557,13 +2594,21 @@ public final class PermissionAction {
 
         MEMBER_PAYMENT_METHODS_USE,
 
+        MEMBER_PAYOUT_SHARE_UPDATE,
+
         MEMBER_PHONE_READ,
 
         MEMBER_REPORTING_LINE_UPDATE,
 
+        MEMBER_REPORTS_TO_UPDATE,
+
+        MEMBER_ROLE_UPDATE,
+
         MEMBER_STATS_EXPORT,
 
         MEMBER_STATS_READ,
+
+        MEMBER_TEAM_NAME_UPDATE,
 
         MEMBERSHIP_CANCEL,
 
@@ -2933,6 +2978,8 @@ public final class PermissionAction {
 
         T visitAuthorizedRoleDetach();
 
+        T visitAuthorizedRoleManage();
+
         T visitAuthorizedRoleUpdate();
 
         T visitAuthorizedUserCreate();
@@ -3191,13 +3238,21 @@ public final class PermissionAction {
 
         T visitMemberPaymentMethodsUse();
 
+        T visitMemberPayoutShareUpdate();
+
         T visitMemberPhoneRead();
 
         T visitMemberReportingLineUpdate();
 
+        T visitMemberReportsToUpdate();
+
+        T visitMemberRoleUpdate();
+
         T visitMemberStatsExport();
 
         T visitMemberStatsRead();
+
+        T visitMemberTeamNameUpdate();
 
         T visitMembershipCancel();
 

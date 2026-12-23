@@ -21,6 +21,7 @@ import com.whop.api.resources.appinstallations.AsyncAppInstallationsClient;
 import com.whop.api.resources.apps.AsyncAppsClient;
 import com.whop.api.resources.articles.AsyncArticlesClient;
 import com.whop.api.resources.audiences.AsyncAudiencesClient;
+import com.whop.api.resources.authorizedroles.AsyncAuthorizedRolesClient;
 import com.whop.api.resources.authorizedusers.AsyncAuthorizedUsersClient;
 import com.whop.api.resources.automationenrollments.AsyncAutomationEnrollmentsClient;
 import com.whop.api.resources.automations.AsyncAutomationsClient;
@@ -144,6 +145,8 @@ public class AsyncWhopApiClient implements AutoCloseable {
     protected final Supplier<AsyncArticlesClient> articlesClient;
 
     protected final Supplier<AsyncAudiencesClient> audiencesClient;
+
+    protected final Supplier<AsyncAuthorizedRolesClient> authorizedRolesClient;
 
     protected final Supplier<AsyncAuthorizedUsersClient> authorizedUsersClient;
 
@@ -337,6 +340,7 @@ public class AsyncWhopApiClient implements AutoCloseable {
         this.appsClient = Suppliers.memoize(() -> new AsyncAppsClient(clientOptions));
         this.articlesClient = Suppliers.memoize(() -> new AsyncArticlesClient(clientOptions));
         this.audiencesClient = Suppliers.memoize(() -> new AsyncAudiencesClient(clientOptions));
+        this.authorizedRolesClient = Suppliers.memoize(() -> new AsyncAuthorizedRolesClient(clientOptions));
         this.authorizedUsersClient = Suppliers.memoize(() -> new AsyncAuthorizedUsersClient(clientOptions));
         this.automationEnrollmentsClient = Suppliers.memoize(() -> new AsyncAutomationEnrollmentsClient(clientOptions));
         this.automationStepsClient = Suppliers.memoize(() -> new AsyncAutomationStepsClient(clientOptions));
@@ -492,6 +496,10 @@ public class AsyncWhopApiClient implements AutoCloseable {
 
     public AsyncAudiencesClient audiences() {
         return this.audiencesClient.get();
+    }
+
+    public AsyncAuthorizedRolesClient authorizedRoles() {
+        return this.authorizedRolesClient.get();
     }
 
     public AsyncAuthorizedUsersClient authorizedUsers() {

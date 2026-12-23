@@ -41,6 +41,8 @@ public final class TeamMember {
 
     private final Optional<String> legalName;
 
+    private final Optional<Double> partnerOrgPayoutPercentage;
+
     private final Optional<TeamReports> reports;
 
     private final Optional<List<TeamMemberManager>> reportsToChain;
@@ -68,6 +70,7 @@ public final class TeamMember {
             boolean isAgent,
             boolean isPartner,
             Optional<String> legalName,
+            Optional<Double> partnerOrgPayoutPercentage,
             Optional<TeamReports> reports,
             Optional<List<TeamMemberManager>> reportsToChain,
             Optional<String> reportsToId,
@@ -85,6 +88,7 @@ public final class TeamMember {
         this.isAgent = isAgent;
         this.isPartner = isPartner;
         this.legalName = legalName;
+        this.partnerOrgPayoutPercentage = partnerOrgPayoutPercentage;
         this.reports = reports;
         this.reportsToChain = reportsToChain;
         this.reportsToId = reportsToId;
@@ -167,6 +171,17 @@ public final class TeamMember {
             return Optional.empty();
         }
         return legalName;
+    }
+
+    /**
+     * @return The member's share of the business's partner payouts, as a percent from 0 to 100. <code>null</code> until it is set, for invites, and for callers who cannot read shares. An OAuth token needs the <code>member:payout_share:update</code> scope.
+     */
+    @JsonIgnore
+    public Optional<Double> getPartnerOrgPayoutPercentage() {
+        if (partnerOrgPayoutPercentage == null) {
+            return Optional.empty();
+        }
+        return partnerOrgPayoutPercentage;
     }
 
     /**
@@ -264,6 +279,12 @@ public final class TeamMember {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("partner_org_payout_percentage")
+    private Optional<Double> _getPartnerOrgPayoutPercentage() {
+        return partnerOrgPayoutPercentage;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("reports")
     private Optional<TeamReports> _getReports() {
         return reports;
@@ -313,6 +334,7 @@ public final class TeamMember {
                 && isAgent == other.isAgent
                 && isPartner == other.isPartner
                 && legalName.equals(other.legalName)
+                && partnerOrgPayoutPercentage.equals(other.partnerOrgPayoutPercentage)
                 && reports.equals(other.reports)
                 && reportsToChain.equals(other.reportsToChain)
                 && reportsToId.equals(other.reportsToId)
@@ -334,6 +356,7 @@ public final class TeamMember {
                 this.isAgent,
                 this.isPartner,
                 this.legalName,
+                this.partnerOrgPayoutPercentage,
                 this.reports,
                 this.reportsToChain,
                 this.reportsToId,
@@ -446,6 +469,15 @@ public final class TeamMember {
         _FinalStage legalName(Nullable<String> legalName);
 
         /**
+         * <p>The member's share of the business's partner payouts, as a percent from 0 to 100. <code>null</code> until it is set, for invites, and for callers who cannot read shares. An OAuth token needs the <code>member:payout_share:update</code> scope.</p>
+         */
+        _FinalStage partnerOrgPayoutPercentage(Optional<Double> partnerOrgPayoutPercentage);
+
+        _FinalStage partnerOrgPayoutPercentage(Double partnerOrgPayoutPercentage);
+
+        _FinalStage partnerOrgPayoutPercentage(Nullable<Double> partnerOrgPayoutPercentage);
+
+        /**
          * <p>How many team members report to this member, directly and at every level. <code>null</code> for invites.</p>
          */
         _FinalStage reports(Optional<TeamReports> reports);
@@ -525,6 +557,8 @@ public final class TeamMember {
 
         private Optional<TeamReports> reports = Optional.empty();
 
+        private Optional<Double> partnerOrgPayoutPercentage = Optional.empty();
+
         private Optional<String> legalName = Optional.empty();
 
         private Optional<String> email = Optional.empty();
@@ -545,6 +579,7 @@ public final class TeamMember {
             isAgent(other.getIsAgent());
             isPartner(other.getIsPartner());
             legalName(other.getLegalName());
+            partnerOrgPayoutPercentage(other.getPartnerOrgPayoutPercentage());
             reports(other.getReports());
             reportsToChain(other.getReportsToChain());
             reportsToId(other.getReportsToId());
@@ -814,6 +849,42 @@ public final class TeamMember {
         }
 
         /**
+         * <p>The member's share of the business's partner payouts, as a percent from 0 to 100. <code>null</code> until it is set, for invites, and for callers who cannot read shares. An OAuth token needs the <code>member:payout_share:update</code> scope.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage partnerOrgPayoutPercentage(Nullable<Double> partnerOrgPayoutPercentage) {
+            if (partnerOrgPayoutPercentage.isNull()) {
+                this.partnerOrgPayoutPercentage = null;
+            } else if (partnerOrgPayoutPercentage.isEmpty()) {
+                this.partnerOrgPayoutPercentage = Optional.empty();
+            } else {
+                this.partnerOrgPayoutPercentage = Optional.of(partnerOrgPayoutPercentage.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The member's share of the business's partner payouts, as a percent from 0 to 100. <code>null</code> until it is set, for invites, and for callers who cannot read shares. An OAuth token needs the <code>member:payout_share:update</code> scope.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage partnerOrgPayoutPercentage(Double partnerOrgPayoutPercentage) {
+            this.partnerOrgPayoutPercentage = Optional.ofNullable(partnerOrgPayoutPercentage);
+            return this;
+        }
+
+        /**
+         * <p>The member's share of the business's partner payouts, as a percent from 0 to 100. <code>null</code> until it is set, for invites, and for callers who cannot read shares. An OAuth token needs the <code>member:payout_share:update</code> scope.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "partner_org_payout_percentage", nulls = Nulls.SKIP)
+        public _FinalStage partnerOrgPayoutPercentage(Optional<Double> partnerOrgPayoutPercentage) {
+            this.partnerOrgPayoutPercentage = partnerOrgPayoutPercentage;
+            return this;
+        }
+
+        /**
          * <p>The first and last name on the member's approved identity verification, set only when the member has no profile name. Returned to the account's own API key when listing or retrieving a partner account's team members. <code>null</code> when the member has a profile name or no approved verification, for invites, on write responses, and for other callers.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -932,6 +1003,7 @@ public final class TeamMember {
                     isAgent,
                     isPartner,
                     legalName,
+                    partnerOrgPayoutPercentage,
                     reports,
                     reportsToChain,
                     reportsToId,
@@ -953,6 +1025,7 @@ public final class TeamMember {
                     || key.equalsIgnoreCase("is_agent")
                     || key.equalsIgnoreCase("is_partner")
                     || key.equalsIgnoreCase("legal_name")
+                    || key.equalsIgnoreCase("partner_org_payout_percentage")
                     || key.equalsIgnoreCase("reports")
                     || key.equalsIgnoreCase("reports_to_chain")
                     || key.equalsIgnoreCase("reports_to_id")

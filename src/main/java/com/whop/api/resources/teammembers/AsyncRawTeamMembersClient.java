@@ -601,28 +601,28 @@ public class AsyncRawTeamMembersClient {
     }
 
     /**
-     * Changes a team member's system role. Requires a user session — account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role.
+     * Changes a team member's role, who they report to, their payout share, or the name of the team they lead. Account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role. An OAuth token needs the scope for each field it sends: <code>member:role:update</code>, <code>member:reports_to:update</code>, <code>member:payout_share:update</code> or <code>member:team_name:update</code>.
      */
     public CompletableFuture<WhopApiHttpResponse<TeamMember>> update(String id) {
         return update(id, UpdateTeamMembersRequest.builder().build());
     }
 
     /**
-     * Changes a team member's system role. Requires a user session — account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role.
+     * Changes a team member's role, who they report to, their payout share, or the name of the team they lead. Account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role. An OAuth token needs the scope for each field it sends: <code>member:role:update</code>, <code>member:reports_to:update</code>, <code>member:payout_share:update</code> or <code>member:team_name:update</code>.
      */
     public CompletableFuture<WhopApiHttpResponse<TeamMember>> update(String id, RequestOptions requestOptions) {
         return update(id, UpdateTeamMembersRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Changes a team member's system role. Requires a user session — account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role.
+     * Changes a team member's role, who they report to, their payout share, or the name of the team they lead. Account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role. An OAuth token needs the scope for each field it sends: <code>member:role:update</code>, <code>member:reports_to:update</code>, <code>member:payout_share:update</code> or <code>member:team_name:update</code>.
      */
     public CompletableFuture<WhopApiHttpResponse<TeamMember>> update(String id, UpdateTeamMembersRequest request) {
         return update(id, request, null);
     }
 
     /**
-     * Changes a team member's system role. Requires a user session — account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role.
+     * Changes a team member's role, who they report to, their payout share, or the name of the team they lead. Account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role. An OAuth token needs the scope for each field it sends: <code>member:role:update</code>, <code>member:reports_to:update</code>, <code>member:payout_share:update</code> or <code>member:team_name:update</code>.
      */
     public CompletableFuture<WhopApiHttpResponse<TeamMember>> update(
             String id, UpdateTeamMembersRequest request, RequestOptions requestOptions) {

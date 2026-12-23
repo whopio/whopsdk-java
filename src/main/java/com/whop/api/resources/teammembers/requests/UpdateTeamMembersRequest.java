@@ -5,12 +5,15 @@ package com.whop.api.resources.teammembers.requests;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.whop.api.core.Nullable;
+import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.teammembers.types.UpdateTeamMembersRequestRole;
 import java.util.HashMap;
@@ -21,22 +24,80 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = UpdateTeamMembersRequest.Builder.class)
 public final class UpdateTeamMembersRequest {
+    private final Optional<String> authorizedRoleId;
+
+    private final Optional<Double> partnerOrgPayoutPercentage;
+
+    private final Optional<String> reportsToId;
+
     private final Optional<UpdateTeamMembersRequestRole> role;
+
+    private final Optional<String> teamName;
 
     private final Map<String, Object> additionalProperties;
 
     private UpdateTeamMembersRequest(
-            Optional<UpdateTeamMembersRequestRole> role, Map<String, Object> additionalProperties) {
+            Optional<String> authorizedRoleId,
+            Optional<Double> partnerOrgPayoutPercentage,
+            Optional<String> reportsToId,
+            Optional<UpdateTeamMembersRequestRole> role,
+            Optional<String> teamName,
+            Map<String, Object> additionalProperties) {
+        this.authorizedRoleId = authorizedRoleId;
+        this.partnerOrgPayoutPercentage = partnerOrgPayoutPercentage;
+        this.reportsToId = reportsToId;
         this.role = role;
+        this.teamName = teamName;
         this.additionalProperties = additionalProperties;
     }
 
     /**
-     * @return The system role to grant. Custom roles cannot be granted through the API. The Partner role provides view-only access.
+     * @return The custom role to grant, prefixed <code>aurl_</code>. Mutually exclusive with <code>role</code>. The caller must be allowed to assign custom roles on the account. An OAuth token needs the <code>member:role:update</code> scope. Account API keys cannot send it.
+     */
+    @JsonProperty("authorized_role_id")
+    public Optional<String> getAuthorizedRoleId() {
+        return authorizedRoleId;
+    }
+
+    /**
+     * @return The member's share of the business's partner payouts, as a percent from 0 to 100. Cannot exceed the share of the member they report to or fall below any of their direct reports. A member with no manager can hold up to 100. May be sent without <code>role</code>. An OAuth token needs the <code>member:payout_share:update</code> scope. Account API keys cannot send it.
+     */
+    @JsonProperty("partner_org_payout_percentage")
+    public Optional<Double> getPartnerOrgPayoutPercentage() {
+        return partnerOrgPayoutPercentage;
+    }
+
+    /**
+     * @return The ID of the team member this member reports to, starting with <code>ausr_</code> or <code>mber_</code>. Treat it as opaque. The caller must be allowed to edit every reporting line on the account, or be above the member. An OAuth token needs the <code>member:reports_to:update</code> scope. Account API keys cannot send it. May be sent without <code>role</code>.
+     */
+    @JsonProperty("reports_to_id")
+    public Optional<String> getReportsToId() {
+        return reportsToId;
+    }
+
+    /**
+     * @return The system role to grant. Send <code>authorized_role_id</code> instead to grant a custom role. The Partner role provides view-only access. An OAuth token needs the <code>member:role:update</code> scope.
      */
     @JsonProperty("role")
     public Optional<UpdateTeamMembersRequestRole> getRole() {
         return role;
+    }
+
+    /**
+     * @return The name of the team this member leads, up to 64 characters. Blank or <code>null</code> removes it. The caller must be the account owner, the member, or above the member. May be sent without <code>role</code>. An OAuth token needs the <code>member:team_name:update</code> scope. Account API keys cannot send it.
+     */
+    @JsonIgnore
+    public Optional<String> getTeamName() {
+        if (teamName == null) {
+            return Optional.empty();
+        }
+        return teamName;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("team_name")
+    private Optional<String> _getTeamName() {
+        return teamName;
     }
 
     @java.lang.Override
@@ -51,12 +112,17 @@ public final class UpdateTeamMembersRequest {
     }
 
     private boolean equalTo(UpdateTeamMembersRequest other) {
-        return role.equals(other.role);
+        return authorizedRoleId.equals(other.authorizedRoleId)
+                && partnerOrgPayoutPercentage.equals(other.partnerOrgPayoutPercentage)
+                && reportsToId.equals(other.reportsToId)
+                && role.equals(other.role)
+                && teamName.equals(other.teamName);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.role);
+        return Objects.hash(
+                this.authorizedRoleId, this.partnerOrgPayoutPercentage, this.reportsToId, this.role, this.teamName);
     }
 
     @java.lang.Override
@@ -70,19 +136,73 @@ public final class UpdateTeamMembersRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<String> authorizedRoleId = Optional.empty();
+
+        private Optional<Double> partnerOrgPayoutPercentage = Optional.empty();
+
+        private Optional<String> reportsToId = Optional.empty();
+
         private Optional<UpdateTeamMembersRequestRole> role = Optional.empty();
+
+        private Optional<String> teamName = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         public Builder from(UpdateTeamMembersRequest other) {
+            authorizedRoleId(other.getAuthorizedRoleId());
+            partnerOrgPayoutPercentage(other.getPartnerOrgPayoutPercentage());
+            reportsToId(other.getReportsToId());
             role(other.getRole());
+            teamName(other.getTeamName());
             return this;
         }
 
         /**
-         * <p>The system role to grant. Custom roles cannot be granted through the API. The Partner role provides view-only access.</p>
+         * <p>The custom role to grant, prefixed <code>aurl_</code>. Mutually exclusive with <code>role</code>. The caller must be allowed to assign custom roles on the account. An OAuth token needs the <code>member:role:update</code> scope. Account API keys cannot send it.</p>
+         */
+        @JsonSetter(value = "authorized_role_id", nulls = Nulls.SKIP)
+        public Builder authorizedRoleId(Optional<String> authorizedRoleId) {
+            this.authorizedRoleId = authorizedRoleId;
+            return this;
+        }
+
+        public Builder authorizedRoleId(String authorizedRoleId) {
+            this.authorizedRoleId = Optional.ofNullable(authorizedRoleId);
+            return this;
+        }
+
+        /**
+         * <p>The member's share of the business's partner payouts, as a percent from 0 to 100. Cannot exceed the share of the member they report to or fall below any of their direct reports. A member with no manager can hold up to 100. May be sent without <code>role</code>. An OAuth token needs the <code>member:payout_share:update</code> scope. Account API keys cannot send it.</p>
+         */
+        @JsonSetter(value = "partner_org_payout_percentage", nulls = Nulls.SKIP)
+        public Builder partnerOrgPayoutPercentage(Optional<Double> partnerOrgPayoutPercentage) {
+            this.partnerOrgPayoutPercentage = partnerOrgPayoutPercentage;
+            return this;
+        }
+
+        public Builder partnerOrgPayoutPercentage(Double partnerOrgPayoutPercentage) {
+            this.partnerOrgPayoutPercentage = Optional.ofNullable(partnerOrgPayoutPercentage);
+            return this;
+        }
+
+        /**
+         * <p>The ID of the team member this member reports to, starting with <code>ausr_</code> or <code>mber_</code>. Treat it as opaque. The caller must be allowed to edit every reporting line on the account, or be above the member. An OAuth token needs the <code>member:reports_to:update</code> scope. Account API keys cannot send it. May be sent without <code>role</code>.</p>
+         */
+        @JsonSetter(value = "reports_to_id", nulls = Nulls.SKIP)
+        public Builder reportsToId(Optional<String> reportsToId) {
+            this.reportsToId = reportsToId;
+            return this;
+        }
+
+        public Builder reportsToId(String reportsToId) {
+            this.reportsToId = Optional.ofNullable(reportsToId);
+            return this;
+        }
+
+        /**
+         * <p>The system role to grant. Send <code>authorized_role_id</code> instead to grant a custom role. The Partner role provides view-only access. An OAuth token needs the <code>member:role:update</code> scope.</p>
          */
         @JsonSetter(value = "role", nulls = Nulls.SKIP)
         public Builder role(Optional<UpdateTeamMembersRequestRole> role) {
@@ -95,13 +215,43 @@ public final class UpdateTeamMembersRequest {
             return this;
         }
 
+        /**
+         * <p>The name of the team this member leads, up to 64 characters. Blank or <code>null</code> removes it. The caller must be the account owner, the member, or above the member. May be sent without <code>role</code>. An OAuth token needs the <code>member:team_name:update</code> scope. Account API keys cannot send it.</p>
+         */
+        @JsonSetter(value = "team_name", nulls = Nulls.SKIP)
+        public Builder teamName(Optional<String> teamName) {
+            this.teamName = teamName;
+            return this;
+        }
+
+        public Builder teamName(String teamName) {
+            this.teamName = Optional.ofNullable(teamName);
+            return this;
+        }
+
+        public Builder teamName(Nullable<String> teamName) {
+            if (teamName.isNull()) {
+                this.teamName = null;
+            } else if (teamName.isEmpty()) {
+                this.teamName = Optional.empty();
+            } else {
+                this.teamName = Optional.of(teamName.get());
+            }
+            return this;
+        }
+
         public UpdateTeamMembersRequest build() {
-            return new UpdateTeamMembersRequest(role, additionalProperties);
+            return new UpdateTeamMembersRequest(
+                    authorizedRoleId, partnerOrgPayoutPercentage, reportsToId, role, teamName, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("role")) {
+            if (key.equalsIgnoreCase("authorized_role_id")
+                    || key.equalsIgnoreCase("partner_org_payout_percentage")
+                    || key.equalsIgnoreCase("reports_to_id")
+                    || key.equalsIgnoreCase("role")
+                    || key.equalsIgnoreCase("team_name")) {
                 return;
             }
             this.additionalProperties.put(key, value);
