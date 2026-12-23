@@ -19,15 +19,19 @@ import com.whop.api.errors.BadRequestError;
 import com.whop.api.errors.ConflictError;
 import com.whop.api.errors.ForbiddenError;
 import com.whop.api.errors.NotFoundError;
+import com.whop.api.errors.ServiceUnavailableError;
 import com.whop.api.errors.UnauthorizedError;
 import com.whop.api.resources.cards.requests.CreateCardsRequest;
+import com.whop.api.resources.cards.requests.CreateSessionCardsRequest;
 import com.whop.api.resources.cards.requests.ListCardsRequest;
 import com.whop.api.resources.cards.requests.RetrieveCardsRequest;
 import com.whop.api.resources.cards.requests.UpdateCardsRequest;
 import com.whop.api.resources.cards.types.CreateCardsResponse;
+import com.whop.api.resources.cards.types.CreateSessionCardsResponse;
 import com.whop.api.resources.cards.types.ListCardsResponse;
 import com.whop.api.resources.cards.types.RetrieveCardsResponse;
 import com.whop.api.resources.cards.types.UpdateCardsResponse;
+import com.whop.api.types.V1ErrorResponse;
 import java.io.IOException;
 import okhttp3.Headers;
 import okhttp3.HttpUrl;
@@ -240,28 +244,28 @@ public class RawCardsClient {
     }
 
     /**
-     * Retrieves a single card, including its <code>secrets</code> (card number, CVC, and PIN), which List Cards does not return.
+     * Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
      */
     public WhopApiHttpResponse<RetrieveCardsResponse> retrieve(String id) {
         return retrieve(id, RetrieveCardsRequest.builder().build());
     }
 
     /**
-     * Retrieves a single card, including its <code>secrets</code> (card number, CVC, and PIN), which List Cards does not return.
+     * Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
      */
     public WhopApiHttpResponse<RetrieveCardsResponse> retrieve(String id, RequestOptions requestOptions) {
         return retrieve(id, RetrieveCardsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Retrieves a single card, including its <code>secrets</code> (card number, CVC, and PIN), which List Cards does not return.
+     * Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
      */
     public WhopApiHttpResponse<RetrieveCardsResponse> retrieve(String id, RetrieveCardsRequest request) {
         return retrieve(id, request, null);
     }
 
     /**
-     * Retrieves a single card, including its <code>secrets</code> (card number, CVC, and PIN), which List Cards does not return.
+     * Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
      */
     public WhopApiHttpResponse<RetrieveCardsResponse> retrieve(
             String id, RetrieveCardsRequest request, RequestOptions requestOptions) {
@@ -411,6 +415,97 @@ public class RawCardsClient {
                     case 409:
                         throw new ConflictError(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                }
+            } catch (JsonProcessingException ignored) {
+                // unable to map error response, throwing generic error
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new WhopApiApiException(
+                    "Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new WhopApiException("Network error executing HTTP request", e);
+        }
+    }
+
+    /**
+     * Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.
+     */
+    public WhopApiHttpResponse<CreateSessionCardsResponse> createSession(String id, CreateSessionCardsRequest request) {
+        return createSession(id, request, null);
+    }
+
+    /**
+     * Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.
+     */
+    public WhopApiHttpResponse<CreateSessionCardsResponse> createSession(
+            String id, CreateSessionCardsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("cards")
+                .addPathSegment(PathSegments.validate(id))
+                .addPathSegments("session");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(BodyProperties.merge(
+                            request, requestOptions != null ? requestOptions.getBodyProperties() : null)),
+                    MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new WhopApiHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CreateSessionCardsResponse.class),
+                        response);
+            }
+            try {
+                switch (response.code()) {
+                    case 400:
+                        throw new BadRequestError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 403:
+                        throw new ForbiddenError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 404:
+                        throw new NotFoundError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 409:
+                        throw new ConflictError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
+                    case 503:
+                        throw new ServiceUnavailableError(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, V1ErrorResponse.class),
+                                response);
                 }
             } catch (JsonProcessingException ignored) {
                 // unable to map error response, throwing generic error

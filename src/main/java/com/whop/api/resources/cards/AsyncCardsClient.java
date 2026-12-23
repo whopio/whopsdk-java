@@ -7,10 +7,12 @@ import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.resources.cards.requests.CreateCardsRequest;
+import com.whop.api.resources.cards.requests.CreateSessionCardsRequest;
 import com.whop.api.resources.cards.requests.ListCardsRequest;
 import com.whop.api.resources.cards.requests.RetrieveCardsRequest;
 import com.whop.api.resources.cards.requests.UpdateCardsRequest;
 import com.whop.api.resources.cards.types.CreateCardsResponse;
+import com.whop.api.resources.cards.types.CreateSessionCardsResponse;
 import com.whop.api.resources.cards.types.ListCardsResponse;
 import com.whop.api.resources.cards.types.RetrieveCardsResponse;
 import com.whop.api.resources.cards.types.UpdateCardsResponse;
@@ -148,7 +150,7 @@ public class AsyncCardsClient {
     }
 
     /**
-     * Retrieves a single card, including its <code>secrets</code> (card number, CVC, and PIN), which List Cards does not return.
+     * Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
      */
     public CompletableFuture<RetrieveCardsResponse> retrieve(String id) {
         CompletableFuture<WhopApiHttpResponse<RetrieveCardsResponse>> rawFuture = this.rawClient.retrieve(id);
@@ -162,7 +164,7 @@ public class AsyncCardsClient {
     }
 
     /**
-     * Retrieves a single card, including its <code>secrets</code> (card number, CVC, and PIN), which List Cards does not return.
+     * Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
      */
     public CompletableFuture<RetrieveCardsResponse> retrieve(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<RetrieveCardsResponse>> rawFuture =
@@ -177,7 +179,7 @@ public class AsyncCardsClient {
     }
 
     /**
-     * Retrieves a single card, including its <code>secrets</code> (card number, CVC, and PIN), which List Cards does not return.
+     * Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
      */
     public CompletableFuture<RetrieveCardsResponse> retrieve(String id, RetrieveCardsRequest request) {
         CompletableFuture<WhopApiHttpResponse<RetrieveCardsResponse>> rawFuture = this.rawClient.retrieve(id, request);
@@ -191,7 +193,7 @@ public class AsyncCardsClient {
     }
 
     /**
-     * Retrieves a single card, including its <code>secrets</code> (card number, CVC, and PIN), which List Cards does not return.
+     * Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
      */
     public CompletableFuture<RetrieveCardsResponse> retrieve(
             String id, RetrieveCardsRequest request, RequestOptions requestOptions) {
@@ -257,6 +259,37 @@ public class AsyncCardsClient {
         CompletableFuture<WhopApiHttpResponse<UpdateCardsResponse>> rawFuture =
                 this.rawClient.update(id, request, requestOptions);
         CompletableFuture<UpdateCardsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.
+     */
+    public CompletableFuture<CreateSessionCardsResponse> createSession(String id, CreateSessionCardsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<CreateSessionCardsResponse>> rawFuture =
+                this.rawClient.createSession(id, request);
+        CompletableFuture<CreateSessionCardsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.
+     */
+    public CompletableFuture<CreateSessionCardsResponse> createSession(
+            String id, CreateSessionCardsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<CreateSessionCardsResponse>> rawFuture =
+                this.rawClient.createSession(id, request, requestOptions);
+        CompletableFuture<CreateSessionCardsResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

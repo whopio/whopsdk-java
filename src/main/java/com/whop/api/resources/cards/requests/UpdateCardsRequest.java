@@ -35,8 +35,6 @@ public final class UpdateCardsRequest {
 
     private final Optional<String> name;
 
-    private final Optional<String> pin;
-
     private final Optional<String> pinToken;
 
     private final Optional<Boolean> removeLimit;
@@ -58,7 +56,6 @@ public final class UpdateCardsRequest {
             Optional<UpdateCardsRequestCardholder> cardholder,
             Optional<Boolean> frozen,
             Optional<String> name,
-            Optional<String> pin,
             Optional<String> pinToken,
             Optional<Boolean> removeLimit,
             Optional<Double> spendLimit,
@@ -72,7 +69,6 @@ public final class UpdateCardsRequest {
         this.cardholder = cardholder;
         this.frozen = frozen;
         this.name = name;
-        this.pin = pin;
         this.pinToken = pinToken;
         this.removeLimit = removeLimit;
         this.spendLimit = spendLimit;
@@ -131,15 +127,7 @@ public final class UpdateCardsRequest {
     }
 
     /**
-     * @return New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
-     */
-    @JsonProperty("pin")
-    public Optional<String> getPin() {
-        return pin;
-    }
-
-    /**
-     * @return The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as <code>pin</code> and the second entry of the PIN as <code>confirmation</code>. Create the token in a container under <code>/card-pin/</code>, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as <code>pin</code> applies. Cannot be combined with <code>pin</code>.
+     * @return The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as <code>pin</code> and the second entry of the PIN as <code>confirmation</code>. Create the token in a container under <code>/card-pin/</code>, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
      */
     @JsonProperty("pin_token")
     public Optional<String> getPinToken() {
@@ -204,7 +192,6 @@ public final class UpdateCardsRequest {
                 && cardholder.equals(other.cardholder)
                 && frozen.equals(other.frozen)
                 && name.equals(other.name)
-                && pin.equals(other.pin)
                 && pinToken.equals(other.pinToken)
                 && removeLimit.equals(other.removeLimit)
                 && spendLimit.equals(other.spendLimit)
@@ -222,7 +209,6 @@ public final class UpdateCardsRequest {
                 this.cardholder,
                 this.frozen,
                 this.name,
-                this.pin,
                 this.pinToken,
                 this.removeLimit,
                 this.spendLimit,
@@ -254,8 +240,6 @@ public final class UpdateCardsRequest {
 
         private Optional<String> name = Optional.empty();
 
-        private Optional<String> pin = Optional.empty();
-
         private Optional<String> pinToken = Optional.empty();
 
         private Optional<Boolean> removeLimit = Optional.empty();
@@ -279,7 +263,6 @@ public final class UpdateCardsRequest {
             cardholder(other.getCardholder());
             frozen(other.getFrozen());
             name(other.getName());
-            pin(other.getPin());
             pinToken(other.getPinToken());
             removeLimit(other.getRemoveLimit());
             spendLimit(other.getSpendLimit());
@@ -374,21 +357,7 @@ public final class UpdateCardsRequest {
         }
 
         /**
-         * <p>New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.</p>
-         */
-        @JsonSetter(value = "pin", nulls = Nulls.SKIP)
-        public Builder pin(Optional<String> pin) {
-            this.pin = pin;
-            return this;
-        }
-
-        public Builder pin(String pin) {
-            this.pin = Optional.ofNullable(pin);
-            return this;
-        }
-
-        /**
-         * <p>The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as <code>pin</code> and the second entry of the PIN as <code>confirmation</code>. Create the token in a container under <code>/card-pin/</code>, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as <code>pin</code> applies. Cannot be combined with <code>pin</code>.</p>
+         * <p>The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as <code>pin</code> and the second entry of the PIN as <code>confirmation</code>. Create the token in a container under <code>/card-pin/</code>, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.</p>
          */
         @JsonSetter(value = "pin_token", nulls = Nulls.SKIP)
         public Builder pinToken(Optional<String> pinToken) {
@@ -479,7 +448,6 @@ public final class UpdateCardsRequest {
                     cardholder,
                     frozen,
                     name,
-                    pin,
                     pinToken,
                     removeLimit,
                     spendLimit,
@@ -497,7 +465,6 @@ public final class UpdateCardsRequest {
                     || key.equalsIgnoreCase("cardholder")
                     || key.equalsIgnoreCase("frozen")
                     || key.equalsIgnoreCase("name")
-                    || key.equalsIgnoreCase("pin")
                     || key.equalsIgnoreCase("pin_token")
                     || key.equalsIgnoreCase("remove_limit")
                     || key.equalsIgnoreCase("spend_limit")

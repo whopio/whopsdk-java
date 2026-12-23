@@ -850,6 +850,7 @@ src/main/java/com/whop/api/resources/cards/AsyncRawCardsClient.java
 src/main/java/com/whop/api/resources/cards/CardsClient.java
 src/main/java/com/whop/api/resources/cards/RawCardsClient.java
 src/main/java/com/whop/api/resources/cards/requests/CreateCardsRequest.java
+src/main/java/com/whop/api/resources/cards/requests/CreateSessionCardsRequest.java
 src/main/java/com/whop/api/resources/cards/requests/ListCardsRequest.java
 src/main/java/com/whop/api/resources/cards/requests/RetrieveCardsRequest.java
 src/main/java/com/whop/api/resources/cards/requests/UpdateCardsRequest.java
@@ -863,9 +864,11 @@ src/main/java/com/whop/api/resources/cards/types/CreateCardsResponseDigitalWalle
 src/main/java/com/whop/api/resources/cards/types/CreateCardsResponseLimit.java
 src/main/java/com/whop/api/resources/cards/types/CreateCardsResponseLimitFrequency.java
 src/main/java/com/whop/api/resources/cards/types/CreateCardsResponseObject.java
-src/main/java/com/whop/api/resources/cards/types/CreateCardsResponseSecrets.java
 src/main/java/com/whop/api/resources/cards/types/CreateCardsResponseStatus.java
 src/main/java/com/whop/api/resources/cards/types/CreateCardsResponseType.java
+src/main/java/com/whop/api/resources/cards/types/CreateSessionCardsResponse.java
+src/main/java/com/whop/api/resources/cards/types/CreateSessionCardsResponseObject.java
+src/main/java/com/whop/api/resources/cards/types/CreateSessionCardsResponseSession.java
 src/main/java/com/whop/api/resources/cards/types/ListCardsResponse.java
 src/main/java/com/whop/api/resources/cards/types/ListCardsResponseDataItem.java
 src/main/java/com/whop/api/resources/cards/types/ListCardsResponseDataItemBilling.java
@@ -873,7 +876,6 @@ src/main/java/com/whop/api/resources/cards/types/ListCardsResponseDataItemDigita
 src/main/java/com/whop/api/resources/cards/types/ListCardsResponseDataItemLimit.java
 src/main/java/com/whop/api/resources/cards/types/ListCardsResponseDataItemLimitFrequency.java
 src/main/java/com/whop/api/resources/cards/types/ListCardsResponseDataItemObject.java
-src/main/java/com/whop/api/resources/cards/types/ListCardsResponseDataItemSecrets.java
 src/main/java/com/whop/api/resources/cards/types/ListCardsResponseDataItemStatus.java
 src/main/java/com/whop/api/resources/cards/types/ListCardsResponseDataItemType.java
 src/main/java/com/whop/api/resources/cards/types/PostCardApplicationApprovedPayload.java
@@ -908,7 +910,6 @@ src/main/java/com/whop/api/resources/cards/types/PostCardCanceledPayloadDataDigi
 src/main/java/com/whop/api/resources/cards/types/PostCardCanceledPayloadDataLimit.java
 src/main/java/com/whop/api/resources/cards/types/PostCardCanceledPayloadDataLimitFrequency.java
 src/main/java/com/whop/api/resources/cards/types/PostCardCanceledPayloadDataObject.java
-src/main/java/com/whop/api/resources/cards/types/PostCardCanceledPayloadDataSecrets.java
 src/main/java/com/whop/api/resources/cards/types/PostCardCanceledPayloadDataStatus.java
 src/main/java/com/whop/api/resources/cards/types/PostCardCanceledPayloadDataType.java
 src/main/java/com/whop/api/resources/cards/types/PostCardCanceledPayloadType.java
@@ -920,7 +921,6 @@ src/main/java/com/whop/api/resources/cards/types/PostCardCreatedPayloadDataDigit
 src/main/java/com/whop/api/resources/cards/types/PostCardCreatedPayloadDataLimit.java
 src/main/java/com/whop/api/resources/cards/types/PostCardCreatedPayloadDataLimitFrequency.java
 src/main/java/com/whop/api/resources/cards/types/PostCardCreatedPayloadDataObject.java
-src/main/java/com/whop/api/resources/cards/types/PostCardCreatedPayloadDataSecrets.java
 src/main/java/com/whop/api/resources/cards/types/PostCardCreatedPayloadDataStatus.java
 src/main/java/com/whop/api/resources/cards/types/PostCardCreatedPayloadDataType.java
 src/main/java/com/whop/api/resources/cards/types/PostCardCreatedPayloadType.java
@@ -932,7 +932,6 @@ src/main/java/com/whop/api/resources/cards/types/PostCardFrozenPayloadDataDigita
 src/main/java/com/whop/api/resources/cards/types/PostCardFrozenPayloadDataLimit.java
 src/main/java/com/whop/api/resources/cards/types/PostCardFrozenPayloadDataLimitFrequency.java
 src/main/java/com/whop/api/resources/cards/types/PostCardFrozenPayloadDataObject.java
-src/main/java/com/whop/api/resources/cards/types/PostCardFrozenPayloadDataSecrets.java
 src/main/java/com/whop/api/resources/cards/types/PostCardFrozenPayloadDataStatus.java
 src/main/java/com/whop/api/resources/cards/types/PostCardFrozenPayloadDataType.java
 src/main/java/com/whop/api/resources/cards/types/PostCardFrozenPayloadType.java
@@ -959,7 +958,6 @@ src/main/java/com/whop/api/resources/cards/types/PostCardUpdatedPayloadDataDigit
 src/main/java/com/whop/api/resources/cards/types/PostCardUpdatedPayloadDataLimit.java
 src/main/java/com/whop/api/resources/cards/types/PostCardUpdatedPayloadDataLimitFrequency.java
 src/main/java/com/whop/api/resources/cards/types/PostCardUpdatedPayloadDataObject.java
-src/main/java/com/whop/api/resources/cards/types/PostCardUpdatedPayloadDataSecrets.java
 src/main/java/com/whop/api/resources/cards/types/PostCardUpdatedPayloadDataStatus.java
 src/main/java/com/whop/api/resources/cards/types/PostCardUpdatedPayloadDataType.java
 src/main/java/com/whop/api/resources/cards/types/PostCardUpdatedPayloadType.java
@@ -969,7 +967,6 @@ src/main/java/com/whop/api/resources/cards/types/RetrieveCardsResponseDigitalWal
 src/main/java/com/whop/api/resources/cards/types/RetrieveCardsResponseLimit.java
 src/main/java/com/whop/api/resources/cards/types/RetrieveCardsResponseLimitFrequency.java
 src/main/java/com/whop/api/resources/cards/types/RetrieveCardsResponseObject.java
-src/main/java/com/whop/api/resources/cards/types/RetrieveCardsResponseSecrets.java
 src/main/java/com/whop/api/resources/cards/types/RetrieveCardsResponseStatus.java
 src/main/java/com/whop/api/resources/cards/types/RetrieveCardsResponseType.java
 src/main/java/com/whop/api/resources/cards/types/UpdateCardsRequestBilling.java
@@ -981,7 +978,6 @@ src/main/java/com/whop/api/resources/cards/types/UpdateCardsResponseDigitalWalle
 src/main/java/com/whop/api/resources/cards/types/UpdateCardsResponseLimit.java
 src/main/java/com/whop/api/resources/cards/types/UpdateCardsResponseLimitFrequency.java
 src/main/java/com/whop/api/resources/cards/types/UpdateCardsResponseObject.java
-src/main/java/com/whop/api/resources/cards/types/UpdateCardsResponseSecrets.java
 src/main/java/com/whop/api/resources/cards/types/UpdateCardsResponseStatus.java
 src/main/java/com/whop/api/resources/cards/types/UpdateCardsResponseType.java
 src/main/java/com/whop/api/resources/cardtransactions/AsyncCardTransactionsClient.java

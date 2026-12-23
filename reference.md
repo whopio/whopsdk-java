@@ -12505,7 +12505,7 @@ client.cards().create(
 <dl>
 <dd>
 
-Retrieves a single card, including its `secrets` (card number, CVC, and PIN), which List Cards does not return.
+Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
 </dd>
 </dl>
 </dd>
@@ -12671,15 +12671,7 @@ client.cards().update(
 <dl>
 <dd>
 
-**pin:** `Optional<String>` — New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**pinToken:** `Optional<String>` — The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`.
+**pinToken:** `Optional<String>` — The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
     
 </dd>
 </dl>
@@ -12712,6 +12704,90 @@ client.cards().update(
 <dd>
 
 **transactionLimit:** `Optional<Double>` — Per-transaction limit amount, in dollars.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userId:** `Optional<String>` — The owning user ID (a user_ identifier). Provide this or account_id.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.cards.createSession(id, request) -> CreateSessionCardsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.cards().createSession(
+    "id",
+    CreateSessionCardsRequest
+        .builder()
+        .nonce("bt-session-nonce")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The ID of the card, prefixed `icrd_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountId:** `Optional<String>` — The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**nonce:** `String` — The nonce of a Basis Theory session that your Elements client created.
     
 </dd>
 </dl>

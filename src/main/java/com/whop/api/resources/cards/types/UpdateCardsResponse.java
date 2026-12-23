@@ -50,8 +50,6 @@ public final class UpdateCardsResponse {
 
     private final UpdateCardsResponseObject object;
 
-    private final Optional<UpdateCardsResponseSecrets> secrets;
-
     private final Optional<Integer> spentLastMonth;
 
     private final Optional<UpdateCardsResponseStatus> status;
@@ -75,7 +73,6 @@ public final class UpdateCardsResponse {
             Optional<UpdateCardsResponseLimit> limit,
             Optional<String> name,
             UpdateCardsResponseObject object,
-            Optional<UpdateCardsResponseSecrets> secrets,
             Optional<Integer> spentLastMonth,
             Optional<UpdateCardsResponseStatus> status,
             Optional<UpdateCardsResponseType> type,
@@ -93,7 +90,6 @@ public final class UpdateCardsResponse {
         this.limit = limit;
         this.name = name;
         this.object = object;
-        this.secrets = secrets;
         this.spentLastMonth = spentLastMonth;
         this.status = status;
         this.type = type;
@@ -222,17 +218,6 @@ public final class UpdateCardsResponse {
     }
 
     /**
-     * @return Sensitive card details. Present only on <code>GET /cards/:id</code> for active cards; <code>null</code> when the card is inactive or details cannot be retrieved.
-     */
-    @JsonIgnore
-    public Optional<UpdateCardsResponseSecrets> getSecrets() {
-        if (secrets == null) {
-            return Optional.empty();
-        }
-        return secrets;
-    }
-
-    /**
      * @return Total spend in the last 30 days, in cents.
      */
     @JsonIgnore
@@ -331,12 +316,6 @@ public final class UpdateCardsResponse {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("secrets")
-    private Optional<UpdateCardsResponseSecrets> _getSecrets() {
-        return secrets;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("spent_last_month")
     private Optional<Integer> _getSpentLastMonth() {
         return spentLastMonth;
@@ -384,7 +363,6 @@ public final class UpdateCardsResponse {
                 && limit.equals(other.limit)
                 && name.equals(other.name)
                 && object.equals(other.object)
-                && secrets.equals(other.secrets)
                 && spentLastMonth.equals(other.spentLastMonth)
                 && status.equals(other.status)
                 && type.equals(other.type)
@@ -406,7 +384,6 @@ public final class UpdateCardsResponse {
                 this.limit,
                 this.name,
                 this.object,
-                this.secrets,
                 this.spentLastMonth,
                 this.status,
                 this.type,
@@ -531,15 +508,6 @@ public final class UpdateCardsResponse {
         _FinalStage name(Nullable<String> name);
 
         /**
-         * <p>Sensitive card details. Present only on <code>GET /cards/:id</code> for active cards; <code>null</code> when the card is inactive or details cannot be retrieved.</p>
-         */
-        _FinalStage secrets(Optional<UpdateCardsResponseSecrets> secrets);
-
-        _FinalStage secrets(UpdateCardsResponseSecrets secrets);
-
-        _FinalStage secrets(Nullable<UpdateCardsResponseSecrets> secrets);
-
-        /**
          * <p>Total spend in the last 30 days, in cents.</p>
          */
         _FinalStage spentLastMonth(Optional<Integer> spentLastMonth);
@@ -592,8 +560,6 @@ public final class UpdateCardsResponse {
 
         private Optional<Integer> spentLastMonth = Optional.empty();
 
-        private Optional<UpdateCardsResponseSecrets> secrets = Optional.empty();
-
         private Optional<String> name = Optional.empty();
 
         private Optional<UpdateCardsResponseLimit> limit = Optional.empty();
@@ -630,7 +596,6 @@ public final class UpdateCardsResponse {
             limit(other.getLimit());
             name(other.getName());
             object(other.getObject());
-            secrets(other.getSecrets());
             spentLastMonth(other.getSpentLastMonth());
             status(other.getStatus());
             type(other.getType());
@@ -808,42 +773,6 @@ public final class UpdateCardsResponse {
         @JsonSetter(value = "spent_last_month", nulls = Nulls.SKIP)
         public _FinalStage spentLastMonth(Optional<Integer> spentLastMonth) {
             this.spentLastMonth = spentLastMonth;
-            return this;
-        }
-
-        /**
-         * <p>Sensitive card details. Present only on <code>GET /cards/:id</code> for active cards; <code>null</code> when the card is inactive or details cannot be retrieved.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage secrets(Nullable<UpdateCardsResponseSecrets> secrets) {
-            if (secrets.isNull()) {
-                this.secrets = null;
-            } else if (secrets.isEmpty()) {
-                this.secrets = Optional.empty();
-            } else {
-                this.secrets = Optional.of(secrets.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>Sensitive card details. Present only on <code>GET /cards/:id</code> for active cards; <code>null</code> when the card is inactive or details cannot be retrieved.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage secrets(UpdateCardsResponseSecrets secrets) {
-            this.secrets = Optional.ofNullable(secrets);
-            return this;
-        }
-
-        /**
-         * <p>Sensitive card details. Present only on <code>GET /cards/:id</code> for active cards; <code>null</code> when the card is inactive or details cannot be retrieved.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "secrets", nulls = Nulls.SKIP)
-        public _FinalStage secrets(Optional<UpdateCardsResponseSecrets> secrets) {
-            this.secrets = secrets;
             return this;
         }
 
@@ -1186,7 +1115,6 @@ public final class UpdateCardsResponse {
                     limit,
                     name,
                     object,
-                    secrets,
                     spentLastMonth,
                     status,
                     type,
@@ -1208,7 +1136,6 @@ public final class UpdateCardsResponse {
                     || key.equalsIgnoreCase("limit")
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("object")
-                    || key.equalsIgnoreCase("secrets")
                     || key.equalsIgnoreCase("spent_last_month")
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("type")

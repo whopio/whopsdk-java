@@ -50,8 +50,6 @@ public final class ListCardsResponseDataItem {
 
     private final ListCardsResponseDataItemObject object;
 
-    private final Optional<ListCardsResponseDataItemSecrets> secrets;
-
     private final Optional<Integer> spentLastMonth;
 
     private final Optional<ListCardsResponseDataItemStatus> status;
@@ -75,7 +73,6 @@ public final class ListCardsResponseDataItem {
             Optional<ListCardsResponseDataItemLimit> limit,
             Optional<String> name,
             ListCardsResponseDataItemObject object,
-            Optional<ListCardsResponseDataItemSecrets> secrets,
             Optional<Integer> spentLastMonth,
             Optional<ListCardsResponseDataItemStatus> status,
             Optional<ListCardsResponseDataItemType> type,
@@ -93,7 +90,6 @@ public final class ListCardsResponseDataItem {
         this.limit = limit;
         this.name = name;
         this.object = object;
-        this.secrets = secrets;
         this.spentLastMonth = spentLastMonth;
         this.status = status;
         this.type = type;
@@ -222,17 +218,6 @@ public final class ListCardsResponseDataItem {
     }
 
     /**
-     * @return Sensitive card details. Present only on <code>GET /cards/:id</code> for active cards; <code>null</code> when the card is inactive or details cannot be retrieved.
-     */
-    @JsonIgnore
-    public Optional<ListCardsResponseDataItemSecrets> getSecrets() {
-        if (secrets == null) {
-            return Optional.empty();
-        }
-        return secrets;
-    }
-
-    /**
      * @return Total spend in the last 30 days, in cents.
      */
     @JsonIgnore
@@ -331,12 +316,6 @@ public final class ListCardsResponseDataItem {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("secrets")
-    private Optional<ListCardsResponseDataItemSecrets> _getSecrets() {
-        return secrets;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("spent_last_month")
     private Optional<Integer> _getSpentLastMonth() {
         return spentLastMonth;
@@ -384,7 +363,6 @@ public final class ListCardsResponseDataItem {
                 && limit.equals(other.limit)
                 && name.equals(other.name)
                 && object.equals(other.object)
-                && secrets.equals(other.secrets)
                 && spentLastMonth.equals(other.spentLastMonth)
                 && status.equals(other.status)
                 && type.equals(other.type)
@@ -406,7 +384,6 @@ public final class ListCardsResponseDataItem {
                 this.limit,
                 this.name,
                 this.object,
-                this.secrets,
                 this.spentLastMonth,
                 this.status,
                 this.type,
@@ -531,15 +508,6 @@ public final class ListCardsResponseDataItem {
         _FinalStage name(Nullable<String> name);
 
         /**
-         * <p>Sensitive card details. Present only on <code>GET /cards/:id</code> for active cards; <code>null</code> when the card is inactive or details cannot be retrieved.</p>
-         */
-        _FinalStage secrets(Optional<ListCardsResponseDataItemSecrets> secrets);
-
-        _FinalStage secrets(ListCardsResponseDataItemSecrets secrets);
-
-        _FinalStage secrets(Nullable<ListCardsResponseDataItemSecrets> secrets);
-
-        /**
          * <p>Total spend in the last 30 days, in cents.</p>
          */
         _FinalStage spentLastMonth(Optional<Integer> spentLastMonth);
@@ -592,8 +560,6 @@ public final class ListCardsResponseDataItem {
 
         private Optional<Integer> spentLastMonth = Optional.empty();
 
-        private Optional<ListCardsResponseDataItemSecrets> secrets = Optional.empty();
-
         private Optional<String> name = Optional.empty();
 
         private Optional<ListCardsResponseDataItemLimit> limit = Optional.empty();
@@ -630,7 +596,6 @@ public final class ListCardsResponseDataItem {
             limit(other.getLimit());
             name(other.getName());
             object(other.getObject());
-            secrets(other.getSecrets());
             spentLastMonth(other.getSpentLastMonth());
             status(other.getStatus());
             type(other.getType());
@@ -808,42 +773,6 @@ public final class ListCardsResponseDataItem {
         @JsonSetter(value = "spent_last_month", nulls = Nulls.SKIP)
         public _FinalStage spentLastMonth(Optional<Integer> spentLastMonth) {
             this.spentLastMonth = spentLastMonth;
-            return this;
-        }
-
-        /**
-         * <p>Sensitive card details. Present only on <code>GET /cards/:id</code> for active cards; <code>null</code> when the card is inactive or details cannot be retrieved.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage secrets(Nullable<ListCardsResponseDataItemSecrets> secrets) {
-            if (secrets.isNull()) {
-                this.secrets = null;
-            } else if (secrets.isEmpty()) {
-                this.secrets = Optional.empty();
-            } else {
-                this.secrets = Optional.of(secrets.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>Sensitive card details. Present only on <code>GET /cards/:id</code> for active cards; <code>null</code> when the card is inactive or details cannot be retrieved.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage secrets(ListCardsResponseDataItemSecrets secrets) {
-            this.secrets = Optional.ofNullable(secrets);
-            return this;
-        }
-
-        /**
-         * <p>Sensitive card details. Present only on <code>GET /cards/:id</code> for active cards; <code>null</code> when the card is inactive or details cannot be retrieved.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "secrets", nulls = Nulls.SKIP)
-        public _FinalStage secrets(Optional<ListCardsResponseDataItemSecrets> secrets) {
-            this.secrets = secrets;
             return this;
         }
 
@@ -1186,7 +1115,6 @@ public final class ListCardsResponseDataItem {
                     limit,
                     name,
                     object,
-                    secrets,
                     spentLastMonth,
                     status,
                     type,
@@ -1208,7 +1136,6 @@ public final class ListCardsResponseDataItem {
                     || key.equalsIgnoreCase("limit")
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("object")
-                    || key.equalsIgnoreCase("secrets")
                     || key.equalsIgnoreCase("spent_last_month")
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("type")

@@ -50,8 +50,6 @@ public final class PostCardCreatedPayloadData {
 
     private final PostCardCreatedPayloadDataObject object;
 
-    private final Optional<PostCardCreatedPayloadDataSecrets> secrets;
-
     private final Optional<Integer> spentLastMonth;
 
     private final Optional<PostCardCreatedPayloadDataStatus> status;
@@ -75,7 +73,6 @@ public final class PostCardCreatedPayloadData {
             Optional<PostCardCreatedPayloadDataLimit> limit,
             Optional<String> name,
             PostCardCreatedPayloadDataObject object,
-            Optional<PostCardCreatedPayloadDataSecrets> secrets,
             Optional<Integer> spentLastMonth,
             Optional<PostCardCreatedPayloadDataStatus> status,
             Optional<PostCardCreatedPayloadDataType> type,
@@ -93,7 +90,6 @@ public final class PostCardCreatedPayloadData {
         this.limit = limit;
         this.name = name;
         this.object = object;
-        this.secrets = secrets;
         this.spentLastMonth = spentLastMonth;
         this.status = status;
         this.type = type;
@@ -222,17 +218,6 @@ public final class PostCardCreatedPayloadData {
     }
 
     /**
-     * @return Sensitive card details. Present only on <code>GET /cards/:id</code> for active cards; <code>null</code> when the card is inactive or details cannot be retrieved.
-     */
-    @JsonIgnore
-    public Optional<PostCardCreatedPayloadDataSecrets> getSecrets() {
-        if (secrets == null) {
-            return Optional.empty();
-        }
-        return secrets;
-    }
-
-    /**
      * @return Total spend in the last 30 days, in cents.
      */
     @JsonIgnore
@@ -331,12 +316,6 @@ public final class PostCardCreatedPayloadData {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("secrets")
-    private Optional<PostCardCreatedPayloadDataSecrets> _getSecrets() {
-        return secrets;
-    }
-
-    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("spent_last_month")
     private Optional<Integer> _getSpentLastMonth() {
         return spentLastMonth;
@@ -384,7 +363,6 @@ public final class PostCardCreatedPayloadData {
                 && limit.equals(other.limit)
                 && name.equals(other.name)
                 && object.equals(other.object)
-                && secrets.equals(other.secrets)
                 && spentLastMonth.equals(other.spentLastMonth)
                 && status.equals(other.status)
                 && type.equals(other.type)
@@ -406,7 +384,6 @@ public final class PostCardCreatedPayloadData {
                 this.limit,
                 this.name,
                 this.object,
-                this.secrets,
                 this.spentLastMonth,
                 this.status,
                 this.type,
@@ -531,15 +508,6 @@ public final class PostCardCreatedPayloadData {
         _FinalStage name(Nullable<String> name);
 
         /**
-         * <p>Sensitive card details. Present only on <code>GET /cards/:id</code> for active cards; <code>null</code> when the card is inactive or details cannot be retrieved.</p>
-         */
-        _FinalStage secrets(Optional<PostCardCreatedPayloadDataSecrets> secrets);
-
-        _FinalStage secrets(PostCardCreatedPayloadDataSecrets secrets);
-
-        _FinalStage secrets(Nullable<PostCardCreatedPayloadDataSecrets> secrets);
-
-        /**
          * <p>Total spend in the last 30 days, in cents.</p>
          */
         _FinalStage spentLastMonth(Optional<Integer> spentLastMonth);
@@ -592,8 +560,6 @@ public final class PostCardCreatedPayloadData {
 
         private Optional<Integer> spentLastMonth = Optional.empty();
 
-        private Optional<PostCardCreatedPayloadDataSecrets> secrets = Optional.empty();
-
         private Optional<String> name = Optional.empty();
 
         private Optional<PostCardCreatedPayloadDataLimit> limit = Optional.empty();
@@ -630,7 +596,6 @@ public final class PostCardCreatedPayloadData {
             limit(other.getLimit());
             name(other.getName());
             object(other.getObject());
-            secrets(other.getSecrets());
             spentLastMonth(other.getSpentLastMonth());
             status(other.getStatus());
             type(other.getType());
@@ -808,42 +773,6 @@ public final class PostCardCreatedPayloadData {
         @JsonSetter(value = "spent_last_month", nulls = Nulls.SKIP)
         public _FinalStage spentLastMonth(Optional<Integer> spentLastMonth) {
             this.spentLastMonth = spentLastMonth;
-            return this;
-        }
-
-        /**
-         * <p>Sensitive card details. Present only on <code>GET /cards/:id</code> for active cards; <code>null</code> when the card is inactive or details cannot be retrieved.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage secrets(Nullable<PostCardCreatedPayloadDataSecrets> secrets) {
-            if (secrets.isNull()) {
-                this.secrets = null;
-            } else if (secrets.isEmpty()) {
-                this.secrets = Optional.empty();
-            } else {
-                this.secrets = Optional.of(secrets.get());
-            }
-            return this;
-        }
-
-        /**
-         * <p>Sensitive card details. Present only on <code>GET /cards/:id</code> for active cards; <code>null</code> when the card is inactive or details cannot be retrieved.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage secrets(PostCardCreatedPayloadDataSecrets secrets) {
-            this.secrets = Optional.ofNullable(secrets);
-            return this;
-        }
-
-        /**
-         * <p>Sensitive card details. Present only on <code>GET /cards/:id</code> for active cards; <code>null</code> when the card is inactive or details cannot be retrieved.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "secrets", nulls = Nulls.SKIP)
-        public _FinalStage secrets(Optional<PostCardCreatedPayloadDataSecrets> secrets) {
-            this.secrets = secrets;
             return this;
         }
 
@@ -1186,7 +1115,6 @@ public final class PostCardCreatedPayloadData {
                     limit,
                     name,
                     object,
-                    secrets,
                     spentLastMonth,
                     status,
                     type,
@@ -1208,7 +1136,6 @@ public final class PostCardCreatedPayloadData {
                     || key.equalsIgnoreCase("limit")
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("object")
-                    || key.equalsIgnoreCase("secrets")
                     || key.equalsIgnoreCase("spent_last_month")
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("type")

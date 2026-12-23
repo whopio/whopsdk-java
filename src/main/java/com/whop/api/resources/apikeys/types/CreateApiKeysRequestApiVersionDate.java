@@ -397,6 +397,9 @@ public final class CreateApiKeysRequestApiVersionDate {
     public static final CreateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX0731 =
             new CreateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX0731, "2026-07-31");
 
+    public static final CreateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX1223 =
+            new CreateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX1223, "2026-12-23");
+
     public static final CreateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX0913 =
             new CreateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX0913, "2026-09-13");
 
@@ -756,6 +759,8 @@ public final class CreateApiKeysRequestApiVersionDate {
                 return visitor.visitTwoThousandTwentySix08252();
             case TWO_THOUSAND_TWENTY_SIX0731:
                 return visitor.visitTwoThousandTwentySix0731();
+            case TWO_THOUSAND_TWENTY_SIX1223:
+                return visitor.visitTwoThousandTwentySix1223();
             case TWO_THOUSAND_TWENTY_SIX0913:
                 return visitor.visitTwoThousandTwentySix0913();
             case TWO_THOUSAND_TWENTY_SIX10062:
@@ -1069,6 +1074,8 @@ public final class CreateApiKeysRequestApiVersionDate {
                 return TWO_THOUSAND_TWENTY_SIX08252;
             case "2026-07-31":
                 return TWO_THOUSAND_TWENTY_SIX0731;
+            case "2026-12-23":
+                return TWO_THOUSAND_TWENTY_SIX1223;
             case "2026-09-13":
                 return TWO_THOUSAND_TWENTY_SIX0913;
             case "2026-10-06-2":
@@ -1423,6 +1430,8 @@ public final class CreateApiKeysRequestApiVersionDate {
 
         TWO_THOUSAND_TWENTY_SIX12221,
 
+        TWO_THOUSAND_TWENTY_SIX1223,
+
         UNKNOWN
     }
 
@@ -1730,6 +1739,8 @@ public final class CreateApiKeysRequestApiVersionDate {
         T visitTwoThousandTwentySix1222();
 
         T visitTwoThousandTwentySix12221();
+
+        T visitTwoThousandTwentySix1223();
 
         T visitUnknown(String unknownType);
     }
