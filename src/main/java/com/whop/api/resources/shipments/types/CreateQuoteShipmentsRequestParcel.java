@@ -9,11 +9,13 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
@@ -21,9 +23,11 @@ import org.jetbrains.annotations.NotNull;
 public final class CreateQuoteShipmentsRequestParcel {
     private final CreateQuoteShipmentsRequestParcelDimensionUnit dimensionUnit;
 
-    private final double height;
+    private final Optional<Double> height;
 
     private final double length;
+
+    private final Optional<CreateQuoteShipmentsRequestParcelPackageType> packageType;
 
     private final double weight;
 
@@ -35,8 +39,9 @@ public final class CreateQuoteShipmentsRequestParcel {
 
     private CreateQuoteShipmentsRequestParcel(
             CreateQuoteShipmentsRequestParcelDimensionUnit dimensionUnit,
-            double height,
+            Optional<Double> height,
             double length,
+            Optional<CreateQuoteShipmentsRequestParcelPackageType> packageType,
             double weight,
             CreateQuoteShipmentsRequestParcelWeightUnit weightUnit,
             double width,
@@ -44,6 +49,7 @@ public final class CreateQuoteShipmentsRequestParcel {
         this.dimensionUnit = dimensionUnit;
         this.height = height;
         this.length = length;
+        this.packageType = packageType;
         this.weight = weight;
         this.weightUnit = weightUnit;
         this.width = width;
@@ -56,13 +62,21 @@ public final class CreateQuoteShipmentsRequestParcel {
     }
 
     @JsonProperty("height")
-    public double getHeight() {
+    public Optional<Double> getHeight() {
         return height;
     }
 
     @JsonProperty("length")
     public double getLength() {
         return length;
+    }
+
+    /**
+     * @return Defaults to <code>box</code>. A <code>poly_mailer</code> needs no <code>height</code>.
+     */
+    @JsonProperty("package_type")
+    public Optional<CreateQuoteShipmentsRequestParcelPackageType> getPackageType() {
+        return packageType;
     }
 
     @JsonProperty("weight")
@@ -93,8 +107,9 @@ public final class CreateQuoteShipmentsRequestParcel {
 
     private boolean equalTo(CreateQuoteShipmentsRequestParcel other) {
         return dimensionUnit.equals(other.dimensionUnit)
-                && height == other.height
+                && height.equals(other.height)
                 && length == other.length
+                && packageType.equals(other.packageType)
                 && weight == other.weight
                 && weightUnit.equals(other.weightUnit)
                 && width == other.width;
@@ -102,7 +117,14 @@ public final class CreateQuoteShipmentsRequestParcel {
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.dimensionUnit, this.height, this.length, this.weight, this.weightUnit, this.width);
+        return Objects.hash(
+                this.dimensionUnit,
+                this.height,
+                this.length,
+                this.packageType,
+                this.weight,
+                this.weightUnit,
+                this.width);
     }
 
     @java.lang.Override
@@ -115,13 +137,9 @@ public final class CreateQuoteShipmentsRequestParcel {
     }
 
     public interface DimensionUnitStage {
-        HeightStage dimensionUnit(@NotNull CreateQuoteShipmentsRequestParcelDimensionUnit dimensionUnit);
+        LengthStage dimensionUnit(@NotNull CreateQuoteShipmentsRequestParcelDimensionUnit dimensionUnit);
 
         Builder from(CreateQuoteShipmentsRequestParcel other);
-    }
-
-    public interface HeightStage {
-        LengthStage height(double height);
     }
 
     public interface LengthStage {
@@ -146,20 +164,23 @@ public final class CreateQuoteShipmentsRequestParcel {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        _FinalStage height(Optional<Double> height);
+
+        _FinalStage height(Double height);
+
+        /**
+         * <p>Defaults to <code>box</code>. A <code>poly_mailer</code> needs no <code>height</code>.</p>
+         */
+        _FinalStage packageType(Optional<CreateQuoteShipmentsRequestParcelPackageType> packageType);
+
+        _FinalStage packageType(CreateQuoteShipmentsRequestParcelPackageType packageType);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder
-            implements DimensionUnitStage,
-                    HeightStage,
-                    LengthStage,
-                    WeightStage,
-                    WeightUnitStage,
-                    WidthStage,
-                    _FinalStage {
+            implements DimensionUnitStage, LengthStage, WeightStage, WeightUnitStage, WidthStage, _FinalStage {
         private CreateQuoteShipmentsRequestParcelDimensionUnit dimensionUnit;
-
-        private double height;
 
         private double length;
 
@@ -168,6 +189,10 @@ public final class CreateQuoteShipmentsRequestParcel {
         private CreateQuoteShipmentsRequestParcelWeightUnit weightUnit;
 
         private double width;
+
+        private Optional<CreateQuoteShipmentsRequestParcelPackageType> packageType = Optional.empty();
+
+        private Optional<Double> height = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -178,6 +203,7 @@ public final class CreateQuoteShipmentsRequestParcel {
             dimensionUnit(other.getDimensionUnit());
             height(other.getHeight());
             length(other.getLength());
+            packageType(other.getPackageType());
             weight(other.getWeight());
             weightUnit(other.getWeightUnit());
             width(other.getWidth());
@@ -186,15 +212,8 @@ public final class CreateQuoteShipmentsRequestParcel {
 
         @java.lang.Override
         @JsonSetter("dimension_unit")
-        public HeightStage dimensionUnit(@NotNull CreateQuoteShipmentsRequestParcelDimensionUnit dimensionUnit) {
+        public LengthStage dimensionUnit(@NotNull CreateQuoteShipmentsRequestParcelDimensionUnit dimensionUnit) {
             this.dimensionUnit = Objects.requireNonNull(dimensionUnit, "dimensionUnit must not be null");
-            return this;
-        }
-
-        @java.lang.Override
-        @JsonSetter("height")
-        public LengthStage height(double height) {
-            this.height = height;
             return this;
         }
 
@@ -226,10 +245,43 @@ public final class CreateQuoteShipmentsRequestParcel {
             return this;
         }
 
+        /**
+         * <p>Defaults to <code>box</code>. A <code>poly_mailer</code> needs no <code>height</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage packageType(CreateQuoteShipmentsRequestParcelPackageType packageType) {
+            this.packageType = Optional.ofNullable(packageType);
+            return this;
+        }
+
+        /**
+         * <p>Defaults to <code>box</code>. A <code>poly_mailer</code> needs no <code>height</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "package_type", nulls = Nulls.SKIP)
+        public _FinalStage packageType(Optional<CreateQuoteShipmentsRequestParcelPackageType> packageType) {
+            this.packageType = packageType;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage height(Double height) {
+            this.height = Optional.ofNullable(height);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "height", nulls = Nulls.SKIP)
+        public _FinalStage height(Optional<Double> height) {
+            this.height = height;
+            return this;
+        }
+
         @java.lang.Override
         public CreateQuoteShipmentsRequestParcel build() {
             return new CreateQuoteShipmentsRequestParcel(
-                    dimensionUnit, height, length, weight, weightUnit, width, additionalProperties);
+                    dimensionUnit, height, length, packageType, weight, weightUnit, width, additionalProperties);
         }
 
         @JsonAnySetter
@@ -237,6 +289,7 @@ public final class CreateQuoteShipmentsRequestParcel {
             if (key.equalsIgnoreCase("dimension_unit")
                     || key.equalsIgnoreCase("height")
                     || key.equalsIgnoreCase("length")
+                    || key.equalsIgnoreCase("package_type")
                     || key.equalsIgnoreCase("weight")
                     || key.equalsIgnoreCase("weight_unit")
                     || key.equalsIgnoreCase("width")) {

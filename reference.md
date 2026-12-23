@@ -42235,7 +42235,6 @@ client.shipments().createQuote(
             CreateQuoteShipmentsRequestParcel
                 .builder()
                 .dimensionUnit(CreateQuoteShipmentsRequestParcelDimensionUnit.IN)
-                .height(4.0)
                 .length(6.0)
                 .weight(16.0)
                 .weightUnit(CreateQuoteShipmentsRequestParcelWeightUnit.OZ)

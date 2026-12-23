@@ -25,6 +25,8 @@ public final class ShipmentLabelParcel {
 
     private final double length;
 
+    private final ShipmentLabelParcelPackageType packageType;
+
     private final double weight;
 
     private final ShipmentLabelParcelWeightUnit weightUnit;
@@ -37,6 +39,7 @@ public final class ShipmentLabelParcel {
             ShipmentLabelParcelDimensionUnit dimensionUnit,
             double height,
             double length,
+            ShipmentLabelParcelPackageType packageType,
             double weight,
             ShipmentLabelParcelWeightUnit weightUnit,
             double width,
@@ -44,6 +47,7 @@ public final class ShipmentLabelParcel {
         this.dimensionUnit = dimensionUnit;
         this.height = height;
         this.length = length;
+        this.packageType = packageType;
         this.weight = weight;
         this.weightUnit = weightUnit;
         this.width = width;
@@ -72,6 +76,14 @@ public final class ShipmentLabelParcel {
     @JsonProperty("length")
     public double getLength() {
         return length;
+    }
+
+    /**
+     * @return How the parcel is packed. A <code>poly_mailer</code> sent without a <code>height</code> is rated at the carriers' minimum height.
+     */
+    @JsonProperty("package_type")
+    public ShipmentLabelParcelPackageType getPackageType() {
+        return packageType;
     }
 
     /**
@@ -113,6 +125,7 @@ public final class ShipmentLabelParcel {
         return dimensionUnit.equals(other.dimensionUnit)
                 && height == other.height
                 && length == other.length
+                && packageType.equals(other.packageType)
                 && weight == other.weight
                 && weightUnit.equals(other.weightUnit)
                 && width == other.width;
@@ -120,7 +133,14 @@ public final class ShipmentLabelParcel {
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.dimensionUnit, this.height, this.length, this.weight, this.weightUnit, this.width);
+        return Objects.hash(
+                this.dimensionUnit,
+                this.height,
+                this.length,
+                this.packageType,
+                this.weight,
+                this.weightUnit,
+                this.width);
     }
 
     @java.lang.Override
@@ -152,7 +172,14 @@ public final class ShipmentLabelParcel {
         /**
          * <p>The parcel's length.</p>
          */
-        WeightStage length(double length);
+        PackageTypeStage length(double length);
+    }
+
+    public interface PackageTypeStage {
+        /**
+         * <p>How the parcel is packed. A <code>poly_mailer</code> sent without a <code>height</code> is rated at the carriers' minimum height.</p>
+         */
+        WeightStage packageType(@NotNull ShipmentLabelParcelPackageType packageType);
     }
 
     public interface WeightStage {
@@ -189,6 +216,7 @@ public final class ShipmentLabelParcel {
             implements DimensionUnitStage,
                     HeightStage,
                     LengthStage,
+                    PackageTypeStage,
                     WeightStage,
                     WeightUnitStage,
                     WidthStage,
@@ -198,6 +226,8 @@ public final class ShipmentLabelParcel {
         private double height;
 
         private double length;
+
+        private ShipmentLabelParcelPackageType packageType;
 
         private double weight;
 
@@ -214,6 +244,7 @@ public final class ShipmentLabelParcel {
             dimensionUnit(other.getDimensionUnit());
             height(other.getHeight());
             length(other.getLength());
+            packageType(other.getPackageType());
             weight(other.getWeight());
             weightUnit(other.getWeightUnit());
             width(other.getWidth());
@@ -248,8 +279,19 @@ public final class ShipmentLabelParcel {
          */
         @java.lang.Override
         @JsonSetter("length")
-        public WeightStage length(double length) {
+        public PackageTypeStage length(double length) {
             this.length = length;
+            return this;
+        }
+
+        /**
+         * <p>How the parcel is packed. A <code>poly_mailer</code> sent without a <code>height</code> is rated at the carriers' minimum height.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("package_type")
+        public WeightStage packageType(@NotNull ShipmentLabelParcelPackageType packageType) {
+            this.packageType = Objects.requireNonNull(packageType, "packageType must not be null");
             return this;
         }
 
@@ -289,7 +331,7 @@ public final class ShipmentLabelParcel {
         @java.lang.Override
         public ShipmentLabelParcel build() {
             return new ShipmentLabelParcel(
-                    dimensionUnit, height, length, weight, weightUnit, width, additionalProperties);
+                    dimensionUnit, height, length, packageType, weight, weightUnit, width, additionalProperties);
         }
 
         @JsonAnySetter
@@ -297,6 +339,7 @@ public final class ShipmentLabelParcel {
             if (key.equalsIgnoreCase("dimension_unit")
                     || key.equalsIgnoreCase("height")
                     || key.equalsIgnoreCase("length")
+                    || key.equalsIgnoreCase("package_type")
                     || key.equalsIgnoreCase("weight")
                     || key.equalsIgnoreCase("weight_unit")
                     || key.equalsIgnoreCase("width")) {

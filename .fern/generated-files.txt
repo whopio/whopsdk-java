@@ -2886,6 +2886,7 @@ src/main/java/com/whop/api/resources/shipments/requests/VoidLabelShipmentsReques
 src/main/java/com/whop/api/resources/shipments/types/CreateQuoteShipmentsRequestLineItemsItem.java
 src/main/java/com/whop/api/resources/shipments/types/CreateQuoteShipmentsRequestParcel.java
 src/main/java/com/whop/api/resources/shipments/types/CreateQuoteShipmentsRequestParcelDimensionUnit.java
+src/main/java/com/whop/api/resources/shipments/types/CreateQuoteShipmentsRequestParcelPackageType.java
 src/main/java/com/whop/api/resources/shipments/types/CreateQuoteShipmentsRequestParcelWeightUnit.java
 src/main/java/com/whop/api/resources/shipments/types/CreateQuoteShipmentsRequestShipFrom.java
 src/main/java/com/whop/api/resources/shipments/types/CreateQuoteShipmentsRequestShipFromCountry.java
@@ -4935,6 +4936,7 @@ src/main/java/com/whop/api/types/ShipmentLabelAddressCountry.java
 src/main/java/com/whop/api/types/ShipmentLabelLabelFormat.java
 src/main/java/com/whop/api/types/ShipmentLabelParcel.java
 src/main/java/com/whop/api/types/ShipmentLabelParcelDimensionUnit.java
+src/main/java/com/whop/api/types/ShipmentLabelParcelPackageType.java
 src/main/java/com/whop/api/types/ShipmentLabelParcelWeightUnit.java
 src/main/java/com/whop/api/types/ShipmentLabelSource.java
 src/main/java/com/whop/api/types/ShipmentLabelStatus.java
