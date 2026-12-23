@@ -4081,6 +4081,7 @@ src/main/java/com/whop/api/types/DomainPixelAudit.java
 src/main/java/com/whop/api/types/DomainPixelAuditFix.java
 src/main/java/com/whop/api/types/DomainPixelAuditFixAction.java
 src/main/java/com/whop/api/types/DomainPixelAuditFixActionType.java
+src/main/java/com/whop/api/types/DomainPixelAuditFixKindsItem.java
 src/main/java/com/whop/api/types/DomainPixelAuditRecording.java
 src/main/java/com/whop/api/types/DomainPixelAuditStatus.java
 src/main/java/com/whop/api/types/DomainPixelAuditVerdict.java

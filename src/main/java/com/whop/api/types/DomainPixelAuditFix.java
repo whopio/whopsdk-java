@@ -32,6 +32,8 @@ public final class DomainPixelAuditFix {
 
     private final boolean done;
 
+    private final List<DomainPixelAuditFixKindsItem> kinds;
+
     private final Optional<String> lastSpendDate;
 
     private final Optional<String> recordingId;
@@ -52,6 +54,7 @@ public final class DomainPixelAuditFix {
             Optional<DomainPixelAuditFixAction> action,
             List<String> campaignIds,
             boolean done,
+            List<DomainPixelAuditFixKindsItem> kinds,
             Optional<String> lastSpendDate,
             Optional<String> recordingId,
             Optional<Double> recordingSeconds,
@@ -63,6 +66,7 @@ public final class DomainPixelAuditFix {
         this.action = action;
         this.campaignIds = campaignIds;
         this.done = done;
+        this.kinds = kinds;
         this.lastSpendDate = lastSpendDate;
         this.recordingId = recordingId;
         this.recordingSeconds = recordingSeconds;
@@ -95,6 +99,11 @@ public final class DomainPixelAuditFix {
     @JsonProperty("done")
     public boolean getDone() {
         return done;
+    }
+
+    @JsonProperty("kinds")
+    public List<DomainPixelAuditFixKindsItem> getKinds() {
+        return kinds;
     }
 
     /**
@@ -219,6 +228,7 @@ public final class DomainPixelAuditFix {
         return action.equals(other.action)
                 && campaignIds.equals(other.campaignIds)
                 && done == other.done
+                && kinds.equals(other.kinds)
                 && lastSpendDate.equals(other.lastSpendDate)
                 && recordingId.equals(other.recordingId)
                 && recordingSeconds.equals(other.recordingSeconds)
@@ -234,6 +244,7 @@ public final class DomainPixelAuditFix {
                 this.action,
                 this.campaignIds,
                 this.done,
+                this.kinds,
                 this.lastSpendDate,
                 this.recordingId,
                 this.recordingSeconds,
@@ -296,6 +307,12 @@ public final class DomainPixelAuditFix {
         _FinalStage addCampaignIds(String campaignIds);
 
         _FinalStage addAllCampaignIds(List<String> campaignIds);
+
+        _FinalStage kinds(List<DomainPixelAuditFixKindsItem> kinds);
+
+        _FinalStage addKinds(DomainPixelAuditFixKindsItem kinds);
+
+        _FinalStage addAllKinds(List<DomainPixelAuditFixKindsItem> kinds);
 
         /**
          * <p>The last day those campaigns spent, as an ISO 8601 date. <code>null</code> when they spent nothing in the last 30 days.</p>
@@ -361,6 +378,8 @@ public final class DomainPixelAuditFix {
 
         private Optional<String> lastSpendDate = Optional.empty();
 
+        private List<DomainPixelAuditFixKindsItem> kinds = new ArrayList<>();
+
         private List<String> campaignIds = new ArrayList<>();
 
         private Optional<DomainPixelAuditFixAction> action = Optional.empty();
@@ -374,6 +393,7 @@ public final class DomainPixelAuditFix {
             action(other.getAction());
             campaignIds(other.getCampaignIds());
             done(other.getDone());
+            kinds(other.getKinds());
             lastSpendDate(other.getLastSpendDate());
             recordingId(other.getRecordingId());
             recordingSeconds(other.getRecordingSeconds());
@@ -598,6 +618,30 @@ public final class DomainPixelAuditFix {
         }
 
         @java.lang.Override
+        public _FinalStage addAllKinds(List<DomainPixelAuditFixKindsItem> kinds) {
+            if (kinds != null) {
+                this.kinds.addAll(kinds);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addKinds(DomainPixelAuditFixKindsItem kinds) {
+            this.kinds.add(kinds);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "kinds", nulls = Nulls.SKIP)
+        public _FinalStage kinds(List<DomainPixelAuditFixKindsItem> kinds) {
+            this.kinds.clear();
+            if (kinds != null) {
+                this.kinds.addAll(kinds);
+            }
+            return this;
+        }
+
+        @java.lang.Override
         public _FinalStage addAllCampaignIds(List<String> campaignIds) {
             if (campaignIds != null) {
                 this.campaignIds.addAll(campaignIds);
@@ -663,6 +707,7 @@ public final class DomainPixelAuditFix {
                     action,
                     campaignIds,
                     done,
+                    kinds,
                     lastSpendDate,
                     recordingId,
                     recordingSeconds,
@@ -678,6 +723,7 @@ public final class DomainPixelAuditFix {
             if (key.equalsIgnoreCase("action")
                     || key.equalsIgnoreCase("campaign_ids")
                     || key.equalsIgnoreCase("done")
+                    || key.equalsIgnoreCase("kinds")
                     || key.equalsIgnoreCase("last_spend_date")
                     || key.equalsIgnoreCase("recording_id")
                     || key.equalsIgnoreCase("recording_seconds")
