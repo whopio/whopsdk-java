@@ -5,21 +5,28 @@ package com.whop.api.resources.cards.types;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.whop.api.core.Nullable;
+import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = CreateSessionCardsResponse.Builder.class)
 public final class CreateSessionCardsResponse {
     private final String cardId;
+
+    private final Optional<String> nameOnCard;
 
     private final CreateSessionCardsResponseObject object;
 
@@ -29,10 +36,12 @@ public final class CreateSessionCardsResponse {
 
     private CreateSessionCardsResponse(
             String cardId,
+            Optional<String> nameOnCard,
             CreateSessionCardsResponseObject object,
             CreateSessionCardsResponseSession session,
             Map<String, Object> additionalProperties) {
         this.cardId = cardId;
+        this.nameOnCard = nameOnCard;
         this.object = object;
         this.session = session;
         this.additionalProperties = additionalProperties;
@@ -44,6 +53,17 @@ public final class CreateSessionCardsResponse {
     @JsonProperty("card_id")
     public String getCardId() {
         return cardId;
+    }
+
+    /**
+     * @return The cardholder name on the card. It is <code>null</code> when the card issuer could not return the name.
+     */
+    @JsonIgnore
+    public Optional<String> getNameOnCard() {
+        if (nameOnCard == null) {
+            return Optional.empty();
+        }
+        return nameOnCard;
     }
 
     /**
@@ -62,6 +82,12 @@ public final class CreateSessionCardsResponse {
         return session;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("name_on_card")
+    private Optional<String> _getNameOnCard() {
+        return nameOnCard;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -74,12 +100,15 @@ public final class CreateSessionCardsResponse {
     }
 
     private boolean equalTo(CreateSessionCardsResponse other) {
-        return cardId.equals(other.cardId) && object.equals(other.object) && session.equals(other.session);
+        return cardId.equals(other.cardId)
+                && nameOnCard.equals(other.nameOnCard)
+                && object.equals(other.object)
+                && session.equals(other.session);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.cardId, this.object, this.session);
+        return Objects.hash(this.cardId, this.nameOnCard, this.object, this.session);
     }
 
     @java.lang.Override
@@ -120,6 +149,15 @@ public final class CreateSessionCardsResponse {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>The cardholder name on the card. It is <code>null</code> when the card issuer could not return the name.</p>
+         */
+        _FinalStage nameOnCard(Optional<String> nameOnCard);
+
+        _FinalStage nameOnCard(String nameOnCard);
+
+        _FinalStage nameOnCard(Nullable<String> nameOnCard);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -130,6 +168,8 @@ public final class CreateSessionCardsResponse {
 
         private CreateSessionCardsResponseSession session;
 
+        private Optional<String> nameOnCard = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -137,6 +177,7 @@ public final class CreateSessionCardsResponse {
         @java.lang.Override
         public Builder from(CreateSessionCardsResponse other) {
             cardId(other.getCardId());
+            nameOnCard(other.getNameOnCard());
             object(other.getObject());
             session(other.getSession());
             return this;
@@ -175,14 +216,53 @@ public final class CreateSessionCardsResponse {
             return this;
         }
 
+        /**
+         * <p>The cardholder name on the card. It is <code>null</code> when the card issuer could not return the name.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage nameOnCard(Nullable<String> nameOnCard) {
+            if (nameOnCard.isNull()) {
+                this.nameOnCard = null;
+            } else if (nameOnCard.isEmpty()) {
+                this.nameOnCard = Optional.empty();
+            } else {
+                this.nameOnCard = Optional.of(nameOnCard.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The cardholder name on the card. It is <code>null</code> when the card issuer could not return the name.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage nameOnCard(String nameOnCard) {
+            this.nameOnCard = Optional.ofNullable(nameOnCard);
+            return this;
+        }
+
+        /**
+         * <p>The cardholder name on the card. It is <code>null</code> when the card issuer could not return the name.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "name_on_card", nulls = Nulls.SKIP)
+        public _FinalStage nameOnCard(Optional<String> nameOnCard) {
+            this.nameOnCard = nameOnCard;
+            return this;
+        }
+
         @java.lang.Override
         public CreateSessionCardsResponse build() {
-            return new CreateSessionCardsResponse(cardId, object, session, additionalProperties);
+            return new CreateSessionCardsResponse(cardId, nameOnCard, object, session, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("card_id") || key.equalsIgnoreCase("object") || key.equalsIgnoreCase("session")) {
+            if (key.equalsIgnoreCase("card_id")
+                    || key.equalsIgnoreCase("name_on_card")
+                    || key.equalsIgnoreCase("object")
+                    || key.equalsIgnoreCase("session")) {
                 return;
             }
             this.additionalProperties.put(key, value);
