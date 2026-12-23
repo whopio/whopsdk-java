@@ -1681,18 +1681,17 @@ src/main/java/com/whop/api/resources/invoices/AsyncInvoicesClient.java
 src/main/java/com/whop/api/resources/invoices/AsyncRawInvoicesClient.java
 src/main/java/com/whop/api/resources/invoices/InvoicesClient.java
 src/main/java/com/whop/api/resources/invoices/RawInvoicesClient.java
+src/main/java/com/whop/api/resources/invoices/requests/CancelInvoicesRequest.java
 src/main/java/com/whop/api/resources/invoices/requests/ChargeInvoicesRequest.java
 src/main/java/com/whop/api/resources/invoices/requests/CreateInvoicesRequest.java
 src/main/java/com/whop/api/resources/invoices/requests/DeleteInvoicesRequest.java
 src/main/java/com/whop/api/resources/invoices/requests/GeneratePdfInvoicesRequest.java
 src/main/java/com/whop/api/resources/invoices/requests/IssueInvoicesRequest.java
 src/main/java/com/whop/api/resources/invoices/requests/ListInvoicesRequest.java
-src/main/java/com/whop/api/resources/invoices/requests/MarkUncollectibleInvoicesRequest.java
 src/main/java/com/whop/api/resources/invoices/requests/RetrieveInvoicesRequest.java
 src/main/java/com/whop/api/resources/invoices/requests/SendInvoicesRequest.java
 src/main/java/com/whop/api/resources/invoices/requests/UnscheduleInvoicesRequest.java
 src/main/java/com/whop/api/resources/invoices/requests/UpdateInvoicesRequest.java
-src/main/java/com/whop/api/resources/invoices/requests/VoidInvoicesRequest.java
 src/main/java/com/whop/api/resources/invoices/sends/AsyncRawSendsClient.java
 src/main/java/com/whop/api/resources/invoices/sends/AsyncSendsClient.java
 src/main/java/com/whop/api/resources/invoices/sends/RawSendsClient.java
@@ -1700,6 +1699,7 @@ src/main/java/com/whop/api/resources/invoices/sends/SendsClient.java
 src/main/java/com/whop/api/resources/invoices/sends/requests/ListSendsRequest.java
 src/main/java/com/whop/api/resources/invoices/sends/types/ListSendsResponse.java
 src/main/java/com/whop/api/resources/invoices/sends/types/ListSendsResponsePageInfo.java
+src/main/java/com/whop/api/resources/invoices/types/CancelInvoicesRequestCancellationMode.java
 src/main/java/com/whop/api/resources/invoices/types/CreateInvoicesRequestBillingAddress.java
 src/main/java/com/whop/api/resources/invoices/types/CreateInvoicesRequestItemsItem.java
 src/main/java/com/whop/api/resources/invoices/types/CreateInvoicesRequestItemsItemVariant.java

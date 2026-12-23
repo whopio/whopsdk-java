@@ -25909,6 +25909,74 @@ client.invoices().update(
 </dl>
 </details>
 
+<details><summary><code>client.invoices.cancel(id, request) -> Invoice</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancels an invoice in the way `cancellation_mode` names. `void` voids a draft, open, or uncollectible invoice, and its `status` becomes `void`. `uncollectible` marks an open invoice as one you don't expect to collect. Its `status` becomes `uncollectible`, and its payment link stops working. `close` stops the past due reminders and automatic charges of an open invoice whose items are all one-time. Its `status` stays `open`, and the customer can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in the requested way is returned unchanged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.invoices().cancel(
+    "id",
+    CancelInvoicesRequest
+        .builder()
+        .cancellationMode(CancelInvoicesRequestCancellationMode.VOID)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The invoice's pay_ ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cancellationMode:** `CancelInvoicesRequestCancellationMode` — How to cancel the invoice: `void`, `uncollectible`, or `close`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.invoices.charge(id, request) -> Invoice</code></summary>
 <dl>
 <dd>
@@ -25921,7 +25989,7 @@ client.invoices().update(
 <dl>
 <dd>
 
-Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts and while another payment is in progress.
+Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts, for closed invoices, and while another payment is in progress.
 </dd>
 </dl>
 </dd>
@@ -26118,65 +26186,6 @@ client.invoices().issue(
 </dl>
 </details>
 
-<details><summary><code>client.invoices.markUncollectible(id) -> Invoice</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Marks an open invoice as uncollectible. Its checkout link stops working.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.invoices().markUncollectible(
-    "id",
-    MarkUncollectibleInvoicesRequest
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — The invoice's pay_ ID.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 <details><summary><code>client.invoices.send(id, request) -> Invoice</code></summary>
 <dl>
 <dd>
@@ -26314,65 +26323,6 @@ Cancels a draft's scheduled send, so it can be edited again. An invoice with no 
 client.invoices().unschedule(
     "id",
     UnscheduleInvoicesRequest
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — The invoice's pay_ ID.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.invoices.void_(id) -> Invoice</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Voids a draft or unpaid invoice.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.invoices().void_(
-    "id",
-    VoidInvoicesRequest
         .builder()
         .build()
 );

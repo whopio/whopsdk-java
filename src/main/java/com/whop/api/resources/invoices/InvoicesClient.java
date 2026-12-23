@@ -7,18 +7,17 @@ import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.Suppliers;
 import com.whop.api.core.pagination.SyncPagingIterable;
+import com.whop.api.resources.invoices.requests.CancelInvoicesRequest;
 import com.whop.api.resources.invoices.requests.ChargeInvoicesRequest;
 import com.whop.api.resources.invoices.requests.CreateInvoicesRequest;
 import com.whop.api.resources.invoices.requests.DeleteInvoicesRequest;
 import com.whop.api.resources.invoices.requests.GeneratePdfInvoicesRequest;
 import com.whop.api.resources.invoices.requests.IssueInvoicesRequest;
 import com.whop.api.resources.invoices.requests.ListInvoicesRequest;
-import com.whop.api.resources.invoices.requests.MarkUncollectibleInvoicesRequest;
 import com.whop.api.resources.invoices.requests.RetrieveInvoicesRequest;
 import com.whop.api.resources.invoices.requests.SendInvoicesRequest;
 import com.whop.api.resources.invoices.requests.UnscheduleInvoicesRequest;
 import com.whop.api.resources.invoices.requests.UpdateInvoicesRequest;
-import com.whop.api.resources.invoices.requests.VoidInvoicesRequest;
 import com.whop.api.resources.invoices.sends.SendsClient;
 import com.whop.api.resources.invoices.types.DeleteInvoicesResponse;
 import com.whop.api.types.Invoice;
@@ -172,28 +171,42 @@ public class InvoicesClient {
     }
 
     /**
-     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts and while another payment is in progress.
+     * Cancels an invoice in the way <code>cancellation_mode</code> names. <code>void</code> voids a draft, open, or uncollectible invoice, and its <code>status</code> becomes <code>void</code>. <code>uncollectible</code> marks an open invoice as one you don't expect to collect. Its <code>status</code> becomes <code>uncollectible</code>, and its payment link stops working. <code>close</code> stops the past due reminders and automatic charges of an open invoice whose items are all one-time. Its <code>status</code> stays <code>open</code>, and the customer can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in the requested way is returned unchanged.
+     */
+    public Invoice cancel(String id, CancelInvoicesRequest request) {
+        return this.rawClient.cancel(id, request).body();
+    }
+
+    /**
+     * Cancels an invoice in the way <code>cancellation_mode</code> names. <code>void</code> voids a draft, open, or uncollectible invoice, and its <code>status</code> becomes <code>void</code>. <code>uncollectible</code> marks an open invoice as one you don't expect to collect. Its <code>status</code> becomes <code>uncollectible</code>, and its payment link stops working. <code>close</code> stops the past due reminders and automatic charges of an open invoice whose items are all one-time. Its <code>status</code> stays <code>open</code>, and the customer can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in the requested way is returned unchanged.
+     */
+    public Invoice cancel(String id, CancelInvoicesRequest request, RequestOptions requestOptions) {
+        return this.rawClient.cancel(id, request, requestOptions).body();
+    }
+
+    /**
+     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts, for closed invoices, and while another payment is in progress.
      */
     public Invoice charge(String id) {
         return this.rawClient.charge(id).body();
     }
 
     /**
-     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts and while another payment is in progress.
+     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts, for closed invoices, and while another payment is in progress.
      */
     public Invoice charge(String id, RequestOptions requestOptions) {
         return this.rawClient.charge(id, requestOptions).body();
     }
 
     /**
-     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts and while another payment is in progress.
+     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts, for closed invoices, and while another payment is in progress.
      */
     public Invoice charge(String id, ChargeInvoicesRequest request) {
         return this.rawClient.charge(id, request).body();
     }
 
     /**
-     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts and while another payment is in progress.
+     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts, for closed invoices, and while another payment is in progress.
      */
     public Invoice charge(String id, ChargeInvoicesRequest request, RequestOptions requestOptions) {
         return this.rawClient.charge(id, request, requestOptions).body();
@@ -256,35 +269,6 @@ public class InvoicesClient {
     }
 
     /**
-     * Marks an open invoice as uncollectible. Its checkout link stops working.
-     */
-    public Invoice markUncollectible(String id) {
-        return this.rawClient.markUncollectible(id).body();
-    }
-
-    /**
-     * Marks an open invoice as uncollectible. Its checkout link stops working.
-     */
-    public Invoice markUncollectible(String id, RequestOptions requestOptions) {
-        return this.rawClient.markUncollectible(id, requestOptions).body();
-    }
-
-    /**
-     * Marks an open invoice as uncollectible. Its checkout link stops working.
-     */
-    public Invoice markUncollectible(String id, MarkUncollectibleInvoicesRequest request) {
-        return this.rawClient.markUncollectible(id, request).body();
-    }
-
-    /**
-     * Marks an open invoice as uncollectible. Its checkout link stops working.
-     */
-    public Invoice markUncollectible(
-            String id, MarkUncollectibleInvoicesRequest request, RequestOptions requestOptions) {
-        return this.rawClient.markUncollectible(id, request, requestOptions).body();
-    }
-
-    /**
      * Issues a draft and emails it to its recipients, with reminders after the due date. A draft with no <code>payment_method_id</code> needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>, and is never charged. A draft with a <code>payment_method_id</code> needs <code>payment:charge</code>: with a <code>charge_at</code>, or when its <code>due_at</code> is still ahead, it is emailed now and charged to that method at that time (see <code>scheduled_charge_at</code>); otherwise it is charged right away instead of emailed. Voiding the invoice, marking it uncollectible, or paying it first cancels the scheduled charge, and its recipients get the payment link if a charge fails. Sending an open invoice needs <code>payment:charge</code> and emails it again, up to three emails a day including the first send. With <code>send_at</code>, the draft is sent at that time instead, and cannot be edited, except its recipients, until it is sent or unscheduled. Each email, reminders included, is sent separately to the customer email shown on the invoice and to each address in <code>recipient_emails</code>, so recipients never see each other's addresses. With <code>send_as</code> set to <code>quote</code>, the draft is emailed as a quote with a link to view it, and it stays a draft. It can still be edited, it cannot be paid, and nothing is charged. A draft sent as a quote is not issued automatically on its <code>due_at</code>. The link stops working when the invoice is paid, void, or deleted. Send the quote again after an edit. A draft can be sent as a quote up to five times a day. A quote cannot use <code>send_at</code>, <code>charge_at</code>, or <code>collection_method</code>.
      */
     public Invoice send(String id) {
@@ -338,34 +322,6 @@ public class InvoicesClient {
      */
     public Invoice unschedule(String id, UnscheduleInvoicesRequest request, RequestOptions requestOptions) {
         return this.rawClient.unschedule(id, request, requestOptions).body();
-    }
-
-    /**
-     * Voids a draft or unpaid invoice.
-     */
-    public Invoice void_(String id) {
-        return this.rawClient.void_(id).body();
-    }
-
-    /**
-     * Voids a draft or unpaid invoice.
-     */
-    public Invoice void_(String id, RequestOptions requestOptions) {
-        return this.rawClient.void_(id, requestOptions).body();
-    }
-
-    /**
-     * Voids a draft or unpaid invoice.
-     */
-    public Invoice void_(String id, VoidInvoicesRequest request) {
-        return this.rawClient.void_(id, request).body();
-    }
-
-    /**
-     * Voids a draft or unpaid invoice.
-     */
-    public Invoice void_(String id, VoidInvoicesRequest request, RequestOptions requestOptions) {
-        return this.rawClient.void_(id, request, requestOptions).body();
     }
 
     public SendsClient sends() {

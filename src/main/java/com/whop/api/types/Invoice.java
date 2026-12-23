@@ -45,6 +45,10 @@ public final class Invoice {
 
     private final Optional<String> checkoutLink;
 
+    private final boolean closable;
+
+    private final Optional<String> closedAt;
+
     private final String createdAt;
 
     private final Optional<String> customerName;
@@ -133,6 +137,8 @@ public final class Invoice {
             double buyerFeePercentage,
             boolean chargeAtSubscriptionStart,
             Optional<String> checkoutLink,
+            boolean closable,
+            Optional<String> closedAt,
             String createdAt,
             Optional<String> customerName,
             boolean deletable,
@@ -181,6 +187,8 @@ public final class Invoice {
         this.buyerFeePercentage = buyerFeePercentage;
         this.chargeAtSubscriptionStart = chargeAtSubscriptionStart;
         this.checkoutLink = checkoutLink;
+        this.closable = closable;
+        this.closedAt = closedAt;
         this.createdAt = createdAt;
         this.customerName = customerName;
         this.deletable = deletable;
@@ -286,6 +294,25 @@ public final class Invoice {
             return Optional.empty();
         }
         return checkoutLink;
+    }
+
+    /**
+     * @return True when <code>POST /invoices/{id}/cancel</code> with <code>cancellation_mode</code> set to <code>close</code> can close this invoice. An open invoice qualifies when all its items are one-time, no payment on it is in progress, and it is not closed yet.
+     */
+    @JsonProperty("closable")
+    public boolean getClosable() {
+        return closable;
+    }
+
+    /**
+     * @return When the invoice was closed, as an ISO 8601 timestamp. A closed invoice gets no past due reminders and no automatic charges. Closing does not change its <code>status</code>. The customer can still pay it with its payment link. <code>null</code> for an invoice that was never closed.
+     */
+    @JsonIgnore
+    public Optional<String> getClosedAt() {
+        if (closedAt == null) {
+            return Optional.empty();
+        }
+        return closedAt;
     }
 
     @JsonProperty("created_at")
@@ -478,7 +505,7 @@ public final class Invoice {
     }
 
     /**
-     * @return Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. <code>true</code> by default. <code>false</code> stops them, including ones already scheduled. Reminders go out only while this and the account's <code>invoice_reminder_emails</code> preference are both <code>true</code>. The invoice itself is still sent.
+     * @return Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. <code>true</code> by default. <code>false</code> stops them, including ones already scheduled. Reminders go out only while this and the account's <code>invoice_reminder_emails</code> preference are both <code>true</code>. A closed invoice gets no reminders. The invoice itself is still sent.
      */
     @JsonProperty("reminders_enabled")
     public boolean getRemindersEnabled() {
@@ -608,6 +635,12 @@ public final class Invoice {
     @JsonProperty("checkout_link")
     private Optional<String> _getCheckoutLink() {
         return checkoutLink;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("closed_at")
+    private Optional<String> _getClosedAt() {
+        return closedAt;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -751,6 +784,8 @@ public final class Invoice {
                 && buyerFeePercentage == other.buyerFeePercentage
                 && chargeAtSubscriptionStart == other.chargeAtSubscriptionStart
                 && checkoutLink.equals(other.checkoutLink)
+                && closable == other.closable
+                && closedAt.equals(other.closedAt)
                 && createdAt.equals(other.createdAt)
                 && customerName.equals(other.customerName)
                 && deletable == other.deletable
@@ -803,6 +838,8 @@ public final class Invoice {
                 this.buyerFeePercentage,
                 this.chargeAtSubscriptionStart,
                 this.checkoutLink,
+                this.closable,
+                this.closedAt,
                 this.createdAt,
                 this.customerName,
                 this.deletable,
@@ -881,7 +918,14 @@ public final class Invoice {
         /**
          * <p>True when the customer pays only the initial fee of each item now and is first charged the renewal price at <code>subscription_starts_at</code>. Until then the membership is <code>scheduled</code> and has no access.</p>
          */
-        CreatedAtStage chargeAtSubscriptionStart(boolean chargeAtSubscriptionStart);
+        ClosableStage chargeAtSubscriptionStart(boolean chargeAtSubscriptionStart);
+    }
+
+    public interface ClosableStage {
+        /**
+         * <p>True when <code>POST /invoices/{id}/cancel</code> with <code>cancellation_mode</code> set to <code>close</code> can close this invoice. An open invoice qualifies when all its items are one-time, no payment on it is in progress, and it is not closed yet.</p>
+         */
+        CreatedAtStage closable(boolean closable);
     }
 
     public interface CreatedAtStage {
@@ -920,7 +964,7 @@ public final class Invoice {
 
     public interface RemindersEnabledStage {
         /**
-         * <p>Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. <code>true</code> by default. <code>false</code> stops them, including ones already scheduled. Reminders go out only while this and the account's <code>invoice_reminder_emails</code> preference are both <code>true</code>. The invoice itself is still sent.</p>
+         * <p>Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. <code>true</code> by default. <code>false</code> stops them, including ones already scheduled. Reminders go out only while this and the account's <code>invoice_reminder_emails</code> preference are both <code>true</code>. A closed invoice gets no reminders. The invoice itself is still sent.</p>
          */
         SendsOnDueDateStage remindersEnabled(boolean remindersEnabled);
     }
@@ -992,6 +1036,15 @@ public final class Invoice {
         _FinalStage checkoutLink(String checkoutLink);
 
         _FinalStage checkoutLink(Nullable<String> checkoutLink);
+
+        /**
+         * <p>When the invoice was closed, as an ISO 8601 timestamp. A closed invoice gets no past due reminders and no automatic charges. Closing does not change its <code>status</code>. The customer can still pay it with its payment link. <code>null</code> for an invoice that was never closed.</p>
+         */
+        _FinalStage closedAt(Optional<String> closedAt);
+
+        _FinalStage closedAt(String closedAt);
+
+        _FinalStage closedAt(Nullable<String> closedAt);
 
         _FinalStage customerName(Optional<String> customerName);
 
@@ -1178,6 +1231,7 @@ public final class Invoice {
                     BuyerFeeAmountStage,
                     BuyerFeePercentageStage,
                     ChargeAtSubscriptionStartStage,
+                    ClosableStage,
                     CreatedAtStage,
                     DeletableStage,
                     DiscountAmountStage,
@@ -1205,6 +1259,8 @@ public final class Invoice {
         private double buyerFeePercentage;
 
         private boolean chargeAtSubscriptionStart;
+
+        private boolean closable;
 
         private String createdAt;
 
@@ -1282,6 +1338,8 @@ public final class Invoice {
 
         private Optional<String> customerName = Optional.empty();
 
+        private Optional<String> closedAt = Optional.empty();
+
         private Optional<String> checkoutLink = Optional.empty();
 
         private Optional<PaymentAddress> billingAddress = Optional.empty();
@@ -1303,6 +1361,8 @@ public final class Invoice {
             buyerFeePercentage(other.getBuyerFeePercentage());
             chargeAtSubscriptionStart(other.getChargeAtSubscriptionStart());
             checkoutLink(other.getCheckoutLink());
+            closable(other.getClosable());
+            closedAt(other.getClosedAt());
             createdAt(other.getCreatedAt());
             customerName(other.getCustomerName());
             deletable(other.getDeletable());
@@ -1389,8 +1449,19 @@ public final class Invoice {
          */
         @java.lang.Override
         @JsonSetter("charge_at_subscription_start")
-        public CreatedAtStage chargeAtSubscriptionStart(boolean chargeAtSubscriptionStart) {
+        public ClosableStage chargeAtSubscriptionStart(boolean chargeAtSubscriptionStart) {
             this.chargeAtSubscriptionStart = chargeAtSubscriptionStart;
+            return this;
+        }
+
+        /**
+         * <p>True when <code>POST /invoices/{id}/cancel</code> with <code>cancellation_mode</code> set to <code>close</code> can close this invoice. An open invoice qualifies when all its items are one-time, no payment on it is in progress, and it is not closed yet.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("closable")
+        public CreatedAtStage closable(boolean closable) {
+            this.closable = closable;
             return this;
         }
 
@@ -1452,7 +1523,7 @@ public final class Invoice {
         }
 
         /**
-         * <p>Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. <code>true</code> by default. <code>false</code> stops them, including ones already scheduled. Reminders go out only while this and the account's <code>invoice_reminder_emails</code> preference are both <code>true</code>. The invoice itself is still sent.</p>
+         * <p>Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. <code>true</code> by default. <code>false</code> stops them, including ones already scheduled. Reminders go out only while this and the account's <code>invoice_reminder_emails</code> preference are both <code>true</code>. A closed invoice gets no reminders. The invoice itself is still sent.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -2233,6 +2304,42 @@ public final class Invoice {
         }
 
         /**
+         * <p>When the invoice was closed, as an ISO 8601 timestamp. A closed invoice gets no past due reminders and no automatic charges. Closing does not change its <code>status</code>. The customer can still pay it with its payment link. <code>null</code> for an invoice that was never closed.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage closedAt(Nullable<String> closedAt) {
+            if (closedAt.isNull()) {
+                this.closedAt = null;
+            } else if (closedAt.isEmpty()) {
+                this.closedAt = Optional.empty();
+            } else {
+                this.closedAt = Optional.of(closedAt.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>When the invoice was closed, as an ISO 8601 timestamp. A closed invoice gets no past due reminders and no automatic charges. Closing does not change its <code>status</code>. The customer can still pay it with its payment link. <code>null</code> for an invoice that was never closed.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage closedAt(String closedAt) {
+            this.closedAt = Optional.ofNullable(closedAt);
+            return this;
+        }
+
+        /**
+         * <p>When the invoice was closed, as an ISO 8601 timestamp. A closed invoice gets no past due reminders and no automatic charges. Closing does not change its <code>status</code>. The customer can still pay it with its payment link. <code>null</code> for an invoice that was never closed.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "closed_at", nulls = Nulls.SKIP)
+        public _FinalStage closedAt(Optional<String> closedAt) {
+            this.closedAt = closedAt;
+            return this;
+        }
+
+        /**
          * <p>A signed link that opens this invoice in a checkout session so the buyer can pay it. Pass it as <code>link</code> to <code>POST /checkout_sessions</code>. Present while the invoice is open. <code>null</code> in any other status, for an invoice billed to a business buyer, and for an invoice whose membership was canceled. Also <code>null</code> unless you have <code>payment:charge</code>, or <code>invoice:create</code> or <code>invoice:update</code> on an invoice with no <code>payment_method_id</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -2341,6 +2448,8 @@ public final class Invoice {
                     buyerFeePercentage,
                     chargeAtSubscriptionStart,
                     checkoutLink,
+                    closable,
+                    closedAt,
                     createdAt,
                     customerName,
                     deletable,
@@ -2393,6 +2502,8 @@ public final class Invoice {
                     || key.equalsIgnoreCase("buyer_fee_percentage")
                     || key.equalsIgnoreCase("charge_at_subscription_start")
                     || key.equalsIgnoreCase("checkout_link")
+                    || key.equalsIgnoreCase("closable")
+                    || key.equalsIgnoreCase("closed_at")
                     || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("customer_name")
                     || key.equalsIgnoreCase("deletable")

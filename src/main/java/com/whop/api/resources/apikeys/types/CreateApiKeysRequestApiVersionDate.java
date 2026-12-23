@@ -268,6 +268,9 @@ public final class CreateApiKeysRequestApiVersionDate {
     public static final CreateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX1113 =
             new CreateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX1113, "2026-11-13");
 
+    public static final CreateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX12221 =
+            new CreateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX12221, "2026-12-22-1");
+
     public static final CreateApiKeysRequestApiVersionDate TWO_THOUSAND_TWENTY_SIX10271 =
             new CreateApiKeysRequestApiVersionDate(Value.TWO_THOUSAND_TWENTY_SIX10271, "2026-10-27-1");
 
@@ -667,6 +670,8 @@ public final class CreateApiKeysRequestApiVersionDate {
                 return visitor.visitTwoThousandTwentySix0906();
             case TWO_THOUSAND_TWENTY_SIX1113:
                 return visitor.visitTwoThousandTwentySix1113();
+            case TWO_THOUSAND_TWENTY_SIX12221:
+                return visitor.visitTwoThousandTwentySix12221();
             case TWO_THOUSAND_TWENTY_SIX10271:
                 return visitor.visitTwoThousandTwentySix10271();
             case TWO_THOUSAND_TWENTY_SIX1024:
@@ -978,6 +983,8 @@ public final class CreateApiKeysRequestApiVersionDate {
                 return TWO_THOUSAND_TWENTY_SIX0906;
             case "2026-11-13":
                 return TWO_THOUSAND_TWENTY_SIX1113;
+            case "2026-12-22-1":
+                return TWO_THOUSAND_TWENTY_SIX12221;
             case "2026-10-27-1":
                 return TWO_THOUSAND_TWENTY_SIX10271;
             case "2026-10-24":
@@ -1414,6 +1421,8 @@ public final class CreateApiKeysRequestApiVersionDate {
 
         TWO_THOUSAND_TWENTY_SIX1222,
 
+        TWO_THOUSAND_TWENTY_SIX12221,
+
         UNKNOWN
     }
 
@@ -1719,6 +1728,8 @@ public final class CreateApiKeysRequestApiVersionDate {
         T visitTwoThousandTwentySix1219();
 
         T visitTwoThousandTwentySix1222();
+
+        T visitTwoThousandTwentySix12221();
 
         T visitUnknown(String unknownType);
     }

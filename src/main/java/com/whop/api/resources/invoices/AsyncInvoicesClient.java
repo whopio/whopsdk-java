@@ -8,18 +8,17 @@ import com.whop.api.core.RequestOptions;
 import com.whop.api.core.Suppliers;
 import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.core.pagination.SyncPagingIterable;
+import com.whop.api.resources.invoices.requests.CancelInvoicesRequest;
 import com.whop.api.resources.invoices.requests.ChargeInvoicesRequest;
 import com.whop.api.resources.invoices.requests.CreateInvoicesRequest;
 import com.whop.api.resources.invoices.requests.DeleteInvoicesRequest;
 import com.whop.api.resources.invoices.requests.GeneratePdfInvoicesRequest;
 import com.whop.api.resources.invoices.requests.IssueInvoicesRequest;
 import com.whop.api.resources.invoices.requests.ListInvoicesRequest;
-import com.whop.api.resources.invoices.requests.MarkUncollectibleInvoicesRequest;
 import com.whop.api.resources.invoices.requests.RetrieveInvoicesRequest;
 import com.whop.api.resources.invoices.requests.SendInvoicesRequest;
 import com.whop.api.resources.invoices.requests.UnscheduleInvoicesRequest;
 import com.whop.api.resources.invoices.requests.UpdateInvoicesRequest;
-import com.whop.api.resources.invoices.requests.VoidInvoicesRequest;
 import com.whop.api.resources.invoices.sends.AsyncSendsClient;
 import com.whop.api.resources.invoices.types.DeleteInvoicesResponse;
 import com.whop.api.types.Invoice;
@@ -308,7 +307,35 @@ public class AsyncInvoicesClient {
     }
 
     /**
-     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts and while another payment is in progress.
+     * Cancels an invoice in the way <code>cancellation_mode</code> names. <code>void</code> voids a draft, open, or uncollectible invoice, and its <code>status</code> becomes <code>void</code>. <code>uncollectible</code> marks an open invoice as one you don't expect to collect. Its <code>status</code> becomes <code>uncollectible</code>, and its payment link stops working. <code>close</code> stops the past due reminders and automatic charges of an open invoice whose items are all one-time. Its <code>status</code> stays <code>open</code>, and the customer can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in the requested way is returned unchanged.
+     */
+    public CompletableFuture<Invoice> cancel(String id, CancelInvoicesRequest request) {
+        CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.cancel(id, request);
+        CompletableFuture<Invoice> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Cancels an invoice in the way <code>cancellation_mode</code> names. <code>void</code> voids a draft, open, or uncollectible invoice, and its <code>status</code> becomes <code>void</code>. <code>uncollectible</code> marks an open invoice as one you don't expect to collect. Its <code>status</code> becomes <code>uncollectible</code>, and its payment link stops working. <code>close</code> stops the past due reminders and automatic charges of an open invoice whose items are all one-time. Its <code>status</code> stays <code>open</code>, and the customer can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in the requested way is returned unchanged.
+     */
+    public CompletableFuture<Invoice> cancel(String id, CancelInvoicesRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.cancel(id, request, requestOptions);
+        CompletableFuture<Invoice> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts, for closed invoices, and while another payment is in progress.
      */
     public CompletableFuture<Invoice> charge(String id) {
         CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.charge(id);
@@ -322,7 +349,7 @@ public class AsyncInvoicesClient {
     }
 
     /**
-     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts and while another payment is in progress.
+     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts, for closed invoices, and while another payment is in progress.
      */
     public CompletableFuture<Invoice> charge(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.charge(id, requestOptions);
@@ -336,7 +363,7 @@ public class AsyncInvoicesClient {
     }
 
     /**
-     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts and while another payment is in progress.
+     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts, for closed invoices, and while another payment is in progress.
      */
     public CompletableFuture<Invoice> charge(String id, ChargeInvoicesRequest request) {
         CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.charge(id, request);
@@ -350,7 +377,7 @@ public class AsyncInvoicesClient {
     }
 
     /**
-     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts and while another payment is in progress.
+     * Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes <code>paid</code>, or, if declined, stays <code>open</code> and its recipients are emailed the <code>checkout_link</code>. Refused for drafts, for closed invoices, and while another payment is in progress.
      */
     public CompletableFuture<Invoice> charge(String id, ChargeInvoicesRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.charge(id, request, requestOptions);
@@ -478,65 +505,6 @@ public class AsyncInvoicesClient {
     }
 
     /**
-     * Marks an open invoice as uncollectible. Its checkout link stops working.
-     */
-    public CompletableFuture<Invoice> markUncollectible(String id) {
-        CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.markUncollectible(id);
-        CompletableFuture<Invoice> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Marks an open invoice as uncollectible. Its checkout link stops working.
-     */
-    public CompletableFuture<Invoice> markUncollectible(String id, RequestOptions requestOptions) {
-        CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture =
-                this.rawClient.markUncollectible(id, requestOptions);
-        CompletableFuture<Invoice> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Marks an open invoice as uncollectible. Its checkout link stops working.
-     */
-    public CompletableFuture<Invoice> markUncollectible(String id, MarkUncollectibleInvoicesRequest request) {
-        CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.markUncollectible(id, request);
-        CompletableFuture<Invoice> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Marks an open invoice as uncollectible. Its checkout link stops working.
-     */
-    public CompletableFuture<Invoice> markUncollectible(
-            String id, MarkUncollectibleInvoicesRequest request, RequestOptions requestOptions) {
-        CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture =
-                this.rawClient.markUncollectible(id, request, requestOptions);
-        CompletableFuture<Invoice> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
      * Issues a draft and emails it to its recipients, with reminders after the due date. A draft with no <code>payment_method_id</code> needs <code>invoice:update</code>, <code>invoice:create</code>, or <code>payment:charge</code>, and is never charged. A draft with a <code>payment_method_id</code> needs <code>payment:charge</code>: with a <code>charge_at</code>, or when its <code>due_at</code> is still ahead, it is emailed now and charged to that method at that time (see <code>scheduled_charge_at</code>); otherwise it is charged right away instead of emailed. Voiding the invoice, marking it uncollectible, or paying it first cancels the scheduled charge, and its recipients get the payment link if a charge fails. Sending an open invoice needs <code>payment:charge</code> and emails it again, up to three emails a day including the first send. With <code>send_at</code>, the draft is sent at that time instead, and cannot be edited, except its recipients, until it is sent or unscheduled. Each email, reminders included, is sent separately to the customer email shown on the invoice and to each address in <code>recipient_emails</code>, so recipients never see each other's addresses. With <code>send_as</code> set to <code>quote</code>, the draft is emailed as a quote with a link to view it, and it stays a draft. It can still be edited, it cannot be paid, and nothing is charged. A draft sent as a quote is not issued automatically on its <code>due_at</code>. The link stops working when the invoice is paid, void, or deleted. Send the quote again after an edit. A draft can be sent as a quote up to five times a day. A quote cannot use <code>send_at</code>, <code>charge_at</code>, or <code>collection_method</code>.
      */
     public CompletableFuture<Invoice> send(String id) {
@@ -641,62 +609,6 @@ public class AsyncInvoicesClient {
             String id, UnscheduleInvoicesRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture =
                 this.rawClient.unschedule(id, request, requestOptions);
-        CompletableFuture<Invoice> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Voids a draft or unpaid invoice.
-     */
-    public CompletableFuture<Invoice> void_(String id) {
-        CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.void_(id);
-        CompletableFuture<Invoice> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Voids a draft or unpaid invoice.
-     */
-    public CompletableFuture<Invoice> void_(String id, RequestOptions requestOptions) {
-        CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.void_(id, requestOptions);
-        CompletableFuture<Invoice> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Voids a draft or unpaid invoice.
-     */
-    public CompletableFuture<Invoice> void_(String id, VoidInvoicesRequest request) {
-        CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.void_(id, request);
-        CompletableFuture<Invoice> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Voids a draft or unpaid invoice.
-     */
-    public CompletableFuture<Invoice> void_(String id, VoidInvoicesRequest request, RequestOptions requestOptions) {
-        CompletableFuture<WhopApiHttpResponse<Invoice>> rawFuture = this.rawClient.void_(id, request, requestOptions);
         CompletableFuture<Invoice> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
