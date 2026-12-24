@@ -205,7 +205,7 @@ public final class UpdateInvoicesRequest {
     }
 
     /**
-     * @return Up to 50 caller-owned string key/value pairs. The <code>invoice_memo</code> key is reserved and ignored; set <code>memo</code> instead.
+     * @return Up to 50 caller-owned string key/value pairs. An update replaces all of the pairs, and an empty object clears them. The <code>invoice_memo</code> key is reserved and ignored. Set <code>memo</code> instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.
      */
     @JsonProperty("metadata")
     public Optional<Map<String, String>> getMetadata() {
@@ -679,7 +679,7 @@ public final class UpdateInvoicesRequest {
         }
 
         /**
-         * <p>Up to 50 caller-owned string key/value pairs. The <code>invoice_memo</code> key is reserved and ignored; set <code>memo</code> instead.</p>
+         * <p>Up to 50 caller-owned string key/value pairs. An update replaces all of the pairs, and an empty object clears them. The <code>invoice_memo</code> key is reserved and ignored. Set <code>memo</code> instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.</p>
          */
         @JsonSetter(value = "metadata", nulls = Nulls.SKIP)
         public Builder metadata(Optional<Map<String, String>> metadata) {
