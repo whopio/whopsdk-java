@@ -4841,6 +4841,8 @@ src/main/java/com/whop/api/types/RecommendedActionCheckoutChangePreview.java
 src/main/java/com/whop/api/types/RecommendedActionCheckoutPreviewSide.java
 src/main/java/com/whop/api/types/RecommendedActionEmailPreview.java
 src/main/java/com/whop/api/types/RecommendedActionPreview.java
+src/main/java/com/whop/api/types/RecommendedActionSeoChange.java
+src/main/java/com/whop/api/types/RecommendedActionSeoPage.java
 src/main/java/com/whop/api/types/RecommendedActionStat.java
 src/main/java/com/whop/api/types/RecommendedActionStatDirection.java
 src/main/java/com/whop/api/types/RecommendedActionStatus.java

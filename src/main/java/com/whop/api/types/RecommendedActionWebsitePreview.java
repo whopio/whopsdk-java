@@ -40,6 +40,8 @@ public final class RecommendedActionWebsitePreview {
 
     private final List<String> pagePaths;
 
+    private final List<RecommendedActionSeoChange> seoChanges;
+
     private final Optional<Integer> trafficPercent;
 
     private final Map<String, Object> additionalProperties;
@@ -52,6 +54,7 @@ public final class RecommendedActionWebsitePreview {
             String draftBuildId,
             Optional<String> flagKey,
             List<String> pagePaths,
+            List<RecommendedActionSeoChange> seoChanges,
             Optional<Integer> trafficPercent,
             Map<String, Object> additionalProperties) {
         this.appId = appId;
@@ -61,6 +64,7 @@ public final class RecommendedActionWebsitePreview {
         this.draftBuildId = draftBuildId;
         this.flagKey = flagKey;
         this.pagePaths = pagePaths;
+        this.seoChanges = seoChanges;
         this.trafficPercent = trafficPercent;
         this.additionalProperties = additionalProperties;
     }
@@ -124,6 +128,11 @@ public final class RecommendedActionWebsitePreview {
         return pagePaths;
     }
 
+    @JsonProperty("seo_changes")
+    public List<RecommendedActionSeoChange> getSeoChanges() {
+        return seoChanges;
+    }
+
     /**
      * @return Percentage of visitors who see the drafted build during the test, such as <code>50</code>. <code>null</code> when running the action publishes the drafted build to every visitor.
      */
@@ -178,6 +187,7 @@ public final class RecommendedActionWebsitePreview {
                 && draftBuildId.equals(other.draftBuildId)
                 && flagKey.equals(other.flagKey)
                 && pagePaths.equals(other.pagePaths)
+                && seoChanges.equals(other.seoChanges)
                 && trafficPercent.equals(other.trafficPercent);
     }
 
@@ -191,6 +201,7 @@ public final class RecommendedActionWebsitePreview {
                 this.draftBuildId,
                 this.flagKey,
                 this.pagePaths,
+                this.seoChanges,
                 this.trafficPercent);
     }
 
@@ -265,6 +276,12 @@ public final class RecommendedActionWebsitePreview {
 
         _FinalStage addAllPagePaths(List<String> pagePaths);
 
+        _FinalStage seoChanges(List<RecommendedActionSeoChange> seoChanges);
+
+        _FinalStage addSeoChanges(RecommendedActionSeoChange seoChanges);
+
+        _FinalStage addAllSeoChanges(List<RecommendedActionSeoChange> seoChanges);
+
         /**
          * <p>Percentage of visitors who see the drafted build during the test, such as <code>50</code>. <code>null</code> when running the action publishes the drafted build to every visitor.</p>
          */
@@ -282,6 +299,8 @@ public final class RecommendedActionWebsitePreview {
         private String draftBuildId;
 
         private Optional<Integer> trafficPercent = Optional.empty();
+
+        private List<RecommendedActionSeoChange> seoChanges = new ArrayList<>();
 
         private List<String> pagePaths = new ArrayList<>();
 
@@ -306,6 +325,7 @@ public final class RecommendedActionWebsitePreview {
             draftBuildId(other.getDraftBuildId());
             flagKey(other.getFlagKey());
             pagePaths(other.getPagePaths());
+            seoChanges(other.getSeoChanges());
             trafficPercent(other.getTrafficPercent());
             return this;
         }
@@ -365,6 +385,30 @@ public final class RecommendedActionWebsitePreview {
         @JsonSetter(value = "traffic_percent", nulls = Nulls.SKIP)
         public _FinalStage trafficPercent(Optional<Integer> trafficPercent) {
             this.trafficPercent = trafficPercent;
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addAllSeoChanges(List<RecommendedActionSeoChange> seoChanges) {
+            if (seoChanges != null) {
+                this.seoChanges.addAll(seoChanges);
+            }
+            return this;
+        }
+
+        @java.lang.Override
+        public _FinalStage addSeoChanges(RecommendedActionSeoChange seoChanges) {
+            this.seoChanges.add(seoChanges);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "seo_changes", nulls = Nulls.SKIP)
+        public _FinalStage seoChanges(List<RecommendedActionSeoChange> seoChanges) {
+            this.seoChanges.clear();
+            if (seoChanges != null) {
+                this.seoChanges.addAll(seoChanges);
+            }
             return this;
         }
 
@@ -534,6 +578,7 @@ public final class RecommendedActionWebsitePreview {
                     draftBuildId,
                     flagKey,
                     pagePaths,
+                    seoChanges,
                     trafficPercent,
                     additionalProperties);
         }
@@ -547,6 +592,7 @@ public final class RecommendedActionWebsitePreview {
                     || key.equalsIgnoreCase("draft_build_id")
                     || key.equalsIgnoreCase("flag_key")
                     || key.equalsIgnoreCase("page_paths")
+                    || key.equalsIgnoreCase("seo_changes")
                     || key.equalsIgnoreCase("traffic_percent")) {
                 return;
             }

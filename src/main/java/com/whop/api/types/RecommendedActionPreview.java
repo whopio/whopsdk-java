@@ -134,7 +134,8 @@ public final class RecommendedActionPreview {
                     && ((Map<?, ?>) value).containsKey("app_id")
                     && ((Map<?, ?>) value).containsKey("changed_resources")
                     && ((Map<?, ?>) value).containsKey("draft_build_id")
-                    && ((Map<?, ?>) value).containsKey("page_paths")) {
+                    && ((Map<?, ?>) value).containsKey("page_paths")
+                    && ((Map<?, ?>) value).containsKey("seo_changes")) {
                 try {
                     return of(ObjectMappers.JSON_MAPPER.convertValue(value, RecommendedActionWebsitePreview.class));
                 } catch (RuntimeException e) {
