@@ -567,6 +567,14 @@ src/main/java/com/whop/api/resources/affiliates/requests/ListAffiliatesRequest.j
 src/main/java/com/whop/api/resources/affiliates/requests/RetrieveAffiliatesRequest.java
 src/main/java/com/whop/api/resources/affiliates/requests/UnarchiveAffiliatesRequest.java
 src/main/java/com/whop/api/resources/affiliates/types/ListAffiliatesResponse.java
+src/main/java/com/whop/api/resources/aichatmessages/AiChatMessagesClient.java
+src/main/java/com/whop/api/resources/aichatmessages/AsyncAiChatMessagesClient.java
+src/main/java/com/whop/api/resources/aichatmessages/AsyncRawAiChatMessagesClient.java
+src/main/java/com/whop/api/resources/aichatmessages/RawAiChatMessagesClient.java
+src/main/java/com/whop/api/resources/aichatmessages/requests/CreateAiChatMessagesRequest.java
+src/main/java/com/whop/api/resources/aichatmessages/requests/ListAiChatMessagesRequest.java
+src/main/java/com/whop/api/resources/aichatmessages/types/ListAiChatMessagesResponse.java
+src/main/java/com/whop/api/resources/aichatmessages/types/ListAiChatMessagesResponsePageInfo.java
 src/main/java/com/whop/api/resources/aichats/AiChatsClient.java
 src/main/java/com/whop/api/resources/aichats/AsyncAiChatsClient.java
 src/main/java/com/whop/api/resources/aichats/AsyncRawAiChatsClient.java
@@ -3767,6 +3775,8 @@ src/main/java/com/whop/api/types/AiChat.java
 src/main/java/com/whop/api/types/AiChatAgentIdentifiers.java
 src/main/java/com/whop/api/types/AiChatListItem.java
 src/main/java/com/whop/api/types/AiChatListItemUser.java
+src/main/java/com/whop/api/types/AiChatMessage.java
+src/main/java/com/whop/api/types/AiChatMessageRole.java
 src/main/java/com/whop/api/types/AiChatMessageSourceTypes.java
 src/main/java/com/whop/api/types/AiChatNotificationPreferences.java
 src/main/java/com/whop/api/types/AiChatUser.java

@@ -13,6 +13,7 @@ import com.whop.api.resources.adgroups.AdGroupsClient;
 import com.whop.api.resources.adpixels.AdPixelsClient;
 import com.whop.api.resources.ads.AdsClient;
 import com.whop.api.resources.affiliates.AffiliatesClient;
+import com.whop.api.resources.aichatmessages.AiChatMessagesClient;
 import com.whop.api.resources.aichats.AiChatsClient;
 import com.whop.api.resources.apikeys.ApiKeysClient;
 import com.whop.api.resources.apilogs.ApiLogsClient;
@@ -129,6 +130,8 @@ public class WhopApiClient implements AutoCloseable {
     protected final Supplier<AdPixelsClient> adPixelsClient;
 
     protected final Supplier<AffiliatesClient> affiliatesClient;
+
+    protected final Supplier<AiChatMessagesClient> aiChatMessagesClient;
 
     protected final Supplier<AiChatsClient> aiChatsClient;
 
@@ -332,6 +335,7 @@ public class WhopApiClient implements AutoCloseable {
         this.adsClient = Suppliers.memoize(() -> new AdsClient(clientOptions));
         this.adPixelsClient = Suppliers.memoize(() -> new AdPixelsClient(clientOptions));
         this.affiliatesClient = Suppliers.memoize(() -> new AffiliatesClient(clientOptions));
+        this.aiChatMessagesClient = Suppliers.memoize(() -> new AiChatMessagesClient(clientOptions));
         this.aiChatsClient = Suppliers.memoize(() -> new AiChatsClient(clientOptions));
         this.apiKeysClient = Suppliers.memoize(() -> new ApiKeysClient(clientOptions));
         this.apiLogsClient = Suppliers.memoize(() -> new ApiLogsClient(clientOptions));
@@ -462,6 +466,10 @@ public class WhopApiClient implements AutoCloseable {
 
     public AffiliatesClient affiliates() {
         return this.affiliatesClient.get();
+    }
+
+    public AiChatMessagesClient aiChatMessages() {
+        return this.aiChatMessagesClient.get();
     }
 
     public AiChatsClient aiChats() {

@@ -5581,6 +5581,134 @@ client.affiliates().unarchive(
 </dl>
 </details>
 
+## AI Chat Messages
+<details><summary><code>client.aiChatMessages.list() -> ListAiChatMessagesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists every message of one Whop AI chat, oldest first, in one page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.aiChatMessages().list(
+    ListAiChatMessagesRequest
+        .builder()
+        .aiChatId("ai_chat_id")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**aiChatId:** `String` — The AI chat to list messages for, prefixed `aich_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.aiChatMessages.create(request) -> AiChatMessage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends a user message to one of the authenticated user's Whop AI chats and starts an agent reply.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.aiChatMessages().create(
+    CreateAiChatMessagesRequest
+        .builder()
+        .aiChatId("aich_xxxxxxxxxxxxxx")
+        .text("Can you check my payout status?")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**aiChatId:** `String` — The AI chat to send a message to, prefixed `aich_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**text:** `String` — Text of the message to send to the AI agent.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## AiChats
 <details><summary><code>client.aiChats.list() -> SyncPagingIterable&amp;lt;AiChatListItem&amp;gt;</code></summary>
 <dl>
