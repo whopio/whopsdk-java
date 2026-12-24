@@ -114,7 +114,7 @@ public final class Livestream {
     }
 
     /**
-     * @return Top moments AI picked from chat, and chat activity. Only <code>retrieve</code> returns it, and only to callers with the <code>livestream:moderate</code> permission.
+     * @return Top moments AI picked from chat, and chat activity. Only <code>retrieve</code> returns it.
      */
     @JsonProperty("recap")
     public Optional<LivestreamRecap> getRecap() {
@@ -325,7 +325,7 @@ public final class Livestream {
         _FinalStage pinnedAt(Nullable<String> pinnedAt);
 
         /**
-         * <p>Top moments AI picked from chat, and chat activity. Only <code>retrieve</code> returns it, and only to callers with the <code>livestream:moderate</code> permission.</p>
+         * <p>Top moments AI picked from chat, and chat activity. Only <code>retrieve</code> returns it.</p>
          */
         _FinalStage recap(Optional<LivestreamRecap> recap);
 
@@ -635,7 +635,7 @@ public final class Livestream {
         }
 
         /**
-         * <p>Top moments AI picked from chat, and chat activity. Only <code>retrieve</code> returns it, and only to callers with the <code>livestream:moderate</code> permission.</p>
+         * <p>Top moments AI picked from chat, and chat activity. Only <code>retrieve</code> returns it.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -645,7 +645,7 @@ public final class Livestream {
         }
 
         /**
-         * <p>Top moments AI picked from chat, and chat activity. Only <code>retrieve</code> returns it, and only to callers with the <code>livestream:moderate</code> permission.</p>
+         * <p>Top moments AI picked from chat, and chat activity. Only <code>retrieve</code> returns it.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "recap", nulls = Nulls.SKIP)

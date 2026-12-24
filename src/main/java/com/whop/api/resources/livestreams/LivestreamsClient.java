@@ -48,28 +48,28 @@ public class LivestreamsClient {
     }
 
     /**
-     * Retrieves a livestream by ID. Callers with the <code>livestream:moderate</code> permission also get its <code>recap</code>: the top moments AI picked from chat, and chat activity.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
      */
     public Livestream retrieve(String id) {
         return this.rawClient.retrieve(id).body();
     }
 
     /**
-     * Retrieves a livestream by ID. Callers with the <code>livestream:moderate</code> permission also get its <code>recap</code>: the top moments AI picked from chat, and chat activity.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
      */
     public Livestream retrieve(String id, RequestOptions requestOptions) {
         return this.rawClient.retrieve(id, requestOptions).body();
     }
 
     /**
-     * Retrieves a livestream by ID. Callers with the <code>livestream:moderate</code> permission also get its <code>recap</code>: the top moments AI picked from chat, and chat activity.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
      */
     public Livestream retrieve(String id, RetrieveLivestreamsRequest request) {
         return this.rawClient.retrieve(id, request).body();
     }
 
     /**
-     * Retrieves a livestream by ID. Callers with the <code>livestream:moderate</code> permission also get its <code>recap</code>: the top moments AI picked from chat, and chat activity.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
      */
     public Livestream retrieve(String id, RetrieveLivestreamsRequest request, RequestOptions requestOptions) {
         return this.rawClient.retrieve(id, request, requestOptions).body();

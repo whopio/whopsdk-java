@@ -66,7 +66,7 @@ public class AsyncLivestreamsClient {
     }
 
     /**
-     * Retrieves a livestream by ID. Callers with the <code>livestream:moderate</code> permission also get its <code>recap</code>: the top moments AI picked from chat, and chat activity.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
      */
     public CompletableFuture<Livestream> retrieve(String id) {
         CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.retrieve(id);
@@ -80,7 +80,7 @@ public class AsyncLivestreamsClient {
     }
 
     /**
-     * Retrieves a livestream by ID. Callers with the <code>livestream:moderate</code> permission also get its <code>recap</code>: the top moments AI picked from chat, and chat activity.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
      */
     public CompletableFuture<Livestream> retrieve(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.retrieve(id, requestOptions);
@@ -94,7 +94,7 @@ public class AsyncLivestreamsClient {
     }
 
     /**
-     * Retrieves a livestream by ID. Callers with the <code>livestream:moderate</code> permission also get its <code>recap</code>: the top moments AI picked from chat, and chat activity.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
      */
     public CompletableFuture<Livestream> retrieve(String id, RetrieveLivestreamsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.retrieve(id, request);
@@ -108,7 +108,7 @@ public class AsyncLivestreamsClient {
     }
 
     /**
-     * Retrieves a livestream by ID. Callers with the <code>livestream:moderate</code> permission also get its <code>recap</code>: the top moments AI picked from chat, and chat activity.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
      */
     public CompletableFuture<Livestream> retrieve(
             String id, RetrieveLivestreamsRequest request, RequestOptions requestOptions) {

@@ -46,7 +46,7 @@ public final class LivestreamRecap {
     }
 
     /**
-     * @return Chat activity during the livestream. <code>null</code> while <code>status</code> is <code>pending</code>, before the livestream ends, or when the recap could not be started.
+     * @return Chat activity during the livestream. Only callers with the <code>livestream:moderate</code> permission get it. <code>null</code> for other callers, while <code>status</code> is <code>pending</code>, before the livestream ends, or when the recap could not be started.
      */
     @JsonIgnore
     public Optional<LivestreamRecapChat> getChat() {
@@ -121,7 +121,7 @@ public final class LivestreamRecap {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>Chat activity during the livestream. <code>null</code> while <code>status</code> is <code>pending</code>, before the livestream ends, or when the recap could not be started.</p>
+         * <p>Chat activity during the livestream. Only callers with the <code>livestream:moderate</code> permission get it. <code>null</code> for other callers, while <code>status</code> is <code>pending</code>, before the livestream ends, or when the recap could not be started.</p>
          */
         _FinalStage chat(Optional<LivestreamRecapChat> chat);
 
@@ -192,7 +192,7 @@ public final class LivestreamRecap {
         }
 
         /**
-         * <p>Chat activity during the livestream. <code>null</code> while <code>status</code> is <code>pending</code>, before the livestream ends, or when the recap could not be started.</p>
+         * <p>Chat activity during the livestream. Only callers with the <code>livestream:moderate</code> permission get it. <code>null</code> for other callers, while <code>status</code> is <code>pending</code>, before the livestream ends, or when the recap could not be started.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -208,7 +208,7 @@ public final class LivestreamRecap {
         }
 
         /**
-         * <p>Chat activity during the livestream. <code>null</code> while <code>status</code> is <code>pending</code>, before the livestream ends, or when the recap could not be started.</p>
+         * <p>Chat activity during the livestream. Only callers with the <code>livestream:moderate</code> permission get it. <code>null</code> for other callers, while <code>status</code> is <code>pending</code>, before the livestream ends, or when the recap could not be started.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -218,7 +218,7 @@ public final class LivestreamRecap {
         }
 
         /**
-         * <p>Chat activity during the livestream. <code>null</code> while <code>status</code> is <code>pending</code>, before the livestream ends, or when the recap could not be started.</p>
+         * <p>Chat activity during the livestream. Only callers with the <code>livestream:moderate</code> permission get it. <code>null</code> for other callers, while <code>status</code> is <code>pending</code>, before the livestream ends, or when the recap could not be started.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "chat", nulls = Nulls.SKIP)

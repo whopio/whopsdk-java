@@ -5,15 +5,20 @@ package com.whop.api.types;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.whop.api.core.Nullable;
+import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
@@ -27,6 +32,8 @@ public final class LivestreamRecapMoment {
 
     private final int offsetSeconds;
 
+    private final Optional<String> thumbnailUrl;
+
     private final String title;
 
     private final Map<String, Object> additionalProperties;
@@ -36,12 +43,14 @@ public final class LivestreamRecapMoment {
             int endOffsetSeconds,
             LivestreamRecapMessage message,
             int offsetSeconds,
+            Optional<String> thumbnailUrl,
             String title,
             Map<String, Object> additionalProperties) {
         this.description = description;
         this.endOffsetSeconds = endOffsetSeconds;
         this.message = message;
         this.offsetSeconds = offsetSeconds;
+        this.thumbnailUrl = thumbnailUrl;
         this.title = title;
         this.additionalProperties = additionalProperties;
     }
@@ -79,11 +88,28 @@ public final class LivestreamRecapMoment {
     }
 
     /**
+     * @return A temporary link to an image from the livestream, captured near the moment. Retrieve the livestream again for a fresh link. <code>null</code> when no image was saved, or when the recording was deleted.
+     */
+    @JsonIgnore
+    public Optional<String> getThumbnailUrl() {
+        if (thumbnailUrl == null) {
+            return Optional.empty();
+        }
+        return thumbnailUrl;
+    }
+
+    /**
      * @return What happened on stream, in at most 60 characters.
      */
     @JsonProperty("title")
     public String getTitle() {
         return title;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("thumbnail_url")
+    private Optional<String> _getThumbnailUrl() {
+        return thumbnailUrl;
     }
 
     @java.lang.Override
@@ -102,12 +128,19 @@ public final class LivestreamRecapMoment {
                 && endOffsetSeconds == other.endOffsetSeconds
                 && message.equals(other.message)
                 && offsetSeconds == other.offsetSeconds
+                && thumbnailUrl.equals(other.thumbnailUrl)
                 && title.equals(other.title);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.description, this.endOffsetSeconds, this.message, this.offsetSeconds, this.title);
+        return Objects.hash(
+                this.description,
+                this.endOffsetSeconds,
+                this.message,
+                this.offsetSeconds,
+                this.thumbnailUrl,
+                this.title);
     }
 
     @java.lang.Override
@@ -162,6 +195,15 @@ public final class LivestreamRecapMoment {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>A temporary link to an image from the livestream, captured near the moment. Retrieve the livestream again for a fresh link. <code>null</code> when no image was saved, or when the recording was deleted.</p>
+         */
+        _FinalStage thumbnailUrl(Optional<String> thumbnailUrl);
+
+        _FinalStage thumbnailUrl(String thumbnailUrl);
+
+        _FinalStage thumbnailUrl(Nullable<String> thumbnailUrl);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -182,6 +224,8 @@ public final class LivestreamRecapMoment {
 
         private String title;
 
+        private Optional<String> thumbnailUrl = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -192,6 +236,7 @@ public final class LivestreamRecapMoment {
             endOffsetSeconds(other.getEndOffsetSeconds());
             message(other.getMessage());
             offsetSeconds(other.getOffsetSeconds());
+            thumbnailUrl(other.getThumbnailUrl());
             title(other.getTitle());
             return this;
         }
@@ -251,10 +296,46 @@ public final class LivestreamRecapMoment {
             return this;
         }
 
+        /**
+         * <p>A temporary link to an image from the livestream, captured near the moment. Retrieve the livestream again for a fresh link. <code>null</code> when no image was saved, or when the recording was deleted.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage thumbnailUrl(Nullable<String> thumbnailUrl) {
+            if (thumbnailUrl.isNull()) {
+                this.thumbnailUrl = null;
+            } else if (thumbnailUrl.isEmpty()) {
+                this.thumbnailUrl = Optional.empty();
+            } else {
+                this.thumbnailUrl = Optional.of(thumbnailUrl.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>A temporary link to an image from the livestream, captured near the moment. Retrieve the livestream again for a fresh link. <code>null</code> when no image was saved, or when the recording was deleted.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage thumbnailUrl(String thumbnailUrl) {
+            this.thumbnailUrl = Optional.ofNullable(thumbnailUrl);
+            return this;
+        }
+
+        /**
+         * <p>A temporary link to an image from the livestream, captured near the moment. Retrieve the livestream again for a fresh link. <code>null</code> when no image was saved, or when the recording was deleted.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "thumbnail_url", nulls = Nulls.SKIP)
+        public _FinalStage thumbnailUrl(Optional<String> thumbnailUrl) {
+            this.thumbnailUrl = thumbnailUrl;
+            return this;
+        }
+
         @java.lang.Override
         public LivestreamRecapMoment build() {
             return new LivestreamRecapMoment(
-                    description, endOffsetSeconds, message, offsetSeconds, title, additionalProperties);
+                    description, endOffsetSeconds, message, offsetSeconds, thumbnailUrl, title, additionalProperties);
         }
 
         @JsonAnySetter
@@ -263,6 +344,7 @@ public final class LivestreamRecapMoment {
                     || key.equalsIgnoreCase("end_offset_seconds")
                     || key.equalsIgnoreCase("message")
                     || key.equalsIgnoreCase("offset_seconds")
+                    || key.equalsIgnoreCase("thumbnail_url")
                     || key.equalsIgnoreCase("title")) {
                 return;
             }
