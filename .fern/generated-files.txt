@@ -4189,6 +4189,7 @@ src/main/java/com/whop/api/types/ExperimentControl.java
 src/main/java/com/whop/api/types/ExperimentDecisionMode.java
 src/main/java/com/whop/api/types/ExperimentExposure.java
 src/main/java/com/whop/api/types/ExperimentExposureBatch.java
+src/main/java/com/whop/api/types/ExperimentExposureBatchErrorsValue.java
 src/main/java/com/whop/api/types/ExperimentKind.java
 src/main/java/com/whop/api/types/ExperimentReading.java
 src/main/java/com/whop/api/types/ExperimentReadingDirection.java

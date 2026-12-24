@@ -60,7 +60,7 @@ public final class ExposuresExperimentsRequest {
     }
 
     /**
-     * @return Flags or experiments to evaluate in one request, as flag_key handles or <code>expt_</code> IDs. Each key gets the same evaluation and exposure as <code>flag_key</code>. The response leaves out a key it cannot assign to the subject. Do not send it with <code>flag_key</code>.
+     * @return Flags or experiments to evaluate in one request, as flag_key handles or <code>expt_</code> IDs. Each key gets the same evaluation and exposure as <code>flag_key</code>. The response leaves out of <code>exposures</code> a key it cannot assign to the subject and says why in <code>errors</code>. Do not send it with <code>flag_key</code>.
      */
     @JsonProperty("flag_keys")
     public Optional<List<String>> getFlagKeys() {
@@ -68,7 +68,7 @@ public final class ExposuresExperimentsRequest {
     }
 
     /**
-     * @return Bucketing subject: the user, member, account, or anonymous ID the experiment's <code>bucket_by</code> assigns on. Only the identity matching <code>bucket_by</code> is used. When it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive <code>control</code>. <code>subject[account_id]</code> also enables account-level targeting rules. Experiment ownership comes from the top-level <code>account_id</code>.
+     * @return Bucketing subject: the user, member, account, or anonymous ID the experiment's <code>bucket_by</code> assigns on. Only the identity matching <code>bucket_by</code> is used. When it is missing, evaluating a single flag fails and a <code>flag_keys</code> batch moves that experiment to <code>errors</code>. Subjects outside every treatment range receive <code>control</code>. <code>subject[account_id]</code> also enables account-level targeting rules. Experiment ownership comes from the top-level <code>account_id</code>.
      */
     @JsonProperty("subject")
     public Optional<ExposuresExperimentsRequestSubject> getSubject() {
@@ -189,7 +189,7 @@ public final class ExposuresExperimentsRequest {
         }
 
         /**
-         * <p>Flags or experiments to evaluate in one request, as flag_key handles or <code>expt_</code> IDs. Each key gets the same evaluation and exposure as <code>flag_key</code>. The response leaves out a key it cannot assign to the subject. Do not send it with <code>flag_key</code>.</p>
+         * <p>Flags or experiments to evaluate in one request, as flag_key handles or <code>expt_</code> IDs. Each key gets the same evaluation and exposure as <code>flag_key</code>. The response leaves out of <code>exposures</code> a key it cannot assign to the subject and says why in <code>errors</code>. Do not send it with <code>flag_key</code>.</p>
          */
         @JsonSetter(value = "flag_keys", nulls = Nulls.SKIP)
         public Builder flagKeys(Optional<List<String>> flagKeys) {
@@ -208,7 +208,7 @@ public final class ExposuresExperimentsRequest {
         }
 
         /**
-         * <p>Bucketing subject: the user, member, account, or anonymous ID the experiment's <code>bucket_by</code> assigns on. Only the identity matching <code>bucket_by</code> is used. When it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive <code>control</code>. <code>subject[account_id]</code> also enables account-level targeting rules. Experiment ownership comes from the top-level <code>account_id</code>.</p>
+         * <p>Bucketing subject: the user, member, account, or anonymous ID the experiment's <code>bucket_by</code> assigns on. Only the identity matching <code>bucket_by</code> is used. When it is missing, evaluating a single flag fails and a <code>flag_keys</code> batch moves that experiment to <code>errors</code>. Subjects outside every treatment range receive <code>control</code>. <code>subject[account_id]</code> also enables account-level targeting rules. Experiment ownership comes from the top-level <code>account_id</code>.</p>
          */
         @JsonSetter(value = "subject", nulls = Nulls.SKIP)
         public Builder subject(Optional<ExposuresExperimentsRequestSubject> subject) {

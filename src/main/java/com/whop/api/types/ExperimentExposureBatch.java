@@ -16,18 +16,32 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ExperimentExposureBatch.Builder.class)
 public final class ExperimentExposureBatch {
+    private final Optional<Map<String, ExperimentExposureBatchErrorsValue>> errors;
+
     private final Map<String, ExperimentExposure> exposures;
 
     private final Map<String, Object> additionalProperties;
 
     private ExperimentExposureBatch(
-            Map<String, ExperimentExposure> exposures, Map<String, Object> additionalProperties) {
+            Optional<Map<String, ExperimentExposureBatchErrorsValue>> errors,
+            Map<String, ExperimentExposure> exposures,
+            Map<String, Object> additionalProperties) {
+        this.errors = errors;
         this.exposures = exposures;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Why a listed key was left out of <code>exposures</code>, by key: the error evaluating that key alone with <code>flag_key</code> returns. Present only when a key was left out.
+     */
+    @JsonProperty("errors")
+    public Optional<Map<String, ExperimentExposureBatchErrorsValue>> getErrors() {
+        return errors;
     }
 
     @JsonProperty("exposures")
@@ -47,12 +61,12 @@ public final class ExperimentExposureBatch {
     }
 
     private boolean equalTo(ExperimentExposureBatch other) {
-        return exposures.equals(other.exposures);
+        return errors.equals(other.errors) && exposures.equals(other.exposures);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.exposures);
+        return Objects.hash(this.errors, this.exposures);
     }
 
     @java.lang.Override
@@ -66,6 +80,8 @@ public final class ExperimentExposureBatch {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<Map<String, ExperimentExposureBatchErrorsValue>> errors = Optional.empty();
+
         private Map<String, ExperimentExposure> exposures = new LinkedHashMap<>();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
@@ -73,7 +89,22 @@ public final class ExperimentExposureBatch {
         private Builder() {}
 
         public Builder from(ExperimentExposureBatch other) {
+            errors(other.getErrors());
             exposures(other.getExposures());
+            return this;
+        }
+
+        /**
+         * <p>Why a listed key was left out of <code>exposures</code>, by key: the error evaluating that key alone with <code>flag_key</code> returns. Present only when a key was left out.</p>
+         */
+        @JsonSetter(value = "errors", nulls = Nulls.SKIP)
+        public Builder errors(Optional<Map<String, ExperimentExposureBatchErrorsValue>> errors) {
+            this.errors = errors;
+            return this;
+        }
+
+        public Builder errors(Map<String, ExperimentExposureBatchErrorsValue> errors) {
+            this.errors = Optional.ofNullable(errors);
             return this;
         }
 
@@ -99,12 +130,12 @@ public final class ExperimentExposureBatch {
         }
 
         public ExperimentExposureBatch build() {
-            return new ExperimentExposureBatch(exposures, additionalProperties);
+            return new ExperimentExposureBatch(errors, exposures, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("exposures")) {
+            if (key.equalsIgnoreCase("errors") || key.equalsIgnoreCase("exposures")) {
                 return;
             }
             this.additionalProperties.put(key, value);
