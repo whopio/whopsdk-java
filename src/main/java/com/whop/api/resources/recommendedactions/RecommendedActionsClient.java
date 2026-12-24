@@ -32,28 +32,28 @@ public class RecommendedActionsClient {
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public SyncPagingIterable<RecommendedAction> list() {
         return this.rawClient.list().body();
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public SyncPagingIterable<RecommendedAction> list(RequestOptions requestOptions) {
         return this.rawClient.list(requestOptions).body();
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public SyncPagingIterable<RecommendedAction> list(ListRecommendedActionsRequest request) {
         return this.rawClient.list(request).body();
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public SyncPagingIterable<RecommendedAction> list(
             ListRecommendedActionsRequest request, RequestOptions requestOptions) {

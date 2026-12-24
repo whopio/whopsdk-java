@@ -48,28 +48,28 @@ public class RawRecommendedActionsClient {
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public WhopApiHttpResponse<SyncPagingIterable<RecommendedAction>> list() {
         return list(ListRecommendedActionsRequest.builder().build());
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public WhopApiHttpResponse<SyncPagingIterable<RecommendedAction>> list(RequestOptions requestOptions) {
         return list(ListRecommendedActionsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public WhopApiHttpResponse<SyncPagingIterable<RecommendedAction>> list(ListRecommendedActionsRequest request) {
         return list(request, null);
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public WhopApiHttpResponse<SyncPagingIterable<RecommendedAction>> list(
             ListRecommendedActionsRequest request, RequestOptions requestOptions) {
@@ -160,9 +160,6 @@ public class RawRecommendedActionsClient {
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                     case 401:
                         throw new UnauthorizedError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 403:
-                        throw new ForbiddenError(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                     case 404:
                         throw new NotFoundError(
@@ -326,9 +323,6 @@ public class RawRecommendedActionsClient {
                 switch (response.code()) {
                     case 401:
                         throw new UnauthorizedError(
-                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
-                    case 403:
-                        throw new ForbiddenError(
                                 ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class), response);
                     case 404:
                         throw new NotFoundError(

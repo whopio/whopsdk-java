@@ -34,7 +34,7 @@ public class AsyncRecommendedActionsClient {
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public CompletableFuture<SyncPagingIterable<RecommendedAction>> list() {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<RecommendedAction>>> rawFuture = this.rawClient.list();
@@ -49,7 +49,7 @@ public class AsyncRecommendedActionsClient {
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public CompletableFuture<SyncPagingIterable<RecommendedAction>> list(RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<RecommendedAction>>> rawFuture =
@@ -65,7 +65,7 @@ public class AsyncRecommendedActionsClient {
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public CompletableFuture<SyncPagingIterable<RecommendedAction>> list(ListRecommendedActionsRequest request) {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<RecommendedAction>>> rawFuture =
@@ -81,7 +81,7 @@ public class AsyncRecommendedActionsClient {
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public CompletableFuture<SyncPagingIterable<RecommendedAction>> list(
             ListRecommendedActionsRequest request, RequestOptions requestOptions) {

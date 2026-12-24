@@ -73,7 +73,7 @@ public final class ListRecommendedActionsRequest {
     }
 
     /**
-     * @return Only this account's actions, prefixed <code>biz_</code>. Without it, a user gets the actions of every account they can read that has Economic Intelligence. An account credential gets its own account.
+     * @return Only this account's actions, prefixed <code>biz_</code>. Without it, a user gets the actions of every account they can read. An account credential gets its own account.
      */
     @JsonProperty("account_id")
     public Optional<String> getAccountId() {
@@ -226,7 +226,7 @@ public final class ListRecommendedActionsRequest {
         }
 
         /**
-         * <p>Only this account's actions, prefixed <code>biz_</code>. Without it, a user gets the actions of every account they can read that has Economic Intelligence. An account credential gets its own account.</p>
+         * <p>Only this account's actions, prefixed <code>biz_</code>. Without it, a user gets the actions of every account they can read. An account credential gets its own account.</p>
          */
         @JsonSetter(value = "account_id", nulls = Nulls.SKIP)
         public Builder accountId(Optional<String> accountId) {

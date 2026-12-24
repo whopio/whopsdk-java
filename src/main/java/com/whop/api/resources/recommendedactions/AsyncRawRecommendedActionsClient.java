@@ -53,14 +53,14 @@ public class AsyncRawRecommendedActionsClient {
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<RecommendedAction>>> list() {
         return list(ListRecommendedActionsRequest.builder().build());
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<RecommendedAction>>> list(
             RequestOptions requestOptions) {
@@ -68,7 +68,7 @@ public class AsyncRawRecommendedActionsClient {
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<RecommendedAction>>> list(
             ListRecommendedActionsRequest request) {
@@ -76,7 +76,7 @@ public class AsyncRawRecommendedActionsClient {
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<RecommendedAction>>> list(
             ListRecommendedActionsRequest request, RequestOptions requestOptions) {
@@ -184,11 +184,6 @@ public class AsyncRawRecommendedActionsClient {
                                 return;
                             case 401:
                                 future.completeExceptionally(new UnauthorizedError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 403:
-                                future.completeExceptionally(new ForbiddenError(
                                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
                                         response));
                                 return;
@@ -405,11 +400,6 @@ public class AsyncRawRecommendedActionsClient {
                         switch (response.code()) {
                             case 401:
                                 future.completeExceptionally(new UnauthorizedError(
-                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
-                                        response));
-                                return;
-                            case 403:
-                                future.completeExceptionally(new ForbiddenError(
                                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
                                         response));
                                 return;
