@@ -90,6 +90,9 @@ public final class RecommendedActionType {
     public static final RecommendedActionType ASK_WHY_SUBSCRIBERS_ARE_CANCELLING =
             new RecommendedActionType(Value.ASK_WHY_SUBSCRIBERS_ARE_CANCELLING, "ask_why_subscribers_are_cancelling");
 
+    public static final RecommendedActionType TEST_REVISED_AUTOMATION =
+            new RecommendedActionType(Value.TEST_REVISED_AUTOMATION, "test_revised_automation");
+
     public static final RecommendedActionType THANK_INVOICE_PAYERS =
             new RecommendedActionType(Value.THANK_INVOICE_PAYERS, "thank_invoice_payers");
 
@@ -227,6 +230,8 @@ public final class RecommendedActionType {
                 return visitor.visitCreateWebsite();
             case ASK_WHY_SUBSCRIBERS_ARE_CANCELLING:
                 return visitor.visitAskWhySubscribersAreCancelling();
+            case TEST_REVISED_AUTOMATION:
+                return visitor.visitTestRevisedAutomation();
             case THANK_INVOICE_PAYERS:
                 return visitor.visitThankInvoicePayers();
             case ADD_ORDER_BUMP:
@@ -324,6 +329,8 @@ public final class RecommendedActionType {
                 return CREATE_WEBSITE;
             case "ask_why_subscribers_are_cancelling":
                 return ASK_WHY_SUBSCRIBERS_ARE_CANCELLING;
+            case "test_revised_automation":
+                return TEST_REVISED_AUTOMATION;
             case "thank_invoice_payers":
                 return THANK_INVOICE_PAYERS;
             case "add_order_bump":
@@ -373,6 +380,8 @@ public final class RecommendedActionType {
         TEST_REVISED_CHAT_AUTOMATION,
 
         TEST_REVISED_EMAIL_AUTOMATION,
+
+        TEST_REVISED_AUTOMATION,
 
         REQUEST_CARD_UPDATE_AFTER_FAILED_RENEWAL,
 
@@ -465,6 +474,8 @@ public final class RecommendedActionType {
         T visitTestRevisedChatAutomation();
 
         T visitTestRevisedEmailAutomation();
+
+        T visitTestRevisedAutomation();
 
         T visitRequestCardUpdateAfterFailedRenewal();
 
