@@ -195,28 +195,28 @@ public class AccountsClient {
     }
 
     /**
-     * Deletes a subaccount directly owned by the authenticated platform account. The account must have no settled, pending, or reserved balance in any currency and no active, trialing, or past-due memberships. The account stops resolving immediately, and its products, plans, and team access are removed in the background; payment history is retained. Deletion cannot be undone through the API. This cannot delete the platform account itself or an account owned by another platform.
+     * Deletes a subaccount directly owned by the authenticated platform account. The account must have no settled, pending, or reserved balance in any currency and no active, trialing, or past-due memberships. Memberships with payments paused and no resume date do not block deletion, unless Whop has disabled payments for the account. The account stops resolving immediately, and its products, plans, and team access are removed in the background. Payment history is retained. Deletion cannot be undone through the API. This cannot delete the platform account itself or an account owned by another platform.
      */
     public DeleteAccountsResponse delete(String id) {
         return this.rawClient.delete(id).body();
     }
 
     /**
-     * Deletes a subaccount directly owned by the authenticated platform account. The account must have no settled, pending, or reserved balance in any currency and no active, trialing, or past-due memberships. The account stops resolving immediately, and its products, plans, and team access are removed in the background; payment history is retained. Deletion cannot be undone through the API. This cannot delete the platform account itself or an account owned by another platform.
+     * Deletes a subaccount directly owned by the authenticated platform account. The account must have no settled, pending, or reserved balance in any currency and no active, trialing, or past-due memberships. Memberships with payments paused and no resume date do not block deletion, unless Whop has disabled payments for the account. The account stops resolving immediately, and its products, plans, and team access are removed in the background. Payment history is retained. Deletion cannot be undone through the API. This cannot delete the platform account itself or an account owned by another platform.
      */
     public DeleteAccountsResponse delete(String id, RequestOptions requestOptions) {
         return this.rawClient.delete(id, requestOptions).body();
     }
 
     /**
-     * Deletes a subaccount directly owned by the authenticated platform account. The account must have no settled, pending, or reserved balance in any currency and no active, trialing, or past-due memberships. The account stops resolving immediately, and its products, plans, and team access are removed in the background; payment history is retained. Deletion cannot be undone through the API. This cannot delete the platform account itself or an account owned by another platform.
+     * Deletes a subaccount directly owned by the authenticated platform account. The account must have no settled, pending, or reserved balance in any currency and no active, trialing, or past-due memberships. Memberships with payments paused and no resume date do not block deletion, unless Whop has disabled payments for the account. The account stops resolving immediately, and its products, plans, and team access are removed in the background. Payment history is retained. Deletion cannot be undone through the API. This cannot delete the platform account itself or an account owned by another platform.
      */
     public DeleteAccountsResponse delete(String id, DeleteAccountsRequest request) {
         return this.rawClient.delete(id, request).body();
     }
 
     /**
-     * Deletes a subaccount directly owned by the authenticated platform account. The account must have no settled, pending, or reserved balance in any currency and no active, trialing, or past-due memberships. The account stops resolving immediately, and its products, plans, and team access are removed in the background; payment history is retained. Deletion cannot be undone through the API. This cannot delete the platform account itself or an account owned by another platform.
+     * Deletes a subaccount directly owned by the authenticated platform account. The account must have no settled, pending, or reserved balance in any currency and no active, trialing, or past-due memberships. Memberships with payments paused and no resume date do not block deletion, unless Whop has disabled payments for the account. The account stops resolving immediately, and its products, plans, and team access are removed in the background. Payment history is retained. Deletion cannot be undone through the API. This cannot delete the platform account itself or an account owned by another platform.
      */
     public DeleteAccountsResponse delete(String id, DeleteAccountsRequest request, RequestOptions requestOptions) {
         return this.rawClient.delete(id, request, requestOptions).body();
