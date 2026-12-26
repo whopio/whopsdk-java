@@ -218,7 +218,7 @@ public final class RecommendedAction {
     }
 
     /**
-     * @return The API calls the action makes when it runs. <code>null</code> while the action is <code>preparing</code>, or when it has no steps.
+     * @return The API calls the action makes when it runs. <code>null</code> while the action is <code>preparing</code>, when it was retired before that finished, or when it has no steps.
      */
     @JsonIgnore
     public Optional<RecommendedActionWorkflow> getWorkflow() {
@@ -439,7 +439,7 @@ public final class RecommendedAction {
         _FinalStage addAllTargetStats(List<RecommendedActionStat> targetStats);
 
         /**
-         * <p>The API calls the action makes when it runs. <code>null</code> while the action is <code>preparing</code>, or when it has no steps.</p>
+         * <p>The API calls the action makes when it runs. <code>null</code> while the action is <code>preparing</code>, when it was retired before that finished, or when it has no steps.</p>
          */
         _FinalStage workflow(Optional<RecommendedActionWorkflow> workflow);
 
@@ -602,7 +602,7 @@ public final class RecommendedAction {
         }
 
         /**
-         * <p>The API calls the action makes when it runs. <code>null</code> while the action is <code>preparing</code>, or when it has no steps.</p>
+         * <p>The API calls the action makes when it runs. <code>null</code> while the action is <code>preparing</code>, when it was retired before that finished, or when it has no steps.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -618,7 +618,7 @@ public final class RecommendedAction {
         }
 
         /**
-         * <p>The API calls the action makes when it runs. <code>null</code> while the action is <code>preparing</code>, or when it has no steps.</p>
+         * <p>The API calls the action makes when it runs. <code>null</code> while the action is <code>preparing</code>, when it was retired before that finished, or when it has no steps.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -628,7 +628,7 @@ public final class RecommendedAction {
         }
 
         /**
-         * <p>The API calls the action makes when it runs. <code>null</code> while the action is <code>preparing</code>, or when it has no steps.</p>
+         * <p>The API calls the action makes when it runs. <code>null</code> while the action is <code>preparing</code>, when it was retired before that finished, or when it has no steps.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "workflow", nulls = Nulls.SKIP)
