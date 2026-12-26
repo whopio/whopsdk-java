@@ -20,6 +20,7 @@ import com.whop.api.errors.ConflictError;
 import com.whop.api.errors.ForbiddenError;
 import com.whop.api.errors.NotFoundError;
 import com.whop.api.errors.ServiceUnavailableError;
+import com.whop.api.errors.TooManyRequestsError;
 import com.whop.api.errors.UnauthorizedError;
 import com.whop.api.resources.cards.requests.CreateCardsRequest;
 import com.whop.api.resources.cards.requests.CreateSessionCardsRequest;
@@ -277,6 +278,11 @@ public class AsyncRawCardsClient {
                                 return;
                             case 409:
                                 future.completeExceptionally(new ConflictError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 429:
+                                future.completeExceptionally(new TooManyRequestsError(
                                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
                                         response));
                                 return;
