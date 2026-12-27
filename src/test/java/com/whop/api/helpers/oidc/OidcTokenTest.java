@@ -37,6 +37,7 @@ import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
@@ -54,6 +55,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Collectors;
 import okhttp3.OkHttpClient;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -234,6 +236,17 @@ class OidcTokenTest {
         } catch (RuntimeException ignored) {
             // The test servers answer with partial users; only the request matters.
         }
+    }
+
+    private static void requestUserIgnoringTheResponse(AsyncWhopApiClient whop) throws Exception {
+        whop.users()
+                .retrieve("user_xxxxxxxxxxxxx")
+                .handle((user, error) -> null)
+                .get(10, TimeUnit.SECONDS);
+    }
+
+    private static Environment environment(String url) {
+        return Environment.custom().api(url).vault(url).build();
     }
 
     @AfterEach
@@ -809,7 +822,6 @@ class OidcTokenTest {
         WhopApiClient whop = WhopOidc.clientBuilder(OidcToken.builder()
                         .roleId(ROLE_ID)
                         .identityToken(() -> "id-token")
-                        .baseUrl(address)
                         .build())
                 .environment(Environment.custom().api(address).vault(address).build())
                 .maxRetries(0)
@@ -823,12 +835,67 @@ class OidcTokenTest {
     }
 
     @Test
+    void theClientsExchangeAtTheirOwnEnvironmentAndShareTheTokenOfOne() throws Exception {
+        String address = serve(200, TOKEN_1, "{}", "{}", TOKEN_2, "{}");
+        OidcToken token = OidcToken.of(ROLE_ID, () -> "id-token");
+
+        requestUserIgnoringTheResponse(WhopOidc.clientBuilder(token)
+                .environment(environment(address + "/sandbox"))
+                .maxRetries(0)
+                .build());
+        requestUserIgnoringTheResponse(WhopOidc.asyncClientBuilder(token)
+                .environment(environment(address + "/sandbox"))
+                .maxRetries(0)
+                .build());
+        requestUserIgnoringTheResponse(WhopOidc.asyncClientBuilder(token)
+                .environment(environment(address + "/proxy/"))
+                .maxRetries(0)
+                .build());
+
+        assertEquals(
+                Arrays.asList(
+                        "/sandbox/access_tokens/exchange null",
+                        "/sandbox/users/user_xxxxxxxxxxxxx Bearer whop-token-1",
+                        "/sandbox/users/user_xxxxxxxxxxxxx Bearer whop-token-1",
+                        "/proxy/access_tokens/exchange null",
+                        "/proxy/users/user_xxxxxxxxxxxxx Bearer whop-token-2"),
+                recorded.stream()
+                        .map(request -> request.path.replaceAll("/+", "/") + " " + request.authorization)
+                        .collect(Collectors.toList()));
+    }
+
+    @Test
+    void theDeprecatedBaseUrlOverridesTheClientsEnvironment() throws IOException {
+        String address = serve(200, TOKEN_1);
+        OidcToken token = OidcToken.builder()
+                .roleId(ROLE_ID)
+                .identityToken(() -> "id-token")
+                .baseUrl(address + "/proxy")
+                .build();
+
+        requestUserIgnoringTheResponse(WhopOidc.clientBuilder(token)
+                .environment(environment(address + "/sandbox"))
+                .maxRetries(0)
+                .build());
+
+        assertEquals("/proxy/access_tokens/exchange", recorded.get(0).path);
+    }
+
+    @Test
+    void aCustomEnvironmentWithNoApiUrlStillBuilds() {
+        OidcToken token = OidcToken.of(ROLE_ID, () -> "id-token");
+        Environment vaultOnly = Environment.custom().vault("http://127.0.0.1:9").build();
+
+        WhopOidc.clientBuilder(token).environment(vaultOnly).build();
+        WhopOidc.asyncClientBuilder(token).environment(vaultOnly).build();
+    }
+
+    @Test
     void theClientsSendTheNewestApiVersionOfTheGeneratedClientUnlessTheCallerPinsAnother() throws Exception {
         String address = serve(200, TOKEN_1);
         OidcToken token = OidcToken.builder()
                 .roleId(ROLE_ID)
                 .identityToken(() -> "id-token")
-                .baseUrl(address)
                 .build();
 
         requestUserIgnoringTheResponse(WhopOidc.clientBuilder(token)
@@ -901,7 +968,6 @@ class OidcTokenTest {
                             exchangedOn.set(Thread.currentThread());
                             return "id-token";
                         })
-                        .baseUrl(address)
                         .build())
                 .environment(Environment.custom().api(address).vault(address).build())
                 .maxRetries(0)
@@ -930,7 +996,6 @@ class OidcTokenTest {
         AsyncWhopApiClient whop = WhopOidc.asyncClientBuilder(OidcToken.builder()
                         .roleId(ROLE_ID)
                         .identityToken(() -> "id-token")
-                        .baseUrl(address)
                         .build())
                 .environment(Environment.custom().api(address).vault(address).build())
                 .maxRetries(1)
@@ -958,7 +1023,6 @@ class OidcTokenTest {
         AsyncWhopApiClient whop = WhopOidc.asyncClientBuilder(OidcToken.builder()
                         .roleId(ROLE_ID)
                         .identityToken(() -> "id-token")
-                        .baseUrl(address)
                         .build())
                 .environment(Environment.custom().api(address).vault(address).build())
                 .maxRetries(0)
@@ -1010,7 +1074,6 @@ class OidcTokenTest {
         AsyncWhopApiClient client = WhopOidc.asyncClientBuilder(OidcToken.builder()
                         .roleId(ROLE_ID)
                         .identityToken(() -> "id-token")
-                        .baseUrl(address)
                         .build())
                 .environment(Environment.custom().api(address).vault(address).build())
                 .build();

@@ -7,7 +7,7 @@
     "group": "com.whop.api",
     "artifact": "whop-java"
   },
-  "originGitCommit": "7e715e2352fbef08c78d43312e0883eaa05191c6",
+  "originGitCommit": "2a2a75fffce49659ddd3c74b6f952fbb49ebe2e3",
   "invokedBy": "ci",
   "requestedVersion": "2.9.0",
   "ciProvider": "unknown"

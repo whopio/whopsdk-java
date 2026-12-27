@@ -11,6 +11,8 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -45,11 +47,14 @@ import okhttp3.Response;
  * {@link OidcTokenException#getRetryAt()} says when it exchanges again.
  *
  * <p>It uses OkHttp and Jackson rather than generated client code, so it survives the client being regenerated. Build
- * the client with {@link WhopOidc}:
+ * the client with {@link WhopOidc}, which exchanges with the API of the client's own {@code environment(...)}. Clients
+ * of the same API that share an {@code OidcToken} share its access token. {@link #get()}, which knows no client,
+ * exchanges with production unless the token was built with a base URL.
  *
  * <pre>{@code
  * WhopApiClient whop = WhopOidc.clientBuilder(
  *         OidcToken.of("aurl_xxxxxxxxxxxxx", IdentityTokens.githubActions()))
+ *     .environment(Environment.SANDBOX)
  *     .build();
  * }</pre>
  */
@@ -78,6 +83,8 @@ public final class OidcToken implements Supplier<String> {
     private final OkHttpClient http;
     private final Duration renewalTimeout;
     private final Clock clock;
+    private final boolean followsClient;
+    private final ConcurrentMap<String, OidcToken> byExchangeUrl = new ConcurrentHashMap<>();
 
     private final Object lock = new Object();
     private String current;
@@ -96,10 +103,35 @@ public final class OidcToken implements Supplier<String> {
         }
         this.roleId = builder.roleId;
         this.identityToken = builder.identityToken;
-        this.exchangeUrl = builder.baseUrl.replaceAll("/+$", "") + "/access_tokens/exchange";
+        this.exchangeUrl = exchangeUrl(builder.baseUrl == null ? DEFAULT_BASE_URL : builder.baseUrl);
+        this.followsClient = builder.baseUrl == null;
         this.http = builder.httpClient == null ? defaultHttpClient() : builder.httpClient;
         this.renewalTimeout = builder.renewalTimeout;
         this.clock = builder.clock;
+    }
+
+    private OidcToken(OidcToken token, String exchangeUrl) {
+        this.roleId = token.roleId;
+        this.identityToken = token.identityToken;
+        this.exchangeUrl = exchangeUrl;
+        this.followsClient = false;
+        this.http = token.http;
+        this.renewalTimeout = token.renewalTimeout;
+        this.clock = token.clock;
+    }
+
+    /** The token for a client of the API at {@code baseUrl}, unless the builder was given a base URL of its own. */
+    OidcToken forClient(String baseUrl) {
+        // A custom environment can leave its API URL unset.
+        if (!followsClient || baseUrl == null) {
+            return this;
+        }
+        String url = exchangeUrl(baseUrl);
+        return url.equals(exchangeUrl) ? this : byExchangeUrl.computeIfAbsent(url, each -> new OidcToken(this, each));
+    }
+
+    private static String exchangeUrl(String baseUrl) {
+        return baseUrl.replaceAll("/+$", "") + "/access_tokens/exchange";
     }
 
     /** An access token that assumes {@code roleId}, prefixed {@code aurl_}, exchanged from {@code identityToken}. */
@@ -359,7 +391,7 @@ public final class OidcToken implements Supplier<String> {
     public static final class Builder {
         private String roleId;
         private Supplier<String> identityToken;
-        private String baseUrl = DEFAULT_BASE_URL;
+        private String baseUrl;
         private OkHttpClient httpClient;
         private Duration renewalTimeout = RENEWAL_TIMEOUT;
         private Clock clock = Clock.systemUTC();
@@ -382,7 +414,13 @@ public final class OidcToken implements Supplier<String> {
             return this;
         }
 
-        /** The API's base URL, for example {@code https://sandbox-api.whop.com/api/v1}. Defaults to production. */
+        /**
+         * The base URL of the API to exchange with, instead of the client's own.
+         *
+         * @deprecated Set {@code environment(...)} on the builder {@link WhopOidc} returns, and the exchange follows
+         *     it. Only a token you call {@link OidcToken#get()} on yourself doesn't follow a client.
+         */
+        @Deprecated
         public Builder baseUrl(String baseUrl) {
             this.baseUrl = baseUrl;
             return this;

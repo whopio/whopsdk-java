@@ -29,7 +29,7 @@ Import `com.whop.api.core.Environment`. Use the same environment setter on `Asyn
 
 ## OIDC authentication
 
-The `OidcToken`, `IdentityTokens`, and `WhopOidc` entrypoints remain available. Apply API environment settings to the returned builder; an OIDC token exchange with a custom host also needs its own `OidcToken.Builder.baseUrl(...)`.
+The `OidcToken`, `IdentityTokens`, and `WhopOidc` entrypoints remain available. Apply API environment settings to the returned builder; the OIDC token exchange goes to the same environment, a custom host included. `OidcToken.Builder.baseUrl(...)` is deprecated: it still sends the exchange somewhere else.
 
 ```java
 try (AsyncWhopApiClient client = WhopOidc.asyncClientBuilder(token)
