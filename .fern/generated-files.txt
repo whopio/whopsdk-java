@@ -1794,6 +1794,13 @@ src/main/java/com/whop/api/resources/livestreams/requests/RetrieveViewershipLive
 src/main/java/com/whop/api/resources/livestreams/requests/UnpinLivestreamsRequest.java
 src/main/java/com/whop/api/resources/livestreams/types/ListLivestreamsResponse.java
 src/main/java/com/whop/api/resources/livestreams/types/ListLivestreamsResponsePageInfo.java
+src/main/java/com/whop/api/resources/mailingaddresses/AsyncMailingAddressesClient.java
+src/main/java/com/whop/api/resources/mailingaddresses/AsyncRawMailingAddressesClient.java
+src/main/java/com/whop/api/resources/mailingaddresses/MailingAddressesClient.java
+src/main/java/com/whop/api/resources/mailingaddresses/RawMailingAddressesClient.java
+src/main/java/com/whop/api/resources/mailingaddresses/requests/ListMailingAddressesRequest.java
+src/main/java/com/whop/api/resources/mailingaddresses/types/ListMailingAddressesResponse.java
+src/main/java/com/whop/api/resources/mailingaddresses/types/ListMailingAddressesResponsePageInfo.java
 src/main/java/com/whop/api/resources/media/AsyncMediaClient.java
 src/main/java/com/whop/api/resources/media/AsyncRawMediaClient.java
 src/main/java/com/whop/api/resources/media/MediaClient.java
@@ -4417,6 +4424,7 @@ src/main/java/com/whop/api/types/LivestreamRecapStatus.java
 src/main/java/com/whop/api/types/LivestreamRecordingStatus.java
 src/main/java/com/whop/api/types/LivestreamViewersPoint.java
 src/main/java/com/whop/api/types/LivestreamViewership.java
+src/main/java/com/whop/api/types/MailingAddress.java
 src/main/java/com/whop/api/types/Market.java
 src/main/java/com/whop/api/types/MarketInstrumentType.java
 src/main/java/com/whop/api/types/MarketplaceStatuses.java

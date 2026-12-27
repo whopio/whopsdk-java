@@ -67,6 +67,7 @@ import com.whop.api.resources.imports.ImportsClient;
 import com.whop.api.resources.invoices.InvoicesClient;
 import com.whop.api.resources.ledgeraccounts.LedgerAccountsClient;
 import com.whop.api.resources.livestreams.LivestreamsClient;
+import com.whop.api.resources.mailingaddresses.MailingAddressesClient;
 import com.whop.api.resources.media.MediaClient;
 import com.whop.api.resources.members.MembersClient;
 import com.whop.api.resources.memberships.MembershipsClient;
@@ -239,6 +240,8 @@ public class WhopApiClient implements AutoCloseable {
 
     protected final Supplier<LivestreamsClient> livestreamsClient;
 
+    protected final Supplier<MailingAddressesClient> mailingAddressesClient;
+
     protected final Supplier<MediaClient> mediaClient;
 
     protected final Supplier<MembersClient> membersClient;
@@ -391,6 +394,7 @@ public class WhopApiClient implements AutoCloseable {
         this.invoicesClient = Suppliers.memoize(() -> new InvoicesClient(clientOptions));
         this.ledgerAccountsClient = Suppliers.memoize(() -> new LedgerAccountsClient(clientOptions));
         this.livestreamsClient = Suppliers.memoize(() -> new LivestreamsClient(clientOptions));
+        this.mailingAddressesClient = Suppliers.memoize(() -> new MailingAddressesClient(clientOptions));
         this.mediaClient = Suppliers.memoize(() -> new MediaClient(clientOptions));
         this.membersClient = Suppliers.memoize(() -> new MembersClient(clientOptions));
         this.membershipsClient = Suppliers.memoize(() -> new MembershipsClient(clientOptions));
@@ -682,6 +686,10 @@ public class WhopApiClient implements AutoCloseable {
 
     public LivestreamsClient livestreams() {
         return this.livestreamsClient.get();
+    }
+
+    public MailingAddressesClient mailingAddresses() {
+        return this.mailingAddressesClient.get();
     }
 
     public MediaClient media() {
