@@ -106,7 +106,7 @@ public final class CreateMessagesRequest {
     }
 
     /**
-     * @return Also send this message as an email from this email address. Pass the address, like <code>support@example.com</code>, or its ID, prefixed <code>emaddr_</code>.
+     * @return Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like <code>support@example.com</code>, or its ID, prefixed <code>emaddr_</code>.
      */
     @JsonProperty("email_address")
     public Optional<String> getEmailAddress() {
@@ -236,7 +236,7 @@ public final class CreateMessagesRequest {
         _FinalStage autoDetectLinks(Boolean autoDetectLinks);
 
         /**
-         * <p>Also send this message as an email from this email address. Pass the address, like <code>support@example.com</code>, or its ID, prefixed <code>emaddr_</code>.</p>
+         * <p>Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like <code>support@example.com</code>, or its ID, prefixed <code>emaddr_</code>.</p>
          */
         _FinalStage emailAddress(Optional<String> emailAddress);
 
@@ -432,7 +432,7 @@ public final class CreateMessagesRequest {
         }
 
         /**
-         * <p>Also send this message as an email from this email address. Pass the address, like <code>support@example.com</code>, or its ID, prefixed <code>emaddr_</code>.</p>
+         * <p>Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like <code>support@example.com</code>, or its ID, prefixed <code>emaddr_</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -442,7 +442,7 @@ public final class CreateMessagesRequest {
         }
 
         /**
-         * <p>Also send this message as an email from this email address. Pass the address, like <code>support@example.com</code>, or its ID, prefixed <code>emaddr_</code>.</p>
+         * <p>Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like <code>support@example.com</code>, or its ID, prefixed <code>emaddr_</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "email_address", nulls = Nulls.SKIP)
