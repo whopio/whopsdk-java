@@ -155,18 +155,20 @@ public final class OidcToken implements Supplier<String> {
             if (current != null && now.isBefore(renewAt)) {
                 return current;
             }
+            boolean usable = now.isBefore(usableUntil);
             renewal = pending;
             if (renewal == null && (failure == null || !now.isBefore(failure.getRetryAt()))) {
-                renewal = startRenewal();
+                renewal = startRenewal(usable);
             }
-            if (now.isBefore(usableUntil)) {
+            if (usable) {
                 return current;
             }
             if (renewal == null) {
                 throw failure;
             }
         }
-        return await(renewal);
+        String renewed = await(renewal);
+        return renewed == null ? get() : renewed;
     }
 
     CompletableFuture<String> renewal() {
@@ -175,7 +177,12 @@ public final class OidcToken implements Supplier<String> {
         }
     }
 
-    private CompletableFuture<String> startRenewal() {
+    /**
+     * Completes with {@code null} when it began with a usable token and ended with an expired one. The deadline is too
+     * short for that unless the process was frozen meanwhile, so the renewal's error or token is out of date, and
+     * callers exchange again.
+     */
+    private CompletableFuture<String> startRenewal(boolean beganUsable) {
         CompletableFuture<String> renewal = new CompletableFuture<>();
         pending = renewal;
         CompletableFuture<Exchanged> attempt = new CompletableFuture<>();
@@ -199,7 +206,7 @@ public final class OidcToken implements Supplier<String> {
                 TimeUnit.MILLISECONDS);
         attempt.whenComplete((exchanged, error) -> {
             deadline.cancel(false);
-            finish(renewal, exchanged, error);
+            finish(renewal, beganUsable, exchanged, error);
         });
         return renewal;
     }
@@ -208,8 +215,9 @@ public final class OidcToken implements Supplier<String> {
         return new OidcTokenException(RENEWAL_TIMED_OUT, null, null, new TimeoutException());
     }
 
-    private void finish(CompletableFuture<String> renewal, Exchanged exchanged, Throwable error) {
+    private void finish(CompletableFuture<String> renewal, boolean beganUsable, Exchanged exchanged, Throwable error) {
         OidcTokenException failed = null;
+        boolean outdated;
         synchronized (lock) {
             pending = null;
             if (error == null) {
@@ -218,13 +226,17 @@ public final class OidcToken implements Supplier<String> {
                 usableUntil = exchanged.usableUntil;
                 failure = null;
                 backoff = Duration.ZERO;
-            } else {
+            }
+            outdated = beganUsable && !clock.instant().isBefore(usableUntil.plus(UNUSABLE_BEFORE_EXPIRY));
+            if (error != null && !outdated) {
                 backoff = backoff.isZero() ? FIRST_BACKOFF : shorter(backoff.multipliedBy(2), MAX_BACKOFF);
                 failure = retryableFailure(error, clock.instant().plus(jittered(backoff)));
                 failed = failure;
             }
         }
-        if (failed == null) {
+        if (outdated) {
+            renewal.complete(null);
+        } else if (failed == null) {
             renewal.complete(exchanged.accessToken);
         } else {
             renewal.completeExceptionally(failed);

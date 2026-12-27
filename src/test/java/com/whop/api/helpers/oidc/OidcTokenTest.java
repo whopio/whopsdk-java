@@ -57,8 +57,11 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 import okhttp3.OkHttpClient;
+import okhttp3.Response;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class OidcTokenTest {
     private static final String ROLE_ID = "aurl_xxxxxxxxxxxxx";
@@ -566,6 +569,59 @@ class OidcTokenTest {
         clock.advance(Duration.ofMinutes(59).plusSeconds(30));
         assertEquals(Collections.nCopies(5, "whop-token-2"), getConcurrently(token, 5));
         assertEquals(2, recorded.size());
+    }
+
+    @ParameterizedTest(name = "a renewal answered with {0}")
+    @ValueSource(ints = {503, 200})
+    void callersExchangeAgainAfterTheRenewalTheProcessWasFrozenIn(int renewalStatus) throws Exception {
+        OidcToken token = tokenWhoseRenewalTakes(Duration.ofHours(3), renewalStatus);
+
+        assertEquals(Collections.nCopies(3, "whop-token-3"), getConcurrently(token, 3));
+        assertEquals(3, recorded.size());
+    }
+
+    @Test
+    void aRenewalThatFailsAsTheTokenStopsBeingUsableThrowsItsError() throws Exception {
+        OidcToken token = tokenWhoseRenewalTakes(Duration.ofSeconds(2), 503);
+
+        assertEquals(503, assertThrows(OidcTokenException.class, token::get).getStatus());
+        assertEquals(2, recorded.size());
+    }
+
+    /** A token whose renewal, sent 31 seconds before expiry, is answered 200 ms from now with the time already passed. */
+    private OidcToken tokenWhoseRenewalTakes(Duration elapsed, int renewalStatus) throws Exception {
+        statuses.addAll(Arrays.asList(200, renewalStatus, 200));
+        String address = serve(200, TOKEN_1, TOKEN_2, "{\"access_token\":\"whop-token-3\",\"expires_in\":3600}");
+        MutableClock clock = new MutableClock(START);
+        CountDownLatch answered = new CountDownLatch(1);
+        CompletableFuture<Void> read = new CompletableFuture<>();
+        OkHttpClient http = new OkHttpClient.Builder()
+                .addInterceptor(chain -> {
+                    Response response = chain.proceed(chain.request());
+                    if (recorded.size() == 2) {
+                        answered.countDown();
+                        read.join();
+                    }
+                    return response;
+                })
+                .build();
+        OidcToken token = OidcToken.builder()
+                .roleId(ROLE_ID)
+                .identityToken(() -> "id-token")
+                .baseUrl(address)
+                .httpClient(http)
+                .clock(clock)
+                .build();
+        assertEquals("whop-token-1", token.get());
+        clock.advance(Duration.ofSeconds(3600 - 31));
+        assertEquals("whop-token-1", token.get());
+        assertTrue(answered.await(10, TimeUnit.SECONDS));
+        clock.advance(elapsed);
+        CompletableFuture.runAsync(() -> {
+            pause(200);
+            read.complete(null);
+        });
+        return token;
     }
 
     @Test
