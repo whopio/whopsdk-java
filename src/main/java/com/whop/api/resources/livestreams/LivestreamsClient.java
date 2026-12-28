@@ -7,12 +7,19 @@ import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.livestreams.requests.AddCoHostLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.CreateLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.DeleteLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.EndLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.ListLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.NotifyLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.PinLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.RemoveCoHostLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.RetrieveLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.RetrieveViewershipLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.StartLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.UnpinLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.UpdateLivestreamsRequest;
+import com.whop.api.resources.livestreams.types.DeleteLivestreamsResponse;
 import com.whop.api.types.Livestream;
 import com.whop.api.types.LivestreamViewership;
 
@@ -34,45 +41,130 @@ public class LivestreamsClient {
     }
 
     /**
-     * Lists the livestreams in an experience, live and ended, newest first.
+     * Lists livestreams, the one that went live most recently first. Set <code>order</code> to <code>scheduled_at</code> and <code>direction</code> to <code>asc</code> to list scheduled livestreams soonest first. Without authentication, send <code>experience_id</code> for a public experience.
+     */
+    public SyncPagingIterable<Livestream> list() {
+        return this.rawClient.list().body();
+    }
+
+    /**
+     * Lists livestreams, the one that went live most recently first. Set <code>order</code> to <code>scheduled_at</code> and <code>direction</code> to <code>asc</code> to list scheduled livestreams soonest first. Without authentication, send <code>experience_id</code> for a public experience.
+     */
+    public SyncPagingIterable<Livestream> list(RequestOptions requestOptions) {
+        return this.rawClient.list(requestOptions).body();
+    }
+
+    /**
+     * Lists livestreams, the one that went live most recently first. Set <code>order</code> to <code>scheduled_at</code> and <code>direction</code> to <code>asc</code> to list scheduled livestreams soonest first. Without authentication, send <code>experience_id</code> for a public experience.
      */
     public SyncPagingIterable<Livestream> list(ListLivestreamsRequest request) {
         return this.rawClient.list(request).body();
     }
 
     /**
-     * Lists the livestreams in an experience, live and ended, newest first.
+     * Lists livestreams, the one that went live most recently first. Set <code>order</code> to <code>scheduled_at</code> and <code>direction</code> to <code>asc</code> to list scheduled livestreams soonest first. Without authentication, send <code>experience_id</code> for a public experience.
      */
     public SyncPagingIterable<Livestream> list(ListLivestreamsRequest request, RequestOptions requestOptions) {
         return this.rawClient.list(request, requestOptions).body();
     }
 
     /**
-     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
+     * Goes live now, or schedules a livestream when you send <code>scheduled_at</code>. Going live starts a livestream hosted by you. Join it to get a token for your camera and microphone. When a scheduled livestream in the experience is due, going live starts that livestream. Members see a scheduled livestream as upcoming and get a reminder 15 minutes before <code>scheduled_at</code>. An experience can have up to 10 scheduled livestreams.
+     */
+    public Livestream create(CreateLivestreamsRequest request) {
+        return this.rawClient.create(request).body();
+    }
+
+    /**
+     * Goes live now, or schedules a livestream when you send <code>scheduled_at</code>. Going live starts a livestream hosted by you. Join it to get a token for your camera and microphone. When a scheduled livestream in the experience is due, going live starts that livestream. Members see a scheduled livestream as upcoming and get a reminder 15 minutes before <code>scheduled_at</code>. An experience can have up to 10 scheduled livestreams.
+     */
+    public Livestream create(CreateLivestreamsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.create(request, requestOptions).body();
+    }
+
+    /**
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>. Without authentication, retrieves a livestream in a public experience, without its <code>recap</code>.
      */
     public Livestream retrieve(String id) {
         return this.rawClient.retrieve(id).body();
     }
 
     /**
-     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>. Without authentication, retrieves a livestream in a public experience, without its <code>recap</code>.
      */
     public Livestream retrieve(String id, RequestOptions requestOptions) {
         return this.rawClient.retrieve(id, requestOptions).body();
     }
 
     /**
-     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>. Without authentication, retrieves a livestream in a public experience, without its <code>recap</code>.
      */
     public Livestream retrieve(String id, RetrieveLivestreamsRequest request) {
         return this.rawClient.retrieve(id, request).body();
     }
 
     /**
-     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>. Without authentication, retrieves a livestream in a public experience, without its <code>recap</code>.
      */
     public Livestream retrieve(String id, RetrieveLivestreamsRequest request, RequestOptions requestOptions) {
         return this.rawClient.retrieve(id, request, requestOptions).body();
+    }
+
+    /**
+     * Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+     */
+    public DeleteLivestreamsResponse delete(String id) {
+        return this.rawClient.delete(id).body();
+    }
+
+    /**
+     * Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+     */
+    public DeleteLivestreamsResponse delete(String id, RequestOptions requestOptions) {
+        return this.rawClient.delete(id, requestOptions).body();
+    }
+
+    /**
+     * Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+     */
+    public DeleteLivestreamsResponse delete(String id, DeleteLivestreamsRequest request) {
+        return this.rawClient.delete(id, request).body();
+    }
+
+    /**
+     * Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+     */
+    public DeleteLivestreamsResponse delete(
+            String id, DeleteLivestreamsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.delete(id, request, requestOptions).body();
+    }
+
+    /**
+     * Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+     */
+    public Livestream update(String id) {
+        return this.rawClient.update(id).body();
+    }
+
+    /**
+     * Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+     */
+    public Livestream update(String id, RequestOptions requestOptions) {
+        return this.rawClient.update(id, requestOptions).body();
+    }
+
+    /**
+     * Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+     */
+    public Livestream update(String id, UpdateLivestreamsRequest request) {
+        return this.rawClient.update(id, request).body();
+    }
+
+    /**
+     * Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+     */
+    public Livestream update(String id, UpdateLivestreamsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.update(id, request, requestOptions).body();
     }
 
     /**
@@ -87,6 +179,62 @@ public class LivestreamsClient {
      */
     public Livestream addCoHost(String id, AddCoHostLivestreamsRequest request, RequestOptions requestOptions) {
         return this.rawClient.addCoHost(id, request, requestOptions).body();
+    }
+
+    /**
+     * Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+     */
+    public Livestream end(String id) {
+        return this.rawClient.end(id).body();
+    }
+
+    /**
+     * Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+     */
+    public Livestream end(String id, RequestOptions requestOptions) {
+        return this.rawClient.end(id, requestOptions).body();
+    }
+
+    /**
+     * Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+     */
+    public Livestream end(String id, EndLivestreamsRequest request) {
+        return this.rawClient.end(id, request).body();
+    }
+
+    /**
+     * Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+     */
+    public Livestream end(String id, EndLivestreamsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.end(id, request, requestOptions).body();
+    }
+
+    /**
+     * Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+     */
+    public Livestream notify(String id) {
+        return this.rawClient.notify(id).body();
+    }
+
+    /**
+     * Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+     */
+    public Livestream notify(String id, RequestOptions requestOptions) {
+        return this.rawClient.notify(id, requestOptions).body();
+    }
+
+    /**
+     * Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+     */
+    public Livestream notify(String id, NotifyLivestreamsRequest request) {
+        return this.rawClient.notify(id, request).body();
+    }
+
+    /**
+     * Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+     */
+    public Livestream notify(String id, NotifyLivestreamsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.notify(id, request, requestOptions).body();
     }
 
     /**
@@ -129,6 +277,34 @@ public class LivestreamsClient {
      */
     public Livestream removeCoHost(String id, RemoveCoHostLivestreamsRequest request, RequestOptions requestOptions) {
         return this.rawClient.removeCoHost(id, request, requestOptions).body();
+    }
+
+    /**
+     * Starts a scheduled livestream, from an hour before its <code>scheduled_at</code>. The caller becomes its host, and members waiting for it join the live stream.
+     */
+    public Livestream start(String id) {
+        return this.rawClient.start(id).body();
+    }
+
+    /**
+     * Starts a scheduled livestream, from an hour before its <code>scheduled_at</code>. The caller becomes its host, and members waiting for it join the live stream.
+     */
+    public Livestream start(String id, RequestOptions requestOptions) {
+        return this.rawClient.start(id, requestOptions).body();
+    }
+
+    /**
+     * Starts a scheduled livestream, from an hour before its <code>scheduled_at</code>. The caller becomes its host, and members waiting for it join the live stream.
+     */
+    public Livestream start(String id, StartLivestreamsRequest request) {
+        return this.rawClient.start(id, request).body();
+    }
+
+    /**
+     * Starts a scheduled livestream, from an hour before its <code>scheduled_at</code>. The caller becomes its host, and members waiting for it join the live stream.
+     */
+    public Livestream start(String id, StartLivestreamsRequest request, RequestOptions requestOptions) {
+        return this.rawClient.start(id, request, requestOptions).body();
     }
 
     /**

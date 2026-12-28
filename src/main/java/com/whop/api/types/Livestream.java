@@ -24,11 +24,21 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = Livestream.Builder.class)
 public final class Livestream {
+    private final Optional<String> bountySubmissionId;
+
     private final String createdAt;
 
     private final Optional<String> endedAt;
 
+    private final Optional<String> experienceId;
+
+    private final Optional<UserSummary> host;
+
     private final String id;
+
+    private final boolean liveReactionsEnabled;
+
+    private final Optional<String> opensAt;
 
     private final Optional<String> pinnedAt;
 
@@ -40,7 +50,11 @@ public final class Livestream {
 
     private final Optional<String> recordingUrl;
 
+    private final Optional<String> scheduledAt;
+
     private final Optional<String> startedAt;
+
+    private final LivestreamStatus status;
 
     private final Optional<String> thumbnailUrl;
 
@@ -49,30 +63,55 @@ public final class Livestream {
     private final Map<String, Object> additionalProperties;
 
     private Livestream(
+            Optional<String> bountySubmissionId,
             String createdAt,
             Optional<String> endedAt,
+            Optional<String> experienceId,
+            Optional<UserSummary> host,
             String id,
+            boolean liveReactionsEnabled,
+            Optional<String> opensAt,
             Optional<String> pinnedAt,
             Optional<LivestreamRecap> recap,
             Optional<String> recordingStartedAt,
             Optional<LivestreamRecordingStatus> recordingStatus,
             Optional<String> recordingUrl,
+            Optional<String> scheduledAt,
             Optional<String> startedAt,
+            LivestreamStatus status,
             Optional<String> thumbnailUrl,
             String title,
             Map<String, Object> additionalProperties) {
+        this.bountySubmissionId = bountySubmissionId;
         this.createdAt = createdAt;
         this.endedAt = endedAt;
+        this.experienceId = experienceId;
+        this.host = host;
         this.id = id;
+        this.liveReactionsEnabled = liveReactionsEnabled;
+        this.opensAt = opensAt;
         this.pinnedAt = pinnedAt;
         this.recap = recap;
         this.recordingStartedAt = recordingStartedAt;
         this.recordingStatus = recordingStatus;
         this.recordingUrl = recordingUrl;
+        this.scheduledAt = scheduledAt;
         this.startedAt = startedAt;
+        this.status = status;
         this.thumbnailUrl = thumbnailUrl;
         this.title = title;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return ID of the bounty submission this livestream records proof for. <code>null</code> for a regular livestream.
+     */
+    @JsonIgnore
+    public Optional<String> getBountySubmissionId() {
+        if (bountySubmissionId == null) {
+            return Optional.empty();
+        }
+        return bountySubmissionId;
     }
 
     /**
@@ -95,11 +134,52 @@ public final class Livestream {
     }
 
     /**
+     * @return ID of the livestreams experience the livestream is in, prefixed <code>exp_</code>. <code>null</code> when the experience no longer exists.
+     */
+    @JsonIgnore
+    public Optional<String> getExperienceId() {
+        if (experienceId == null) {
+            return Optional.empty();
+        }
+        return experienceId;
+    }
+
+    /**
+     * @return User who hosts the livestream. <code>null</code> when the host account no longer exists.
+     */
+    @JsonIgnore
+    public Optional<UserSummary> getHost() {
+        if (host == null) {
+            return Optional.empty();
+        }
+        return host;
+    }
+
+    /**
      * @return Livestream ID, prefixed <code>lfeed_</code>.
      */
     @JsonProperty("id")
     public String getId() {
         return id;
+    }
+
+    /**
+     * @return Whether viewers can send live reactions, the emoji that float over the video.
+     */
+    @JsonProperty("live_reactions_enabled")
+    public boolean getLiveReactionsEnabled() {
+        return liveReactionsEnabled;
+    }
+
+    /**
+     * @return When members can start waiting for a scheduled livestream and the host can start it, as an ISO 8601 timestamp. <code>null</code> when the livestream was not scheduled.
+     */
+    @JsonIgnore
+    public Optional<String> getOpensAt() {
+        if (opensAt == null) {
+            return Optional.empty();
+        }
+        return opensAt;
     }
 
     /**
@@ -144,7 +224,7 @@ public final class Livestream {
     }
 
     /**
-     * @return A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. <code>null</code> until the recording is ready, or when it was deleted.
+     * @return A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. <code>null</code> until the recording is ready, when it was deleted, or when it is still processing three hours after the livestream ended.
      */
     @JsonIgnore
     public Optional<String> getRecordingUrl() {
@@ -152,6 +232,17 @@ public final class Livestream {
             return Optional.empty();
         }
         return recordingUrl;
+    }
+
+    /**
+     * @return When the host plans to go live, as an ISO 8601 timestamp. <code>null</code> when the livestream was not scheduled.
+     */
+    @JsonIgnore
+    public Optional<String> getScheduledAt() {
+        if (scheduledAt == null) {
+            return Optional.empty();
+        }
+        return scheduledAt;
     }
 
     /**
@@ -163,6 +254,14 @@ public final class Livestream {
             return Optional.empty();
         }
         return startedAt;
+    }
+
+    /**
+     * @return Where the livestream is in its lifecycle. <code>scheduled</code> until the host goes live, <code>live</code> while it streams, and <code>ended</code> after. A scheduled livestream that does not start within an hour of <code>scheduled_at</code> is deleted.
+     */
+    @JsonProperty("status")
+    public LivestreamStatus getStatus() {
+        return status;
     }
 
     /**
@@ -185,9 +284,33 @@ public final class Livestream {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("bounty_submission_id")
+    private Optional<String> _getBountySubmissionId() {
+        return bountySubmissionId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("ended_at")
     private Optional<String> _getEndedAt() {
         return endedAt;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("experience_id")
+    private Optional<String> _getExperienceId() {
+        return experienceId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("host")
+    private Optional<UserSummary> _getHost() {
+        return host;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("opens_at")
+    private Optional<String> _getOpensAt() {
+        return opensAt;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -215,6 +338,12 @@ public final class Livestream {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("scheduled_at")
+    private Optional<String> _getScheduledAt() {
+        return scheduledAt;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("started_at")
     private Optional<String> _getStartedAt() {
         return startedAt;
@@ -238,15 +367,22 @@ public final class Livestream {
     }
 
     private boolean equalTo(Livestream other) {
-        return createdAt.equals(other.createdAt)
+        return bountySubmissionId.equals(other.bountySubmissionId)
+                && createdAt.equals(other.createdAt)
                 && endedAt.equals(other.endedAt)
+                && experienceId.equals(other.experienceId)
+                && host.equals(other.host)
                 && id.equals(other.id)
+                && liveReactionsEnabled == other.liveReactionsEnabled
+                && opensAt.equals(other.opensAt)
                 && pinnedAt.equals(other.pinnedAt)
                 && recap.equals(other.recap)
                 && recordingStartedAt.equals(other.recordingStartedAt)
                 && recordingStatus.equals(other.recordingStatus)
                 && recordingUrl.equals(other.recordingUrl)
+                && scheduledAt.equals(other.scheduledAt)
                 && startedAt.equals(other.startedAt)
+                && status.equals(other.status)
                 && thumbnailUrl.equals(other.thumbnailUrl)
                 && title.equals(other.title);
     }
@@ -254,15 +390,22 @@ public final class Livestream {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.bountySubmissionId,
                 this.createdAt,
                 this.endedAt,
+                this.experienceId,
+                this.host,
                 this.id,
+                this.liveReactionsEnabled,
+                this.opensAt,
                 this.pinnedAt,
                 this.recap,
                 this.recordingStartedAt,
                 this.recordingStatus,
                 this.recordingUrl,
+                this.scheduledAt,
                 this.startedAt,
+                this.status,
                 this.thumbnailUrl,
                 this.title);
     }
@@ -289,7 +432,21 @@ public final class Livestream {
         /**
          * <p>Livestream ID, prefixed <code>lfeed_</code>.</p>
          */
-        TitleStage id(@NotNull String id);
+        LiveReactionsEnabledStage id(@NotNull String id);
+    }
+
+    public interface LiveReactionsEnabledStage {
+        /**
+         * <p>Whether viewers can send live reactions, the emoji that float over the video.</p>
+         */
+        StatusStage liveReactionsEnabled(boolean liveReactionsEnabled);
+    }
+
+    public interface StatusStage {
+        /**
+         * <p>Where the livestream is in its lifecycle. <code>scheduled</code> until the host goes live, <code>live</code> while it streams, and <code>ended</code> after. A scheduled livestream that does not start within an hour of <code>scheduled_at</code> is deleted.</p>
+         */
+        TitleStage status(@NotNull LivestreamStatus status);
     }
 
     public interface TitleStage {
@@ -307,6 +464,15 @@ public final class Livestream {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>ID of the bounty submission this livestream records proof for. <code>null</code> for a regular livestream.</p>
+         */
+        _FinalStage bountySubmissionId(Optional<String> bountySubmissionId);
+
+        _FinalStage bountySubmissionId(String bountySubmissionId);
+
+        _FinalStage bountySubmissionId(Nullable<String> bountySubmissionId);
+
+        /**
          * <p>When the livestream ended, as an ISO 8601 timestamp. <code>null</code> while it is live or before it starts.</p>
          */
         _FinalStage endedAt(Optional<String> endedAt);
@@ -314,6 +480,33 @@ public final class Livestream {
         _FinalStage endedAt(String endedAt);
 
         _FinalStage endedAt(Nullable<String> endedAt);
+
+        /**
+         * <p>ID of the livestreams experience the livestream is in, prefixed <code>exp_</code>. <code>null</code> when the experience no longer exists.</p>
+         */
+        _FinalStage experienceId(Optional<String> experienceId);
+
+        _FinalStage experienceId(String experienceId);
+
+        _FinalStage experienceId(Nullable<String> experienceId);
+
+        /**
+         * <p>User who hosts the livestream. <code>null</code> when the host account no longer exists.</p>
+         */
+        _FinalStage host(Optional<UserSummary> host);
+
+        _FinalStage host(UserSummary host);
+
+        _FinalStage host(Nullable<UserSummary> host);
+
+        /**
+         * <p>When members can start waiting for a scheduled livestream and the host can start it, as an ISO 8601 timestamp. <code>null</code> when the livestream was not scheduled.</p>
+         */
+        _FinalStage opensAt(Optional<String> opensAt);
+
+        _FinalStage opensAt(String opensAt);
+
+        _FinalStage opensAt(Nullable<String> opensAt);
 
         /**
          * <p>When the recording was pinned or last moved, as an ISO 8601 timestamp. Pinned livestreams are ordered by it, newest first. <code>null</code> when not pinned.</p>
@@ -350,13 +543,22 @@ public final class Livestream {
         _FinalStage recordingStatus(Nullable<LivestreamRecordingStatus> recordingStatus);
 
         /**
-         * <p>A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. <code>null</code> until the recording is ready, or when it was deleted.</p>
+         * <p>A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. <code>null</code> until the recording is ready, when it was deleted, or when it is still processing three hours after the livestream ended.</p>
          */
         _FinalStage recordingUrl(Optional<String> recordingUrl);
 
         _FinalStage recordingUrl(String recordingUrl);
 
         _FinalStage recordingUrl(Nullable<String> recordingUrl);
+
+        /**
+         * <p>When the host plans to go live, as an ISO 8601 timestamp. <code>null</code> when the livestream was not scheduled.</p>
+         */
+        _FinalStage scheduledAt(Optional<String> scheduledAt);
+
+        _FinalStage scheduledAt(String scheduledAt);
+
+        _FinalStage scheduledAt(Nullable<String> scheduledAt);
 
         /**
          * <p>When the livestream went live, as an ISO 8601 timestamp. <code>null</code> before it starts.</p>
@@ -378,16 +580,23 @@ public final class Livestream {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements CreatedAtStage, IdStage, TitleStage, _FinalStage {
+    public static final class Builder
+            implements CreatedAtStage, IdStage, LiveReactionsEnabledStage, StatusStage, TitleStage, _FinalStage {
         private String createdAt;
 
         private String id;
+
+        private boolean liveReactionsEnabled;
+
+        private LivestreamStatus status;
 
         private String title;
 
         private Optional<String> thumbnailUrl = Optional.empty();
 
         private Optional<String> startedAt = Optional.empty();
+
+        private Optional<String> scheduledAt = Optional.empty();
 
         private Optional<String> recordingUrl = Optional.empty();
 
@@ -399,7 +608,15 @@ public final class Livestream {
 
         private Optional<String> pinnedAt = Optional.empty();
 
+        private Optional<String> opensAt = Optional.empty();
+
+        private Optional<UserSummary> host = Optional.empty();
+
+        private Optional<String> experienceId = Optional.empty();
+
         private Optional<String> endedAt = Optional.empty();
+
+        private Optional<String> bountySubmissionId = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -407,15 +624,22 @@ public final class Livestream {
 
         @java.lang.Override
         public Builder from(Livestream other) {
+            bountySubmissionId(other.getBountySubmissionId());
             createdAt(other.getCreatedAt());
             endedAt(other.getEndedAt());
+            experienceId(other.getExperienceId());
+            host(other.getHost());
             id(other.getId());
+            liveReactionsEnabled(other.getLiveReactionsEnabled());
+            opensAt(other.getOpensAt());
             pinnedAt(other.getPinnedAt());
             recap(other.getRecap());
             recordingStartedAt(other.getRecordingStartedAt());
             recordingStatus(other.getRecordingStatus());
             recordingUrl(other.getRecordingUrl());
+            scheduledAt(other.getScheduledAt());
             startedAt(other.getStartedAt());
+            status(other.getStatus());
             thumbnailUrl(other.getThumbnailUrl());
             title(other.getTitle());
             return this;
@@ -438,8 +662,30 @@ public final class Livestream {
          */
         @java.lang.Override
         @JsonSetter("id")
-        public TitleStage id(@NotNull String id) {
+        public LiveReactionsEnabledStage id(@NotNull String id) {
             this.id = Objects.requireNonNull(id, "id must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether viewers can send live reactions, the emoji that float over the video.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("live_reactions_enabled")
+        public StatusStage liveReactionsEnabled(boolean liveReactionsEnabled) {
+            this.liveReactionsEnabled = liveReactionsEnabled;
+            return this;
+        }
+
+        /**
+         * <p>Where the livestream is in its lifecycle. <code>scheduled</code> until the host goes live, <code>live</code> while it streams, and <code>ended</code> after. A scheduled livestream that does not start within an hour of <code>scheduled_at</code> is deleted.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("status")
+        public TitleStage status(@NotNull LivestreamStatus status) {
+            this.status = Objects.requireNonNull(status, "status must not be null");
             return this;
         }
 
@@ -527,7 +773,43 @@ public final class Livestream {
         }
 
         /**
-         * <p>A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. <code>null</code> until the recording is ready, or when it was deleted.</p>
+         * <p>When the host plans to go live, as an ISO 8601 timestamp. <code>null</code> when the livestream was not scheduled.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage scheduledAt(Nullable<String> scheduledAt) {
+            if (scheduledAt.isNull()) {
+                this.scheduledAt = null;
+            } else if (scheduledAt.isEmpty()) {
+                this.scheduledAt = Optional.empty();
+            } else {
+                this.scheduledAt = Optional.of(scheduledAt.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>When the host plans to go live, as an ISO 8601 timestamp. <code>null</code> when the livestream was not scheduled.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage scheduledAt(String scheduledAt) {
+            this.scheduledAt = Optional.ofNullable(scheduledAt);
+            return this;
+        }
+
+        /**
+         * <p>When the host plans to go live, as an ISO 8601 timestamp. <code>null</code> when the livestream was not scheduled.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "scheduled_at", nulls = Nulls.SKIP)
+        public _FinalStage scheduledAt(Optional<String> scheduledAt) {
+            this.scheduledAt = scheduledAt;
+            return this;
+        }
+
+        /**
+         * <p>A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. <code>null</code> until the recording is ready, when it was deleted, or when it is still processing three hours after the livestream ended.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -543,7 +825,7 @@ public final class Livestream {
         }
 
         /**
-         * <p>A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. <code>null</code> until the recording is ready, or when it was deleted.</p>
+         * <p>A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. <code>null</code> until the recording is ready, when it was deleted, or when it is still processing three hours after the livestream ended.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -553,7 +835,7 @@ public final class Livestream {
         }
 
         /**
-         * <p>A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. <code>null</code> until the recording is ready, or when it was deleted.</p>
+         * <p>A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. <code>null</code> until the recording is ready, when it was deleted, or when it is still processing three hours after the livestream ended.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "recording_url", nulls = Nulls.SKIP)
@@ -691,6 +973,114 @@ public final class Livestream {
         }
 
         /**
+         * <p>When members can start waiting for a scheduled livestream and the host can start it, as an ISO 8601 timestamp. <code>null</code> when the livestream was not scheduled.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage opensAt(Nullable<String> opensAt) {
+            if (opensAt.isNull()) {
+                this.opensAt = null;
+            } else if (opensAt.isEmpty()) {
+                this.opensAt = Optional.empty();
+            } else {
+                this.opensAt = Optional.of(opensAt.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>When members can start waiting for a scheduled livestream and the host can start it, as an ISO 8601 timestamp. <code>null</code> when the livestream was not scheduled.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage opensAt(String opensAt) {
+            this.opensAt = Optional.ofNullable(opensAt);
+            return this;
+        }
+
+        /**
+         * <p>When members can start waiting for a scheduled livestream and the host can start it, as an ISO 8601 timestamp. <code>null</code> when the livestream was not scheduled.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "opens_at", nulls = Nulls.SKIP)
+        public _FinalStage opensAt(Optional<String> opensAt) {
+            this.opensAt = opensAt;
+            return this;
+        }
+
+        /**
+         * <p>User who hosts the livestream. <code>null</code> when the host account no longer exists.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage host(Nullable<UserSummary> host) {
+            if (host.isNull()) {
+                this.host = null;
+            } else if (host.isEmpty()) {
+                this.host = Optional.empty();
+            } else {
+                this.host = Optional.of(host.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>User who hosts the livestream. <code>null</code> when the host account no longer exists.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage host(UserSummary host) {
+            this.host = Optional.ofNullable(host);
+            return this;
+        }
+
+        /**
+         * <p>User who hosts the livestream. <code>null</code> when the host account no longer exists.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "host", nulls = Nulls.SKIP)
+        public _FinalStage host(Optional<UserSummary> host) {
+            this.host = host;
+            return this;
+        }
+
+        /**
+         * <p>ID of the livestreams experience the livestream is in, prefixed <code>exp_</code>. <code>null</code> when the experience no longer exists.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage experienceId(Nullable<String> experienceId) {
+            if (experienceId.isNull()) {
+                this.experienceId = null;
+            } else if (experienceId.isEmpty()) {
+                this.experienceId = Optional.empty();
+            } else {
+                this.experienceId = Optional.of(experienceId.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>ID of the livestreams experience the livestream is in, prefixed <code>exp_</code>. <code>null</code> when the experience no longer exists.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage experienceId(String experienceId) {
+            this.experienceId = Optional.ofNullable(experienceId);
+            return this;
+        }
+
+        /**
+         * <p>ID of the livestreams experience the livestream is in, prefixed <code>exp_</code>. <code>null</code> when the experience no longer exists.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "experience_id", nulls = Nulls.SKIP)
+        public _FinalStage experienceId(Optional<String> experienceId) {
+            this.experienceId = experienceId;
+            return this;
+        }
+
+        /**
          * <p>When the livestream ended, as an ISO 8601 timestamp. <code>null</code> while it is live or before it starts.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -726,18 +1116,61 @@ public final class Livestream {
             return this;
         }
 
+        /**
+         * <p>ID of the bounty submission this livestream records proof for. <code>null</code> for a regular livestream.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage bountySubmissionId(Nullable<String> bountySubmissionId) {
+            if (bountySubmissionId.isNull()) {
+                this.bountySubmissionId = null;
+            } else if (bountySubmissionId.isEmpty()) {
+                this.bountySubmissionId = Optional.empty();
+            } else {
+                this.bountySubmissionId = Optional.of(bountySubmissionId.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>ID of the bounty submission this livestream records proof for. <code>null</code> for a regular livestream.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage bountySubmissionId(String bountySubmissionId) {
+            this.bountySubmissionId = Optional.ofNullable(bountySubmissionId);
+            return this;
+        }
+
+        /**
+         * <p>ID of the bounty submission this livestream records proof for. <code>null</code> for a regular livestream.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "bounty_submission_id", nulls = Nulls.SKIP)
+        public _FinalStage bountySubmissionId(Optional<String> bountySubmissionId) {
+            this.bountySubmissionId = bountySubmissionId;
+            return this;
+        }
+
         @java.lang.Override
         public Livestream build() {
             return new Livestream(
+                    bountySubmissionId,
                     createdAt,
                     endedAt,
+                    experienceId,
+                    host,
                     id,
+                    liveReactionsEnabled,
+                    opensAt,
                     pinnedAt,
                     recap,
                     recordingStartedAt,
                     recordingStatus,
                     recordingUrl,
+                    scheduledAt,
                     startedAt,
+                    status,
                     thumbnailUrl,
                     title,
                     additionalProperties);
@@ -745,15 +1178,22 @@ public final class Livestream {
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("created_at")
+            if (key.equalsIgnoreCase("bounty_submission_id")
+                    || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("ended_at")
+                    || key.equalsIgnoreCase("experience_id")
+                    || key.equalsIgnoreCase("host")
                     || key.equalsIgnoreCase("id")
+                    || key.equalsIgnoreCase("live_reactions_enabled")
+                    || key.equalsIgnoreCase("opens_at")
                     || key.equalsIgnoreCase("pinned_at")
                     || key.equalsIgnoreCase("recap")
                     || key.equalsIgnoreCase("recording_started_at")
                     || key.equalsIgnoreCase("recording_status")
                     || key.equalsIgnoreCase("recording_url")
+                    || key.equalsIgnoreCase("scheduled_at")
                     || key.equalsIgnoreCase("started_at")
+                    || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("thumbnail_url")
                     || key.equalsIgnoreCase("title")) {
                 return;

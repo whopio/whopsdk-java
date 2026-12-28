@@ -12,20 +12,31 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
+import com.whop.api.resources.livestreams.types.ListLivestreamsRequestDirection;
+import com.whop.api.resources.livestreams.types.ListLivestreamsRequestOrder;
+import com.whop.api.resources.livestreams.types.ListLivestreamsRequestRecordingStatusesItem;
+import com.whop.api.resources.livestreams.types.ListLivestreamsRequestStatus;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ListLivestreamsRequest.Builder.class)
 public final class ListLivestreamsRequest {
-    private final String experienceId;
+    private final Optional<List<ListLivestreamsRequestRecordingStatusesItem>> recordingStatuses;
+
+    private final Optional<String> experienceId;
 
     private final Optional<Boolean> pinned;
 
-    private final Optional<Boolean> recorded;
+    private final Optional<ListLivestreamsRequestStatus> status;
+
+    private final Optional<ListLivestreamsRequestOrder> order;
+
+    private final Optional<ListLivestreamsRequestDirection> direction;
 
     private final Optional<Integer> first;
 
@@ -35,32 +46,54 @@ public final class ListLivestreamsRequest {
 
     private final Optional<String> before;
 
+    private final Optional<Boolean> includeTotalCount;
+
+    private final Optional<Boolean> recorded;
+
     private final Map<String, Object> additionalProperties;
 
     private ListLivestreamsRequest(
-            String experienceId,
+            Optional<List<ListLivestreamsRequestRecordingStatusesItem>> recordingStatuses,
+            Optional<String> experienceId,
             Optional<Boolean> pinned,
-            Optional<Boolean> recorded,
+            Optional<ListLivestreamsRequestStatus> status,
+            Optional<ListLivestreamsRequestOrder> order,
+            Optional<ListLivestreamsRequestDirection> direction,
             Optional<Integer> first,
             Optional<String> after,
             Optional<Integer> last,
             Optional<String> before,
+            Optional<Boolean> includeTotalCount,
+            Optional<Boolean> recorded,
             Map<String, Object> additionalProperties) {
+        this.recordingStatuses = recordingStatuses;
         this.experienceId = experienceId;
         this.pinned = pinned;
-        this.recorded = recorded;
+        this.status = status;
+        this.order = order;
+        this.direction = direction;
         this.first = first;
         this.after = after;
         this.last = last;
         this.before = before;
+        this.includeTotalCount = includeTotalCount;
+        this.recorded = recorded;
         this.additionalProperties = additionalProperties;
     }
 
     /**
-     * @return ID of a livestreams experience, prefixed <code>exp_</code>.
+     * @return Only livestreams whose <code>recording_status</code> is one of these.
+     */
+    @JsonProperty("recording_statuses")
+    public Optional<List<ListLivestreamsRequestRecordingStatusesItem>> getRecordingStatuses() {
+        return recordingStatuses;
+    }
+
+    /**
+     * @return Only livestreams in this livestreams experience, prefixed <code>exp_</code>. Without it, lists livestreams in every livestreams experience the caller can access.
      */
     @JsonProperty("experience_id")
-    public String getExperienceId() {
+    public Optional<String> getExperienceId() {
         return experienceId;
     }
 
@@ -73,11 +106,27 @@ public final class ListLivestreamsRequest {
     }
 
     /**
-     * @return When <code>true</code>, only ended livestreams that were recorded, including recordings still processing. <code>false</code> or omitted lists every livestream.
+     * @return Only livestreams with this <code>status</code>.
      */
-    @JsonProperty("recorded")
-    public Optional<Boolean> getRecorded() {
-        return recorded;
+    @JsonProperty("status")
+    public Optional<ListLivestreamsRequestStatus> getStatus() {
+        return status;
+    }
+
+    /**
+     * @return The field to sort livestreams by. When <code>order</code> and <code>direction</code> are omitted, pinned livestreams keep their pinned order.
+     */
+    @JsonProperty("order")
+    public Optional<ListLivestreamsRequestOrder> getOrder() {
+        return order;
+    }
+
+    /**
+     * @return Sort direction.
+     */
+    @JsonProperty("direction")
+    public Optional<ListLivestreamsRequestDirection> getDirection() {
+        return direction;
     }
 
     /**
@@ -112,6 +161,22 @@ public final class ListLivestreamsRequest {
         return before;
     }
 
+    /**
+     * @return Set to <code>true</code> to return the number of matching results in <code>page_info.total_count</code>. Send <code>first=0</code> as well to return the count without any results.
+     */
+    @JsonProperty("include_total_count")
+    public Optional<Boolean> getIncludeTotalCount() {
+        return includeTotalCount;
+    }
+
+    /**
+     * @return Deprecated: send <code>status</code> set to <code>ended</code> with <code>recording_statuses</code> instead. When <code>true</code>, lists ended livestreams that were recorded, including recordings still processing.
+     */
+    @JsonProperty("recorded")
+    public Optional<Boolean> getRecorded() {
+        return recorded;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -124,19 +189,35 @@ public final class ListLivestreamsRequest {
     }
 
     private boolean equalTo(ListLivestreamsRequest other) {
-        return experienceId.equals(other.experienceId)
+        return recordingStatuses.equals(other.recordingStatuses)
+                && experienceId.equals(other.experienceId)
                 && pinned.equals(other.pinned)
-                && recorded.equals(other.recorded)
+                && status.equals(other.status)
+                && order.equals(other.order)
+                && direction.equals(other.direction)
                 && first.equals(other.first)
                 && after.equals(other.after)
                 && last.equals(other.last)
-                && before.equals(other.before);
+                && before.equals(other.before)
+                && includeTotalCount.equals(other.includeTotalCount)
+                && recorded.equals(other.recorded);
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.experienceId, this.pinned, this.recorded, this.first, this.after, this.last, this.before);
+                this.recordingStatuses,
+                this.experienceId,
+                this.pinned,
+                this.status,
+                this.order,
+                this.direction,
+                this.first,
+                this.after,
+                this.last,
+                this.before,
+                this.includeTotalCount,
+                this.recorded);
     }
 
     @java.lang.Override
@@ -144,259 +225,271 @@ public final class ListLivestreamsRequest {
         return ObjectMappers.stringify(this);
     }
 
-    public static ExperienceIdStage builder() {
+    public static Builder builder() {
         return new Builder();
     }
 
-    public interface ExperienceIdStage {
-        /**
-         * <p>ID of a livestreams experience, prefixed <code>exp_</code>.</p>
-         */
-        _FinalStage experienceId(@NotNull String experienceId);
-
-        Builder from(ListLivestreamsRequest other);
-    }
-
-    public interface _FinalStage {
-        ListLivestreamsRequest build();
-
-        _FinalStage additionalProperty(String key, Object value);
-
-        _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-
-        /**
-         * <p>When <code>true</code>, only pinned livestreams, newest <code>pinned_at</code> first. When <code>false</code>, only livestreams that are not pinned.</p>
-         */
-        _FinalStage pinned(Optional<Boolean> pinned);
-
-        _FinalStage pinned(Boolean pinned);
-
-        /**
-         * <p>When <code>true</code>, only ended livestreams that were recorded, including recordings still processing. <code>false</code> or omitted lists every livestream.</p>
-         */
-        _FinalStage recorded(Optional<Boolean> recorded);
-
-        _FinalStage recorded(Boolean recorded);
-
-        /**
-         * <p>Number of results to return from the start of the range.</p>
-         */
-        _FinalStage first(Optional<Integer> first);
-
-        _FinalStage first(Integer first);
-
-        /**
-         * <p>Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.</p>
-         */
-        _FinalStage after(Optional<String> after);
-
-        _FinalStage after(String after);
-
-        /**
-         * <p>Number of results to return from the end of the range.</p>
-         */
-        _FinalStage last(Optional<Integer> last);
-
-        _FinalStage last(Integer last);
-
-        /**
-         * <p>Return results before this cursor. Use <code>page_info.start_cursor</code> from the previous response to fetch the previous page.</p>
-         */
-        _FinalStage before(Optional<String> before);
-
-        _FinalStage before(String before);
-    }
-
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements ExperienceIdStage, _FinalStage {
-        private String experienceId;
+    public static final class Builder {
+        private Optional<List<ListLivestreamsRequestRecordingStatusesItem>> recordingStatuses = Optional.empty();
 
-        private Optional<String> before = Optional.empty();
+        private Optional<String> experienceId = Optional.empty();
 
-        private Optional<Integer> last = Optional.empty();
+        private Optional<Boolean> pinned = Optional.empty();
 
-        private Optional<String> after = Optional.empty();
+        private Optional<ListLivestreamsRequestStatus> status = Optional.empty();
+
+        private Optional<ListLivestreamsRequestOrder> order = Optional.empty();
+
+        private Optional<ListLivestreamsRequestDirection> direction = Optional.empty();
 
         private Optional<Integer> first = Optional.empty();
 
-        private Optional<Boolean> recorded = Optional.empty();
+        private Optional<String> after = Optional.empty();
 
-        private Optional<Boolean> pinned = Optional.empty();
+        private Optional<Integer> last = Optional.empty();
+
+        private Optional<String> before = Optional.empty();
+
+        private Optional<Boolean> includeTotalCount = Optional.empty();
+
+        private Optional<Boolean> recorded = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
-        @java.lang.Override
         public Builder from(ListLivestreamsRequest other) {
+            recordingStatuses(other.getRecordingStatuses());
             experienceId(other.getExperienceId());
             pinned(other.getPinned());
-            recorded(other.getRecorded());
+            status(other.getStatus());
+            order(other.getOrder());
+            direction(other.getDirection());
             first(other.getFirst());
             after(other.getAfter());
             last(other.getLast());
             before(other.getBefore());
+            includeTotalCount(other.getIncludeTotalCount());
+            recorded(other.getRecorded());
             return this;
         }
 
         /**
-         * <p>ID of a livestreams experience, prefixed <code>exp_</code>.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
+         * <p>Only livestreams whose <code>recording_status</code> is one of these.</p>
          */
-        @java.lang.Override
-        @JsonSetter("experience_id")
-        public _FinalStage experienceId(@NotNull String experienceId) {
-            this.experienceId = Objects.requireNonNull(experienceId, "experienceId must not be null");
+        @JsonSetter(value = "recording_statuses", nulls = Nulls.SKIP)
+        public Builder recordingStatuses(
+                Optional<List<ListLivestreamsRequestRecordingStatusesItem>> recordingStatuses) {
+            this.recordingStatuses = recordingStatuses;
+            return this;
+        }
+
+        public Builder recordingStatuses(List<ListLivestreamsRequestRecordingStatusesItem> recordingStatuses) {
+            this.recordingStatuses = Optional.ofNullable(recordingStatuses);
+            return this;
+        }
+
+        public Builder recordingStatuses(ListLivestreamsRequestRecordingStatusesItem recordingStatuses) {
+            this.recordingStatuses = Optional.of(Collections.singletonList(recordingStatuses));
             return this;
         }
 
         /**
-         * <p>Return results before this cursor. Use <code>page_info.start_cursor</code> from the previous response to fetch the previous page.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
+         * <p>Only livestreams in this livestreams experience, prefixed <code>exp_</code>. Without it, lists livestreams in every livestreams experience the caller can access.</p>
          */
-        @java.lang.Override
-        public _FinalStage before(String before) {
-            this.before = Optional.ofNullable(before);
+        @JsonSetter(value = "experience_id", nulls = Nulls.SKIP)
+        public Builder experienceId(Optional<String> experienceId) {
+            this.experienceId = experienceId;
             return this;
         }
 
-        /**
-         * <p>Return results before this cursor. Use <code>page_info.start_cursor</code> from the previous response to fetch the previous page.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "before", nulls = Nulls.SKIP)
-        public _FinalStage before(Optional<String> before) {
-            this.before = before;
-            return this;
-        }
-
-        /**
-         * <p>Number of results to return from the end of the range.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage last(Integer last) {
-            this.last = Optional.ofNullable(last);
-            return this;
-        }
-
-        /**
-         * <p>Number of results to return from the end of the range.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "last", nulls = Nulls.SKIP)
-        public _FinalStage last(Optional<Integer> last) {
-            this.last = last;
-            return this;
-        }
-
-        /**
-         * <p>Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage after(String after) {
-            this.after = Optional.ofNullable(after);
-            return this;
-        }
-
-        /**
-         * <p>Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "after", nulls = Nulls.SKIP)
-        public _FinalStage after(Optional<String> after) {
-            this.after = after;
-            return this;
-        }
-
-        /**
-         * <p>Number of results to return from the start of the range.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage first(Integer first) {
-            this.first = Optional.ofNullable(first);
-            return this;
-        }
-
-        /**
-         * <p>Number of results to return from the start of the range.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "first", nulls = Nulls.SKIP)
-        public _FinalStage first(Optional<Integer> first) {
-            this.first = first;
-            return this;
-        }
-
-        /**
-         * <p>When <code>true</code>, only ended livestreams that were recorded, including recordings still processing. <code>false</code> or omitted lists every livestream.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        public _FinalStage recorded(Boolean recorded) {
-            this.recorded = Optional.ofNullable(recorded);
-            return this;
-        }
-
-        /**
-         * <p>When <code>true</code>, only ended livestreams that were recorded, including recordings still processing. <code>false</code> or omitted lists every livestream.</p>
-         */
-        @java.lang.Override
-        @JsonSetter(value = "recorded", nulls = Nulls.SKIP)
-        public _FinalStage recorded(Optional<Boolean> recorded) {
-            this.recorded = recorded;
+        public Builder experienceId(String experienceId) {
+            this.experienceId = Optional.ofNullable(experienceId);
             return this;
         }
 
         /**
          * <p>When <code>true</code>, only pinned livestreams, newest <code>pinned_at</code> first. When <code>false</code>, only livestreams that are not pinned.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
          */
-        @java.lang.Override
-        public _FinalStage pinned(Boolean pinned) {
+        @JsonSetter(value = "pinned", nulls = Nulls.SKIP)
+        public Builder pinned(Optional<Boolean> pinned) {
+            this.pinned = pinned;
+            return this;
+        }
+
+        public Builder pinned(Boolean pinned) {
             this.pinned = Optional.ofNullable(pinned);
             return this;
         }
 
         /**
-         * <p>When <code>true</code>, only pinned livestreams, newest <code>pinned_at</code> first. When <code>false</code>, only livestreams that are not pinned.</p>
+         * <p>Only livestreams with this <code>status</code>.</p>
          */
-        @java.lang.Override
-        @JsonSetter(value = "pinned", nulls = Nulls.SKIP)
-        public _FinalStage pinned(Optional<Boolean> pinned) {
-            this.pinned = pinned;
+        @JsonSetter(value = "status", nulls = Nulls.SKIP)
+        public Builder status(Optional<ListLivestreamsRequestStatus> status) {
+            this.status = status;
             return this;
         }
 
-        @java.lang.Override
+        public Builder status(ListLivestreamsRequestStatus status) {
+            this.status = Optional.ofNullable(status);
+            return this;
+        }
+
+        /**
+         * <p>The field to sort livestreams by. When <code>order</code> and <code>direction</code> are omitted, pinned livestreams keep their pinned order.</p>
+         */
+        @JsonSetter(value = "order", nulls = Nulls.SKIP)
+        public Builder order(Optional<ListLivestreamsRequestOrder> order) {
+            this.order = order;
+            return this;
+        }
+
+        public Builder order(ListLivestreamsRequestOrder order) {
+            this.order = Optional.ofNullable(order);
+            return this;
+        }
+
+        /**
+         * <p>Sort direction.</p>
+         */
+        @JsonSetter(value = "direction", nulls = Nulls.SKIP)
+        public Builder direction(Optional<ListLivestreamsRequestDirection> direction) {
+            this.direction = direction;
+            return this;
+        }
+
+        public Builder direction(ListLivestreamsRequestDirection direction) {
+            this.direction = Optional.ofNullable(direction);
+            return this;
+        }
+
+        /**
+         * <p>Number of results to return from the start of the range.</p>
+         */
+        @JsonSetter(value = "first", nulls = Nulls.SKIP)
+        public Builder first(Optional<Integer> first) {
+            this.first = first;
+            return this;
+        }
+
+        public Builder first(Integer first) {
+            this.first = Optional.ofNullable(first);
+            return this;
+        }
+
+        /**
+         * <p>Return results after this cursor. Use <code>page_info.end_cursor</code> from the previous response to fetch the next page.</p>
+         */
+        @JsonSetter(value = "after", nulls = Nulls.SKIP)
+        public Builder after(Optional<String> after) {
+            this.after = after;
+            return this;
+        }
+
+        public Builder after(String after) {
+            this.after = Optional.ofNullable(after);
+            return this;
+        }
+
+        /**
+         * <p>Number of results to return from the end of the range.</p>
+         */
+        @JsonSetter(value = "last", nulls = Nulls.SKIP)
+        public Builder last(Optional<Integer> last) {
+            this.last = last;
+            return this;
+        }
+
+        public Builder last(Integer last) {
+            this.last = Optional.ofNullable(last);
+            return this;
+        }
+
+        /**
+         * <p>Return results before this cursor. Use <code>page_info.start_cursor</code> from the previous response to fetch the previous page.</p>
+         */
+        @JsonSetter(value = "before", nulls = Nulls.SKIP)
+        public Builder before(Optional<String> before) {
+            this.before = before;
+            return this;
+        }
+
+        public Builder before(String before) {
+            this.before = Optional.ofNullable(before);
+            return this;
+        }
+
+        /**
+         * <p>Set to <code>true</code> to return the number of matching results in <code>page_info.total_count</code>. Send <code>first=0</code> as well to return the count without any results.</p>
+         */
+        @JsonSetter(value = "include_total_count", nulls = Nulls.SKIP)
+        public Builder includeTotalCount(Optional<Boolean> includeTotalCount) {
+            this.includeTotalCount = includeTotalCount;
+            return this;
+        }
+
+        public Builder includeTotalCount(Boolean includeTotalCount) {
+            this.includeTotalCount = Optional.ofNullable(includeTotalCount);
+            return this;
+        }
+
+        /**
+         * <p>Deprecated: send <code>status</code> set to <code>ended</code> with <code>recording_statuses</code> instead. When <code>true</code>, lists ended livestreams that were recorded, including recordings still processing.</p>
+         */
+        @JsonSetter(value = "recorded", nulls = Nulls.SKIP)
+        public Builder recorded(Optional<Boolean> recorded) {
+            this.recorded = recorded;
+            return this;
+        }
+
+        public Builder recorded(Boolean recorded) {
+            this.recorded = Optional.ofNullable(recorded);
+            return this;
+        }
+
         public ListLivestreamsRequest build() {
             return new ListLivestreamsRequest(
-                    experienceId, pinned, recorded, first, after, last, before, additionalProperties);
+                    recordingStatuses,
+                    experienceId,
+                    pinned,
+                    status,
+                    order,
+                    direction,
+                    first,
+                    after,
+                    last,
+                    before,
+                    includeTotalCount,
+                    recorded,
+                    additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("experience_id")
+            if (key.equalsIgnoreCase("recording_statuses")
+                    || key.equalsIgnoreCase("experience_id")
                     || key.equalsIgnoreCase("pinned")
-                    || key.equalsIgnoreCase("recorded")
+                    || key.equalsIgnoreCase("status")
+                    || key.equalsIgnoreCase("order")
+                    || key.equalsIgnoreCase("direction")
                     || key.equalsIgnoreCase("first")
                     || key.equalsIgnoreCase("after")
                     || key.equalsIgnoreCase("last")
-                    || key.equalsIgnoreCase("before")) {
+                    || key.equalsIgnoreCase("before")
+                    || key.equalsIgnoreCase("include_total_count")
+                    || key.equalsIgnoreCase("recorded")) {
                 return;
             }
             this.additionalProperties.put(key, value);
         }
 
-        @java.lang.Override
         public Builder additionalProperty(String key, Object value) {
             this.additionalProperties.put(key, value);
             return this;
         }
 
-        @java.lang.Override
         public Builder additionalProperties(Map<String, Object> additionalProperties) {
             this.additionalProperties.putAll(additionalProperties);
             return this;

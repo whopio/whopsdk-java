@@ -8,12 +8,19 @@ import com.whop.api.core.RequestOptions;
 import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.core.pagination.SyncPagingIterable;
 import com.whop.api.resources.livestreams.requests.AddCoHostLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.CreateLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.DeleteLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.EndLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.ListLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.NotifyLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.PinLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.RemoveCoHostLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.RetrieveLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.RetrieveViewershipLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.StartLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.UnpinLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.UpdateLivestreamsRequest;
+import com.whop.api.resources.livestreams.types.DeleteLivestreamsResponse;
 import com.whop.api.types.Livestream;
 import com.whop.api.types.LivestreamViewership;
 import java.util.concurrent.CompletableFuture;
@@ -36,7 +43,36 @@ public class AsyncLivestreamsClient {
     }
 
     /**
-     * Lists the livestreams in an experience, live and ended, newest first.
+     * Lists livestreams, the one that went live most recently first. Set <code>order</code> to <code>scheduled_at</code> and <code>direction</code> to <code>asc</code> to list scheduled livestreams soonest first. Without authentication, send <code>experience_id</code> for a public experience.
+     */
+    public CompletableFuture<SyncPagingIterable<Livestream>> list() {
+        CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Livestream>>> rawFuture = this.rawClient.list();
+        CompletableFuture<SyncPagingIterable<Livestream>> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Lists livestreams, the one that went live most recently first. Set <code>order</code> to <code>scheduled_at</code> and <code>direction</code> to <code>asc</code> to list scheduled livestreams soonest first. Without authentication, send <code>experience_id</code> for a public experience.
+     */
+    public CompletableFuture<SyncPagingIterable<Livestream>> list(RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Livestream>>> rawFuture =
+                this.rawClient.list(requestOptions);
+        CompletableFuture<SyncPagingIterable<Livestream>> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Lists livestreams, the one that went live most recently first. Set <code>order</code> to <code>scheduled_at</code> and <code>direction</code> to <code>asc</code> to list scheduled livestreams soonest first. Without authentication, send <code>experience_id</code> for a public experience.
      */
     public CompletableFuture<SyncPagingIterable<Livestream>> list(ListLivestreamsRequest request) {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Livestream>>> rawFuture = this.rawClient.list(request);
@@ -50,7 +86,7 @@ public class AsyncLivestreamsClient {
     }
 
     /**
-     * Lists the livestreams in an experience, live and ended, newest first.
+     * Lists livestreams, the one that went live most recently first. Set <code>order</code> to <code>scheduled_at</code> and <code>direction</code> to <code>asc</code> to list scheduled livestreams soonest first. Without authentication, send <code>experience_id</code> for a public experience.
      */
     public CompletableFuture<SyncPagingIterable<Livestream>> list(
             ListLivestreamsRequest request, RequestOptions requestOptions) {
@@ -66,7 +102,35 @@ public class AsyncLivestreamsClient {
     }
 
     /**
-     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
+     * Goes live now, or schedules a livestream when you send <code>scheduled_at</code>. Going live starts a livestream hosted by you. Join it to get a token for your camera and microphone. When a scheduled livestream in the experience is due, going live starts that livestream. Members see a scheduled livestream as upcoming and get a reminder 15 minutes before <code>scheduled_at</code>. An experience can have up to 10 scheduled livestreams.
+     */
+    public CompletableFuture<Livestream> create(CreateLivestreamsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.create(request);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Goes live now, or schedules a livestream when you send <code>scheduled_at</code>. Going live starts a livestream hosted by you. Join it to get a token for your camera and microphone. When a scheduled livestream in the experience is due, going live starts that livestream. Members see a scheduled livestream as upcoming and get a reminder 15 minutes before <code>scheduled_at</code>. An experience can have up to 10 scheduled livestreams.
+     */
+    public CompletableFuture<Livestream> create(CreateLivestreamsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.create(request, requestOptions);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>. Without authentication, retrieves a livestream in a public experience, without its <code>recap</code>.
      */
     public CompletableFuture<Livestream> retrieve(String id) {
         CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.retrieve(id);
@@ -80,7 +144,7 @@ public class AsyncLivestreamsClient {
     }
 
     /**
-     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>. Without authentication, retrieves a livestream in a public experience, without its <code>recap</code>.
      */
     public CompletableFuture<Livestream> retrieve(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.retrieve(id, requestOptions);
@@ -94,7 +158,7 @@ public class AsyncLivestreamsClient {
     }
 
     /**
-     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>. Without authentication, retrieves a livestream in a public experience, without its <code>recap</code>.
      */
     public CompletableFuture<Livestream> retrieve(String id, RetrieveLivestreamsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.retrieve(id, request);
@@ -108,12 +172,130 @@ public class AsyncLivestreamsClient {
     }
 
     /**
-     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>. Without authentication, retrieves a livestream in a public experience, without its <code>recap</code>.
      */
     public CompletableFuture<Livestream> retrieve(
             String id, RetrieveLivestreamsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture =
                 this.rawClient.retrieve(id, request, requestOptions);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+     */
+    public CompletableFuture<DeleteLivestreamsResponse> delete(String id) {
+        CompletableFuture<WhopApiHttpResponse<DeleteLivestreamsResponse>> rawFuture = this.rawClient.delete(id);
+        CompletableFuture<DeleteLivestreamsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+     */
+    public CompletableFuture<DeleteLivestreamsResponse> delete(String id, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<DeleteLivestreamsResponse>> rawFuture =
+                this.rawClient.delete(id, requestOptions);
+        CompletableFuture<DeleteLivestreamsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+     */
+    public CompletableFuture<DeleteLivestreamsResponse> delete(String id, DeleteLivestreamsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<DeleteLivestreamsResponse>> rawFuture =
+                this.rawClient.delete(id, request);
+        CompletableFuture<DeleteLivestreamsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+     */
+    public CompletableFuture<DeleteLivestreamsResponse> delete(
+            String id, DeleteLivestreamsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<DeleteLivestreamsResponse>> rawFuture =
+                this.rawClient.delete(id, request, requestOptions);
+        CompletableFuture<DeleteLivestreamsResponse> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+     */
+    public CompletableFuture<Livestream> update(String id) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.update(id);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+     */
+    public CompletableFuture<Livestream> update(String id, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.update(id, requestOptions);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+     */
+    public CompletableFuture<Livestream> update(String id, UpdateLivestreamsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.update(id, request);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+     */
+    public CompletableFuture<Livestream> update(
+            String id, UpdateLivestreamsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture =
+                this.rawClient.update(id, request, requestOptions);
         CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
@@ -144,6 +326,120 @@ public class AsyncLivestreamsClient {
             String id, AddCoHostLivestreamsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture =
                 this.rawClient.addCoHost(id, request, requestOptions);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+     */
+    public CompletableFuture<Livestream> end(String id) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.end(id);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+     */
+    public CompletableFuture<Livestream> end(String id, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.end(id, requestOptions);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+     */
+    public CompletableFuture<Livestream> end(String id, EndLivestreamsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.end(id, request);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+     */
+    public CompletableFuture<Livestream> end(String id, EndLivestreamsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.end(id, request, requestOptions);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+     */
+    public CompletableFuture<Livestream> notify(String id) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.notify(id);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+     */
+    public CompletableFuture<Livestream> notify(String id, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.notify(id, requestOptions);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+     */
+    public CompletableFuture<Livestream> notify(String id, NotifyLivestreamsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.notify(id, request);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+     */
+    public CompletableFuture<Livestream> notify(
+            String id, NotifyLivestreamsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture =
+                this.rawClient.notify(id, request, requestOptions);
         CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
@@ -230,6 +526,64 @@ public class AsyncLivestreamsClient {
             String id, RemoveCoHostLivestreamsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture =
                 this.rawClient.removeCoHost(id, request, requestOptions);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Starts a scheduled livestream, from an hour before its <code>scheduled_at</code>. The caller becomes its host, and members waiting for it join the live stream.
+     */
+    public CompletableFuture<Livestream> start(String id) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.start(id);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Starts a scheduled livestream, from an hour before its <code>scheduled_at</code>. The caller becomes its host, and members waiting for it join the live stream.
+     */
+    public CompletableFuture<Livestream> start(String id, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.start(id, requestOptions);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Starts a scheduled livestream, from an hour before its <code>scheduled_at</code>. The caller becomes its host, and members waiting for it join the live stream.
+     */
+    public CompletableFuture<Livestream> start(String id, StartLivestreamsRequest request) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture = this.rawClient.start(id, request);
+        CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Starts a scheduled livestream, from an hour before its <code>scheduled_at</code>. The caller becomes its host, and members waiting for it join the live stream.
+     */
+    public CompletableFuture<Livestream> start(
+            String id, StartLivestreamsRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<Livestream>> rawFuture =
+                this.rawClient.start(id, request, requestOptions);
         CompletableFuture<Livestream> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {

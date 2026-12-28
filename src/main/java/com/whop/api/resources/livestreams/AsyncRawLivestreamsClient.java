@@ -22,12 +22,19 @@ import com.whop.api.errors.ForbiddenError;
 import com.whop.api.errors.NotFoundError;
 import com.whop.api.errors.UnauthorizedError;
 import com.whop.api.resources.livestreams.requests.AddCoHostLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.CreateLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.DeleteLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.EndLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.ListLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.NotifyLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.PinLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.RemoveCoHostLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.RetrieveLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.RetrieveViewershipLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.StartLivestreamsRequest;
 import com.whop.api.resources.livestreams.requests.UnpinLivestreamsRequest;
+import com.whop.api.resources.livestreams.requests.UpdateLivestreamsRequest;
+import com.whop.api.resources.livestreams.types.DeleteLivestreamsResponse;
 import com.whop.api.resources.livestreams.types.ListLivestreamsResponse;
 import com.whop.api.types.Livestream;
 import com.whop.api.types.LivestreamViewership;
@@ -55,28 +62,53 @@ public class AsyncRawLivestreamsClient {
     }
 
     /**
-     * Lists the livestreams in an experience, live and ended, newest first.
+     * Lists livestreams, the one that went live most recently first. Set <code>order</code> to <code>scheduled_at</code> and <code>direction</code> to <code>asc</code> to list scheduled livestreams soonest first. Without authentication, send <code>experience_id</code> for a public experience.
+     */
+    public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Livestream>>> list() {
+        return list(ListLivestreamsRequest.builder().build());
+    }
+
+    /**
+     * Lists livestreams, the one that went live most recently first. Set <code>order</code> to <code>scheduled_at</code> and <code>direction</code> to <code>asc</code> to list scheduled livestreams soonest first. Without authentication, send <code>experience_id</code> for a public experience.
+     */
+    public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Livestream>>> list(RequestOptions requestOptions) {
+        return list(ListLivestreamsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Lists livestreams, the one that went live most recently first. Set <code>order</code> to <code>scheduled_at</code> and <code>direction</code> to <code>asc</code> to list scheduled livestreams soonest first. Without authentication, send <code>experience_id</code> for a public experience.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Livestream>>> list(ListLivestreamsRequest request) {
         return list(request, null);
     }
 
     /**
-     * Lists the livestreams in an experience, live and ended, newest first.
+     * Lists livestreams, the one that went live most recently first. Set <code>order</code> to <code>scheduled_at</code> and <code>direction</code> to <code>asc</code> to list scheduled livestreams soonest first. Without authentication, send <code>experience_id</code> for a public experience.
      */
     public CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<Livestream>>> list(
             ListLivestreamsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
                 .newBuilder()
                 .addPathSegments("livestreams");
-        QueryStringMapper.addQueryParameter(httpUrl, "experience_id", request.getExperienceId(), false);
+        if (request.getExperienceId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "experience_id", request.getExperienceId().get(), false);
+        }
         if (request.getPinned().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "pinned", request.getPinned().get(), false);
         }
-        if (request.getRecorded().isPresent()) {
+        if (request.getStatus().isPresent()) {
             QueryStringMapper.addQueryParameter(
-                    httpUrl, "recorded", request.getRecorded().get(), false);
+                    httpUrl, "status", request.getStatus().get(), false);
+        }
+        if (request.getOrder().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "order", request.getOrder().get(), false);
+        }
+        if (request.getDirection().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "direction", request.getDirection().get(), false);
         }
         if (request.getFirst().isPresent()) {
             QueryStringMapper.addQueryParameter(
@@ -93,6 +125,24 @@ public class AsyncRawLivestreamsClient {
         if (request.getBefore().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "before", request.getBefore().get(), false);
+        }
+        if (request.getIncludeTotalCount().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl,
+                    "include_total_count",
+                    request.getIncludeTotalCount().get(),
+                    false);
+        }
+        if (request.getRecorded().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "recorded", request.getRecorded().get(), false);
+        }
+        if (request.getRecordingStatuses().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl,
+                    "recording_statuses",
+                    request.getRecordingStatuses().get(),
+                    true);
         }
         if (requestOptions != null) {
             requestOptions.getQueryParameters().forEach((_key, _value) -> {
@@ -200,28 +250,145 @@ public class AsyncRawLivestreamsClient {
     }
 
     /**
-     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
+     * Goes live now, or schedules a livestream when you send <code>scheduled_at</code>. Going live starts a livestream hosted by you. Join it to get a token for your camera and microphone. When a scheduled livestream in the experience is due, going live starts that livestream. Members see a scheduled livestream as upcoming and get a reminder 15 minutes before <code>scheduled_at</code>. An experience can have up to 10 scheduled livestreams.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> create(CreateLivestreamsRequest request) {
+        return create(request, null);
+    }
+
+    /**
+     * Goes live now, or schedules a livestream when you send <code>scheduled_at</code>. Going live starts a livestream hosted by you. Join it to get a token for your camera and microphone. When a scheduled livestream in the experience is due, going live starts that livestream. Members see a scheduled livestream as upcoming and get a reminder 15 minutes before <code>scheduled_at</code>. An experience can have up to 10 scheduled livestreams.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> create(
+            CreateLivestreamsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("livestreams");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(BodyProperties.merge(
+                            request, requestOptions != null ? requestOptions.getBodyProperties() : null)),
+                    MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<WhopApiHttpResponse<Livestream>> future = new CompletableFuture<>();
+        RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
+        okhttpCall.enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new WhopApiHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Livestream.class), response));
+                        return;
+                    }
+                    try {
+                        switch (response.code()) {
+                            case 400:
+                                future.completeExceptionally(new BadRequestError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 401:
+                                future.completeExceptionally(new UnauthorizedError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 403:
+                                future.completeExceptionally(new ForbiddenError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 404:
+                                future.completeExceptionally(new NotFoundError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 409:
+                                future.completeExceptionally(new ConflictError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new WhopApiApiException(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new WhopApiException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+            }
+        });
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                okhttpCall.cancel();
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>. Without authentication, retrieves a livestream in a public experience, without its <code>recap</code>.
      */
     public CompletableFuture<WhopApiHttpResponse<Livestream>> retrieve(String id) {
         return retrieve(id, RetrieveLivestreamsRequest.builder().build());
     }
 
     /**
-     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>. Without authentication, retrieves a livestream in a public experience, without its <code>recap</code>.
      */
     public CompletableFuture<WhopApiHttpResponse<Livestream>> retrieve(String id, RequestOptions requestOptions) {
         return retrieve(id, RetrieveLivestreamsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>. Without authentication, retrieves a livestream in a public experience, without its <code>recap</code>.
      */
     public CompletableFuture<WhopApiHttpResponse<Livestream>> retrieve(String id, RetrieveLivestreamsRequest request) {
         return retrieve(id, request, null);
     }
 
     /**
-     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>.
+     * Retrieves a livestream by ID, with a <code>recap</code> of the top moments AI picked from chat. Callers with the <code>livestream:moderate</code> permission also get the chat activity in its <code>recap</code>. Without authentication, retrieves a livestream in a public experience, without its <code>recap</code>.
      */
     public CompletableFuture<WhopApiHttpResponse<Livestream>> retrieve(
             String id, RetrieveLivestreamsRequest request, RequestOptions requestOptions) {
@@ -279,6 +446,257 @@ public class AsyncRawLivestreamsClient {
                                 return;
                             case 404:
                                 future.completeExceptionally(new NotFoundError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new WhopApiApiException(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new WhopApiException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+            }
+        });
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                okhttpCall.cancel();
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+     */
+    public CompletableFuture<WhopApiHttpResponse<DeleteLivestreamsResponse>> delete(String id) {
+        return delete(id, DeleteLivestreamsRequest.builder().build());
+    }
+
+    /**
+     * Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+     */
+    public CompletableFuture<WhopApiHttpResponse<DeleteLivestreamsResponse>> delete(
+            String id, RequestOptions requestOptions) {
+        return delete(id, DeleteLivestreamsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+     */
+    public CompletableFuture<WhopApiHttpResponse<DeleteLivestreamsResponse>> delete(
+            String id, DeleteLivestreamsRequest request) {
+        return delete(id, request, null);
+    }
+
+    /**
+     * Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+     */
+    public CompletableFuture<WhopApiHttpResponse<DeleteLivestreamsResponse>> delete(
+            String id, DeleteLivestreamsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("livestreams")
+                .addPathSegment(PathSegments.validate(id));
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method(
+                        "DELETE",
+                        BodyProperties.toRequestBody(
+                                requestOptions != null ? requestOptions.getBodyProperties() : null, null))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<WhopApiHttpResponse<DeleteLivestreamsResponse>> future = new CompletableFuture<>();
+        RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
+        okhttpCall.enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new WhopApiHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(
+                                        responseBodyString, DeleteLivestreamsResponse.class),
+                                response));
+                        return;
+                    }
+                    try {
+                        switch (response.code()) {
+                            case 401:
+                                future.completeExceptionally(new UnauthorizedError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 403:
+                                future.completeExceptionally(new ForbiddenError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 404:
+                                future.completeExceptionally(new NotFoundError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 409:
+                                future.completeExceptionally(new ConflictError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new WhopApiApiException(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new WhopApiException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+            }
+        });
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                okhttpCall.cancel();
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> update(String id) {
+        return update(id, UpdateLivestreamsRequest.builder().build());
+    }
+
+    /**
+     * Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> update(String id, RequestOptions requestOptions) {
+        return update(id, UpdateLivestreamsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> update(String id, UpdateLivestreamsRequest request) {
+        return update(id, request, null);
+    }
+
+    /**
+     * Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> update(
+            String id, UpdateLivestreamsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("livestreams")
+                .addPathSegment(PathSegments.validate(id));
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(BodyProperties.merge(
+                            request, requestOptions != null ? requestOptions.getBodyProperties() : null)),
+                    MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("PATCH", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<WhopApiHttpResponse<Livestream>> future = new CompletableFuture<>();
+        RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
+        okhttpCall.enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new WhopApiHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Livestream.class), response));
+                        return;
+                    }
+                    try {
+                        switch (response.code()) {
+                            case 401:
+                                future.completeExceptionally(new UnauthorizedError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 403:
+                                future.completeExceptionally(new ForbiddenError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 404:
+                                future.completeExceptionally(new NotFoundError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 409:
+                                future.completeExceptionally(new ConflictError(
                                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
                                         response));
                                 return;
@@ -387,6 +805,240 @@ public class AsyncRawLivestreamsClient {
                                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
                                         response));
                                 return;
+                            case 403:
+                                future.completeExceptionally(new ForbiddenError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 404:
+                                future.completeExceptionally(new NotFoundError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 409:
+                                future.completeExceptionally(new ConflictError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new WhopApiApiException(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new WhopApiException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+            }
+        });
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                okhttpCall.cancel();
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> end(String id) {
+        return end(id, EndLivestreamsRequest.builder().build());
+    }
+
+    /**
+     * Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> end(String id, RequestOptions requestOptions) {
+        return end(id, EndLivestreamsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> end(String id, EndLivestreamsRequest request) {
+        return end(id, request, null);
+    }
+
+    /**
+     * Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> end(
+            String id, EndLivestreamsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("livestreams")
+                .addPathSegment(PathSegments.validate(id))
+                .addPathSegments("end");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method(
+                        "POST",
+                        BodyProperties.toRequestBody(
+                                requestOptions != null ? requestOptions.getBodyProperties() : null,
+                                RequestBody.create("", null)))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<WhopApiHttpResponse<Livestream>> future = new CompletableFuture<>();
+        RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
+        okhttpCall.enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new WhopApiHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Livestream.class), response));
+                        return;
+                    }
+                    try {
+                        switch (response.code()) {
+                            case 403:
+                                future.completeExceptionally(new ForbiddenError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 404:
+                                future.completeExceptionally(new NotFoundError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 409:
+                                future.completeExceptionally(new ConflictError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new WhopApiApiException(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new WhopApiException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+            }
+        });
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                okhttpCall.cancel();
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> notify(String id) {
+        return notify(id, NotifyLivestreamsRequest.builder().build());
+    }
+
+    /**
+     * Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> notify(String id, RequestOptions requestOptions) {
+        return notify(id, NotifyLivestreamsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> notify(String id, NotifyLivestreamsRequest request) {
+        return notify(id, request, null);
+    }
+
+    /**
+     * Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> notify(
+            String id, NotifyLivestreamsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("livestreams")
+                .addPathSegment(PathSegments.validate(id))
+                .addPathSegments("notify");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        Request.Builder _requestBuilder = new Request.Builder()
+                .url(httpUrl.build())
+                .method(
+                        "POST",
+                        BodyProperties.toRequestBody(
+                                requestOptions != null ? requestOptions.getBodyProperties() : null,
+                                RequestBody.create("", null)))
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Accept", "application/json");
+        Request okhttpRequest = _requestBuilder.build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<WhopApiHttpResponse<Livestream>> future = new CompletableFuture<>();
+        RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
+        okhttpCall.enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new WhopApiHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Livestream.class), response));
+                        return;
+                    }
+                    try {
+                        switch (response.code()) {
                             case 403:
                                 future.completeExceptionally(new ForbiddenError(
                                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
@@ -635,6 +1287,134 @@ public class AsyncRawLivestreamsClient {
                                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
                                         response));
                                 return;
+                            case 401:
+                                future.completeExceptionally(new UnauthorizedError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 403:
+                                future.completeExceptionally(new ForbiddenError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 404:
+                                future.completeExceptionally(new NotFoundError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 409:
+                                future.completeExceptionally(new ConflictError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                        }
+                    } catch (JsonProcessingException ignored) {
+                        // unable to map error response, throwing generic error
+                    }
+                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                    future.completeExceptionally(new WhopApiApiException(
+                            "Error with status code " + response.code(), response.code(), errorBody, response));
+                    return;
+                } catch (JsonProcessingException e) {
+                    future.completeExceptionally(
+                            new WhopApiException("Failed to deserialize response: " + e.getMessage(), e));
+                } catch (IOException e) {
+                    future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+                }
+            }
+
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                future.completeExceptionally(new WhopApiException("Network error executing HTTP request", e));
+            }
+        });
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                okhttpCall.cancel();
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Starts a scheduled livestream, from an hour before its <code>scheduled_at</code>. The caller becomes its host, and members waiting for it join the live stream.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> start(String id) {
+        return start(id, StartLivestreamsRequest.builder().build());
+    }
+
+    /**
+     * Starts a scheduled livestream, from an hour before its <code>scheduled_at</code>. The caller becomes its host, and members waiting for it join the live stream.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> start(String id, RequestOptions requestOptions) {
+        return start(id, StartLivestreamsRequest.builder().build(), requestOptions);
+    }
+
+    /**
+     * Starts a scheduled livestream, from an hour before its <code>scheduled_at</code>. The caller becomes its host, and members waiting for it join the live stream.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> start(String id, StartLivestreamsRequest request) {
+        return start(id, request, null);
+    }
+
+    /**
+     * Starts a scheduled livestream, from an hour before its <code>scheduled_at</code>. The caller becomes its host, and members waiting for it join the live stream.
+     */
+    public CompletableFuture<WhopApiHttpResponse<Livestream>> start(
+            String id, StartLivestreamsRequest request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())
+                .newBuilder()
+                .addPathSegments("livestreams")
+                .addPathSegment(PathSegments.validate(id))
+                .addPathSegments("start");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(BodyProperties.merge(
+                            request, requestOptions != null ? requestOptions.getBodyProperties() : null)),
+                    MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new WhopApiException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        CompletableFuture<WhopApiHttpResponse<Livestream>> future = new CompletableFuture<>();
+        RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
+        okhttpCall.enqueue(new Callback() {
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                try (ResponseBody responseBody = response.body()) {
+                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                    if (response.isSuccessful()) {
+                        future.complete(new WhopApiHttpResponse<>(
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Livestream.class), response));
+                        return;
+                    }
+                    try {
+                        switch (response.code()) {
                             case 401:
                                 future.completeExceptionally(new UnauthorizedError(
                                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
