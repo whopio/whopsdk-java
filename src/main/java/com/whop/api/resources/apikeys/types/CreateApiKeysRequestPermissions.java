@@ -48,7 +48,7 @@ public final class CreateApiKeysRequestPermissions {
     }
 
     /**
-     * @return A system role to inherit permissions from. Only Account API keys can use a system role.
+     * @return A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits <code>authorized_role:manage</code>: to grant it, list the key's permissions in <code>statements</code>.
      */
     @JsonIgnore
     public Optional<CreateApiKeysRequestPermissionsSystemRole> getSystemRole() {
@@ -124,7 +124,7 @@ public final class CreateApiKeysRequestPermissions {
         }
 
         /**
-         * <p>A system role to inherit permissions from. Only Account API keys can use a system role.</p>
+         * <p>A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits <code>authorized_role:manage</code>: to grant it, list the key's permissions in <code>statements</code>.</p>
          */
         @JsonSetter(value = "system_role", nulls = Nulls.SKIP)
         public Builder systemRole(Optional<CreateApiKeysRequestPermissionsSystemRole> systemRole) {

@@ -60,14 +60,14 @@ public class AuthorizedRolesClient {
     }
 
     /**
-     * Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the <code>authorized_role:manage</code> scope. Account API keys cannot create roles.
+     * Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public AuthorizedRole create(CreateAuthorizedRolesRequest request) {
         return this.rawClient.create(request).body();
     }
 
     /**
-     * Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the <code>authorized_role:manage</code> scope. Account API keys cannot create roles.
+     * Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public AuthorizedRole create(CreateAuthorizedRolesRequest request, RequestOptions requestOptions) {
         return this.rawClient.create(request, requestOptions).body();
@@ -102,28 +102,28 @@ public class AuthorizedRolesClient {
     }
 
     /**
-     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public DeleteAuthorizedRolesResponse delete(String id) {
         return this.rawClient.delete(id).body();
     }
 
     /**
-     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public DeleteAuthorizedRolesResponse delete(String id, RequestOptions requestOptions) {
         return this.rawClient.delete(id, requestOptions).body();
     }
 
     /**
-     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public DeleteAuthorizedRolesResponse delete(String id, DeleteAuthorizedRolesRequest request) {
         return this.rawClient.delete(id, request).body();
     }
 
     /**
-     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public DeleteAuthorizedRolesResponse delete(
             String id, DeleteAuthorizedRolesRequest request, RequestOptions requestOptions) {
@@ -131,28 +131,28 @@ public class AuthorizedRolesClient {
     }
 
     /**
-     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and changing its permissions requires a user session. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and an OAuth token can't change its permissions. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public AuthorizedRole update(String id) {
         return this.rawClient.update(id).body();
     }
 
     /**
-     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and changing its permissions requires a user session. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and an OAuth token can't change its permissions. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public AuthorizedRole update(String id, RequestOptions requestOptions) {
         return this.rawClient.update(id, requestOptions).body();
     }
 
     /**
-     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and changing its permissions requires a user session. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and an OAuth token can't change its permissions. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public AuthorizedRole update(String id, UpdateAuthorizedRolesRequest request) {
         return this.rawClient.update(id, request).body();
     }
 
     /**
-     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and changing its permissions requires a user session. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and an OAuth token can't change its permissions. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public AuthorizedRole update(String id, UpdateAuthorizedRolesRequest request, RequestOptions requestOptions) {
         return this.rawClient.update(id, request, requestOptions).body();

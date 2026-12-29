@@ -48,7 +48,7 @@ public final class ListAuthorizedRolesRequest {
     }
 
     /**
-     * @return Only roles on this account, prefixed <code>biz_</code>. Without it, lists the roles of every account whose team the caller can see.
+     * @return Only roles on this account, prefixed <code>biz_</code>. Without it, lists the roles of every account whose team the caller can see. An account API key lists its own account's.
      */
     @JsonProperty("account_id")
     public Optional<String> getAccountId() {
@@ -146,7 +146,7 @@ public final class ListAuthorizedRolesRequest {
         }
 
         /**
-         * <p>Only roles on this account, prefixed <code>biz_</code>. Without it, lists the roles of every account whose team the caller can see.</p>
+         * <p>Only roles on this account, prefixed <code>biz_</code>. Without it, lists the roles of every account whose team the caller can see. An account API key lists its own account's.</p>
          */
         @JsonSetter(value = "account_id", nulls = Nulls.SKIP)
         public Builder accountId(Optional<String> accountId) {

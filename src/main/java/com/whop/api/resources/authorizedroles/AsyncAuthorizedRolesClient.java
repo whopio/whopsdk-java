@@ -94,7 +94,7 @@ public class AsyncAuthorizedRolesClient {
     }
 
     /**
-     * Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the <code>authorized_role:manage</code> scope. Account API keys cannot create roles.
+     * Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public CompletableFuture<AuthorizedRole> create(CreateAuthorizedRolesRequest request) {
         CompletableFuture<WhopApiHttpResponse<AuthorizedRole>> rawFuture = this.rawClient.create(request);
@@ -108,7 +108,7 @@ public class AsyncAuthorizedRolesClient {
     }
 
     /**
-     * Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the <code>authorized_role:manage</code> scope. Account API keys cannot create roles.
+     * Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public CompletableFuture<AuthorizedRole> create(
             CreateAuthorizedRolesRequest request, RequestOptions requestOptions) {
@@ -182,7 +182,7 @@ public class AsyncAuthorizedRolesClient {
     }
 
     /**
-     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public CompletableFuture<DeleteAuthorizedRolesResponse> delete(String id) {
         CompletableFuture<WhopApiHttpResponse<DeleteAuthorizedRolesResponse>> rawFuture = this.rawClient.delete(id);
@@ -196,7 +196,7 @@ public class AsyncAuthorizedRolesClient {
     }
 
     /**
-     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public CompletableFuture<DeleteAuthorizedRolesResponse> delete(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<DeleteAuthorizedRolesResponse>> rawFuture =
@@ -211,7 +211,7 @@ public class AsyncAuthorizedRolesClient {
     }
 
     /**
-     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public CompletableFuture<DeleteAuthorizedRolesResponse> delete(String id, DeleteAuthorizedRolesRequest request) {
         CompletableFuture<WhopApiHttpResponse<DeleteAuthorizedRolesResponse>> rawFuture =
@@ -226,7 +226,7 @@ public class AsyncAuthorizedRolesClient {
     }
 
     /**
-     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public CompletableFuture<DeleteAuthorizedRolesResponse> delete(
             String id, DeleteAuthorizedRolesRequest request, RequestOptions requestOptions) {
@@ -242,7 +242,7 @@ public class AsyncAuthorizedRolesClient {
     }
 
     /**
-     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and changing its permissions requires a user session. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and an OAuth token can't change its permissions. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public CompletableFuture<AuthorizedRole> update(String id) {
         CompletableFuture<WhopApiHttpResponse<AuthorizedRole>> rawFuture = this.rawClient.update(id);
@@ -256,7 +256,7 @@ public class AsyncAuthorizedRolesClient {
     }
 
     /**
-     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and changing its permissions requires a user session. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and an OAuth token can't change its permissions. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public CompletableFuture<AuthorizedRole> update(String id, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<AuthorizedRole>> rawFuture = this.rawClient.update(id, requestOptions);
@@ -270,7 +270,7 @@ public class AsyncAuthorizedRolesClient {
     }
 
     /**
-     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and changing its permissions requires a user session. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and an OAuth token can't change its permissions. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public CompletableFuture<AuthorizedRole> update(String id, UpdateAuthorizedRolesRequest request) {
         CompletableFuture<WhopApiHttpResponse<AuthorizedRole>> rawFuture = this.rawClient.update(id, request);
@@ -284,7 +284,7 @@ public class AsyncAuthorizedRolesClient {
     }
 
     /**
-     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and changing its permissions requires a user session. An OAuth token needs the <code>authorized_role:manage</code> scope.
+     * Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs <code>developer:manage_oidc_trust</code>, and an OAuth token can't change its permissions. An OAuth token needs the <code>authorized_role:manage</code> scope. An API key or a token from an OIDC trust needs <code>authorized_role:manage</code> named in its own permissions, because full access does not include it.
      */
     public CompletableFuture<AuthorizedRole> update(
             String id, UpdateAuthorizedRolesRequest request, RequestOptions requestOptions) {
