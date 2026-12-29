@@ -147,6 +147,9 @@ public final class PermissionAction {
     public static final PermissionAction PLAN_WAITLIST_READ =
             new PermissionAction(Value.PLAN_WAITLIST_READ, "plan:waitlist:read");
 
+    public static final PermissionAction DEVICE_HEARTBEAT =
+            new PermissionAction(Value.DEVICE_HEARTBEAT, "device:heartbeat");
+
     public static final PermissionAction PAYOUT_WITHDRAWAL_READ =
             new PermissionAction(Value.PAYOUT_WITHDRAWAL_READ, "payout:withdrawal:read");
 
@@ -692,6 +695,8 @@ public final class PermissionAction {
     public static final PermissionAction PROMO_CODE_UPDATE =
             new PermissionAction(Value.PROMO_CODE_UPDATE, "promo_code:update");
 
+    public static final PermissionAction DEVICE_FULFILL = new PermissionAction(Value.DEVICE_FULFILL, "device:fulfill");
+
     public static final PermissionAction AD_CAMPAIGN_BASIC_EXPORT =
             new PermissionAction(Value.AD_CAMPAIGN_BASIC_EXPORT, "ad_campaign:basic:export");
 
@@ -731,6 +736,9 @@ public final class PermissionAction {
 
     public static final PermissionAction WEBHOOK_RECEIVE_CARD_APPLICATIONS =
             new PermissionAction(Value.WEBHOOK_RECEIVE_CARD_APPLICATIONS, "webhook_receive:card_applications");
+
+    public static final PermissionAction DEVICE_BASIC_READ =
+            new PermissionAction(Value.DEVICE_BASIC_READ, "device:basic:read");
 
     public static final PermissionAction CRYPTO_WALLET_TRADE =
             new PermissionAction(Value.CRYPTO_WALLET_TRADE, "crypto_wallet:trade");
@@ -1053,6 +1061,8 @@ public final class PermissionAction {
                 return visitor.visitTrackingLinkBasicRead();
             case PLAN_WAITLIST_READ:
                 return visitor.visitPlanWaitlistRead();
+            case DEVICE_HEARTBEAT:
+                return visitor.visitDeviceHeartbeat();
             case PAYOUT_WITHDRAWAL_READ:
                 return visitor.visitPayoutWithdrawalRead();
             case COMPANY_BALANCE_EXPORT:
@@ -1435,6 +1445,8 @@ public final class PermissionAction {
                 return visitor.visitBountySubmissionDelete();
             case PROMO_CODE_UPDATE:
                 return visitor.visitPromoCodeUpdate();
+            case DEVICE_FULFILL:
+                return visitor.visitDeviceFulfill();
             case AD_CAMPAIGN_BASIC_EXPORT:
                 return visitor.visitAdCampaignBasicExport();
             case PAYMENT_MANAGE:
@@ -1463,6 +1475,8 @@ public final class PermissionAction {
                 return visitor.visitDeveloperUpdateAppAuthorization();
             case WEBHOOK_RECEIVE_CARD_APPLICATIONS:
                 return visitor.visitWebhookReceiveCardApplications();
+            case DEVICE_BASIC_READ:
+                return visitor.visitDeviceBasicRead();
             case CRYPTO_WALLET_TRADE:
                 return visitor.visitCryptoWalletTrade();
             case MEDIA_GENERATE:
@@ -1702,6 +1716,8 @@ public final class PermissionAction {
                 return TRACKING_LINK_BASIC_READ;
             case "plan:waitlist:read":
                 return PLAN_WAITLIST_READ;
+            case "device:heartbeat":
+                return DEVICE_HEARTBEAT;
             case "payout:withdrawal:read":
                 return PAYOUT_WITHDRAWAL_READ;
             case "company:balance:export":
@@ -2084,6 +2100,8 @@ public final class PermissionAction {
                 return BOUNTY_SUBMISSION_DELETE;
             case "promo_code:update":
                 return PROMO_CODE_UPDATE;
+            case "device:fulfill":
+                return DEVICE_FULFILL;
             case "ad_campaign:basic:export":
                 return AD_CAMPAIGN_BASIC_EXPORT;
             case "payment:manage":
@@ -2112,6 +2130,8 @@ public final class PermissionAction {
                 return DEVELOPER_UPDATE_APP_AUTHORIZATION;
             case "webhook_receive:card_applications":
                 return WEBHOOK_RECEIVE_CARD_APPLICATIONS;
+            case "device:basic:read":
+                return DEVICE_BASIC_READ;
             case "crypto_wallet:trade":
                 return CRYPTO_WALLET_TRADE;
             case "media:generate":
@@ -2491,6 +2511,12 @@ public final class PermissionAction {
         DEVELOPER_UPDATE_APP,
 
         DEVELOPER_UPDATE_APP_AUTHORIZATION,
+
+        DEVICE_BASIC_READ,
+
+        DEVICE_FULFILL,
+
+        DEVICE_HEARTBEAT,
 
         DMS_CHANNEL_MANAGE,
 
@@ -3135,6 +3161,12 @@ public final class PermissionAction {
         T visitDeveloperUpdateApp();
 
         T visitDeveloperUpdateAppAuthorization();
+
+        T visitDeviceBasicRead();
+
+        T visitDeviceFulfill();
+
+        T visitDeviceHeartbeat();
 
         T visitDmsChannelManage();
 
