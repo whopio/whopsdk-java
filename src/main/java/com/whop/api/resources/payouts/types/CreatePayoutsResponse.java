@@ -304,7 +304,7 @@ public final class CreatePayoutsResponse {
     }
 
     /**
-     * @return Name of the entity processing the payout. Null until the payout settles.
+     * @return Display name of the payout rail this payout used, such as <code>ACH Bank Deposit</code>. Null until the payout settles.
      */
     @JsonIgnore
     public Optional<String> getPayerName() {
@@ -723,7 +723,7 @@ public final class CreatePayoutsResponse {
         _FinalStage notes(Nullable<String> notes);
 
         /**
-         * <p>Name of the entity processing the payout. Null until the payout settles.</p>
+         * <p>Display name of the payout rail this payout used, such as <code>ACH Bank Deposit</code>. Null until the payout settles.</p>
          */
         _FinalStage payerName(Optional<String> payerName);
 
@@ -1203,7 +1203,7 @@ public final class CreatePayoutsResponse {
         }
 
         /**
-         * <p>Name of the entity processing the payout. Null until the payout settles.</p>
+         * <p>Display name of the payout rail this payout used, such as <code>ACH Bank Deposit</code>. Null until the payout settles.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1219,7 +1219,7 @@ public final class CreatePayoutsResponse {
         }
 
         /**
-         * <p>Name of the entity processing the payout. Null until the payout settles.</p>
+         * <p>Display name of the payout rail this payout used, such as <code>ACH Bank Deposit</code>. Null until the payout settles.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1229,7 +1229,7 @@ public final class CreatePayoutsResponse {
         }
 
         /**
-         * <p>Name of the entity processing the payout. Null until the payout settles.</p>
+         * <p>Display name of the payout rail this payout used, such as <code>ACH Bank Deposit</code>. Null until the payout settles.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "payer_name", nulls = Nulls.SKIP)

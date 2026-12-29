@@ -304,7 +304,7 @@ public final class ListPayoutsResponseDataItem {
     }
 
     /**
-     * @return Name of the entity processing the payout.
+     * @return Display name of the payout rail this payout used, such as <code>ACH Bank Deposit</code>. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.
      */
     @JsonIgnore
     public Optional<String> getPayerName() {
@@ -723,7 +723,7 @@ public final class ListPayoutsResponseDataItem {
         _FinalStage notes(Nullable<String> notes);
 
         /**
-         * <p>Name of the entity processing the payout.</p>
+         * <p>Display name of the payout rail this payout used, such as <code>ACH Bank Deposit</code>. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.</p>
          */
         _FinalStage payerName(Optional<String> payerName);
 
@@ -1203,7 +1203,7 @@ public final class ListPayoutsResponseDataItem {
         }
 
         /**
-         * <p>Name of the entity processing the payout.</p>
+         * <p>Display name of the payout rail this payout used, such as <code>ACH Bank Deposit</code>. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1219,7 +1219,7 @@ public final class ListPayoutsResponseDataItem {
         }
 
         /**
-         * <p>Name of the entity processing the payout.</p>
+         * <p>Display name of the payout rail this payout used, such as <code>ACH Bank Deposit</code>. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1229,7 +1229,7 @@ public final class ListPayoutsResponseDataItem {
         }
 
         /**
-         * <p>Name of the entity processing the payout.</p>
+         * <p>Display name of the payout rail this payout used, such as <code>ACH Bank Deposit</code>. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "payer_name", nulls = Nulls.SKIP)

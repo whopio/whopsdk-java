@@ -129,7 +129,7 @@ public final class CreateQuotePayoutsRequest {
     }
 
     /**
-     * @return How fast the funds should arrive.
+     * @return How fast the funds should arrive. A US bank account saved once can be paid at either speed: <code>standard</code> goes over ACH and <code>instant</code> over RTP, which the bank must support.
      */
     @JsonProperty("speed")
     public Optional<CreateQuotePayoutsRequestSpeed> getSpeed() {
@@ -268,7 +268,7 @@ public final class CreateQuotePayoutsRequest {
         _FinalStage recipientAmount(Double recipientAmount);
 
         /**
-         * <p>How fast the funds should arrive.</p>
+         * <p>How fast the funds should arrive. A US bank account saved once can be paid at either speed: <code>standard</code> goes over ACH and <code>instant</code> over RTP, which the bank must support.</p>
          */
         _FinalStage speed(Optional<CreateQuotePayoutsRequestSpeed> speed);
 
@@ -400,7 +400,7 @@ public final class CreateQuotePayoutsRequest {
         }
 
         /**
-         * <p>How fast the funds should arrive.</p>
+         * <p>How fast the funds should arrive. A US bank account saved once can be paid at either speed: <code>standard</code> goes over ACH and <code>instant</code> over RTP, which the bank must support.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -410,7 +410,7 @@ public final class CreateQuotePayoutsRequest {
         }
 
         /**
-         * <p>How fast the funds should arrive.</p>
+         * <p>How fast the funds should arrive. A US bank account saved once can be paid at either speed: <code>standard</code> goes over ACH and <code>instant</code> over RTP, which the bank must support.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "speed", nulls = Nulls.SKIP)

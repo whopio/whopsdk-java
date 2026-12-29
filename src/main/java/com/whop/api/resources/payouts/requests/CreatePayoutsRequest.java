@@ -168,7 +168,7 @@ public final class CreatePayoutsRequest {
     }
 
     /**
-     * @return How fast the funds should arrive. <code>instant</code> is only accepted when the account and payout method are eligible; otherwise the payout is rejected.
+     * @return How fast the funds should arrive. <code>instant</code> is only accepted when the account and payout method are eligible. Otherwise, the payout is rejected. A US bank account saved once can be paid at either speed: <code>standard</code> goes over ACH and <code>instant</code> over RTP, which the bank must support.
      */
     @JsonProperty("speed")
     public Optional<CreatePayoutsRequestSpeed> getSpeed() {
@@ -342,7 +342,7 @@ public final class CreatePayoutsRequest {
         _FinalStage platformCoversFees(Boolean platformCoversFees);
 
         /**
-         * <p>How fast the funds should arrive. <code>instant</code> is only accepted when the account and payout method are eligible; otherwise the payout is rejected.</p>
+         * <p>How fast the funds should arrive. <code>instant</code> is only accepted when the account and payout method are eligible. Otherwise, the payout is rejected. A US bank account saved once can be paid at either speed: <code>standard</code> goes over ACH and <code>instant</code> over RTP, which the bank must support.</p>
          */
         _FinalStage speed(Optional<CreatePayoutsRequestSpeed> speed);
 
@@ -505,7 +505,7 @@ public final class CreatePayoutsRequest {
         }
 
         /**
-         * <p>How fast the funds should arrive. <code>instant</code> is only accepted when the account and payout method are eligible; otherwise the payout is rejected.</p>
+         * <p>How fast the funds should arrive. <code>instant</code> is only accepted when the account and payout method are eligible. Otherwise, the payout is rejected. A US bank account saved once can be paid at either speed: <code>standard</code> goes over ACH and <code>instant</code> over RTP, which the bank must support.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -515,7 +515,7 @@ public final class CreatePayoutsRequest {
         }
 
         /**
-         * <p>How fast the funds should arrive. <code>instant</code> is only accepted when the account and payout method are eligible; otherwise the payout is rejected.</p>
+         * <p>How fast the funds should arrive. <code>instant</code> is only accepted when the account and payout method are eligible. Otherwise, the payout is rejected. A US bank account saved once can be paid at either speed: <code>standard</code> goes over ACH and <code>instant</code> over RTP, which the bank must support.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "speed", nulls = Nulls.SKIP)
