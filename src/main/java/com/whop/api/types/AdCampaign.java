@@ -101,6 +101,8 @@ public final class AdCampaign {
 
     private final Optional<Double> desiredCostPerResult;
 
+    private final Optional<Double> effectiveBudgetAmount;
+
     private final Optional<String> endsAt;
 
     private final Optional<Double> frequency;
@@ -209,6 +211,7 @@ public final class AdCampaign {
             Optional<AdGroupDeliverySchedule> deliverySchedule,
             AdCampaignDeliveryStatus deliveryStatus,
             Optional<Double> desiredCostPerResult,
+            Optional<Double> effectiveBudgetAmount,
             Optional<String> endsAt,
             Optional<Double> frequency,
             String id,
@@ -281,6 +284,7 @@ public final class AdCampaign {
         this.deliverySchedule = deliverySchedule;
         this.deliveryStatus = deliveryStatus;
         this.desiredCostPerResult = desiredCostPerResult;
+        this.effectiveBudgetAmount = effectiveBudgetAmount;
         this.endsAt = endsAt;
         this.frequency = frequency;
         this.id = id;
@@ -663,6 +667,17 @@ public final class AdCampaign {
             return Optional.empty();
         }
         return desiredCostPerResult;
+    }
+
+    /**
+     * @return The campaign's daily budget in USD. It is the sum of its active ad groups' daily budgets, or the campaign's own daily budget when no ad group sets one. <code>null</code> when no daily budget is set.
+     */
+    @JsonIgnore
+    public Optional<Double> getEffectiveBudgetAmount() {
+        if (effectiveBudgetAmount == null) {
+            return Optional.empty();
+        }
+        return effectiveBudgetAmount;
     }
 
     /**
@@ -1076,6 +1091,12 @@ public final class AdCampaign {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("effective_budget_amount")
+    private Optional<Double> _getEffectiveBudgetAmount() {
+        return effectiveBudgetAmount;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("ends_at")
     private Optional<String> _getEndsAt() {
         return endsAt;
@@ -1196,6 +1217,7 @@ public final class AdCampaign {
                 && deliverySchedule.equals(other.deliverySchedule)
                 && deliveryStatus.equals(other.deliveryStatus)
                 && desiredCostPerResult.equals(other.desiredCostPerResult)
+                && effectiveBudgetAmount.equals(other.effectiveBudgetAmount)
                 && endsAt.equals(other.endsAt)
                 && frequency.equals(other.frequency)
                 && id.equals(other.id)
@@ -1272,6 +1294,7 @@ public final class AdCampaign {
                 this.deliverySchedule,
                 this.deliveryStatus,
                 this.desiredCostPerResult,
+                this.effectiveBudgetAmount,
                 this.endsAt,
                 this.frequency,
                 this.id,
@@ -1765,6 +1788,15 @@ public final class AdCampaign {
         _FinalStage desiredCostPerResult(Nullable<Double> desiredCostPerResult);
 
         /**
+         * <p>The campaign's daily budget in USD. It is the sum of its active ad groups' daily budgets, or the campaign's own daily budget when no ad group sets one. <code>null</code> when no daily budget is set.</p>
+         */
+        _FinalStage effectiveBudgetAmount(Optional<Double> effectiveBudgetAmount);
+
+        _FinalStage effectiveBudgetAmount(Double effectiveBudgetAmount);
+
+        _FinalStage effectiveBudgetAmount(Nullable<Double> effectiveBudgetAmount);
+
+        /**
          * <p>When the campaign stops delivering, as an ISO 8601 timestamp. <code>null</code> when it runs until paused, or when its ad groups set their own schedule.</p>
          */
         _FinalStage endsAt(Optional<String> endsAt);
@@ -2024,6 +2056,8 @@ public final class AdCampaign {
 
         private Optional<String> endsAt = Optional.empty();
 
+        private Optional<Double> effectiveBudgetAmount = Optional.empty();
+
         private Optional<Double> desiredCostPerResult = Optional.empty();
 
         private Optional<AdGroupDeliverySchedule> deliverySchedule = Optional.empty();
@@ -2109,6 +2143,7 @@ public final class AdCampaign {
             deliverySchedule(other.getDeliverySchedule());
             deliveryStatus(other.getDeliveryStatus());
             desiredCostPerResult(other.getDesiredCostPerResult());
+            effectiveBudgetAmount(other.getEffectiveBudgetAmount());
             endsAt(other.getEndsAt());
             frequency(other.getFrequency());
             id(other.getId());
@@ -3023,6 +3058,42 @@ public final class AdCampaign {
         }
 
         /**
+         * <p>The campaign's daily budget in USD. It is the sum of its active ad groups' daily budgets, or the campaign's own daily budget when no ad group sets one. <code>null</code> when no daily budget is set.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage effectiveBudgetAmount(Nullable<Double> effectiveBudgetAmount) {
+            if (effectiveBudgetAmount.isNull()) {
+                this.effectiveBudgetAmount = null;
+            } else if (effectiveBudgetAmount.isEmpty()) {
+                this.effectiveBudgetAmount = Optional.empty();
+            } else {
+                this.effectiveBudgetAmount = Optional.of(effectiveBudgetAmount.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The campaign's daily budget in USD. It is the sum of its active ad groups' daily budgets, or the campaign's own daily budget when no ad group sets one. <code>null</code> when no daily budget is set.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage effectiveBudgetAmount(Double effectiveBudgetAmount) {
+            this.effectiveBudgetAmount = Optional.ofNullable(effectiveBudgetAmount);
+            return this;
+        }
+
+        /**
+         * <p>The campaign's daily budget in USD. It is the sum of its active ad groups' daily budgets, or the campaign's own daily budget when no ad group sets one. <code>null</code> when no daily budget is set.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "effective_budget_amount", nulls = Nulls.SKIP)
+        public _FinalStage effectiveBudgetAmount(Optional<Double> effectiveBudgetAmount) {
+            this.effectiveBudgetAmount = effectiveBudgetAmount;
+            return this;
+        }
+
+        /**
          * <p>The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless <code>bid_type</code> makes it a cost cap or a bid cap. An ad group's own <code>desired_cost_per_result</code> overrides it. For an <code>awareness</code> campaign, it's the cost per 1,000 impressions. <code>null</code> when no target is set.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -3804,6 +3875,7 @@ public final class AdCampaign {
                     deliverySchedule,
                     deliveryStatus,
                     desiredCostPerResult,
+                    effectiveBudgetAmount,
                     endsAt,
                     frequency,
                     id,
@@ -3880,6 +3952,7 @@ public final class AdCampaign {
                     || key.equalsIgnoreCase("delivery_schedule")
                     || key.equalsIgnoreCase("delivery_status")
                     || key.equalsIgnoreCase("desired_cost_per_result")
+                    || key.equalsIgnoreCase("effective_budget_amount")
                     || key.equalsIgnoreCase("ends_at")
                     || key.equalsIgnoreCase("frequency")
                     || key.equalsIgnoreCase("id")
