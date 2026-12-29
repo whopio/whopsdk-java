@@ -67,6 +67,9 @@ public final class RecommendedActionType {
     public static final RecommendedActionType CREATE_AND_LAUNCH_AD_CAMPAIGN =
             new RecommendedActionType(Value.CREATE_AND_LAUNCH_AD_CAMPAIGN, "create_and_launch_ad_campaign");
 
+    public static final RecommendedActionType BLAST_CUSTOMERS_FOR_FEEDBACK =
+            new RecommendedActionType(Value.BLAST_CUSTOMERS_FOR_FEEDBACK, "blast_customers_for_feedback");
+
     public static final RecommendedActionType ADD_EMAIL_SIGNUP_FORM =
             new RecommendedActionType(Value.ADD_EMAIL_SIGNUP_FORM, "add_email_signup_form");
 
@@ -214,6 +217,8 @@ public final class RecommendedActionType {
                 return visitor.visitCreateAdVariation();
             case CREATE_AND_LAUNCH_AD_CAMPAIGN:
                 return visitor.visitCreateAndLaunchAdCampaign();
+            case BLAST_CUSTOMERS_FOR_FEEDBACK:
+                return visitor.visitBlastCustomersForFeedback();
             case ADD_EMAIL_SIGNUP_FORM:
                 return visitor.visitAddEmailSignupForm();
             case IMPROVE_SITE_SPEED:
@@ -313,6 +318,8 @@ public final class RecommendedActionType {
                 return CREATE_AD_VARIATION;
             case "create_and_launch_ad_campaign":
                 return CREATE_AND_LAUNCH_AD_CAMPAIGN;
+            case "blast_customers_for_feedback":
+                return BLAST_CUSTOMERS_FOR_FEEDBACK;
             case "add_email_signup_form":
                 return ADD_EMAIL_SIGNUP_FORM;
             case "improve_site_speed":
@@ -376,6 +383,8 @@ public final class RecommendedActionType {
         SEND_MESSAGE_BLAST,
 
         SEND_EMAIL_BLAST,
+
+        BLAST_CUSTOMERS_FOR_FEEDBACK,
 
         TEST_REVISED_CHAT_AUTOMATION,
 
@@ -470,6 +479,8 @@ public final class RecommendedActionType {
         T visitSendMessageBlast();
 
         T visitSendEmailBlast();
+
+        T visitBlastCustomersForFeedback();
 
         T visitTestRevisedChatAutomation();
 
