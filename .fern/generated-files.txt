@@ -4858,6 +4858,7 @@ src/main/java/com/whop/api/types/RecommendedAction.java
 src/main/java/com/whop/api/types/RecommendedActionAdConversionEventFunnelStep.java
 src/main/java/com/whop/api/types/RecommendedActionAdConversionEventPreview.java
 src/main/java/com/whop/api/types/RecommendedActionAdImagePreview.java
+src/main/java/com/whop/api/types/RecommendedActionAdImagePreviewAd.java
 src/main/java/com/whop/api/types/RecommendedActionAdImagePreviewCallToAction.java
 src/main/java/com/whop/api/types/RecommendedActionAdVideoPreview.java
 src/main/java/com/whop/api/types/RecommendedActionAdVideoPreviewCallToAction.java

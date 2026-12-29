@@ -9,16 +9,21 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = RecommendedActionAdImagePreview.Builder.class)
 public final class RecommendedActionAdImagePreview {
+    private final Optional<List<RecommendedActionAdImagePreviewAd>> ads;
+
     private final RecommendedActionAdImagePreviewCallToAction callToAction;
 
     private final String headline;
@@ -34,6 +39,7 @@ public final class RecommendedActionAdImagePreview {
     private final Map<String, Object> additionalProperties;
 
     private RecommendedActionAdImagePreview(
+            Optional<List<RecommendedActionAdImagePreviewAd>> ads,
             RecommendedActionAdImagePreviewCallToAction callToAction,
             String headline,
             String imageId,
@@ -41,6 +47,7 @@ public final class RecommendedActionAdImagePreview {
             String primaryText,
             String url,
             Map<String, Object> additionalProperties) {
+        this.ads = ads;
         this.callToAction = callToAction;
         this.headline = headline;
         this.imageId = imageId;
@@ -48,6 +55,11 @@ public final class RecommendedActionAdImagePreview {
         this.primaryText = primaryText;
         this.url = url;
         this.additionalProperties = additionalProperties;
+    }
+
+    @JsonProperty("ads")
+    public Optional<List<RecommendedActionAdImagePreviewAd>> getAds() {
+        return ads;
     }
 
     /**
@@ -67,7 +79,7 @@ public final class RecommendedActionAdImagePreview {
     }
 
     /**
-     * @return File ID of the ad's image, prefixed <code>file_</code>. Running the action adds an ad with this image to the ad group of the ad it was made from.
+     * @return File ID of the ad's image, prefixed <code>file_</code>. Running the action creates an ad with this image.
      */
     @JsonProperty("image_id")
     public String getImageId() {
@@ -110,7 +122,8 @@ public final class RecommendedActionAdImagePreview {
     }
 
     private boolean equalTo(RecommendedActionAdImagePreview other) {
-        return callToAction.equals(other.callToAction)
+        return ads.equals(other.ads)
+                && callToAction.equals(other.callToAction)
                 && headline.equals(other.headline)
                 && imageId.equals(other.imageId)
                 && imageUrl.equals(other.imageUrl)
@@ -120,7 +133,8 @@ public final class RecommendedActionAdImagePreview {
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.callToAction, this.headline, this.imageId, this.imageUrl, this.primaryText, this.url);
+        return Objects.hash(
+                this.ads, this.callToAction, this.headline, this.imageId, this.imageUrl, this.primaryText, this.url);
     }
 
     @java.lang.Override
@@ -150,7 +164,7 @@ public final class RecommendedActionAdImagePreview {
 
     public interface ImageIdStage {
         /**
-         * <p>File ID of the ad's image, prefixed <code>file_</code>. Running the action adds an ad with this image to the ad group of the ad it was made from.</p>
+         * <p>File ID of the ad's image, prefixed <code>file_</code>. Running the action creates an ad with this image.</p>
          */
         ImageUrlStage imageId(@NotNull String imageId);
     }
@@ -182,6 +196,10 @@ public final class RecommendedActionAdImagePreview {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        _FinalStage ads(Optional<List<RecommendedActionAdImagePreviewAd>> ads);
+
+        _FinalStage ads(List<RecommendedActionAdImagePreviewAd> ads);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -205,12 +223,15 @@ public final class RecommendedActionAdImagePreview {
 
         private String url;
 
+        private Optional<List<RecommendedActionAdImagePreviewAd>> ads = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(RecommendedActionAdImagePreview other) {
+            ads(other.getAds());
             callToAction(other.getCallToAction());
             headline(other.getHeadline());
             imageId(other.getImageId());
@@ -243,7 +264,7 @@ public final class RecommendedActionAdImagePreview {
         }
 
         /**
-         * <p>File ID of the ad's image, prefixed <code>file_</code>. Running the action adds an ad with this image to the ad group of the ad it was made from.</p>
+         * <p>File ID of the ad's image, prefixed <code>file_</code>. Running the action creates an ad with this image.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -287,14 +308,28 @@ public final class RecommendedActionAdImagePreview {
         }
 
         @java.lang.Override
+        public _FinalStage ads(List<RecommendedActionAdImagePreviewAd> ads) {
+            this.ads = Optional.ofNullable(ads);
+            return this;
+        }
+
+        @java.lang.Override
+        @JsonSetter(value = "ads", nulls = Nulls.SKIP)
+        public _FinalStage ads(Optional<List<RecommendedActionAdImagePreviewAd>> ads) {
+            this.ads = ads;
+            return this;
+        }
+
+        @java.lang.Override
         public RecommendedActionAdImagePreview build() {
             return new RecommendedActionAdImagePreview(
-                    callToAction, headline, imageId, imageUrl, primaryText, url, additionalProperties);
+                    ads, callToAction, headline, imageId, imageUrl, primaryText, url, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("call_to_action")
+            if (key.equalsIgnoreCase("ads")
+                    || key.equalsIgnoreCase("call_to_action")
                     || key.equalsIgnoreCase("headline")
                     || key.equalsIgnoreCase("image_id")
                     || key.equalsIgnoreCase("image_url")

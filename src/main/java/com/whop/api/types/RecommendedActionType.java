@@ -123,6 +123,9 @@ public final class RecommendedActionType {
     public static final RecommendedActionType GENERATE_BLOG_POSTS =
             new RecommendedActionType(Value.GENERATE_BLOG_POSTS, "generate_blog_posts");
 
+    public static final RecommendedActionType LAUNCH_STATIC_AD_CAMPAIGN =
+            new RecommendedActionType(Value.LAUNCH_STATIC_AD_CAMPAIGN, "launch_static_ad_campaign");
+
     public static final RecommendedActionType CHANGE_AD_CONVERSION_EVENT =
             new RecommendedActionType(Value.CHANGE_AD_CONVERSION_EVENT, "change_ad_conversion_event");
 
@@ -255,6 +258,8 @@ public final class RecommendedActionType {
                 return visitor.visitCreateEmailAutomation();
             case GENERATE_BLOG_POSTS:
                 return visitor.visitGenerateBlogPosts();
+            case LAUNCH_STATIC_AD_CAMPAIGN:
+                return visitor.visitLaunchStaticAdCampaign();
             case CHANGE_AD_CONVERSION_EVENT:
                 return visitor.visitChangeAdConversionEvent();
             case ADD_COMPETITOR_COMPARISON:
@@ -356,6 +361,8 @@ public final class RecommendedActionType {
                 return CREATE_EMAIL_AUTOMATION;
             case "generate_blog_posts":
                 return GENERATE_BLOG_POSTS;
+            case "launch_static_ad_campaign":
+                return LAUNCH_STATIC_AD_CAMPAIGN;
             case "change_ad_conversion_event":
                 return CHANGE_AD_CONVERSION_EVENT;
             case "add_competitor_comparison":
@@ -462,6 +469,8 @@ public final class RecommendedActionType {
 
         CREATE_AND_LAUNCH_AD_CAMPAIGN,
 
+        LAUNCH_STATIC_AD_CAMPAIGN,
+
         REFRESH_AD_CREATIVE,
 
         CREATE_AD_VARIATION,
@@ -557,6 +566,8 @@ public final class RecommendedActionType {
         T visitTestBrandedCheckout();
 
         T visitCreateAndLaunchAdCampaign();
+
+        T visitLaunchStaticAdCampaign();
 
         T visitRefreshAdCreative();
 
