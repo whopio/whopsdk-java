@@ -7,6 +7,12 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class DomainPixelAuditFixKindsItem {
+    public static final DomainPixelAuditFixKindsItem COPY_DELIVERY =
+            new DomainPixelAuditFixKindsItem(Value.COPY_DELIVERY, "copy_delivery");
+
+    public static final DomainPixelAuditFixKindsItem COST_TARGET =
+            new DomainPixelAuditFixKindsItem(Value.COST_TARGET, "cost_target");
+
     public static final DomainPixelAuditFixKindsItem OTHER = new DomainPixelAuditFixKindsItem(Value.OTHER, "other");
 
     public static final DomainPixelAuditFixKindsItem GOAL = new DomainPixelAuditFixKindsItem(Value.GOAL, "goal");
@@ -19,6 +25,8 @@ public final class DomainPixelAuditFixKindsItem {
 
     public static final DomainPixelAuditFixKindsItem BUDGET = new DomainPixelAuditFixKindsItem(Value.BUDGET, "budget");
 
+    public static final DomainPixelAuditFixKindsItem OFFER = new DomainPixelAuditFixKindsItem(Value.OFFER, "offer");
+
     public static final DomainPixelAuditFixKindsItem DELIVERY =
             new DomainPixelAuditFixKindsItem(Value.DELIVERY, "delivery");
 
@@ -27,6 +35,9 @@ public final class DomainPixelAuditFixKindsItem {
 
     public static final DomainPixelAuditFixKindsItem CREATIVE =
             new DomainPixelAuditFixKindsItem(Value.CREATIVE, "creative");
+
+    public static final DomainPixelAuditFixKindsItem NETWORK_COPY =
+            new DomainPixelAuditFixKindsItem(Value.NETWORK_COPY, "network_copy");
 
     private final Value value;
 
@@ -61,6 +72,10 @@ public final class DomainPixelAuditFixKindsItem {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case COPY_DELIVERY:
+                return visitor.visitCopyDelivery();
+            case COST_TARGET:
+                return visitor.visitCostTarget();
             case OTHER:
                 return visitor.visitOther();
             case GOAL:
@@ -71,12 +86,16 @@ public final class DomainPixelAuditFixKindsItem {
                 return visitor.visitTracking();
             case BUDGET:
                 return visitor.visitBudget();
+            case OFFER:
+                return visitor.visitOffer();
             case DELIVERY:
                 return visitor.visitDelivery();
             case SETTINGS:
                 return visitor.visitSettings();
             case CREATIVE:
                 return visitor.visitCreative();
+            case NETWORK_COPY:
+                return visitor.visitNetworkCopy();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -86,6 +105,10 @@ public final class DomainPixelAuditFixKindsItem {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static DomainPixelAuditFixKindsItem valueOf(String value) {
         switch (value) {
+            case "copy_delivery":
+                return COPY_DELIVERY;
+            case "cost_target":
+                return COST_TARGET;
             case "other":
                 return OTHER;
             case "goal":
@@ -96,12 +119,16 @@ public final class DomainPixelAuditFixKindsItem {
                 return TRACKING;
             case "budget":
                 return BUDGET;
+            case "offer":
+                return OFFER;
             case "delivery":
                 return DELIVERY;
             case "settings":
                 return SETTINGS;
             case "creative":
                 return CREATIVE;
+            case "network_copy":
+                return NETWORK_COPY;
             default:
                 return new DomainPixelAuditFixKindsItem(Value.UNKNOWN, value);
         }
@@ -116,7 +143,15 @@ public final class DomainPixelAuditFixKindsItem {
 
         BUDGET,
 
+        OFFER,
+
         SETTINGS,
+
+        COST_TARGET,
+
+        NETWORK_COPY,
+
+        COPY_DELIVERY,
 
         DELIVERY,
 
@@ -136,7 +171,15 @@ public final class DomainPixelAuditFixKindsItem {
 
         T visitBudget();
 
+        T visitOffer();
+
         T visitSettings();
+
+        T visitCostTarget();
+
+        T visitNetworkCopy();
+
+        T visitCopyDelivery();
 
         T visitDelivery();
 
