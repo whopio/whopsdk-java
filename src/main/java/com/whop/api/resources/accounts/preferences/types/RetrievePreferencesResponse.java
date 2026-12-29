@@ -45,6 +45,8 @@ public final class RetrievePreferencesResponse {
 
     private final AccountAffiliateProgram affiliateProgram;
 
+    private final boolean allowDisabledCardBrandsOnRebills;
+
     private final RetrievePreferencesResponseAppleIapFeePayer appleIapFeePayer;
 
     private final boolean cancellationEmails;
@@ -126,6 +128,7 @@ public final class RetrievePreferencesResponse {
             String adsSchedulingTimezone,
             RetrievePreferencesResponseAdsTripleWhaleIntegration adsTripleWhaleIntegration,
             AccountAffiliateProgram affiliateProgram,
+            boolean allowDisabledCardBrandsOnRebills,
             RetrievePreferencesResponseAppleIapFeePayer appleIapFeePayer,
             boolean cancellationEmails,
             Optional<String> cardApplicationImageAccountId,
@@ -169,6 +172,7 @@ public final class RetrievePreferencesResponse {
         this.adsSchedulingTimezone = adsSchedulingTimezone;
         this.adsTripleWhaleIntegration = adsTripleWhaleIntegration;
         this.affiliateProgram = affiliateProgram;
+        this.allowDisabledCardBrandsOnRebills = allowDisabledCardBrandsOnRebills;
         this.appleIapFeePayer = appleIapFeePayer;
         this.cancellationEmails = cancellationEmails;
         this.cardApplicationImageAccountId = cardApplicationImageAccountId;
@@ -264,6 +268,14 @@ public final class RetrievePreferencesResponse {
     @JsonProperty("affiliate_program")
     public AccountAffiliateProgram getAffiliateProgram() {
         return affiliateProgram;
+    }
+
+    /**
+     * @return Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. <code>false</code> by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused.
+     */
+    @JsonProperty("allow_disabled_card_brands_on_rebills")
+    public boolean getAllowDisabledCardBrandsOnRebills() {
+        return allowDisabledCardBrandsOnRebills;
     }
 
     /**
@@ -699,6 +711,7 @@ public final class RetrievePreferencesResponse {
                 && adsSchedulingTimezone.equals(other.adsSchedulingTimezone)
                 && adsTripleWhaleIntegration.equals(other.adsTripleWhaleIntegration)
                 && affiliateProgram.equals(other.affiliateProgram)
+                && allowDisabledCardBrandsOnRebills == other.allowDisabledCardBrandsOnRebills
                 && appleIapFeePayer.equals(other.appleIapFeePayer)
                 && cancellationEmails == other.cancellationEmails
                 && cardApplicationImageAccountId.equals(other.cardApplicationImageAccountId)
@@ -746,6 +759,7 @@ public final class RetrievePreferencesResponse {
                 this.adsSchedulingTimezone,
                 this.adsTripleWhaleIntegration,
                 this.affiliateProgram,
+                this.allowDisabledCardBrandsOnRebills,
                 this.appleIapFeePayer,
                 this.cancellationEmails,
                 this.cardApplicationImageAccountId,
@@ -827,7 +841,14 @@ public final class RetrievePreferencesResponse {
         /**
          * <p>The account's affiliate program: its instructions, its application and the product it features for affiliates. <code>GET /accounts/{account_id}/affiliate_program</code> returns the same object without authentication.</p>
          */
-        AppleIapFeePayerStage affiliateProgram(@NotNull AccountAffiliateProgram affiliateProgram);
+        AllowDisabledCardBrandsOnRebillsStage affiliateProgram(@NotNull AccountAffiliateProgram affiliateProgram);
+    }
+
+    public interface AllowDisabledCardBrandsOnRebillsStage {
+        /**
+         * <p>Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. <code>false</code> by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused.</p>
+         */
+        AppleIapFeePayerStage allowDisabledCardBrandsOnRebills(boolean allowDisabledCardBrandsOnRebills);
     }
 
     public interface AppleIapFeePayerStage {
@@ -1152,6 +1173,7 @@ public final class RetrievePreferencesResponse {
                     AdsSchedulingTimezoneStage,
                     AdsTripleWhaleIntegrationStage,
                     AffiliateProgramStage,
+                    AllowDisabledCardBrandsOnRebillsStage,
                     AppleIapFeePayerStage,
                     CancellationEmailsStage,
                     CardPresentEnabledStage,
@@ -1181,6 +1203,8 @@ public final class RetrievePreferencesResponse {
         private RetrievePreferencesResponseAdsTripleWhaleIntegration adsTripleWhaleIntegration;
 
         private AccountAffiliateProgram affiliateProgram;
+
+        private boolean allowDisabledCardBrandsOnRebills;
 
         private RetrievePreferencesResponseAppleIapFeePayer appleIapFeePayer;
 
@@ -1272,6 +1296,7 @@ public final class RetrievePreferencesResponse {
             adsSchedulingTimezone(other.getAdsSchedulingTimezone());
             adsTripleWhaleIntegration(other.getAdsTripleWhaleIntegration());
             affiliateProgram(other.getAffiliateProgram());
+            allowDisabledCardBrandsOnRebills(other.getAllowDisabledCardBrandsOnRebills());
             appleIapFeePayer(other.getAppleIapFeePayer());
             cancellationEmails(other.getCancellationEmails());
             cardApplicationImageAccountId(other.getCardApplicationImageAccountId());
@@ -1364,8 +1389,20 @@ public final class RetrievePreferencesResponse {
          */
         @java.lang.Override
         @JsonSetter("affiliate_program")
-        public AppleIapFeePayerStage affiliateProgram(@NotNull AccountAffiliateProgram affiliateProgram) {
+        public AllowDisabledCardBrandsOnRebillsStage affiliateProgram(
+                @NotNull AccountAffiliateProgram affiliateProgram) {
             this.affiliateProgram = Objects.requireNonNull(affiliateProgram, "affiliateProgram must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. <code>false</code> by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("allow_disabled_card_brands_on_rebills")
+        public AppleIapFeePayerStage allowDisabledCardBrandsOnRebills(boolean allowDisabledCardBrandsOnRebills) {
+            this.allowDisabledCardBrandsOnRebills = allowDisabledCardBrandsOnRebills;
             return this;
         }
 
@@ -2253,6 +2290,7 @@ public final class RetrievePreferencesResponse {
                     adsSchedulingTimezone,
                     adsTripleWhaleIntegration,
                     affiliateProgram,
+                    allowDisabledCardBrandsOnRebills,
                     appleIapFeePayer,
                     cancellationEmails,
                     cardApplicationImageAccountId,
@@ -2300,6 +2338,7 @@ public final class RetrievePreferencesResponse {
                     || key.equalsIgnoreCase("ads_scheduling_timezone")
                     || key.equalsIgnoreCase("ads_triple_whale_integration")
                     || key.equalsIgnoreCase("affiliate_program")
+                    || key.equalsIgnoreCase("allow_disabled_card_brands_on_rebills")
                     || key.equalsIgnoreCase("apple_iap_fee_payer")
                     || key.equalsIgnoreCase("cancellation_emails")
                     || key.equalsIgnoreCase("card_application_image_account_id")

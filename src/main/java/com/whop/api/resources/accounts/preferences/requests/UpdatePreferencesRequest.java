@@ -51,6 +51,8 @@ public final class UpdatePreferencesRequest {
 
     private final Optional<UpdatePreferencesRequestAffiliateProgram> affiliateProgram;
 
+    private final Optional<Boolean> allowDisabledCardBrandsOnRebills;
+
     private final Optional<UpdatePreferencesRequestAppleIapFeePayer> appleIapFeePayer;
 
     private final Optional<Boolean> cancellationEmails;
@@ -112,6 +114,7 @@ public final class UpdatePreferencesRequest {
             Optional<String> adsSchedulingTimezone,
             Optional<UpdatePreferencesRequestAdsTripleWhaleIntegration> adsTripleWhaleIntegration,
             Optional<UpdatePreferencesRequestAffiliateProgram> affiliateProgram,
+            Optional<Boolean> allowDisabledCardBrandsOnRebills,
             Optional<UpdatePreferencesRequestAppleIapFeePayer> appleIapFeePayer,
             Optional<Boolean> cancellationEmails,
             Optional<UpdatePreferencesRequestCardApplicationImage> cardApplicationImage,
@@ -145,6 +148,7 @@ public final class UpdatePreferencesRequest {
         this.adsSchedulingTimezone = adsSchedulingTimezone;
         this.adsTripleWhaleIntegration = adsTripleWhaleIntegration;
         this.affiliateProgram = affiliateProgram;
+        this.allowDisabledCardBrandsOnRebills = allowDisabledCardBrandsOnRebills;
         this.appleIapFeePayer = appleIapFeePayer;
         this.cancellationEmails = cancellationEmails;
         this.cardApplicationImage = cardApplicationImage;
@@ -220,6 +224,14 @@ public final class UpdatePreferencesRequest {
     @JsonProperty("affiliate_program")
     public Optional<UpdatePreferencesRequestAffiliateProgram> getAffiliateProgram() {
         return affiliateProgram;
+    }
+
+    /**
+     * @return Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. <code>false</code> by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. Requires the <code>company:manage_checkout</code> scope on your API key.
+     */
+    @JsonProperty("allow_disabled_card_brands_on_rebills")
+    public Optional<Boolean> getAllowDisabledCardBrandsOnRebills() {
+        return allowDisabledCardBrandsOnRebills;
     }
 
     /**
@@ -475,6 +487,7 @@ public final class UpdatePreferencesRequest {
                 && adsSchedulingTimezone.equals(other.adsSchedulingTimezone)
                 && adsTripleWhaleIntegration.equals(other.adsTripleWhaleIntegration)
                 && affiliateProgram.equals(other.affiliateProgram)
+                && allowDisabledCardBrandsOnRebills.equals(other.allowDisabledCardBrandsOnRebills)
                 && appleIapFeePayer.equals(other.appleIapFeePayer)
                 && cancellationEmails.equals(other.cancellationEmails)
                 && cardApplicationImage.equals(other.cardApplicationImage)
@@ -512,6 +525,7 @@ public final class UpdatePreferencesRequest {
                 this.adsSchedulingTimezone,
                 this.adsTripleWhaleIntegration,
                 this.affiliateProgram,
+                this.allowDisabledCardBrandsOnRebills,
                 this.appleIapFeePayer,
                 this.cancellationEmails,
                 this.cardApplicationImage,
@@ -564,6 +578,8 @@ public final class UpdatePreferencesRequest {
                 Optional.empty();
 
         private Optional<UpdatePreferencesRequestAffiliateProgram> affiliateProgram = Optional.empty();
+
+        private Optional<Boolean> allowDisabledCardBrandsOnRebills = Optional.empty();
 
         private Optional<UpdatePreferencesRequestAppleIapFeePayer> appleIapFeePayer = Optional.empty();
 
@@ -631,6 +647,7 @@ public final class UpdatePreferencesRequest {
             adsSchedulingTimezone(other.getAdsSchedulingTimezone());
             adsTripleWhaleIntegration(other.getAdsTripleWhaleIntegration());
             affiliateProgram(other.getAffiliateProgram());
+            allowDisabledCardBrandsOnRebills(other.getAllowDisabledCardBrandsOnRebills());
             appleIapFeePayer(other.getAppleIapFeePayer());
             cancellationEmails(other.getCancellationEmails());
             cardApplicationImage(other.getCardApplicationImage());
@@ -745,6 +762,20 @@ public final class UpdatePreferencesRequest {
 
         public Builder affiliateProgram(UpdatePreferencesRequestAffiliateProgram affiliateProgram) {
             this.affiliateProgram = Optional.ofNullable(affiliateProgram);
+            return this;
+        }
+
+        /**
+         * <p>Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. <code>false</code> by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. Requires the <code>company:manage_checkout</code> scope on your API key.</p>
+         */
+        @JsonSetter(value = "allow_disabled_card_brands_on_rebills", nulls = Nulls.SKIP)
+        public Builder allowDisabledCardBrandsOnRebills(Optional<Boolean> allowDisabledCardBrandsOnRebills) {
+            this.allowDisabledCardBrandsOnRebills = allowDisabledCardBrandsOnRebills;
+            return this;
+        }
+
+        public Builder allowDisabledCardBrandsOnRebills(Boolean allowDisabledCardBrandsOnRebills) {
+            this.allowDisabledCardBrandsOnRebills = Optional.ofNullable(allowDisabledCardBrandsOnRebills);
             return this;
         }
 
@@ -1162,6 +1193,7 @@ public final class UpdatePreferencesRequest {
                     adsSchedulingTimezone,
                     adsTripleWhaleIntegration,
                     affiliateProgram,
+                    allowDisabledCardBrandsOnRebills,
                     appleIapFeePayer,
                     cancellationEmails,
                     cardApplicationImage,
@@ -1199,6 +1231,7 @@ public final class UpdatePreferencesRequest {
                     || key.equalsIgnoreCase("ads_scheduling_timezone")
                     || key.equalsIgnoreCase("ads_triple_whale_integration")
                     || key.equalsIgnoreCase("affiliate_program")
+                    || key.equalsIgnoreCase("allow_disabled_card_brands_on_rebills")
                     || key.equalsIgnoreCase("apple_iap_fee_payer")
                     || key.equalsIgnoreCase("cancellation_emails")
                     || key.equalsIgnoreCase("card_application_image")
