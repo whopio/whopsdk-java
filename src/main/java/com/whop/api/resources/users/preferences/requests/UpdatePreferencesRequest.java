@@ -5,12 +5,15 @@ package com.whop.api.resources.users.preferences.requests;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.whop.api.core.Nullable;
+import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import java.util.HashMap;
 import java.util.Map;
@@ -23,6 +26,8 @@ public final class UpdatePreferencesRequest {
     private final Optional<Boolean> bountyWorkerOnboardingDismissed;
 
     private final Optional<Boolean> cardsAutoTopUp;
+
+    private final Optional<String> partnerLeadMessage;
 
     private final Optional<Boolean> showJoinedWhops;
 
@@ -41,6 +46,7 @@ public final class UpdatePreferencesRequest {
     private UpdatePreferencesRequest(
             Optional<Boolean> bountyWorkerOnboardingDismissed,
             Optional<Boolean> cardsAutoTopUp,
+            Optional<String> partnerLeadMessage,
             Optional<Boolean> showJoinedWhops,
             Optional<Boolean> showLevel,
             Optional<Boolean> showLocation,
@@ -50,6 +56,7 @@ public final class UpdatePreferencesRequest {
             Map<String, Object> additionalProperties) {
         this.bountyWorkerOnboardingDismissed = bountyWorkerOnboardingDismissed;
         this.cardsAutoTopUp = cardsAutoTopUp;
+        this.partnerLeadMessage = partnerLeadMessage;
         this.showJoinedWhops = showJoinedWhops;
         this.showLevel = showLevel;
         this.showLocation = showLocation;
@@ -73,6 +80,17 @@ public final class UpdatePreferencesRequest {
     @JsonProperty("cards_auto_top_up")
     public Optional<Boolean> getCardsAutoTopUp() {
         return cardsAutoTopUp;
+    }
+
+    /**
+     * @return First message that each new lead receives from the user as a Whop partner. Use <code>null</code> to send Whop's standard message.
+     */
+    @JsonIgnore
+    public Optional<String> getPartnerLeadMessage() {
+        if (partnerLeadMessage == null) {
+            return Optional.empty();
+        }
+        return partnerLeadMessage;
     }
 
     /**
@@ -123,6 +141,12 @@ public final class UpdatePreferencesRequest {
         return termsAccepted;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("partner_lead_message")
+    private Optional<String> _getPartnerLeadMessage() {
+        return partnerLeadMessage;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -137,6 +161,7 @@ public final class UpdatePreferencesRequest {
     private boolean equalTo(UpdatePreferencesRequest other) {
         return bountyWorkerOnboardingDismissed.equals(other.bountyWorkerOnboardingDismissed)
                 && cardsAutoTopUp.equals(other.cardsAutoTopUp)
+                && partnerLeadMessage.equals(other.partnerLeadMessage)
                 && showJoinedWhops.equals(other.showJoinedWhops)
                 && showLevel.equals(other.showLevel)
                 && showLocation.equals(other.showLocation)
@@ -150,6 +175,7 @@ public final class UpdatePreferencesRequest {
         return Objects.hash(
                 this.bountyWorkerOnboardingDismissed,
                 this.cardsAutoTopUp,
+                this.partnerLeadMessage,
                 this.showJoinedWhops,
                 this.showLevel,
                 this.showLocation,
@@ -173,6 +199,8 @@ public final class UpdatePreferencesRequest {
 
         private Optional<Boolean> cardsAutoTopUp = Optional.empty();
 
+        private Optional<String> partnerLeadMessage = Optional.empty();
+
         private Optional<Boolean> showJoinedWhops = Optional.empty();
 
         private Optional<Boolean> showLevel = Optional.empty();
@@ -192,6 +220,7 @@ public final class UpdatePreferencesRequest {
         public Builder from(UpdatePreferencesRequest other) {
             bountyWorkerOnboardingDismissed(other.getBountyWorkerOnboardingDismissed());
             cardsAutoTopUp(other.getCardsAutoTopUp());
+            partnerLeadMessage(other.getPartnerLeadMessage());
             showJoinedWhops(other.getShowJoinedWhops());
             showLevel(other.getShowLevel());
             showLocation(other.getShowLocation());
@@ -226,6 +255,31 @@ public final class UpdatePreferencesRequest {
 
         public Builder cardsAutoTopUp(Boolean cardsAutoTopUp) {
             this.cardsAutoTopUp = Optional.ofNullable(cardsAutoTopUp);
+            return this;
+        }
+
+        /**
+         * <p>First message that each new lead receives from the user as a Whop partner. Use <code>null</code> to send Whop's standard message.</p>
+         */
+        @JsonSetter(value = "partner_lead_message", nulls = Nulls.SKIP)
+        public Builder partnerLeadMessage(Optional<String> partnerLeadMessage) {
+            this.partnerLeadMessage = partnerLeadMessage;
+            return this;
+        }
+
+        public Builder partnerLeadMessage(String partnerLeadMessage) {
+            this.partnerLeadMessage = Optional.ofNullable(partnerLeadMessage);
+            return this;
+        }
+
+        public Builder partnerLeadMessage(Nullable<String> partnerLeadMessage) {
+            if (partnerLeadMessage.isNull()) {
+                this.partnerLeadMessage = null;
+            } else if (partnerLeadMessage.isEmpty()) {
+                this.partnerLeadMessage = Optional.empty();
+            } else {
+                this.partnerLeadMessage = Optional.of(partnerLeadMessage.get());
+            }
             return this;
         }
 
@@ -317,6 +371,7 @@ public final class UpdatePreferencesRequest {
             return new UpdatePreferencesRequest(
                     bountyWorkerOnboardingDismissed,
                     cardsAutoTopUp,
+                    partnerLeadMessage,
                     showJoinedWhops,
                     showLevel,
                     showLocation,
@@ -330,6 +385,7 @@ public final class UpdatePreferencesRequest {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("bounty_worker_onboarding_dismissed")
                     || key.equalsIgnoreCase("cards_auto_top_up")
+                    || key.equalsIgnoreCase("partner_lead_message")
                     || key.equalsIgnoreCase("show_joined_whops")
                     || key.equalsIgnoreCase("show_level")
                     || key.equalsIgnoreCase("show_location")

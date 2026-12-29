@@ -27,6 +27,8 @@ public final class UserPreferences {
 
     private final boolean cardsAutoTopUp;
 
+    private final Optional<String> partnerLeadMessage;
+
     private final boolean showJoinedWhops;
 
     private final boolean showLevel;
@@ -46,6 +48,7 @@ public final class UserPreferences {
     private UserPreferences(
             boolean bountyWorkerOnboardingDismissed,
             boolean cardsAutoTopUp,
+            Optional<String> partnerLeadMessage,
             boolean showJoinedWhops,
             boolean showLevel,
             boolean showLocation,
@@ -56,6 +59,7 @@ public final class UserPreferences {
             Map<String, Object> additionalProperties) {
         this.bountyWorkerOnboardingDismissed = bountyWorkerOnboardingDismissed;
         this.cardsAutoTopUp = cardsAutoTopUp;
+        this.partnerLeadMessage = partnerLeadMessage;
         this.showJoinedWhops = showJoinedWhops;
         this.showLevel = showLevel;
         this.showLocation = showLocation;
@@ -80,6 +84,17 @@ public final class UserPreferences {
     @JsonProperty("cards_auto_top_up")
     public boolean getCardsAutoTopUp() {
         return cardsAutoTopUp;
+    }
+
+    /**
+     * @return First message that each new lead receives from the user as a Whop partner. <code>null</code> when Whop sends its standard message.
+     */
+    @JsonIgnore
+    public Optional<String> getPartnerLeadMessage() {
+        if (partnerLeadMessage == null) {
+            return Optional.empty();
+        }
+        return partnerLeadMessage;
     }
 
     /**
@@ -142,6 +157,12 @@ public final class UserPreferences {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("partner_lead_message")
+    private Optional<String> _getPartnerLeadMessage() {
+        return partnerLeadMessage;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("terms_accepted_at")
     private Optional<String> _getTermsAcceptedAt() {
         return termsAcceptedAt;
@@ -161,6 +182,7 @@ public final class UserPreferences {
     private boolean equalTo(UserPreferences other) {
         return bountyWorkerOnboardingDismissed == other.bountyWorkerOnboardingDismissed
                 && cardsAutoTopUp == other.cardsAutoTopUp
+                && partnerLeadMessage.equals(other.partnerLeadMessage)
                 && showJoinedWhops == other.showJoinedWhops
                 && showLevel == other.showLevel
                 && showLocation == other.showLocation
@@ -175,6 +197,7 @@ public final class UserPreferences {
         return Objects.hash(
                 this.bountyWorkerOnboardingDismissed,
                 this.cardsAutoTopUp,
+                this.partnerLeadMessage,
                 this.showJoinedWhops,
                 this.showLevel,
                 this.showLocation,
@@ -259,6 +282,15 @@ public final class UserPreferences {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
+         * <p>First message that each new lead receives from the user as a Whop partner. <code>null</code> when Whop sends its standard message.</p>
+         */
+        _FinalStage partnerLeadMessage(Optional<String> partnerLeadMessage);
+
+        _FinalStage partnerLeadMessage(String partnerLeadMessage);
+
+        _FinalStage partnerLeadMessage(Nullable<String> partnerLeadMessage);
+
+        /**
          * <p>When the user most recently accepted Whop's terms and policies, as an ISO 8601 timestamp. <code>null</code> until accepted.</p>
          */
         _FinalStage termsAcceptedAt(Optional<String> termsAcceptedAt);
@@ -297,6 +329,8 @@ public final class UserPreferences {
 
         private Optional<String> termsAcceptedAt = Optional.empty();
 
+        private Optional<String> partnerLeadMessage = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -305,6 +339,7 @@ public final class UserPreferences {
         public Builder from(UserPreferences other) {
             bountyWorkerOnboardingDismissed(other.getBountyWorkerOnboardingDismissed());
             cardsAutoTopUp(other.getCardsAutoTopUp());
+            partnerLeadMessage(other.getPartnerLeadMessage());
             showJoinedWhops(other.getShowJoinedWhops());
             showLevel(other.getShowLevel());
             showLocation(other.getShowLocation());
@@ -439,11 +474,48 @@ public final class UserPreferences {
             return this;
         }
 
+        /**
+         * <p>First message that each new lead receives from the user as a Whop partner. <code>null</code> when Whop sends its standard message.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage partnerLeadMessage(Nullable<String> partnerLeadMessage) {
+            if (partnerLeadMessage.isNull()) {
+                this.partnerLeadMessage = null;
+            } else if (partnerLeadMessage.isEmpty()) {
+                this.partnerLeadMessage = Optional.empty();
+            } else {
+                this.partnerLeadMessage = Optional.of(partnerLeadMessage.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>First message that each new lead receives from the user as a Whop partner. <code>null</code> when Whop sends its standard message.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage partnerLeadMessage(String partnerLeadMessage) {
+            this.partnerLeadMessage = Optional.ofNullable(partnerLeadMessage);
+            return this;
+        }
+
+        /**
+         * <p>First message that each new lead receives from the user as a Whop partner. <code>null</code> when Whop sends its standard message.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "partner_lead_message", nulls = Nulls.SKIP)
+        public _FinalStage partnerLeadMessage(Optional<String> partnerLeadMessage) {
+            this.partnerLeadMessage = partnerLeadMessage;
+            return this;
+        }
+
         @java.lang.Override
         public UserPreferences build() {
             return new UserPreferences(
                     bountyWorkerOnboardingDismissed,
                     cardsAutoTopUp,
+                    partnerLeadMessage,
                     showJoinedWhops,
                     showLevel,
                     showLocation,
@@ -458,6 +530,7 @@ public final class UserPreferences {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("bounty_worker_onboarding_dismissed")
                     || key.equalsIgnoreCase("cards_auto_top_up")
+                    || key.equalsIgnoreCase("partner_lead_message")
                     || key.equalsIgnoreCase("show_joined_whops")
                     || key.equalsIgnoreCase("show_level")
                     || key.equalsIgnoreCase("show_location")
