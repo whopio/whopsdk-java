@@ -42,6 +42,8 @@ public final class PostEventsCreatedPayloadDataEventsItem {
 
     private final Optional<PostEventsCreatedPayloadDataEventsItemRelated> related;
 
+    private final Optional<Integer> revision;
+
     private final Optional<String> title;
 
     private final Optional<String> url;
@@ -65,6 +67,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
             Optional<String> productId,
             Optional<String> referrerUrl,
             Optional<PostEventsCreatedPayloadDataEventsItemRelated> related,
+            Optional<Integer> revision,
             Optional<String> title,
             Optional<String> url,
             PostEventsCreatedPayloadDataEventsItemUser user,
@@ -80,6 +83,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
         this.productId = productId;
         this.referrerUrl = referrerUrl;
         this.related = related;
+        this.revision = revision;
         this.title = title;
         this.url = url;
         this.user = user;
@@ -160,6 +164,14 @@ public final class PostEventsCreatedPayloadDataEventsItem {
     @JsonProperty("related")
     public Optional<PostEventsCreatedPayloadDataEventsItemRelated> getRelated() {
         return related;
+    }
+
+    /**
+     * @return On <code>checkout_started</code>, the copy's order. Copies of one event share its <code>id</code>. Keep the copy with the highest <code>revision</code>. Left out on other events, and without the <code>member:phone:read</code> permission.
+     */
+    @JsonProperty("revision")
+    public Optional<Integer> getRevision() {
+        return revision;
     }
 
     /**
@@ -294,6 +306,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
                 && productId.equals(other.productId)
                 && referrerUrl.equals(other.referrerUrl)
                 && related.equals(other.related)
+                && revision.equals(other.revision)
                 && title.equals(other.title)
                 && url.equals(other.url)
                 && user.equals(other.user)
@@ -313,6 +326,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
                 this.productId,
                 this.referrerUrl,
                 this.related,
+                this.revision,
                 this.title,
                 this.url,
                 this.user,
@@ -409,6 +423,13 @@ public final class PostEventsCreatedPayloadDataEventsItem {
         _FinalStage related(PostEventsCreatedPayloadDataEventsItemRelated related);
 
         /**
+         * <p>On <code>checkout_started</code>, the copy's order. Copies of one event share its <code>id</code>. Keep the copy with the highest <code>revision</code>. Left out on other events, and without the <code>member:phone:read</code> permission.</p>
+         */
+        _FinalStage revision(Optional<Integer> revision);
+
+        _FinalStage revision(Integer revision);
+
+        /**
          * <p>The page title.</p>
          */
         _FinalStage title(Optional<String> title);
@@ -477,6 +498,8 @@ public final class PostEventsCreatedPayloadDataEventsItem {
 
         private Optional<String> title = Optional.empty();
 
+        private Optional<Integer> revision = Optional.empty();
+
         private Optional<PostEventsCreatedPayloadDataEventsItemRelated> related = Optional.empty();
 
         private Optional<String> referrerUrl = Optional.empty();
@@ -499,6 +522,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
             productId(other.getProductId());
             referrerUrl(other.getReferrerUrl());
             related(other.getRelated());
+            revision(other.getRevision());
             title(other.getTitle());
             url(other.getUrl());
             user(other.getUser());
@@ -744,6 +768,26 @@ public final class PostEventsCreatedPayloadDataEventsItem {
         }
 
         /**
+         * <p>On <code>checkout_started</code>, the copy's order. Copies of one event share its <code>id</code>. Keep the copy with the highest <code>revision</code>. Left out on other events, and without the <code>member:phone:read</code> permission.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage revision(Integer revision) {
+            this.revision = Optional.ofNullable(revision);
+            return this;
+        }
+
+        /**
+         * <p>On <code>checkout_started</code>, the copy's order. Copies of one event share its <code>id</code>. Keep the copy with the highest <code>revision</code>. Left out on other events, and without the <code>member:phone:read</code> permission.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "revision", nulls = Nulls.SKIP)
+        public _FinalStage revision(Optional<Integer> revision) {
+            this.revision = revision;
+            return this;
+        }
+
+        /**
          * <p>Records the event relates to. Left out when the event has none.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -882,6 +926,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
                     productId,
                     referrerUrl,
                     related,
+                    revision,
                     title,
                     url,
                     user,
@@ -901,6 +946,7 @@ public final class PostEventsCreatedPayloadDataEventsItem {
                     || key.equalsIgnoreCase("product_id")
                     || key.equalsIgnoreCase("referrer_url")
                     || key.equalsIgnoreCase("related")
+                    || key.equalsIgnoreCase("revision")
                     || key.equalsIgnoreCase("title")
                     || key.equalsIgnoreCase("url")
                     || key.equalsIgnoreCase("user")
