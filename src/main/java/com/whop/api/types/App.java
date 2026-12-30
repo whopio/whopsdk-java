@@ -50,6 +50,8 @@ public final class App {
 
     private final Optional<AppCategory> category;
 
+    private final String createdAt;
+
     private final AppCreator creator;
 
     private final Optional<String> dashboardPath;
@@ -147,6 +149,7 @@ public final class App {
             List<String> businessesCreatedLogoUrls,
             int businessesWithRecentSalesCount,
             Optional<AppCategory> category,
+            String createdAt,
             AppCreator creator,
             Optional<String> dashboardPath,
             Optional<AppDefaultApiKey> defaultApiKey,
@@ -201,6 +204,7 @@ public final class App {
         this.businessesCreatedLogoUrls = businessesCreatedLogoUrls;
         this.businessesWithRecentSalesCount = businessesWithRecentSalesCount;
         this.category = category;
+        this.createdAt = createdAt;
         this.creator = creator;
         this.dashboardPath = dashboardPath;
         this.defaultApiKey = defaultApiKey;
@@ -354,6 +358,14 @@ public final class App {
             return Optional.empty();
         }
         return category;
+    }
+
+    /**
+     * @return When the app was created, as an ISO 8601 timestamp.
+     */
+    @JsonProperty("created_at")
+    public String getCreatedAt() {
+        return createdAt;
     }
 
     /**
@@ -947,6 +959,7 @@ public final class App {
                 && businessesCreatedLogoUrls.equals(other.businessesCreatedLogoUrls)
                 && businessesWithRecentSalesCount == other.businessesWithRecentSalesCount
                 && category.equals(other.category)
+                && createdAt.equals(other.createdAt)
                 && creator.equals(other.creator)
                 && dashboardPath.equals(other.dashboardPath)
                 && defaultApiKey.equals(other.defaultApiKey)
@@ -1005,6 +1018,7 @@ public final class App {
                 this.businessesCreatedLogoUrls,
                 this.businessesWithRecentSalesCount,
                 this.category,
+                this.createdAt,
                 this.creator,
                 this.dashboardPath,
                 this.defaultApiKey,
@@ -1091,7 +1105,14 @@ public final class App {
         /**
          * <p>Website businesses created from this app as a template that processed a payment in the last 24 hours. Recounted hourly, so it can be up to an hour behind.</p>
          */
-        CreatorStage businessesWithRecentSalesCount(int businessesWithRecentSalesCount);
+        CreatedAtStage businessesWithRecentSalesCount(int businessesWithRecentSalesCount);
+    }
+
+    public interface CreatedAtStage {
+        /**
+         * <p>When the app was created, as an ISO 8601 timestamp.</p>
+         */
+        CreatorStage createdAt(@NotNull String createdAt);
     }
 
     public interface CreatorStage {
@@ -1501,6 +1522,7 @@ public final class App {
                     AverageReviewRatingStage,
                     BusinessesCreatedCountStage,
                     BusinessesWithRecentSalesCountStage,
+                    CreatedAtStage,
                     CreatorStage,
                     DomainIdStage,
                     IconStage,
@@ -1523,6 +1545,8 @@ public final class App {
         private int businessesCreatedCount;
 
         private int businessesWithRecentSalesCount;
+
+        private String createdAt;
 
         private AppCreator creator;
 
@@ -1638,6 +1662,7 @@ public final class App {
             businessesCreatedLogoUrls(other.getBusinessesCreatedLogoUrls());
             businessesWithRecentSalesCount(other.getBusinessesWithRecentSalesCount());
             category(other.getCategory());
+            createdAt(other.getCreatedAt());
             creator(other.getCreator());
             dashboardPath(other.getDashboardPath());
             defaultApiKey(other.getDefaultApiKey());
@@ -1732,8 +1757,19 @@ public final class App {
          */
         @java.lang.Override
         @JsonSetter("businesses_with_recent_sales_count")
-        public CreatorStage businessesWithRecentSalesCount(int businessesWithRecentSalesCount) {
+        public CreatedAtStage businessesWithRecentSalesCount(int businessesWithRecentSalesCount) {
             this.businessesWithRecentSalesCount = businessesWithRecentSalesCount;
+            return this;
+        }
+
+        /**
+         * <p>When the app was created, as an ISO 8601 timestamp.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("created_at")
+        public CreatorStage createdAt(@NotNull String createdAt) {
+            this.createdAt = Objects.requireNonNull(createdAt, "createdAt must not be null");
             return this;
         }
 
@@ -3114,6 +3150,7 @@ public final class App {
                     businessesCreatedLogoUrls,
                     businessesWithRecentSalesCount,
                     category,
+                    createdAt,
                     creator,
                     dashboardPath,
                     defaultApiKey,
@@ -3172,6 +3209,7 @@ public final class App {
                     || key.equalsIgnoreCase("businesses_created_logo_urls")
                     || key.equalsIgnoreCase("businesses_with_recent_sales_count")
                     || key.equalsIgnoreCase("category")
+                    || key.equalsIgnoreCase("created_at")
                     || key.equalsIgnoreCase("creator")
                     || key.equalsIgnoreCase("dashboard_path")
                     || key.equalsIgnoreCase("default_api_key")
