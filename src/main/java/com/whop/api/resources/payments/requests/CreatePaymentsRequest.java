@@ -254,7 +254,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
     }
 
     /**
-     * @return Whether to capture a card payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after <code>auto_capture_after_minutes</code>. With a <code>card_present</code> <code>payment_method</code>, false holds the sale so its line items can change after the tap with <code>PATCH /payments/{id}</code>. Capture it for its total, or Whop captures it after <code>auto_capture_after_minutes</code> (10 by default).
+     * @return Whether to capture a card, Apple Pay or Google Pay payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after <code>auto_capture_after_minutes</code>. With a <code>card_present</code> <code>payment_method</code>, false holds the sale so its line items can change after the tap with <code>PATCH /payments/{id}</code>. Capture it for its total, or Whop captures it after <code>auto_capture_after_minutes</code> (10 by default).
      */
     @JsonIgnore
     public Optional<Boolean> getCapture() {
@@ -751,7 +751,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         _FinalStage billingAddress(Nullable<CreatePaymentsRequestBillingAddress> billingAddress);
 
         /**
-         * <p>Whether to capture a card payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after <code>auto_capture_after_minutes</code>. With a <code>card_present</code> <code>payment_method</code>, false holds the sale so its line items can change after the tap with <code>PATCH /payments/{id}</code>. Capture it for its total, or Whop captures it after <code>auto_capture_after_minutes</code> (10 by default).</p>
+         * <p>Whether to capture a card, Apple Pay or Google Pay payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after <code>auto_capture_after_minutes</code>. With a <code>card_present</code> <code>payment_method</code>, false holds the sale so its line items can change after the tap with <code>PATCH /payments/{id}</code>. Capture it for its total, or Whop captures it after <code>auto_capture_after_minutes</code> (10 by default).</p>
          */
         _FinalStage capture(Optional<Boolean> capture);
 
@@ -1566,7 +1566,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         }
 
         /**
-         * <p>Whether to capture a card payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after <code>auto_capture_after_minutes</code>. With a <code>card_present</code> <code>payment_method</code>, false holds the sale so its line items can change after the tap with <code>PATCH /payments/{id}</code>. Capture it for its total, or Whop captures it after <code>auto_capture_after_minutes</code> (10 by default).</p>
+         * <p>Whether to capture a card, Apple Pay or Google Pay payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after <code>auto_capture_after_minutes</code>. With a <code>card_present</code> <code>payment_method</code>, false holds the sale so its line items can change after the tap with <code>PATCH /payments/{id}</code>. Capture it for its total, or Whop captures it after <code>auto_capture_after_minutes</code> (10 by default).</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1582,7 +1582,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         }
 
         /**
-         * <p>Whether to capture a card payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after <code>auto_capture_after_minutes</code>. With a <code>card_present</code> <code>payment_method</code>, false holds the sale so its line items can change after the tap with <code>PATCH /payments/{id}</code>. Capture it for its total, or Whop captures it after <code>auto_capture_after_minutes</code> (10 by default).</p>
+         * <p>Whether to capture a card, Apple Pay or Google Pay payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after <code>auto_capture_after_minutes</code>. With a <code>card_present</code> <code>payment_method</code>, false holds the sale so its line items can change after the tap with <code>PATCH /payments/{id}</code>. Capture it for its total, or Whop captures it after <code>auto_capture_after_minutes</code> (10 by default).</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -1592,7 +1592,7 @@ public final class CreatePaymentsRequest implements IPaymentInput {
         }
 
         /**
-         * <p>Whether to capture a card payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after <code>auto_capture_after_minutes</code>. With a <code>card_present</code> <code>payment_method</code>, false holds the sale so its line items can change after the tap with <code>PATCH /payments/{id}</code>. Capture it for its total, or Whop captures it after <code>auto_capture_after_minutes</code> (10 by default).</p>
+         * <p>Whether to capture a card, Apple Pay or Google Pay payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after <code>auto_capture_after_minutes</code>. With a <code>card_present</code> <code>payment_method</code>, false holds the sale so its line items can change after the tap with <code>PATCH /payments/{id}</code>. Capture it for its total, or Whop captures it after <code>auto_capture_after_minutes</code> (10 by default).</p>
          */
         @java.lang.Override
         @JsonSetter(value = "capture", nulls = Nulls.SKIP)
