@@ -48,7 +48,7 @@ public final class UpdateInvoicesRequest {
 
     private final Optional<String> memo;
 
-    private final Optional<Map<String, String>> metadata;
+    private final Optional<Map<String, Optional<String>>> metadata;
 
     private final Optional<UpdateInvoicesRequestPaymentMethodConfiguration> paymentMethodConfiguration;
 
@@ -75,7 +75,7 @@ public final class UpdateInvoicesRequest {
             Optional<String> mailingAddressId,
             Optional<String> memberId,
             Optional<String> memo,
-            Optional<Map<String, String>> metadata,
+            Optional<Map<String, Optional<String>>> metadata,
             Optional<UpdateInvoicesRequestPaymentMethodConfiguration> paymentMethodConfiguration,
             Optional<String> paymentMethodId,
             Optional<List<String>> recipientEmails,
@@ -205,10 +205,10 @@ public final class UpdateInvoicesRequest {
     }
 
     /**
-     * @return Up to 50 caller-owned string key/value pairs. An update replaces all of the pairs, and an empty object clears them. The <code>invoice_memo</code> key is reserved and ignored. Set <code>memo</code> instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.
+     * @return An update sets the keys you send and keeps the rest. Send a key as <code>null</code> to remove it. Up to 50 caller-owned string key/value pairs. The <code>invoice_memo</code> key is reserved and ignored. Set <code>memo</code> instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.
      */
     @JsonProperty("metadata")
-    public Optional<Map<String, String>> getMetadata() {
+    public Optional<Map<String, Optional<String>>> getMetadata() {
         return metadata;
     }
 
@@ -422,7 +422,7 @@ public final class UpdateInvoicesRequest {
 
         private Optional<String> memo = Optional.empty();
 
-        private Optional<Map<String, String>> metadata = Optional.empty();
+        private Optional<Map<String, Optional<String>>> metadata = Optional.empty();
 
         private Optional<UpdateInvoicesRequestPaymentMethodConfiguration> paymentMethodConfiguration = Optional.empty();
 
@@ -679,15 +679,15 @@ public final class UpdateInvoicesRequest {
         }
 
         /**
-         * <p>Up to 50 caller-owned string key/value pairs. An update replaces all of the pairs, and an empty object clears them. The <code>invoice_memo</code> key is reserved and ignored. Set <code>memo</code> instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.</p>
+         * <p>An update sets the keys you send and keeps the rest. Send a key as <code>null</code> to remove it. Up to 50 caller-owned string key/value pairs. The <code>invoice_memo</code> key is reserved and ignored. Set <code>memo</code> instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.</p>
          */
         @JsonSetter(value = "metadata", nulls = Nulls.SKIP)
-        public Builder metadata(Optional<Map<String, String>> metadata) {
+        public Builder metadata(Optional<Map<String, Optional<String>>> metadata) {
             this.metadata = metadata;
             return this;
         }
 
-        public Builder metadata(Map<String, String> metadata) {
+        public Builder metadata(Map<String, Optional<String>> metadata) {
             this.metadata = Optional.ofNullable(metadata);
             return this;
         }

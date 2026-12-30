@@ -99,7 +99,7 @@ public final class UpdateMembershipsRequest {
     }
 
     /**
-     * @return Key-value pairs to merge into the membership's metadata. Pass an empty object to clear it.
+     * @return Key-value pairs to merge into the membership's metadata. Pass an empty object to clear it. Keys that Whop manages can't be added or changed.
      */
     @JsonProperty("metadata")
     public Optional<Map<String, Object>> getMetadata() {
@@ -291,7 +291,7 @@ public final class UpdateMembershipsRequest {
         }
 
         /**
-         * <p>Key-value pairs to merge into the membership's metadata. Pass an empty object to clear it.</p>
+         * <p>Key-value pairs to merge into the membership's metadata. Pass an empty object to clear it. Keys that Whop manages can't be added or changed.</p>
          */
         @JsonSetter(value = "metadata", nulls = Nulls.SKIP)
         public Builder metadata(Optional<Map<String, Object>> metadata) {
