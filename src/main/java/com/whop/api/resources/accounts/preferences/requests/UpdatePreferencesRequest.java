@@ -26,6 +26,7 @@ import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesReques
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestDisputeInsurance;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestEconomicIntelligenceDurationKey;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestFeedbackOptionsItem;
+import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestHandwrittenCardsPaymentMethod;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestMerchantOfRecord;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestPosReceipt;
 import com.whop.api.resources.accounts.preferences.types.UpdatePreferencesRequestPreferredSettlementCurrency;
@@ -85,6 +86,8 @@ public final class UpdatePreferencesRequest {
 
     private final Optional<List<UpdatePreferencesRequestFeedbackOptionsItem>> feedbackOptions;
 
+    private final Optional<UpdatePreferencesRequestHandwrittenCardsPaymentMethod> handwrittenCardsPaymentMethod;
+
     private final Optional<Boolean> invoiceReminderEmails;
 
     private final Optional<UpdatePreferencesRequestMerchantOfRecord> merchantOfRecord;
@@ -131,6 +134,7 @@ public final class UpdatePreferencesRequest {
             Optional<UpdatePreferencesRequestEconomicIntelligenceDurationKey> economicIntelligenceDurationKey,
             Optional<Boolean> failedPaymentEmails,
             Optional<List<UpdatePreferencesRequestFeedbackOptionsItem>> feedbackOptions,
+            Optional<UpdatePreferencesRequestHandwrittenCardsPaymentMethod> handwrittenCardsPaymentMethod,
             Optional<Boolean> invoiceReminderEmails,
             Optional<UpdatePreferencesRequestMerchantOfRecord> merchantOfRecord,
             Optional<Boolean> offSessionPaymentRules,
@@ -165,6 +169,7 @@ public final class UpdatePreferencesRequest {
         this.economicIntelligenceDurationKey = economicIntelligenceDurationKey;
         this.failedPaymentEmails = failedPaymentEmails;
         this.feedbackOptions = feedbackOptions;
+        this.handwrittenCardsPaymentMethod = handwrittenCardsPaymentMethod;
         this.invoiceReminderEmails = invoiceReminderEmails;
         this.merchantOfRecord = merchantOfRecord;
         this.offSessionPaymentRules = offSessionPaymentRules;
@@ -369,6 +374,14 @@ public final class UpdatePreferencesRequest {
     }
 
     /**
+     * @return How the account pays for handwritten cards, replaced as a whole.
+     */
+    @JsonProperty("handwritten_cards_payment_method")
+    public Optional<UpdatePreferencesRequestHandwrittenCardsPaymentMethod> getHandwrittenCardsPaymentMethod() {
+        return handwrittenCardsPaymentMethod;
+    }
+
+    /**
      * @return Whether Whop emails customers past due reminders for unpaid invoices. Set it to <code>false</code> to stop them, including ones already scheduled. The invoice itself is still sent. Requires the <code>company:update</code> scope on your API key.
      */
     @JsonProperty("invoice_reminder_emails")
@@ -504,6 +517,7 @@ public final class UpdatePreferencesRequest {
                 && economicIntelligenceDurationKey.equals(other.economicIntelligenceDurationKey)
                 && failedPaymentEmails.equals(other.failedPaymentEmails)
                 && feedbackOptions.equals(other.feedbackOptions)
+                && handwrittenCardsPaymentMethod.equals(other.handwrittenCardsPaymentMethod)
                 && invoiceReminderEmails.equals(other.invoiceReminderEmails)
                 && merchantOfRecord.equals(other.merchantOfRecord)
                 && offSessionPaymentRules.equals(other.offSessionPaymentRules)
@@ -542,6 +556,7 @@ public final class UpdatePreferencesRequest {
                 this.economicIntelligenceDurationKey,
                 this.failedPaymentEmails,
                 this.feedbackOptions,
+                this.handwrittenCardsPaymentMethod,
                 this.invoiceReminderEmails,
                 this.merchantOfRecord,
                 this.offSessionPaymentRules,
@@ -614,6 +629,9 @@ public final class UpdatePreferencesRequest {
 
         private Optional<List<UpdatePreferencesRequestFeedbackOptionsItem>> feedbackOptions = Optional.empty();
 
+        private Optional<UpdatePreferencesRequestHandwrittenCardsPaymentMethod> handwrittenCardsPaymentMethod =
+                Optional.empty();
+
         private Optional<Boolean> invoiceReminderEmails = Optional.empty();
 
         private Optional<UpdatePreferencesRequestMerchantOfRecord> merchantOfRecord = Optional.empty();
@@ -664,6 +682,7 @@ public final class UpdatePreferencesRequest {
             economicIntelligenceDurationKey(other.getEconomicIntelligenceDurationKey());
             failedPaymentEmails(other.getFailedPaymentEmails());
             feedbackOptions(other.getFeedbackOptions());
+            handwrittenCardsPaymentMethod(other.getHandwrittenCardsPaymentMethod());
             invoiceReminderEmails(other.getInvoiceReminderEmails());
             merchantOfRecord(other.getMerchantOfRecord());
             offSessionPaymentRules(other.getOffSessionPaymentRules());
@@ -1030,6 +1049,22 @@ public final class UpdatePreferencesRequest {
         }
 
         /**
+         * <p>How the account pays for handwritten cards, replaced as a whole.</p>
+         */
+        @JsonSetter(value = "handwritten_cards_payment_method", nulls = Nulls.SKIP)
+        public Builder handwrittenCardsPaymentMethod(
+                Optional<UpdatePreferencesRequestHandwrittenCardsPaymentMethod> handwrittenCardsPaymentMethod) {
+            this.handwrittenCardsPaymentMethod = handwrittenCardsPaymentMethod;
+            return this;
+        }
+
+        public Builder handwrittenCardsPaymentMethod(
+                UpdatePreferencesRequestHandwrittenCardsPaymentMethod handwrittenCardsPaymentMethod) {
+            this.handwrittenCardsPaymentMethod = Optional.ofNullable(handwrittenCardsPaymentMethod);
+            return this;
+        }
+
+        /**
          * <p>Whether Whop emails customers past due reminders for unpaid invoices. Set it to <code>false</code> to stop them, including ones already scheduled. The invoice itself is still sent. Requires the <code>company:update</code> scope on your API key.</p>
          */
         @JsonSetter(value = "invoice_reminder_emails", nulls = Nulls.SKIP)
@@ -1210,6 +1245,7 @@ public final class UpdatePreferencesRequest {
                     economicIntelligenceDurationKey,
                     failedPaymentEmails,
                     feedbackOptions,
+                    handwrittenCardsPaymentMethod,
                     invoiceReminderEmails,
                     merchantOfRecord,
                     offSessionPaymentRules,
@@ -1248,6 +1284,7 @@ public final class UpdatePreferencesRequest {
                     || key.equalsIgnoreCase("economic_intelligence_duration_key")
                     || key.equalsIgnoreCase("failed_payment_emails")
                     || key.equalsIgnoreCase("feedback_options")
+                    || key.equalsIgnoreCase("handwritten_cards_payment_method")
                     || key.equalsIgnoreCase("invoice_reminder_emails")
                     || key.equalsIgnoreCase("merchant_of_record")
                     || key.equalsIgnoreCase("off_session_payment_rules")

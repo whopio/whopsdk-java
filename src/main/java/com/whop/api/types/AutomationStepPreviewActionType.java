@@ -16,6 +16,9 @@ public final class AutomationStepPreviewActionType {
     public static final AutomationStepPreviewActionType MESSAGE =
             new AutomationStepPreviewActionType(Value.MESSAGE, "message");
 
+    public static final AutomationStepPreviewActionType HANDWRITTEN_CARD =
+            new AutomationStepPreviewActionType(Value.HANDWRITTEN_CARD, "handwritten_card");
+
     private final Value value;
 
     private final String string;
@@ -55,6 +58,8 @@ public final class AutomationStepPreviewActionType {
                 return visitor.visitEmail();
             case MESSAGE:
                 return visitor.visitMessage();
+            case HANDWRITTEN_CARD:
+                return visitor.visitHandwrittenCard();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -70,6 +75,8 @@ public final class AutomationStepPreviewActionType {
                 return EMAIL;
             case "message":
                 return MESSAGE;
+            case "handwritten_card":
+                return HANDWRITTEN_CARD;
             default:
                 return new AutomationStepPreviewActionType(Value.UNKNOWN, value);
         }
@@ -80,6 +87,8 @@ public final class AutomationStepPreviewActionType {
 
         MESSAGE,
 
+        HANDWRITTEN_CARD,
+
         LOGIC_BRANCH,
 
         UNKNOWN
@@ -89,6 +98,8 @@ public final class AutomationStepPreviewActionType {
         T visitEmail();
 
         T visitMessage();
+
+        T visitHandwrittenCard();
 
         T visitLogicBranch();
 

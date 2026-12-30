@@ -30,8 +30,6 @@ public final class ExternalMessageEmail {
 
     private final String id;
 
-    private final ExternalMessageEmailObject object;
-
     private final Optional<String> openedAt;
 
     private final ExternalMessageEmailStatus status;
@@ -46,7 +44,6 @@ public final class ExternalMessageEmail {
             Optional<String> clickedAt,
             Optional<String> fromAddress,
             String id,
-            ExternalMessageEmailObject object,
             Optional<String> openedAt,
             ExternalMessageEmailStatus status,
             Optional<String> subject,
@@ -55,7 +52,6 @@ public final class ExternalMessageEmail {
         this.clickedAt = clickedAt;
         this.fromAddress = fromAddress;
         this.id = id;
-        this.object = object;
         this.openedAt = openedAt;
         this.status = status;
         this.subject = subject;
@@ -91,14 +87,6 @@ public final class ExternalMessageEmail {
     @JsonProperty("id")
     public String getId() {
         return id;
-    }
-
-    /**
-     * @return Always <code>email_message</code>.
-     */
-    @JsonProperty("object")
-    public ExternalMessageEmailObject getObject() {
-        return object;
     }
 
     /**
@@ -187,7 +175,6 @@ public final class ExternalMessageEmail {
         return clickedAt.equals(other.clickedAt)
                 && fromAddress.equals(other.fromAddress)
                 && id.equals(other.id)
-                && object.equals(other.object)
                 && openedAt.equals(other.openedAt)
                 && status.equals(other.status)
                 && subject.equals(other.subject)
@@ -197,14 +184,7 @@ public final class ExternalMessageEmail {
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
-                this.clickedAt,
-                this.fromAddress,
-                this.id,
-                this.object,
-                this.openedAt,
-                this.status,
-                this.subject,
-                this.toAddress);
+                this.clickedAt, this.fromAddress, this.id, this.openedAt, this.status, this.subject, this.toAddress);
     }
 
     @java.lang.Override
@@ -220,16 +200,9 @@ public final class ExternalMessageEmail {
         /**
          * <p>The email's ID, prefixed <code>emsg_</code>.</p>
          */
-        ObjectStage id(@NotNull String id);
+        StatusStage id(@NotNull String id);
 
         Builder from(ExternalMessageEmail other);
-    }
-
-    public interface ObjectStage {
-        /**
-         * <p>Always <code>email_message</code>.</p>
-         */
-        StatusStage object(@NotNull ExternalMessageEmailObject object);
     }
 
     public interface StatusStage {
@@ -293,10 +266,8 @@ public final class ExternalMessageEmail {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements IdStage, ObjectStage, StatusStage, _FinalStage {
+    public static final class Builder implements IdStage, StatusStage, _FinalStage {
         private String id;
-
-        private ExternalMessageEmailObject object;
 
         private ExternalMessageEmailStatus status;
 
@@ -319,7 +290,6 @@ public final class ExternalMessageEmail {
             clickedAt(other.getClickedAt());
             fromAddress(other.getFromAddress());
             id(other.getId());
-            object(other.getObject());
             openedAt(other.getOpenedAt());
             status(other.getStatus());
             subject(other.getSubject());
@@ -333,19 +303,8 @@ public final class ExternalMessageEmail {
          */
         @java.lang.Override
         @JsonSetter("id")
-        public ObjectStage id(@NotNull String id) {
+        public StatusStage id(@NotNull String id) {
             this.id = Objects.requireNonNull(id, "id must not be null");
-            return this;
-        }
-
-        /**
-         * <p>Always <code>email_message</code>.</p>
-         * @return Reference to {@code this} so that method calls can be chained together.
-         */
-        @java.lang.Override
-        @JsonSetter("object")
-        public StatusStage object(@NotNull ExternalMessageEmailObject object) {
-            this.object = Objects.requireNonNull(object, "object must not be null");
             return this;
         }
 
@@ -543,7 +502,7 @@ public final class ExternalMessageEmail {
         @java.lang.Override
         public ExternalMessageEmail build() {
             return new ExternalMessageEmail(
-                    clickedAt, fromAddress, id, object, openedAt, status, subject, toAddress, additionalProperties);
+                    clickedAt, fromAddress, id, openedAt, status, subject, toAddress, additionalProperties);
         }
 
         @JsonAnySetter
@@ -551,7 +510,6 @@ public final class ExternalMessageEmail {
             if (key.equalsIgnoreCase("clicked_at")
                     || key.equalsIgnoreCase("from_address")
                     || key.equalsIgnoreCase("id")
-                    || key.equalsIgnoreCase("object")
                     || key.equalsIgnoreCase("opened_at")
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("subject")

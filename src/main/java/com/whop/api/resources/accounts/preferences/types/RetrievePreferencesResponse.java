@@ -96,6 +96,8 @@ public final class RetrievePreferencesResponse {
 
     private final List<RetrievePreferencesResponseFeedbackOptionsItem> feedbackOptions;
 
+    private final Optional<RetrievePreferencesResponseHandwrittenCardsPaymentMethod> handwrittenCardsPaymentMethod;
+
     private final boolean invoiceReminderEmails;
 
     private final Optional<RetrievePreferencesResponseMerchantOfRecord> merchantOfRecord;
@@ -153,6 +155,7 @@ public final class RetrievePreferencesResponse {
             Optional<RetrievePreferencesResponseEconomicIntelligencePreviousPeriod> economicIntelligencePreviousPeriod,
             boolean failedPaymentEmails,
             List<RetrievePreferencesResponseFeedbackOptionsItem> feedbackOptions,
+            Optional<RetrievePreferencesResponseHandwrittenCardsPaymentMethod> handwrittenCardsPaymentMethod,
             boolean invoiceReminderEmails,
             Optional<RetrievePreferencesResponseMerchantOfRecord> merchantOfRecord,
             boolean offSessionPaymentRules,
@@ -197,6 +200,7 @@ public final class RetrievePreferencesResponse {
         this.economicIntelligencePreviousPeriod = economicIntelligencePreviousPeriod;
         this.failedPaymentEmails = failedPaymentEmails;
         this.feedbackOptions = feedbackOptions;
+        this.handwrittenCardsPaymentMethod = handwrittenCardsPaymentMethod;
         this.invoiceReminderEmails = invoiceReminderEmails;
         this.merchantOfRecord = merchantOfRecord;
         this.offSessionPaymentRules = offSessionPaymentRules;
@@ -499,6 +503,17 @@ public final class RetrievePreferencesResponse {
     }
 
     /**
+     * @return How the account pays for handwritten cards. The account's balance unless a saved card is set. <code>null</code> when neither can pay, or when the caller lacks <code>payment:manage</code>.
+     */
+    @JsonIgnore
+    public Optional<RetrievePreferencesResponseHandwrittenCardsPaymentMethod> getHandwrittenCardsPaymentMethod() {
+        if (handwrittenCardsPaymentMethod == null) {
+            return Optional.empty();
+        }
+        return handwrittenCardsPaymentMethod;
+    }
+
+    /**
      * @return Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. <code>true</code> by default. Set it to <code>false</code> to stop them, including ones already scheduled. The invoice itself is still sent.
      */
     @JsonProperty("invoice_reminder_emails")
@@ -663,6 +678,12 @@ public final class RetrievePreferencesResponse {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("handwritten_cards_payment_method")
+    private Optional<RetrievePreferencesResponseHandwrittenCardsPaymentMethod> _getHandwrittenCardsPaymentMethod() {
+        return handwrittenCardsPaymentMethod;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("merchant_of_record")
     private Optional<RetrievePreferencesResponseMerchantOfRecord> _getMerchantOfRecord() {
         return merchantOfRecord;
@@ -736,6 +757,7 @@ public final class RetrievePreferencesResponse {
                 && economicIntelligencePreviousPeriod.equals(other.economicIntelligencePreviousPeriod)
                 && failedPaymentEmails == other.failedPaymentEmails
                 && feedbackOptions.equals(other.feedbackOptions)
+                && handwrittenCardsPaymentMethod.equals(other.handwrittenCardsPaymentMethod)
                 && invoiceReminderEmails == other.invoiceReminderEmails
                 && merchantOfRecord.equals(other.merchantOfRecord)
                 && offSessionPaymentRules == other.offSessionPaymentRules
@@ -784,6 +806,7 @@ public final class RetrievePreferencesResponse {
                 this.economicIntelligencePreviousPeriod,
                 this.failedPaymentEmails,
                 this.feedbackOptions,
+                this.handwrittenCardsPaymentMethod,
                 this.invoiceReminderEmails,
                 this.merchantOfRecord,
                 this.offSessionPaymentRules,
@@ -1118,6 +1141,18 @@ public final class RetrievePreferencesResponse {
         _FinalStage addAllFeedbackOptions(List<RetrievePreferencesResponseFeedbackOptionsItem> feedbackOptions);
 
         /**
+         * <p>How the account pays for handwritten cards. The account's balance unless a saved card is set. <code>null</code> when neither can pay, or when the caller lacks <code>payment:manage</code>.</p>
+         */
+        _FinalStage handwrittenCardsPaymentMethod(
+                Optional<RetrievePreferencesResponseHandwrittenCardsPaymentMethod> handwrittenCardsPaymentMethod);
+
+        _FinalStage handwrittenCardsPaymentMethod(
+                RetrievePreferencesResponseHandwrittenCardsPaymentMethod handwrittenCardsPaymentMethod);
+
+        _FinalStage handwrittenCardsPaymentMethod(
+                Nullable<RetrievePreferencesResponseHandwrittenCardsPaymentMethod> handwrittenCardsPaymentMethod);
+
+        /**
          * <p>The merchant of record for the account's payments. <code>whop</code> means Whop is the merchant of record and the account can switch. <code>null</code> means Whop is the merchant of record and the account cannot switch. <code>pending</code> means the account switched and waits for approval. Checkout takes no payments until then. <code>rejected</code> means the payment provider declined the account. Checkout takes no payments. Contact support. <code>account</code> means the account is the merchant of record.</p>
          */
         _FinalStage merchantOfRecord(Optional<RetrievePreferencesResponseMerchantOfRecord> merchantOfRecord);
@@ -1255,6 +1290,9 @@ public final class RetrievePreferencesResponse {
 
         private Optional<RetrievePreferencesResponseMerchantOfRecord> merchantOfRecord = Optional.empty();
 
+        private Optional<RetrievePreferencesResponseHandwrittenCardsPaymentMethod> handwrittenCardsPaymentMethod =
+                Optional.empty();
+
         private List<RetrievePreferencesResponseFeedbackOptionsItem> feedbackOptions = new ArrayList<>();
 
         private Optional<RetrievePreferencesResponseEconomicIntelligencePreviousPeriod>
@@ -1321,6 +1359,7 @@ public final class RetrievePreferencesResponse {
             economicIntelligencePreviousPeriod(other.getEconomicIntelligencePreviousPeriod());
             failedPaymentEmails(other.getFailedPaymentEmails());
             feedbackOptions(other.getFeedbackOptions());
+            handwrittenCardsPaymentMethod(other.getHandwrittenCardsPaymentMethod());
             invoiceReminderEmails(other.getInvoiceReminderEmails());
             merchantOfRecord(other.getMerchantOfRecord());
             offSessionPaymentRules(other.getOffSessionPaymentRules());
@@ -1803,6 +1842,45 @@ public final class RetrievePreferencesResponse {
         @JsonSetter(value = "merchant_of_record", nulls = Nulls.SKIP)
         public _FinalStage merchantOfRecord(Optional<RetrievePreferencesResponseMerchantOfRecord> merchantOfRecord) {
             this.merchantOfRecord = merchantOfRecord;
+            return this;
+        }
+
+        /**
+         * <p>How the account pays for handwritten cards. The account's balance unless a saved card is set. <code>null</code> when neither can pay, or when the caller lacks <code>payment:manage</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage handwrittenCardsPaymentMethod(
+                Nullable<RetrievePreferencesResponseHandwrittenCardsPaymentMethod> handwrittenCardsPaymentMethod) {
+            if (handwrittenCardsPaymentMethod.isNull()) {
+                this.handwrittenCardsPaymentMethod = null;
+            } else if (handwrittenCardsPaymentMethod.isEmpty()) {
+                this.handwrittenCardsPaymentMethod = Optional.empty();
+            } else {
+                this.handwrittenCardsPaymentMethod = Optional.of(handwrittenCardsPaymentMethod.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>How the account pays for handwritten cards. The account's balance unless a saved card is set. <code>null</code> when neither can pay, or when the caller lacks <code>payment:manage</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage handwrittenCardsPaymentMethod(
+                RetrievePreferencesResponseHandwrittenCardsPaymentMethod handwrittenCardsPaymentMethod) {
+            this.handwrittenCardsPaymentMethod = Optional.ofNullable(handwrittenCardsPaymentMethod);
+            return this;
+        }
+
+        /**
+         * <p>How the account pays for handwritten cards. The account's balance unless a saved card is set. <code>null</code> when neither can pay, or when the caller lacks <code>payment:manage</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "handwritten_cards_payment_method", nulls = Nulls.SKIP)
+        public _FinalStage handwrittenCardsPaymentMethod(
+                Optional<RetrievePreferencesResponseHandwrittenCardsPaymentMethod> handwrittenCardsPaymentMethod) {
+            this.handwrittenCardsPaymentMethod = handwrittenCardsPaymentMethod;
             return this;
         }
 
@@ -2315,6 +2393,7 @@ public final class RetrievePreferencesResponse {
                     economicIntelligencePreviousPeriod,
                     failedPaymentEmails,
                     feedbackOptions,
+                    handwrittenCardsPaymentMethod,
                     invoiceReminderEmails,
                     merchantOfRecord,
                     offSessionPaymentRules,
@@ -2363,6 +2442,7 @@ public final class RetrievePreferencesResponse {
                     || key.equalsIgnoreCase("economic_intelligence_previous_period")
                     || key.equalsIgnoreCase("failed_payment_emails")
                     || key.equalsIgnoreCase("feedback_options")
+                    || key.equalsIgnoreCase("handwritten_cards_payment_method")
                     || key.equalsIgnoreCase("invoice_reminder_emails")
                     || key.equalsIgnoreCase("merchant_of_record")
                     || key.equalsIgnoreCase("off_session_payment_rules")

@@ -19,6 +19,9 @@ public final class UpdateAutomationStepsRequestActionType {
     public static final UpdateAutomationStepsRequestActionType MESSAGE =
             new UpdateAutomationStepsRequestActionType(Value.MESSAGE, "message");
 
+    public static final UpdateAutomationStepsRequestActionType HANDWRITTEN_CARD =
+            new UpdateAutomationStepsRequestActionType(Value.HANDWRITTEN_CARD, "handwritten_card");
+
     private final Value value;
 
     private final String string;
@@ -60,6 +63,8 @@ public final class UpdateAutomationStepsRequestActionType {
                 return visitor.visitWait();
             case MESSAGE:
                 return visitor.visitMessage();
+            case HANDWRITTEN_CARD:
+                return visitor.visitHandwrittenCard();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -77,6 +82,8 @@ public final class UpdateAutomationStepsRequestActionType {
                 return WAIT;
             case "message":
                 return MESSAGE;
+            case "handwritten_card":
+                return HANDWRITTEN_CARD;
             default:
                 return new UpdateAutomationStepsRequestActionType(Value.UNKNOWN, value);
         }
@@ -89,6 +96,8 @@ public final class UpdateAutomationStepsRequestActionType {
 
         MESSAGE,
 
+        HANDWRITTEN_CARD,
+
         LOGIC_BRANCH,
 
         UNKNOWN
@@ -100,6 +109,8 @@ public final class UpdateAutomationStepsRequestActionType {
         T visitEmail();
 
         T visitMessage();
+
+        T visitHandwrittenCard();
 
         T visitLogicBranch();
 

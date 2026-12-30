@@ -70,7 +70,7 @@ public final class AutomationStepPreview {
     }
 
     /**
-     * @return The step's action type: <code>email</code>, <code>message</code> or <code>logic_branch</code>.
+     * @return The step's action type: <code>email</code>, <code>message</code>, <code>handwritten_card</code> or <code>logic_branch</code>.
      */
     @JsonProperty("action_type")
     public AutomationStepPreviewActionType getActionType() {
@@ -146,7 +146,7 @@ public final class AutomationStepPreview {
     }
 
     /**
-     * @return The message as plain text: the message on a <code>message</code> step, or the email's plain-text version with Whop's footer. <code>null</code> unless the step sends.
+     * @return The message as plain text: the message on a <code>message</code> or <code>handwritten_card</code> step, or the email's plain-text version with Whop's footer. <code>null</code> unless the step sends.
      */
     @JsonIgnore
     public Optional<String> getText() {
@@ -240,7 +240,7 @@ public final class AutomationStepPreview {
 
     public interface ActionTypeStage {
         /**
-         * <p>The step's action type: <code>email</code>, <code>message</code> or <code>logic_branch</code>.</p>
+         * <p>The step's action type: <code>email</code>, <code>message</code>, <code>handwritten_card</code> or <code>logic_branch</code>.</p>
          */
         OutcomeStage actionType(@NotNull AutomationStepPreviewActionType actionType);
 
@@ -313,7 +313,7 @@ public final class AutomationStepPreview {
         _FinalStage subject(Nullable<String> subject);
 
         /**
-         * <p>The message as plain text: the message on a <code>message</code> step, or the email's plain-text version with Whop's footer. <code>null</code> unless the step sends.</p>
+         * <p>The message as plain text: the message on a <code>message</code> or <code>handwritten_card</code> step, or the email's plain-text version with Whop's footer. <code>null</code> unless the step sends.</p>
          */
         _FinalStage text(Optional<String> text);
 
@@ -361,7 +361,7 @@ public final class AutomationStepPreview {
         }
 
         /**
-         * <p>The step's action type: <code>email</code>, <code>message</code> or <code>logic_branch</code>.</p>
+         * <p>The step's action type: <code>email</code>, <code>message</code>, <code>handwritten_card</code> or <code>logic_branch</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -383,7 +383,7 @@ public final class AutomationStepPreview {
         }
 
         /**
-         * <p>The message as plain text: the message on a <code>message</code> step, or the email's plain-text version with Whop's footer. <code>null</code> unless the step sends.</p>
+         * <p>The message as plain text: the message on a <code>message</code> or <code>handwritten_card</code> step, or the email's plain-text version with Whop's footer. <code>null</code> unless the step sends.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -399,7 +399,7 @@ public final class AutomationStepPreview {
         }
 
         /**
-         * <p>The message as plain text: the message on a <code>message</code> step, or the email's plain-text version with Whop's footer. <code>null</code> unless the step sends.</p>
+         * <p>The message as plain text: the message on a <code>message</code> or <code>handwritten_card</code> step, or the email's plain-text version with Whop's footer. <code>null</code> unless the step sends.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -409,7 +409,7 @@ public final class AutomationStepPreview {
         }
 
         /**
-         * <p>The message as plain text: the message on a <code>message</code> step, or the email's plain-text version with Whop's footer. <code>null</code> unless the step sends.</p>
+         * <p>The message as plain text: the message on a <code>message</code> or <code>handwritten_card</code> step, or the email's plain-text version with Whop's footer. <code>null</code> unless the step sends.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "text", nulls = Nulls.SKIP)

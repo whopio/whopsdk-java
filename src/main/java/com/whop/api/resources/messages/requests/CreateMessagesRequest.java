@@ -13,6 +13,7 @@ import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.messages.types.CreateMessagesRequestAttachmentsItem;
+import com.whop.api.resources.messages.types.CreateMessagesRequestExternalMessage;
 import com.whop.api.resources.messages.types.CreateMessagesRequestGifsItem;
 import com.whop.api.resources.messages.types.CreateMessagesRequestLinkPreviewsItem;
 import com.whop.api.resources.messages.types.CreateMessagesRequestPoll;
@@ -36,6 +37,8 @@ public final class CreateMessagesRequest {
 
     private final Optional<String> emailAddress;
 
+    private final Optional<CreateMessagesRequestExternalMessage> externalMessage;
+
     private final Optional<List<CreateMessagesRequestGifsItem>> gifs;
 
     private final Optional<String> id;
@@ -54,6 +57,7 @@ public final class CreateMessagesRequest {
             String channelId,
             String content,
             Optional<String> emailAddress,
+            Optional<CreateMessagesRequestExternalMessage> externalMessage,
             Optional<List<CreateMessagesRequestGifsItem>> gifs,
             Optional<String> id,
             Optional<List<CreateMessagesRequestLinkPreviewsItem>> linkPreviews,
@@ -65,6 +69,7 @@ public final class CreateMessagesRequest {
         this.channelId = channelId;
         this.content = content;
         this.emailAddress = emailAddress;
+        this.externalMessage = externalMessage;
         this.gifs = gifs;
         this.id = id;
         this.linkPreviews = linkPreviews;
@@ -111,6 +116,14 @@ public final class CreateMessagesRequest {
     @JsonProperty("email_address")
     public Optional<String> getEmailAddress() {
         return emailAddress;
+    }
+
+    /**
+     * @return Mail <code>content</code> to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its <code>handwritten_cards_payment_method</code> preference, and gets a refund if the card can't be mailed. Requires <code>payment:manage</code>.
+     */
+    @JsonProperty("external_message")
+    public Optional<CreateMessagesRequestExternalMessage> getExternalMessage() {
+        return externalMessage;
     }
 
     /**
@@ -167,6 +180,7 @@ public final class CreateMessagesRequest {
                 && channelId.equals(other.channelId)
                 && content.equals(other.content)
                 && emailAddress.equals(other.emailAddress)
+                && externalMessage.equals(other.externalMessage)
                 && gifs.equals(other.gifs)
                 && id.equals(other.id)
                 && linkPreviews.equals(other.linkPreviews)
@@ -182,6 +196,7 @@ public final class CreateMessagesRequest {
                 this.channelId,
                 this.content,
                 this.emailAddress,
+                this.externalMessage,
                 this.gifs,
                 this.id,
                 this.linkPreviews,
@@ -243,6 +258,13 @@ public final class CreateMessagesRequest {
         _FinalStage emailAddress(String emailAddress);
 
         /**
+         * <p>Mail <code>content</code> to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its <code>handwritten_cards_payment_method</code> preference, and gets a refund if the card can't be mailed. Requires <code>payment:manage</code>.</p>
+         */
+        _FinalStage externalMessage(Optional<CreateMessagesRequestExternalMessage> externalMessage);
+
+        _FinalStage externalMessage(CreateMessagesRequestExternalMessage externalMessage);
+
+        /**
          * <p>Up to 10 GIFs to attach. URLs must use HTTPS on static.klipy.com, static1.klipy.com, or static2.klipy.com. Omit to preserve on edit; an empty list clears them.</p>
          */
         _FinalStage gifs(Optional<List<CreateMessagesRequestGifsItem>> gifs);
@@ -291,6 +313,8 @@ public final class CreateMessagesRequest {
 
         private Optional<List<CreateMessagesRequestGifsItem>> gifs = Optional.empty();
 
+        private Optional<CreateMessagesRequestExternalMessage> externalMessage = Optional.empty();
+
         private Optional<String> emailAddress = Optional.empty();
 
         private Optional<Boolean> autoDetectLinks = Optional.empty();
@@ -308,6 +332,7 @@ public final class CreateMessagesRequest {
             channelId(other.getChannelId());
             content(other.getContent());
             emailAddress(other.getEmailAddress());
+            externalMessage(other.getExternalMessage());
             gifs(other.getGifs());
             id(other.getId());
             linkPreviews(other.getLinkPreviews());
@@ -432,6 +457,26 @@ public final class CreateMessagesRequest {
         }
 
         /**
+         * <p>Mail <code>content</code> to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its <code>handwritten_cards_payment_method</code> preference, and gets a refund if the card can't be mailed. Requires <code>payment:manage</code>.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage externalMessage(CreateMessagesRequestExternalMessage externalMessage) {
+            this.externalMessage = Optional.ofNullable(externalMessage);
+            return this;
+        }
+
+        /**
+         * <p>Mail <code>content</code> to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its <code>handwritten_cards_payment_method</code> preference, and gets a refund if the card can't be mailed. Requires <code>payment:manage</code>.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "external_message", nulls = Nulls.SKIP)
+        public _FinalStage externalMessage(Optional<CreateMessagesRequestExternalMessage> externalMessage) {
+            this.externalMessage = externalMessage;
+            return this;
+        }
+
+        /**
          * <p>Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like <code>support@example.com</code>, or its ID, prefixed <code>emaddr_</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -499,6 +544,7 @@ public final class CreateMessagesRequest {
                     channelId,
                     content,
                     emailAddress,
+                    externalMessage,
                     gifs,
                     id,
                     linkPreviews,
@@ -514,6 +560,7 @@ public final class CreateMessagesRequest {
                     || key.equalsIgnoreCase("channel_id")
                     || key.equalsIgnoreCase("content")
                     || key.equalsIgnoreCase("email_address")
+                    || key.equalsIgnoreCase("external_message")
                     || key.equalsIgnoreCase("gifs")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("link_previews")

@@ -39,6 +39,8 @@ public final class AutomationStepConfig {
         } else if (this.type == 2) {
             return visitor.visit((AutomationStepMessageConfig) this.value);
         } else if (this.type == 3) {
+            return visitor.visit((AutomationStepHandwrittenCardConfig) this.value);
+        } else if (this.type == 4) {
             return visitor.visit((AutomationStepBranchConfig) this.value);
         }
         throw new IllegalStateException("Failed to visit value. This should never happen.");
@@ -76,8 +78,12 @@ public final class AutomationStepConfig {
         return new AutomationStepConfig(value, 2);
     }
 
-    public static AutomationStepConfig of(AutomationStepBranchConfig value) {
+    public static AutomationStepConfig of(AutomationStepHandwrittenCardConfig value) {
         return new AutomationStepConfig(value, 3);
+    }
+
+    public static AutomationStepConfig of(AutomationStepBranchConfig value) {
+        return new AutomationStepConfig(value, 4);
     }
 
     public interface Visitor<T> {
@@ -86,6 +92,8 @@ public final class AutomationStepConfig {
         T visit(AutomationStepEmailConfig value);
 
         T visit(AutomationStepMessageConfig value);
+
+        T visit(AutomationStepHandwrittenCardConfig value);
 
         T visit(AutomationStepBranchConfig value);
     }
@@ -118,6 +126,10 @@ public final class AutomationStepConfig {
             }
             try {
                 return of(ObjectMappers.JSON_MAPPER.convertValue(value, AutomationStepMessageConfig.class));
+            } catch (RuntimeException e) {
+            }
+            try {
+                return of(ObjectMappers.JSON_MAPPER.convertValue(value, AutomationStepHandwrittenCardConfig.class));
             } catch (RuntimeException e) {
             }
             throw new JsonParseException(p, "Failed to deserialize");

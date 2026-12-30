@@ -159,42 +159,42 @@ public class AutomationsClient {
     }
 
     /**
-     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default.
+     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default. Publishing a draft with a <code>handwritten_card</code> step also requires <code>payment:manage</code>.
      */
     public Automation publish(String id) {
         return this.rawClient.publish(id).body();
     }
 
     /**
-     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default.
+     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default. Publishing a draft with a <code>handwritten_card</code> step also requires <code>payment:manage</code>.
      */
     public Automation publish(String id, RequestOptions requestOptions) {
         return this.rawClient.publish(id, requestOptions).body();
     }
 
     /**
-     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default.
+     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default. Publishing a draft with a <code>handwritten_card</code> step also requires <code>payment:manage</code>.
      */
     public Automation publish(String id, PublishAutomationsRequest request) {
         return this.rawClient.publish(id, request).body();
     }
 
     /**
-     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default.
+     * Publishes the draft version: new members start on it, and the automation becomes <code>active</code>. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their <code>key</code>. Every draft step's <code>issues</code> must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a <code>closed</code> or <code>stopped</code> automation <code>active</code> again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default. Publishing a draft with a <code>handwritten_card</code> step also requires <code>payment:manage</code>.
      */
     public Automation publish(String id, PublishAutomationsRequest request, RequestOptions requestOptions) {
         return this.rawClient.publish(id, request, requestOptions).body();
     }
 
     /**
-     * Enrolls members into an active automation at the first step of its published version. These are the members you name, or every member <code>GET /members</code> lists with the filters you pass, as they match now. A member already in the automation enrolls again. Enrolling runs in the background, so this returns the automation right away and <code>active_enrollments_count</code> grows as members enroll.
+     * Enrolls members into an active automation at the first step of its published version. These are the members you name, or every member <code>GET /members</code> lists with the filters you pass, as they match now. A member already in the automation enrolls again. Enrolling runs in the background, so this returns the automation right away and <code>active_enrollments_count</code> grows as members enroll. An automation with a <code>handwritten_card</code> step also requires <code>payment:manage</code>.
      */
     public Automation trigger(String id, TriggerAutomationsRequest request) {
         return this.rawClient.trigger(id, request).body();
     }
 
     /**
-     * Enrolls members into an active automation at the first step of its published version. These are the members you name, or every member <code>GET /members</code> lists with the filters you pass, as they match now. A member already in the automation enrolls again. Enrolling runs in the background, so this returns the automation right away and <code>active_enrollments_count</code> grows as members enroll.
+     * Enrolls members into an active automation at the first step of its published version. These are the members you name, or every member <code>GET /members</code> lists with the filters you pass, as they match now. A member already in the automation enrolls again. Enrolling runs in the background, so this returns the automation right away and <code>active_enrollments_count</code> grows as members enroll. An automation with a <code>handwritten_card</code> step also requires <code>payment:manage</code>.
      */
     public Automation trigger(String id, TriggerAutomationsRequest request, RequestOptions requestOptions) {
         return this.rawClient.trigger(id, request, requestOptions).body();

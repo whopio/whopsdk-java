@@ -50,7 +50,7 @@ public final class ChatMessage {
 
     private final List<Embed> embeds;
 
-    private final Optional<ExternalMessageEmail> externalMessage;
+    private final Optional<ExternalMessage> externalMessage;
 
     private final List<Gif> gifs;
 
@@ -97,7 +97,7 @@ public final class ChatMessage {
             Optional<String> deletedAt,
             boolean edited,
             List<Embed> embeds,
-            Optional<ExternalMessageEmail> externalMessage,
+            Optional<ExternalMessage> externalMessage,
             List<Gif> gifs,
             String id,
             List<MessageLinkPreview> linkPreviews,
@@ -242,7 +242,7 @@ public final class ChatMessage {
      * @return The message outside chat that this message was sent or received as. <code>object</code> says which kind it is, such as <code>email_message</code>. For an email, the first file in <code>attachments</code> named <code>email.html</code> holds the email's HTML body. The email's own attachments are also in <code>attachments</code>. <code>null</code> for a message that exists only in chat, or a deleted message.
      */
     @JsonIgnore
-    public Optional<ExternalMessageEmail> getExternalMessage() {
+    public Optional<ExternalMessage> getExternalMessage() {
         if (externalMessage == null) {
             return Optional.empty();
         }
@@ -401,7 +401,7 @@ public final class ChatMessage {
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("external_message")
-    private Optional<ExternalMessageEmail> _getExternalMessage() {
+    private Optional<ExternalMessage> _getExternalMessage() {
         return externalMessage;
     }
 
@@ -645,11 +645,11 @@ public final class ChatMessage {
         /**
          * <p>The message outside chat that this message was sent or received as. <code>object</code> says which kind it is, such as <code>email_message</code>. For an email, the first file in <code>attachments</code> named <code>email.html</code> holds the email's HTML body. The email's own attachments are also in <code>attachments</code>. <code>null</code> for a message that exists only in chat, or a deleted message.</p>
          */
-        _FinalStage externalMessage(Optional<ExternalMessageEmail> externalMessage);
+        _FinalStage externalMessage(Optional<ExternalMessage> externalMessage);
 
-        _FinalStage externalMessage(ExternalMessageEmail externalMessage);
+        _FinalStage externalMessage(ExternalMessage externalMessage);
 
-        _FinalStage externalMessage(Nullable<ExternalMessageEmail> externalMessage);
+        _FinalStage externalMessage(Nullable<ExternalMessage> externalMessage);
 
         _FinalStage gifs(List<Gif> gifs);
 
@@ -774,7 +774,7 @@ public final class ChatMessage {
 
         private List<Gif> gifs = new ArrayList<>();
 
-        private Optional<ExternalMessageEmail> externalMessage = Optional.empty();
+        private Optional<ExternalMessage> externalMessage = Optional.empty();
 
         private List<Embed> embeds = new ArrayList<>();
 
@@ -1207,7 +1207,7 @@ public final class ChatMessage {
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage externalMessage(Nullable<ExternalMessageEmail> externalMessage) {
+        public _FinalStage externalMessage(Nullable<ExternalMessage> externalMessage) {
             if (externalMessage.isNull()) {
                 this.externalMessage = null;
             } else if (externalMessage.isEmpty()) {
@@ -1223,7 +1223,7 @@ public final class ChatMessage {
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage externalMessage(ExternalMessageEmail externalMessage) {
+        public _FinalStage externalMessage(ExternalMessage externalMessage) {
             this.externalMessage = Optional.ofNullable(externalMessage);
             return this;
         }
@@ -1233,7 +1233,7 @@ public final class ChatMessage {
          */
         @java.lang.Override
         @JsonSetter(value = "external_message", nulls = Nulls.SKIP)
-        public _FinalStage externalMessage(Optional<ExternalMessageEmail> externalMessage) {
+        public _FinalStage externalMessage(Optional<ExternalMessage> externalMessage) {
             this.externalMessage = externalMessage;
             return this;
         }
