@@ -41,6 +41,8 @@ public final class ListCardTransactionsRequest {
 
     private final Optional<String> createdBefore;
 
+    private final Optional<String> merchantExternalId;
+
     private final Optional<ListCardTransactionsRequestOrder> order;
 
     private final Optional<ListCardTransactionsRequestDirection> direction;
@@ -64,6 +66,7 @@ public final class ListCardTransactionsRequest {
             Optional<ListCardTransactionsRequestStatus> status,
             Optional<String> createdAfter,
             Optional<String> createdBefore,
+            Optional<String> merchantExternalId,
             Optional<ListCardTransactionsRequestOrder> order,
             Optional<ListCardTransactionsRequestDirection> direction,
             Optional<Integer> first,
@@ -79,6 +82,7 @@ public final class ListCardTransactionsRequest {
         this.status = status;
         this.createdAfter = createdAfter;
         this.createdBefore = createdBefore;
+        this.merchantExternalId = merchantExternalId;
         this.order = order;
         this.direction = direction;
         this.first = first;
@@ -153,6 +157,14 @@ public final class ListCardTransactionsRequest {
     }
 
     /**
+     * @return Return only transactions at this merchant, matched on the transaction's <code>merchant_external_id</code>. Requires <code>created_after</code> and <code>created_before</code>, no more than 92 days apart.
+     */
+    @JsonProperty("merchant_external_id")
+    public Optional<String> getMerchantExternalId() {
+        return merchantExternalId;
+    }
+
+    /**
      * @return The field to sort by. Defaults to <code>created_at</code>.
      */
     @JsonProperty("order")
@@ -220,6 +232,7 @@ public final class ListCardTransactionsRequest {
                 && status.equals(other.status)
                 && createdAfter.equals(other.createdAfter)
                 && createdBefore.equals(other.createdBefore)
+                && merchantExternalId.equals(other.merchantExternalId)
                 && order.equals(other.order)
                 && direction.equals(other.direction)
                 && first.equals(other.first)
@@ -239,6 +252,7 @@ public final class ListCardTransactionsRequest {
                 this.status,
                 this.createdAfter,
                 this.createdBefore,
+                this.merchantExternalId,
                 this.order,
                 this.direction,
                 this.first,
@@ -274,6 +288,8 @@ public final class ListCardTransactionsRequest {
 
         private Optional<String> createdBefore = Optional.empty();
 
+        private Optional<String> merchantExternalId = Optional.empty();
+
         private Optional<ListCardTransactionsRequestOrder> order = Optional.empty();
 
         private Optional<ListCardTransactionsRequestDirection> direction = Optional.empty();
@@ -299,6 +315,7 @@ public final class ListCardTransactionsRequest {
             status(other.getStatus());
             createdAfter(other.getCreatedAfter());
             createdBefore(other.getCreatedBefore());
+            merchantExternalId(other.getMerchantExternalId());
             order(other.getOrder());
             direction(other.getDirection());
             first(other.getFirst());
@@ -436,6 +453,20 @@ public final class ListCardTransactionsRequest {
         }
 
         /**
+         * <p>Return only transactions at this merchant, matched on the transaction's <code>merchant_external_id</code>. Requires <code>created_after</code> and <code>created_before</code>, no more than 92 days apart.</p>
+         */
+        @JsonSetter(value = "merchant_external_id", nulls = Nulls.SKIP)
+        public Builder merchantExternalId(Optional<String> merchantExternalId) {
+            this.merchantExternalId = merchantExternalId;
+            return this;
+        }
+
+        public Builder merchantExternalId(String merchantExternalId) {
+            this.merchantExternalId = Optional.ofNullable(merchantExternalId);
+            return this;
+        }
+
+        /**
          * <p>The field to sort by. Defaults to <code>created_at</code>.</p>
          */
         @JsonSetter(value = "order", nulls = Nulls.SKIP)
@@ -529,6 +560,7 @@ public final class ListCardTransactionsRequest {
                     status,
                     createdAfter,
                     createdBefore,
+                    merchantExternalId,
                     order,
                     direction,
                     first,
@@ -548,6 +580,7 @@ public final class ListCardTransactionsRequest {
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("created_after")
                     || key.equalsIgnoreCase("created_before")
+                    || key.equalsIgnoreCase("merchant_external_id")
                     || key.equalsIgnoreCase("order")
                     || key.equalsIgnoreCase("direction")
                     || key.equalsIgnoreCase("first")

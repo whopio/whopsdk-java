@@ -15,7 +15,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
-import com.whop.api.types.CardTransaction;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
@@ -32,7 +31,7 @@ public final class PostCardTransactionReversedPayload {
 
     private final Optional<String> apiVersionDate;
 
-    private final CardTransaction data;
+    private final PostCardTransactionReversedPayloadData data;
 
     private final String id;
 
@@ -48,7 +47,7 @@ public final class PostCardTransactionReversedPayload {
             Optional<String> accountId,
             PostCardTransactionReversedPayloadApiVersion apiVersion,
             Optional<String> apiVersionDate,
-            CardTransaction data,
+            PostCardTransactionReversedPayloadData data,
             String id,
             Optional<Map<String, Object>> previousAttributes,
             OffsetDateTime timestamp,
@@ -96,7 +95,7 @@ public final class PostCardTransactionReversedPayload {
     }
 
     @JsonProperty("data")
-    public CardTransaction getData() {
+    public PostCardTransactionReversedPayloadData getData() {
         return data;
     }
 
@@ -199,7 +198,7 @@ public final class PostCardTransactionReversedPayload {
     }
 
     public interface DataStage {
-        IdStage data(@NotNull CardTransaction data);
+        IdStage data(@NotNull PostCardTransactionReversedPayloadData data);
     }
 
     public interface IdStage {
@@ -261,7 +260,7 @@ public final class PostCardTransactionReversedPayload {
             implements ApiVersionStage, DataStage, IdStage, TimestampStage, TypeStage, _FinalStage {
         private PostCardTransactionReversedPayloadApiVersion apiVersion;
 
-        private CardTransaction data;
+        private PostCardTransactionReversedPayloadData data;
 
         private String id;
 
@@ -305,7 +304,7 @@ public final class PostCardTransactionReversedPayload {
 
         @java.lang.Override
         @JsonSetter("data")
-        public IdStage data(@NotNull CardTransaction data) {
+        public IdStage data(@NotNull PostCardTransactionReversedPayloadData data) {
             this.data = Objects.requireNonNull(data, "data must not be null");
             return this;
         }

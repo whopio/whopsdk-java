@@ -88,6 +88,13 @@ public class RawCardTransactionsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "created_before", request.getCreatedBefore().get(), false);
         }
+        if (request.getMerchantExternalId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl,
+                    "merchant_external_id",
+                    request.getMerchantExternalId().get(),
+                    false);
+        }
         if (request.getOrder().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "order", request.getOrder().get(), false);

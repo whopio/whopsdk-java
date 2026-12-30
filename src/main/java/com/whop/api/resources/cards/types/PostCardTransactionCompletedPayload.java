@@ -15,7 +15,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.Nullable;
 import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
-import com.whop.api.types.CardTransaction;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
@@ -32,7 +31,7 @@ public final class PostCardTransactionCompletedPayload {
 
     private final Optional<String> apiVersionDate;
 
-    private final CardTransaction data;
+    private final PostCardTransactionCompletedPayloadData data;
 
     private final String id;
 
@@ -48,7 +47,7 @@ public final class PostCardTransactionCompletedPayload {
             Optional<String> accountId,
             PostCardTransactionCompletedPayloadApiVersion apiVersion,
             Optional<String> apiVersionDate,
-            CardTransaction data,
+            PostCardTransactionCompletedPayloadData data,
             String id,
             Optional<Map<String, Object>> previousAttributes,
             OffsetDateTime timestamp,
@@ -96,7 +95,7 @@ public final class PostCardTransactionCompletedPayload {
     }
 
     @JsonProperty("data")
-    public CardTransaction getData() {
+    public PostCardTransactionCompletedPayloadData getData() {
         return data;
     }
 
@@ -199,7 +198,7 @@ public final class PostCardTransactionCompletedPayload {
     }
 
     public interface DataStage {
-        IdStage data(@NotNull CardTransaction data);
+        IdStage data(@NotNull PostCardTransactionCompletedPayloadData data);
     }
 
     public interface IdStage {
@@ -261,7 +260,7 @@ public final class PostCardTransactionCompletedPayload {
             implements ApiVersionStage, DataStage, IdStage, TimestampStage, TypeStage, _FinalStage {
         private PostCardTransactionCompletedPayloadApiVersion apiVersion;
 
-        private CardTransaction data;
+        private PostCardTransactionCompletedPayloadData data;
 
         private String id;
 
@@ -305,7 +304,7 @@ public final class PostCardTransactionCompletedPayload {
 
         @java.lang.Override
         @JsonSetter("data")
-        public IdStage data(@NotNull CardTransaction data) {
+        public IdStage data(@NotNull PostCardTransactionCompletedPayloadData data) {
             this.data = Objects.requireNonNull(data, "data must not be null");
             return this;
         }

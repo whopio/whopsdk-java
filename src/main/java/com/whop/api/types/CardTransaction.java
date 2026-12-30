@@ -24,7 +24,15 @@ import org.jetbrains.annotations.NotNull;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = CardTransaction.Builder.class)
 public final class CardTransaction {
+    private final Optional<CardTransactionAuthorizationMethod> authorizationMethod;
+
+    private final Optional<Money> authorizedAmount;
+
     private final String cardId;
+
+    private final Optional<String> cardLast4;
+
+    private final Optional<String> cardName;
 
     private final Optional<String> cardholderId;
 
@@ -48,11 +56,19 @@ public final class CardTransaction {
 
     private final Optional<String> merchantCategoryCode;
 
+    private final Optional<String> merchantCity;
+
+    private final Optional<String> merchantCountry;
+
+    private final Optional<String> merchantExternalId;
+
     private final Optional<String> merchantIconUrl;
 
     private final Optional<String> merchantName;
 
     private final Optional<String> postedAt;
+
+    private final Optional<String> statementDescriptor;
 
     private final CardTransactionStatus status;
 
@@ -60,10 +76,16 @@ public final class CardTransaction {
 
     private final Optional<Double> usdAmount;
 
+    private final Optional<String> walletName;
+
     private final Map<String, Object> additionalProperties;
 
     private CardTransaction(
+            Optional<CardTransactionAuthorizationMethod> authorizationMethod,
+            Optional<Money> authorizedAmount,
             String cardId,
+            Optional<String> cardLast4,
+            Optional<String> cardName,
             Optional<String> cardholderId,
             Optional<Double> cashbackUsdAmount,
             String createdAt,
@@ -75,14 +97,23 @@ public final class CardTransaction {
             Optional<Double> localAmount,
             Optional<String> merchantCategory,
             Optional<String> merchantCategoryCode,
+            Optional<String> merchantCity,
+            Optional<String> merchantCountry,
+            Optional<String> merchantExternalId,
             Optional<String> merchantIconUrl,
             Optional<String> merchantName,
             Optional<String> postedAt,
+            Optional<String> statementDescriptor,
             CardTransactionStatus status,
             CardTransactionTransactionType transactionType,
             Optional<Double> usdAmount,
+            Optional<String> walletName,
             Map<String, Object> additionalProperties) {
+        this.authorizationMethod = authorizationMethod;
+        this.authorizedAmount = authorizedAmount;
         this.cardId = cardId;
+        this.cardLast4 = cardLast4;
+        this.cardName = cardName;
         this.cardholderId = cardholderId;
         this.cashbackUsdAmount = cashbackUsdAmount;
         this.createdAt = createdAt;
@@ -94,13 +125,40 @@ public final class CardTransaction {
         this.localAmount = localAmount;
         this.merchantCategory = merchantCategory;
         this.merchantCategoryCode = merchantCategoryCode;
+        this.merchantCity = merchantCity;
+        this.merchantCountry = merchantCountry;
+        this.merchantExternalId = merchantExternalId;
         this.merchantIconUrl = merchantIconUrl;
         this.merchantName = merchantName;
         this.postedAt = postedAt;
+        this.statementDescriptor = statementDescriptor;
         this.status = status;
         this.transactionType = transactionType;
         this.usdAmount = usdAmount;
+        this.walletName = walletName;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return How the card was used. <code>presentment</code> is a normal purchase at a staffed terminal. <code>ecommerce</code> is online and <code>moto</code> is by mail or phone. Null for other methods.
+     */
+    @JsonIgnore
+    public Optional<CardTransactionAuthorizationMethod> getAuthorizationMethod() {
+        if (authorizationMethod == null) {
+            return Optional.empty();
+        }
+        return authorizationMethod;
+    }
+
+    /**
+     * @return Amount the card network authorized, in USD. It can differ from <code>usd_amount</code>, which is the amount that settled. Null when the network sent no authorized amount.
+     */
+    @JsonIgnore
+    public Optional<Money> getAuthorizedAmount() {
+        if (authorizedAmount == null) {
+            return Optional.empty();
+        }
+        return authorizedAmount;
     }
 
     /**
@@ -109,6 +167,28 @@ public final class CardTransaction {
     @JsonProperty("card_id")
     public String getCardId() {
         return cardId;
+    }
+
+    /**
+     * @return Last four digits of the card this transaction was charged to.
+     */
+    @JsonIgnore
+    public Optional<String> getCardLast4() {
+        if (cardLast4 == null) {
+            return Optional.empty();
+        }
+        return cardLast4;
+    }
+
+    /**
+     * @return Name of the card this transaction was charged to. Null when the card has no name.
+     */
+    @JsonIgnore
+    public Optional<String> getCardName() {
+        if (cardName == null) {
+            return Optional.empty();
+        }
+        return cardName;
     }
 
     /**
@@ -224,6 +304,39 @@ public final class CardTransaction {
     }
 
     /**
+     * @return City of the merchant as the card network reported it. Null when the network sent a phone number, website or email address in its place.
+     */
+    @JsonIgnore
+    public Optional<String> getMerchantCity() {
+        if (merchantCity == null) {
+            return Optional.empty();
+        }
+        return merchantCity;
+    }
+
+    /**
+     * @return Country of the merchant, as an ISO 3166-1 alpha-2 code. Null when the card network sent no valid country.
+     */
+    @JsonIgnore
+    public Optional<String> getMerchantCountry() {
+        if (merchantCountry == null) {
+            return Optional.empty();
+        }
+        return merchantCountry;
+    }
+
+    /**
+     * @return The card issuer's identifier for the merchant. It is the same for every transaction at that merchant. Null when the card issuer sent none.
+     */
+    @JsonIgnore
+    public Optional<String> getMerchantExternalId() {
+        if (merchantExternalId == null) {
+            return Optional.empty();
+        }
+        return merchantExternalId;
+    }
+
+    /**
      * @return URL of the enriched merchant logo. Null when no logo was matched.
      */
     @JsonIgnore
@@ -257,6 +370,17 @@ public final class CardTransaction {
     }
 
     /**
+     * @return Merchant name exactly as the card network reported it, before enrichment. Bank statements usually show this text.
+     */
+    @JsonIgnore
+    public Optional<String> getStatementDescriptor() {
+        if (statementDescriptor == null) {
+            return Optional.empty();
+        }
+        return statementDescriptor;
+    }
+
+    /**
      * @return Current status of the transaction.
      */
     @JsonProperty("status")
@@ -281,6 +405,41 @@ public final class CardTransaction {
             return Optional.empty();
         }
         return usdAmount;
+    }
+
+    /**
+     * @return Digital wallet used for the purchase, as the card network reported it. Null when the network reported no wallet.
+     */
+    @JsonIgnore
+    public Optional<String> getWalletName() {
+        if (walletName == null) {
+            return Optional.empty();
+        }
+        return walletName;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("authorization_method")
+    private Optional<CardTransactionAuthorizationMethod> _getAuthorizationMethod() {
+        return authorizationMethod;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("authorized_amount")
+    private Optional<Money> _getAuthorizedAmount() {
+        return authorizedAmount;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("card_last4")
+    private Optional<String> _getCardLast4() {
+        return cardLast4;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("card_name")
+    private Optional<String> _getCardName() {
+        return cardName;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -332,6 +491,24 @@ public final class CardTransaction {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("merchant_city")
+    private Optional<String> _getMerchantCity() {
+        return merchantCity;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("merchant_country")
+    private Optional<String> _getMerchantCountry() {
+        return merchantCountry;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("merchant_external_id")
+    private Optional<String> _getMerchantExternalId() {
+        return merchantExternalId;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("merchant_icon_url")
     private Optional<String> _getMerchantIconUrl() {
         return merchantIconUrl;
@@ -350,9 +527,21 @@ public final class CardTransaction {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("statement_descriptor")
+    private Optional<String> _getStatementDescriptor() {
+        return statementDescriptor;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("usd_amount")
     private Optional<Double> _getUsdAmount() {
         return usdAmount;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("wallet_name")
+    private Optional<String> _getWalletName() {
+        return walletName;
     }
 
     @java.lang.Override
@@ -367,7 +556,11 @@ public final class CardTransaction {
     }
 
     private boolean equalTo(CardTransaction other) {
-        return cardId.equals(other.cardId)
+        return authorizationMethod.equals(other.authorizationMethod)
+                && authorizedAmount.equals(other.authorizedAmount)
+                && cardId.equals(other.cardId)
+                && cardLast4.equals(other.cardLast4)
+                && cardName.equals(other.cardName)
                 && cardholderId.equals(other.cardholderId)
                 && cashbackUsdAmount.equals(other.cashbackUsdAmount)
                 && createdAt.equals(other.createdAt)
@@ -379,18 +572,27 @@ public final class CardTransaction {
                 && localAmount.equals(other.localAmount)
                 && merchantCategory.equals(other.merchantCategory)
                 && merchantCategoryCode.equals(other.merchantCategoryCode)
+                && merchantCity.equals(other.merchantCity)
+                && merchantCountry.equals(other.merchantCountry)
+                && merchantExternalId.equals(other.merchantExternalId)
                 && merchantIconUrl.equals(other.merchantIconUrl)
                 && merchantName.equals(other.merchantName)
                 && postedAt.equals(other.postedAt)
+                && statementDescriptor.equals(other.statementDescriptor)
                 && status.equals(other.status)
                 && transactionType.equals(other.transactionType)
-                && usdAmount.equals(other.usdAmount);
+                && usdAmount.equals(other.usdAmount)
+                && walletName.equals(other.walletName);
     }
 
     @java.lang.Override
     public int hashCode() {
         return Objects.hash(
+                this.authorizationMethod,
+                this.authorizedAmount,
                 this.cardId,
+                this.cardLast4,
+                this.cardName,
                 this.cardholderId,
                 this.cashbackUsdAmount,
                 this.createdAt,
@@ -402,12 +604,17 @@ public final class CardTransaction {
                 this.localAmount,
                 this.merchantCategory,
                 this.merchantCategoryCode,
+                this.merchantCity,
+                this.merchantCountry,
+                this.merchantExternalId,
                 this.merchantIconUrl,
                 this.merchantName,
                 this.postedAt,
+                this.statementDescriptor,
                 this.status,
                 this.transactionType,
-                this.usdAmount);
+                this.usdAmount,
+                this.walletName);
     }
 
     @java.lang.Override
@@ -469,6 +676,42 @@ public final class CardTransaction {
         _FinalStage additionalProperty(String key, Object value);
 
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+        /**
+         * <p>How the card was used. <code>presentment</code> is a normal purchase at a staffed terminal. <code>ecommerce</code> is online and <code>moto</code> is by mail or phone. Null for other methods.</p>
+         */
+        _FinalStage authorizationMethod(Optional<CardTransactionAuthorizationMethod> authorizationMethod);
+
+        _FinalStage authorizationMethod(CardTransactionAuthorizationMethod authorizationMethod);
+
+        _FinalStage authorizationMethod(Nullable<CardTransactionAuthorizationMethod> authorizationMethod);
+
+        /**
+         * <p>Amount the card network authorized, in USD. It can differ from <code>usd_amount</code>, which is the amount that settled. Null when the network sent no authorized amount.</p>
+         */
+        _FinalStage authorizedAmount(Optional<Money> authorizedAmount);
+
+        _FinalStage authorizedAmount(Money authorizedAmount);
+
+        _FinalStage authorizedAmount(Nullable<Money> authorizedAmount);
+
+        /**
+         * <p>Last four digits of the card this transaction was charged to.</p>
+         */
+        _FinalStage cardLast4(Optional<String> cardLast4);
+
+        _FinalStage cardLast4(String cardLast4);
+
+        _FinalStage cardLast4(Nullable<String> cardLast4);
+
+        /**
+         * <p>Name of the card this transaction was charged to. Null when the card has no name.</p>
+         */
+        _FinalStage cardName(Optional<String> cardName);
+
+        _FinalStage cardName(String cardName);
+
+        _FinalStage cardName(Nullable<String> cardName);
 
         /**
          * <p>The user the card is assigned to, prefixed <code>user_</code>. Null when the card has no assigned cardholder.</p>
@@ -543,6 +786,33 @@ public final class CardTransaction {
         _FinalStage merchantCategoryCode(Nullable<String> merchantCategoryCode);
 
         /**
+         * <p>City of the merchant as the card network reported it. Null when the network sent a phone number, website or email address in its place.</p>
+         */
+        _FinalStage merchantCity(Optional<String> merchantCity);
+
+        _FinalStage merchantCity(String merchantCity);
+
+        _FinalStage merchantCity(Nullable<String> merchantCity);
+
+        /**
+         * <p>Country of the merchant, as an ISO 3166-1 alpha-2 code. Null when the card network sent no valid country.</p>
+         */
+        _FinalStage merchantCountry(Optional<String> merchantCountry);
+
+        _FinalStage merchantCountry(String merchantCountry);
+
+        _FinalStage merchantCountry(Nullable<String> merchantCountry);
+
+        /**
+         * <p>The card issuer's identifier for the merchant. It is the same for every transaction at that merchant. Null when the card issuer sent none.</p>
+         */
+        _FinalStage merchantExternalId(Optional<String> merchantExternalId);
+
+        _FinalStage merchantExternalId(String merchantExternalId);
+
+        _FinalStage merchantExternalId(Nullable<String> merchantExternalId);
+
+        /**
          * <p>URL of the enriched merchant logo. Null when no logo was matched.</p>
          */
         _FinalStage merchantIconUrl(Optional<String> merchantIconUrl);
@@ -570,6 +840,15 @@ public final class CardTransaction {
         _FinalStage postedAt(Nullable<String> postedAt);
 
         /**
+         * <p>Merchant name exactly as the card network reported it, before enrichment. Bank statements usually show this text.</p>
+         */
+        _FinalStage statementDescriptor(Optional<String> statementDescriptor);
+
+        _FinalStage statementDescriptor(String statementDescriptor);
+
+        _FinalStage statementDescriptor(Nullable<String> statementDescriptor);
+
+        /**
          * <p>Amount charged in USD. Negative when the merchant refunded the card.</p>
          */
         _FinalStage usdAmount(Optional<Double> usdAmount);
@@ -577,6 +856,15 @@ public final class CardTransaction {
         _FinalStage usdAmount(Double usdAmount);
 
         _FinalStage usdAmount(Nullable<Double> usdAmount);
+
+        /**
+         * <p>Digital wallet used for the purchase, as the card network reported it. Null when the network reported no wallet.</p>
+         */
+        _FinalStage walletName(Optional<String> walletName);
+
+        _FinalStage walletName(String walletName);
+
+        _FinalStage walletName(Nullable<String> walletName);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -600,13 +888,23 @@ public final class CardTransaction {
 
         private CardTransactionTransactionType transactionType;
 
+        private Optional<String> walletName = Optional.empty();
+
         private Optional<Double> usdAmount = Optional.empty();
+
+        private Optional<String> statementDescriptor = Optional.empty();
 
         private Optional<String> postedAt = Optional.empty();
 
         private Optional<String> merchantName = Optional.empty();
 
         private Optional<String> merchantIconUrl = Optional.empty();
+
+        private Optional<String> merchantExternalId = Optional.empty();
+
+        private Optional<String> merchantCountry = Optional.empty();
+
+        private Optional<String> merchantCity = Optional.empty();
 
         private Optional<String> merchantCategoryCode = Optional.empty();
 
@@ -624,13 +922,25 @@ public final class CardTransaction {
 
         private Optional<String> cardholderId = Optional.empty();
 
+        private Optional<String> cardName = Optional.empty();
+
+        private Optional<String> cardLast4 = Optional.empty();
+
+        private Optional<Money> authorizedAmount = Optional.empty();
+
+        private Optional<CardTransactionAuthorizationMethod> authorizationMethod = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         @java.lang.Override
         public Builder from(CardTransaction other) {
+            authorizationMethod(other.getAuthorizationMethod());
+            authorizedAmount(other.getAuthorizedAmount());
             cardId(other.getCardId());
+            cardLast4(other.getCardLast4());
+            cardName(other.getCardName());
             cardholderId(other.getCardholderId());
             cashbackUsdAmount(other.getCashbackUsdAmount());
             createdAt(other.getCreatedAt());
@@ -642,12 +952,17 @@ public final class CardTransaction {
             localAmount(other.getLocalAmount());
             merchantCategory(other.getMerchantCategory());
             merchantCategoryCode(other.getMerchantCategoryCode());
+            merchantCity(other.getMerchantCity());
+            merchantCountry(other.getMerchantCountry());
+            merchantExternalId(other.getMerchantExternalId());
             merchantIconUrl(other.getMerchantIconUrl());
             merchantName(other.getMerchantName());
             postedAt(other.getPostedAt());
+            statementDescriptor(other.getStatementDescriptor());
             status(other.getStatus());
             transactionType(other.getTransactionType());
             usdAmount(other.getUsdAmount());
+            walletName(other.getWalletName());
             return this;
         }
 
@@ -718,6 +1033,42 @@ public final class CardTransaction {
         }
 
         /**
+         * <p>Digital wallet used for the purchase, as the card network reported it. Null when the network reported no wallet.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage walletName(Nullable<String> walletName) {
+            if (walletName.isNull()) {
+                this.walletName = null;
+            } else if (walletName.isEmpty()) {
+                this.walletName = Optional.empty();
+            } else {
+                this.walletName = Optional.of(walletName.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Digital wallet used for the purchase, as the card network reported it. Null when the network reported no wallet.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage walletName(String walletName) {
+            this.walletName = Optional.ofNullable(walletName);
+            return this;
+        }
+
+        /**
+         * <p>Digital wallet used for the purchase, as the card network reported it. Null when the network reported no wallet.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "wallet_name", nulls = Nulls.SKIP)
+        public _FinalStage walletName(Optional<String> walletName) {
+            this.walletName = walletName;
+            return this;
+        }
+
+        /**
          * <p>Amount charged in USD. Negative when the merchant refunded the card.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -750,6 +1101,42 @@ public final class CardTransaction {
         @JsonSetter(value = "usd_amount", nulls = Nulls.SKIP)
         public _FinalStage usdAmount(Optional<Double> usdAmount) {
             this.usdAmount = usdAmount;
+            return this;
+        }
+
+        /**
+         * <p>Merchant name exactly as the card network reported it, before enrichment. Bank statements usually show this text.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage statementDescriptor(Nullable<String> statementDescriptor) {
+            if (statementDescriptor.isNull()) {
+                this.statementDescriptor = null;
+            } else if (statementDescriptor.isEmpty()) {
+                this.statementDescriptor = Optional.empty();
+            } else {
+                this.statementDescriptor = Optional.of(statementDescriptor.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Merchant name exactly as the card network reported it, before enrichment. Bank statements usually show this text.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage statementDescriptor(String statementDescriptor) {
+            this.statementDescriptor = Optional.ofNullable(statementDescriptor);
+            return this;
+        }
+
+        /**
+         * <p>Merchant name exactly as the card network reported it, before enrichment. Bank statements usually show this text.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "statement_descriptor", nulls = Nulls.SKIP)
+        public _FinalStage statementDescriptor(Optional<String> statementDescriptor) {
+            this.statementDescriptor = statementDescriptor;
             return this;
         }
 
@@ -858,6 +1245,114 @@ public final class CardTransaction {
         @JsonSetter(value = "merchant_icon_url", nulls = Nulls.SKIP)
         public _FinalStage merchantIconUrl(Optional<String> merchantIconUrl) {
             this.merchantIconUrl = merchantIconUrl;
+            return this;
+        }
+
+        /**
+         * <p>The card issuer's identifier for the merchant. It is the same for every transaction at that merchant. Null when the card issuer sent none.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage merchantExternalId(Nullable<String> merchantExternalId) {
+            if (merchantExternalId.isNull()) {
+                this.merchantExternalId = null;
+            } else if (merchantExternalId.isEmpty()) {
+                this.merchantExternalId = Optional.empty();
+            } else {
+                this.merchantExternalId = Optional.of(merchantExternalId.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>The card issuer's identifier for the merchant. It is the same for every transaction at that merchant. Null when the card issuer sent none.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage merchantExternalId(String merchantExternalId) {
+            this.merchantExternalId = Optional.ofNullable(merchantExternalId);
+            return this;
+        }
+
+        /**
+         * <p>The card issuer's identifier for the merchant. It is the same for every transaction at that merchant. Null when the card issuer sent none.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "merchant_external_id", nulls = Nulls.SKIP)
+        public _FinalStage merchantExternalId(Optional<String> merchantExternalId) {
+            this.merchantExternalId = merchantExternalId;
+            return this;
+        }
+
+        /**
+         * <p>Country of the merchant, as an ISO 3166-1 alpha-2 code. Null when the card network sent no valid country.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage merchantCountry(Nullable<String> merchantCountry) {
+            if (merchantCountry.isNull()) {
+                this.merchantCountry = null;
+            } else if (merchantCountry.isEmpty()) {
+                this.merchantCountry = Optional.empty();
+            } else {
+                this.merchantCountry = Optional.of(merchantCountry.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Country of the merchant, as an ISO 3166-1 alpha-2 code. Null when the card network sent no valid country.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage merchantCountry(String merchantCountry) {
+            this.merchantCountry = Optional.ofNullable(merchantCountry);
+            return this;
+        }
+
+        /**
+         * <p>Country of the merchant, as an ISO 3166-1 alpha-2 code. Null when the card network sent no valid country.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "merchant_country", nulls = Nulls.SKIP)
+        public _FinalStage merchantCountry(Optional<String> merchantCountry) {
+            this.merchantCountry = merchantCountry;
+            return this;
+        }
+
+        /**
+         * <p>City of the merchant as the card network reported it. Null when the network sent a phone number, website or email address in its place.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage merchantCity(Nullable<String> merchantCity) {
+            if (merchantCity.isNull()) {
+                this.merchantCity = null;
+            } else if (merchantCity.isEmpty()) {
+                this.merchantCity = Optional.empty();
+            } else {
+                this.merchantCity = Optional.of(merchantCity.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>City of the merchant as the card network reported it. Null when the network sent a phone number, website or email address in its place.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage merchantCity(String merchantCity) {
+            this.merchantCity = Optional.ofNullable(merchantCity);
+            return this;
+        }
+
+        /**
+         * <p>City of the merchant as the card network reported it. Null when the network sent a phone number, website or email address in its place.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "merchant_city", nulls = Nulls.SKIP)
+        public _FinalStage merchantCity(Optional<String> merchantCity) {
+            this.merchantCity = merchantCity;
             return this;
         }
 
@@ -1149,10 +1644,158 @@ public final class CardTransaction {
             return this;
         }
 
+        /**
+         * <p>Name of the card this transaction was charged to. Null when the card has no name.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cardName(Nullable<String> cardName) {
+            if (cardName.isNull()) {
+                this.cardName = null;
+            } else if (cardName.isEmpty()) {
+                this.cardName = Optional.empty();
+            } else {
+                this.cardName = Optional.of(cardName.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Name of the card this transaction was charged to. Null when the card has no name.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cardName(String cardName) {
+            this.cardName = Optional.ofNullable(cardName);
+            return this;
+        }
+
+        /**
+         * <p>Name of the card this transaction was charged to. Null when the card has no name.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "card_name", nulls = Nulls.SKIP)
+        public _FinalStage cardName(Optional<String> cardName) {
+            this.cardName = cardName;
+            return this;
+        }
+
+        /**
+         * <p>Last four digits of the card this transaction was charged to.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cardLast4(Nullable<String> cardLast4) {
+            if (cardLast4.isNull()) {
+                this.cardLast4 = null;
+            } else if (cardLast4.isEmpty()) {
+                this.cardLast4 = Optional.empty();
+            } else {
+                this.cardLast4 = Optional.of(cardLast4.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Last four digits of the card this transaction was charged to.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage cardLast4(String cardLast4) {
+            this.cardLast4 = Optional.ofNullable(cardLast4);
+            return this;
+        }
+
+        /**
+         * <p>Last four digits of the card this transaction was charged to.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "card_last4", nulls = Nulls.SKIP)
+        public _FinalStage cardLast4(Optional<String> cardLast4) {
+            this.cardLast4 = cardLast4;
+            return this;
+        }
+
+        /**
+         * <p>Amount the card network authorized, in USD. It can differ from <code>usd_amount</code>, which is the amount that settled. Null when the network sent no authorized amount.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage authorizedAmount(Nullable<Money> authorizedAmount) {
+            if (authorizedAmount.isNull()) {
+                this.authorizedAmount = null;
+            } else if (authorizedAmount.isEmpty()) {
+                this.authorizedAmount = Optional.empty();
+            } else {
+                this.authorizedAmount = Optional.of(authorizedAmount.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Amount the card network authorized, in USD. It can differ from <code>usd_amount</code>, which is the amount that settled. Null when the network sent no authorized amount.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage authorizedAmount(Money authorizedAmount) {
+            this.authorizedAmount = Optional.ofNullable(authorizedAmount);
+            return this;
+        }
+
+        /**
+         * <p>Amount the card network authorized, in USD. It can differ from <code>usd_amount</code>, which is the amount that settled. Null when the network sent no authorized amount.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "authorized_amount", nulls = Nulls.SKIP)
+        public _FinalStage authorizedAmount(Optional<Money> authorizedAmount) {
+            this.authorizedAmount = authorizedAmount;
+            return this;
+        }
+
+        /**
+         * <p>How the card was used. <code>presentment</code> is a normal purchase at a staffed terminal. <code>ecommerce</code> is online and <code>moto</code> is by mail or phone. Null for other methods.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage authorizationMethod(Nullable<CardTransactionAuthorizationMethod> authorizationMethod) {
+            if (authorizationMethod.isNull()) {
+                this.authorizationMethod = null;
+            } else if (authorizationMethod.isEmpty()) {
+                this.authorizationMethod = Optional.empty();
+            } else {
+                this.authorizationMethod = Optional.of(authorizationMethod.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>How the card was used. <code>presentment</code> is a normal purchase at a staffed terminal. <code>ecommerce</code> is online and <code>moto</code> is by mail or phone. Null for other methods.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage authorizationMethod(CardTransactionAuthorizationMethod authorizationMethod) {
+            this.authorizationMethod = Optional.ofNullable(authorizationMethod);
+            return this;
+        }
+
+        /**
+         * <p>How the card was used. <code>presentment</code> is a normal purchase at a staffed terminal. <code>ecommerce</code> is online and <code>moto</code> is by mail or phone. Null for other methods.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "authorization_method", nulls = Nulls.SKIP)
+        public _FinalStage authorizationMethod(Optional<CardTransactionAuthorizationMethod> authorizationMethod) {
+            this.authorizationMethod = authorizationMethod;
+            return this;
+        }
+
         @java.lang.Override
         public CardTransaction build() {
             return new CardTransaction(
+                    authorizationMethod,
+                    authorizedAmount,
                     cardId,
+                    cardLast4,
+                    cardName,
                     cardholderId,
                     cashbackUsdAmount,
                     createdAt,
@@ -1164,18 +1807,27 @@ public final class CardTransaction {
                     localAmount,
                     merchantCategory,
                     merchantCategoryCode,
+                    merchantCity,
+                    merchantCountry,
+                    merchantExternalId,
                     merchantIconUrl,
                     merchantName,
                     postedAt,
+                    statementDescriptor,
                     status,
                     transactionType,
                     usdAmount,
+                    walletName,
                     additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("card_id")
+            if (key.equalsIgnoreCase("authorization_method")
+                    || key.equalsIgnoreCase("authorized_amount")
+                    || key.equalsIgnoreCase("card_id")
+                    || key.equalsIgnoreCase("card_last4")
+                    || key.equalsIgnoreCase("card_name")
                     || key.equalsIgnoreCase("cardholder_id")
                     || key.equalsIgnoreCase("cashback_usd_amount")
                     || key.equalsIgnoreCase("created_at")
@@ -1187,12 +1839,17 @@ public final class CardTransaction {
                     || key.equalsIgnoreCase("local_amount")
                     || key.equalsIgnoreCase("merchant_category")
                     || key.equalsIgnoreCase("merchant_category_code")
+                    || key.equalsIgnoreCase("merchant_city")
+                    || key.equalsIgnoreCase("merchant_country")
+                    || key.equalsIgnoreCase("merchant_external_id")
                     || key.equalsIgnoreCase("merchant_icon_url")
                     || key.equalsIgnoreCase("merchant_name")
                     || key.equalsIgnoreCase("posted_at")
+                    || key.equalsIgnoreCase("statement_descriptor")
                     || key.equalsIgnoreCase("status")
                     || key.equalsIgnoreCase("transaction_type")
-                    || key.equalsIgnoreCase("usd_amount")) {
+                    || key.equalsIgnoreCase("usd_amount")
+                    || key.equalsIgnoreCase("wallet_name")) {
                 return;
             }
             this.additionalProperties.put(key, value);

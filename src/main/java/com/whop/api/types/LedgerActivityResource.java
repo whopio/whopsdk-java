@@ -45,7 +45,7 @@ public final class LedgerActivityResource {
         } else if (this.type == 5) {
             return visitor.visit((LedgerActivityResourceAccountReference) this.value);
         } else if (this.type == 6) {
-            return visitor.visit((LedgerActivityResourceAuthorizedAt) this.value);
+            return visitor.visit((LedgerActivityResourceAuthorizationMethod) this.value);
         }
         throw new IllegalStateException("Failed to visit value. This should never happen.");
     }
@@ -94,7 +94,7 @@ public final class LedgerActivityResource {
         return new LedgerActivityResource(value, 5);
     }
 
-    public static LedgerActivityResource of(LedgerActivityResourceAuthorizedAt value) {
+    public static LedgerActivityResource of(LedgerActivityResourceAuthorizationMethod value) {
         return new LedgerActivityResource(value, 6);
     }
 
@@ -111,7 +111,7 @@ public final class LedgerActivityResource {
 
         T visit(LedgerActivityResourceAccountReference value);
 
-        T visit(LedgerActivityResourceAuthorizedAt value);
+        T visit(LedgerActivityResourceAuthorizationMethod value);
     }
 
     static final class Deserializer extends StdDeserializer<LedgerActivityResource> {
@@ -177,7 +177,8 @@ public final class LedgerActivityResource {
                     && ((Map<?, ?>) value).containsKey("id")
                     && ((Map<?, ?>) value).containsKey("object")) {
                 try {
-                    return of(ObjectMappers.JSON_MAPPER.convertValue(value, LedgerActivityResourceAuthorizedAt.class));
+                    return of(ObjectMappers.JSON_MAPPER.convertValue(
+                            value, LedgerActivityResourceAuthorizationMethod.class));
                 } catch (RuntimeException e) {
                 }
             }
