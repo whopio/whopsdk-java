@@ -61,6 +61,10 @@ public final class ListChannelsRequest {
 
     private final Optional<Boolean> viewed;
 
+    private final Optional<String> experienceId;
+
+    private final Optional<Boolean> joined;
+
     private final Optional<Boolean> requested;
 
     private final Optional<Boolean> hasMessages;
@@ -99,6 +103,8 @@ public final class ListChannelsRequest {
             Optional<Boolean> unread,
             Optional<Boolean> pinned,
             Optional<Boolean> viewed,
+            Optional<String> experienceId,
+            Optional<Boolean> joined,
             Optional<Boolean> requested,
             Optional<Boolean> hasMessages,
             Optional<ListChannelsRequestOrder> order,
@@ -125,6 +131,8 @@ public final class ListChannelsRequest {
         this.unread = unread;
         this.pinned = pinned;
         this.viewed = viewed;
+        this.experienceId = experienceId;
+        this.joined = joined;
         this.requested = requested;
         this.hasMessages = hasMessages;
         this.order = order;
@@ -259,6 +267,22 @@ public final class ListChannelsRequest {
     }
 
     /**
+     * @return Pass an experience ID prefixed <code>exp_</code> for one experience, <code>not_null</code> for any channel with an experience, or <code>null</code> for channels without one. Omit to return both.
+     */
+    @JsonProperty("experience_id")
+    public Optional<String> getExperienceId() {
+        return experienceId;
+    }
+
+    /**
+     * @return <code>true</code> returns channels where you have an active, accepted channel membership. <code>false</code> returns other channels you can access. Access through an experience or an account alone does not count. Requires authenticating as a user.
+     */
+    @JsonProperty("joined")
+    public Optional<Boolean> getJoined() {
+        return joined;
+    }
+
+    /**
      * @return <code>true</code> returns your pending direct-message requests; <code>false</code> returns your accepted private channels. Requires <code>private</code> in <code>kind</code> and authenticating as a user. With <code>support</code> also in <code>kind</code>, <code>false</code> keeps support channels and <code>true</code> returns only pending requests.
      */
     @JsonProperty("requested")
@@ -318,7 +342,7 @@ public final class ListChannelsRequest {
     }
 
     /**
-     * @return Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
+     * @return Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, experience_id, joined, created_before, or created_after.
      */
     @JsonProperty("updated_after")
     public Optional<String> getUpdatedAfter() {
@@ -374,6 +398,8 @@ public final class ListChannelsRequest {
                 && unread.equals(other.unread)
                 && pinned.equals(other.pinned)
                 && viewed.equals(other.viewed)
+                && experienceId.equals(other.experienceId)
+                && joined.equals(other.joined)
                 && requested.equals(other.requested)
                 && hasMessages.equals(other.hasMessages)
                 && order.equals(other.order)
@@ -404,6 +430,8 @@ public final class ListChannelsRequest {
                 this.unread,
                 this.pinned,
                 this.viewed,
+                this.experienceId,
+                this.joined,
                 this.requested,
                 this.hasMessages,
                 this.order,
@@ -457,6 +485,10 @@ public final class ListChannelsRequest {
 
         private Optional<Boolean> viewed = Optional.empty();
 
+        private Optional<String> experienceId = Optional.empty();
+
+        private Optional<Boolean> joined = Optional.empty();
+
         private Optional<Boolean> requested = Optional.empty();
 
         private Optional<Boolean> hasMessages = Optional.empty();
@@ -497,6 +529,8 @@ public final class ListChannelsRequest {
             unread(other.getUnread());
             pinned(other.getPinned());
             viewed(other.getViewed());
+            experienceId(other.getExperienceId());
+            joined(other.getJoined());
             requested(other.getRequested());
             hasMessages(other.getHasMessages());
             order(other.getOrder());
@@ -726,6 +760,34 @@ public final class ListChannelsRequest {
         }
 
         /**
+         * <p>Pass an experience ID prefixed <code>exp_</code> for one experience, <code>not_null</code> for any channel with an experience, or <code>null</code> for channels without one. Omit to return both.</p>
+         */
+        @JsonSetter(value = "experience_id", nulls = Nulls.SKIP)
+        public Builder experienceId(Optional<String> experienceId) {
+            this.experienceId = experienceId;
+            return this;
+        }
+
+        public Builder experienceId(String experienceId) {
+            this.experienceId = Optional.ofNullable(experienceId);
+            return this;
+        }
+
+        /**
+         * <p><code>true</code> returns channels where you have an active, accepted channel membership. <code>false</code> returns other channels you can access. Access through an experience or an account alone does not count. Requires authenticating as a user.</p>
+         */
+        @JsonSetter(value = "joined", nulls = Nulls.SKIP)
+        public Builder joined(Optional<Boolean> joined) {
+            this.joined = joined;
+            return this;
+        }
+
+        public Builder joined(Boolean joined) {
+            this.joined = Optional.ofNullable(joined);
+            return this;
+        }
+
+        /**
          * <p><code>true</code> returns your pending direct-message requests; <code>false</code> returns your accepted private channels. Requires <code>private</code> in <code>kind</code> and authenticating as a user. With <code>support</code> also in <code>kind</code>, <code>false</code> keeps support channels and <code>true</code> returns only pending requests.</p>
          */
         @JsonSetter(value = "requested", nulls = Nulls.SKIP)
@@ -835,7 +897,7 @@ public final class ListChannelsRequest {
         }
 
         /**
-         * <p>Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.</p>
+         * <p>Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, experience_id, joined, created_before, or created_after.</p>
          */
         @JsonSetter(value = "updated_after", nulls = Nulls.SKIP)
         public Builder updatedAfter(Optional<String> updatedAfter) {
@@ -893,6 +955,8 @@ public final class ListChannelsRequest {
                     unread,
                     pinned,
                     viewed,
+                    experienceId,
+                    joined,
                     requested,
                     hasMessages,
                     order,
@@ -923,6 +987,8 @@ public final class ListChannelsRequest {
                     || key.equalsIgnoreCase("unread")
                     || key.equalsIgnoreCase("pinned")
                     || key.equalsIgnoreCase("viewed")
+                    || key.equalsIgnoreCase("experience_id")
+                    || key.equalsIgnoreCase("joined")
                     || key.equalsIgnoreCase("requested")
                     || key.equalsIgnoreCase("has_messages")
                     || key.equalsIgnoreCase("order")

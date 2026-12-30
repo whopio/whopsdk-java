@@ -151,6 +151,14 @@ public class AsyncRawChannelsClient {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "viewed", request.getViewed().get(), false);
         }
+        if (request.getExperienceId().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "experience_id", request.getExperienceId().get(), false);
+        }
+        if (request.getJoined().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "joined", request.getJoined().get(), false);
+        }
         if (request.getRequested().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "requested", request.getRequested().get(), false);
