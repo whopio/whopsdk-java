@@ -34,6 +34,9 @@ public final class CreatePaymentRulesRequestConditionsAllItemField {
     public static final CreatePaymentRulesRequestConditionsAllItemField CVV_CHECK =
             new CreatePaymentRulesRequestConditionsAllItemField(Value.CVV_CHECK, "cvv_check");
 
+    public static final CreatePaymentRulesRequestConditionsAllItemField CARD_CURRENCY_MATCH =
+            new CreatePaymentRulesRequestConditionsAllItemField(Value.CARD_CURRENCY_MATCH, "card_currency_match");
+
     public static final CreatePaymentRulesRequestConditionsAllItemField BILLING_STREET =
             new CreatePaymentRulesRequestConditionsAllItemField(Value.BILLING_STREET, "billing_street");
 
@@ -109,6 +112,8 @@ public final class CreatePaymentRulesRequestConditionsAllItemField {
                 return visitor.visitRiskScore();
             case CVV_CHECK:
                 return visitor.visitCvvCheck();
+            case CARD_CURRENCY_MATCH:
+                return visitor.visitCardCurrencyMatch();
             case BILLING_STREET:
                 return visitor.visitBillingStreet();
             case CUSTOMER_EMAIL:
@@ -152,6 +157,8 @@ public final class CreatePaymentRulesRequestConditionsAllItemField {
                 return RISK_SCORE;
             case "cvv_check":
                 return CVV_CHECK;
+            case "card_currency_match":
+                return CARD_CURRENCY_MATCH;
             case "billing_street":
                 return BILLING_STREET;
             case "customer_email":
@@ -185,6 +192,8 @@ public final class CreatePaymentRulesRequestConditionsAllItemField {
         CARD_FUNDING,
 
         CARD_BIN,
+
+        CARD_CURRENCY_MATCH,
 
         BILLING_COUNTRY,
 
@@ -223,6 +232,8 @@ public final class CreatePaymentRulesRequestConditionsAllItemField {
         T visitCardFunding();
 
         T visitCardBin();
+
+        T visitCardCurrencyMatch();
 
         T visitBillingCountry();
 

@@ -34,6 +34,9 @@ public final class ReplacePaymentRulesRequestConditionsAllItemField {
     public static final ReplacePaymentRulesRequestConditionsAllItemField CVV_CHECK =
             new ReplacePaymentRulesRequestConditionsAllItemField(Value.CVV_CHECK, "cvv_check");
 
+    public static final ReplacePaymentRulesRequestConditionsAllItemField CARD_CURRENCY_MATCH =
+            new ReplacePaymentRulesRequestConditionsAllItemField(Value.CARD_CURRENCY_MATCH, "card_currency_match");
+
     public static final ReplacePaymentRulesRequestConditionsAllItemField BILLING_STREET =
             new ReplacePaymentRulesRequestConditionsAllItemField(Value.BILLING_STREET, "billing_street");
 
@@ -109,6 +112,8 @@ public final class ReplacePaymentRulesRequestConditionsAllItemField {
                 return visitor.visitRiskScore();
             case CVV_CHECK:
                 return visitor.visitCvvCheck();
+            case CARD_CURRENCY_MATCH:
+                return visitor.visitCardCurrencyMatch();
             case BILLING_STREET:
                 return visitor.visitBillingStreet();
             case CUSTOMER_EMAIL:
@@ -152,6 +157,8 @@ public final class ReplacePaymentRulesRequestConditionsAllItemField {
                 return RISK_SCORE;
             case "cvv_check":
                 return CVV_CHECK;
+            case "card_currency_match":
+                return CARD_CURRENCY_MATCH;
             case "billing_street":
                 return BILLING_STREET;
             case "customer_email":
@@ -185,6 +192,8 @@ public final class ReplacePaymentRulesRequestConditionsAllItemField {
         CARD_FUNDING,
 
         CARD_BIN,
+
+        CARD_CURRENCY_MATCH,
 
         BILLING_COUNTRY,
 
@@ -223,6 +232,8 @@ public final class ReplacePaymentRulesRequestConditionsAllItemField {
         T visitCardFunding();
 
         T visitCardBin();
+
+        T visitCardCurrencyMatch();
 
         T visitBillingCountry();
 
