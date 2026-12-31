@@ -7,6 +7,7 @@ import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.core.pagination.SyncPagingIterable;
+import com.whop.api.resources.mailingaddresses.requests.CreateMailingAddressesRequest;
 import com.whop.api.resources.mailingaddresses.requests.ListMailingAddressesRequest;
 import com.whop.api.types.MailingAddress;
 import java.util.concurrent.CompletableFuture;
@@ -80,6 +81,36 @@ public class AsyncMailingAddressesClient {
         CompletableFuture<WhopApiHttpResponse<SyncPagingIterable<MailingAddress>>> rawFuture =
                 this.rawClient.list(request, requestOptions);
         CompletableFuture<SyncPagingIterable<MailingAddress>> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+     */
+    public CompletableFuture<MailingAddress> create(CreateMailingAddressesRequest request) {
+        CompletableFuture<WhopApiHttpResponse<MailingAddress>> rawFuture = this.rawClient.create(request);
+        CompletableFuture<MailingAddress> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+     */
+    public CompletableFuture<MailingAddress> create(
+            CreateMailingAddressesRequest request, RequestOptions requestOptions) {
+        CompletableFuture<WhopApiHttpResponse<MailingAddress>> rawFuture =
+                this.rawClient.create(request, requestOptions);
+        CompletableFuture<MailingAddress> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

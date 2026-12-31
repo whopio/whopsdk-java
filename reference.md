@@ -28046,6 +28046,124 @@ client.mailingAddresses().list(
 </dl>
 </details>
 
+<details><summary><code>client.mailingAddresses.create(request) -> MailingAddress</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.mailingAddresses().create(
+    CreateMailingAddressesRequest
+        .builder()
+        .city("San Francisco")
+        .country("US")
+        .line1("500 Howard St")
+        .memberId("mber_xxxxxxxxxxxxx")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**city:** `String` — City name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**country:** `String` — ISO 3166-1 alpha-2 country code, such as `US`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**line1:** `String` — First line of the street address.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**line2:** `Optional<String>` — Second line of the street address, such as an apartment or suite.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**memberId:** `String` — The member the address is for, prefixed `mber_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `Optional<String>` — The recipient's full name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**postalCode:** `Optional<String>` — Postal or ZIP code. Required in countries that use one.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**state:** `Optional<String>` — State, province, or region code, such as `CA`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Media
 <details><summary><code>client.media.generate(request) -> MediaAsset</code></summary>
 <dl>

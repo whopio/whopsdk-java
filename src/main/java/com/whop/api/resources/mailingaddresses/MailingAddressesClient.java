@@ -6,6 +6,7 @@ package com.whop.api.resources.mailingaddresses;
 import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
 import com.whop.api.core.pagination.SyncPagingIterable;
+import com.whop.api.resources.mailingaddresses.requests.CreateMailingAddressesRequest;
 import com.whop.api.resources.mailingaddresses.requests.ListMailingAddressesRequest;
 import com.whop.api.types.MailingAddress;
 
@@ -52,5 +53,19 @@ public class MailingAddressesClient {
      */
     public SyncPagingIterable<MailingAddress> list(ListMailingAddressesRequest request, RequestOptions requestOptions) {
         return this.rawClient.list(request, requestOptions).body();
+    }
+
+    /**
+     * Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+     */
+    public MailingAddress create(CreateMailingAddressesRequest request) {
+        return this.rawClient.create(request).body();
+    }
+
+    /**
+     * Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+     */
+    public MailingAddress create(CreateMailingAddressesRequest request, RequestOptions requestOptions) {
+        return this.rawClient.create(request, requestOptions).body();
     }
 }
