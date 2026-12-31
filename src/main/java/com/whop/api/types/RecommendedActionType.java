@@ -22,9 +22,6 @@ public final class RecommendedActionType {
     public static final RecommendedActionType TEST_REVISED_EMAIL_AUTOMATION =
             new RecommendedActionType(Value.TEST_REVISED_EMAIL_AUTOMATION, "test_revised_email_automation");
 
-    public static final RecommendedActionType REFRESH_AD_CREATIVE =
-            new RecommendedActionType(Value.REFRESH_AD_CREATIVE, "refresh_ad_creative");
-
     public static final RecommendedActionType REVISE_LANDING_PAGE =
             new RecommendedActionType(Value.REVISE_LANDING_PAGE, "revise_landing_page");
 
@@ -190,8 +187,6 @@ public final class RecommendedActionType {
                 return visitor.visitTestRevisedChatAutomation();
             case TEST_REVISED_EMAIL_AUTOMATION:
                 return visitor.visitTestRevisedEmailAutomation();
-            case REFRESH_AD_CREATIVE:
-                return visitor.visitRefreshAdCreative();
             case REVISE_LANDING_PAGE:
                 return visitor.visitReviseLandingPage();
             case TEST_BRANDED_CHECKOUT:
@@ -293,8 +288,6 @@ public final class RecommendedActionType {
                 return TEST_REVISED_CHAT_AUTOMATION;
             case "test_revised_email_automation":
                 return TEST_REVISED_EMAIL_AUTOMATION;
-            case "refresh_ad_creative":
-                return REFRESH_AD_CREATIVE;
             case "revise_landing_page":
                 return REVISE_LANDING_PAGE;
             case "test_branded_checkout":
@@ -471,8 +464,6 @@ public final class RecommendedActionType {
 
         LAUNCH_STATIC_AD_CAMPAIGN,
 
-        REFRESH_AD_CREATIVE,
-
         CREATE_AD_VARIATION,
 
         CHANGE_AD_CONVERSION_EVENT,
@@ -568,8 +559,6 @@ public final class RecommendedActionType {
         T visitCreateAndLaunchAdCampaign();
 
         T visitLaunchStaticAdCampaign();
-
-        T visitRefreshAdCreative();
 
         T visitCreateAdVariation();
 
