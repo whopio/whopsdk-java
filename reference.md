@@ -39327,7 +39327,7 @@ client.products().list(
 <dl>
 <dd>
 
-**visibilities:** `Optional<String>` — Filter to only products matching these visibility states. Ignored on the public marketplace list, which only returns visible products. Without the `access_pass:basic:read` permission on the account, only `visible` matches anything.
+**visibilities:** `Optional<String>` — Filter to only products matching these visibility states: `visible`, `hidden`, `archived` or `quick_link`. Ignored on the public marketplace list, which only returns visible products. Without the `access_pass:basic:read` permission on the account, only `visible` matches anything.
     
 </dd>
 </dl>
@@ -48112,7 +48112,7 @@ client.variants().list(
 <dl>
 <dd>
 
-**visibilities:** `Optional<String>` — Filter to only variants matching these visibility states.
+**visibilities:** `Optional<String>` — Filter to only variants matching these visibility states: `visible`, `hidden`, `archived` or `quick_link`.
     
 </dd>
 </dl>

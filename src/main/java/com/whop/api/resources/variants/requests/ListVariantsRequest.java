@@ -111,7 +111,7 @@ public final class ListVariantsRequest {
     }
 
     /**
-     * @return Filter to only variants matching these visibility states.
+     * @return Filter to only variants matching these visibility states: <code>visible</code>, <code>hidden</code>, <code>archived</code> or <code>quick_link</code>.
      */
     @JsonProperty("visibilities")
     public Optional<List<String>> getVisibilities() {
@@ -408,7 +408,7 @@ public final class ListVariantsRequest {
         }
 
         /**
-         * <p>Filter to only variants matching these visibility states.</p>
+         * <p>Filter to only variants matching these visibility states: <code>visible</code>, <code>hidden</code>, <code>archived</code> or <code>quick_link</code>.</p>
          */
         @JsonSetter(value = "visibilities", nulls = Nulls.SKIP)
         public Builder visibilities(Optional<List<String>> visibilities) {

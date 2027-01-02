@@ -113,7 +113,7 @@ public final class ListProductsRequest {
     }
 
     /**
-     * @return Filter to only products matching these visibility states. Ignored on the public marketplace list, which only returns visible products. Without the <code>access_pass:basic:read</code> permission on the account, only <code>visible</code> matches anything.
+     * @return Filter to only products matching these visibility states: <code>visible</code>, <code>hidden</code>, <code>archived</code> or <code>quick_link</code>. Ignored on the public marketplace list, which only returns visible products. Without the <code>access_pass:basic:read</code> permission on the account, only <code>visible</code> matches anything.
      */
     @JsonProperty("visibilities")
     public Optional<List<String>> getVisibilities() {
@@ -396,7 +396,7 @@ public final class ListProductsRequest {
         }
 
         /**
-         * <p>Filter to only products matching these visibility states. Ignored on the public marketplace list, which only returns visible products. Without the <code>access_pass:basic:read</code> permission on the account, only <code>visible</code> matches anything.</p>
+         * <p>Filter to only products matching these visibility states: <code>visible</code>, <code>hidden</code>, <code>archived</code> or <code>quick_link</code>. Ignored on the public marketplace list, which only returns visible products. Without the <code>access_pass:basic:read</code> permission on the account, only <code>visible</code> matches anything.</p>
          */
         @JsonSetter(value = "visibilities", nulls = Nulls.SKIP)
         public Builder visibilities(Optional<List<String>> visibilities) {
