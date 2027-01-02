@@ -5,12 +5,15 @@ package com.whop.api.resources.ads.requests;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.whop.api.core.Nullable;
+import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.ads.types.CreateAdsRequestCallToAction;
 import com.whop.api.resources.ads.types.CreateAdsRequestCreativesItem;
@@ -41,6 +44,8 @@ public final class CreateAdsRequest {
 
     private final Optional<List<CreateAdsRequestHeadlinesItem>> headlines;
 
+    private final Optional<String> postUrl;
+
     private final Optional<List<CreateAdsRequestPrimaryTextsItem>> primaryTexts;
 
     private final Optional<List<CreateAdsRequestReferenceFilesItem>> referenceFiles;
@@ -61,6 +66,7 @@ public final class CreateAdsRequest {
             Optional<List<CreateAdsRequestCreativesItem>> creatives,
             Optional<List<CreateAdsRequestDescriptionsItem>> descriptions,
             Optional<List<CreateAdsRequestHeadlinesItem>> headlines,
+            Optional<String> postUrl,
             Optional<List<CreateAdsRequestPrimaryTextsItem>> primaryTexts,
             Optional<List<CreateAdsRequestReferenceFilesItem>> referenceFiles,
             Optional<String> title,
@@ -74,6 +80,7 @@ public final class CreateAdsRequest {
         this.creatives = creatives;
         this.descriptions = descriptions;
         this.headlines = headlines;
+        this.postUrl = postUrl;
         this.primaryTexts = primaryTexts;
         this.referenceFiles = referenceFiles;
         this.title = title;
@@ -139,6 +146,17 @@ public final class CreateAdsRequest {
     }
 
     /**
+     * @return An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative.
+     */
+    @JsonIgnore
+    public Optional<String> getPostUrl() {
+        if (postUrl == null) {
+            return Optional.empty();
+        }
+        return postUrl;
+    }
+
+    /**
      * @return The primary text shown in the ad body. Several entries make text variations.
      */
     @JsonProperty("primary_texts")
@@ -178,6 +196,12 @@ public final class CreateAdsRequest {
         return urlParameters;
     }
 
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("post_url")
+    private Optional<String> _getPostUrl() {
+        return postUrl;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -197,6 +221,7 @@ public final class CreateAdsRequest {
                 && creatives.equals(other.creatives)
                 && descriptions.equals(other.descriptions)
                 && headlines.equals(other.headlines)
+                && postUrl.equals(other.postUrl)
                 && primaryTexts.equals(other.primaryTexts)
                 && referenceFiles.equals(other.referenceFiles)
                 && title.equals(other.title)
@@ -214,6 +239,7 @@ public final class CreateAdsRequest {
                 this.creatives,
                 this.descriptions,
                 this.headlines,
+                this.postUrl,
                 this.primaryTexts,
                 this.referenceFiles,
                 this.title,
@@ -246,6 +272,8 @@ public final class CreateAdsRequest {
 
         private Optional<List<CreateAdsRequestHeadlinesItem>> headlines = Optional.empty();
 
+        private Optional<String> postUrl = Optional.empty();
+
         private Optional<List<CreateAdsRequestPrimaryTextsItem>> primaryTexts = Optional.empty();
 
         private Optional<List<CreateAdsRequestReferenceFilesItem>> referenceFiles = Optional.empty();
@@ -268,6 +296,7 @@ public final class CreateAdsRequest {
             creatives(other.getCreatives());
             descriptions(other.getDescriptions());
             headlines(other.getHeadlines());
+            postUrl(other.getPostUrl());
             primaryTexts(other.getPrimaryTexts());
             referenceFiles(other.getReferenceFiles());
             title(other.getTitle());
@@ -375,6 +404,31 @@ public final class CreateAdsRequest {
         }
 
         /**
+         * <p>An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative.</p>
+         */
+        @JsonSetter(value = "post_url", nulls = Nulls.SKIP)
+        public Builder postUrl(Optional<String> postUrl) {
+            this.postUrl = postUrl;
+            return this;
+        }
+
+        public Builder postUrl(String postUrl) {
+            this.postUrl = Optional.ofNullable(postUrl);
+            return this;
+        }
+
+        public Builder postUrl(Nullable<String> postUrl) {
+            if (postUrl.isNull()) {
+                this.postUrl = null;
+            } else if (postUrl.isEmpty()) {
+                this.postUrl = Optional.empty();
+            } else {
+                this.postUrl = Optional.of(postUrl.get());
+            }
+            return this;
+        }
+
+        /**
          * <p>The primary text shown in the ad body. Several entries make text variations.</p>
          */
         @JsonSetter(value = "primary_texts", nulls = Nulls.SKIP)
@@ -453,6 +507,7 @@ public final class CreateAdsRequest {
                     creatives,
                     descriptions,
                     headlines,
+                    postUrl,
                     primaryTexts,
                     referenceFiles,
                     title,
@@ -470,6 +525,7 @@ public final class CreateAdsRequest {
                     || key.equalsIgnoreCase("creatives")
                     || key.equalsIgnoreCase("descriptions")
                     || key.equalsIgnoreCase("headlines")
+                    || key.equalsIgnoreCase("post_url")
                     || key.equalsIgnoreCase("primary_texts")
                     || key.equalsIgnoreCase("reference_files")
                     || key.equalsIgnoreCase("title")

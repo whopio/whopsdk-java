@@ -218,28 +218,28 @@ public class RawAccountsClient {
     }
 
     /**
-     * Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation.
+     * Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
      */
     public WhopApiHttpResponse<Account> create() {
         return create(CreateAccountsRequest.builder().build());
     }
 
     /**
-     * Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation.
+     * Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
      */
     public WhopApiHttpResponse<Account> create(RequestOptions requestOptions) {
         return create(CreateAccountsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation.
+     * Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
      */
     public WhopApiHttpResponse<Account> create(CreateAccountsRequest request) {
         return create(request, null);
     }
 
     /**
-     * Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation.
+     * Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
      */
     public WhopApiHttpResponse<Account> create(CreateAccountsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getApiURL())

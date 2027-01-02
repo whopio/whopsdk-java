@@ -17,8 +17,11 @@ import com.whop.api.core.NullableNonemptyFilter;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.ads.types.ReportStatsAdsRequestBidCap;
 import com.whop.api.resources.ads.types.ReportStatsAdsRequestBreakdownsItem;
+import com.whop.api.resources.ads.types.ReportStatsAdsRequestComments;
 import com.whop.api.resources.ads.types.ReportStatsAdsRequestCostCap;
 import com.whop.api.resources.ads.types.ReportStatsAdsRequestImpressions;
+import com.whop.api.resources.ads.types.ReportStatsAdsRequestLikes;
+import com.whop.api.resources.ads.types.ReportStatsAdsRequestShares;
 import com.whop.api.resources.ads.types.ReportStatsAdsRequestSpend;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -37,13 +40,19 @@ public final class ReportStatsAdsRequest {
 
     private final Optional<List<ReportStatsAdsRequestBreakdownsItem>> breakdowns;
 
+    private final Optional<ReportStatsAdsRequestComments> comments;
+
     private final Optional<ReportStatsAdsRequestCostCap> costCap;
 
     private final OffsetDateTime hourStartedAt;
 
     private final Optional<ReportStatsAdsRequestImpressions> impressions;
 
-    private final ReportStatsAdsRequestSpend spend;
+    private final Optional<ReportStatsAdsRequestLikes> likes;
+
+    private final Optional<ReportStatsAdsRequestShares> shares;
+
+    private final Optional<ReportStatsAdsRequestSpend> spend;
 
     private final Map<String, Object> additionalProperties;
 
@@ -51,17 +60,23 @@ public final class ReportStatsAdsRequest {
             String adId,
             Optional<ReportStatsAdsRequestBidCap> bidCap,
             Optional<List<ReportStatsAdsRequestBreakdownsItem>> breakdowns,
+            Optional<ReportStatsAdsRequestComments> comments,
             Optional<ReportStatsAdsRequestCostCap> costCap,
             OffsetDateTime hourStartedAt,
             Optional<ReportStatsAdsRequestImpressions> impressions,
-            ReportStatsAdsRequestSpend spend,
+            Optional<ReportStatsAdsRequestLikes> likes,
+            Optional<ReportStatsAdsRequestShares> shares,
+            Optional<ReportStatsAdsRequestSpend> spend,
             Map<String, Object> additionalProperties) {
         this.adId = adId;
         this.bidCap = bidCap;
         this.breakdowns = breakdowns;
+        this.comments = comments;
         this.costCap = costCap;
         this.hourStartedAt = hourStartedAt;
         this.impressions = impressions;
+        this.likes = likes;
+        this.shares = shares;
         this.spend = spend;
         this.additionalProperties = additionalProperties;
     }
@@ -94,6 +109,14 @@ public final class ReportStatsAdsRequest {
     }
 
     /**
+     * @return Comments on the ad in the hour so far. Zero when left out, which replaces comments already recorded for the hour.
+     */
+    @JsonProperty("comments")
+    public Optional<ReportStatsAdsRequestComments> getComments() {
+        return comments;
+    }
+
+    /**
      * @return The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send <code>null</code> when it runs without one.
      */
     @JsonIgnore
@@ -121,10 +144,26 @@ public final class ReportStatsAdsRequest {
     }
 
     /**
-     * @return Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.
+     * @return Likes on the ad in the hour so far. Zero when left out, which replaces likes already recorded for the hour.
+     */
+    @JsonProperty("likes")
+    public Optional<ReportStatsAdsRequestLikes> getLikes() {
+        return likes;
+    }
+
+    /**
+     * @return Shares of the ad in the hour so far. Zero when left out, which replaces shares already recorded for the hour.
+     */
+    @JsonProperty("shares")
+    public Optional<ReportStatsAdsRequestShares> getShares() {
+        return shares;
+    }
+
+    /**
+     * @return Total in USD for this ad so far this hour, to the cent, including your margin. Required while the campaign is still running. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. After the campaign is completed, leave it out to keep the spend already recorded, or send that same spend. A higher spend is refused.
      */
     @JsonProperty("spend")
-    public ReportStatsAdsRequestSpend getSpend() {
+    public Optional<ReportStatsAdsRequestSpend> getSpend() {
         return spend;
     }
 
@@ -155,9 +194,12 @@ public final class ReportStatsAdsRequest {
         return adId.equals(other.adId)
                 && bidCap.equals(other.bidCap)
                 && breakdowns.equals(other.breakdowns)
+                && comments.equals(other.comments)
                 && costCap.equals(other.costCap)
                 && hourStartedAt.equals(other.hourStartedAt)
                 && impressions.equals(other.impressions)
+                && likes.equals(other.likes)
+                && shares.equals(other.shares)
                 && spend.equals(other.spend);
     }
 
@@ -167,9 +209,12 @@ public final class ReportStatsAdsRequest {
                 this.adId,
                 this.bidCap,
                 this.breakdowns,
+                this.comments,
                 this.costCap,
                 this.hourStartedAt,
                 this.impressions,
+                this.likes,
+                this.shares,
                 this.spend);
     }
 
@@ -195,14 +240,7 @@ public final class ReportStatsAdsRequest {
         /**
          * <p>Start of the hour, on the hour, for an hour that has already started.</p>
          */
-        SpendStage hourStartedAt(@NotNull OffsetDateTime hourStartedAt);
-    }
-
-    public interface SpendStage {
-        /**
-         * <p>Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.</p>
-         */
-        _FinalStage spend(@NotNull ReportStatsAdsRequestSpend spend);
+        _FinalStage hourStartedAt(@NotNull OffsetDateTime hourStartedAt);
     }
 
     public interface _FinalStage {
@@ -229,6 +267,13 @@ public final class ReportStatsAdsRequest {
         _FinalStage breakdowns(List<ReportStatsAdsRequestBreakdownsItem> breakdowns);
 
         /**
+         * <p>Comments on the ad in the hour so far. Zero when left out, which replaces comments already recorded for the hour.</p>
+         */
+        _FinalStage comments(Optional<ReportStatsAdsRequestComments> comments);
+
+        _FinalStage comments(ReportStatsAdsRequestComments comments);
+
+        /**
          * <p>The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send <code>null</code> when it runs without one.</p>
          */
         _FinalStage costCap(Optional<ReportStatsAdsRequestCostCap> costCap);
@@ -243,19 +288,46 @@ public final class ReportStatsAdsRequest {
         _FinalStage impressions(Optional<ReportStatsAdsRequestImpressions> impressions);
 
         _FinalStage impressions(ReportStatsAdsRequestImpressions impressions);
+
+        /**
+         * <p>Likes on the ad in the hour so far. Zero when left out, which replaces likes already recorded for the hour.</p>
+         */
+        _FinalStage likes(Optional<ReportStatsAdsRequestLikes> likes);
+
+        _FinalStage likes(ReportStatsAdsRequestLikes likes);
+
+        /**
+         * <p>Shares of the ad in the hour so far. Zero when left out, which replaces shares already recorded for the hour.</p>
+         */
+        _FinalStage shares(Optional<ReportStatsAdsRequestShares> shares);
+
+        _FinalStage shares(ReportStatsAdsRequestShares shares);
+
+        /**
+         * <p>Total in USD for this ad so far this hour, to the cent, including your margin. Required while the campaign is still running. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. After the campaign is completed, leave it out to keep the spend already recorded, or send that same spend. A higher spend is refused.</p>
+         */
+        _FinalStage spend(Optional<ReportStatsAdsRequestSpend> spend);
+
+        _FinalStage spend(ReportStatsAdsRequestSpend spend);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static final class Builder implements AdIdStage, HourStartedAtStage, SpendStage, _FinalStage {
+    public static final class Builder implements AdIdStage, HourStartedAtStage, _FinalStage {
         private String adId;
 
         private OffsetDateTime hourStartedAt;
 
-        private ReportStatsAdsRequestSpend spend;
+        private Optional<ReportStatsAdsRequestSpend> spend = Optional.empty();
+
+        private Optional<ReportStatsAdsRequestShares> shares = Optional.empty();
+
+        private Optional<ReportStatsAdsRequestLikes> likes = Optional.empty();
 
         private Optional<ReportStatsAdsRequestImpressions> impressions = Optional.empty();
 
         private Optional<ReportStatsAdsRequestCostCap> costCap = Optional.empty();
+
+        private Optional<ReportStatsAdsRequestComments> comments = Optional.empty();
 
         private Optional<List<ReportStatsAdsRequestBreakdownsItem>> breakdowns = Optional.empty();
 
@@ -270,9 +342,12 @@ public final class ReportStatsAdsRequest {
             adId(other.getAdId());
             bidCap(other.getBidCap());
             breakdowns(other.getBreakdowns());
+            comments(other.getComments());
             costCap(other.getCostCap());
             hourStartedAt(other.getHourStartedAt());
             impressions(other.getImpressions());
+            likes(other.getLikes());
+            shares(other.getShares());
             spend(other.getSpend());
             return this;
         }
@@ -294,19 +369,68 @@ public final class ReportStatsAdsRequest {
          */
         @java.lang.Override
         @JsonSetter("hour_started_at")
-        public SpendStage hourStartedAt(@NotNull OffsetDateTime hourStartedAt) {
+        public _FinalStage hourStartedAt(@NotNull OffsetDateTime hourStartedAt) {
             this.hourStartedAt = Objects.requireNonNull(hourStartedAt, "hourStartedAt must not be null");
             return this;
         }
 
         /**
-         * <p>Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.</p>
+         * <p>Total in USD for this ad so far this hour, to the cent, including your margin. Required while the campaign is still running. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. After the campaign is completed, leave it out to keep the spend already recorded, or send that same spend. A higher spend is refused.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        @JsonSetter("spend")
-        public _FinalStage spend(@NotNull ReportStatsAdsRequestSpend spend) {
-            this.spend = Objects.requireNonNull(spend, "spend must not be null");
+        public _FinalStage spend(ReportStatsAdsRequestSpend spend) {
+            this.spend = Optional.ofNullable(spend);
+            return this;
+        }
+
+        /**
+         * <p>Total in USD for this ad so far this hour, to the cent, including your margin. Required while the campaign is still running. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. After the campaign is completed, leave it out to keep the spend already recorded, or send that same spend. A higher spend is refused.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "spend", nulls = Nulls.SKIP)
+        public _FinalStage spend(Optional<ReportStatsAdsRequestSpend> spend) {
+            this.spend = spend;
+            return this;
+        }
+
+        /**
+         * <p>Shares of the ad in the hour so far. Zero when left out, which replaces shares already recorded for the hour.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage shares(ReportStatsAdsRequestShares shares) {
+            this.shares = Optional.ofNullable(shares);
+            return this;
+        }
+
+        /**
+         * <p>Shares of the ad in the hour so far. Zero when left out, which replaces shares already recorded for the hour.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "shares", nulls = Nulls.SKIP)
+        public _FinalStage shares(Optional<ReportStatsAdsRequestShares> shares) {
+            this.shares = shares;
+            return this;
+        }
+
+        /**
+         * <p>Likes on the ad in the hour so far. Zero when left out, which replaces likes already recorded for the hour.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage likes(ReportStatsAdsRequestLikes likes) {
+            this.likes = Optional.ofNullable(likes);
+            return this;
+        }
+
+        /**
+         * <p>Likes on the ad in the hour so far. Zero when left out, which replaces likes already recorded for the hour.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "likes", nulls = Nulls.SKIP)
+        public _FinalStage likes(Optional<ReportStatsAdsRequestLikes> likes) {
+            this.likes = likes;
             return this;
         }
 
@@ -363,6 +487,26 @@ public final class ReportStatsAdsRequest {
         @JsonSetter(value = "cost_cap", nulls = Nulls.SKIP)
         public _FinalStage costCap(Optional<ReportStatsAdsRequestCostCap> costCap) {
             this.costCap = costCap;
+            return this;
+        }
+
+        /**
+         * <p>Comments on the ad in the hour so far. Zero when left out, which replaces comments already recorded for the hour.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage comments(ReportStatsAdsRequestComments comments) {
+            this.comments = Optional.ofNullable(comments);
+            return this;
+        }
+
+        /**
+         * <p>Comments on the ad in the hour so far. Zero when left out, which replaces comments already recorded for the hour.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "comments", nulls = Nulls.SKIP)
+        public _FinalStage comments(Optional<ReportStatsAdsRequestComments> comments) {
+            this.comments = comments;
             return this;
         }
 
@@ -425,7 +569,17 @@ public final class ReportStatsAdsRequest {
         @java.lang.Override
         public ReportStatsAdsRequest build() {
             return new ReportStatsAdsRequest(
-                    adId, bidCap, breakdowns, costCap, hourStartedAt, impressions, spend, additionalProperties);
+                    adId,
+                    bidCap,
+                    breakdowns,
+                    comments,
+                    costCap,
+                    hourStartedAt,
+                    impressions,
+                    likes,
+                    shares,
+                    spend,
+                    additionalProperties);
         }
 
         @JsonAnySetter
@@ -433,9 +587,12 @@ public final class ReportStatsAdsRequest {
             if (key.equalsIgnoreCase("ad_id")
                     || key.equalsIgnoreCase("bid_cap")
                     || key.equalsIgnoreCase("breakdowns")
+                    || key.equalsIgnoreCase("comments")
                     || key.equalsIgnoreCase("cost_cap")
                     || key.equalsIgnoreCase("hour_started_at")
                     || key.equalsIgnoreCase("impressions")
+                    || key.equalsIgnoreCase("likes")
+                    || key.equalsIgnoreCase("shares")
                     || key.equalsIgnoreCase("spend")) {
                 return;
             }

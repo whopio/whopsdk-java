@@ -24,14 +24,18 @@ public final class UpdateAccountsRequestPaymentControls {
 
     private final Optional<UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund> resolutionCenterAutoRefund;
 
+    private final Optional<UpdateAccountsRequestPaymentControlsWithdrawalSchedule> withdrawalSchedule;
+
     private final Map<String, Object> additionalProperties;
 
     private UpdateAccountsRequestPaymentControls(
             Optional<UpdateAccountsRequestPaymentControlsReserve> reserve,
             Optional<UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund> resolutionCenterAutoRefund,
+            Optional<UpdateAccountsRequestPaymentControlsWithdrawalSchedule> withdrawalSchedule,
             Map<String, Object> additionalProperties) {
         this.reserve = reserve;
         this.resolutionCenterAutoRefund = resolutionCenterAutoRefund;
+        this.withdrawalSchedule = withdrawalSchedule;
         this.additionalProperties = additionalProperties;
     }
 
@@ -51,6 +55,14 @@ public final class UpdateAccountsRequestPaymentControls {
         return resolutionCenterAutoRefund;
     }
 
+    /**
+     * @return How often the account's balance withdraws automatically, and to which payout method. A platform can set it on its subaccounts. Sending back the object from <code>GET</code> unchanged changes nothing.
+     */
+    @JsonProperty("withdrawal_schedule")
+    public Optional<UpdateAccountsRequestPaymentControlsWithdrawalSchedule> getWithdrawalSchedule() {
+        return withdrawalSchedule;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
@@ -64,12 +76,14 @@ public final class UpdateAccountsRequestPaymentControls {
     }
 
     private boolean equalTo(UpdateAccountsRequestPaymentControls other) {
-        return reserve.equals(other.reserve) && resolutionCenterAutoRefund.equals(other.resolutionCenterAutoRefund);
+        return reserve.equals(other.reserve)
+                && resolutionCenterAutoRefund.equals(other.resolutionCenterAutoRefund)
+                && withdrawalSchedule.equals(other.withdrawalSchedule);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.reserve, this.resolutionCenterAutoRefund);
+        return Objects.hash(this.reserve, this.resolutionCenterAutoRefund, this.withdrawalSchedule);
     }
 
     @java.lang.Override
@@ -88,6 +102,8 @@ public final class UpdateAccountsRequestPaymentControls {
         private Optional<UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund> resolutionCenterAutoRefund =
                 Optional.empty();
 
+        private Optional<UpdateAccountsRequestPaymentControlsWithdrawalSchedule> withdrawalSchedule = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -95,6 +111,7 @@ public final class UpdateAccountsRequestPaymentControls {
         public Builder from(UpdateAccountsRequestPaymentControls other) {
             reserve(other.getReserve());
             resolutionCenterAutoRefund(other.getResolutionCenterAutoRefund());
+            withdrawalSchedule(other.getWithdrawalSchedule());
             return this;
         }
 
@@ -128,13 +145,31 @@ public final class UpdateAccountsRequestPaymentControls {
             return this;
         }
 
+        /**
+         * <p>How often the account's balance withdraws automatically, and to which payout method. A platform can set it on its subaccounts. Sending back the object from <code>GET</code> unchanged changes nothing.</p>
+         */
+        @JsonSetter(value = "withdrawal_schedule", nulls = Nulls.SKIP)
+        public Builder withdrawalSchedule(
+                Optional<UpdateAccountsRequestPaymentControlsWithdrawalSchedule> withdrawalSchedule) {
+            this.withdrawalSchedule = withdrawalSchedule;
+            return this;
+        }
+
+        public Builder withdrawalSchedule(UpdateAccountsRequestPaymentControlsWithdrawalSchedule withdrawalSchedule) {
+            this.withdrawalSchedule = Optional.ofNullable(withdrawalSchedule);
+            return this;
+        }
+
         public UpdateAccountsRequestPaymentControls build() {
-            return new UpdateAccountsRequestPaymentControls(reserve, resolutionCenterAutoRefund, additionalProperties);
+            return new UpdateAccountsRequestPaymentControls(
+                    reserve, resolutionCenterAutoRefund, withdrawalSchedule, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("reserve") || key.equalsIgnoreCase("resolution_center_auto_refund")) {
+            if (key.equalsIgnoreCase("reserve")
+                    || key.equalsIgnoreCase("resolution_center_auto_refund")
+                    || key.equalsIgnoreCase("withdrawal_schedule")) {
                 return;
             }
             this.additionalProperties.put(key, value);

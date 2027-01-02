@@ -38,11 +38,17 @@ public final class AdStat {
 
     private final int clicks;
 
+    private final int comments;
+
     private final Optional<Money> costCap;
 
     private final String hourStartedAt;
 
     private final int impressions;
+
+    private final int likes;
+
+    private final int shares;
 
     private final Money spend;
 
@@ -55,9 +61,12 @@ public final class AdStat {
             Optional<Money> bidCap,
             List<AdStatBreakdown> breakdowns,
             int clicks,
+            int comments,
             Optional<Money> costCap,
             String hourStartedAt,
             int impressions,
+            int likes,
+            int shares,
             Money spend,
             Map<String, Object> additionalProperties) {
         this.adCampaignId = adCampaignId;
@@ -66,9 +75,12 @@ public final class AdStat {
         this.bidCap = bidCap;
         this.breakdowns = breakdowns;
         this.clicks = clicks;
+        this.comments = comments;
         this.costCap = costCap;
         this.hourStartedAt = hourStartedAt;
         this.impressions = impressions;
+        this.likes = likes;
+        this.shares = shares;
         this.spend = spend;
         this.additionalProperties = additionalProperties;
     }
@@ -122,6 +134,14 @@ public final class AdStat {
     }
 
     /**
+     * @return Comments on the ad in the hour. Zero when left out, which replaces comments already recorded for the hour.
+     */
+    @JsonProperty("comments")
+    public int getComments() {
+        return comments;
+    }
+
+    /**
      * @return The cost cap the runner last reported for the ad. <code>null</code> when it reported none.
      */
     @JsonIgnore
@@ -146,6 +166,22 @@ public final class AdStat {
     @JsonProperty("impressions")
     public int getImpressions() {
         return impressions;
+    }
+
+    /**
+     * @return Likes on the ad in the hour. Zero when left out, which replaces likes already recorded for the hour.
+     */
+    @JsonProperty("likes")
+    public int getLikes() {
+        return likes;
+    }
+
+    /**
+     * @return Shares of the ad in the hour. Zero when left out, which replaces shares already recorded for the hour.
+     */
+    @JsonProperty("shares")
+    public int getShares() {
+        return shares;
     }
 
     /**
@@ -186,9 +222,12 @@ public final class AdStat {
                 && bidCap.equals(other.bidCap)
                 && breakdowns.equals(other.breakdowns)
                 && clicks == other.clicks
+                && comments == other.comments
                 && costCap.equals(other.costCap)
                 && hourStartedAt.equals(other.hourStartedAt)
                 && impressions == other.impressions
+                && likes == other.likes
+                && shares == other.shares
                 && spend.equals(other.spend);
     }
 
@@ -201,9 +240,12 @@ public final class AdStat {
                 this.bidCap,
                 this.breakdowns,
                 this.clicks,
+                this.comments,
                 this.costCap,
                 this.hourStartedAt,
                 this.impressions,
+                this.likes,
+                this.shares,
                 this.spend);
     }
 
@@ -243,7 +285,14 @@ public final class AdStat {
         /**
          * <p>Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown.</p>
          */
-        HourStartedAtStage clicks(int clicks);
+        CommentsStage clicks(int clicks);
+    }
+
+    public interface CommentsStage {
+        /**
+         * <p>Comments on the ad in the hour. Zero when left out, which replaces comments already recorded for the hour.</p>
+         */
+        HourStartedAtStage comments(int comments);
     }
 
     public interface HourStartedAtStage {
@@ -257,7 +306,21 @@ public final class AdStat {
         /**
          * <p>The ad's impressions in the hour.</p>
          */
-        SpendStage impressions(int impressions);
+        LikesStage impressions(int impressions);
+    }
+
+    public interface LikesStage {
+        /**
+         * <p>Likes on the ad in the hour. Zero when left out, which replaces likes already recorded for the hour.</p>
+         */
+        SharesStage likes(int likes);
+    }
+
+    public interface SharesStage {
+        /**
+         * <p>Shares of the ad in the hour. Zero when left out, which replaces shares already recorded for the hour.</p>
+         */
+        SpendStage shares(int shares);
     }
 
     public interface SpendStage {
@@ -305,8 +368,11 @@ public final class AdStat {
                     AdGroupIdStage,
                     AdIdStage,
                     ClicksStage,
+                    CommentsStage,
                     HourStartedAtStage,
                     ImpressionsStage,
+                    LikesStage,
+                    SharesStage,
                     SpendStage,
                     _FinalStage {
         private String adCampaignId;
@@ -317,9 +383,15 @@ public final class AdStat {
 
         private int clicks;
 
+        private int comments;
+
         private String hourStartedAt;
 
         private int impressions;
+
+        private int likes;
+
+        private int shares;
 
         private Money spend;
 
@@ -341,9 +413,12 @@ public final class AdStat {
             bidCap(other.getBidCap());
             breakdowns(other.getBreakdowns());
             clicks(other.getClicks());
+            comments(other.getComments());
             costCap(other.getCostCap());
             hourStartedAt(other.getHourStartedAt());
             impressions(other.getImpressions());
+            likes(other.getLikes());
+            shares(other.getShares());
             spend(other.getSpend());
             return this;
         }
@@ -387,8 +462,19 @@ public final class AdStat {
          */
         @java.lang.Override
         @JsonSetter("clicks")
-        public HourStartedAtStage clicks(int clicks) {
+        public CommentsStage clicks(int clicks) {
             this.clicks = clicks;
+            return this;
+        }
+
+        /**
+         * <p>Comments on the ad in the hour. Zero when left out, which replaces comments already recorded for the hour.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("comments")
+        public HourStartedAtStage comments(int comments) {
+            this.comments = comments;
             return this;
         }
 
@@ -409,8 +495,30 @@ public final class AdStat {
          */
         @java.lang.Override
         @JsonSetter("impressions")
-        public SpendStage impressions(int impressions) {
+        public LikesStage impressions(int impressions) {
             this.impressions = impressions;
+            return this;
+        }
+
+        /**
+         * <p>Likes on the ad in the hour. Zero when left out, which replaces likes already recorded for the hour.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("likes")
+        public SharesStage likes(int likes) {
+            this.likes = likes;
+            return this;
+        }
+
+        /**
+         * <p>Shares of the ad in the hour. Zero when left out, which replaces shares already recorded for the hour.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("shares")
+        public SpendStage shares(int shares) {
+            this.shares = shares;
             return this;
         }
 
@@ -530,9 +638,12 @@ public final class AdStat {
                     bidCap,
                     breakdowns,
                     clicks,
+                    comments,
                     costCap,
                     hourStartedAt,
                     impressions,
+                    likes,
+                    shares,
                     spend,
                     additionalProperties);
         }
@@ -545,9 +656,12 @@ public final class AdStat {
                     || key.equalsIgnoreCase("bid_cap")
                     || key.equalsIgnoreCase("breakdowns")
                     || key.equalsIgnoreCase("clicks")
+                    || key.equalsIgnoreCase("comments")
                     || key.equalsIgnoreCase("cost_cap")
                     || key.equalsIgnoreCase("hour_started_at")
                     || key.equalsIgnoreCase("impressions")
+                    || key.equalsIgnoreCase("likes")
+                    || key.equalsIgnoreCase("shares")
                     || key.equalsIgnoreCase("spend")) {
                 return;
             }

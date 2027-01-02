@@ -89,7 +89,7 @@ public final class CreateAccountsRequest {
     }
 
     /**
-     * @return A saved partner referral link code for this new business account. An existing primary user referral takes priority. Used with user tokens creating top-level accounts.
+     * @return Code of a partner referral link. The link's partner becomes the new account's partner. The code cannot pay anyone on your platform's team. A code that cannot be used returns a 400 for a new subaccount and has no effect for other accounts. A request that returns an existing subaccount does not change its partner.
      */
     @JsonIgnore
     public Optional<String> getAffiliateCode() {
@@ -345,7 +345,7 @@ public final class CreateAccountsRequest {
         }
 
         /**
-         * <p>A saved partner referral link code for this new business account. An existing primary user referral takes priority. Used with user tokens creating top-level accounts.</p>
+         * <p>Code of a partner referral link. The link's partner becomes the new account's partner. The code cannot pay anyone on your platform's team. A code that cannot be used returns a 400 for a new subaccount and has no effect for other accounts. A request that returns an existing subaccount does not change its partner.</p>
          */
         @JsonSetter(value = "affiliate_code", nulls = Nulls.SKIP)
         public Builder affiliateCode(Optional<String> affiliateCode) {

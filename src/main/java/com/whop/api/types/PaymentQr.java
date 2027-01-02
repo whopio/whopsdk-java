@@ -32,7 +32,7 @@ public final class PaymentQr {
 
     private final Optional<String> qrCode;
 
-    private final Optional<String> qrFormat;
+    private final Optional<PaymentQrQrFormat> qrFormat;
 
     private final Map<String, Object> additionalProperties;
 
@@ -43,7 +43,7 @@ public final class PaymentQr {
             Optional<String> expiresAt,
             Optional<String> key,
             Optional<String> qrCode,
-            Optional<String> qrFormat,
+            Optional<PaymentQrQrFormat> qrFormat,
             Map<String, Object> additionalProperties) {
         this.amount = amount;
         this.copyCode = copyCode;
@@ -96,7 +96,7 @@ public final class PaymentQr {
     }
 
     /**
-     * @return The QR code's contents, ready to render as a scannable image. <code>qr_format</code> says how it is encoded.
+     * @return The QR code to show the buyer. <code>qr_format</code> says how to show it.
      */
     @JsonProperty("qr_code")
     public Optional<String> getQrCode() {
@@ -104,10 +104,10 @@ public final class PaymentQr {
     }
 
     /**
-     * @return How <code>qr_code</code> is encoded.
+     * @return How to show <code>qr_code</code>. <code>text</code> means draw a QR code from it. <code>png_base64</code> means it is a base64-encoded PNG image. Show it as it is. Present whenever <code>qr_code</code> is.
      */
     @JsonProperty("qr_format")
-    public Optional<String> getQrFormat() {
+    public Optional<PaymentQrQrFormat> getQrFormat() {
         return qrFormat;
     }
 
@@ -161,7 +161,7 @@ public final class PaymentQr {
 
         private Optional<String> qrCode = Optional.empty();
 
-        private Optional<String> qrFormat = Optional.empty();
+        private Optional<PaymentQrQrFormat> qrFormat = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -249,7 +249,7 @@ public final class PaymentQr {
         }
 
         /**
-         * <p>The QR code's contents, ready to render as a scannable image. <code>qr_format</code> says how it is encoded.</p>
+         * <p>The QR code to show the buyer. <code>qr_format</code> says how to show it.</p>
          */
         @JsonSetter(value = "qr_code", nulls = Nulls.SKIP)
         public Builder qrCode(Optional<String> qrCode) {
@@ -263,15 +263,15 @@ public final class PaymentQr {
         }
 
         /**
-         * <p>How <code>qr_code</code> is encoded.</p>
+         * <p>How to show <code>qr_code</code>. <code>text</code> means draw a QR code from it. <code>png_base64</code> means it is a base64-encoded PNG image. Show it as it is. Present whenever <code>qr_code</code> is.</p>
          */
         @JsonSetter(value = "qr_format", nulls = Nulls.SKIP)
-        public Builder qrFormat(Optional<String> qrFormat) {
+        public Builder qrFormat(Optional<PaymentQrQrFormat> qrFormat) {
             this.qrFormat = qrFormat;
             return this;
         }
 
-        public Builder qrFormat(String qrFormat) {
+        public Builder qrFormat(PaymentQrQrFormat qrFormat) {
             this.qrFormat = Optional.ofNullable(qrFormat);
             return this;
         }

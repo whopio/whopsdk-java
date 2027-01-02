@@ -55,6 +55,8 @@ public final class AdCampaign {
 
     private final double clicks;
 
+    private final double comments;
+
     private final double completedRegistrationValue;
 
     private final double completedRegistrations;
@@ -117,6 +119,8 @@ public final class AdCampaign {
 
     private final double leads;
 
+    private final double likes;
+
     private final double linkClicks;
 
     private final Optional<String> nextScheduleChangeAt;
@@ -140,6 +144,8 @@ public final class AdCampaign {
     private final double scheduleValue;
 
     private final double schedules;
+
+    private final double shares;
 
     private final List<AdCampaignSpecialAdCategoriesItem> specialAdCategories;
 
@@ -188,6 +194,7 @@ public final class AdCampaign {
             AdCampaignCampaignType campaignType,
             double clickThroughRate,
             double clicks,
+            double comments,
             double completedRegistrationValue,
             double completedRegistrations,
             double contactValue,
@@ -219,6 +226,7 @@ public final class AdCampaign {
             List<AdPlatformIssue> issues,
             double leadValue,
             double leads,
+            double likes,
             double linkClicks,
             Optional<String> nextScheduleChangeAt,
             Optional<AdCampaignObjective> objective,
@@ -231,6 +239,7 @@ public final class AdCampaign {
             double returnOnAdSpend,
             double scheduleValue,
             double schedules,
+            double shares,
             List<AdCampaignSpecialAdCategoriesItem> specialAdCategories,
             double spend,
             Optional<String> spendCurrency,
@@ -261,6 +270,7 @@ public final class AdCampaign {
         this.campaignType = campaignType;
         this.clickThroughRate = clickThroughRate;
         this.clicks = clicks;
+        this.comments = comments;
         this.completedRegistrationValue = completedRegistrationValue;
         this.completedRegistrations = completedRegistrations;
         this.contactValue = contactValue;
@@ -292,6 +302,7 @@ public final class AdCampaign {
         this.issues = issues;
         this.leadValue = leadValue;
         this.leads = leads;
+        this.likes = likes;
         this.linkClicks = linkClicks;
         this.nextScheduleChangeAt = nextScheduleChangeAt;
         this.objective = objective;
@@ -304,6 +315,7 @@ public final class AdCampaign {
         this.returnOnAdSpend = returnOnAdSpend;
         this.scheduleValue = scheduleValue;
         this.schedules = schedules;
+        this.shares = shares;
         this.specialAdCategories = specialAdCategories;
         this.spend = spend;
         this.spendCurrency = spendCurrency;
@@ -447,6 +459,14 @@ public final class AdCampaign {
     @JsonProperty("clicks")
     public double getClicks() {
         return clicks;
+    }
+
+    /**
+     * @return Comments on the ad in this period, as reported. Zero when none were reported.
+     */
+    @JsonProperty("comments")
+    public double getComments() {
+        return comments;
     }
 
     /**
@@ -740,6 +760,14 @@ public final class AdCampaign {
     }
 
     /**
+     * @return Likes on the ad in this period, as reported. Zero when none were reported.
+     */
+    @JsonProperty("likes")
+    public double getLikes() {
+        return likes;
+    }
+
+    /**
      * @return Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
      */
     @JsonProperty("link_clicks")
@@ -848,6 +876,14 @@ public final class AdCampaign {
     @JsonProperty("schedules")
     public double getSchedules() {
         return schedules;
+    }
+
+    /**
+     * @return Shares of the ad in this period, as reported. Zero when none were reported.
+     */
+    @JsonProperty("shares")
+    public double getShares() {
+        return shares;
     }
 
     @JsonProperty("special_ad_categories")
@@ -1194,6 +1230,7 @@ public final class AdCampaign {
                 && campaignType.equals(other.campaignType)
                 && clickThroughRate == other.clickThroughRate
                 && clicks == other.clicks
+                && comments == other.comments
                 && completedRegistrationValue == other.completedRegistrationValue
                 && completedRegistrations == other.completedRegistrations
                 && contactValue == other.contactValue
@@ -1225,6 +1262,7 @@ public final class AdCampaign {
                 && issues.equals(other.issues)
                 && leadValue == other.leadValue
                 && leads == other.leads
+                && likes == other.likes
                 && linkClicks == other.linkClicks
                 && nextScheduleChangeAt.equals(other.nextScheduleChangeAt)
                 && objective.equals(other.objective)
@@ -1237,6 +1275,7 @@ public final class AdCampaign {
                 && returnOnAdSpend == other.returnOnAdSpend
                 && scheduleValue == other.scheduleValue
                 && schedules == other.schedules
+                && shares == other.shares
                 && specialAdCategories.equals(other.specialAdCategories)
                 && spend == other.spend
                 && spendCurrency.equals(other.spendCurrency)
@@ -1271,6 +1310,7 @@ public final class AdCampaign {
                 this.campaignType,
                 this.clickThroughRate,
                 this.clicks,
+                this.comments,
                 this.completedRegistrationValue,
                 this.completedRegistrations,
                 this.contactValue,
@@ -1302,6 +1342,7 @@ public final class AdCampaign {
                 this.issues,
                 this.leadValue,
                 this.leads,
+                this.likes,
                 this.linkClicks,
                 this.nextScheduleChangeAt,
                 this.objective,
@@ -1314,6 +1355,7 @@ public final class AdCampaign {
                 this.returnOnAdSpend,
                 this.scheduleValue,
                 this.schedules,
+                this.shares,
                 this.specialAdCategories,
                 this.spend,
                 this.spendCurrency,
@@ -1388,7 +1430,14 @@ public final class AdCampaign {
         /**
          * <p>The number of clicks.</p>
          */
-        CompletedRegistrationValueStage clicks(double clicks);
+        CommentsStage clicks(double clicks);
+    }
+
+    public interface CommentsStage {
+        /**
+         * <p>Comments on the ad in this period, as reported. Zero when none were reported.</p>
+         */
+        CompletedRegistrationValueStage comments(double comments);
     }
 
     public interface CompletedRegistrationValueStage {
@@ -1479,7 +1528,14 @@ public final class AdCampaign {
         /**
          * <p>Whop pixel-attributed leads, last-click.</p>
          */
-        LinkClicksStage leads(double leads);
+        LikesStage leads(double leads);
+    }
+
+    public interface LikesStage {
+        /**
+         * <p>Likes on the ad in this period, as reported. Zero when none were reported.</p>
+         */
+        LinkClicksStage likes(double likes);
     }
 
     public interface LinkClicksStage {
@@ -1528,7 +1584,14 @@ public final class AdCampaign {
         /**
          * <p>Whop pixel-attributed schedule events, last-click.</p>
          */
-        SpendStage schedules(double schedules);
+        SharesStage schedules(double schedules);
+    }
+
+    public interface SharesStage {
+        /**
+         * <p>Shares of the ad in this period, as reported. Zero when none were reported.</p>
+         */
+        SpendStage shares(double shares);
     }
 
     public interface SpendStage {
@@ -1926,6 +1989,7 @@ public final class AdCampaign {
                     CampaignTypeStage,
                     ClickThroughRateStage,
                     ClicksStage,
+                    CommentsStage,
                     CompletedRegistrationValueStage,
                     CompletedRegistrationsStage,
                     ContactValueStage,
@@ -1939,6 +2003,7 @@ public final class AdCampaign {
                     ImpressionsStage,
                     LeadValueStage,
                     LeadsStage,
+                    LikesStage,
                     LinkClicksStage,
                     PurchaseValueStage,
                     PurchasesStage,
@@ -1946,6 +2011,7 @@ public final class AdCampaign {
                     ReturnOnAdSpendStage,
                     ScheduleValueStage,
                     SchedulesStage,
+                    SharesStage,
                     SpendStage,
                     StatusStage,
                     SubmittedApplicationValueStage,
@@ -1969,6 +2035,8 @@ public final class AdCampaign {
         private double clickThroughRate;
 
         private double clicks;
+
+        private double comments;
 
         private double completedRegistrationValue;
 
@@ -1996,6 +2064,8 @@ public final class AdCampaign {
 
         private double leads;
 
+        private double likes;
+
         private double linkClicks;
 
         private double purchaseValue;
@@ -2009,6 +2079,8 @@ public final class AdCampaign {
         private double scheduleValue;
 
         private double schedules;
+
+        private double shares;
 
         private double spend;
 
@@ -2120,6 +2192,7 @@ public final class AdCampaign {
             campaignType(other.getCampaignType());
             clickThroughRate(other.getClickThroughRate());
             clicks(other.getClicks());
+            comments(other.getComments());
             completedRegistrationValue(other.getCompletedRegistrationValue());
             completedRegistrations(other.getCompletedRegistrations());
             contactValue(other.getContactValue());
@@ -2151,6 +2224,7 @@ public final class AdCampaign {
             issues(other.getIssues());
             leadValue(other.getLeadValue());
             leads(other.getLeads());
+            likes(other.getLikes());
             linkClicks(other.getLinkClicks());
             nextScheduleChangeAt(other.getNextScheduleChangeAt());
             objective(other.getObjective());
@@ -2163,6 +2237,7 @@ public final class AdCampaign {
             returnOnAdSpend(other.getReturnOnAdSpend());
             scheduleValue(other.getScheduleValue());
             schedules(other.getSchedules());
+            shares(other.getShares());
             specialAdCategories(other.getSpecialAdCategories());
             spend(other.getSpend());
             spendCurrency(other.getSpendCurrency());
@@ -2253,8 +2328,19 @@ public final class AdCampaign {
          */
         @java.lang.Override
         @JsonSetter("clicks")
-        public CompletedRegistrationValueStage clicks(double clicks) {
+        public CommentsStage clicks(double clicks) {
             this.clicks = clicks;
+            return this;
+        }
+
+        /**
+         * <p>Comments on the ad in this period, as reported. Zero when none were reported.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("comments")
+        public CompletedRegistrationValueStage comments(double comments) {
+            this.comments = comments;
             return this;
         }
 
@@ -2396,8 +2482,19 @@ public final class AdCampaign {
          */
         @java.lang.Override
         @JsonSetter("leads")
-        public LinkClicksStage leads(double leads) {
+        public LikesStage leads(double leads) {
             this.leads = leads;
+            return this;
+        }
+
+        /**
+         * <p>Likes on the ad in this period, as reported. Zero when none were reported.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("likes")
+        public LinkClicksStage likes(double likes) {
+            this.likes = likes;
             return this;
         }
 
@@ -2473,8 +2570,19 @@ public final class AdCampaign {
          */
         @java.lang.Override
         @JsonSetter("schedules")
-        public SpendStage schedules(double schedules) {
+        public SharesStage schedules(double schedules) {
             this.schedules = schedules;
+            return this;
+        }
+
+        /**
+         * <p>Shares of the ad in this period, as reported. Zero when none were reported.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("shares")
+        public SpendStage shares(double shares) {
+            this.shares = shares;
             return this;
         }
 
@@ -3852,6 +3960,7 @@ public final class AdCampaign {
                     campaignType,
                     clickThroughRate,
                     clicks,
+                    comments,
                     completedRegistrationValue,
                     completedRegistrations,
                     contactValue,
@@ -3883,6 +3992,7 @@ public final class AdCampaign {
                     issues,
                     leadValue,
                     leads,
+                    likes,
                     linkClicks,
                     nextScheduleChangeAt,
                     objective,
@@ -3895,6 +4005,7 @@ public final class AdCampaign {
                     returnOnAdSpend,
                     scheduleValue,
                     schedules,
+                    shares,
                     specialAdCategories,
                     spend,
                     spendCurrency,
@@ -3929,6 +4040,7 @@ public final class AdCampaign {
                     || key.equalsIgnoreCase("campaign_type")
                     || key.equalsIgnoreCase("click_through_rate")
                     || key.equalsIgnoreCase("clicks")
+                    || key.equalsIgnoreCase("comments")
                     || key.equalsIgnoreCase("completed_registration_value")
                     || key.equalsIgnoreCase("completed_registrations")
                     || key.equalsIgnoreCase("contact_value")
@@ -3960,6 +4072,7 @@ public final class AdCampaign {
                     || key.equalsIgnoreCase("issues")
                     || key.equalsIgnoreCase("lead_value")
                     || key.equalsIgnoreCase("leads")
+                    || key.equalsIgnoreCase("likes")
                     || key.equalsIgnoreCase("link_clicks")
                     || key.equalsIgnoreCase("next_schedule_change_at")
                     || key.equalsIgnoreCase("objective")
@@ -3972,6 +4085,7 @@ public final class AdCampaign {
                     || key.equalsIgnoreCase("return_on_ad_spend")
                     || key.equalsIgnoreCase("schedule_value")
                     || key.equalsIgnoreCase("schedules")
+                    || key.equalsIgnoreCase("shares")
                     || key.equalsIgnoreCase("special_ad_categories")
                     || key.equalsIgnoreCase("spend")
                     || key.equalsIgnoreCase("spend_currency")

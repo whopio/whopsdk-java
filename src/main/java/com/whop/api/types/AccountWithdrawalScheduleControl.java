@@ -30,16 +30,20 @@ public final class AccountWithdrawalScheduleControl {
 
     private final Optional<String> nextPayoutDate;
 
+    private final Optional<String> payoutMethodId;
+
     private final Map<String, Object> additionalProperties;
 
     private AccountWithdrawalScheduleControl(
             Optional<Integer> day,
             AccountWithdrawalScheduleControlFrequency frequency,
             Optional<String> nextPayoutDate,
+            Optional<String> payoutMethodId,
             Map<String, Object> additionalProperties) {
         this.day = day;
         this.frequency = frequency;
         this.nextPayoutDate = nextPayoutDate;
+        this.payoutMethodId = payoutMethodId;
         this.additionalProperties = additionalProperties;
     }
 
@@ -73,6 +77,17 @@ public final class AccountWithdrawalScheduleControl {
         return nextPayoutDate;
     }
 
+    /**
+     * @return Payout method ID, prefixed <code>potk_</code>, that automatic withdrawals pay out to. <code>null</code> without the <code>payout:destination:read</code> scope, when no payout method is set, or when it can no longer receive payouts.
+     */
+    @JsonIgnore
+    public Optional<String> getPayoutMethodId() {
+        if (payoutMethodId == null) {
+            return Optional.empty();
+        }
+        return payoutMethodId;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("day")
     private Optional<Integer> _getDay() {
@@ -83,6 +98,12 @@ public final class AccountWithdrawalScheduleControl {
     @JsonProperty("next_payout_date")
     private Optional<String> _getNextPayoutDate() {
         return nextPayoutDate;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("payout_method_id")
+    private Optional<String> _getPayoutMethodId() {
+        return payoutMethodId;
     }
 
     @java.lang.Override
@@ -99,12 +120,13 @@ public final class AccountWithdrawalScheduleControl {
     private boolean equalTo(AccountWithdrawalScheduleControl other) {
         return day.equals(other.day)
                 && frequency.equals(other.frequency)
-                && nextPayoutDate.equals(other.nextPayoutDate);
+                && nextPayoutDate.equals(other.nextPayoutDate)
+                && payoutMethodId.equals(other.payoutMethodId);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.day, this.frequency, this.nextPayoutDate);
+        return Objects.hash(this.day, this.frequency, this.nextPayoutDate, this.payoutMethodId);
     }
 
     @java.lang.Override
@@ -149,11 +171,22 @@ public final class AccountWithdrawalScheduleControl {
         _FinalStage nextPayoutDate(String nextPayoutDate);
 
         _FinalStage nextPayoutDate(Nullable<String> nextPayoutDate);
+
+        /**
+         * <p>Payout method ID, prefixed <code>potk_</code>, that automatic withdrawals pay out to. <code>null</code> without the <code>payout:destination:read</code> scope, when no payout method is set, or when it can no longer receive payouts.</p>
+         */
+        _FinalStage payoutMethodId(Optional<String> payoutMethodId);
+
+        _FinalStage payoutMethodId(String payoutMethodId);
+
+        _FinalStage payoutMethodId(Nullable<String> payoutMethodId);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder implements FrequencyStage, _FinalStage {
         private AccountWithdrawalScheduleControlFrequency frequency;
+
+        private Optional<String> payoutMethodId = Optional.empty();
 
         private Optional<String> nextPayoutDate = Optional.empty();
 
@@ -168,6 +201,7 @@ public final class AccountWithdrawalScheduleControl {
             day(other.getDay());
             frequency(other.getFrequency());
             nextPayoutDate(other.getNextPayoutDate());
+            payoutMethodId(other.getPayoutMethodId());
             return this;
         }
 
@@ -179,6 +213,42 @@ public final class AccountWithdrawalScheduleControl {
         @JsonSetter("frequency")
         public _FinalStage frequency(@NotNull AccountWithdrawalScheduleControlFrequency frequency) {
             this.frequency = Objects.requireNonNull(frequency, "frequency must not be null");
+            return this;
+        }
+
+        /**
+         * <p>Payout method ID, prefixed <code>potk_</code>, that automatic withdrawals pay out to. <code>null</code> without the <code>payout:destination:read</code> scope, when no payout method is set, or when it can no longer receive payouts.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage payoutMethodId(Nullable<String> payoutMethodId) {
+            if (payoutMethodId.isNull()) {
+                this.payoutMethodId = null;
+            } else if (payoutMethodId.isEmpty()) {
+                this.payoutMethodId = Optional.empty();
+            } else {
+                this.payoutMethodId = Optional.of(payoutMethodId.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Payout method ID, prefixed <code>potk_</code>, that automatic withdrawals pay out to. <code>null</code> without the <code>payout:destination:read</code> scope, when no payout method is set, or when it can no longer receive payouts.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage payoutMethodId(String payoutMethodId) {
+            this.payoutMethodId = Optional.ofNullable(payoutMethodId);
+            return this;
+        }
+
+        /**
+         * <p>Payout method ID, prefixed <code>potk_</code>, that automatic withdrawals pay out to. <code>null</code> without the <code>payout:destination:read</code> scope, when no payout method is set, or when it can no longer receive payouts.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "payout_method_id", nulls = Nulls.SKIP)
+        public _FinalStage payoutMethodId(Optional<String> payoutMethodId) {
+            this.payoutMethodId = payoutMethodId;
             return this;
         }
 
@@ -256,14 +326,16 @@ public final class AccountWithdrawalScheduleControl {
 
         @java.lang.Override
         public AccountWithdrawalScheduleControl build() {
-            return new AccountWithdrawalScheduleControl(day, frequency, nextPayoutDate, additionalProperties);
+            return new AccountWithdrawalScheduleControl(
+                    day, frequency, nextPayoutDate, payoutMethodId, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("day")
                     || key.equalsIgnoreCase("frequency")
-                    || key.equalsIgnoreCase("next_payout_date")) {
+                    || key.equalsIgnoreCase("next_payout_date")
+                    || key.equalsIgnoreCase("payout_method_id")) {
                 return;
             }
             this.additionalProperties.put(key, value);

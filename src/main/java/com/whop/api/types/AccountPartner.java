@@ -71,7 +71,7 @@ public final class AccountPartner {
     }
 
     /**
-     * @return Email address for contacting the partner. Null when the partner has not added their own email address.
+     * @return Email address for contacting the partner. Null when the partner has not added their own email address. Also null for a subaccount whose partner came from an <code>affiliate_code</code>.
      */
     @JsonIgnore
     public Optional<String> getEmail() {
@@ -109,7 +109,7 @@ public final class AccountPartner {
     }
 
     /**
-     * @return Business the partner referred this account on behalf of, when the referral belongs to their team. <code>null</code> for a personal referral.
+     * @return Business the partner referred this account on behalf of, when the referral belongs to their team. <code>null</code> for a personal referral. Also <code>null</code> for a subaccount whose partner came from an <code>affiliate_code</code>.
      */
     @JsonIgnore
     public Optional<AccountSummary> getReferringAccount() {
@@ -243,7 +243,7 @@ public final class AccountPartner {
         _FinalStage addAllBadges(List<UserBadge> badges);
 
         /**
-         * <p>Email address for contacting the partner. Null when the partner has not added their own email address.</p>
+         * <p>Email address for contacting the partner. Null when the partner has not added their own email address. Also null for a subaccount whose partner came from an <code>affiliate_code</code>.</p>
          */
         _FinalStage email(Optional<String> email);
 
@@ -261,7 +261,7 @@ public final class AccountPartner {
         _FinalStage name(Nullable<String> name);
 
         /**
-         * <p>Business the partner referred this account on behalf of, when the referral belongs to their team. <code>null</code> for a personal referral.</p>
+         * <p>Business the partner referred this account on behalf of, when the referral belongs to their team. <code>null</code> for a personal referral. Also <code>null</code> for a subaccount whose partner came from an <code>affiliate_code</code>.</p>
          */
         _FinalStage referringAccount(Optional<AccountSummary> referringAccount);
 
@@ -384,7 +384,7 @@ public final class AccountPartner {
         }
 
         /**
-         * <p>Business the partner referred this account on behalf of, when the referral belongs to their team. <code>null</code> for a personal referral.</p>
+         * <p>Business the partner referred this account on behalf of, when the referral belongs to their team. <code>null</code> for a personal referral. Also <code>null</code> for a subaccount whose partner came from an <code>affiliate_code</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -400,7 +400,7 @@ public final class AccountPartner {
         }
 
         /**
-         * <p>Business the partner referred this account on behalf of, when the referral belongs to their team. <code>null</code> for a personal referral.</p>
+         * <p>Business the partner referred this account on behalf of, when the referral belongs to their team. <code>null</code> for a personal referral. Also <code>null</code> for a subaccount whose partner came from an <code>affiliate_code</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -410,7 +410,7 @@ public final class AccountPartner {
         }
 
         /**
-         * <p>Business the partner referred this account on behalf of, when the referral belongs to their team. <code>null</code> for a personal referral.</p>
+         * <p>Business the partner referred this account on behalf of, when the referral belongs to their team. <code>null</code> for a personal referral. Also <code>null</code> for a subaccount whose partner came from an <code>affiliate_code</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "referring_account", nulls = Nulls.SKIP)
@@ -456,7 +456,7 @@ public final class AccountPartner {
         }
 
         /**
-         * <p>Email address for contacting the partner. Null when the partner has not added their own email address.</p>
+         * <p>Email address for contacting the partner. Null when the partner has not added their own email address. Also null for a subaccount whose partner came from an <code>affiliate_code</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -472,7 +472,7 @@ public final class AccountPartner {
         }
 
         /**
-         * <p>Email address for contacting the partner. Null when the partner has not added their own email address.</p>
+         * <p>Email address for contacting the partner. Null when the partner has not added their own email address. Also null for a subaccount whose partner came from an <code>affiliate_code</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -482,7 +482,7 @@ public final class AccountPartner {
         }
 
         /**
-         * <p>Email address for contacting the partner. Null when the partner has not added their own email address.</p>
+         * <p>Email address for contacting the partner. Null when the partner has not added their own email address. Also null for a subaccount whose partner came from an <code>affiliate_code</code>.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "email", nulls = Nulls.SKIP)

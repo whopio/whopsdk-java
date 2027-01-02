@@ -43,6 +43,8 @@ public final class Ad {
 
     private final double clicks;
 
+    private final double comments;
+
     private final double completedRegistrationValue;
 
     private final double completedRegistrations;
@@ -109,7 +111,11 @@ public final class Ad {
 
     private final double leads;
 
+    private final double likes;
+
     private final double linkClicks;
+
+    private final Optional<String> postUrl;
 
     private final List<AdText> primaryTexts;
 
@@ -132,6 +138,8 @@ public final class Ad {
     private final double scheduleValue;
 
     private final double schedules;
+
+    private final double shares;
 
     private final double spend;
 
@@ -170,6 +178,7 @@ public final class Ad {
             Optional<AdCallToAction> callToAction,
             double clickThroughRate,
             double clicks,
+            double comments,
             double completedRegistrationValue,
             double completedRegistrations,
             double contactValue,
@@ -203,7 +212,9 @@ public final class Ad {
             List<AdPlatformIssue> issues,
             double leadValue,
             double leads,
+            double likes,
             double linkClicks,
+            Optional<String> postUrl,
             List<AdText> primaryTexts,
             double purchaseValue,
             double purchases,
@@ -215,6 +226,7 @@ public final class Ad {
             double returnOnAdSpend,
             double scheduleValue,
             double schedules,
+            double shares,
             double spend,
             Optional<String> spendCurrency,
             AdStatus status,
@@ -237,6 +249,7 @@ public final class Ad {
         this.callToAction = callToAction;
         this.clickThroughRate = clickThroughRate;
         this.clicks = clicks;
+        this.comments = comments;
         this.completedRegistrationValue = completedRegistrationValue;
         this.completedRegistrations = completedRegistrations;
         this.contactValue = contactValue;
@@ -270,7 +283,9 @@ public final class Ad {
         this.issues = issues;
         this.leadValue = leadValue;
         this.leads = leads;
+        this.likes = likes;
         this.linkClicks = linkClicks;
+        this.postUrl = postUrl;
         this.primaryTexts = primaryTexts;
         this.purchaseValue = purchaseValue;
         this.purchases = purchases;
@@ -282,6 +297,7 @@ public final class Ad {
         this.returnOnAdSpend = returnOnAdSpend;
         this.scheduleValue = scheduleValue;
         this.schedules = schedules;
+        this.shares = shares;
         this.spend = spend;
         this.spendCurrency = spendCurrency;
         this.status = status;
@@ -366,6 +382,14 @@ public final class Ad {
     @JsonProperty("clicks")
     public double getClicks() {
         return clicks;
+    }
+
+    /**
+     * @return Comments on the ad in this period, as reported. Zero when none were reported.
+     */
+    @JsonProperty("comments")
+    public double getComments() {
+        return comments;
     }
 
     /**
@@ -660,11 +684,30 @@ public final class Ad {
     }
 
     /**
+     * @return Likes on the ad in this period, as reported. Zero when none were reported.
+     */
+    @JsonProperty("likes")
+    public double getLikes() {
+        return likes;
+    }
+
+    /**
      * @return Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
      */
     @JsonProperty("link_clicks")
     public double getLinkClicks() {
         return linkClicks;
+    }
+
+    /**
+     * @return An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.
+     */
+    @JsonIgnore
+    public Optional<String> getPostUrl() {
+        if (postUrl == null) {
+            return Optional.empty();
+        }
+        return postUrl;
     }
 
     @JsonProperty("primary_texts")
@@ -756,6 +799,14 @@ public final class Ad {
     @JsonProperty("schedules")
     public double getSchedules() {
         return schedules;
+    }
+
+    /**
+     * @return Shares of the ad in this period, as reported. Zero when none were reported.
+     */
+    @JsonProperty("shares")
+    public double getShares() {
+        return shares;
     }
 
     /**
@@ -965,6 +1016,12 @@ public final class Ad {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("post_url")
+    private Optional<String> _getPostUrl() {
+        return postUrl;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("result_event")
     private Optional<AdResultEvent> _getResultEvent() {
         return resultEvent;
@@ -1026,6 +1083,7 @@ public final class Ad {
                 && callToAction.equals(other.callToAction)
                 && clickThroughRate == other.clickThroughRate
                 && clicks == other.clicks
+                && comments == other.comments
                 && completedRegistrationValue == other.completedRegistrationValue
                 && completedRegistrations == other.completedRegistrations
                 && contactValue == other.contactValue
@@ -1059,7 +1117,9 @@ public final class Ad {
                 && issues.equals(other.issues)
                 && leadValue == other.leadValue
                 && leads == other.leads
+                && likes == other.likes
                 && linkClicks == other.linkClicks
+                && postUrl.equals(other.postUrl)
                 && primaryTexts.equals(other.primaryTexts)
                 && purchaseValue == other.purchaseValue
                 && purchases == other.purchases
@@ -1071,6 +1131,7 @@ public final class Ad {
                 && returnOnAdSpend == other.returnOnAdSpend
                 && scheduleValue == other.scheduleValue
                 && schedules == other.schedules
+                && shares == other.shares
                 && spend == other.spend
                 && spendCurrency.equals(other.spendCurrency)
                 && status.equals(other.status)
@@ -1097,6 +1158,7 @@ public final class Ad {
                 this.callToAction,
                 this.clickThroughRate,
                 this.clicks,
+                this.comments,
                 this.completedRegistrationValue,
                 this.completedRegistrations,
                 this.contactValue,
@@ -1130,7 +1192,9 @@ public final class Ad {
                 this.issues,
                 this.leadValue,
                 this.leads,
+                this.likes,
                 this.linkClicks,
+                this.postUrl,
                 this.primaryTexts,
                 this.purchaseValue,
                 this.purchases,
@@ -1142,6 +1206,7 @@ public final class Ad {
                 this.returnOnAdSpend,
                 this.scheduleValue,
                 this.schedules,
+                this.shares,
                 this.spend,
                 this.spendCurrency,
                 this.status,
@@ -1207,7 +1272,14 @@ public final class Ad {
         /**
          * <p>The number of clicks.</p>
          */
-        CompletedRegistrationValueStage clicks(double clicks);
+        CommentsStage clicks(double clicks);
+    }
+
+    public interface CommentsStage {
+        /**
+         * <p>Comments on the ad in this period, as reported. Zero when none were reported.</p>
+         */
+        CompletedRegistrationValueStage comments(double comments);
     }
 
     public interface CompletedRegistrationValueStage {
@@ -1305,7 +1377,14 @@ public final class Ad {
         /**
          * <p>Whop pixel-attributed leads, last-click.</p>
          */
-        LinkClicksStage leads(double leads);
+        LikesStage leads(double leads);
+    }
+
+    public interface LikesStage {
+        /**
+         * <p>Likes on the ad in this period, as reported. Zero when none were reported.</p>
+         */
+        LinkClicksStage likes(double likes);
     }
 
     public interface LinkClicksStage {
@@ -1354,7 +1433,14 @@ public final class Ad {
         /**
          * <p>Whop pixel-attributed schedule events, last-click.</p>
          */
-        SpendStage schedules(double schedules);
+        SharesStage schedules(double schedules);
+    }
+
+    public interface SharesStage {
+        /**
+         * <p>Shares of the ad in this period, as reported. Zero when none were reported.</p>
+         */
+        SpendStage shares(double shares);
     }
 
     public interface SpendStage {
@@ -1597,6 +1683,15 @@ public final class Ad {
 
         _FinalStage addAllIssues(List<AdPlatformIssue> issues);
 
+        /**
+         * <p>An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.</p>
+         */
+        _FinalStage postUrl(Optional<String> postUrl);
+
+        _FinalStage postUrl(String postUrl);
+
+        _FinalStage postUrl(Nullable<String> postUrl);
+
         _FinalStage primaryTexts(List<AdText> primaryTexts);
 
         _FinalStage addPrimaryTexts(AdText primaryTexts);
@@ -1690,6 +1785,7 @@ public final class Ad {
                     AddedToCartsStage,
                     ClickThroughRateStage,
                     ClicksStage,
+                    CommentsStage,
                     CompletedRegistrationValueStage,
                     CompletedRegistrationsStage,
                     ContactValueStage,
@@ -1704,6 +1800,7 @@ public final class Ad {
                     ImpressionsStage,
                     LeadValueStage,
                     LeadsStage,
+                    LikesStage,
                     LinkClicksStage,
                     PurchaseValueStage,
                     PurchasesStage,
@@ -1711,6 +1808,7 @@ public final class Ad {
                     ReturnOnAdSpendStage,
                     ScheduleValueStage,
                     SchedulesStage,
+                    SharesStage,
                     SpendStage,
                     StatusStage,
                     SubmittedApplicationValueStage,
@@ -1731,6 +1829,8 @@ public final class Ad {
         private double clickThroughRate;
 
         private double clicks;
+
+        private double comments;
 
         private double completedRegistrationValue;
 
@@ -1760,6 +1860,8 @@ public final class Ad {
 
         private double leads;
 
+        private double likes;
+
         private double linkClicks;
 
         private double purchaseValue;
@@ -1773,6 +1875,8 @@ public final class Ad {
         private double scheduleValue;
 
         private double schedules;
+
+        private double shares;
 
         private double spend;
 
@@ -1809,6 +1913,8 @@ public final class Ad {
         private List<File> referenceFiles = new ArrayList<>();
 
         private List<AdText> primaryTexts = new ArrayList<>();
+
+        private Optional<String> postUrl = Optional.empty();
 
         private List<AdPlatformIssue> issues = new ArrayList<>();
 
@@ -1866,6 +1972,7 @@ public final class Ad {
             callToAction(other.getCallToAction());
             clickThroughRate(other.getClickThroughRate());
             clicks(other.getClicks());
+            comments(other.getComments());
             completedRegistrationValue(other.getCompletedRegistrationValue());
             completedRegistrations(other.getCompletedRegistrations());
             contactValue(other.getContactValue());
@@ -1899,7 +2006,9 @@ public final class Ad {
             issues(other.getIssues());
             leadValue(other.getLeadValue());
             leads(other.getLeads());
+            likes(other.getLikes());
             linkClicks(other.getLinkClicks());
+            postUrl(other.getPostUrl());
             primaryTexts(other.getPrimaryTexts());
             purchaseValue(other.getPurchaseValue());
             purchases(other.getPurchases());
@@ -1911,6 +2020,7 @@ public final class Ad {
             returnOnAdSpend(other.getReturnOnAdSpend());
             scheduleValue(other.getScheduleValue());
             schedules(other.getSchedules());
+            shares(other.getShares());
             spend(other.getSpend());
             spendCurrency(other.getSpendCurrency());
             status(other.getStatus());
@@ -1988,8 +2098,19 @@ public final class Ad {
          */
         @java.lang.Override
         @JsonSetter("clicks")
-        public CompletedRegistrationValueStage clicks(double clicks) {
+        public CommentsStage clicks(double clicks) {
             this.clicks = clicks;
+            return this;
+        }
+
+        /**
+         * <p>Comments on the ad in this period, as reported. Zero when none were reported.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("comments")
+        public CompletedRegistrationValueStage comments(double comments) {
+            this.comments = comments;
             return this;
         }
 
@@ -2142,8 +2263,19 @@ public final class Ad {
          */
         @java.lang.Override
         @JsonSetter("leads")
-        public LinkClicksStage leads(double leads) {
+        public LikesStage leads(double leads) {
             this.leads = leads;
+            return this;
+        }
+
+        /**
+         * <p>Likes on the ad in this period, as reported. Zero when none were reported.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("likes")
+        public LinkClicksStage likes(double likes) {
+            this.likes = likes;
             return this;
         }
 
@@ -2219,8 +2351,19 @@ public final class Ad {
          */
         @java.lang.Override
         @JsonSetter("schedules")
-        public SpendStage schedules(double schedules) {
+        public SharesStage schedules(double schedules) {
             this.schedules = schedules;
+            return this;
+        }
+
+        /**
+         * <p>Shares of the ad in this period, as reported. Zero when none were reported.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("shares")
+        public SpendStage shares(double shares) {
+            this.shares = shares;
             return this;
         }
 
@@ -2644,6 +2787,42 @@ public final class Ad {
             if (primaryTexts != null) {
                 this.primaryTexts.addAll(primaryTexts);
             }
+            return this;
+        }
+
+        /**
+         * <p>An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage postUrl(Nullable<String> postUrl) {
+            if (postUrl.isNull()) {
+                this.postUrl = null;
+            } else if (postUrl.isEmpty()) {
+                this.postUrl = Optional.empty();
+            } else {
+                this.postUrl = Optional.of(postUrl.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage postUrl(String postUrl) {
+            this.postUrl = Optional.ofNullable(postUrl);
+            return this;
+        }
+
+        /**
+         * <p>An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "post_url", nulls = Nulls.SKIP)
+        public _FinalStage postUrl(Optional<String> postUrl) {
+            this.postUrl = postUrl;
             return this;
         }
 
@@ -3364,6 +3543,7 @@ public final class Ad {
                     callToAction,
                     clickThroughRate,
                     clicks,
+                    comments,
                     completedRegistrationValue,
                     completedRegistrations,
                     contactValue,
@@ -3397,7 +3577,9 @@ public final class Ad {
                     issues,
                     leadValue,
                     leads,
+                    likes,
                     linkClicks,
+                    postUrl,
                     primaryTexts,
                     purchaseValue,
                     purchases,
@@ -3409,6 +3591,7 @@ public final class Ad {
                     returnOnAdSpend,
                     scheduleValue,
                     schedules,
+                    shares,
                     spend,
                     spendCurrency,
                     status,
@@ -3435,6 +3618,7 @@ public final class Ad {
                     || key.equalsIgnoreCase("call_to_action")
                     || key.equalsIgnoreCase("click_through_rate")
                     || key.equalsIgnoreCase("clicks")
+                    || key.equalsIgnoreCase("comments")
                     || key.equalsIgnoreCase("completed_registration_value")
                     || key.equalsIgnoreCase("completed_registrations")
                     || key.equalsIgnoreCase("contact_value")
@@ -3468,7 +3652,9 @@ public final class Ad {
                     || key.equalsIgnoreCase("issues")
                     || key.equalsIgnoreCase("lead_value")
                     || key.equalsIgnoreCase("leads")
+                    || key.equalsIgnoreCase("likes")
                     || key.equalsIgnoreCase("link_clicks")
+                    || key.equalsIgnoreCase("post_url")
                     || key.equalsIgnoreCase("primary_texts")
                     || key.equalsIgnoreCase("purchase_value")
                     || key.equalsIgnoreCase("purchases")
@@ -3480,6 +3666,7 @@ public final class Ad {
                     || key.equalsIgnoreCase("return_on_ad_spend")
                     || key.equalsIgnoreCase("schedule_value")
                     || key.equalsIgnoreCase("schedules")
+                    || key.equalsIgnoreCase("shares")
                     || key.equalsIgnoreCase("spend")
                     || key.equalsIgnoreCase("spend_currency")
                     || key.equalsIgnoreCase("status")

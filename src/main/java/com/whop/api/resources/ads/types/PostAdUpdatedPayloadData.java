@@ -61,6 +61,8 @@ public final class PostAdUpdatedPayloadData {
 
     private final List<AdPlatformIssue> issues;
 
+    private final Optional<String> postUrl;
+
     private final List<AdText> primaryTexts;
 
     private final List<File> referenceFiles;
@@ -92,6 +94,7 @@ public final class PostAdUpdatedPayloadData {
             List<AdText> headlines,
             String id,
             List<AdPlatformIssue> issues,
+            Optional<String> postUrl,
             List<AdText> primaryTexts,
             List<File> referenceFiles,
             PostAdUpdatedPayloadDataStatus status,
@@ -114,6 +117,7 @@ public final class PostAdUpdatedPayloadData {
         this.headlines = headlines;
         this.id = id;
         this.issues = issues;
+        this.postUrl = postUrl;
         this.primaryTexts = primaryTexts;
         this.referenceFiles = referenceFiles;
         this.status = status;
@@ -236,6 +240,17 @@ public final class PostAdUpdatedPayloadData {
         return issues;
     }
 
+    /**
+     * @return An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.
+     */
+    @JsonIgnore
+    public Optional<String> getPostUrl() {
+        if (postUrl == null) {
+            return Optional.empty();
+        }
+        return postUrl;
+    }
+
     @JsonProperty("primary_texts")
     public List<AdText> getPrimaryTexts() {
         return primaryTexts;
@@ -317,6 +332,12 @@ public final class PostAdUpdatedPayloadData {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("post_url")
+    private Optional<String> _getPostUrl() {
+        return postUrl;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("title")
     private Optional<String> _getTitle() {
         return title;
@@ -354,6 +375,7 @@ public final class PostAdUpdatedPayloadData {
                 && headlines.equals(other.headlines)
                 && id.equals(other.id)
                 && issues.equals(other.issues)
+                && postUrl.equals(other.postUrl)
                 && primaryTexts.equals(other.primaryTexts)
                 && referenceFiles.equals(other.referenceFiles)
                 && status.equals(other.status)
@@ -380,6 +402,7 @@ public final class PostAdUpdatedPayloadData {
                 this.headlines,
                 this.id,
                 this.issues,
+                this.postUrl,
                 this.primaryTexts,
                 this.referenceFiles,
                 this.status,
@@ -523,6 +546,15 @@ public final class PostAdUpdatedPayloadData {
 
         _FinalStage addAllIssues(List<AdPlatformIssue> issues);
 
+        /**
+         * <p>An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.</p>
+         */
+        _FinalStage postUrl(Optional<String> postUrl);
+
+        _FinalStage postUrl(String postUrl);
+
+        _FinalStage postUrl(Nullable<String> postUrl);
+
         _FinalStage primaryTexts(List<AdText> primaryTexts);
 
         _FinalStage addPrimaryTexts(AdText primaryTexts);
@@ -600,6 +632,8 @@ public final class PostAdUpdatedPayloadData {
 
         private List<AdText> primaryTexts = new ArrayList<>();
 
+        private Optional<String> postUrl = Optional.empty();
+
         private List<AdPlatformIssue> issues = new ArrayList<>();
 
         private List<AdText> headlines = new ArrayList<>();
@@ -636,6 +670,7 @@ public final class PostAdUpdatedPayloadData {
             headlines(other.getHeadlines());
             id(other.getId());
             issues(other.getIssues());
+            postUrl(other.getPostUrl());
             primaryTexts(other.getPrimaryTexts());
             referenceFiles(other.getReferenceFiles());
             status(other.getStatus());
@@ -886,6 +921,42 @@ public final class PostAdUpdatedPayloadData {
             if (primaryTexts != null) {
                 this.primaryTexts.addAll(primaryTexts);
             }
+            return this;
+        }
+
+        /**
+         * <p>An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage postUrl(Nullable<String> postUrl) {
+            if (postUrl.isNull()) {
+                this.postUrl = null;
+            } else if (postUrl.isEmpty()) {
+                this.postUrl = Optional.empty();
+            } else {
+                this.postUrl = Optional.of(postUrl.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage postUrl(String postUrl) {
+            this.postUrl = Optional.ofNullable(postUrl);
+            return this;
+        }
+
+        /**
+         * <p>An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "post_url", nulls = Nulls.SKIP)
+        public _FinalStage postUrl(Optional<String> postUrl) {
+            this.postUrl = postUrl;
             return this;
         }
 
@@ -1146,6 +1217,7 @@ public final class PostAdUpdatedPayloadData {
                     headlines,
                     id,
                     issues,
+                    postUrl,
                     primaryTexts,
                     referenceFiles,
                     status,
@@ -1172,6 +1244,7 @@ public final class PostAdUpdatedPayloadData {
                     || key.equalsIgnoreCase("headlines")
                     || key.equalsIgnoreCase("id")
                     || key.equalsIgnoreCase("issues")
+                    || key.equalsIgnoreCase("post_url")
                     || key.equalsIgnoreCase("primary_texts")
                     || key.equalsIgnoreCase("reference_files")
                     || key.equalsIgnoreCase("status")

@@ -129,7 +129,7 @@ public class AsyncAccountsClient {
     }
 
     /**
-     * Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation.
+     * Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
      */
     public CompletableFuture<Account> create() {
         CompletableFuture<WhopApiHttpResponse<Account>> rawFuture = this.rawClient.create();
@@ -143,7 +143,7 @@ public class AsyncAccountsClient {
     }
 
     /**
-     * Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation.
+     * Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
      */
     public CompletableFuture<Account> create(RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Account>> rawFuture = this.rawClient.create(requestOptions);
@@ -157,7 +157,7 @@ public class AsyncAccountsClient {
     }
 
     /**
-     * Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation.
+     * Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
      */
     public CompletableFuture<Account> create(CreateAccountsRequest request) {
         CompletableFuture<WhopApiHttpResponse<Account>> rawFuture = this.rawClient.create(request);
@@ -171,7 +171,7 @@ public class AsyncAccountsClient {
     }
 
     /**
-     * Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation.
+     * Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
      */
     public CompletableFuture<Account> create(CreateAccountsRequest request, RequestOptions requestOptions) {
         CompletableFuture<WhopApiHttpResponse<Account>> rawFuture = this.rawClient.create(request, requestOptions);

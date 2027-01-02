@@ -20,6 +20,7 @@ import com.whop.api.errors.BadRequestError;
 import com.whop.api.errors.ConflictError;
 import com.whop.api.errors.ForbiddenError;
 import com.whop.api.errors.NotFoundError;
+import com.whop.api.errors.TooManyRequestsError;
 import com.whop.api.errors.UnauthorizedError;
 import com.whop.api.resources.members.requests.BanMembersRequest;
 import com.whop.api.resources.members.requests.CreateMembersRequest;
@@ -206,6 +207,10 @@ public class AsyncRawMembersClient {
                     request.getMostRecentActions().get(),
                     true);
         }
+        if (request.getInvoiceStatuses().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "invoice_statuses", request.getInvoiceStatuses().get(), true);
+        }
         if (request.getProductIds().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "product_ids", request.getProductIds().get(), true);
@@ -295,6 +300,11 @@ public class AsyncRawMembersClient {
                                 return;
                             case 403:
                                 future.completeExceptionally(new ForbiddenError(
+                                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
+                                        response));
+                                return;
+                            case 429:
+                                future.completeExceptionally(new TooManyRequestsError(
                                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class),
                                         response));
                                 return;

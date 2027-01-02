@@ -7,25 +7,21 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class FinancingProviderProvider {
+    public static final FinancingProviderProvider SPLITIT = new FinancingProviderProvider(Value.SPLITIT, "splitit");
+
+    public static final FinancingProviderProvider SEZZLE = new FinancingProviderProvider(Value.SEZZLE, "sezzle");
+
     public static final FinancingProviderProvider ADDI = new FinancingProviderProvider(Value.ADDI, "addi");
 
     public static final FinancingProviderProvider AFTERPAY_CLEARPAY =
             new FinancingProviderProvider(Value.AFTERPAY_CLEARPAY, "afterpay_clearpay");
 
-    public static final FinancingProviderProvider FLEX_PAY = new FinancingProviderProvider(Value.FLEX_PAY, "flex_pay");
+    public static final FinancingProviderProvider TABBY = new FinancingProviderProvider(Value.TABBY, "tabby");
 
     public static final FinancingProviderProvider CLARITYPAY =
             new FinancingProviderProvider(Value.CLARITYPAY, "claritypay");
 
     public static final FinancingProviderProvider ZIP = new FinancingProviderProvider(Value.ZIP, "zip");
-
-    public static final FinancingProviderProvider ALMA = new FinancingProviderProvider(Value.ALMA, "alma");
-
-    public static final FinancingProviderProvider SPLITIT = new FinancingProviderProvider(Value.SPLITIT, "splitit");
-
-    public static final FinancingProviderProvider SEZZLE = new FinancingProviderProvider(Value.SEZZLE, "sezzle");
-
-    public static final FinancingProviderProvider TABBY = new FinancingProviderProvider(Value.TABBY, "tabby");
 
     public static final FinancingProviderProvider ONEY = new FinancingProviderProvider(Value.ONEY, "oney");
 
@@ -34,6 +30,8 @@ public final class FinancingProviderProvider {
     public static final FinancingProviderProvider KUESKI = new FinancingProviderProvider(Value.KUESKI, "kueski");
 
     public static final FinancingProviderProvider TAMARA = new FinancingProviderProvider(Value.TAMARA, "tamara");
+
+    public static final FinancingProviderProvider ALMA = new FinancingProviderProvider(Value.ALMA, "alma");
 
     private final Value value;
 
@@ -68,24 +66,20 @@ public final class FinancingProviderProvider {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
-            case ADDI:
-                return visitor.visitAddi();
-            case AFTERPAY_CLEARPAY:
-                return visitor.visitAfterpayClearpay();
-            case FLEX_PAY:
-                return visitor.visitFlexPay();
-            case CLARITYPAY:
-                return visitor.visitClaritypay();
-            case ZIP:
-                return visitor.visitZip();
-            case ALMA:
-                return visitor.visitAlma();
             case SPLITIT:
                 return visitor.visitSplitit();
             case SEZZLE:
                 return visitor.visitSezzle();
+            case ADDI:
+                return visitor.visitAddi();
+            case AFTERPAY_CLEARPAY:
+                return visitor.visitAfterpayClearpay();
             case TABBY:
                 return visitor.visitTabby();
+            case CLARITYPAY:
+                return visitor.visitClaritypay();
+            case ZIP:
+                return visitor.visitZip();
             case ONEY:
                 return visitor.visitOney();
             case KLARNA:
@@ -94,6 +88,8 @@ public final class FinancingProviderProvider {
                 return visitor.visitKueski();
             case TAMARA:
                 return visitor.visitTamara();
+            case ALMA:
+                return visitor.visitAlma();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -103,24 +99,20 @@ public final class FinancingProviderProvider {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static FinancingProviderProvider valueOf(String value) {
         switch (value) {
-            case "addi":
-                return ADDI;
-            case "afterpay_clearpay":
-                return AFTERPAY_CLEARPAY;
-            case "flex_pay":
-                return FLEX_PAY;
-            case "claritypay":
-                return CLARITYPAY;
-            case "zip":
-                return ZIP;
-            case "alma":
-                return ALMA;
             case "splitit":
                 return SPLITIT;
             case "sezzle":
                 return SEZZLE;
+            case "addi":
+                return ADDI;
+            case "afterpay_clearpay":
+                return AFTERPAY_CLEARPAY;
             case "tabby":
                 return TABBY;
+            case "claritypay":
+                return CLARITYPAY;
+            case "zip":
+                return ZIP;
             case "oney":
                 return ONEY;
             case "klarna":
@@ -129,6 +121,8 @@ public final class FinancingProviderProvider {
                 return KUESKI;
             case "tamara":
                 return TAMARA;
+            case "alma":
+                return ALMA;
             default:
                 return new FinancingProviderProvider(Value.UNKNOWN, value);
         }
@@ -159,8 +153,6 @@ public final class FinancingProviderProvider {
 
         CLARITYPAY,
 
-        FLEX_PAY,
-
         UNKNOWN
     }
 
@@ -188,8 +180,6 @@ public final class FinancingProviderProvider {
         T visitSplitit();
 
         T visitClaritypay();
-
-        T visitFlexPay();
 
         T visitUnknown(String unknownType);
     }

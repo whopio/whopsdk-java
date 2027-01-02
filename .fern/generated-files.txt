@@ -320,6 +320,8 @@ src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPayment
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPaymentControlsReserveAmountCurrency.java
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPaymentControlsReserveSetBy.java
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund.java
+src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPaymentControlsWithdrawalSchedule.java
+src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency.java
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestPrivacyPolicy.java
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestReturnPolicy.java
 src/main/java/com/whop/api/resources/accounts/types/UpdateAccountsRequestShippingPolicy.java
@@ -534,8 +536,11 @@ src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestBreakdownsIt
 src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestBreakdownsItemDimension.java
 src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestBreakdownsItemImpressions.java
 src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestBreakdownsItemSpend.java
+src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestComments.java
 src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestCostCap.java
 src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestImpressions.java
+src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestLikes.java
+src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestShares.java
 src/main/java/com/whop/api/resources/ads/types/ReportStatsAdsRequestSpend.java
 src/main/java/com/whop/api/resources/ads/types/RetrieveAdsRequestAttributionModel.java
 src/main/java/com/whop/api/resources/ads/types/UpdateAdsRequestCallToAction.java
@@ -1876,6 +1881,7 @@ src/main/java/com/whop/api/resources/members/requests/UpdateMembersRequest.java
 src/main/java/com/whop/api/resources/members/types/BanMembersRequestReason.java
 src/main/java/com/whop/api/resources/members/types/ListMembersRequestAccessLevel.java
 src/main/java/com/whop/api/resources/members/types/ListMembersRequestDirection.java
+src/main/java/com/whop/api/resources/members/types/ListMembersRequestInvoiceStatusesItem.java
 src/main/java/com/whop/api/resources/members/types/ListMembersRequestMembershipStatus.java
 src/main/java/com/whop/api/resources/members/types/ListMembersRequestMostRecentActionsItem.java
 src/main/java/com/whop/api/resources/members/types/ListMembersRequestOrder.java
@@ -4738,6 +4744,7 @@ src/main/java/com/whop/api/types/PaymentProcessingDetails.java
 src/main/java/com/whop/api/types/PaymentProviders.java
 src/main/java/com/whop/api/types/PaymentQr.java
 src/main/java/com/whop/api/types/PaymentQrInstructions.java
+src/main/java/com/whop/api/types/PaymentQrQrFormat.java
 src/main/java/com/whop/api/types/PaymentQuote.java
 src/main/java/com/whop/api/types/PaymentQuoteLineItem.java
 src/main/java/com/whop/api/types/PaymentQuoteLocatedBy.java

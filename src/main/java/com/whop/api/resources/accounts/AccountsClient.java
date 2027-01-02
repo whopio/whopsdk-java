@@ -96,28 +96,28 @@ public class AccountsClient {
     }
 
     /**
-     * Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation.
+     * Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
      */
     public Account create() {
         return this.rawClient.create().body();
     }
 
     /**
-     * Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation.
+     * Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
      */
     public Account create(RequestOptions requestOptions) {
         return this.rawClient.create(requestOptions).body();
     }
 
     /**
-     * Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation.
+     * Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
      */
     public Account create(CreateAccountsRequest request) {
         return this.rawClient.create(request).body();
     }
 
     /**
-     * Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation.
+     * Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (<code>tax_remitted_by</code>, <code>tax_type</code>, <code>product_tax_code_id</code>, <code>business_address</code>, <code>tax_identifiers</code>) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
      */
     public Account create(CreateAccountsRequest request, RequestOptions requestOptions) {
         return this.rawClient.create(request, requestOptions).body();

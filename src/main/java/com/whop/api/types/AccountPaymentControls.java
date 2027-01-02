@@ -212,7 +212,7 @@ public final class AccountPaymentControls {
     }
 
     /**
-     * @return How the account's balance automatically withdraws.
+     * @return How the account's balance automatically withdraws. You can change it with <code>PATCH /accounts/{id}</code>.
      */
     @JsonProperty("withdrawal_schedule")
     public AccountWithdrawalScheduleControl getWithdrawalSchedule() {
@@ -362,7 +362,7 @@ public final class AccountPaymentControls {
 
     public interface WithdrawalScheduleStage {
         /**
-         * <p>How the account's balance automatically withdraws.</p>
+         * <p>How the account's balance automatically withdraws. You can change it with <code>PATCH /accounts/{id}</code>.</p>
          */
         _FinalStage withdrawalSchedule(@NotNull AccountWithdrawalScheduleControl withdrawalSchedule);
     }
@@ -586,7 +586,7 @@ public final class AccountPaymentControls {
         }
 
         /**
-         * <p>How the account's balance automatically withdraws.</p>
+         * <p>How the account's balance automatically withdraws. You can change it with <code>PATCH /accounts/{id}</code>.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override

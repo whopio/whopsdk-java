@@ -49,6 +49,8 @@ public final class AdGroup {
 
     private final double clicks;
 
+    private final double comments;
+
     private final double completedRegistrationValue;
 
     private final double completedRegistrations;
@@ -121,6 +123,8 @@ public final class AdGroup {
 
     private final Optional<AdGroupLearningProgress> learningProgress;
 
+    private final double likes;
+
     private final double linkClicks;
 
     private final Optional<AdGroupMedium> medium;
@@ -146,6 +150,8 @@ public final class AdGroup {
     private final double scheduleValue;
 
     private final double schedules;
+
+    private final double shares;
 
     private final double spend;
 
@@ -185,6 +191,7 @@ public final class AdGroup {
             Optional<AdGroupBudgetType> budgetType,
             double clickThroughRate,
             double clicks,
+            double comments,
             double completedRegistrationValue,
             double completedRegistrations,
             double contactValue,
@@ -221,6 +228,7 @@ public final class AdGroup {
             double leadValue,
             double leads,
             Optional<AdGroupLearningProgress> learningProgress,
+            double likes,
             double linkClicks,
             Optional<AdGroupMedium> medium,
             Optional<String> nextScheduleChangeAt,
@@ -234,6 +242,7 @@ public final class AdGroup {
             double returnOnAdSpend,
             double scheduleValue,
             double schedules,
+            double shares,
             double spend,
             Optional<String> spendCurrency,
             Optional<String> startsAt,
@@ -258,6 +267,7 @@ public final class AdGroup {
         this.budgetType = budgetType;
         this.clickThroughRate = clickThroughRate;
         this.clicks = clicks;
+        this.comments = comments;
         this.completedRegistrationValue = completedRegistrationValue;
         this.completedRegistrations = completedRegistrations;
         this.contactValue = contactValue;
@@ -294,6 +304,7 @@ public final class AdGroup {
         this.leadValue = leadValue;
         this.leads = leads;
         this.learningProgress = learningProgress;
+        this.likes = likes;
         this.linkClicks = linkClicks;
         this.medium = medium;
         this.nextScheduleChangeAt = nextScheduleChangeAt;
@@ -307,6 +318,7 @@ public final class AdGroup {
         this.returnOnAdSpend = returnOnAdSpend;
         this.scheduleValue = scheduleValue;
         this.schedules = schedules;
+        this.shares = shares;
         this.spend = spend;
         this.spendCurrency = spendCurrency;
         this.startsAt = startsAt;
@@ -420,6 +432,14 @@ public final class AdGroup {
     @JsonProperty("clicks")
     public double getClicks() {
         return clicks;
+    }
+
+    /**
+     * @return Comments on the ad in this period, as reported. Zero when none were reported.
+     */
+    @JsonProperty("comments")
+    public double getComments() {
+        return comments;
     }
 
     /**
@@ -747,6 +767,14 @@ public final class AdGroup {
     }
 
     /**
+     * @return Likes on the ad in this period, as reported. Zero when none were reported.
+     */
+    @JsonProperty("likes")
+    public double getLikes() {
+        return likes;
+    }
+
+    /**
      * @return Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
      */
     @JsonProperty("link_clicks")
@@ -863,6 +891,14 @@ public final class AdGroup {
     @JsonProperty("schedules")
     public double getSchedules() {
         return schedules;
+    }
+
+    /**
+     * @return Shares of the ad in this period, as reported. Zero when none were reported.
+     */
+    @JsonProperty("shares")
+    public double getShares() {
+        return shares;
     }
 
     /**
@@ -1170,6 +1206,7 @@ public final class AdGroup {
                 && budgetType.equals(other.budgetType)
                 && clickThroughRate == other.clickThroughRate
                 && clicks == other.clicks
+                && comments == other.comments
                 && completedRegistrationValue == other.completedRegistrationValue
                 && completedRegistrations == other.completedRegistrations
                 && contactValue == other.contactValue
@@ -1206,6 +1243,7 @@ public final class AdGroup {
                 && leadValue == other.leadValue
                 && leads == other.leads
                 && learningProgress.equals(other.learningProgress)
+                && likes == other.likes
                 && linkClicks == other.linkClicks
                 && medium.equals(other.medium)
                 && nextScheduleChangeAt.equals(other.nextScheduleChangeAt)
@@ -1219,6 +1257,7 @@ public final class AdGroup {
                 && returnOnAdSpend == other.returnOnAdSpend
                 && scheduleValue == other.scheduleValue
                 && schedules == other.schedules
+                && shares == other.shares
                 && spend == other.spend
                 && spendCurrency.equals(other.spendCurrency)
                 && startsAt.equals(other.startsAt)
@@ -1247,6 +1286,7 @@ public final class AdGroup {
                 this.budgetType,
                 this.clickThroughRate,
                 this.clicks,
+                this.comments,
                 this.completedRegistrationValue,
                 this.completedRegistrations,
                 this.contactValue,
@@ -1283,6 +1323,7 @@ public final class AdGroup {
                 this.leadValue,
                 this.leads,
                 this.learningProgress,
+                this.likes,
                 this.linkClicks,
                 this.medium,
                 this.nextScheduleChangeAt,
@@ -1296,6 +1337,7 @@ public final class AdGroup {
                 this.returnOnAdSpend,
                 this.scheduleValue,
                 this.schedules,
+                this.shares,
                 this.spend,
                 this.spendCurrency,
                 this.startsAt,
@@ -1367,7 +1409,14 @@ public final class AdGroup {
         /**
          * <p>The number of clicks.</p>
          */
-        CompletedRegistrationValueStage clicks(double clicks);
+        CommentsStage clicks(double clicks);
+    }
+
+    public interface CommentsStage {
+        /**
+         * <p>Comments on the ad in this period, as reported. Zero when none were reported.</p>
+         */
+        CompletedRegistrationValueStage comments(double comments);
     }
 
     public interface CompletedRegistrationValueStage {
@@ -1472,7 +1521,14 @@ public final class AdGroup {
         /**
          * <p>Whop pixel-attributed leads, last-click.</p>
          */
-        LinkClicksStage leads(double leads);
+        LikesStage leads(double leads);
+    }
+
+    public interface LikesStage {
+        /**
+         * <p>Likes on the ad in this period, as reported. Zero when none were reported.</p>
+         */
+        LinkClicksStage likes(double likes);
     }
 
     public interface LinkClicksStage {
@@ -1528,7 +1584,14 @@ public final class AdGroup {
         /**
          * <p>Whop pixel-attributed schedule events, last-click.</p>
          */
-        SpendStage schedules(double schedules);
+        SharesStage schedules(double schedules);
+    }
+
+    public interface SharesStage {
+        /**
+         * <p>Shares of the ad in this period, as reported. Zero when none were reported.</p>
+         */
+        SpendStage shares(double shares);
     }
 
     public interface SpendStage {
@@ -1896,6 +1959,7 @@ public final class AdGroup {
                     BudgetCurrencyStage,
                     ClickThroughRateStage,
                     ClicksStage,
+                    CommentsStage,
                     CompletedRegistrationValueStage,
                     CompletedRegistrationsStage,
                     ContactValueStage,
@@ -1911,6 +1975,7 @@ public final class AdGroup {
                     ImpressionsStage,
                     LeadValueStage,
                     LeadsStage,
+                    LikesStage,
                     LinkClicksStage,
                     PurchaseValueStage,
                     PurchasesStage,
@@ -1919,6 +1984,7 @@ public final class AdGroup {
                     ReturnOnAdSpendStage,
                     ScheduleValueStage,
                     SchedulesStage,
+                    SharesStage,
                     SpendStage,
                     StatusStage,
                     SubmittedApplicationValueStage,
@@ -1941,6 +2007,8 @@ public final class AdGroup {
         private double clickThroughRate;
 
         private double clicks;
+
+        private double comments;
 
         private double completedRegistrationValue;
 
@@ -1972,6 +2040,8 @@ public final class AdGroup {
 
         private double leads;
 
+        private double likes;
+
         private double linkClicks;
 
         private double purchaseValue;
@@ -1987,6 +2057,8 @@ public final class AdGroup {
         private double scheduleValue;
 
         private double schedules;
+
+        private double shares;
 
         private double spend;
 
@@ -2089,6 +2161,7 @@ public final class AdGroup {
             budgetType(other.getBudgetType());
             clickThroughRate(other.getClickThroughRate());
             clicks(other.getClicks());
+            comments(other.getComments());
             completedRegistrationValue(other.getCompletedRegistrationValue());
             completedRegistrations(other.getCompletedRegistrations());
             contactValue(other.getContactValue());
@@ -2125,6 +2198,7 @@ public final class AdGroup {
             leadValue(other.getLeadValue());
             leads(other.getLeads());
             learningProgress(other.getLearningProgress());
+            likes(other.getLikes());
             linkClicks(other.getLinkClicks());
             medium(other.getMedium());
             nextScheduleChangeAt(other.getNextScheduleChangeAt());
@@ -2138,6 +2212,7 @@ public final class AdGroup {
             returnOnAdSpend(other.getReturnOnAdSpend());
             scheduleValue(other.getScheduleValue());
             schedules(other.getSchedules());
+            shares(other.getShares());
             spend(other.getSpend());
             spendCurrency(other.getSpendCurrency());
             startsAt(other.getStartsAt());
@@ -2225,8 +2300,19 @@ public final class AdGroup {
          */
         @java.lang.Override
         @JsonSetter("clicks")
-        public CompletedRegistrationValueStage clicks(double clicks) {
+        public CommentsStage clicks(double clicks) {
             this.clicks = clicks;
+            return this;
+        }
+
+        /**
+         * <p>Comments on the ad in this period, as reported. Zero when none were reported.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("comments")
+        public CompletedRegistrationValueStage comments(double comments) {
+            this.comments = comments;
             return this;
         }
 
@@ -2390,8 +2476,19 @@ public final class AdGroup {
          */
         @java.lang.Override
         @JsonSetter("leads")
-        public LinkClicksStage leads(double leads) {
+        public LikesStage leads(double leads) {
             this.leads = leads;
+            return this;
+        }
+
+        /**
+         * <p>Likes on the ad in this period, as reported. Zero when none were reported.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("likes")
+        public LinkClicksStage likes(double likes) {
+            this.likes = likes;
             return this;
         }
 
@@ -2478,8 +2575,19 @@ public final class AdGroup {
          */
         @java.lang.Override
         @JsonSetter("schedules")
-        public SpendStage schedules(double schedules) {
+        public SharesStage schedules(double schedules) {
             this.schedules = schedules;
+            return this;
+        }
+
+        /**
+         * <p>Shares of the ad in this period, as reported. Zero when none were reported.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("shares")
+        public SpendStage shares(double shares) {
+            this.shares = shares;
             return this;
         }
 
@@ -3749,6 +3857,7 @@ public final class AdGroup {
                     budgetType,
                     clickThroughRate,
                     clicks,
+                    comments,
                     completedRegistrationValue,
                     completedRegistrations,
                     contactValue,
@@ -3785,6 +3894,7 @@ public final class AdGroup {
                     leadValue,
                     leads,
                     learningProgress,
+                    likes,
                     linkClicks,
                     medium,
                     nextScheduleChangeAt,
@@ -3798,6 +3908,7 @@ public final class AdGroup {
                     returnOnAdSpend,
                     scheduleValue,
                     schedules,
+                    shares,
                     spend,
                     spendCurrency,
                     startsAt,
@@ -3826,6 +3937,7 @@ public final class AdGroup {
                     || key.equalsIgnoreCase("budget_type")
                     || key.equalsIgnoreCase("click_through_rate")
                     || key.equalsIgnoreCase("clicks")
+                    || key.equalsIgnoreCase("comments")
                     || key.equalsIgnoreCase("completed_registration_value")
                     || key.equalsIgnoreCase("completed_registrations")
                     || key.equalsIgnoreCase("contact_value")
@@ -3862,6 +3974,7 @@ public final class AdGroup {
                     || key.equalsIgnoreCase("lead_value")
                     || key.equalsIgnoreCase("leads")
                     || key.equalsIgnoreCase("learning_progress")
+                    || key.equalsIgnoreCase("likes")
                     || key.equalsIgnoreCase("link_clicks")
                     || key.equalsIgnoreCase("medium")
                     || key.equalsIgnoreCase("next_schedule_change_at")
@@ -3875,6 +3988,7 @@ public final class AdGroup {
                     || key.equalsIgnoreCase("return_on_ad_spend")
                     || key.equalsIgnoreCase("schedule_value")
                     || key.equalsIgnoreCase("schedules")
+                    || key.equalsIgnoreCase("shares")
                     || key.equalsIgnoreCase("spend")
                     || key.equalsIgnoreCase("spend_currency")
                     || key.equalsIgnoreCase("starts_at")

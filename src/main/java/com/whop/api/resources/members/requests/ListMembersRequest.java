@@ -14,6 +14,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.whop.api.core.ObjectMappers;
 import com.whop.api.resources.members.types.ListMembersRequestAccessLevel;
 import com.whop.api.resources.members.types.ListMembersRequestDirection;
+import com.whop.api.resources.members.types.ListMembersRequestInvoiceStatusesItem;
 import com.whop.api.resources.members.types.ListMembersRequestMembershipStatus;
 import com.whop.api.resources.members.types.ListMembersRequestMostRecentActionsItem;
 import com.whop.api.resources.members.types.ListMembersRequestOrder;
@@ -38,6 +39,8 @@ public final class ListMembersRequest {
     private final Optional<List<String>> cities;
 
     private final Optional<List<ListMembersRequestMostRecentActionsItem>> mostRecentActions;
+
+    private final Optional<List<ListMembersRequestInvoiceStatusesItem>> invoiceStatuses;
 
     private final Optional<List<String>> productIds;
 
@@ -101,6 +104,7 @@ public final class ListMembersRequest {
             Optional<List<String>> states,
             Optional<List<String>> cities,
             Optional<List<ListMembersRequestMostRecentActionsItem>> mostRecentActions,
+            Optional<List<ListMembersRequestInvoiceStatusesItem>> invoiceStatuses,
             Optional<List<String>> productIds,
             Optional<List<String>> variantIds,
             Optional<List<String>> promoCodeIds,
@@ -134,6 +138,7 @@ public final class ListMembersRequest {
         this.states = states;
         this.cities = cities;
         this.mostRecentActions = mostRecentActions;
+        this.invoiceStatuses = invoiceStatuses;
         this.productIds = productIds;
         this.variantIds = variantIds;
         this.promoCodeIds = promoCodeIds;
@@ -202,6 +207,14 @@ public final class ListMembersRequest {
     @JsonProperty("most_recent_actions")
     public Optional<List<ListMembersRequestMostRecentActionsItem>> getMostRecentActions() {
         return mostRecentActions;
+    }
+
+    /**
+     * @return Only return members with at least one invoice in one of these statuses. A quote is a <code>draft</code> invoice. An overdue invoice is <code>open</code>. Legacy invoices do not count. A search that takes over 5 seconds returns a 400. Requires <code>payment:basic:read</code>.
+     */
+    @JsonProperty("invoice_statuses")
+    public Optional<List<ListMembersRequestInvoiceStatusesItem>> getInvoiceStatuses() {
+        return invoiceStatuses;
     }
 
     /**
@@ -341,7 +354,7 @@ public final class ListMembersRequest {
     }
 
     /**
-     * @return Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
+     * @return Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope. A phone number that matches returns only those members when the credential holds the member:phone:read scope. Numbers collected at checkout or imported into member metadata are searched on the account's newest 50,000 members. A phone search that takes over 5 seconds returns a 400, and more than 120 phone searches a minute return a 429.
      */
     @JsonProperty("query")
     public Optional<String> getQuery() {
@@ -437,6 +450,7 @@ public final class ListMembersRequest {
                 && states.equals(other.states)
                 && cities.equals(other.cities)
                 && mostRecentActions.equals(other.mostRecentActions)
+                && invoiceStatuses.equals(other.invoiceStatuses)
                 && productIds.equals(other.productIds)
                 && variantIds.equals(other.variantIds)
                 && promoCodeIds.equals(other.promoCodeIds)
@@ -474,6 +488,7 @@ public final class ListMembersRequest {
                 this.states,
                 this.cities,
                 this.mostRecentActions,
+                this.invoiceStatuses,
                 this.productIds,
                 this.variantIds,
                 this.promoCodeIds,
@@ -523,6 +538,8 @@ public final class ListMembersRequest {
         private Optional<List<String>> cities = Optional.empty();
 
         private Optional<List<ListMembersRequestMostRecentActionsItem>> mostRecentActions = Optional.empty();
+
+        private Optional<List<ListMembersRequestInvoiceStatusesItem>> invoiceStatuses = Optional.empty();
 
         private Optional<List<String>> productIds = Optional.empty();
 
@@ -588,6 +605,7 @@ public final class ListMembersRequest {
             states(other.getStates());
             cities(other.getCities());
             mostRecentActions(other.getMostRecentActions());
+            invoiceStatuses(other.getInvoiceStatuses());
             productIds(other.getProductIds());
             variantIds(other.getVariantIds());
             promoCodeIds(other.getPromoCodeIds());
@@ -710,6 +728,25 @@ public final class ListMembersRequest {
 
         public Builder mostRecentActions(ListMembersRequestMostRecentActionsItem mostRecentActions) {
             this.mostRecentActions = Optional.of(Collections.singletonList(mostRecentActions));
+            return this;
+        }
+
+        /**
+         * <p>Only return members with at least one invoice in one of these statuses. A quote is a <code>draft</code> invoice. An overdue invoice is <code>open</code>. Legacy invoices do not count. A search that takes over 5 seconds returns a 400. Requires <code>payment:basic:read</code>.</p>
+         */
+        @JsonSetter(value = "invoice_statuses", nulls = Nulls.SKIP)
+        public Builder invoiceStatuses(Optional<List<ListMembersRequestInvoiceStatusesItem>> invoiceStatuses) {
+            this.invoiceStatuses = invoiceStatuses;
+            return this;
+        }
+
+        public Builder invoiceStatuses(List<ListMembersRequestInvoiceStatusesItem> invoiceStatuses) {
+            this.invoiceStatuses = Optional.ofNullable(invoiceStatuses);
+            return this;
+        }
+
+        public Builder invoiceStatuses(ListMembersRequestInvoiceStatusesItem invoiceStatuses) {
+            this.invoiceStatuses = Optional.of(Collections.singletonList(invoiceStatuses));
             return this;
         }
 
@@ -972,7 +1009,7 @@ public final class ListMembersRequest {
         }
 
         /**
-         * <p>Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.</p>
+         * <p>Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope. A phone number that matches returns only those members when the credential holds the member:phone:read scope. Numbers collected at checkout or imported into member metadata are searched on the account's newest 50,000 members. A phone search that takes over 5 seconds returns a 400, and more than 120 phone searches a minute return a 429.</p>
          */
         @JsonSetter(value = "query", nulls = Nulls.SKIP)
         public Builder query(Optional<String> query) {
@@ -1118,6 +1155,7 @@ public final class ListMembersRequest {
                     states,
                     cities,
                     mostRecentActions,
+                    invoiceStatuses,
                     productIds,
                     variantIds,
                     promoCodeIds,
@@ -1155,6 +1193,7 @@ public final class ListMembersRequest {
                     || key.equalsIgnoreCase("states")
                     || key.equalsIgnoreCase("cities")
                     || key.equalsIgnoreCase("most_recent_actions")
+                    || key.equalsIgnoreCase("invoice_statuses")
                     || key.equalsIgnoreCase("product_ids")
                     || key.equalsIgnoreCase("variant_ids")
                     || key.equalsIgnoreCase("promo_code_ids")
