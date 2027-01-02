@@ -31998,6 +31998,566 @@ client.notifications().retrieve(
 </dl>
 </details>
 
+## OIDC Trusts
+<details><summary><code>client.oidcTrusts.list() -> SyncPagingIterable&amp;lt;OidcTrust&amp;gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists OIDC trusts, newest first. An API key that omits `account_id` lists its own account's trusts. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.oidcTrusts().list(
+    ListOidcTrustsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `Optional<String>` — Only trusts owned by this account, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Optional<Integer>` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `Optional<String>` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last:** `Optional<Integer>` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `Optional<String>` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `Optional<ListOidcTrustsRequestOrder>` — The field to sort by.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `Optional<ListOidcTrustsRequestDirection>` — The sort direction.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.oidcTrusts.create(request) -> OidcTrust</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an OIDC trust on an account, linking the roles a matching workload may assume when it exchanges a provider token. You need permission to grant every role you link. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.oidcTrusts().create(
+    CreateOidcTrustsRequest
+        .builder()
+        .accountId("biz_xxxxxxxxxxxxxx")
+        .audience("https://api.whop.com")
+        .issuer("https://token.actions.githubusercontent.com")
+        .assumableRoleIds(
+            Arrays.asList("aurl_xxxxxxxxxxxxxx")
+        )
+        .subjectPatterns(
+            Arrays.asList(
+                CreateOidcTrustsRequestSubjectPatternsItem
+                    .builder()
+                    .match(CreateOidcTrustsRequestSubjectPatternsItemMatch.EXACT)
+                    .value("repo:shinetime/deploy:ref:refs/tags/v?*")
+                    .build()
+            )
+        )
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `String` — The account that owns the trust, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assumableRoleIds:** `List<String>` — Roles an exchanged token may assume, prefixed `aurl_`. You need permission to grant every role you link.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**audience:** `String` — The `aud` an exchanged token must carry, matched exactly.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**claimConditions:** `Optional<List<CreateOidcTrustsRequestClaimConditionsItem>>` — Other claims the token must carry. Every condition must match. Each claim can appear once.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ipAllowlist:** `Optional<List<String>>` — IPv4/IPv6 CIDR ranges a token exchange must come from, for example `["203.0.113.0/24"]`. Empty or `null` accepts any IP.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**issuer:** `String` — The identity provider's OIDC issuer URL, for example `https://token.actions.githubusercontent.com`. Exchanged tokens must carry exactly this `iss`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `Optional<String>` — Human-readable name identifying the trust.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subjectPatterns:** `List<CreateOidcTrustsRequestSubjectPatternsItem>` — Subjects a token may carry. The token's `sub` must match at least one. A wildcard pattern must hold at least one literal character, so `*` alone is refused. Scope it to the workload you mean to trust.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.oidcTrusts.listAssumableRoles() -> SyncPagingIterable&amp;lt;OidcTrustAssumableRole&amp;gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the account's roles you can grant, plus any role its trusts already link, oldest first. The `grantable` field tells them apart. Link a role to a trust through `assumable_role_ids`, and name it as `role_id` when exchanging a token. Linking a role requires permission to grant it. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.oidcTrusts().listAssumableRoles(
+    ListAssumableRolesOidcTrustsRequest
+        .builder()
+        .accountId("account_id")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `String` — The account whose roles to list, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Optional<Integer>` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `Optional<String>` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last:** `Optional<Integer>` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `Optional<String>` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.oidcTrusts.retrieve(id) -> OidcTrust</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieves an OIDC trust. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.oidcTrusts().retrieve(
+    "id",
+    RetrieveOidcTrustsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The trust ID, prefixed `oidct_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.oidcTrusts.delete(id) -> DeleteOidcTrustsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an OIDC trust. Access tokens it issued stop authenticating immediately. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.oidcTrusts().delete(
+    "id",
+    DeleteOidcTrustsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The trust ID, prefixed `oidct_`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.oidcTrusts.update(id, request) -> OidcTrust</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the fields you send and leaves the rest unchanged. Changing `assumable_role_ids` replaces the linked roles, and you need permission to grant any role you add. Changing `issuer`, `audience`, `subject_patterns`, `claim_conditions`, or `ip_allowlist` requires permission to grant every linked role. Changing any of those fields, or removing a role, revokes every access token the trust issued. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.oidcTrusts().update(
+    "id",
+    UpdateOidcTrustsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The trust ID, prefixed `oidct_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assumableRoleIds:** `Optional<List<String>>` — Roles an exchanged token may assume, prefixed `aurl_`. You need permission to grant every role you link.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**audience:** `Optional<String>` — The `aud` an exchanged token must carry, matched exactly.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**claimConditions:** `Optional<List<UpdateOidcTrustsRequestClaimConditionsItem>>` — Other claims the token must carry. Every condition must match. Each claim can appear once.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ipAllowlist:** `Optional<List<String>>` — IPv4/IPv6 CIDR ranges a token exchange must come from, for example `["203.0.113.0/24"]`. Empty or `null` accepts any IP.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**issuer:** `Optional<String>` — The identity provider's OIDC issuer URL, for example `https://token.actions.githubusercontent.com`. Exchanged tokens must carry exactly this `iss`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `Optional<String>` — Human-readable name identifying the trust.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subjectPatterns:** `Optional<List<UpdateOidcTrustsRequestSubjectPatternsItem>>` — Subjects a token may carry. The token's `sub` must match at least one. A wildcard pattern must hold at least one literal character, so `*` alone is refused. Scope it to the workload you mean to trust.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Partner Referral Requests
 <details><summary><code>client.partnerReferralRequests.list() -> SyncPagingIterable&amp;lt;PartnerReferralRequest&amp;gt;</code></summary>
 <dl>
@@ -32069,7 +32629,7 @@ client.partnerReferralRequests().list(
 <dl>
 <dd>
 
-**referringAccountId:** `Optional<String>` — Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business: its owner sees every member's links, a manager the links of the people reporting to them, and other members only their own. With `request_type=lead`, it lists your lead offers that count toward this team, plus your personal lead offers.
+**referringAccountId:** `Optional<String>` — Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business. Its owner sees every member's links. A manager sees the links of the people who report to them, and other members see only their own. With `request_type=lead`, it lists your lead offers that count toward this team, plus your personal lead offers.
     
 </dd>
 </dl>

@@ -73,6 +73,7 @@ import com.whop.api.resources.members.MembersClient;
 import com.whop.api.resources.memberships.MembershipsClient;
 import com.whop.api.resources.messages.MessagesClient;
 import com.whop.api.resources.notifications.NotificationsClient;
+import com.whop.api.resources.oidctrusts.OidcTrustsClient;
 import com.whop.api.resources.partnerreferralrequests.PartnerReferralRequestsClient;
 import com.whop.api.resources.partners.PartnersClient;
 import com.whop.api.resources.paymentmethoddomains.PaymentMethodDomainsClient;
@@ -252,6 +253,8 @@ public class WhopApiClient implements AutoCloseable {
 
     protected final Supplier<NotificationsClient> notificationsClient;
 
+    protected final Supplier<OidcTrustsClient> oidcTrustsClient;
+
     protected final Supplier<PartnerReferralRequestsClient> partnerReferralRequestsClient;
 
     protected final Supplier<PartnersClient> partnersClient;
@@ -400,6 +403,7 @@ public class WhopApiClient implements AutoCloseable {
         this.membershipsClient = Suppliers.memoize(() -> new MembershipsClient(clientOptions));
         this.messagesClient = Suppliers.memoize(() -> new MessagesClient(clientOptions));
         this.notificationsClient = Suppliers.memoize(() -> new NotificationsClient(clientOptions));
+        this.oidcTrustsClient = Suppliers.memoize(() -> new OidcTrustsClient(clientOptions));
         this.partnerReferralRequestsClient = Suppliers.memoize(() -> new PartnerReferralRequestsClient(clientOptions));
         this.partnersClient = Suppliers.memoize(() -> new PartnersClient(clientOptions));
         this.paymentMethodDomainsClient = Suppliers.memoize(() -> new PaymentMethodDomainsClient(clientOptions));
@@ -710,6 +714,10 @@ public class WhopApiClient implements AutoCloseable {
 
     public NotificationsClient notifications() {
         return this.notificationsClient.get();
+    }
+
+    public OidcTrustsClient oidcTrusts() {
+        return this.oidcTrustsClient.get();
     }
 
     public PartnerReferralRequestsClient partnerReferralRequests() {

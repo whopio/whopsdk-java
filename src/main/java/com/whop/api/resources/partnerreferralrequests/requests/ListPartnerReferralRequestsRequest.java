@@ -120,7 +120,7 @@ public final class ListPartnerReferralRequestsRequest {
     }
 
     /**
-     * @return Only the referral links created for memberships on this business's team, prefixed <code>biz_</code>. Needs read access to the business: its owner sees every member's links, a manager the links of the people reporting to them, and other members only their own. With <code>request_type=lead</code>, it lists your lead offers that count toward this team, plus your personal lead offers.
+     * @return Only the referral links created for memberships on this business's team, prefixed <code>biz_</code>. Needs read access to the business. Its owner sees every member's links. A manager sees the links of the people who report to them, and other members see only their own. With <code>request_type=lead</code>, it lists your lead offers that count toward this team, plus your personal lead offers.
      */
     @JsonProperty("referring_account_id")
     public Optional<String> getReferringAccountId() {
@@ -385,7 +385,7 @@ public final class ListPartnerReferralRequestsRequest {
         }
 
         /**
-         * <p>Only the referral links created for memberships on this business's team, prefixed <code>biz_</code>. Needs read access to the business: its owner sees every member's links, a manager the links of the people reporting to them, and other members only their own. With <code>request_type=lead</code>, it lists your lead offers that count toward this team, plus your personal lead offers.</p>
+         * <p>Only the referral links created for memberships on this business's team, prefixed <code>biz_</code>. Needs read access to the business. Its owner sees every member's links. A manager sees the links of the people who report to them, and other members see only their own. With <code>request_type=lead</code>, it lists your lead offers that count toward this team, plus your personal lead offers.</p>
          */
         @JsonSetter(value = "referring_account_id", nulls = Nulls.SKIP)
         public Builder referringAccountId(Optional<String> referringAccountId) {

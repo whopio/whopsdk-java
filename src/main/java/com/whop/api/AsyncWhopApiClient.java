@@ -73,6 +73,7 @@ import com.whop.api.resources.members.AsyncMembersClient;
 import com.whop.api.resources.memberships.AsyncMembershipsClient;
 import com.whop.api.resources.messages.AsyncMessagesClient;
 import com.whop.api.resources.notifications.AsyncNotificationsClient;
+import com.whop.api.resources.oidctrusts.AsyncOidcTrustsClient;
 import com.whop.api.resources.partnerreferralrequests.AsyncPartnerReferralRequestsClient;
 import com.whop.api.resources.partners.AsyncPartnersClient;
 import com.whop.api.resources.paymentmethoddomains.AsyncPaymentMethodDomainsClient;
@@ -252,6 +253,8 @@ public class AsyncWhopApiClient implements AutoCloseable {
 
     protected final Supplier<AsyncNotificationsClient> notificationsClient;
 
+    protected final Supplier<AsyncOidcTrustsClient> oidcTrustsClient;
+
     protected final Supplier<AsyncPartnerReferralRequestsClient> partnerReferralRequestsClient;
 
     protected final Supplier<AsyncPartnersClient> partnersClient;
@@ -401,6 +404,7 @@ public class AsyncWhopApiClient implements AutoCloseable {
         this.membershipsClient = Suppliers.memoize(() -> new AsyncMembershipsClient(clientOptions));
         this.messagesClient = Suppliers.memoize(() -> new AsyncMessagesClient(clientOptions));
         this.notificationsClient = Suppliers.memoize(() -> new AsyncNotificationsClient(clientOptions));
+        this.oidcTrustsClient = Suppliers.memoize(() -> new AsyncOidcTrustsClient(clientOptions));
         this.partnerReferralRequestsClient =
                 Suppliers.memoize(() -> new AsyncPartnerReferralRequestsClient(clientOptions));
         this.partnersClient = Suppliers.memoize(() -> new AsyncPartnersClient(clientOptions));
@@ -712,6 +716,10 @@ public class AsyncWhopApiClient implements AutoCloseable {
 
     public AsyncNotificationsClient notifications() {
         return this.notificationsClient.get();
+    }
+
+    public AsyncOidcTrustsClient oidcTrusts() {
+        return this.oidcTrustsClient.get();
     }
 
     public AsyncPartnerReferralRequestsClient partnerReferralRequests() {
