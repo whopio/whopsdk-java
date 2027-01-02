@@ -170,7 +170,7 @@ public final class ListMembersRequest {
     }
 
     /**
-     * @return Only return members whose users match these <code>user_</code> identifiers.
+     * @return Only return members whose users match these <code>user_</code> identifiers. Pass only <code>me</code> to get your own member, without access to the account. The list is empty when you are not a member.
      */
     @JsonProperty("user_ids")
     public Optional<List<String>> getUserIds() {
@@ -637,7 +637,7 @@ public final class ListMembersRequest {
         }
 
         /**
-         * <p>Only return members whose users match these <code>user_</code> identifiers.</p>
+         * <p>Only return members whose users match these <code>user_</code> identifiers. Pass only <code>me</code> to get your own member, without access to the account. The list is empty when you are not a member.</p>
          */
         @JsonSetter(value = "user_ids", nulls = Nulls.SKIP)
         public Builder userIds(Optional<List<String>> userIds) {

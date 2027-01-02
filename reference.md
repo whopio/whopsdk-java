@@ -28469,7 +28469,7 @@ client.members().list(
 <dl>
 <dd>
 
-**userIds:** `Optional<String>` — Only return members whose users match these `user_` identifiers.
+**userIds:** `Optional<String>` — Only return members whose users match these `user_` identifiers. Pass only `me` to get your own member, without access to the account. The list is empty when you are not a member.
     
 </dd>
 </dl>
