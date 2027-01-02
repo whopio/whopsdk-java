@@ -5,8 +5,10 @@ package com.whop.api.resources.aichats;
 
 import com.whop.api.core.ClientOptions;
 import com.whop.api.core.RequestOptions;
+import com.whop.api.core.Suppliers;
 import com.whop.api.core.WhopApiHttpResponse;
 import com.whop.api.core.pagination.SyncPagingIterable;
+import com.whop.api.resources.aichats.preferences.AsyncPreferencesClient;
 import com.whop.api.resources.aichats.requests.CreateAiChatsRequest;
 import com.whop.api.resources.aichats.requests.DeleteAiChatsRequest;
 import com.whop.api.resources.aichats.requests.ListAiChatsRequest;
@@ -15,15 +17,19 @@ import com.whop.api.resources.aichats.requests.UpdateAiChatsRequest;
 import com.whop.api.types.AiChat;
 import com.whop.api.types.AiChatListItem;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Supplier;
 
 public class AsyncAiChatsClient {
     protected final ClientOptions clientOptions;
 
     private final AsyncRawAiChatsClient rawClient;
 
+    protected final Supplier<AsyncPreferencesClient> preferencesClient;
+
     public AsyncAiChatsClient(ClientOptions clientOptions) {
         this.clientOptions = clientOptions;
         this.rawClient = new AsyncRawAiChatsClient(clientOptions);
+        this.preferencesClient = Suppliers.memoize(() -> new AsyncPreferencesClient(clientOptions));
     }
 
     /**
@@ -344,5 +350,9 @@ public class AsyncAiChatsClient {
             }
         });
         return future;
+    }
+
+    public AsyncPreferencesClient preferences() {
+        return this.preferencesClient.get();
     }
 }

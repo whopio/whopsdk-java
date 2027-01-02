@@ -7,6 +7,13 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public final class AiChatAgentIdentifiers {
+    public static final AiChatAgentIdentifiers FINANCE = new AiChatAgentIdentifiers(Value.FINANCE, "finance");
+
+    public static final AiChatAgentIdentifiers RESEARCH = new AiChatAgentIdentifiers(Value.RESEARCH, "research");
+
+    public static final AiChatAgentIdentifiers DEVELOPMENT =
+            new AiChatAgentIdentifiers(Value.DEVELOPMENT, "development");
+
     public static final AiChatAgentIdentifiers GENERAL = new AiChatAgentIdentifiers(Value.GENERAL, "general");
 
     public static final AiChatAgentIdentifiers SUPPORT = new AiChatAgentIdentifiers(Value.SUPPORT, "support");
@@ -16,6 +23,8 @@ public final class AiChatAgentIdentifiers {
 
     public static final AiChatAgentIdentifiers CUSTOMER_AGENT =
             new AiChatAgentIdentifiers(Value.CUSTOMER_AGENT, "customer_agent");
+
+    public static final AiChatAgentIdentifiers MARKETING = new AiChatAgentIdentifiers(Value.MARKETING, "marketing");
 
     private final Value value;
 
@@ -50,6 +59,12 @@ public final class AiChatAgentIdentifiers {
 
     public <T> T visit(Visitor<T> visitor) {
         switch (value) {
+            case FINANCE:
+                return visitor.visitFinance();
+            case RESEARCH:
+                return visitor.visitResearch();
+            case DEVELOPMENT:
+                return visitor.visitDevelopment();
             case GENERAL:
                 return visitor.visitGeneral();
             case SUPPORT:
@@ -58,6 +73,8 @@ public final class AiChatAgentIdentifiers {
                 return visitor.visitAutomationEditor();
             case CUSTOMER_AGENT:
                 return visitor.visitCustomerAgent();
+            case MARKETING:
+                return visitor.visitMarketing();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -67,6 +84,12 @@ public final class AiChatAgentIdentifiers {
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static AiChatAgentIdentifiers valueOf(String value) {
         switch (value) {
+            case "finance":
+                return FINANCE;
+            case "research":
+                return RESEARCH;
+            case "development":
+                return DEVELOPMENT;
             case "general":
                 return GENERAL;
             case "support":
@@ -75,6 +98,8 @@ public final class AiChatAgentIdentifiers {
                 return AUTOMATION_EDITOR;
             case "customer_agent":
                 return CUSTOMER_AGENT;
+            case "marketing":
+                return MARKETING;
             default:
                 return new AiChatAgentIdentifiers(Value.UNKNOWN, value);
         }
@@ -89,6 +114,14 @@ public final class AiChatAgentIdentifiers {
 
         CUSTOMER_AGENT,
 
+        MARKETING,
+
+        FINANCE,
+
+        RESEARCH,
+
+        DEVELOPMENT,
+
         UNKNOWN
     }
 
@@ -100,6 +133,14 @@ public final class AiChatAgentIdentifiers {
         T visitAutomationEditor();
 
         T visitCustomerAgent();
+
+        T visitMarketing();
+
+        T visitFinance();
+
+        T visitResearch();
+
+        T visitDevelopment();
 
         T visitUnknown(String unknownType);
     }

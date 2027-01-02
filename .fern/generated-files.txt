@@ -590,6 +590,11 @@ src/main/java/com/whop/api/resources/aichats/AiChatsClient.java
 src/main/java/com/whop/api/resources/aichats/AsyncAiChatsClient.java
 src/main/java/com/whop/api/resources/aichats/AsyncRawAiChatsClient.java
 src/main/java/com/whop/api/resources/aichats/RawAiChatsClient.java
+src/main/java/com/whop/api/resources/aichats/preferences/AsyncPreferencesClient.java
+src/main/java/com/whop/api/resources/aichats/preferences/AsyncRawPreferencesClient.java
+src/main/java/com/whop/api/resources/aichats/preferences/PreferencesClient.java
+src/main/java/com/whop/api/resources/aichats/preferences/RawPreferencesClient.java
+src/main/java/com/whop/api/resources/aichats/preferences/requests/UpdatePreferencesRequest.java
 src/main/java/com/whop/api/resources/aichats/requests/CreateAiChatsRequest.java
 src/main/java/com/whop/api/resources/aichats/requests/DeleteAiChatsRequest.java
 src/main/java/com/whop/api/resources/aichats/requests/ListAiChatsRequest.java

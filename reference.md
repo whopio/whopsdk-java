@@ -52351,6 +52351,74 @@ client.affiliates().overrides().update(
 </dl>
 </details>
 
+## AiChats Preferences
+<details><summary><code>client.aiChats.preferences.update(id, request) -> AiChatListItem</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the preferences of one AI chat. The agent uses them from the next message sent through the API. Not available for `support` chats.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.aiChats().preferences().update(
+    "id",
+    UpdatePreferencesRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — AI chat ID, prefixed `aich_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userInstructions:** `Optional<String>` — Instructions for the AI agent in this chat, up to 4,000 characters. Send `null` to remove them. An empty string does the same.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Apps Categories
 <details><summary><code>client.apps.categories.list() -> SyncPagingIterable&amp;lt;AppCategory&amp;gt;</code></summary>
 <dl>

@@ -45,6 +45,8 @@ public final class AiChatListItem {
 
     private final AiChatListItemUser user;
 
+    private final Optional<String> userInstructions;
+
     private final Map<String, Object> additionalProperties;
 
     private AiChatListItem(
@@ -58,6 +60,7 @@ public final class AiChatListItem {
             Optional<String> title,
             OffsetDateTime updatedAt,
             AiChatListItemUser user,
+            Optional<String> userInstructions,
             Map<String, Object> additionalProperties) {
         this.agentIdentifier = agentIdentifier;
         this.blendedTokenUsage = blendedTokenUsage;
@@ -69,6 +72,7 @@ public final class AiChatListItem {
         this.title = title;
         this.updatedAt = updatedAt;
         this.user = user;
+        this.userInstructions = userInstructions;
         this.additionalProperties = additionalProperties;
     }
 
@@ -158,6 +162,17 @@ public final class AiChatListItem {
         return user;
     }
 
+    /**
+     * @return Instructions from the user that the AI agent follows in this chat. The update preferences endpoint sets them. <code>null</code> when none are saved.
+     */
+    @JsonIgnore
+    public Optional<String> getUserInstructions() {
+        if (userInstructions == null) {
+            return Optional.empty();
+        }
+        return userInstructions;
+    }
+
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("last_message_at")
     private Optional<OffsetDateTime> _getLastMessageAt() {
@@ -168,6 +183,12 @@ public final class AiChatListItem {
     @JsonProperty("title")
     private Optional<String> _getTitle() {
         return title;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("user_instructions")
+    private Optional<String> _getUserInstructions() {
+        return userInstructions;
     }
 
     @java.lang.Override
@@ -191,7 +212,8 @@ public final class AiChatListItem {
                 && notificationPreference.equals(other.notificationPreference)
                 && title.equals(other.title)
                 && updatedAt.equals(other.updatedAt)
-                && user.equals(other.user);
+                && user.equals(other.user)
+                && userInstructions.equals(other.userInstructions);
     }
 
     @java.lang.Override
@@ -206,7 +228,8 @@ public final class AiChatListItem {
                 this.notificationPreference,
                 this.title,
                 this.updatedAt,
-                this.user);
+                this.user,
+                this.userInstructions);
     }
 
     @java.lang.Override
@@ -300,6 +323,15 @@ public final class AiChatListItem {
         _FinalStage title(String title);
 
         _FinalStage title(Nullable<String> title);
+
+        /**
+         * <p>Instructions from the user that the AI agent follows in this chat. The update preferences endpoint sets them. <code>null</code> when none are saved.</p>
+         */
+        _FinalStage userInstructions(Optional<String> userInstructions);
+
+        _FinalStage userInstructions(String userInstructions);
+
+        _FinalStage userInstructions(Nullable<String> userInstructions);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -329,6 +361,8 @@ public final class AiChatListItem {
 
         private AiChatListItemUser user;
 
+        private Optional<String> userInstructions = Optional.empty();
+
         private Optional<String> title = Optional.empty();
 
         private Optional<OffsetDateTime> lastMessageAt = Optional.empty();
@@ -349,6 +383,7 @@ public final class AiChatListItem {
             title(other.getTitle());
             updatedAt(other.getUpdatedAt());
             user(other.getUser());
+            userInstructions(other.getUserInstructions());
             return this;
         }
 
@@ -442,6 +477,42 @@ public final class AiChatListItem {
         }
 
         /**
+         * <p>Instructions from the user that the AI agent follows in this chat. The update preferences endpoint sets them. <code>null</code> when none are saved.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage userInstructions(Nullable<String> userInstructions) {
+            if (userInstructions.isNull()) {
+                this.userInstructions = null;
+            } else if (userInstructions.isEmpty()) {
+                this.userInstructions = Optional.empty();
+            } else {
+                this.userInstructions = Optional.of(userInstructions.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Instructions from the user that the AI agent follows in this chat. The update preferences endpoint sets them. <code>null</code> when none are saved.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage userInstructions(String userInstructions) {
+            this.userInstructions = Optional.ofNullable(userInstructions);
+            return this;
+        }
+
+        /**
+         * <p>Instructions from the user that the AI agent follows in this chat. The update preferences endpoint sets them. <code>null</code> when none are saved.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "user_instructions", nulls = Nulls.SKIP)
+        public _FinalStage userInstructions(Optional<String> userInstructions) {
+            this.userInstructions = userInstructions;
+            return this;
+        }
+
+        /**
          * <p>A short descriptive title for this AI chat conversation. Null if no title has been set.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
@@ -526,6 +597,7 @@ public final class AiChatListItem {
                     title,
                     updatedAt,
                     user,
+                    userInstructions,
                     additionalProperties);
         }
 
@@ -540,7 +612,8 @@ public final class AiChatListItem {
                     || key.equalsIgnoreCase("notification_preference")
                     || key.equalsIgnoreCase("title")
                     || key.equalsIgnoreCase("updated_at")
-                    || key.equalsIgnoreCase("user")) {
+                    || key.equalsIgnoreCase("user")
+                    || key.equalsIgnoreCase("user_instructions")) {
                 return;
             }
             this.additionalProperties.put(key, value);
